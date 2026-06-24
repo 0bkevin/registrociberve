@@ -1,0 +1,224 @@
+import { DATABASE_URL } from '$env/static/private';
+import { error } from '@sveltejs/kit';
+import postgres from 'postgres';
+
+import type { PageServerLoad } from './$types';
+
+type IncidentRecord = {
+	incident: {
+		id: string;
+		source_key: string;
+		title: string | null;
+		slug: string | null;
+		short_description: string | null;
+		detailed_description: string | null;
+		incident_type: string | null;
+		impact_level: string | null;
+		incident_status: string | null;
+		verification_status: string | null;
+	};
+	victim: {
+		name: string | null;
+		website_url: string | null;
+		domain: string | null;
+		sector: string | null;
+		industry: string | null;
+		organization_type: string | null;
+		country: string | null;
+		country_code: string | null;
+		state: string | null;
+		city: string | null;
+	};
+	attacker: {
+		name: string | null;
+		aliases: string[];
+		actor_type: string | null;
+		summary: string | null;
+		attack_vector: string | null;
+		malware_family: string | null;
+	};
+	timeline: {
+		best_estimated_incident_date: string | null;
+		best_estimated_incident_date_confidence: string | null;
+		first_public_report_date: string | null;
+		actor_claim_date: string | null;
+		events: {
+			date: string | null;
+			type: string | null;
+			description: string | null;
+		}[];
+	};
+	impact: {
+		victim_risk_level: string | null;
+		impact_summary: string | null;
+		affected_systems: string[];
+		compromised_information: string[];
+		data_formats: string[];
+		leaked_record_count: number | null;
+		affected_people_count: number | null;
+	};
+	sources: {
+		url: string | null;
+		title: string | null;
+		publisher_site: string | null;
+		published_at: string | null;
+		published_at_raw: string | null;
+		source_type: string | null;
+		evidence_role: string | null;
+		certainty: string | null;
+	}[];
+	verification: {
+		official_statement_exists: boolean | null;
+		best_source_url: string | null;
+		missing_evidence: string[];
+		ambiguities_conflicts: string[];
+		review_notes: string[];
+		review_recommendation: string | null;
+	};
+};
+
+const stringArray = (value: unknown) => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []);
+
+export const load: PageServerLoad = async ({ params }) => {
+	if (!DATABASE_URL) {
+		error(500, 'DATABASE_URL is not configured.');
+	}
+
+	const sql = postgres(DATABASE_URL, { max: 1 });
+
+	try {
+		const [record] = await sql<IncidentRecord[]>`
+			SELECT
+				jsonb_build_object(
+					'id', i.id::text,
+					'source_key', i.id::text,
+					'title', i.title,
+					'slug', i.id::text,
+					'short_description', i.description,
+					'detailed_description', i.description,
+					'incident_type', i.incident_type,
+					'impact_level', i.impact_level,
+					'incident_status', i.incident_status,
+					'verification_status', i.verification_status
+				) AS incident,
+				jsonb_build_object(
+					'name', v.name,
+					'website_url', v.website_url,
+					'domain', v.domain,
+					'sector', v.sector,
+					'industry', v.industry,
+					'organization_type', v.organization_type,
+					'country', NULL::text,
+					'country_code', NULL::text,
+					'state', NULL::text,
+					'city', NULL::text
+				) AS victim,
+				jsonb_build_object(
+					'name', a.name,
+					'aliases', COALESCE(a.aliases, '[]'::jsonb),
+					'actor_type', a.incident_role,
+					'summary', a.observed_summary,
+					'attack_vector', a.observed_attack_vector,
+					'malware_family', a.observed_malware_family
+				) AS attacker,
+				jsonb_build_object(
+					'best_estimated_incident_date', t.primary_timeline_date::text,
+					'best_estimated_incident_date_confidence', null,
+					'first_public_report_date', t.publicly_reported_at::text,
+					'actor_claim_date', t.attacker_claimed_at::text,
+					'events', COALESCE(events.items, '[]'::jsonb)
+				) AS timeline,
+				jsonb_build_object(
+					'victim_risk_level', imp.victim_risk_rating,
+					'impact_summary', imp.impact_description,
+					'affected_systems', COALESCE(imp.affected_system_types, '[]'::jsonb),
+					'compromised_information', COALESCE(imp.exposed_data_types, '[]'::jsonb),
+					'data_formats', COALESCE(imp.exposed_file_types, '[]'::jsonb),
+					'leaked_record_count', imp.exposed_record_count,
+					'affected_people_count', imp.affected_person_count
+				) AS impact,
+				COALESCE(sources.items, '[]'::jsonb) AS sources,
+				jsonb_build_object(
+					'official_statement_exists', ver.has_official_statement,
+					'best_source_url', ver.strongest_source_url,
+					'missing_evidence', COALESCE(ver.missing_evidence_items, '[]'::jsonb),
+					'ambiguities_conflicts', COALESCE(ver.conflicting_evidence_items, '[]'::jsonb),
+					'review_notes', COALESCE(ver.analyst_notes, '[]'::jsonb),
+					'review_recommendation', NULL::text
+				) AS verification
+			FROM incidents i
+			LEFT JOIN incident_victims v ON v.incident_id = i.id
+			LEFT JOIN incident_attackers a ON a.incident_id = i.id
+			LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
+			LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
+			LEFT JOIN incident_verifications ver ON ver.incident_id = i.id
+			LEFT JOIN LATERAL (
+				SELECT jsonb_agg(
+					jsonb_build_object(
+						'date', occurred_at::text,
+						'type', event_type,
+						'description', description
+					)
+					ORDER BY sequence
+				) AS items
+				FROM incident_chronology_events
+				WHERE incident_id = i.id
+			) events ON true
+			LEFT JOIN LATERAL (
+				SELECT jsonb_agg(
+					jsonb_build_object(
+						'url', url,
+						'title', title,
+						'publisher_site', publisher_name,
+						'published_at', published_at::text,
+						'published_at_raw', NULL::text,
+						'source_type', source_category,
+						'evidence_role', evidence_purpose,
+						'certainty', confidence_level
+					)
+					ORDER BY display_order
+				) AS items
+				FROM incident_evidence_sources
+				WHERE incident_id = i.id
+			) sources ON true
+			WHERE i.id::text = ${params.slug} OR i.id::text = ${params.slug}
+			ORDER BY i.updated_at DESC
+			LIMIT 1
+		`;
+
+		if (!record) {
+			error(404, 'Incident not found.');
+		}
+
+		return {
+			record: {
+				...record,
+				attacker: {
+					...record.attacker,
+					aliases: stringArray(record.attacker.aliases)
+				},
+				impact: {
+					...record.impact,
+					affected_systems: stringArray(record.impact.affected_systems),
+					compromised_information: stringArray(record.impact.compromised_information),
+					data_formats: stringArray(record.impact.data_formats)
+				},
+				verification: {
+					...record.verification,
+					missing_evidence: stringArray(record.verification.missing_evidence),
+					ambiguities_conflicts: stringArray(record.verification.ambiguities_conflicts),
+					review_notes: stringArray(record.verification.review_notes)
+				}
+			}
+		};
+	} catch (cause) {
+		if (cause && typeof cause === 'object' && 'status' in cause) {
+			throw cause;
+		}
+
+		console.error(cause);
+		error(500, 'Unable to load incident from the database.');
+	} finally {
+		await sql.end({ timeout: 1 });
+	}
+};

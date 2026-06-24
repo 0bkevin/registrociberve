@@ -1,0 +1,275 @@
+<script lang="ts">
+	/**
+	 * The app shell's top bar: one nav for every non-admin surface (DESIGN.md — a
+	 * single shell, no page invents its own chrome). A dual-tone bar that floats
+	 * over the wine hero on the landing and reads on the neutral body everywhere
+	 * else. It auto-hides on a downward scroll and slides back the instant the user
+	 * scrolls up, solidifies once past the fold, and marks the active section with a
+	 * quiet pill. The search reads as a field but opens the global command palette
+	 * (CommandSearch); the ⌘K / Ctrl+K / "/" shortcuts are bound there. Token-only
+	 * and bilingual.
+	 *
+	 * `overHero` is the landing's mode: position fixed, floating over the wine with
+	 * hero-tone text until scrolled. Off (the default), the bar is sticky and reads
+	 * in solid tones from the first pixel, since inner pages have no hero behind it.
+	 */
+	import { getContext } from 'svelte';
+	import { fade, fly } from 'svelte/transition';
+	import { expoOut } from 'svelte/easing';
+	import { navigating, page } from '$app/state';
+	import { afterNavigate } from '$app/navigation';
+	import { Menu, Search, X } from '@lucide/svelte';
+
+	import Brandmark from './Brandmark.svelte';
+	import { UI_CONTEXT, type UIState } from '$lib/ui';
+	import { copy } from '$lib/i18n';
+	import { openSearch } from '$lib/search.svelte';
+
+	let { overHero = false }: { overHero?: boolean } = $props();
+
+	const ui = getContext<UIState>(UI_CONTEXT);
+	const t = $derived(copy(ui.lang));
+
+	const links = $derived([
+		{ href: '/incidents', label: t.nav.directory },
+		{ href: '/statistics', label: t.nav.statistics },
+		{ href: '/attackers', label: t.nav.actors },
+		{ href: '/victims', label: t.nav.targets },
+		{ href: '/about', label: t.nav.about }
+	]);
+
+	// `/incidents` should stay lit on `/incidents/<slug>`, hence the prefix match.
+	const isActive = (href: string) =>
+		page.url.pathname === href || page.url.pathname.startsWith(href + '/');
+	const isPending = (href: string) =>
+		navigating.to?.url.pathname === href || navigating.to?.url.pathname.startsWith(href + '/');
+
+	let scrolled = $state(false);
+	let hidden = $state(false);
+	let menuOpen = $state(false);
+	let isMac = $state(true);
+
+	const shortcut = $derived(isMac ? '⌘K' : 'Ctrl K');
+	// Hero tones only apply while floating untouched over the wine; once scrolled,
+	// or on any page without a hero, the bar reads in solid neutral tones.
+	const solid = $derived(scrolled || !overHero);
+
+	function openPalette() {
+		menuOpen = false;
+		openSearch();
+	}
+
+	// The bar floats transparent, then solidifies once scrolled past the fold. It
+	// auto-hides on a downward scroll and slides back the instant the user scrolls
+	// up, so it never sits over the record while reading but is always one flick
+	// away. Always shown near the top and while the mobile sheet is open.
+	$effect(() => {
+		isMac = /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent);
+		let lastY = window.scrollY;
+		let ticking = false;
+		const update = () => {
+			const y = window.scrollY;
+			scrolled = y > 8;
+			const delta = y - lastY;
+			if (menuOpen || y < 80) hidden = false;
+			else if (delta > 6) hidden = true;
+			else if (delta < -6) hidden = false;
+			lastY = y;
+			ticking = false;
+		};
+		const onScroll = () => {
+			if (!ticking) {
+				ticking = true;
+				requestAnimationFrame(update);
+			}
+		};
+		update();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		return () => window.removeEventListener('scroll', onScroll);
+	});
+
+	// The sheet is a transient overlay: close it the moment navigation lands.
+	afterNavigate(() => (menuOpen = false));
+</script>
+
+<svelte:window onkeydown={(e) => e.key === 'Escape' && (menuOpen = false)} />
+
+<header
+	class={[
+		overHero ? 'fixed' : 'sticky',
+		'inset-x-0 top-0 z-50 transition-[translate,background-color,border-color,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none',
+		hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0',
+		scrolled
+			? 'border-b border-border bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/72'
+			: 'border-b border-transparent'
+	]}
+>
+	<div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
+		<a
+			href="/"
+			class={[
+				'group inline-flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+				solid
+					? 'text-foreground focus-visible:ring-ring focus-visible:ring-offset-background'
+					: 'text-hero-foreground focus-visible:ring-hero-foreground focus-visible:ring-offset-[var(--hero)]'
+			]}
+			aria-label="RegistroCiberVE"
+		>
+			<Brandmark class="size-6 {solid ? 'text-brand' : 'text-hero-foreground'}" />
+			<span class="text-[15px] font-bold tracking-tight">
+				Ciberregistro<span class={solid ? 'text-brand' : ''} style={solid ? '' : 'color: var(--hero-accent)'}
+					>VE</span
+				>
+			</span>
+		</a>
+
+		<nav class="hidden items-center gap-1 md:flex" aria-label={t.nav.menu}>
+			{#each links as l (l.href)}
+				{@const active = isActive(l.href)}
+				{@const pending = isPending(l.href)}
+				<a
+					href={l.href}
+					aria-current={active ? 'page' : undefined}
+					aria-busy={pending ? 'true' : undefined}
+					class={[
+						'rounded-md px-3 py-2 text-[13px] tracking-tight transition-colors outline-none focus-visible:ring-2',
+						solid
+							? active || pending
+								? 'font-bold text-foreground focus-visible:ring-ring'
+								: 'font-semibold text-muted-foreground hover:text-foreground focus-visible:ring-ring'
+							: active || pending
+								? 'font-bold text-hero-foreground focus-visible:ring-hero-foreground'
+								: 'font-semibold text-hero-muted hover:text-hero-foreground focus-visible:ring-hero-foreground'
+					]}
+				>
+					{l.label}
+				</a>
+			{/each}
+		</nav>
+
+		<div class="flex items-center gap-1.5">
+			<!-- Search trigger: reads as a field, opens the command palette -->
+			<button
+				type="button"
+				onclick={openSearch}
+				aria-label={t.search.open}
+				class={[
+					'hidden h-9 items-center gap-2 rounded-md border pr-1.5 pl-2.5 text-left transition-colors outline-none focus-visible:ring-2 sm:flex',
+					solid
+						? 'border-border bg-muted/40 text-muted-foreground hover:bg-muted/70 focus-visible:ring-ring'
+						: 'border-hero-line bg-hero-panel text-hero-muted hover:border-hero-foreground/40 focus-visible:ring-hero-foreground'
+				]}
+			>
+				<Search class="size-4 shrink-0" />
+				<span class="hidden text-[13px] lg:inline">{t.search.placeholder}</span>
+				<kbd
+					class={[
+						'shrink-0 rounded border px-1.5 py-0.5 font-sans text-[11px] font-medium tracking-tight',
+						solid ? 'border-border bg-background/60' : 'border-hero-line bg-hero/30'
+					]}
+				>
+					{shortcut}
+				</kbd>
+			</button>
+
+			<button
+				type="button"
+				onclick={openSearch}
+				aria-label={t.search.open}
+				class={[
+					'inline-flex size-9 items-center justify-center rounded-md transition-colors outline-none focus-visible:ring-2 sm:hidden',
+					solid
+						? 'text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring'
+						: 'text-hero-foreground hover:bg-hero-panel focus-visible:ring-hero-foreground'
+				]}
+			>
+				<Search class="size-5" />
+			</button>
+
+			<button
+				type="button"
+				onclick={() => (menuOpen = !menuOpen)}
+				aria-label={t.nav.menu}
+				aria-expanded={menuOpen}
+				class={[
+					'inline-flex size-9 items-center justify-center rounded-md transition-colors outline-none focus-visible:ring-2 md:hidden',
+					solid
+						? 'text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring'
+						: 'text-hero-foreground hover:bg-hero-panel focus-visible:ring-hero-foreground'
+				]}
+			>
+				{#if menuOpen}<X class="size-5" />{:else}<Menu class="size-5" />{/if}
+			</button>
+		</div>
+	</div>
+</header>
+
+<!-- Mobile sheet -->
+{#if menuOpen}
+	<div
+		class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs md:hidden"
+		onclick={() => (menuOpen = false)}
+		onkeydown={(e) => e.key === 'Escape' && (menuOpen = false)}
+		role="button"
+		tabindex="0"
+		aria-label="Close menu"
+		transition:fade={{ duration: 180 }}
+	></div>
+	<div
+		class="fixed top-0 right-0 z-50 flex h-screen w-80 max-w-[85vw] flex-col border-l border-border bg-background p-6 shadow-2xl md:hidden"
+		transition:fly={{ x: 320, duration: 280, easing: expoOut }}
+	>
+		<div class="mb-8 flex items-center justify-between">
+			<a href="/" class="group inline-flex items-center gap-2.5" onclick={() => (menuOpen = false)}>
+				<Brandmark class="size-5 text-brand" />
+				<span class="text-[15px] font-bold tracking-tight">
+					Ciberregistro<span class="text-brand">VE</span>
+				</span>
+			</a>
+			<button
+				type="button"
+				onclick={() => (menuOpen = false)}
+				class="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+				aria-label="Close menu"
+			>
+				<X class="size-5" />
+			</button>
+		</div>
+
+		<!-- Mobile search trigger -->
+		<button
+			type="button"
+			onclick={openPalette}
+			class="mb-6 flex w-full items-center gap-2.5 rounded-md border border-border bg-muted/40 px-3 py-2.5 text-left text-muted-foreground transition-colors hover:bg-muted/70"
+		>
+			<Search class="size-4 shrink-0" />
+			<span class="flex-1 truncate text-[13px]">{t.search.trigger}</span>
+			<kbd class="shrink-0 rounded border border-border bg-background/60 px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted-foreground">
+				{shortcut}
+			</kbd>
+		</button>
+
+		<nav class="flex flex-col" aria-label={t.nav.menu}>
+			{#each links as l (l.href)}
+				{@const pending = isPending(l.href)}
+				<a
+					href={l.href}
+					aria-current={isActive(l.href) ? 'page' : undefined}
+					aria-busy={pending ? 'true' : undefined}
+					onclick={() => (menuOpen = false)}
+					class={[
+						'flex items-center justify-between border-b border-border/50 py-3.5 text-sm transition-colors',
+						isActive(l.href) || pending
+							? 'font-bold text-foreground'
+							: 'font-semibold text-muted-foreground hover:text-foreground'
+					]}
+				>
+					{l.label}
+					{#if isActive(l.href) || pending}
+						<span class="h-4 w-0.5 rounded-full bg-brand"></span>
+					{/if}
+				</a>
+			{/each}
+		</nav>
+	</div>
+{/if}

@@ -1,0 +1,958 @@
+import type { Lang } from '$lib/ui';
+
+/**
+ * Landing + shared-shell copy, bilingual (Spanish / English).
+ * Scope note: only the landing and the app-shell chrome are translated for now;
+ * the rest of the app stays English until a dedicated i18n pass.
+ * Incident titles are NOT translated here: they are Spanish source data.
+ */
+
+type Dict = {
+	nav: {
+		directory: string;
+		statistics: string;
+		actors: string;
+		targets: string;
+		about: string;
+		menu: string;
+		toggleTheme: string;
+		toggleLang: string;
+		langName: string;
+		otherLangName: string;
+		searchPlaceholder: string;
+		noResults: string;
+		searching: string;
+	};
+	search: {
+		trigger: string;
+		open: string;
+		placeholder: string;
+		groupIncidents: string;
+		groupActors: string;
+		groupObjectives: string;
+		searching: string;
+		prompt: string;
+		promptHint: string;
+		noResults: (q: string) => string;
+		noResultsHint: string;
+		linkedCount: (n: number) => string;
+		viewAll: string;
+		hintNavigate: string;
+		hintOpen: string;
+		hintClose: string;
+	};
+	hero: {
+		registry: string;
+		updated: string;
+		statement: string;
+		headline: string;
+		lede: string;
+		ctaPrimary: string;
+		ctaSecondary: string;
+		descend: string;
+		coverage: string;
+		mostActive: string;
+		mostTargeted: string;
+	};
+	stats: {
+		incidents: string;
+		organizations: string;
+		actors: string;
+		sources: string;
+	};
+	record: {
+		heading: string;
+		lede: string;
+		peak: (year: number, count: string) => string;
+		peakMonth: (month: string, count: string) => string;
+		seriesAria: (span: string, count: string, year: number) => string;
+	};
+	archive: {
+		edition: string;
+		stateOfRecord: string;
+		documented: string;
+		methodTitle: string;
+		methodBody: string;
+		cite: string;
+	};
+	overview: {
+		eyebrow: string;
+		heading: string;
+		lede: string;
+		byIncidents: string;
+		share: (pct: string) => string;
+	};
+	targets: {
+		heading: string;
+		sectorsTitle: string;
+		typesTitle: string;
+		orgsTitle: string;
+	};
+	actors: {
+		heading: string;
+		lede: string;
+		typesTitle: string;
+		viewAll: string;
+	};
+	cards: {
+		actors: string;
+		orgTypes: string;
+	};
+	evidence: {
+		heading: string;
+		statement: (verified: string, total: string, sources: string) => string;
+	};
+	recent: {
+		heading: string;
+		lede: string;
+		lead: string;
+		latestEntry: string;
+		viewEntry: string;
+		viewAll: string;
+		target: string;
+		actor: string;
+		date: string;
+		entry: string;
+		sources: string;
+		unknownTarget: string;
+		unknownActor: string;
+		undated: string;
+		empty: string;
+		sourceCount: (count: number) => string;
+	};
+	cta: {
+		heading: string;
+		body: string;
+		browse: string;
+		statistics: string;
+	};
+	directory: {
+		metaTitle: string;
+		metaDescription: string;
+		eyebrow: string;
+		title: string;
+		lede: string;
+		searchPlaceholder: string;
+		addFilter: string;
+		filterValueSearch: string;
+		anyOption: string;
+		selectedCount: (n: number) => string;
+		statIncidents: string;
+		statActors: string;
+		statTypes: string;
+		statSectors: string;
+		statYears: string;
+		cols: { incident: string; targetActor: string; date: string; sources: string; actions: string };
+		open: string;
+		sort: string;
+		show: string;
+		showAll: string;
+		pageInfo: (current: number, total: number) => string;
+		prevPage: string;
+		nextPage: string;
+		clearAll: string;
+		resultCount: (shown: number, total: number) => string;
+		facets: {
+			type: string;
+			sector: string;
+			org: string;
+			actor: string;
+			year: string;
+			sources: string;
+		};
+		withSources: string;
+		sortOptions: {
+			date_desc: string;
+			date_asc: string;
+			title_asc: string;
+			victim_asc: string;
+			evidence_desc: string;
+		};
+		emptyTitle: string;
+		emptyBody: string;
+		clearFilters: string;
+		loadMore: string;
+		loadingMore: string;
+		endOfResults: string;
+		loadError: string;
+		retry: string;
+	};
+	entity: {
+		actorsMetaTitle: string;
+		actorsMetaDescription: string;
+		victimsMetaTitle: string;
+		victimsMetaDescription: string;
+		actorsCount: (n: number) => string;
+		victimsCount: (n: number) => string;
+		searchActors: string;
+		searchVictims: string;
+		actorTypeFacet: string;
+		sectorFacet: string;
+		sortMost: string;
+		sortLatest: string;
+		sortName: string;
+		incidents: (n: number) => string;
+		untyped: string;
+		noSector: string;
+		emptyActors: string;
+		emptyVictims: string;
+		emptyBody: string;
+	};
+	about: {
+		metaTitle: string;
+		metaDescription: string;
+		eyebrow: string;
+		heading: string;
+		lede: string;
+		definitionTitle: string;
+		definitionBody: string;
+		definitionNote: string;
+		ladderTitle: string;
+		ladderLede: string;
+		recordBadge: string;
+		event: { term: string; body: string };
+		incident: { term: string; body: string };
+		attack: { term: string; body: string };
+		coversTitle: string;
+		coversLede: string;
+		coversNote: string;
+		whyTitle: string;
+		whyBody: string;
+		referencesTitle: string;
+		referencesLede: string;
+		retrievedPrefix: string;
+		retrievedFrom: string;
+	};
+	footer: {
+		tagline: string;
+		disclaimer: string;
+		rights: string;
+		appearance: string;
+		language: string;
+		light: string;
+		dark: string;
+		madeBy: string;
+	};
+};
+
+const es: Dict = {
+	nav: {
+		directory: 'Directorio',
+		statistics: 'Estadísticas',
+		actors: 'Actores',
+		targets: 'Objetivos',
+		about: 'Acerca de',
+		menu: 'Menú',
+		toggleTheme: 'Cambiar tema',
+		toggleLang: 'Cambiar idioma',
+		langName: 'ES',
+		otherLangName: 'English',
+		searchPlaceholder: 'Buscar...',
+		noResults: 'No se encontraron incidentes',
+		searching: 'Buscando...'
+	},
+	search: {
+		trigger: 'Buscar en el registro',
+		open: 'Abrir búsqueda',
+		placeholder: 'Buscar incidentes...',
+		groupIncidents: 'Incidentes',
+		groupActors: 'Actores',
+		groupObjectives: 'Objetivos',
+		searching: 'Buscando…',
+		prompt: 'Busca en todo el registro',
+		promptHint: 'Incidentes, actores de amenaza y organizaciones afectadas.',
+		noResults: (q) => `Sin resultados para «${q}»`,
+		noResultsHint: 'Revisa la ortografía o prueba con otro término.',
+		linkedCount: (n) => `${n} ${n === 1 ? 'incidente' : 'incidentes'}`,
+		viewAll: 'Ver todos los incidentes',
+		hintNavigate: 'navegar',
+		hintOpen: 'abrir',
+		hintClose: 'cerrar'
+	},
+	hero: {
+		registry: 'Registro de ciberincidentes · Venezuela',
+		updated: 'Actualizado',
+		statement: 'Los ciberataques en Venezuela, en cifras.',
+		headline: 'Registro de incidentes de ciberseguridad en Venezuela',
+		lede: 'Quién ataca, a quién y cuándo: un registro abierto de actores, objetivos y fechas.',
+		ctaPrimary: 'Explorar el registro',
+		ctaSecondary: 'Buscar una organización',
+		descend: 'Desciende por el registro',
+		coverage: 'Cobertura',
+		mostActive: 'Actor más activo',
+		mostTargeted: 'Más atacada'
+	},
+	stats: {
+		incidents: 'Incidentes',
+		organizations: 'Organizaciones',
+		actors: 'Actores de amenaza',
+		sources: 'Fuentes'
+	},
+	record: {
+		heading: 'Actividad mensual',
+		lede: 'Incidentes documentados mes a mes.',
+		peak: (year, count) => `El pico llegó en ${year}: ${count} incidentes en un solo año.`,
+		peakMonth: (month, count) => `Mes más activo: ${month}, ${count} incidentes.`,
+		seriesAria: (span, count, year) => `Incidentes por mes, ${span}. Máximo de ${count} en ${year}.`
+	},
+	archive: {
+		edition: 'Registro vivo',
+		stateOfRecord: 'El estado del registro',
+		documented: 'documentados de fuentes públicas',
+		methodTitle: 'Cómo se compila',
+		methodBody:
+			'Cada entrada se recopila de fuentes públicas y se marca según su estado de verificación: verificada, parcial o sin verificar. Nada consta sin evidencia.',
+		cite: 'Un registro abierto: cada entrada cita sus fuentes y puede consultarse y citarse.'
+	},
+	overview: {
+		eyebrow: 'El registro, en datos',
+		heading: 'Distribución de los incidentes',
+		lede: 'Por tipo de ataque, sector y organización afectada.',
+		byIncidents: 'por número de incidentes',
+		share: (pct) => `${pct} del registro`
+	},
+	targets: {
+		heading: 'Sobre quién recae',
+		sectorsTitle: 'Sectores afectados',
+		typesTitle: 'Tipos de incidente',
+		orgsTitle: 'Organizaciones más atacadas'
+	},
+	actors: {
+		heading: 'Principales actores',
+		lede: 'Quiénes acumulan más incidentes en el registro.',
+		typesTitle: 'Tipos de actor',
+		viewAll: 'Ver todos los actores'
+	},
+	cards: {
+		actors: 'Actores más activos',
+		orgTypes: 'Tipo de organización afectada'
+	},
+	evidence: {
+		heading: 'Verificación y evidencia',
+		statement: (verified, total, sources) =>
+			`${verified} de ${total} incidentes verificados de forma independiente, citando ${sources} fuentes públicas.`
+	},
+	recent: {
+		heading: 'Incidentes recientes',
+		lede: 'Los últimos casos documentados en el registro.',
+		lead: 'Más reciente',
+		latestEntry: 'Última entrada',
+		viewEntry: 'Ver la entrada',
+		viewAll: 'Ver el registro completo',
+		target: 'Objetivo',
+		actor: 'Actor',
+		date: 'Fecha',
+		entry: 'Entrada',
+		sources: 'Fuentes',
+		unknownTarget: 'Objetivo desconocido',
+		unknownActor: 'Actor desconocido',
+		undated: 'Sin fecha',
+		empty: 'Aún no hay entradas en el registro.',
+		sourceCount: (count) => (count === 1 ? '1 fuente' : `${count} fuentes`)
+	},
+	cta: {
+		heading: 'Consulta el registro completo',
+		body: 'Busca por organización, sector o actor. Cada incidente cita sus fuentes.',
+		browse: 'Explorar incidentes',
+		statistics: 'Ver estadísticas'
+	},
+	directory: {
+		metaTitle: 'Directorio',
+		metaDescription:
+			'Directorio estructurado de incidentes de ciberseguridad que afectan a Venezuela. Filtra por tipo, sector, organización, actor y año.',
+		eyebrow: 'El registro completo',
+		title: 'Directorio',
+		lede: 'Cada incidente documentado, con sus objetivos, actores y fuentes. Filtra y ordena para llegar a lo que buscas.',
+		searchPlaceholder: 'Buscar por título, organización, sector o actor',
+		addFilter: 'Filtrar',
+		filterValueSearch: 'Buscar…',
+		anyOption: 'Cualquiera',
+		selectedCount: (n) => `${n} seleccionados`,
+		statIncidents: 'Incidentes',
+		statActors: 'Actores',
+		statTypes: 'Tipos',
+		statSectors: 'Sectores',
+		statYears: 'Años',
+		cols: {
+			incident: 'Incidente',
+			targetActor: 'Objetivo / Actor',
+			date: 'Fecha',
+			sources: 'Fuentes',
+			actions: 'Acciones'
+		},
+		open: 'Abrir',
+		sort: 'Ordenar',
+		show: 'Mostrar',
+		showAll: 'Todos',
+		pageInfo: (current, total) => `Página ${current} de ${total}`,
+		prevPage: 'Página anterior',
+		nextPage: 'Página siguiente',
+		clearAll: 'Limpiar todo',
+		resultCount: (shown, total) =>
+			shown === total
+				? `${total} ${total === 1 ? 'incidente' : 'incidentes'}`
+				: `${shown} de ${total}`,
+		facets: {
+			type: 'Tipo',
+			sector: 'Sector',
+			org: 'Tipo de organización',
+			actor: 'Actor',
+			year: 'Año',
+			sources: 'Con fuentes'
+		},
+		withSources: 'Solo con fuentes',
+		sortOptions: {
+			date_desc: 'Más recientes',
+			date_asc: 'Más antiguos',
+			title_asc: 'Título A–Z',
+			victim_asc: 'Objetivo A–Z',
+			evidence_desc: 'Más fuentes'
+		},
+		emptyTitle: 'Ningún incidente coincide',
+		emptyBody: 'Prueba a ampliar la búsqueda o quitar algún filtro.',
+		clearFilters: 'Limpiar filtros',
+		loadMore: 'Cargar más incidentes',
+		loadingMore: 'Cargando…',
+		endOfResults: 'Fin del registro',
+		loadError: 'No se pudieron cargar más incidentes.',
+		retry: 'Reintentar'
+	},
+	entity: {
+		actorsMetaTitle: 'Actores',
+		actorsMetaDescription:
+			'Directorio de actores de amenaza vinculados a incidentes de ciberseguridad en Venezuela.',
+		victimsMetaTitle: 'Objetivos',
+		victimsMetaDescription:
+			'Directorio de organizaciones afectadas por incidentes de ciberseguridad en Venezuela.',
+		actorsCount: (n) => `${n} ${n === 1 ? 'actor' : 'actores'}`,
+		victimsCount: (n) => `${n} ${n === 1 ? 'objetivo' : 'objetivos'}`,
+		searchActors: 'Buscar por nombre, alias, familia o vector',
+		searchVictims: 'Buscar por nombre, dominio o sector',
+		actorTypeFacet: 'Tipo de actor',
+		sectorFacet: 'Sector',
+		sortMost: 'Más incidentes',
+		sortLatest: 'Actividad reciente',
+		sortName: 'Nombre A–Z',
+		incidents: (n) => `${n} ${n === 1 ? 'incidente' : 'incidentes'}`,
+		untyped: 'Sin tipo',
+		noSector: 'Sin sector',
+		emptyActors: 'Ningún actor coincide',
+		emptyVictims: 'Ninguna organización coincide',
+		emptyBody: 'Prueba a ampliar la búsqueda o quitar el filtro.'
+	},
+	about: {
+		metaTitle: 'Acerca de',
+		metaDescription:
+			'Qué consideramos un incidente de ciberseguridad en RegistroCiberVE, cómo se define y la bibliografía de referencia.',
+		eyebrow: 'Acerca del registro',
+		heading: 'Qué consideramos un incidente',
+		lede: 'RegistroCiberVE documenta incidentes de ciberseguridad que afectan a Venezuela. Aquí explicamos qué entra bajo ese término, por qué lo elegimos y en qué fuentes nos apoyamos.',
+		definitionTitle: 'La definición',
+		definitionBody:
+			'Llamamos incidente de ciberseguridad a todo suceso que compromete —de forma real o potencial— la confidencialidad, la integridad o la disponibilidad de un sistema de información o de los datos que almacena, procesa o transmite, o que vulnera las políticas de seguridad. Es el término técnico de referencia y deja constancia del hecho sin presumir su causa.',
+		definitionNote:
+			'Clave: «incidente» nombra el suceso, no a la víctima. Por eso abarca por igual a una empresa, a un organismo del Estado o a la cuenta personal de alguien; el registro no se limita a las organizaciones.',
+		ladderTitle: 'Un incidente no es lo mismo que un ataque',
+		ladderLede:
+			'Los marcos de referencia (NIST) ordenan estos términos como conjuntos anidados: evento ⊃ incidente ⊃ ciberataque.',
+		recordBadge: 'Lo que registramos',
+		event: {
+			term: 'Evento',
+			body: 'Cualquier suceso observable en un sistema. Es el conjunto más amplio e incluye cambios sin relevancia de seguridad. Demasiado vago para un registro.'
+		},
+		incident: {
+			term: 'Incidente',
+			body: 'Un evento que compromete o amenaza la seguridad. Es lo que documentamos: neutral respecto a la intención y al tipo de víctima.'
+		},
+		attack: {
+			term: 'Ciberataque',
+			body: 'Una acción intencional y maliciosa. Es un subconjunto del incidente: afirma intención y autoría, algo que muchas filtraciones o exposiciones no permiten sostener.'
+		},
+		coversTitle: 'Qué entra en el registro',
+		coversLede:
+			'Bajo «incidente» caben todos estos tipos, sin importar si la víctima es una organización o una persona:',
+		coversNote:
+			'Una base de datos volcada en un foro, un sitio caído por denegación de servicio, datos secuestrados por ransomware o el robo de una cuenta personal son, todos, incidentes.',
+		whyTitle: 'Por qué «incidente» y no «ciberataque»',
+		whyBody:
+			'Buena parte de lo que registramos son filtraciones y exposiciones cuya causa no está confirmada. Llamarlas «ataque» afirmaría una acción hostil y exitosa que la evidencia muchas veces no respalda. «Incidente» es preciso, sobrio y verificable, coherente con un registro que antepone la evidencia y no alarma. Reservamos «ciberataque» para los casos con un actor atribuido y una acción hostil confirmada.',
+		referencesTitle: 'Referencias',
+		referencesLede: 'Marcos y literatura en los que se apoya esta definición (APA, 7.ª edición).',
+		retrievedPrefix: 'Recuperado el 19 de junio de 2026',
+		retrievedFrom: 'de'
+	},
+	footer: {
+		tagline: 'Incidentes de ciberseguridad en Venezuela, con evidencia verificable.',
+		disclaimer:
+			'Información recopilada de fuentes públicas. El estado de verificación se indica en cada incidente.',
+		rights: 'Todos los registros citan sus fuentes.',
+		appearance: 'Apariencia',
+		language: 'Idioma',
+		light: 'Claro',
+		dark: 'Oscuro',
+		madeBy: 'Hecho por'
+	}
+};
+
+const en: Dict = {
+	nav: {
+		directory: 'Directory',
+		statistics: 'Statistics',
+		actors: 'Threat actors',
+		targets: 'Targets',
+		about: 'About',
+		menu: 'Menu',
+		toggleTheme: 'Toggle theme',
+		toggleLang: 'Switch language',
+		langName: 'EN',
+		otherLangName: 'Español',
+		searchPlaceholder: 'Search incidents...',
+		noResults: 'No incidents found',
+		searching: 'Searching...'
+	},
+	search: {
+		trigger: 'Search the registry',
+		open: 'Open search',
+		placeholder: 'Search…',
+		groupIncidents: 'Incidents',
+		groupActors: 'Threat actors',
+		groupObjectives: 'Objectives',
+		searching: 'Searching…',
+		prompt: 'Search the whole record',
+		promptHint: 'Incidents, threat actors, and affected organizations.',
+		noResults: (q) => `No results for “${q}”`,
+		noResultsHint: 'Check the spelling or try another term.',
+		linkedCount: (n) => `${n} ${n === 1 ? 'incident' : 'incidents'}`,
+		viewAll: 'View all incidents',
+		hintNavigate: 'navigate',
+		hintOpen: 'open',
+		hintClose: 'close'
+	},
+	hero: {
+		registry: 'Cyber-incident registry · Venezuela',
+		updated: 'Updated',
+		statement: 'Venezuela’s cyberattacks, by the numbers.',
+		headline: 'A public record of cybersecurity incidents in Venezuela',
+		lede: 'Who attacks, whom, and when: an open record of actors, targets, and dates.',
+		ctaPrimary: 'Explore the registry',
+		ctaSecondary: 'Find an organization',
+		descend: 'Descend through the record',
+		coverage: 'Coverage',
+		mostActive: 'Most active actor',
+		mostTargeted: 'Most-targeted'
+	},
+	stats: {
+		incidents: 'Incidents',
+		organizations: 'Organizations',
+		actors: 'Threat actors',
+		sources: 'Sources'
+	},
+	record: {
+		heading: 'Monthly activity',
+		lede: 'Incidents documented month by month.',
+		peak: (year, count) => `The peak came in ${year}: ${count} incidents in a single year.`,
+		peakMonth: (month, count) => `Busiest month: ${month}, ${count} incidents.`,
+		seriesAria: (span, count, year) => `Incidents per month, ${span}. Peak of ${count} in ${year}.`
+	},
+	archive: {
+		edition: 'Living record',
+		stateOfRecord: 'The state of the record',
+		documented: 'documented from public sources',
+		methodTitle: 'How it is compiled',
+		methodBody:
+			'Every entry is compiled from public sources and marked by its verification state: verified, partial, or unverified. Nothing is recorded without evidence.',
+		cite: 'An open record: every entry cites its sources, and can be consulted and cited.'
+	},
+	overview: {
+		eyebrow: 'The registry, in data',
+		heading: 'Incident breakdown',
+		lede: 'By attack type, sector, and affected organization.',
+		byIncidents: 'by incident count',
+		share: (pct) => `${pct} of the record`
+	},
+	targets: {
+		heading: 'Who bears it',
+		sectorsTitle: 'Affected sectors',
+		typesTitle: 'Incident types',
+		orgsTitle: 'Most-targeted organizations'
+	},
+	actors: {
+		heading: 'Leading actors',
+		lede: 'Who accounts for the most documented incidents.',
+		typesTitle: 'Actor types',
+		viewAll: 'View all actors'
+	},
+	cards: {
+		actors: 'Most active threat actors',
+		orgTypes: 'Targeted organization types'
+	},
+	evidence: {
+		heading: 'Verification and evidence',
+		statement: (verified, total, sources) =>
+			`${verified} of ${total} incidents independently verified, citing ${sources} public sources.`
+	},
+	recent: {
+		heading: 'Recent incidents',
+		lede: 'The latest cases documented on the record.',
+		lead: 'Most recent',
+		latestEntry: 'Latest entry',
+		viewEntry: 'View entry',
+		viewAll: 'View the full registry',
+		target: 'Target',
+		actor: 'Actor',
+		date: 'Date',
+		entry: 'Entry',
+		sources: 'Sources',
+		unknownTarget: 'Unknown target',
+		unknownActor: 'Unknown actor',
+		undated: 'Undated',
+		empty: 'No entries on the record yet.',
+		sourceCount: (count) => (count === 1 ? '1 source' : `${count} sources`)
+	},
+	cta: {
+		heading: 'Consult the full registry',
+		body: 'Search by organization, sector, or actor. Every incident cites its sources.',
+		browse: 'Browse incidents',
+		statistics: 'View statistics'
+	},
+	directory: {
+		metaTitle: 'Directory',
+		metaDescription:
+			'A structured directory of cybersecurity incidents affecting Venezuela. Filter by type, sector, organization, actor, and year.',
+		eyebrow: 'The full record',
+		title: 'Directory',
+		lede: 'Every documented incident, with its targets, actors, and sources. Filter and sort to reach exactly what you need.',
+		searchPlaceholder: 'Search by title, organization, sector, or actor',
+		addFilter: 'Filter',
+		filterValueSearch: 'Search…',
+		anyOption: 'Any',
+		selectedCount: (n) => `${n} selected`,
+		statIncidents: 'Incidents',
+		statActors: 'Actors',
+		statTypes: 'Types',
+		statSectors: 'Sectors',
+		statYears: 'Years',
+		cols: {
+			incident: 'Incident',
+			targetActor: 'Target / Actor',
+			date: 'Date',
+			sources: 'Sources',
+			actions: 'Actions'
+		},
+		open: 'Open',
+		sort: 'Sort',
+		show: 'Show',
+		showAll: 'All',
+		pageInfo: (current, total) => `Page ${current} of ${total}`,
+		prevPage: 'Previous page',
+		nextPage: 'Next page',
+		clearAll: 'Clear all',
+		resultCount: (shown, total) =>
+			shown === total
+				? `${total} ${total === 1 ? 'incident' : 'incidents'}`
+				: `${shown} of ${total}`,
+		facets: {
+			type: 'Type',
+			sector: 'Sector',
+			org: 'Organization type',
+			actor: 'Actor',
+			year: 'Year',
+			sources: 'With sources'
+		},
+		withSources: 'With sources only',
+		sortOptions: {
+			date_desc: 'Newest',
+			date_asc: 'Oldest',
+			title_asc: 'Title A–Z',
+			victim_asc: 'Target A–Z',
+			evidence_desc: 'Most sources'
+		},
+		emptyTitle: 'No incidents match',
+		emptyBody: 'Try widening your search or removing a filter.',
+		clearFilters: 'Clear filters',
+		loadMore: 'Load more incidents',
+		loadingMore: 'Loading…',
+		endOfResults: 'End of the record',
+		loadError: 'Unable to load more incidents.',
+		retry: 'Try again'
+	},
+	entity: {
+		actorsMetaTitle: 'Threat actors',
+		actorsMetaDescription:
+			'Directory of threat actors linked to cybersecurity incidents in Venezuela.',
+		victimsMetaTitle: 'Targets',
+		victimsMetaDescription:
+			'Directory of organizations affected by cybersecurity incidents in Venezuela.',
+		actorsCount: (n) => `${n} ${n === 1 ? 'actor' : 'actors'}`,
+		victimsCount: (n) => `${n} ${n === 1 ? 'target' : 'targets'}`,
+		searchActors: 'Search by name, alias, family, or vector',
+		searchVictims: 'Search by name, domain, or sector',
+		actorTypeFacet: 'Actor type',
+		sectorFacet: 'Sector',
+		sortMost: 'Most incidents',
+		sortLatest: 'Latest activity',
+		sortName: 'Name A–Z',
+		incidents: (n) => `${n} ${n === 1 ? 'incident' : 'incidents'}`,
+		untyped: 'Untyped',
+		noSector: 'No sector',
+		emptyActors: 'No actors match',
+		emptyVictims: 'No targets match',
+		emptyBody: 'Try widening your search or clearing the filter.'
+	},
+	about: {
+		metaTitle: 'About',
+		metaDescription:
+			'What we consider a cybersecurity incident at RegistroCiberVE, how it is defined, and the reference bibliography.',
+		eyebrow: 'About the registry',
+		heading: 'What we consider an incident',
+		lede: 'RegistroCiberVE documents cybersecurity incidents affecting Venezuela. Here is what falls under that term, why we chose it, and the sources behind it.',
+		definitionTitle: 'The definition',
+		definitionBody:
+			'We call a cybersecurity incident any occurrence that actually or potentially jeopardizes the confidentiality, integrity, or availability of an information system or the data it stores, processes, or transmits, or that violates security policies. It is the standard technical term, and it records the event without presuming its cause.',
+		definitionNote:
+			'Key point: “incident” names the event, not the victim. That is why it covers a company, a government body, or a person’s personal account alike; the registry is not limited to organizations.',
+		ladderTitle: 'An incident is not the same as an attack',
+		ladderLede:
+			'The reference frameworks (NIST) order these terms as nested sets: event ⊃ incident ⊃ cyberattack.',
+		recordBadge: 'What we record',
+		event: {
+			term: 'Event',
+			body: 'Any observable occurrence in a system. The broadest set, including changes with no security relevance. Too vague for a registry.'
+		},
+		incident: {
+			term: 'Incident',
+			body: 'An event that jeopardizes or threatens security. This is what we document: neutral as to intent and to the type of victim.'
+		},
+		attack: {
+			term: 'Cyberattack',
+			body: 'An intentional, malicious action. A subset of incident: it asserts intent and authorship, which many leaks or exposures cannot support.'
+		},
+		coversTitle: 'What the registry includes',
+		coversLede:
+			'All of these types fall under “incident,” whether the victim is an organization or an individual:',
+		coversNote:
+			'A database dumped on a forum, a site knocked offline by denial of service, data held hostage by ransomware, or a hijacked personal account are all incidents.',
+		whyTitle: 'Why “incident” and not “cyberattack”',
+		whyBody:
+			'Much of what we record are leaks and exposures whose cause is unconfirmed. Calling them an “attack” would assert a hostile, successful action that the evidence often does not support. “Incident” is precise, sober, and verifiable — in keeping with a registry that puts evidence first and avoids alarm. We reserve “cyberattack” for cases with an attributed actor and a confirmed hostile action.',
+		referencesTitle: 'References',
+		referencesLede: 'Frameworks and literature this definition draws on (APA, 7th edition).',
+		retrievedPrefix: 'Retrieved June 19, 2026',
+		retrievedFrom: 'from'
+	},
+	footer: {
+		tagline: 'Cybersecurity incidents in Venezuela, with verifiable evidence.',
+		disclaimer: 'Compiled from public sources. Verification status is shown on each incident.',
+		rights: 'Every record cites its sources.',
+		appearance: 'Appearance',
+		language: 'Language',
+		light: 'Light',
+		dark: 'Dark',
+		madeBy: 'Made by'
+	}
+};
+
+const DICTS: Record<Lang, Dict> = { es, en };
+
+export function copy(lang: Lang): Dict {
+	return DICTS[lang];
+}
+
+// --- Enum label maps -------------------------------------------------------
+
+const SECTOR_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		communication_services: 'Comunicaciones',
+		consumer_discretionary: 'Consumo discrecional',
+		consumer_staples: 'Consumo básico',
+		education: 'Educación',
+		energy: 'Energía',
+		financials: 'Finanzas',
+		government: 'Gobierno',
+		health_care: 'Salud',
+		industrials: 'Industria',
+		information_technology: 'Tecnología',
+		materials: 'Materiales',
+		utilities: 'Servicios públicos',
+		other: 'Otro',
+		unknown: 'Desconocido'
+	},
+	en: {
+		communication_services: 'Communications',
+		consumer_discretionary: 'Consumer discretionary',
+		consumer_staples: 'Consumer staples',
+		education: 'Education',
+		energy: 'Energy',
+		financials: 'Financials',
+		government: 'Government',
+		health_care: 'Health care',
+		industrials: 'Industrials',
+		information_technology: 'Information technology',
+		materials: 'Materials',
+		utilities: 'Utilities',
+		other: 'Other',
+		unknown: 'Unknown'
+	}
+};
+
+const TYPE_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		ransomware: 'Ransomware',
+		data_breach: 'Filtración de datos',
+		defacement: 'Desfiguración',
+		phishing: 'Phishing',
+		ddos: 'DDoS',
+		malware: 'Malware',
+		credential_leak: 'Filtración de credenciales',
+		account_takeover: 'Robo de cuentas',
+		supply_chain: 'Cadena de suministro',
+		vulnerability_exploitation: 'Explotación de vulnerabilidad',
+		service_disruption: 'Interrupción de servicio',
+		other: 'Otro',
+		unknown: 'Desconocido'
+	},
+	en: {
+		ransomware: 'Ransomware',
+		data_breach: 'Data breach',
+		defacement: 'Defacement',
+		phishing: 'Phishing',
+		ddos: 'DDoS',
+		malware: 'Malware',
+		credential_leak: 'Credential leak',
+		account_takeover: 'Account takeover',
+		supply_chain: 'Supply chain',
+		vulnerability_exploitation: 'Vulnerability exploitation',
+		service_disruption: 'Service disruption',
+		other: 'Other',
+		unknown: 'Unknown'
+	}
+};
+
+const VERIFICATION_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		unverified: 'Sin verificar',
+		partially_verified: 'Parcialmente verificado',
+		verified: 'Verificado',
+		disputed: 'En disputa',
+		retracted: 'Retractado'
+	},
+	en: {
+		unverified: 'Unverified',
+		partially_verified: 'Partially verified',
+		verified: 'Verified',
+		disputed: 'Disputed',
+		retracted: 'Retracted'
+	}
+};
+
+const ACTOR_TYPE_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		ransomware_group: 'Grupo de ransomware',
+		hacktivist: 'Hacktivista',
+		state_actor: 'Actor estatal',
+		cybercriminal: 'Cibercriminal',
+		insider: 'Interno',
+		other: 'Otro',
+		unknown: 'Desconocido'
+	},
+	en: {
+		ransomware_group: 'Ransomware group',
+		hacktivist: 'Hacktivist',
+		state_actor: 'State actor',
+		cybercriminal: 'Cybercriminal',
+		insider: 'Insider',
+		other: 'Other',
+		unknown: 'Unknown'
+	}
+};
+
+const ORG_TYPE_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		government: 'Gobierno',
+		non_profit: 'Sin fines de lucro',
+		private: 'Privada',
+		public: 'Pública',
+		state_owned: 'Estatal',
+		unknown: 'Desconocido'
+	},
+	en: {
+		government: 'Government',
+		non_profit: 'Non-profit',
+		private: 'Private',
+		public: 'Public',
+		state_owned: 'State-owned',
+		unknown: 'Unknown'
+	}
+};
+
+const humanize = (value: string) => value.replaceAll('_', ' ');
+
+const lookup = (
+	maps: Record<Lang, Record<string, string>>,
+	lang: Lang,
+	value: string | null | undefined
+) => {
+	if (!value) return maps[lang].unknown ?? humanize('unknown');
+	return maps[lang][value] ?? humanize(value);
+};
+
+export const sectorLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(SECTOR_LABELS, lang, value);
+export const typeLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(TYPE_LABELS, lang, value);
+export const verificationLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(VERIFICATION_LABELS, lang, value);
+export const actorTypeLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(ACTOR_TYPE_LABELS, lang, value);
+export const orgTypeLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(ORG_TYPE_LABELS, lang, value);
+
+// --- Date formatting -------------------------------------------------------
+
+const DATE_FORMATTERS: Record<Lang, Intl.DateTimeFormat> = {
+	es: new Intl.DateTimeFormat('es-VE', { day: 'numeric', month: 'short', year: 'numeric' }),
+	en: new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+};
+
+const MONTH_FORMATTERS: Record<Lang, Intl.DateTimeFormat> = {
+	es: new Intl.DateTimeFormat('es-VE', { month: 'short', year: 'numeric' }),
+	en: new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' })
+};
+
+const RELATIVE_FORMATTERS: Record<Lang, Intl.RelativeTimeFormat> = {
+	es: new Intl.RelativeTimeFormat('es', { numeric: 'auto' }),
+	en: new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
+};
+
+/** Format a 'YYYY-MM-DD' date string without timezone drift. Returns null for empty input. */
+export function formatDate(value: string | null | undefined, lang: Lang): string | null {
+	if (!value) return null;
+	const [y, m, d] = value.slice(0, 10).split('-').map(Number);
+	if (!y || !m || !d) return null;
+	return DATE_FORMATTERS[lang].format(new Date(y, m - 1, d));
+}
+
+/** Short month + year label for the timeline, e.g. "Oct 2025". */
+export function monthLabel(year: number, month: number, lang: Lang): string {
+	return MONTH_FORMATTERS[lang].format(new Date(year, month - 1, 1));
+}
+
+/**
+ * Human relative time ("2 days ago" / "hace 2 días") for the live-edge marker.
+ * Computed against the local calendar day, so it never drifts by timezone.
+ */
+export function relativeTime(value: string | null | undefined, lang: Lang): string | null {
+	if (!value) return null;
+	const [y, m, d] = value.slice(0, 10).split('-').map(Number);
+	if (!y || !m || !d) return null;
+	const then = new Date(y, m - 1, d).getTime();
+	const now = new Date();
+	const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+	const days = Math.round((then - today) / 86_400_000);
+	const abs = Math.abs(days);
+	if (abs < 1) return RELATIVE_FORMATTERS[lang].format(0, 'day');
+	if (abs < 31) return RELATIVE_FORMATTERS[lang].format(days, 'day');
+	const months = Math.round(days / 30);
+	if (Math.abs(months) < 12) return RELATIVE_FORMATTERS[lang].format(months, 'month');
+	return RELATIVE_FORMATTERS[lang].format(Math.round(days / 365), 'year');
+}

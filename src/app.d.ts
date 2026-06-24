@@ -1,0 +1,18 @@
+// See https://svelte.dev/docs/kit/types#app.d.ts
+// for information about these interfaces
+import type { Lang, Theme } from '$lib/ui';
+
+declare global {
+	namespace App {
+		// interface Error {}
+		interface Locals {
+			theme: Theme;
+			lang: Lang;
+		}
+		// interface PageData {}
+		// interface PageState {}
+		// interface Platform {}
+	}
+}
+
+export {};

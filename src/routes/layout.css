@@ -1,0 +1,299 @@
+@import 'tailwindcss';
+@import "tw-animate-css";
+@import "shadcn-svelte/tailwind.css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * RegistroCiberVE design tokens (see DESIGN.md).
+ * Restrained, single-accent: vinotinto (deep Venezuelan wine-red) is the only
+ * brand/interactive color, over neutrals faintly tinted toward the wine hue.
+ * Green/amber are functional verification signals only. No second palette,
+ * no hardcoded hex in components: everything resolves to a token.
+ */
+:root {
+	--background: oklch(0.99 0.004 20);
+	--foreground: oklch(0.21 0.012 20);
+	--card: oklch(0.995 0.004 20);
+	--card-foreground: oklch(0.21 0.012 20);
+	--popover: oklch(1 0.003 20);
+	--popover-foreground: oklch(0.21 0.012 20);
+
+	/* Vinotinto: fill (button bg, white text) */
+	--primary: oklch(0.4 0.13 16);
+	--primary-foreground: oklch(0.99 0.004 20);
+	/* Vinotinto: text/icon tone, theme-aware (lifts in dark) */
+	--brand: oklch(0.4 0.13 16);
+
+	--secondary: oklch(0.96 0.006 20);
+	--secondary-foreground: oklch(0.27 0.012 20);
+	--muted: oklch(0.965 0.005 20);
+	--muted-foreground: oklch(0.5 0.012 20);
+	--accent: oklch(0.95 0.013 18);
+	--accent-foreground: oklch(0.4 0.13 16);
+
+	--destructive: oklch(0.55 0.2 27);
+	--border: oklch(0.9 0.006 20);
+	--input: oklch(0.9 0.006 20);
+	--ring: oklch(0.4 0.13 16);
+
+	/* Functional verification status (never decorative) */
+	--verified: oklch(0.5 0.09 150);
+	--verified-foreground: oklch(0.99 0.004 20);
+	--partial: oklch(0.58 0.1 78);
+	--partial-foreground: oklch(0.21 0.012 20);
+
+	/* Charts: monochrome vinotinto + neutral ramp */
+	--chart-1: oklch(0.4 0.13 16);
+	--chart-2: oklch(0.52 0.105 18);
+	--chart-3: oklch(0.64 0.075 20);
+	--chart-4: oklch(0.55 0.012 20);
+	--chart-5: oklch(0.76 0.008 20);
+
+	/*
+	 * Drenched hero: a constant deep-wine field, identical in light and dark.
+	 * The landing hero is the one brand-forward surface; it anchors both themes,
+	 * so these are defined only here and never overridden in .dark, keeping the
+	 * wine from shifting when the rest of the page flips.
+	 */
+	--hero: oklch(0.34 0.115 14);
+	--hero-deep: oklch(0.25 0.095 12);
+	--hero-glow: oklch(0.4 0.13 18);
+	--hero-foreground: oklch(0.97 0.012 40);
+	--hero-muted: oklch(0.85 0.035 30);
+	--hero-line: oklch(1 0 0 / 0.14);
+	--hero-bar: oklch(1 0 0 / 0.26);
+	--hero-bar-peak: oklch(0.88 0.07 34);
+	/* Verification tints tuned for legibility on the constant wine field (status
+	   is still carried by icon + label, so these stay color-independent). */
+	--hero-verified: oklch(0.82 0.11 150);
+	--hero-partial: oklch(0.86 0.1 85);
+	/* Bold-hero extras: a brighter wine accent for the live data stream, and a
+	   panel tint for inset elements floated on the drenched field. */
+	--hero-accent: oklch(0.74 0.13 22);
+	--hero-panel: oklch(1 0 0 / 0.06);
+
+	--radius: 0.5rem;
+
+	--sidebar: oklch(0.985 0.004 20);
+	--sidebar-foreground: oklch(0.21 0.012 20);
+	--sidebar-primary: oklch(0.4 0.13 16);
+	--sidebar-primary-foreground: oklch(0.99 0.004 20);
+	--sidebar-accent: oklch(0.95 0.013 18);
+	--sidebar-accent-foreground: oklch(0.4 0.13 16);
+	--sidebar-border: oklch(0.9 0.006 20);
+	--sidebar-ring: oklch(0.4 0.13 16);
+}
+
+.dark {
+	--background: oklch(0.14 0.002 20);
+	--foreground: oklch(0.97 0.004 20);
+	--card: oklch(0.175 0.003 20);
+	--card-foreground: oklch(0.97 0.004 20);
+	--popover: oklch(0.185 0.006 20);
+	--popover-foreground: oklch(0.97 0.004 20);
+
+	/* Wine fill stays deep with white text; brand text/icon lifts for contrast */
+	--primary: oklch(0.42 0.135 16);
+	--primary-foreground: oklch(0.98 0.004 20);
+	--brand: oklch(0.66 0.12 14);
+
+	--secondary: oklch(0.24 0.008 20);
+	--secondary-foreground: oklch(0.97 0.004 20);
+	--muted: oklch(0.24 0.008 20);
+	--muted-foreground: oklch(0.7 0.01 20);
+	--accent: oklch(0.28 0.02 16);
+	--accent-foreground: oklch(0.85 0.06 16);
+
+	--destructive: oklch(0.62 0.19 25);
+	--border: oklch(1 0 0 / 12%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.66 0.12 14);
+
+	--verified: oklch(0.72 0.1 150);
+	--verified-foreground: oklch(0.18 0.02 150);
+	--partial: oklch(0.8 0.1 82);
+	--partial-foreground: oklch(0.2 0.03 78);
+
+	--chart-1: oklch(0.66 0.12 14);
+	--chart-2: oklch(0.56 0.11 16);
+	--chart-3: oklch(0.46 0.1 18);
+	--chart-4: oklch(0.62 0.012 20);
+	--chart-5: oklch(0.42 0.01 20);
+
+	--sidebar: oklch(0.185 0.006 20);
+	--sidebar-foreground: oklch(0.97 0.004 20);
+	--sidebar-primary: oklch(0.66 0.12 14);
+	--sidebar-primary-foreground: oklch(0.98 0.004 20);
+	--sidebar-accent: oklch(0.28 0.02 16);
+	--sidebar-accent-foreground: oklch(0.85 0.06 16);
+	--sidebar-border: oklch(1 0 0 / 12%);
+	--sidebar-ring: oklch(0.66 0.12 14);
+}
+
+@theme inline {
+	--font-sans: 'Inter Variable', sans-serif;
+	--color-brand: var(--brand);
+	/* Drenched-hero palette (constant across themes) */
+	--color-hero: var(--hero);
+	--color-hero-foreground: var(--hero-foreground);
+	--color-hero-muted: var(--hero-muted);
+	--color-hero-line: var(--hero-line);
+	--color-hero-bar: var(--hero-bar);
+	--color-hero-bar-peak: var(--hero-bar-peak);
+	--color-hero-accent: var(--hero-accent);
+	--color-hero-panel: var(--hero-panel);
+	--color-hero-verified: var(--hero-verified);
+	--color-hero-partial: var(--hero-partial);
+	--color-verified: var(--verified);
+	--color-verified-foreground: var(--verified-foreground);
+	--color-partial: var(--partial);
+	--color-partial-foreground: var(--partial-foreground);
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar: var(--sidebar);
+	--color-chart-5: var(--chart-5);
+	--color-chart-4: var(--chart-4);
+	--color-chart-3: var(--chart-3);
+	--color-chart-2: var(--chart-2);
+	--color-chart-1: var(--chart-1);
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--color-foreground: var(--foreground);
+	--color-background: var(--background);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground;
+		font-feature-settings: 'cv11', 'ss01';
+	}
+	html {
+		@apply font-sans;
+		-webkit-text-size-adjust: 100%;
+	}
+	/* Tabular figures for the registry/ledger voice: stats, dates, record counts */
+	.tnum {
+		font-feature-settings: 'tnum', 'cv11', 'ss01', 'zero';
+		font-variant-numeric: tabular-nums slashed-zero;
+	}
+	/* The big record totals in the hero: lining tabular figures so a CountUp tally
+	   decelerates onto the final number without reflowing the digits. */
+	.figure-num {
+		font-variant-numeric: lining-nums tabular-nums;
+		font-feature-settings: 'tnum' 1, 'lnum' 1, 'cv11' 1, 'ss01' 1;
+		letter-spacing: -0.03em;
+		line-height: 0.9;
+	}
+	::selection {
+		background-color: var(--brand);
+		color: var(--primary-foreground);
+	}
+}
+
+/*
+ * Hero field material. The landing hero is a single drenched-wine field; on its
+ * own a flat fill reads as unfinished. These three static layers give it depth
+ * without a second palette or any decoration that competes with the monument:
+ *
+ *  .hero-grid     a faint ledger/graph ruling, radially masked so it concentrates
+ *                 behind the figures and dissolves at the edges — the record as a
+ *                 structured plane, echoing the Brandmark's ruled ledger.
+ *  .hero-vignette darkens the corners toward the deep wine so the eye settles on
+ *                 the centre; pure token gradient, no shadow.
+ *  .hero-grain    a fine fractal grain at low opacity for material richness, the
+ *                 difference between a printed surface and a screen fill.
+ *
+ * All are inert under prefers-reduced-motion (they never move) and add nothing a
+ * no-JS render depends on. Tuned to stay subliminal: felt, not seen.
+ */
+.hero-grid {
+	background-image:
+		linear-gradient(to right, oklch(1 0 0 / 0.04) 1px, transparent 1px),
+		linear-gradient(to bottom, oklch(1 0 0 / 0.04) 1px, transparent 1px);
+	background-size: 60px 60px;
+	-webkit-mask-image: radial-gradient(115% 85% at 50% 40%, black, transparent 70%);
+	mask-image: radial-gradient(115% 85% at 50% 40%, black, transparent 70%);
+}
+.hero-vignette {
+	background: radial-gradient(130% 115% at 50% 8%, transparent 42%, var(--hero-deep) 112%);
+}
+.hero-grain {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	background-size: 140px 140px;
+	opacity: 0.045;
+	mix-blend-mode: overlay;
+}
+
+/*
+ * Living field. The two wine glows drift on slow, mismatched loops so the field
+ * never quite repeats: the surface reads as a record being kept, not a static
+ * fill. Only transform/opacity animate (cheap, no layout). Inert under
+ * prefers-reduced-motion — the glows simply hold their resting position.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	.hero-drift-a {
+		animation: hero-drift-a 26s ease-in-out infinite alternate;
+		will-change: transform, opacity;
+	}
+	.hero-drift-b {
+		animation: hero-drift-b 34s ease-in-out infinite alternate;
+		will-change: transform, opacity;
+	}
+}
+@keyframes hero-drift-a {
+	from {
+		transform: translate3d(0, 0, 0) scale(1);
+		opacity: 0.55;
+	}
+	to {
+		transform: translate3d(-6%, 4%, 0) scale(1.1);
+		opacity: 0.7;
+	}
+}
+@keyframes hero-drift-b {
+	from {
+		transform: translate3d(0, 0, 0) scale(1.08);
+		opacity: 0.5;
+	}
+	to {
+		transform: translate3d(7%, -5%, 0) scale(1);
+		opacity: 0.38;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}

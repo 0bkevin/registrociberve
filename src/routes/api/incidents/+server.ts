@@ -1,0 +1,35 @@
+import { json } from '@sveltejs/kit';
+
+import { INCIDENT_ALL_CHUNK, INCIDENT_PAGE_SIZE, loadIncidentPage } from '$lib/server/incidents';
+
+import type { RequestHandler } from './$types';
+
+const parsePage = (value: string | null) => {
+	const page = Number(value);
+	return Number.isFinite(page) ? page : 1;
+};
+
+// "all" loads in fixed chunks for infinite scroll; finite sizes paginate.
+const parsePageSize = (show: string | null) => {
+	if (show === 'all') return INCIDENT_ALL_CHUNK;
+	const n = Number(show);
+	return n === 15 || n === 30 || n === 60 ? n : INCIDENT_PAGE_SIZE;
+};
+
+export const GET: RequestHandler = async ({ url }) => {
+	const page = await loadIncidentPage({
+		search: url.searchParams.get('search'),
+		status: url.searchParams.get('status'),
+		type: url.searchParams.get('type'),
+		sector: url.searchParams.get('sector'),
+		orgType: url.searchParams.get('org'),
+		actor: url.searchParams.get('actor'),
+		year: url.searchParams.get('year'),
+		hasSources: url.searchParams.get('sources') === '1',
+		sort: url.searchParams.get('sort'),
+		page: parsePage(url.searchParams.get('page')),
+		pageSize: parsePageSize(url.searchParams.get('show'))
+	});
+
+	return json(page);
+};

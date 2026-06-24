@@ -1,0 +1,239 @@
+/**
+ * Unified ECharts option builders for the statistics page. One visual language
+ * across every chart: monochrome vinotinto + a tinted neutral ramp (DESIGN.md),
+ * Inter, hairline axes, no gridline clutter, a token-styled tooltip. Colors are
+ * passed in as resolved CSS-token strings so charts follow the live theme.
+ */
+import type { EChartsOption } from 'echarts';
+
+export type ChartTokens = {
+	brand: string;
+	foreground: string;
+	muted: string;
+	border: string;
+	track: string;
+	card: string;
+	popover: string;
+	popoverFg: string;
+	ramp: string[];
+	font: string;
+};
+
+export type Row = { label: string; value: number };
+
+const tooltip = (t: ChartTokens, trigger: 'item' | 'axis' = 'item') => ({
+	trigger,
+	confine: true,
+	backgroundColor: t.popover,
+	borderColor: t.border,
+	borderWidth: 1,
+	padding: [6, 10] as [number, number],
+	textStyle: { color: t.popoverFg, fontFamily: t.font, fontSize: 12 },
+	extraCssText: 'border-radius:8px;box-shadow:0 8px 24px oklch(0 0 0 / 0.14);'
+});
+
+/** Horizontal bars: the workhorse for rankings. Value labels sit at the bar end. */
+export function horizontalBar(
+	rows: Row[],
+	t: ChartTokens,
+	fmt: (n: number) => string = (n) => String(n)
+): EChartsOption {
+	const data = [...rows].reverse(); // ECharts category axis renders bottom-up
+	return {
+		animationDuration: 500,
+		grid: { left: 2, right: 44, top: 4, bottom: 2, containLabel: true },
+		tooltip: {
+			...tooltip(t, 'axis'),
+			axisPointer: { type: 'shadow', shadowStyle: { color: t.track, opacity: 0.5 } },
+			formatter: (p: unknown) => {
+				const arr = p as { name: string; value: number }[];
+				const it = arr[0];
+				return `${it.name}<br/><b>${fmt(it.value)}</b>`;
+			}
+		},
+		xAxis: { type: 'value', show: false, max: 'dataMax' },
+		yAxis: {
+			type: 'category',
+			data: data.map((r) => r.label),
+			axisLine: { show: false },
+			axisTick: { show: false },
+			axisLabel: { color: t.foreground, fontFamily: t.font, fontSize: 13, width: 150, overflow: 'truncate' }
+		},
+		series: [
+			{
+				type: 'bar',
+				data: data.map((r) => r.value),
+				barWidth: '60%',
+				itemStyle: { color: t.brand, borderRadius: [0, 4, 4, 0] },
+				showBackground: true,
+				backgroundStyle: { color: t.track, borderRadius: [0, 4, 4, 0] },
+				label: {
+					show: true,
+					position: 'right',
+					color: t.muted,
+					fontFamily: t.font,
+					fontSize: 12,
+					fontWeight: 600,
+					// eslint-disable-next-line @typescript-eslint/no-explicit-any
+					formatter: (p: any) => fmt(p.value)
+				}
+			}
+		]
+	};
+}
+
+/** Donut: for a categorical composition (org type, actor type, severity). */
+export function donut(
+	rows: Row[],
+	t: ChartTokens,
+	fmt: (n: number) => string = (n) => String(n)
+): EChartsOption {
+	return {
+		animationDuration: 600,
+		tooltip: {
+			...tooltip(t, 'item'),
+			formatter: (p: unknown) => {
+				const it = p as { name: string; value: number; percent: number };
+				return `${it.name}<br/><b>${fmt(it.value)}</b> · ${it.percent}%`;
+			}
+		},
+		legend: {
+			type: 'scroll',
+			bottom: 0,
+			icon: 'circle',
+			itemWidth: 8,
+			itemHeight: 8,
+			textStyle: { color: t.muted, fontFamily: t.font, fontSize: 12 }
+		},
+		series: [
+			{
+				type: 'pie',
+				radius: ['56%', '82%'],
+				center: ['50%', '44%'],
+				avoidLabelOverlap: true,
+				label: { show: false },
+				labelLine: { show: false },
+				itemStyle: { borderColor: t.card, borderWidth: 2 },
+				data: rows.map((r, i) => ({
+					name: r.label,
+					value: r.value,
+					itemStyle: { color: t.ramp[i % t.ramp.length] }
+				}))
+			}
+		]
+	};
+}
+
+/** Area line: the activity-over-time stream. */
+export function area(
+	points: { label: string; value: number }[],
+	t: ChartTokens,
+	fmt: (n: number) => string = (n) => String(n)
+): EChartsOption {
+	return {
+		animationDuration: 700,
+		grid: { left: 2, right: 10, top: 16, bottom: 2, containLabel: true },
+		tooltip: {
+			...tooltip(t, 'axis'),
+			axisPointer: { type: 'line', lineStyle: { color: t.brand, type: 'dashed', opacity: 0.5 } },
+			formatter: (p: unknown) => {
+				const arr = p as { name: string; value: number }[];
+				const it = arr[0];
+				return `${it.name}<br/><b>${fmt(it.value)}</b>`;
+			}
+		},
+		xAxis: {
+			type: 'category',
+			data: points.map((p) => p.label),
+			boundaryGap: false,
+			axisLine: { lineStyle: { color: t.border } },
+			axisTick: { show: false },
+			axisLabel: { color: t.muted, fontFamily: t.font, fontSize: 11, interval: 'auto', hideOverlap: true }
+		},
+		yAxis: {
+			type: 'value',
+			splitLine: { lineStyle: { color: t.track } },
+			axisLabel: { color: t.muted, fontFamily: t.font, fontSize: 11 }
+		},
+		series: [
+			{
+				type: 'line',
+				data: points.map((p) => p.value),
+				smooth: false,
+				symbol: 'circle',
+				symbolSize: 6,
+				showSymbol: false,
+				lineStyle: { color: t.brand, width: 2 },
+				itemStyle: { color: t.brand },
+				areaStyle: { color: t.brand, opacity: 0.14 }
+			}
+		]
+	};
+}
+
+// Parse 'rgb(r,g,b)' / 'rgba(r,g,b,a)' into [r,g,b].
+function toRgb(str: string): [number, number, number] {
+	const m = str.match(/\d+\.?\d*/g);
+	if (!m || m.length < 3) return [128, 128, 128];
+	return [Number(m[0]), Number(m[1]), Number(m[2])];
+}
+function mix(a: [number, number, number], b: [number, number, number], p: number) {
+	const r = Math.round(a[0] + (b[0] - a[0]) * p);
+	const g = Math.round(a[1] + (b[1] - a[1]) * p);
+	const bl = Math.round(a[2] + (b[2] - a[2]) * p);
+	return `rgb(${r}, ${g}, ${bl})`;
+}
+
+/** Heatmap: a relationship matrix (sector × type …). Cells coloured by intensity. */
+export function heatmap(
+	xLabels: string[],
+	yLabels: string[],
+	cells: { x: number; y: number; value: number }[],
+	max: number,
+	t: ChartTokens
+): EChartsOption {
+	const track = toRgb(t.track);
+	const brand = toRgb(t.brand);
+	return {
+		animationDuration: 500,
+		grid: { left: 2, right: 8, top: 6, bottom: 2, containLabel: true },
+		tooltip: {
+			...tooltip(t, 'item'),
+			formatter: (p: unknown) => {
+				const it = p as { value: [number, number, number] };
+				return `${xLabels[it.value[0]]} · ${yLabels[it.value[1]]}<br/><b>${it.value[2]}</b>`;
+			}
+		},
+		xAxis: {
+			type: 'category',
+			data: xLabels,
+			splitArea: { show: false },
+			axisLine: { show: false },
+			axisTick: { show: false },
+			axisLabel: { color: t.muted, fontFamily: t.font, fontSize: 11, interval: 0, rotate: 30 }
+		},
+		yAxis: {
+			type: 'category',
+			data: yLabels,
+			splitArea: { show: false },
+			axisLine: { show: false },
+			axisTick: { show: false },
+			axisLabel: { color: t.foreground, fontFamily: t.font, fontSize: 12, width: 130, overflow: 'truncate' }
+		},
+		visualMap: {
+			type: 'continuous',
+			min: 0,
+			max: max || 1,
+			show: false,
+			inRange: { color: [mix(track, brand, 0.06), t.brand] }
+		},
+		series: [
+			{
+				type: 'heatmap',
+				data: cells.map((c) => [c.x, c.y, c.value]),
+				label: { show: false },
+				itemStyle: { borderColor: t.card, borderWidth: 3, borderRadius: 4 }
+			}
+		]
+	};
+}
