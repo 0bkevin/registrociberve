@@ -3,15 +3,26 @@
 	import { browser } from '$app/environment';
 	import type { EChartsOption } from 'echarts';
 
-	import { actorTypeLabel, formatDate, monthLabel, orgTypeLabel, sectorLabel, typeLabel } from '$lib/i18n';
+	import { actorTypeLabel, monthLabel, orgTypeLabel, sectorLabel, typeLabel } from '$lib/i18n';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import EChart from '$lib/components/charts/EChart.svelte';
-	import { area, donut, horizontalBar, type ChartTokens, type Row } from '$lib/components/charts/statsOptions';
+	import {
+		area,
+		boxplot,
+		donut,
+		horizontalBar,
+		sankey,
+		sparkline,
+		themeRiver,
+		type ChartTokens,
+		type Row
+	} from '$lib/components/charts/statsOptions';
 
 	type CountRow = { label: string; count: number };
 	type MonthPoint = { year: number; month: number; count: number };
 	type TrendWindow = { label: string; incidents: number };
 	type MatrixRow = Record<string, string | number>;
+	type KpiMetric = 'incidents' | 'organizations' | 'actors' | 'exposed';
 
 	type StatisticsPageData = {
 		summary: {
@@ -19,22 +30,29 @@
 			total_victims: number;
 			total_attackers: number;
 			total_sources: number;
+			verified_incidents: number;
+			partially_verified_incidents: number;
+			unverified_incidents: number;
+			disputed_incidents: number;
 		};
 		byMonth: MonthPoint[];
 		recentWindows: TrendWindow[];
 		bySector: CountRow[];
 		byAttackType: CountRow[];
-		byVictimType: CountRow[];
 		bySeverity: CountRow[];
-		byIncidentStatus: CountRow[];
 		byAttacker: CountRow[];
-		byActorType: CountRow[];
-		bySourceCategory: CountRow[];
-		bySourcePurpose: CountRow[];
-		bySourceConfidence: CountRow[];
 		topPublishers: CountRow[];
 		byEvidenceBucket: CountRow[];
 		evidencePerIncident: { avg: string; max: number };
+		timelineLag: { comparable: number; median_days: number | null };
+		byTimelineLagBucket: CountRow[];
+		sourceCoverage: { total_sources: number; archived: number };
+		evidenceStrength: {
+			two_plus_high_confidence: number;
+			with_official_source: number;
+			actor_claim_no_official: number;
+			strong_evidence_bundle: number;
+		};
 		impactSummary: {
 			service_disrupted: number;
 			exfiltration_claimed: number;
@@ -44,40 +62,28 @@
 		};
 		exposedRecordBuckets: CountRow[];
 		exposedDataTypes: CountRow[];
-		affectedSystemTypes: CountRow[];
 		sectorTypeMatrix: MatrixRow[];
-		topExposedIncidents: {
-			id: string;
-			title: string;
-			victim: string | null;
-			exposed_record_count: number;
-			date: string | null;
-		}[];
+		actorSectorMatrix: MatrixRow[];
+		orgTypeMatrix: MatrixRow[];
+		typesByMonth: { year: number | null; month: number | null; type: string; count: number }[];
+		sankeyTriples: { actor_type: string; sector: string; incident_type: string; count: number }[];
+		reportingDelays: { type: string; days: number }[];
+		officialResponse: { responded: number; no_response: number; unknown: number };
+		responseDelays: number[];
+		kpiTrends: Record<KpiMetric, { series: number[]; delta: number }>;
 	};
 
-	type LabelKind =
-		| 'actor_type'
-		| 'bucket'
-		| 'confidence'
-		| 'generic'
-		| 'impact'
-		| 'org'
-		| 'purpose'
-		| 'sector'
-		| 'source'
-		| 'type';
+	type LabelKind = 'bucket' | 'generic' | 'impact' | 'lag' | 'org' | 'sector' | 'type';
 
 	let { data }: { data: StatisticsPageData } = $props();
 	const ui = getContext<UIState>(UI_CONTEXT);
 	const lang = $derived(ui.lang);
+	const es = $derived(lang === 'es');
 
-	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
+	const nf = $derived(new Intl.NumberFormat(es ? 'es-VE' : 'en-US'));
 	const fmt = $derived((n: number | string | null | undefined) => nf.format(Number(n ?? 0)));
 	const compactNf = $derived(
-		new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US', {
-			notation: 'compact',
-			maximumFractionDigits: 1
-		})
+		new Intl.NumberFormat(es ? 'es-VE' : 'en-US', { notation: 'compact', maximumFractionDigits: 1 })
 	);
 	const fmtCompact = $derived((n: number | string | null | undefined) => compactNf.format(Number(n ?? 0)));
 
@@ -88,56 +94,39 @@
 
 	// ── Enum → human label (bilingual) ───────────────────────────────────────
 	function humanize(value: string | null | undefined) {
-		return value?.replaceAll('_', ' ') ?? 'Desconocido';
+		return value?.replaceAll('_', ' ') ?? (es ? 'Desconocido' : 'Unknown');
 	}
 	function labelFor(value: string | null | undefined, kind: LabelKind = 'generic') {
 		const maps: Record<string, Record<string, string>> = {
-			source: {
-				official_statement: 'Comunicado oficial',
-				media_report: 'Reporte de medios',
-				threat_actor_claim: 'Reclamo de actor',
-				security_research: 'Investigación de seguridad',
-				public_record: 'Registro público',
-				social_media: 'Red social',
-				archive: 'Archivo',
-				other: 'Otro',
-				unknown: 'Desconocido'
-			},
-			purpose: {
-				primary: 'Primaria',
-				corroborating: 'Corroborativa',
-				context: 'Contexto',
-				contradiction: 'Contradicción',
-				attribution: 'Atribución',
-				impact: 'Impacto',
-				timeline: 'Cronología',
-				other: 'Otra',
-				unknown: 'Desconocida'
-			},
 			bucket: {
-				'0': '0 fuentes',
-				'1': '1 fuente',
-				'2_3': '2 a 3 fuentes',
-				'4_5': '4 a 5 fuentes',
-				'6_plus': '6+ fuentes',
+				'0': es ? '0 fuentes' : '0 sources',
+				'1': es ? '1 fuente' : '1 source',
+				'2_3': es ? '2 a 3' : '2 to 3',
+				'4_5': es ? '4 a 5' : '4 to 5',
+				'6_plus': '6+',
 				under_100k: '<100k',
-				'100k_1m': '100k a 1M',
-				'1m_10m': '1M a 10M',
+				'100k_1m': '100k–1M',
+				'1m_10m': '1M–10M',
 				'10m_plus': '10M+'
 			},
-			confidence: { high: 'Alta', medium: 'Media', low: 'Baja', unknown: 'Desconocida' },
+			lag: {
+				before_claim: es ? 'Antes del reclamo' : 'Before claim',
+				same_day: es ? 'Mismo día' : 'Same day',
+				'1_7_days': es ? '1–7 días' : '1–7 days',
+				'8_30_days': es ? '8–30 días' : '8–30 days',
+				'31_plus_days': es ? '31+ días' : '31+ days'
+			},
 			impact: {
-				critical: 'Crítico',
-				high: 'Alto',
-				medium: 'Medio',
-				low: 'Bajo',
-				unknown: 'Desconocido'
+				critical: es ? 'Crítico' : 'Critical',
+				high: es ? 'Alto' : 'High',
+				medium: es ? 'Medio' : 'Medium',
+				low: es ? 'Bajo' : 'Low',
+				unknown: es ? 'Desconocido' : 'Unknown'
 			}
 		};
 		const raw = value ?? 'unknown';
 		if (kind === 'sector') return sectorLabel(raw, lang);
 		if (kind === 'type') return typeLabel(raw, lang);
-		if (kind === 'actor_type') return actorTypeLabel(raw, lang);
 		if (kind === 'org') return orgTypeLabel(raw, lang);
 		if (maps[kind]) return maps[kind][raw] ?? humanize(raw);
 		return humanize(raw);
@@ -203,7 +192,7 @@
 		return out;
 	});
 
-	// ── Matrix (indexed) for the heatmap ─────────────────────────────────────
+	// ── Matrix (indexed) for the actor × sector heatmap ──────────────────────
 	function topValues(rows: MatrixRow[], key: string, max: number) {
 		const totals = new Map<string, number>();
 		for (const row of rows) {
@@ -215,14 +204,22 @@
 			.slice(0, max)
 			.map(([k]) => k);
 	}
-	const sectorTypeMx = $derived.by(() => {
-		const xs = topValues(data.sectorTypeMatrix, 'incident_type', 7);
-		const ys = topValues(data.sectorTypeMatrix, 'sector', 8);
+	// Heat grid: ys are the left row labels, xs the top column headers. The cell
+	// value at (row yi, col xi) is the count; max scales the per-cell tint.
+	function buildMatrix(
+		rows: MatrixRow[],
+		xKey: string,
+		yKey: string,
+		xKind: LabelKind,
+		yKind: LabelKind
+	) {
+		const xs = topValues(rows, xKey, 7);
+		const ys = topValues(rows, yKey, 8);
 		const lookup = new Map<string, number>();
 		let max = 0;
-		for (const row of data.sectorTypeMatrix) {
-			const x = String(row.incident_type ?? 'unknown');
-			const y = String(row.sector ?? 'unknown');
+		for (const row of rows) {
+			const x = String(row[xKey] ?? 'unknown');
+			const y = String(row[yKey] ?? 'unknown');
 			if (!xs.includes(x) || !ys.includes(y)) continue;
 			const c = Number(row.count ?? 0);
 			lookup.set(`${x}|${y}`, c);
@@ -231,82 +228,257 @@
 		const cells = ys.flatMap((y, yi) =>
 			xs.map((x, xi) => ({ x: xi, y: yi, value: lookup.get(`${x}|${y}`) ?? 0 }))
 		);
-		return { xs: xs.map((x) => labelFor(x, 'type')), ys: ys.map((y) => labelFor(y, 'sector')), cells, max };
+		return { xs: xs.map((x) => labelFor(x, xKind)), ys: ys.map((y) => labelFor(y, yKind)), cells, max };
+	}
+	// Sectors down the side, incident types across the top.
+	const sectorTypeMx = $derived(buildMatrix(data.sectorTypeMatrix, 'incident_type', 'sector', 'type', 'sector'));
+	// Actors down the side (long names fit the wide left column), sectors across.
+	const actorSectorMx = $derived(buildMatrix(data.actorSectorMatrix, 'sector', 'actor', 'sector', 'generic'));
+	// Organization ownership down the side, incident types across the top.
+	const orgTypeMx = $derived(buildMatrix(data.orgTypeMatrix, 'incident_type', 'org_type', 'type', 'org'));
+
+	// ── Reporting delay by incident type (boxplot) ────────────────────────────
+	// Linear-interpolated percentile over a sorted numeric array.
+	function quantile(sorted: number[], q: number) {
+		if (!sorted.length) return 0;
+		const pos = (sorted.length - 1) * q;
+		const base = Math.floor(pos);
+		const rest = pos - base;
+		return sorted[base + 1] !== undefined
+			? sorted[base] + rest * (sorted[base + 1] - sorted[base])
+			: sorted[base];
+	}
+	const reportingBox = $derived.by(() => {
+		const byType = new Map<string, number[]>();
+		for (const r of data.reportingDelays) {
+			const arr = byType.get(r.type) ?? [];
+			arr.push(r.days);
+			byType.set(r.type, arr);
+		}
+		// Keep types with enough points for a meaningful box; order by sample size.
+		const kept = [...byType.entries()].filter(([, v]) => v.length >= 8).sort((a, b) => b[1].length - a[1].length);
+		const categories = kept.map(([k, v]) => `${labelFor(k, 'type')} (${v.length})`);
+		const stats = kept.map(([, v]) => {
+			const s = [...v].sort((a, b) => a - b);
+			return [s[0], quantile(s, 0.25), quantile(s, 0.5), quantile(s, 0.75), s[s.length - 1]].map(Math.round);
+		});
+		return { categories, stats };
+	});
+
+	// ── Official response from the targeted organization ──────────────────────
+	const responseRows = $derived<Row[]>([
+		{ label: es ? 'Respondió' : 'Responded', value: data.officialResponse.responded },
+		{ label: es ? 'Sin respuesta' : 'No response', value: data.officialResponse.no_response },
+		{ label: es ? 'Desconocido' : 'Unknown', value: data.officialResponse.unknown }
+	]);
+	const respondedPct = $derived.by(() => {
+		const total = data.officialResponse.responded + data.officialResponse.no_response + data.officialResponse.unknown;
+		return total ? Math.round((data.officialResponse.responded / total) * 100) : 0;
+	});
+	// Delay until that official response (small sample; bucketed + median).
+	const responseDelay = $derived.by(() => {
+		const days = [...data.responseDelays].sort((a, b) => a - b);
+		const buckets = [
+			{ label: 'same_day', n: days.filter((d) => d === 0).length },
+			{ label: '1_7_days', n: days.filter((d) => d >= 1 && d <= 7).length },
+			{ label: '8_30_days', n: days.filter((d) => d >= 8 && d <= 30).length },
+			{ label: '31_plus_days', n: days.filter((d) => d >= 31).length }
+		];
+		return {
+			rows: buckets.map((b) => ({ label: labelFor(b.label, 'lag'), value: b.n })),
+			median: Math.round(quantile(days, 0.5)),
+			n: days.length
+		};
+	});
+
+	// ── Streamgraph: incident-type composition over time ──────────────────────
+	// Keep the top 5 types by total; fold the rest into "Otros" so the river has a
+	// fixed, legible set of bands. Emit a value (0 if absent) for every month so
+	// the bands stay continuous.
+	const typesRiver = $derived.by(() => {
+		const rows = data.typesByMonth.filter((r) => r.year != null && r.month != null);
+		const totals = new Map<string, number>();
+		for (const r of rows) totals.set(r.type, (totals.get(r.type) ?? 0) + r.count);
+		const top = [...totals.entries()]
+			.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+			.slice(0, 5)
+			.map(([k]) => k);
+		const otros = es ? 'Otros' : 'Other';
+		const catKey = (type: string) => (top.includes(type) ? type : '__other__');
+
+		const months = [...new Set(rows.map((r) => `${r.year}-${String(r.month).padStart(2, '0')}`))].sort();
+		const keys = [...top, '__other__'];
+		const grid = new Map<string, number>();
+		for (const r of rows) {
+			const mk = `${r.year}-${String(r.month).padStart(2, '0')}`;
+			const gk = `${mk}|${catKey(r.type)}`;
+			grid.set(gk, (grid.get(gk) ?? 0) + r.count);
+		}
+		const labelOf = (k: string) => (k === '__other__' ? otros : labelFor(k, 'type'));
+		const categories = keys.map(labelOf);
+		const points: [string, number, string][] = [];
+		for (const mk of months)
+			for (const k of keys) points.push([`${mk}-01`, grid.get(`${mk}|${k}`) ?? 0, labelOf(k)]);
+		return { points, categories };
+	});
+
+	// ── Sankey: actor type → sector → incident type ───────────────────────────
+	// Cap each stage to its top values and keep only flows among them, so the
+	// diagram reads cleanly. Nodes are tinted by stage from the brand ramp.
+	const sankeyData = $derived.by(() => {
+		const triples = data.sankeyTriples;
+		const topBy = (key: 'actor_type' | 'sector' | 'incident_type', n: number) => {
+			const totals = new Map<string, number>();
+			for (const r of triples) totals.set(r[key], (totals.get(r[key]) ?? 0) + r.count);
+			return new Set(
+				[...totals.entries()]
+					.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+					.slice(0, n)
+					.map(([k]) => k)
+			);
+		};
+		const actors = topBy('actor_type', 5);
+		const sectors = topBy('sector', 6);
+		const types = topBy('incident_type', 6);
+
+		const aLabel = (v: string) => `${actorTypeLabel(v, lang)}`;
+		const sLabel = (v: string) => sectorLabel(v, lang);
+		const tLabel = (v: string) => typeLabel(v, lang);
+
+		const link1 = new Map<string, number>();
+		const link2 = new Map<string, number>();
+		for (const r of triples) {
+			if (actors.has(r.actor_type) && sectors.has(r.sector))
+				link1.set(`${aLabel(r.actor_type)}|${sLabel(r.sector)}`, (link1.get(`${aLabel(r.actor_type)}|${sLabel(r.sector)}`) ?? 0) + r.count);
+			if (sectors.has(r.sector) && types.has(r.incident_type))
+				link2.set(`${sLabel(r.sector)}|${tLabel(r.incident_type)}`, (link2.get(`${sLabel(r.sector)}|${tLabel(r.incident_type)}`) ?? 0) + r.count);
+		}
+		const links = [
+			...[...link1].map(([k, v]) => ({ source: k.split('|')[0], target: k.split('|')[1], value: v })),
+			...[...link2].map(([k, v]) => ({ source: k.split('|')[0], target: k.split('|')[1], value: v }))
+		];
+		const used = new Set<string>();
+		for (const l of links) {
+			used.add(l.source);
+			used.add(l.target);
+		}
+		const colorFor = (name: string) => {
+			if ([...actors].some((a) => aLabel(a) === name)) return tokens.ramp[0];
+			if ([...sectors].some((s) => sLabel(s) === name)) return tokens.ramp[2];
+			return tokens.ramp[4];
+		};
+		const nodes = [...used].map((name) => ({ name, itemStyle: { color: colorFor(name) } }));
+		return { nodes, links };
+	});
+
+	// ── KPI ledger cards: value + sparkline + 30-day delta ───────────────────
+	// Exposed records run to the millions, so that card formats compact while the
+	// count metrics stay exact.
+	const kpis = $derived<{ key: KpiMetric; label: string; value: string; delta: string }[]>([
+		{ key: 'incidents', label: es ? 'Incidentes' : 'Incidents', value: fmt(data.summary.total_incidents), delta: `+${fmt(data.kpiTrends.incidents.delta)}` },
+		{ key: 'organizations', label: es ? 'Organizaciones' : 'Organizations', value: fmt(data.summary.total_victims), delta: `+${fmt(data.kpiTrends.organizations.delta)}` },
+		{ key: 'actors', label: es ? 'Actores' : 'Actors', value: fmt(data.summary.total_attackers), delta: `+${fmt(data.kpiTrends.actors.delta)}` },
+		{ key: 'exposed', label: es ? 'Datos expuestos' : 'Exposed records', value: fmtCompact(totalExposed), delta: `+${fmtCompact(data.kpiTrends.exposed.delta)}` }
+	]);
+	const sparkOpts = $derived<Record<KpiMetric, EChartsOption>>({
+		incidents: sparkline(data.kpiTrends.incidents.series, tokens),
+		organizations: sparkline(data.kpiTrends.organizations.series, tokens),
+		actors: sparkline(data.kpiTrends.actors.series, tokens),
+		exposed: sparkline(data.kpiTrends.exposed.series, tokens)
 	});
 
 	// ── Chart options (re-derive when tokens/lang change) ─────────────────────
-	const kpis = $derived([
-		{ label: lang === 'es' ? 'Incidentes' : 'Incidents', value: fmt(data.summary.total_incidents) },
-		{ label: lang === 'es' ? 'Organizaciones' : 'Organizations', value: fmt(data.summary.total_victims) },
-		{ label: lang === 'es' ? 'Actores' : 'Actors', value: fmt(data.summary.total_attackers) },
-		{ label: lang === 'es' ? 'Fuentes' : 'Sources', value: fmt(data.summary.total_sources) }
-	]);
-
 	const activityOpt = $derived(
-		area(
-			data.byMonth.map((p) => ({ label: monthLabel(p.year, p.month, lang), value: p.count })),
-			tokens,
-			fmt
-		)
+		area(data.byMonth.map((p) => ({ label: monthLabel(p.year, p.month, lang), value: p.count })), tokens, fmt)
 	);
+	const typesRiverOpt = $derived(themeRiver(typesRiver.points, typesRiver.categories, tokens, fmt));
+	const sankeyOpt = $derived(sankey(sankeyData.nodes, sankeyData.links, tokens, fmt));
+	const reportingBoxOpt = $derived(boxplot(reportingBox.categories, reportingBox.stats, tokens, fmt));
+	const responseOpt = $derived(donut(responseRows, tokens, fmt));
+	const responseDelayOpt = $derived(horizontalBar(responseDelay.rows, tokens, fmt));
 	const typesOpt = $derived(horizontalBar(toRows(data.byAttackType, 'type', 8), tokens, fmt));
 	const sectorsOpt = $derived(horizontalBar(toRows(data.bySector, 'sector', 8), tokens, fmt));
 	const actorsOpt = $derived(horizontalBar(toRows(data.byAttacker, 'generic', 10), tokens, fmt));
-	const orgOpt = $derived(donut(toRows(data.byVictimType, 'org', 6), tokens, fmt));
-	const actorTypeOpt = $derived(donut(toRows(data.byActorType, 'actor_type', 6), tokens, fmt));
 	const sourcesPerOpt = $derived(horizontalBar(toRows(data.byEvidenceBucket, 'bucket', 6), tokens, fmt));
-	const sourceCatOpt = $derived(horizontalBar(toRows(data.bySourceCategory, 'source', 8), tokens, fmt));
-	const purposeOpt = $derived(horizontalBar(toRows(data.bySourcePurpose, 'purpose', 7), tokens, fmt));
-	const confidenceOpt = $derived(donut(toRows(data.bySourceConfidence, 'confidence', 4), tokens, fmt));
-	const publishersOpt = $derived(horizontalBar(toRows(data.topPublishers, 'generic', 10), tokens, fmt));
+	const publishersOpt = $derived(horizontalBar(toRows(data.topPublishers, 'generic', 8), tokens, fmt));
 
+	const evidenceStrengthRows = $derived<Row[]>([
+		{ label: es ? 'Con fuente oficial' : 'With official source', value: data.evidenceStrength.with_official_source },
+		{ label: es ? 'Evidencia robusta' : 'Strong evidence bundle', value: data.evidenceStrength.strong_evidence_bundle },
+		{ label: es ? '2+ fuentes de alta confianza' : '2+ high-confidence sources', value: data.evidenceStrength.two_plus_high_confidence },
+		{ label: es ? 'Solo reclamo de actor' : 'Actor claim only', value: data.evidenceStrength.actor_claim_no_official }
+	]);
+	const evidenceStrengthOpt = $derived(horizontalBar(evidenceStrengthRows, tokens, fmt));
+	const archivedPct = $derived(
+		data.sourceCoverage.total_sources
+			? Math.round((data.sourceCoverage.archived / data.sourceCoverage.total_sources) * 100)
+			: 0
+	);
+
+	const lagOpt = $derived(horizontalBar(toRows(data.byTimelineLagBucket, 'lag', 5), tokens, fmt));
 	const impactRows = $derived<Row[]>([
-		{ label: lang === 'es' ? 'Interrupción de servicio' : 'Service disrupted', value: data.impactSummary.service_disrupted },
-		{ label: lang === 'es' ? 'Exfiltración reclamada' : 'Exfiltration claimed', value: data.impactSummary.exfiltration_claimed },
-		{ label: lang === 'es' ? 'Exfiltración confirmada' : 'Exfiltration confirmed', value: data.impactSummary.exfiltration_confirmed },
-		{ label: lang === 'es' ? 'Con conteo de registros' : 'With record count', value: data.impactSummary.has_exposed_records }
+		{ label: es ? 'Interrupción de servicio' : 'Service disrupted', value: data.impactSummary.service_disrupted },
+		{ label: es ? 'Exfiltración reclamada' : 'Exfiltration claimed', value: data.impactSummary.exfiltration_claimed },
+		{ label: es ? 'Exfiltración confirmada' : 'Exfiltration confirmed', value: data.impactSummary.exfiltration_confirmed },
+		{ label: es ? 'Con conteo de registros' : 'With record count', value: data.impactSummary.has_exposed_records }
 	]);
 	const impactOpt = $derived(horizontalBar(impactRows, tokens, fmt));
 	const severityOpt = $derived(donut(toRows(data.bySeverity, 'impact', 6), tokens, fmt));
 	const exposedOpt = $derived(horizontalBar(toRows(data.exposedRecordBuckets, 'bucket', 5), tokens, fmt));
 	const dataTypesOpt = $derived(horizontalBar(toRows(data.exposedDataTypes, 'generic', 8), tokens, fmt));
-	const systemsOpt = $derived(horizontalBar(toRows(data.affectedSystemTypes, 'generic', 8), tokens, fmt));
 
 	const t = $derived({
-		title: lang === 'es' ? 'Estadísticas del registro' : 'Registry statistics',
-		lede:
-			lang === 'es'
-				? 'Actividad, actores, evidencia e impacto de los incidentes documentados.'
-				: 'Activity, actors, evidence, and impact of the documented incidents.',
-		m1: lang === 'es' ? 'Actividad' : 'Activity',
-		m2: lang === 'es' ? 'Quién y a quién' : 'Who and whom',
-		m3: lang === 'es' ? 'Evidencia y fuentes' : 'Evidence and sources',
-		m4: lang === 'es' ? 'Impacto' : 'Impact',
-		peak: lang === 'es' ? 'Mes pico' : 'Peak month',
-		windows: { d30: lang === 'es' ? '30 días' : '30 days', d90: lang === 'es' ? '90 días' : '90 days', y1: lang === 'es' ? '12 meses' : '12 months' },
-		types: lang === 'es' ? 'Tipos de incidente' : 'Incident types',
-		sectors: lang === 'es' ? 'Sectores afectados' : 'Affected sectors',
-		actors: lang === 'es' ? 'Actores más activos' : 'Most active actors',
-		orgType: lang === 'es' ? 'Tipo de organización' : 'Organization type',
-		actorType: lang === 'es' ? 'Tipo de actor' : 'Actor type',
-		sectorType: lang === 'es' ? 'Sector × tipo de incidente' : 'Sector × incident type',
-		sourcesPer: lang === 'es' ? 'Fuentes por incidente' : 'Sources per incident',
-		sourceCat: lang === 'es' ? 'Categoría de fuente' : 'Source category',
-		purpose: lang === 'es' ? 'Propósito de evidencia' : 'Evidence purpose',
-		confidence: lang === 'es' ? 'Confianza de fuentes' : 'Source confidence',
-		publishers: lang === 'es' ? 'Top publicadores' : 'Top publishers',
-		avgSources: lang === 'es' ? 'Promedio por incidente' : 'Average per incident',
-		impactInd: lang === 'es' ? 'Indicadores de impacto' : 'Impact indicators',
-		severity: lang === 'es' ? 'Nivel de impacto' : 'Impact level',
-		exposed: lang === 'es' ? 'Registros expuestos' : 'Exposed records',
-		totalExposed: lang === 'es' ? 'Total reportado' : 'Total reported',
-		dataTypes: lang === 'es' ? 'Tipos de datos expuestos' : 'Exposed data types',
-		systems: lang === 'es' ? 'Sistemas afectados' : 'Affected systems',
-		topExposed: lang === 'es' ? 'Mayores exposiciones de datos' : 'Largest data exposures',
-		colIncident: lang === 'es' ? 'Incidente' : 'Incident',
-		colVictim: lang === 'es' ? 'Víctima' : 'Victim',
-		colDate: lang === 'es' ? 'Fecha' : 'Date',
-		colRecords: lang === 'es' ? 'Registros' : 'Records'
+		title: es ? 'Estadísticas del registro' : 'Registry statistics',
+		lede: es
+			? 'Actividad, evidencia e impacto de los incidentes documentados.'
+			: 'Activity, evidence, and impact of the documented incidents.',
+		m1: es ? 'Actividad' : 'Activity',
+		m2: es ? 'Quién y a quién' : 'Who and whom',
+		m3: es ? 'Evidencia y fuentes' : 'Evidence and sources',
+		m4: es ? 'Cronología e impacto' : 'Timeline and impact',
+		peak: es ? 'Mes pico' : 'Peak month',
+		new30: es ? 'nuevos · 30 d' : 'new · 30d',
+		windows: { d30: es ? '30 días' : '30 days', d90: es ? '90 días' : '90 days', y1: es ? '12 meses' : '12 months' },
+		typesTrend: es ? 'Tipos de incidente en el tiempo' : 'Incident types over time',
+		flow: es ? 'Del actor al incidente' : 'From actor to incident',
+		flowNote: es
+			? 'Flujo de tipo de actor a sector afectado y tipo de incidente.'
+			: 'Flow from actor type to affected sector and incident type.',
+		types: es ? 'Tipos de incidente' : 'Incident types',
+		sectors: es ? 'Sectores afectados' : 'Affected sectors',
+		actors: es ? 'Actores más activos' : 'Most active actors',
+		sectorType: es ? 'Sector × tipo de incidente' : 'Sector × incident type',
+		actorSector: es ? 'Actor × sector' : 'Actor × sector',
+		orgType: es ? 'Tipo de organización × incidente' : 'Organization type × incident',
+		m5: es ? 'Respuesta y divulgación' : 'Response and disclosure',
+		reportingDelay: es ? 'Demora hasta divulgación, por tipo' : 'Disclosure delay, by type',
+		reportingDelayNote: es
+			? 'Días entre la fecha del incidente y su reporte público (mediana, rango intercuartil).'
+			: 'Days between the incident date and its public report (median, interquartile range).',
+		response: es ? '¿Respondió la organización?' : 'Did the target respond?',
+		responseNote: es
+			? 'Incidentes con un comunicado oficial de la organización afectada.'
+			: 'Incidents with an official statement from the affected organization.',
+		respShare: es ? 'respondieron oficialmente' : 'responded officially',
+		responseDelayTitle: es ? 'Demora de la respuesta oficial' : 'Official response delay',
+		responseDelayNote: es ? 'Mediana' : 'Median',
+		based: es ? 'sobre' : 'based on',
+		respCases: es ? 'casos con respuesta fechada' : 'cases with a dated response',
+		sourcesPer: es ? 'Fuentes por incidente' : 'Sources per incident',
+		avgSources: es ? 'Promedio por incidente' : 'Average per incident',
+		strength: es ? 'Fortaleza de la evidencia' : 'Evidence strength',
+		strengthNote: es ? 'Incidentes que cumplen cada condición.' : 'Incidents meeting each condition.',
+		archived: es ? 'Fuentes archivadas' : 'Archived sources',
+		publishers: es ? 'Principales publicadores' : 'Top publishers',
+		lag: es ? 'Del reclamo al reporte' : 'Claim to disclosure',
+		lagMedian: es ? 'Mediana' : 'Median',
+		lagDays: es ? 'días' : 'days',
+		lagNote: es ? 'incidentes comparables' : 'comparable incidents',
+		impactInd: es ? 'Indicadores de impacto' : 'Impact indicators',
+		severity: es ? 'Nivel de impacto' : 'Impact level',
+		exposed: es ? 'Registros expuestos' : 'Exposed records',
+		totalExposed: es ? 'Total reportado' : 'Total reported',
+		dataTypes: es ? 'Tipos de datos expuestos' : 'Exposed data types'
 	});
 </script>
 
@@ -314,7 +486,7 @@
 	<title>{t.title} | RegistroCiberVE</title>
 	<meta
 		name="description"
-		content="Panel estadístico de incidentes, actores, evidencia e impacto del registro RegistroCiberVE."
+		content="Panel estadístico de incidentes, verificación, evidencia e impacto del registro RegistroCiberVE."
 	/>
 </svelte:head>
 
@@ -335,6 +507,39 @@
 	</figure>
 {/snippet}
 
+<!-- A heat grid: row labels down the side, column headers across the top, each
+     cell tinted from neutral toward brand by its share of the matrix max. -->
+{#snippet heatGrid(title: string, mx: { xs: string[]; ys: string[]; cells: { x: number; y: number; value: number }[]; max: number })}
+	<figure class="min-w-0">
+		<figcaption class="mb-3 text-sm font-semibold text-foreground">{title}</figcaption>
+		<div class="overflow-x-auto">
+			<div
+				class="grid min-w-[560px] gap-1 text-xs"
+				style="grid-template-columns: 120px repeat({mx.xs.length}, minmax(56px, 1fr))"
+			>
+				<div></div>
+				{#each mx.xs as x (x)}
+					<div class="truncate self-end pb-1 text-center font-medium text-muted-foreground">{x}</div>
+				{/each}
+				{#each mx.ys as y, yi (y)}
+					<div class="truncate self-center py-1 pr-2 font-medium text-foreground">{y}</div>
+					{#each mx.cells.filter((c) => c.y === yi) as c (c.x)}
+						<div
+							class={[
+								'tnum flex min-h-9 items-center justify-center rounded-md',
+								mx.max && c.value / mx.max > 0.5 ? 'text-primary-foreground' : 'text-foreground'
+							]}
+							style="--heat: {mx.max ? Math.round((c.value / mx.max) * 100) : 0}%"
+						>
+							{c.value || ''}
+						</div>
+					{/each}
+				{/each}
+			</div>
+		</div>
+	</figure>
+{/snippet}
+
 <main class="bg-background text-foreground">
 	<div class="mx-auto max-w-6xl px-6 pt-14 pb-20 sm:pt-20">
 		<!-- Masthead -->
@@ -343,12 +548,16 @@
 			<p class="mt-2 max-w-2xl text-sm text-muted-foreground">{t.lede}</p>
 		</header>
 
-		<!-- KPI row, open and hairline-divided -->
-		<dl class="mt-8 grid grid-cols-2 gap-x-8 gap-y-6 border-y border-border py-6 sm:grid-cols-4 sm:divide-x sm:divide-border">
-			{#each kpis as kpi (kpi.label)}
-				<div class="sm:px-6 sm:first:pl-0">
+		<!-- KPI ledger cards: value + sparkline + 30-day delta -->
+		<dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+			{#each kpis as kpi (kpi.key)}
+				<div class="rounded-lg border border-border bg-card p-4">
 					<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{kpi.label}</dt>
-					<dd class="tnum mt-2 text-4xl font-semibold text-foreground">{kpi.value}</dd>
+					<dd class="tnum mt-1.5 text-3xl font-semibold text-foreground sm:text-4xl">{kpi.value}</dd>
+					<div class="mt-3 flex items-end justify-between gap-2">
+						<EChart option={sparkOpts[kpi.key]} class="h-8 flex-1" />
+						<span class="tnum text-[11px] whitespace-nowrap text-muted-foreground">{kpi.delta} {t.new30}</span>
+					</div>
 				</div>
 			{/each}
 		</dl>
@@ -376,6 +585,9 @@
 					{/each}
 				</dl>
 			</div>
+			<div class="mt-12">
+				{@render chart(t.typesTrend, typesRiverOpt, 'h-72')}
+			</div>
 		</section>
 
 		<!-- 02 · Who and whom -->
@@ -384,42 +596,22 @@
 			<div class="grid gap-x-12 gap-y-10 sm:grid-cols-2">
 				{@render chart(t.types, typesOpt, 'h-64')}
 				{@render chart(t.sectors, sectorsOpt, 'h-64')}
+			</div>
+			<div class="mt-10">
 				{@render chart(t.actors, actorsOpt, 'h-72')}
-				{@render chart(t.orgType, orgOpt, 'h-72')}
 			</div>
-			<div class="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2">
-				{@render chart(t.actorType, actorTypeOpt, 'h-72')}
-				<figure class="min-w-0">
-					<figcaption class="mb-3 text-sm font-semibold text-foreground">{t.sectorType}</figcaption>
-					<div class="overflow-x-auto">
-						<div
-							class="grid min-w-[560px] gap-1 text-xs"
-							style="grid-template-columns: 120px repeat({sectorTypeMx.xs.length}, minmax(56px, 1fr))"
-						>
-							<div></div>
-							{#each sectorTypeMx.xs as x (x)}
-								<div class="truncate self-end pb-1 text-center font-medium text-muted-foreground">{x}</div>
-							{/each}
-							{#each sectorTypeMx.ys as y, yi (y)}
-								<div class="truncate self-center py-1 pr-2 font-medium text-foreground">{y}</div>
-								{#each sectorTypeMx.cells.filter((c) => c.y === yi) as c (c.x)}
-									<div
-										class={[
-											'tnum flex min-h-9 items-center justify-center rounded-md',
-											sectorTypeMx.max && c.value / sectorTypeMx.max > 0.5
-												? 'text-primary-foreground'
-												: 'text-foreground'
-										]}
-										style="--heat: {sectorTypeMx.max ? Math.round((c.value / sectorTypeMx.max) * 100) : 0}%"
-									>
-										{c.value || ''}
-									</div>
-								{/each}
-							{/each}
-						</div>
-					</div>
-				</figure>
+			<div class="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+				{@render heatGrid(t.sectorType, sectorTypeMx)}
+				{@render heatGrid(t.actorSector, actorSectorMx)}
 			</div>
+			<div class="mt-10">
+				{@render heatGrid(t.orgType, orgTypeMx)}
+			</div>
+			<figure class="mt-12 min-w-0">
+				<figcaption class="text-sm font-semibold text-foreground">{t.flow}</figcaption>
+				<p class="mt-1 mb-3 max-w-2xl text-xs text-muted-foreground">{t.flowNote}</p>
+				<EChart option={sankeyOpt} class="h-96" />
+			</figure>
 		</section>
 
 		<!-- 03 · Evidence and sources -->
@@ -432,20 +624,32 @@
 						{t.avgSources}: <span class="tnum font-semibold text-foreground">{data.evidencePerIncident.avg}</span> · máx. <span class="tnum font-semibold text-foreground">{data.evidencePerIncident.max}</span>
 					</p>
 				</div>
-				{@render chart(t.sourceCat, sourceCatOpt, 'h-64')}
-				{@render chart(t.purpose, purposeOpt, 'h-64')}
-				{@render chart(t.confidence, confidenceOpt, 'h-64')}
+				<div class="min-w-0">
+					{@render chart(t.strength, evidenceStrengthOpt, 'h-56')}
+					<p class="mt-3 text-xs text-muted-foreground">
+						{t.archived}: <span class="tnum font-semibold text-foreground">{archivedPct}%</span> ({fmt(data.sourceCoverage.archived)} / {fmt(data.sourceCoverage.total_sources)}). {t.strengthNote}
+					</p>
+				</div>
 			</div>
 			<div class="mt-10">
-				{@render chart(t.publishers, publishersOpt, 'h-72')}
+				{@render chart(t.publishers, publishersOpt, 'h-64')}
 			</div>
 		</section>
 
-		<!-- 04 · Impact -->
+		<!-- 04 · Timeline and impact -->
 		<section class="mt-16">
 			{@render marker('04', t.m4)}
 			<div class="grid gap-x-12 gap-y-10 sm:grid-cols-2">
-				{@render chart(t.impactInd, impactOpt, 'h-56')}
+				<figure class="min-w-0">
+					<figcaption class="mb-3 text-sm font-semibold text-foreground">{t.lag}</figcaption>
+					{#if data.timelineLag.median_days != null}
+						<p class="mb-4 text-sm text-muted-foreground">
+							{t.lagMedian}: <span class="tnum text-2xl font-semibold text-foreground">{fmt(data.timelineLag.median_days)}</span> {t.lagDays}
+							<span class="text-xs">· {fmt(data.timelineLag.comparable)} {t.lagNote}</span>
+						</p>
+					{/if}
+					<EChart option={lagOpt} class="h-44" />
+				</figure>
 				{@render chart(t.severity, severityOpt, 'h-64')}
 				<div class="min-w-0">
 					{@render chart(t.exposed, exposedOpt, 'h-52')}
@@ -453,46 +657,43 @@
 						{t.totalExposed}: <span class="tnum font-semibold text-foreground">{fmt(totalExposed)}</span> ({fmtCompact(totalExposed)}).
 					</p>
 				</div>
-				{@render chart(t.dataTypes, dataTypesOpt, 'h-64')}
-				{@render chart(t.systems, systemsOpt, 'h-64')}
+				{@render chart(t.impactInd, impactOpt, 'h-56')}
 			</div>
+			<div class="mt-10">
+				{@render chart(t.dataTypes, dataTypesOpt, 'h-64')}
+			</div>
+		</section>
 
-			<!-- Largest data exposures: an open table, not a card -->
-			<div class="mt-12">
-				<h3 class="mb-4 text-sm font-semibold text-foreground">{t.topExposed}</h3>
-				<div class="overflow-x-auto">
-					<table class="w-full min-w-[640px] text-left text-sm">
-						<thead class="border-b border-border text-[11px] font-semibold tracking-[0.1em] text-muted-foreground uppercase">
-							<tr>
-								<th class="py-2 pr-4">{t.colIncident}</th>
-								<th class="py-2 pr-4">{t.colVictim}</th>
-								<th class="py-2 pr-4">{t.colDate}</th>
-								<th class="py-2 text-right">{t.colRecords}</th>
-							</tr>
-						</thead>
-						<tbody class="divide-y divide-border">
-							{#each data.topExposedIncidents as row (row.id)}
-								<tr class="transition-colors hover:bg-muted/40">
-									<td class="max-w-[340px] py-3 pr-4">
-										<a class="font-medium text-foreground hover:text-brand" href={`/incidents/${row.id}`}>
-											{row.title}
-										</a>
-									</td>
-									<td class="py-3 pr-4 text-muted-foreground">{row.victim}</td>
-									<td class="tnum py-3 pr-4 text-muted-foreground">{formatDate(row.date, lang) ?? '—'}</td>
-									<td class="tnum py-3 text-right font-semibold text-foreground">{fmt(row.exposed_record_count)}</td>
-								</tr>
-							{/each}
-						</tbody>
-					</table>
+		<!-- 05 · Response and disclosure -->
+		<section class="mt-16">
+			{@render marker('05', t.m5)}
+			<figure class="min-w-0">
+				<figcaption class="text-sm font-semibold text-foreground">{t.reportingDelay}</figcaption>
+				<p class="mt-1 mb-3 max-w-2xl text-xs text-muted-foreground">{t.reportingDelayNote}</p>
+				<EChart option={reportingBoxOpt} class="h-72" />
+			</figure>
+			<div class="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+				<div class="min-w-0">
+					{@render chart(t.response, responseOpt, 'h-64')}
+					<p class="mt-3 text-xs text-muted-foreground">
+						<span class="tnum font-semibold text-foreground">{respondedPct}%</span> {t.respShare} ({fmt(data.officialResponse.responded)} / {fmt(data.officialResponse.responded + data.officialResponse.no_response + data.officialResponse.unknown)}). {t.responseNote}
+					</p>
 				</div>
+				<figure class="min-w-0">
+					<figcaption class="mb-3 text-sm font-semibold text-foreground">{t.responseDelayTitle}</figcaption>
+					<p class="mb-4 text-sm text-muted-foreground">
+						{t.responseDelayNote}: <span class="tnum text-2xl font-semibold text-foreground">{fmt(responseDelay.median)}</span> {t.lagDays}
+						<span class="text-xs">· {t.based} {fmt(responseDelay.n)} {t.respCases}</span>
+					</p>
+					<EChart option={responseDelayOpt} class="h-44" />
+				</figure>
 			</div>
 		</section>
 	</div>
 </main>
 
 <style>
-	/* Heatmap cell tint: brand mixed into muted by the per-cell --heat ratio. */
+	/* Heat grid cell tint: brand mixed into muted by the per-cell --heat ratio. */
 	[style*='--heat'] {
 		background: color-mix(in oklch, var(--brand) var(--heat), var(--muted));
 	}

@@ -19,6 +19,7 @@ type VictimRecord = {
 		city: string | null;
 		employee_count_min: number | null;
 		employee_count_max: number | null;
+		social_links: { platform: string; url: string; handle?: string }[];
 	};
 	summary: {
 		incident_count: number;
@@ -64,7 +65,8 @@ export const load: PageServerLoad = async ({ params }) => {
 					'state', NULL::text,
 					'city', NULL::text,
 					'employee_count_min', NULL::int,
-					'employee_count_max', NULL::int
+					'employee_count_max', NULL::int,
+					'social_links', COALESCE(v.social_links, '[]'::jsonb)
 				) AS victim,
 				jsonb_build_object(
 					'incident_count', count(i.id)::int,
@@ -109,7 +111,14 @@ export const load: PageServerLoad = async ({ params }) => {
 			error(404, 'Victim not found.');
 		}
 
-		return { record };
+		const socialLinks = Array.isArray(record.victim.social_links)
+			? record.victim.social_links.filter(
+					(link): link is { platform: string; url: string; handle?: string } =>
+						!!link && typeof link.platform === 'string' && typeof link.url === 'string'
+				)
+			: [];
+
+		return { record: { ...record, victim: { ...record.victim, social_links: socialLinks } } };
 	} catch (cause) {
 		if (cause && typeof cause === 'object' && 'status' in cause) {
 			throw cause;

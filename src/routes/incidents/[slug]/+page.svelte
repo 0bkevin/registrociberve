@@ -1,23 +1,29 @@
 <script lang="ts">
+	import { getContext } from 'svelte';
 	import {
 		Activity,
 		ArrowLeft,
-		ArrowRight,
 		CalendarDays,
-		CheckCircle2,
 		Clock,
-		Database,
 		ExternalLink,
-		FileText,
 		Globe,
 		Info,
-		Moon,
 		ShieldAlert,
-		Sun,
 		User
 	} from '@lucide/svelte';
 
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
+	import SocialIcon from '$lib/components/SocialIcon.svelte';
+	import * as Tooltip from '$lib/components/ui/tooltip';
+	import { UI_CONTEXT, type UIState } from '$lib/ui';
+	import {
+		actorTypeLabel,
+		copy,
+		formatDate,
+		orgTypeLabel,
+		sectorLabel,
+		typeLabel
+	} from '$lib/i18n';
 
 	type RecordData = {
 		record: {
@@ -33,6 +39,7 @@
 				verification_status: string | null;
 			};
 			victim: {
+				id: string | null;
 				name: string | null;
 				website_url: string | null;
 				domain: string | null;
@@ -40,8 +47,10 @@
 				industry: string | null;
 				organization_type: string | null;
 				country: string | null;
+				social_links: { platform: string; url: string; handle?: string }[];
 			};
 			attacker: {
+				id: string | null;
 				name: string | null;
 				aliases: string[];
 				actor_type: string | null;
@@ -91,237 +100,336 @@
 
 	let { data }: { data: RecordData } = $props();
 
+	const ui = getContext<UIState>(UI_CONTEXT);
+	const lang = $derived(ui.lang);
+	const t = $derived(copy(lang));
+
 	const record = $derived(data.record);
-	const humanize = (value: string | null | undefined) => value?.replaceAll('_', ' ') ?? 'unknown';
+
+	// Free-text enum values with no dedicated translation map (event types,
+	// evidence roles, impact descriptors): source data, humanized in place.
+	const humanize = (value: string | null | undefined) => value?.replaceAll('_', ' ') ?? t.incident.unknown;
+
 	const incidentDate = $derived(
 		record.timeline.best_estimated_incident_date ??
 			record.timeline.actor_claim_date ??
 			record.timeline.first_public_report_date ??
-			'undated'
+			null
 	);
-	const primaryEvidenceUrl = $derived(record.verification.best_source_url ?? record.sources.find((source) => source.url)?.url ?? null);
+	const incidentDateLabel = $derived(formatDate(incidentDate, lang) ?? incidentDate ?? t.recent.undated);
+
 	const impactDetails = $derived([
 		...record.impact.compromised_information,
 		...record.impact.affected_systems,
 		...record.impact.data_formats
 	]);
 
-	function toggleTheme() {
-		document.documentElement.classList.toggle('dark');
-	}
+	// Names link through to the actor's / target's own page when we have the id.
+	const victimHref = $derived(
+		record.victim.id ? `/victims/${encodeURIComponent(record.victim.id)}` : null
+	);
+	const attackerHref = $derived(
+		record.attacker.id ? `/attackers/${encodeURIComponent(record.attacker.id)}` : null
+	);
+
+	// The header lede already carries the description. The Overview only earns its
+	// place when the detailed text adds something beyond that summary (or there is
+	// a verification note), so the same paragraph never appears twice.
+	const detailedDescription = $derived(
+		record.incident.detailed_description &&
+			record.incident.detailed_description !== record.incident.short_description
+			? record.incident.detailed_description
+			: null
+	);
+	const hasVerificationNote = $derived(
+		!!record.verification.review_recommendation || record.verification.missing_evidence.length > 0
+	);
+	const hasOverview = $derived(!!detailedDescription || hasVerificationNote);
+
+	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
+	const fmtNum = (value: number) => nf.format(value);
+
+	// The impact section opens when there is any figure, summary, or descriptor.
+	const hasImpact = $derived(
+		impactDetails.length > 0 ||
+			!!record.impact.impact_summary ||
+			record.impact.leaked_record_count != null ||
+			record.impact.affected_people_count != null
+	);
 </script>
 
 <svelte:head>
 	<title>{record.incident.title ?? 'Incident'} | RegistroCiberVE</title>
-	<meta name="description" content={record.incident.short_description ?? 'RegistroCiberVE incident record'} />
+	<meta
+		name="description"
+		content={record.incident.short_description ?? 'RegistroCiberVE incident record'}
+	/>
 </svelte:head>
 
-<main class="min-h-screen bg-[#Fcfcfc] text-black antialiased selection:bg-[#7a0016] selection:text-white transition-colors duration-300 dark:bg-[#09090b] dark:text-white">
-	<div class="fixed right-6 top-6 z-50 flex gap-2">
-		<a href="/incidents" class="inline-flex size-10 items-center justify-center rounded-full border border-black/10 bg-white/80 text-black/70 shadow-sm backdrop-blur-md transition hover:scale-105 hover:bg-white dark:border-white/10 dark:bg-black/80 dark:text-white/70 dark:hover:bg-black" aria-label="Back to incidents">
-			<ArrowLeft class="size-5" />
+<main class="bg-background text-foreground">
+	<div class="mx-auto max-w-6xl px-6 py-10">
+		<a
+			href="/incidents"
+			class="group inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:underline"
+		>
+			<ArrowLeft class="size-4 transition-transform group-hover:-translate-x-0.5" />
+			{t.incident.back}
 		</a>
-		<button onclick={toggleTheme} class="inline-flex size-10 items-center justify-center rounded-full border border-black/10 bg-white/80 text-black/70 shadow-sm backdrop-blur-md transition hover:scale-105 hover:bg-white dark:border-white/10 dark:bg-black/80 dark:text-white/70 dark:hover:bg-black" aria-label="Toggle theme">
-			<span class="dark:hidden"><Moon class="size-5" /></span>
-			<span class="hidden dark:inline-block"><Sun class="size-5" /></span>
-		</button>
-	</div>
 
-	<div class="mx-auto max-w-6xl px-6 py-10 lg:py-16">
-		<div class="mb-8">
-			<a href="/incidents" class="mb-8 inline-flex items-center gap-2 text-sm font-bold text-black/50 transition hover:text-[#7a0016] dark:text-white/50 dark:hover:text-[#ff4d6d]">
-				<ArrowLeft class="size-4" />
-				All incidents
-			</a>
-
-			<div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-				<div class="flex flex-wrap items-center gap-2">
-					<div class="inline-flex items-center gap-1.5 rounded-md bg-[#7a0016] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-sm dark:bg-[#ff4d6d] dark:text-black">
-						<ShieldAlert class="size-3.5" />
-						{humanize(record.incident.incident_type)}
-					</div>
-					<div class="inline-flex items-center gap-1.5 rounded-md border border-black/10 bg-black/5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-black/70 dark:border-white/10 dark:bg-white/5 dark:text-white/70">
-						<Clock class="size-3.5" />
-						{incidentDate}
-					</div>
-				</div>
+		<!-- Full-width header: the title and lede run edge to edge across the page. -->
+		<header class="mt-6">
+			<div class="flex flex-wrap items-center gap-2">
+				<span
+					class="inline-flex items-center gap-1.5 rounded-md bg-primary px-2.5 py-1 text-xs font-semibold tracking-wide text-primary-foreground uppercase"
+				>
+					<ShieldAlert class="size-3.5" />
+					{typeLabel(record.incident.incident_type, lang)}
+				</span>
+				<span
+					class="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+				>
+					<Clock class="size-3.5" />
+					<time class="tnum">{incidentDateLabel}</time>
+				</span>
 			</div>
 
-			<h1 class="mb-8 max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-normal text-black dark:text-white sm:text-5xl lg:text-6xl">
+			<h1 class="mt-4 text-balance text-4xl leading-[1.08] font-bold tracking-tight text-foreground sm:text-5xl">
 				{record.incident.title ?? 'Untitled incident'}
 			</h1>
 
-			<div class="border-l-4 border-[#7a0016] pl-5 dark:border-[#ff4d6d]">
-				<p class="max-w-3xl text-lg font-medium leading-relaxed text-black/70 dark:text-white/70 sm:text-xl">
-					{record.incident.short_description ?? 'No short description is available for this incident.'}
-				</p>
-			</div>
-		</div>
+			<p class="mt-5 text-lg leading-relaxed text-muted-foreground sm:text-xl">
+				{record.incident.short_description ?? t.incident.noShortDescription}
+			</p>
+		</header>
 
-		<div class="mb-12 border-b border-black/10 py-6 dark:border-white/10">
-		<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-				<!-- Target -->
-				<div>
-					<div class="flex items-center gap-2 text-black/50 dark:text-white/50 mb-2">
-						<Globe class="size-3.5" />
-						<span class="text-[10px] font-bold uppercase tracking-widest">Target</span>
-					</div>
-					<div class="font-bold text-lg text-black dark:text-white line-clamp-1" title={record.victim.name ?? ''}>{record.victim.name ?? 'Unknown target'}</div>
-					<div class="text-sm text-black/50 dark:text-white/50 capitalize mt-1">{humanize(record.victim.sector)} Sector</div>
+		<!-- Key facts: a full-width row of cards (the before-version style). The
+		     target and actor names link through to their own pages and reveal the
+		     full name in a tooltip when truncated. -->
+		<Tooltip.Provider delayDuration={150}>
+			<dl class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+				<div class="min-w-0 rounded-xl border border-border bg-card p-5 shadow-sm">
+					<dt class="flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
+						<Globe class="size-3.5 shrink-0" />
+						{t.incident.target}
+					</dt>
+					<dd class="mt-2 min-w-0">
+						<Tooltip.Root>
+							<Tooltip.Trigger>
+								{#snippet child({ props })}
+									{#if victimHref}
+										<a
+											href={victimHref}
+											{...props}
+											class="block max-w-full truncate text-lg font-bold text-foreground outline-none transition-colors hover:text-brand focus-visible:underline"
+										>
+											{record.victim.name ?? t.recent.unknownTarget}
+										</a>
+									{:else}
+										<span {...props} class="block max-w-full truncate text-lg font-bold text-foreground">
+											{record.victim.name ?? t.recent.unknownTarget}
+										</span>
+									{/if}
+								{/snippet}
+							</Tooltip.Trigger>
+							<Tooltip.Content>{record.victim.name ?? t.recent.unknownTarget}</Tooltip.Content>
+						</Tooltip.Root>
+					</dd>
+					<p class="mt-0.5 truncate text-xs text-muted-foreground">{sectorLabel(record.victim.sector, lang)}</p>
 				</div>
-				
-				<!-- Actor -->
-				<div class="md:pl-8 md:border-l border-black/10 dark:border-white/10">
-					<div class="flex items-center gap-2 text-black/50 dark:text-white/50 mb-2">
-						<User class="size-3.5" />
-						<span class="text-[10px] font-bold uppercase tracking-widest">Threat Actor</span>
-					</div>
-					<div class="font-bold text-lg text-[#7a0016] dark:text-[#ff4d6d] line-clamp-1">{record.attacker.name ?? 'Unknown actor'}</div>
-					<div class="text-sm text-black/50 dark:text-white/50 mt-1 capitalize">{humanize(record.attacker.actor_type)}</div>
+
+				<div class="min-w-0 rounded-xl border border-border bg-card p-5 shadow-sm">
+					<dt class="flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
+						<User class="size-3.5 shrink-0" />
+						{t.incident.threatActor}
+					</dt>
+					<dd class="mt-2 min-w-0">
+						<Tooltip.Root>
+							<Tooltip.Trigger>
+								{#snippet child({ props })}
+									{#if attackerHref}
+										<a
+											href={attackerHref}
+											{...props}
+											class="block max-w-full truncate text-lg font-bold text-brand outline-none transition-opacity hover:opacity-80 focus-visible:underline"
+										>
+											{record.attacker.name ?? t.recent.unknownActor}
+										</a>
+									{:else}
+										<span {...props} class="block max-w-full truncate text-lg font-bold text-brand">
+											{record.attacker.name ?? t.recent.unknownActor}
+										</span>
+									{/if}
+								{/snippet}
+							</Tooltip.Trigger>
+							<Tooltip.Content>{record.attacker.name ?? t.recent.unknownActor}</Tooltip.Content>
+						</Tooltip.Root>
+					</dd>
+					<p class="mt-0.5 truncate text-xs text-muted-foreground">{actorTypeLabel(record.attacker.actor_type, lang)}</p>
 				</div>
 
-				<!-- Verification -->
-				<div class="md:pl-8 md:border-l border-black/10 dark:border-white/10">
-					<div class="flex items-center gap-2 text-black/50 dark:text-white/50 mb-2">
-						<CheckCircle2 class="size-3.5" />
-						<span class="text-[10px] font-bold uppercase tracking-widest">Status</span>
-					</div>
-					<div class="font-bold text-lg text-black dark:text-white capitalize">{humanize(record.incident.verification_status)}</div>
-				</div>
-
-				<!-- Impact -->
-				<div class="md:pl-8 md:border-l border-black/10 dark:border-white/10">
-					<div class="flex items-center gap-2 text-black/50 dark:text-white/50 mb-2">
-						<Activity class="size-3.5" />
-						<span class="text-[10px] font-bold uppercase tracking-widest">Known Impact</span>
-					</div>
-					<div class="font-bold text-lg text-black dark:text-white capitalize">{humanize(record.impact.victim_risk_level)}</div>
-					<div class="text-sm text-black/50 dark:text-white/50 capitalize mt-1">{humanize(record.incident.impact_level)}</div>
-				</div>
-			</div>
-		</div>
-
-		<div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_320px] lg:gap-20">
-			<div class="space-y-16">
-				<section>
-					<h2 class="mb-6 flex items-center gap-3 text-2xl font-extrabold text-black dark:text-white">
-						<FileText class="size-6 text-[#7a0016] dark:text-[#ff4d6d]" />
-						Incident Overview
-					</h2>
-
-					<div class="max-w-none text-lg leading-relaxed text-black/80 dark:text-white/80">
-						<p>{record.incident.detailed_description ?? record.incident.short_description ?? 'No detailed description is available for this incident.'}</p>
-					</div>
-
-					{#if record.verification.review_recommendation || record.verification.missing_evidence.length > 0}
-						<div class="mt-8 flex gap-4 border-l-4 border-[#7a0016] bg-[#7a0016]/5 p-5 dark:border-[#ff4d6d] dark:bg-[#ff4d6d]/10">
-							<Info class="mt-0.5 size-5 shrink-0 text-[#7a0016] dark:text-[#ff4d6d]" />
-							<div>
-								<h4 class="mb-1 text-sm font-bold uppercase tracking-wider text-[#7a0016] dark:text-[#ff4d6d]">Verification Note</h4>
-								<p class="text-base font-medium text-black/80 dark:text-white/80">
-									{record.verification.review_recommendation ?? record.verification.missing_evidence[0]}
-								</p>
-							</div>
-						</div>
+				<div class="min-w-0 rounded-xl border border-border bg-card p-5 shadow-sm">
+					<dt class="flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
+						<Activity class="size-3.5 shrink-0" />
+						{t.incident.knownImpact}
+					</dt>
+					<dd class="mt-2 text-lg font-bold text-foreground capitalize">{humanize(record.impact.victim_risk_level)}</dd>
+					{#if record.incident.impact_level}
+						<p class="mt-0.5 text-xs text-muted-foreground capitalize">{humanize(record.incident.impact_level)}</p>
 					{/if}
-				</section>
+				</div>
+			</dl>
+		</Tooltip.Provider>
 
-				{#if impactDetails.length > 0 || record.impact.impact_summary}
-					<hr class="border-black/10 dark:border-white/10" />
+		<div class="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
+			<div class="space-y-14">
+				{#if hasOverview}
 					<section>
-						<h2 class="mb-6 flex items-center gap-3 text-2xl font-extrabold text-black dark:text-white">
-							<Activity class="size-6 text-[#7a0016] dark:text-[#ff4d6d]" />
-							Impact Details
-						</h2>
-						{#if record.impact.impact_summary}
-							<p class="mb-5 text-lg leading-relaxed text-black/75 dark:text-white/75">{record.impact.impact_summary}</p>
+						<h2 class="mb-5 text-2xl font-bold text-foreground">{t.incident.overview}</h2>
+
+						{#if detailedDescription}
+							<p class="max-w-prose text-lg leading-relaxed text-foreground/85">{detailedDescription}</p>
 						{/if}
-						<div class="flex flex-wrap gap-2">
-							{#each impactDetails as detail (detail)}
-								<span class="rounded-md border border-black/10 px-3 py-1.5 text-sm font-semibold capitalize text-black/70 dark:border-white/10 dark:text-white/70">{humanize(detail)}</span>
-							{/each}
-						</div>
+
+						{#if hasVerificationNote}
+							<!-- Verification note: a bordered inset on a faint fill (no side-stripe). -->
+							<div class="flex gap-4 rounded-xl border border-border bg-muted/50 p-5 {detailedDescription ? 'mt-6' : ''}">
+								<Info class="mt-0.5 size-5 shrink-0 text-brand" />
+								<div>
+									<h3 class="mb-1 text-sm font-bold tracking-wide text-brand uppercase">
+										{t.incident.verificationNote}
+									</h3>
+									<p class="text-base leading-relaxed text-foreground/80">
+										{record.verification.review_recommendation ?? record.verification.missing_evidence[0]}
+									</p>
+								</div>
+							</div>
+						{/if}
 					</section>
 				{/if}
 
-				<hr class="border-black/10 dark:border-white/10" />
+				{#if hasImpact}
+					<section>
+						<h2 class="mb-5 text-2xl font-bold text-foreground">{t.incident.impactDetails}</h2>
+
+						{#if record.impact.leaked_record_count != null || record.impact.affected_people_count != null}
+							<!-- Headline figures as inline editorial facts: the number leads, the
+							     label trails as quiet running text. No boxed hero metric. -->
+							<div class="mb-6 flex flex-wrap items-baseline gap-x-10 gap-y-3">
+								{#if record.impact.leaked_record_count != null}
+									<p class="flex items-baseline gap-2.5">
+										<span class="tnum text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+											{fmtNum(record.impact.leaked_record_count)}
+										</span>
+										<span class="text-sm text-muted-foreground">{t.incident.exposedRecords}</span>
+									</p>
+								{/if}
+								{#if record.impact.affected_people_count != null}
+									<p class="flex items-baseline gap-2.5">
+										<span class="tnum text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+											{fmtNum(record.impact.affected_people_count)}
+										</span>
+										<span class="text-sm text-muted-foreground">{t.incident.affectedPeople}</span>
+									</p>
+								{/if}
+							</div>
+						{/if}
+
+						{#if record.impact.impact_summary}
+							<p class="mb-5 max-w-prose text-lg leading-relaxed text-foreground/80">{record.impact.impact_summary}</p>
+						{/if}
+						{#if impactDetails.length > 0}
+							<div class="flex flex-wrap gap-2">
+								{#each impactDetails as detail (detail)}
+									<span class="rounded-md border border-border bg-muted/50 px-3 py-1.5 text-sm font-medium text-muted-foreground capitalize">
+										{humanize(detail)}
+									</span>
+								{/each}
+							</div>
+						{/if}
+					</section>
+				{/if}
 
 				<section>
-					<h2 class="mb-8 flex items-center gap-3 text-2xl font-extrabold text-black dark:text-white">
-						<CalendarDays class="size-6 text-[#7a0016] dark:text-[#ff4d6d]" />
-						Timeline of Events
-					</h2>
+					<h2 class="mb-7 text-2xl font-bold text-foreground">{t.incident.timeline}</h2>
 
 					{#if record.timeline.events.length > 0}
-						<div class="relative space-y-8 pl-8">
-							<div class="absolute bottom-3 left-[15px] top-3 w-[2px] bg-gradient-to-b from-[#7a0016] via-black/10 to-transparent dark:from-[#ff4d6d] dark:via-white/10"></div>
+						<div class="relative space-y-6 pl-8">
+							<span class="absolute top-3 bottom-3 left-[15px] w-px bg-border" aria-hidden="true"></span>
 
 							{#each record.timeline.events as event, i (event.description ?? `${event.date}-${i}`)}
-								<div class="group relative flex items-start gap-6">
-									<div class="absolute -left-[32px] top-2 z-10 size-4 rounded-full border-4 border-[#Fcfcfc] transition dark:border-[#09090b] {i === 0 ? 'bg-[#7a0016] shadow-[0_0_0_2px_rgba(122,0,22,0.2)] dark:bg-[#ff4d6d] dark:shadow-[0_0_0_2px_rgba(255,77,109,0.2)]' : 'bg-black/30 group-hover:bg-black/50 dark:bg-white/30 dark:group-hover:bg-white/50'}"></div>
+								<div class="group relative">
+									<span
+										class="absolute top-6 -left-[24px] z-10 size-3.5 rounded-full ring-4 ring-background {i === 0
+											? 'bg-brand'
+											: 'bg-border'}"
+										aria-hidden="true"
+									></span>
 
-									<div class="flex-1 rounded-xl border border-black/5 bg-black/[0.02] p-5 shadow-sm transition hover:border-black/10 hover:bg-black/[0.04] hover:shadow-md dark:border-white/5 dark:bg-white/[0.02] dark:hover:border-white/10 dark:hover:bg-white/[0.04]">
+									<div class="rounded-xl border border-border bg-card p-5 shadow-sm transition hover:border-brand/40 hover:shadow-md">
 										<div class="mb-3 flex flex-wrap items-center gap-3">
-											<time class="flex items-center gap-2 text-base font-bold text-black dark:text-white">
-												<CalendarDays class="size-4 text-black/40 dark:text-white/40" />
-												{event.date ?? 'undated'}
+											<time class="tnum text-base font-bold text-foreground">
+												{formatDate(event.date, lang) ?? event.date ?? t.recent.undated}
 											</time>
-											<span class="rounded-md border border-black/10 bg-[#Fcfcfc] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-black/70 dark:border-white/10 dark:bg-[#09090b] dark:text-white/70">
-												{humanize(event.type)}
-											</span>
+											{#if event.type}
+												<span class="rounded-md border border-border bg-muted px-2.5 py-1 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
+													{humanize(event.type)}
+												</span>
+											{/if}
 										</div>
-										<p class="text-base leading-relaxed text-black/80 dark:text-white/80">{event.description ?? 'No event description available.'}</p>
+										<p class="text-base leading-relaxed text-foreground/80">{event.description ?? t.incident.noDescription}</p>
 									</div>
 								</div>
 							{/each}
 						</div>
 					{:else}
-						<p class="text-black/60 dark:text-white/60">No structured timeline events are available for this incident.</p>
+						<p class="text-muted-foreground">{t.incident.noTimeline}</p>
 					{/if}
 				</section>
 
-				<hr class="border-black/10 dark:border-white/10" />
-
 				<section>
-					<div class="mb-8 flex items-center justify-between">
-						<h2 class="flex items-center gap-3 text-2xl font-extrabold text-black dark:text-white">
-							<Database class="size-6 text-[#7a0016] dark:text-[#ff4d6d]" />
-							Evidence & Sources
-						</h2>
-						<span class="text-sm font-semibold text-black/50 dark:text-white/50">{record.sources.length} items</span>
+					<div class="mb-7 flex items-center justify-between gap-4">
+						<h2 class="text-2xl font-bold text-foreground">{t.incident.evidence}</h2>
+						<span class="tnum shrink-0 text-sm font-semibold text-muted-foreground">
+							{t.recent.sourceCount(record.sources.length)}
+						</span>
 					</div>
 
 					{#if record.sources.length > 0}
 						<div class="space-y-4">
 							{#each record.sources as source, index (source.url ?? `${source.title}-${index}`)}
-								<a href={source.url ?? '#'} target={source.url ? '_blank' : undefined} rel="noreferrer" class="group flex flex-col justify-between gap-4 rounded-xl border border-black/10 p-5 transition hover:border-[#7a0016]/30 hover:bg-black/[0.02] dark:border-white/10 dark:hover:border-[#ff4d6d]/30 dark:hover:bg-white/[0.02] sm:flex-row sm:items-center">
-									<div class="flex-1">
-										<h3 class="mb-2 flex items-center gap-2 text-base font-bold leading-snug text-black transition group-hover:text-[#7a0016] dark:text-white dark:group-hover:text-[#ff4d6d]">
+								<a
+									href={source.url ?? '#'}
+									target={source.url ? '_blank' : undefined}
+									rel="noreferrer"
+									class="group flex flex-col justify-between gap-4 rounded-xl border border-border bg-card p-5 shadow-sm transition outline-none hover:border-brand/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-brand sm:flex-row sm:items-center"
+								>
+									<div class="min-w-0 flex-1">
+										<h3 class="mb-2 flex items-center gap-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand">
 											{source.title ?? source.url ?? 'Untitled source'}
 											{#if source.url}
-												<ExternalLink class="size-4 shrink-0 text-black/30 group-hover:text-[#7a0016] dark:text-white/30 dark:group-hover:text-[#ff4d6d]" />
+												<ExternalLink class="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand" />
 											{/if}
 										</h3>
 
-										<div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-black/60 dark:text-white/60">
-											<div class="flex items-center gap-1.5">
+										<div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+											<span class="inline-flex items-center gap-1.5">
 												<Globe class="size-3.5 opacity-70" />
-												<span class="font-medium">{source.publisher_site ?? 'unknown source'}</span>
-											</div>
+												<span class="font-medium">{source.publisher_site ?? t.incident.unknown}</span>
+											</span>
 											{#if source.published_at || source.published_at_raw}
-												<div class="flex items-center gap-1.5">
+												<span class="tnum inline-flex items-center gap-1.5">
 													<CalendarDays class="size-3.5 opacity-70" />
-													<span>{source.published_at ?? source.published_at_raw}</span>
-												</div>
+													{formatDate(source.published_at, lang) ?? source.published_at ?? source.published_at_raw}
+												</span>
 											{/if}
 										</div>
 									</div>
 
 									<div class="flex items-center gap-2 sm:flex-col sm:items-end">
-										<span class="rounded-md bg-black/5 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-black/70 dark:bg-white/10 dark:text-white/70">
+										<span class="rounded-md bg-muted px-2.5 py-1 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
 											{humanize(source.evidence_role)}
 										</span>
-										<span class="rounded-md border border-black/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-black/60 dark:border-white/10 dark:text-white/60">
+										<span class="rounded-md border border-border px-2.5 py-1 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
 											{humanize(source.source_type)}
 										</span>
 									</div>
@@ -329,77 +437,129 @@
 							{/each}
 						</div>
 					{:else}
-						<p class="text-black/60 dark:text-white/60">No evidence sources are currently attached to this incident.</p>
+						<p class="text-muted-foreground">{t.incident.noSources}</p>
 					{/if}
 				</section>
 			</div>
 
 			<aside class="space-y-10 lg:sticky lg:top-24">
-				<div class="flex flex-col gap-3">
-					{#if primaryEvidenceUrl}
-						<a href={primaryEvidenceUrl} target="_blank" rel="noreferrer" class="flex w-full items-center justify-center gap-2 rounded-lg bg-[#7a0016] px-4 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#90001a]">
-							View Primary Evidence
-							<ArrowRight class="size-4" />
-						</a>
-					{/if}
-					{#if record.victim.website_url}
-						<a href={record.victim.website_url} target="_blank" rel="noreferrer" class="flex w-full items-center justify-center gap-2 rounded-lg border border-black/20 bg-transparent px-4 py-3.5 text-sm font-bold text-black transition-colors hover:bg-black/5 dark:border-white/20 dark:text-white dark:hover:bg-white/5">
-							<Globe class="size-4" />
-							Inspect Target Website
-						</a>
-					{/if}
-					<RecordCorrectionDialog
-						recordType="incident"
-						recordId={record.incident.id}
-						recordTitle={record.incident.title}
-						class="w-full justify-center"
-					/>
-				</div>
+				<RecordCorrectionDialog
+					recordType="incident"
+					recordId={record.incident.id}
+					recordTitle={record.incident.title}
+					class="w-full justify-center"
+				/>
 
 				<section>
-					<div class="mb-4 flex items-center gap-2 text-black/50 dark:text-white/50">
-						<Globe class="size-4" />
-						<h3 class="text-xs font-bold uppercase tracking-widest">Target Profile</h3>
+					<div class="mb-4 flex items-center gap-2 text-muted-foreground">
+						<Globe class="size-4 shrink-0" />
+						<h3 class="text-xs font-bold tracking-widest uppercase">{t.incident.targetProfile}</h3>
 					</div>
 
-					<p class="mb-1 text-xl font-bold text-black dark:text-white">{record.victim.name ?? 'Unknown target'}</p>
-					<p class="mb-6 text-sm font-mono text-black/60 dark:text-white/60">{record.victim.domain ?? 'no domain recorded'}</p>
+					{#if victimHref}
+						<a href={victimHref} class="mb-1 block text-xl font-bold text-foreground outline-none transition-colors hover:text-brand focus-visible:underline">
+							{record.victim.name ?? t.recent.unknownTarget}
+						</a>
+					{:else}
+						<p class="mb-1 text-xl font-bold text-foreground">{record.victim.name ?? t.recent.unknownTarget}</p>
+					{/if}
+					<p class="font-mono text-sm text-muted-foreground">{record.victim.domain ?? t.incident.noDomain}</p>
 
-					<dl class="space-y-4 text-sm">
-						<div class="flex flex-col gap-1 border-b border-black/5 pb-3 dark:border-white/5">
-							<dt class="font-medium text-black/50 dark:text-white/50">Location</dt>
-							<dd class="text-base font-bold text-black dark:text-white">{record.victim.country ?? 'Unknown'}</dd>
+					{#if record.victim.website_url || record.victim.social_links.length > 0}
+						<!-- The target's web presence: an icon-only website link beside the
+						     organization's social accounts, when recorded. -->
+						<div class="mt-4 flex flex-wrap gap-2">
+							{#if record.victim.website_url}
+								<a
+									href={record.victim.website_url}
+									target="_blank"
+									rel="noreferrer"
+									aria-label={t.incident.website}
+									title={t.incident.website}
+									class="inline-flex size-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors outline-none hover:border-brand/40 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+								>
+									<Globe class="size-4" />
+								</a>
+							{/if}
+							{#each record.victim.social_links as link (link.url)}
+								<a
+									href={link.url}
+									target="_blank"
+									rel="noreferrer"
+									aria-label={link.handle ?? link.platform}
+									title={link.handle ?? link.platform}
+									class="inline-flex size-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors outline-none hover:border-brand/40 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+								>
+									<SocialIcon platform={link.platform} class="size-4" />
+								</a>
+							{/each}
 						</div>
-						<div class="flex flex-col gap-1 border-b border-black/5 pb-3 dark:border-white/5">
-							<dt class="font-medium text-black/50 dark:text-white/50">Sector</dt>
-							<dd class="text-base font-bold capitalize text-black dark:text-white">{humanize(record.victim.sector)}</dd>
+					{/if}
+
+					<dl class="mt-6 space-y-4 text-sm">
+						<div class="flex flex-col gap-1 border-b border-border pb-3">
+							<dt class="font-medium text-muted-foreground">{t.incident.location}</dt>
+							<dd class="text-base font-bold text-foreground">{record.victim.country ?? t.incident.unknown}</dd>
 						</div>
-						<div class="flex flex-col gap-1 border-b border-black/5 pb-3 dark:border-white/5">
-							<dt class="font-medium text-black/50 dark:text-white/50">Organization Type</dt>
-							<dd class="text-base font-bold capitalize text-black dark:text-white">{humanize(record.victim.organization_type)}</dd>
+						<div class="flex flex-col gap-1 border-b border-border pb-3">
+							<dt class="font-medium text-muted-foreground">{t.incident.sector}</dt>
+							<dd class="text-base font-bold text-foreground">{sectorLabel(record.victim.sector, lang)}</dd>
+						</div>
+						{#if record.victim.industry}
+							<div class="flex flex-col gap-1 border-b border-border pb-3">
+								<dt class="font-medium text-muted-foreground">{t.incident.industry}</dt>
+								<dd class="text-base font-bold text-foreground capitalize">{humanize(record.victim.industry)}</dd>
+							</div>
+						{/if}
+						<div class="flex flex-col gap-1 border-b border-border pb-3">
+							<dt class="font-medium text-muted-foreground">{t.incident.orgType}</dt>
+							<dd class="text-base font-bold text-foreground">{orgTypeLabel(record.victim.organization_type, lang)}</dd>
 						</div>
 					</dl>
 				</section>
 
 				<section>
-					<div class="mb-4 flex items-center gap-2 text-black/50 dark:text-white/50">
-						<User class="size-4" />
-						<h3 class="text-xs font-bold uppercase tracking-widest">Attacker Profile</h3>
+					<div class="mb-4 flex items-center gap-2 text-muted-foreground">
+						<User class="size-4 shrink-0" />
+						<h3 class="text-xs font-bold tracking-widest uppercase">{t.incident.attackerProfile}</h3>
 					</div>
 
-					<p class="mb-3 text-xl font-bold text-[#7a0016] dark:text-[#ff4d6d]">{record.attacker.name ?? 'Unknown actor'}</p>
+					{#if attackerHref}
+						<a href={attackerHref} class="mb-3 block text-xl font-bold text-brand outline-none transition-opacity hover:opacity-80 focus-visible:underline">
+							{record.attacker.name ?? t.recent.unknownActor}
+						</a>
+					{:else}
+						<p class="mb-3 text-xl font-bold text-brand">{record.attacker.name ?? t.recent.unknownActor}</p>
+					{/if}
 					{#if record.attacker.summary}
-						<p class="mb-6 text-base leading-relaxed text-black/70 dark:text-white/70">
-							{record.attacker.summary}
-						</p>
+						<p class="mb-6 text-base leading-relaxed text-muted-foreground">{record.attacker.summary}</p>
+					{/if}
+
+					{#if record.attacker.attack_vector || record.attacker.malware_family}
+						<dl class="mb-6 space-y-4 text-sm">
+							{#if record.attacker.attack_vector}
+								<div class="flex flex-col gap-1 border-b border-border pb-3">
+									<dt class="font-medium text-muted-foreground">{t.incident.attackVector}</dt>
+									<dd class="text-base font-bold text-foreground capitalize">{humanize(record.attacker.attack_vector)}</dd>
+								</div>
+							{/if}
+							{#if record.attacker.malware_family}
+								<div class="flex flex-col gap-1 border-b border-border pb-3">
+									<dt class="font-medium text-muted-foreground">{t.incident.malwareFamily}</dt>
+									<dd class="text-base font-bold text-foreground capitalize">{humanize(record.attacker.malware_family)}</dd>
+								</div>
+							{/if}
+						</dl>
 					{/if}
 
 					{#if record.attacker.aliases.length > 0}
 						<div>
-							<span class="mb-3 block text-xs font-bold uppercase tracking-widest text-black/50 dark:text-white/50">Known Aliases</span>
+							<span class="mb-3 block text-xs font-bold tracking-widest text-muted-foreground uppercase">
+								{t.incident.aliases}
+							</span>
 							<div class="flex flex-wrap gap-2">
 								{#each record.attacker.aliases as alias (alias)}
-									<span class="rounded-full border border-black/10 px-3 py-1.5 text-xs font-medium text-black/80 dark:border-white/10 dark:text-white/80">
+									<span class="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80">
 										{alias}
 									</span>
 								{/each}

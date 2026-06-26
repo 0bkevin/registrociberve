@@ -18,6 +18,7 @@ type IncidentRecord = {
 		verification_status: string | null;
 	};
 	victim: {
+		id: string | null;
 		name: string | null;
 		website_url: string | null;
 		domain: string | null;
@@ -28,8 +29,10 @@ type IncidentRecord = {
 		country_code: string | null;
 		state: string | null;
 		city: string | null;
+		social_links: { platform: string; url: string; handle?: string }[];
 	};
 	attacker: {
+		id: string | null;
 		name: string | null;
 		aliases: string[];
 		actor_type: string | null;
@@ -102,6 +105,7 @@ export const load: PageServerLoad = async ({ params }) => {
 					'verification_status', i.verification_status
 				) AS incident,
 				jsonb_build_object(
+					'id', v.victim_id::text,
 					'name', v.name,
 					'website_url', v.website_url,
 					'domain', v.domain,
@@ -111,9 +115,11 @@ export const load: PageServerLoad = async ({ params }) => {
 					'country', NULL::text,
 					'country_code', NULL::text,
 					'state', NULL::text,
-					'city', NULL::text
+					'city', NULL::text,
+					'social_links', COALESCE(vv.social_links, '[]'::jsonb)
 				) AS victim,
 				jsonb_build_object(
+					'id', a.attacker_id::text,
 					'name', a.name,
 					'aliases', COALESCE(a.aliases, '[]'::jsonb),
 					'actor_type', a.incident_role,
@@ -148,6 +154,7 @@ export const load: PageServerLoad = async ({ params }) => {
 				) AS verification
 			FROM incidents i
 			LEFT JOIN incident_victims v ON v.incident_id = i.id
+			LEFT JOIN victims vv ON vv.id = v.victim_id
 			LEFT JOIN incident_attackers a ON a.incident_id = i.id
 			LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 			LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
@@ -190,9 +197,20 @@ export const load: PageServerLoad = async ({ params }) => {
 			error(404, 'Incident not found.');
 		}
 
+		const socialLinks = Array.isArray(record.victim.social_links)
+			? record.victim.social_links.filter(
+					(link): link is { platform: string; url: string; handle?: string } =>
+						!!link && typeof link.platform === 'string' && typeof link.url === 'string'
+				)
+			: [];
+
 		return {
 			record: {
 				...record,
+				victim: {
+					...record.victim,
+					social_links: socialLinks
+				},
 				attacker: {
 					...record.attacker,
 					aliases: stringArray(record.attacker.aliases)

@@ -60,17 +60,6 @@ type TimelineLagRow = {
 	max_days: number | null;
 };
 
-type VerificationCoverageRow = {
-	has_official_statement: number;
-	no_official_statement: number;
-	unknown_official_statement: number;
-	has_strongest_source: number;
-	verified_at_set: number;
-	has_missing_evidence: number;
-	has_conflicting_evidence: number;
-	has_analyst_notes: number;
-};
-
 type SourceCoverageRow = {
 	total_sources: number;
 	archived: number;
@@ -107,51 +96,107 @@ type ActorSectorRow = {
 	count: number;
 };
 
-type ActorTypeIncidentTypeRow = {
-	actor_type: string;
-	incident_type: string;
-	count: number;
-};
-
 type SectorTypeRow = {
 	sector: string;
 	incident_type: string;
 	count: number;
 };
 
-type TopExposedIncidentRow = {
-	id: string;
-	title: string;
-	victim: string | null;
-	exposed_record_count: number;
-	date: string | null;
-	verification_status: string | null;
+type TypeMonthRow = {
+	year: number | null;
+	month: number | null;
+	type: string;
+	count: number;
 };
 
-type RadarIncidentRow = {
-	id: string;
-	title: string;
-	victim: string | null;
-	actor: string | null;
-	sector: string | null;
-	incident_type: string | null;
-	verification_status: string | null;
-	incident_date: string | null;
-	source_count: number;
-	high_source_count: number;
-	official_source_count: number;
-	actor_claim_source_count: number;
-	exposed_record_count: number | null;
-	service_disrupted: boolean | null;
-	exfiltration_claimed: boolean | null;
-	exfiltration_confirmed: boolean | null;
-	has_official_statement: boolean | null;
-	missing_evidence_count: number;
-	conflicting_evidence_count: number;
-	priority_score: number;
+type SankeyTripleRow = {
+	actor_type: string;
+	sector: string;
+	incident_type: string;
+	count: number;
 };
+
+type OrgTypeRow = {
+	org_type: string;
+	incident_type: string;
+	count: number;
+};
+
+type DelayByTypeRow = {
+	type: string;
+	days: number;
+};
+
+type OfficialResponseRow = {
+	responded: number;
+	no_response: number;
+	unknown: number;
+};
+
+type ResponseDelayRow = {
+	days: number;
+};
+
+type KpiMetric = 'incidents' | 'organizations' | 'actors' | 'exposed';
+type KpiCountMetric = 'incidents' | 'organizations' | 'actors';
+
+type KpiMonthlyRow = {
+	year: number | null;
+	month: number | null;
+	incidents: number;
+	organizations: number;
+	actors: number;
+};
+
+type KpiDeltaRow = Record<KpiCountMetric, number>;
+type ExposedMonthlyRow = { year: number | null; month: number | null; exposed: number };
+type ExposedDeltaRow = { exposed: number };
+
+type KpiTrend = { series: number[]; delta: number };
 
 const MONTHS_WINDOW = 24;
+const KPI_SPARK_MONTHS = 12;
+
+// Build a fixed 12-month spine (ending this month) and project each metric onto
+// it, filling gaps with 0, so every KPI sparkline has the same length and axis.
+// The exposed-records metric is summed in its own query (no fan-out), so it is
+// projected onto the same spine separately from the distinct-count metrics.
+function buildKpiTrends(
+	rows: KpiMonthlyRow[],
+	delta: KpiDeltaRow | undefined,
+	exposedRows: ExposedMonthlyRow[],
+	exposedDelta: ExposedDeltaRow | undefined
+): Record<KpiMetric, KpiTrend> {
+	const now = new Date();
+	const endIdx = now.getUTCFullYear() * 12 + now.getUTCMonth();
+	const startIdx = endIdx - (KPI_SPARK_MONTHS - 1);
+	const idxOf = (y: number, m: number) => y * 12 + (m - 1);
+	const projectOnSpine = (lookup: Map<number, number>) => {
+		const series: number[] = [];
+		for (let idx = startIdx; idx <= endIdx; idx++) series.push(lookup.get(idx) ?? 0);
+		return series;
+	};
+
+	const countMetrics: KpiCountMetric[] = ['incidents', 'organizations', 'actors'];
+	const trends = {} as Record<KpiMetric, KpiTrend>;
+	for (const metric of countMetrics) {
+		const lookup = new Map<number, number>();
+		for (const row of rows) {
+			if (row.year == null || row.month == null) continue;
+			lookup.set(idxOf(row.year, row.month), Number(row[metric] ?? 0));
+		}
+		trends[metric] = { series: projectOnSpine(lookup), delta: Number(delta?.[metric] ?? 0) };
+	}
+
+	const exposedLookup = new Map<number, number>();
+	for (const row of exposedRows) {
+		if (row.year == null || row.month == null) continue;
+		exposedLookup.set(idxOf(row.year, row.month), Number(row.exposed ?? 0));
+	}
+	trends.exposed = { series: projectOnSpine(exposedLookup), delta: Number(exposedDelta?.exposed ?? 0) };
+
+	return trends;
+}
 
 function fillMonthlySeries(rows: MonthRow[]): MonthPoint[] {
 	const months = rows.filter(
@@ -188,41 +233,33 @@ export const load: PageServerLoad = async () => {
 		const [
 			[summary],
 			monthlyRows,
-			byYear,
 			recentWindows,
 			bySector,
 			byAttackType,
-			byVictimType,
 			bySeverity,
-			byIncidentStatus,
 			byAttacker,
-			byActorType,
-			byVerification,
-			bySourceCategory,
-			bySourcePurpose,
-			bySourceConfidence,
-			bySourceLanguage,
 			topPublishers,
 			byEvidenceBucket,
 			[evidencePerIncident],
-			verificationEvidenceMatrix,
 			[timelineLag],
 			byTimelineLagBucket,
-			byChronologyEventType,
-			[verificationCoverage],
 			[sourceCoverage],
 			[evidenceStrength],
 			[impactSummary],
 			exposedRecordBuckets,
 			exposedDataTypes,
-			affectedSystemTypes,
 			sectorTypeMatrix,
 			actorSectorMatrix,
-			actorTypeIncidentTypeMatrix,
-			topExposedIncidents,
-			missingEvidenceItems,
-			conflictingEvidenceItems,
-			journalistRadar
+			typesByMonth,
+			sankeyTriples,
+			orgTypeMatrix,
+			reportingDelays,
+			[officialResponse],
+			responseDelays,
+			kpiMonthly,
+			[kpiDelta],
+			exposedMonthly,
+			[exposedDelta]
 		] = await Promise.all([
 			sql<SummaryRow[]>`
 				SELECT
@@ -247,15 +284,6 @@ export const load: PageServerLoad = async () => {
 				WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) IS NOT NULL
 				GROUP BY year, month
 				ORDER BY year ASC, month ASC
-			`,
-			sql<CountRow[]>`
-				SELECT
-					COALESCE(EXTRACT(YEAR FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int::text, 'undated') AS label,
-					count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
-				GROUP BY label
-				ORDER BY label ASC
 			`,
 			sql<TrendWindowRow[]>`
 				WITH windows(label, days) AS (
@@ -288,22 +316,9 @@ export const load: PageServerLoad = async () => {
 				ORDER BY count DESC, label ASC
 			`,
 			sql<CountRow[]>`
-				SELECT COALESCE(v.organization_type::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				LEFT JOIN incident_victims v ON v.incident_id = i.id
-				GROUP BY label
-				ORDER BY count DESC, label ASC
-			`,
-			sql<CountRow[]>`
 				SELECT COALESCE(i.impact_level::text, imp.victim_risk_rating::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
 				FROM incidents i
 				LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
-				GROUP BY label
-				ORDER BY count DESC, label ASC
-			`,
-			sql<CountRow[]>`
-				SELECT COALESCE(i.incident_status::text, 'unknown') AS label, count(*)::int AS count
-				FROM incidents i
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
@@ -316,43 +331,6 @@ export const load: PageServerLoad = async () => {
 				GROUP BY a.name
 				ORDER BY count DESC, a.name ASC
 				LIMIT 12
-			`,
-			sql<CountRow[]>`
-				SELECT COALESCE(at.actor_type::text, ia.incident_role::text, 'unknown') AS label, count(DISTINCT ia.incident_id)::int AS count
-				FROM incident_attackers ia
-				LEFT JOIN attackers at ON at.id = ia.attacker_id
-				GROUP BY label
-				ORDER BY count DESC, label ASC
-			`,
-			sql<CountRow[]>`
-				SELECT COALESCE(i.verification_status::text, 'unknown') AS label, count(*)::int AS count
-				FROM incidents i
-				GROUP BY label
-				ORDER BY count DESC, label ASC
-			`,
-			sql<CountRow[]>`
-				SELECT COALESCE(source_category::text, 'unknown') AS label, count(*)::int AS count
-				FROM incident_evidence_sources
-				GROUP BY label
-				ORDER BY count DESC, label ASC
-			`,
-			sql<CountRow[]>`
-				SELECT COALESCE(evidence_purpose::text, 'unknown') AS label, count(*)::int AS count
-				FROM incident_evidence_sources
-				GROUP BY label
-				ORDER BY count DESC, label ASC
-			`,
-			sql<CountRow[]>`
-				SELECT COALESCE(confidence_level::text, 'unknown') AS label, count(*)::int AS count
-				FROM incident_evidence_sources
-				GROUP BY label
-				ORDER BY count DESC, label ASC
-			`,
-			sql<CountRow[]>`
-				SELECT COALESCE(NULLIF(language, ''), 'unknown') AS label, count(*)::int AS count
-				FROM incident_evidence_sources
-				GROUP BY label
-				ORDER BY count DESC, label ASC
 			`,
 			sql<CountRow[]>`
 				WITH normalized AS (
@@ -414,30 +392,6 @@ export const load: PageServerLoad = async () => {
 					count(*) FILTER (WHERE evidence_count >= 4)::int AS four_plus
 				FROM counts
 			`,
-			sql<CountRow[]>`
-				WITH counts AS (
-					SELECT i.id, i.verification_status::text AS status, count(es.id)::int AS evidence_count
-					FROM incidents i
-					LEFT JOIN incident_evidence_sources es ON es.incident_id = i.id
-					GROUP BY i.id, i.verification_status
-				),
-				buckets AS (
-					SELECT
-						status || '|' ||
-						CASE
-							WHEN evidence_count = 0 THEN '0'
-							WHEN evidence_count = 1 THEN '1'
-							WHEN evidence_count BETWEEN 2 AND 3 THEN '2_3'
-							WHEN evidence_count BETWEEN 4 AND 5 THEN '4_5'
-							ELSE '6_plus'
-						END AS label
-					FROM counts
-				)
-				SELECT label, count(*)::int AS count
-				FROM buckets
-				GROUP BY label
-				ORDER BY label ASC
-			`,
 			sql<TimelineLagRow[]>`
 				SELECT
 					count(*) FILTER (WHERE attacker_claimed_at IS NOT NULL AND publicly_reported_at IS NOT NULL)::int AS comparable,
@@ -476,24 +430,6 @@ export const load: PageServerLoad = async () => {
 				FROM buckets
 				GROUP BY label, sort_key
 				ORDER BY sort_key ASC
-			`,
-			sql<CountRow[]>`
-				SELECT COALESCE(event_type::text, 'unknown') AS label, count(*)::int AS count
-				FROM incident_chronology_events
-				GROUP BY label
-				ORDER BY count DESC, label ASC
-			`,
-			sql<VerificationCoverageRow[]>`
-				SELECT
-					count(*) FILTER (WHERE has_official_statement IS TRUE)::int AS has_official_statement,
-					count(*) FILTER (WHERE has_official_statement IS FALSE)::int AS no_official_statement,
-					count(*) FILTER (WHERE has_official_statement IS NULL)::int AS unknown_official_statement,
-					count(*) FILTER (WHERE strongest_source_url IS NOT NULL AND strongest_source_url <> '')::int AS has_strongest_source,
-					count(*) FILTER (WHERE verified_at IS NOT NULL)::int AS verified_at_set,
-					count(*) FILTER (WHERE missing_evidence_items <> '[]'::jsonb)::int AS has_missing_evidence,
-					count(*) FILTER (WHERE conflicting_evidence_items <> '[]'::jsonb)::int AS has_conflicting_evidence,
-					count(*) FILTER (WHERE analyst_notes <> '[]'::jsonb)::int AS has_analyst_notes
-				FROM incident_verifications
 			`,
 			sql<SourceCoverageRow[]>`
 				SELECT
@@ -563,14 +499,7 @@ export const load: PageServerLoad = async () => {
 			`,
 			sql<CountRow[]>`
 				SELECT value AS label, count(*)::int AS count
-				FROM incident_impacts, jsonb_array_elements_text(exposed_data_types) AS value
-				GROUP BY value
-				ORDER BY count DESC, value ASC
-				LIMIT 15
-			`,
-			sql<CountRow[]>`
-				SELECT value AS label, count(*)::int AS count
-				FROM incident_impacts, jsonb_array_elements_text(affected_system_types) AS value
+				FROM incident_impacts, jsonb_array_elements_text(CASE WHEN jsonb_typeof(exposed_data_types) = 'array' THEN exposed_data_types ELSE '[]'::jsonb END) AS value
 				GROUP BY value
 				ORDER BY count DESC, value ASC
 				LIMIT 15
@@ -594,151 +523,162 @@ export const load: PageServerLoad = async () => {
 				ORDER BY count DESC, actor ASC, sector ASC
 				LIMIT 40
 			`,
-			sql<ActorTypeIncidentTypeRow[]>`
-				SELECT COALESCE(at.actor_type::text, 'unknown') AS actor_type, i.incident_type::text AS incident_type, count(DISTINCT i.id)::int AS count
+			sql<TypeMonthRow[]>`
+				SELECT
+					EXTRACT(YEAR FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS year,
+					EXTRACT(MONTH FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS month,
+					COALESCE(i.incident_type::text, 'unknown') AS type,
+					count(DISTINCT i.id)::int AS count
+				FROM incidents i
+				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
+				WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) IS NOT NULL
+				GROUP BY year, month, type
+				ORDER BY year ASC, month ASC
+			`,
+			sql<SankeyTripleRow[]>`
+				SELECT
+					COALESCE(at.actor_type::text, 'unknown') AS actor_type,
+					COALESCE(v.sector::text, 'unknown') AS sector,
+					COALESCE(i.incident_type::text, 'unknown') AS incident_type,
+					count(DISTINCT i.id)::int AS count
 				FROM incidents i
 				JOIN incident_attackers ia ON ia.incident_id = i.id
 				LEFT JOIN attackers at ON at.id = ia.attacker_id
-				GROUP BY actor_type, incident_type
-				ORDER BY count DESC, actor_type ASC, incident_type ASC
+				JOIN incident_victims v ON v.incident_id = i.id
+				GROUP BY actor_type, sector, incident_type
+				ORDER BY count DESC
 			`,
-			sql<TopExposedIncidentRow[]>`
+			sql<OrgTypeRow[]>`
+				SELECT COALESCE(v.organization_type::text, 'unknown') AS org_type, COALESCE(i.incident_type::text, 'unknown') AS incident_type, count(DISTINCT i.id)::int AS count
+				FROM incidents i
+				LEFT JOIN incident_victims v ON v.incident_id = i.id
+				GROUP BY org_type, incident_type
+				ORDER BY count DESC, org_type ASC, incident_type ASC
+			`,
+			sql<DelayByTypeRow[]>`
 				SELECT
-					i.id::text AS id,
-					i.title,
-					COALESCE(v.name, 'unknown') AS victim,
-					imp.exposed_record_count::int AS exposed_record_count,
-					t.primary_timeline_date::text AS date,
-					i.verification_status::text AS verification_status
-				FROM incident_impacts imp
-				JOIN incidents i ON i.id = imp.incident_id
-				LEFT JOIN LATERAL (
-					SELECT name FROM incident_victims
-					WHERE incident_id = i.id
-					ORDER BY name ASC NULLS LAST
-					LIMIT 1
-				) v ON true
-				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
-				WHERE imp.exposed_record_count IS NOT NULL
-				ORDER BY imp.exposed_record_count DESC NULLS LAST
-				LIMIT 10
+					COALESCE(i.incident_type::text, 'unknown') AS type,
+					(d.publicly_reported_at - d.primary_timeline_date)::int AS days
+				FROM incidents i
+				JOIN incident_date_summaries d ON d.incident_id = i.id
+				WHERE d.primary_timeline_date IS NOT NULL
+					AND d.publicly_reported_at IS NOT NULL
+					AND d.publicly_reported_at - d.primary_timeline_date >= 0
 			`,
-			sql<CountRow[]>`
-				SELECT item AS label, count(*)::int AS count
-				FROM incident_verifications, jsonb_array_elements_text(missing_evidence_items) AS item
-				WHERE item <> ''
-				GROUP BY item
-				ORDER BY count DESC, item ASC
-				LIMIT 12
+			sql<OfficialResponseRow[]>`
+				SELECT
+					count(*) FILTER (WHERE has_official_statement IS TRUE)::int AS responded,
+					count(*) FILTER (WHERE has_official_statement IS FALSE)::int AS no_response,
+					count(*) FILTER (WHERE has_official_statement IS NULL)::int AS unknown
+				FROM incident_verifications
 			`,
-			sql<CountRow[]>`
-				SELECT item AS label, count(*)::int AS count
-				FROM incident_verifications, jsonb_array_elements_text(conflicting_evidence_items) AS item
-				WHERE item <> ''
-					AND lower(item) NOT IN ('ninguno.', 'ninguno identificado.')
-					AND item <> 'Error en la evaluación agregada: ClientError'
-				GROUP BY item
-				ORDER BY count DESC, item ASC
-				LIMIT 12
+			sql<ResponseDelayRow[]>`
+				WITH official AS (
+					SELECT incident_id, min(published_at) AS responded_at
+					FROM incident_evidence_sources
+					WHERE source_category = 'official_statement' AND published_at IS NOT NULL
+					GROUP BY incident_id
+				)
+				SELECT (o.responded_at - COALESCE(d.publicly_reported_at, d.primary_timeline_date))::int AS days
+				FROM official o
+				JOIN incident_date_summaries d ON d.incident_id = o.incident_id
+				WHERE COALESCE(d.publicly_reported_at, d.primary_timeline_date) IS NOT NULL
+					AND o.responded_at - COALESCE(d.publicly_reported_at, d.primary_timeline_date) >= 0
 			`,
-			sql<RadarIncidentRow[]>`
-				WITH per_incident AS (
+			sql<KpiMonthlyRow[]>`
+				WITH base AS (
 					SELECT
-						i.id,
-						i.title,
-						i.incident_type::text,
-						i.verification_status::text,
-						COALESCE(v.name, 'unknown') AS victim,
-						a.name AS actor,
-						v.sector::text AS sector,
-						t.primary_timeline_date::text AS incident_date,
-						count(e.id)::int AS source_count,
-						count(e.id) FILTER (WHERE e.confidence_level = 'high')::int AS high_source_count,
-						count(e.id) FILTER (WHERE e.source_category = 'official_statement')::int AS official_source_count,
-						count(e.id) FILTER (WHERE e.source_category = 'threat_actor_claim')::int AS actor_claim_source_count,
-						imp.exposed_record_count::int,
-						imp.service_disrupted,
-						imp.exfiltration_claimed,
-						imp.exfiltration_confirmed,
-						ver.has_official_statement,
-						jsonb_array_length(ver.missing_evidence_items)::int AS missing_evidence_count,
-						jsonb_array_length(ver.conflicting_evidence_items)::int AS conflicting_evidence_count
+						i.id AS incident_id,
+						date_trunc('month', COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)) AS bucket
 					FROM incidents i
-					LEFT JOIN LATERAL (
-						SELECT name, sector FROM incident_victims
-						WHERE incident_id = i.id
-						ORDER BY name ASC NULLS LAST
-						LIMIT 1
-					) v ON true
-					LEFT JOIN LATERAL (
-						SELECT name FROM incident_attackers
-						WHERE incident_id = i.id
-							AND name IS NOT NULL
-							AND name <> ''
-						ORDER BY name ASC NULLS LAST
-						LIMIT 1
-					) a ON true
 					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
-					LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
-					LEFT JOIN incident_verifications ver ON ver.incident_id = i.id
-					LEFT JOIN incident_evidence_sources e ON e.incident_id = i.id
-					GROUP BY i.id, v.name, v.sector, a.name, t.primary_timeline_date, imp.exposed_record_count, imp.service_disrupted, imp.exfiltration_claimed, imp.exfiltration_confirmed, ver.has_official_statement, ver.missing_evidence_items, ver.conflicting_evidence_items
+					WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
+						>= date_trunc('month', current_date) - interval '11 months'
 				)
 				SELECT
-					*,
-					(
-						CASE WHEN exposed_record_count >= 1000000 THEN 5 ELSE 0 END +
-						CASE WHEN exposed_record_count >= 10000000 THEN 3 ELSE 0 END +
-						CASE WHEN actor_claim_source_count > 0 AND official_source_count = 0 THEN 3 ELSE 0 END +
-						CASE WHEN conflicting_evidence_count > 0 THEN 2 ELSE 0 END +
-						CASE WHEN missing_evidence_count > 0 THEN 1 ELSE 0 END +
-						CASE WHEN service_disrupted IS TRUE THEN 2 ELSE 0 END +
-						CASE WHEN verification_status IN ('unverified', 'disputed') THEN 2 ELSE 0 END
-					)::int AS priority_score
-				FROM per_incident
-				ORDER BY priority_score DESC, exposed_record_count DESC NULLS LAST, incident_date DESC NULLS LAST, title ASC
-				LIMIT 12
+					EXTRACT(YEAR FROM b.bucket)::int AS year,
+					EXTRACT(MONTH FROM b.bucket)::int AS month,
+					count(DISTINCT b.incident_id)::int AS incidents,
+					count(DISTINCT v.name)::int AS organizations,
+					count(DISTINCT a.name)::int AS actors
+				FROM base b
+				LEFT JOIN incident_victims v ON v.incident_id = b.incident_id
+				LEFT JOIN incident_attackers a ON a.incident_id = b.incident_id AND a.name IS NOT NULL AND a.name <> ''
+				GROUP BY b.bucket
+				ORDER BY b.bucket ASC
+			`,
+			sql<KpiDeltaRow[]>`
+				WITH base AS (
+					SELECT i.id AS incident_id
+					FROM incidents i
+					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
+					WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
+						>= current_date - interval '30 days'
+				)
+				SELECT
+					count(DISTINCT b.incident_id)::int AS incidents,
+					count(DISTINCT v.name)::int AS organizations,
+					count(DISTINCT a.name)::int AS actors
+				FROM base b
+				LEFT JOIN incident_victims v ON v.incident_id = b.incident_id
+				LEFT JOIN incident_attackers a ON a.incident_id = b.incident_id AND a.name IS NOT NULL AND a.name <> ''
+			`,
+			sql<ExposedMonthlyRow[]>`
+				WITH base AS (
+					SELECT
+						date_trunc('month', COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)) AS bucket,
+						imp.exposed_record_count
+					FROM incidents i
+					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
+					LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
+					WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
+						>= date_trunc('month', current_date) - interval '11 months'
+				)
+				SELECT
+					EXTRACT(YEAR FROM b.bucket)::int AS year,
+					EXTRACT(MONTH FROM b.bucket)::int AS month,
+					COALESCE(sum(b.exposed_record_count), 0)::float8 AS exposed
+				FROM base b
+				GROUP BY b.bucket
+				ORDER BY b.bucket ASC
+			`,
+			sql<ExposedDeltaRow[]>`
+				SELECT COALESCE(sum(imp.exposed_record_count), 0)::float8 AS exposed
+				FROM incidents i
+				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
+				LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
+				WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
+					>= current_date - interval '30 days'
 			`
 		]);
 
 		return {
 			summary,
 			byMonth: fillMonthlySeries(monthlyRows),
-			byYear,
 			recentWindows,
 			bySector,
 			byAttackType,
-			byVictimType,
 			bySeverity,
-			byIncidentStatus,
 			byAttacker,
-			byActorType,
-			byVerification,
-			bySourceCategory,
-			bySourcePurpose,
-			bySourceConfidence,
-			bySourceLanguage,
 			topPublishers,
 			byEvidenceBucket,
 			evidencePerIncident,
-			verificationEvidenceMatrix,
 			timelineLag,
 			byTimelineLagBucket,
-			byChronologyEventType,
-			verificationCoverage,
 			sourceCoverage,
 			evidenceStrength,
 			impactSummary,
 			exposedRecordBuckets,
 			exposedDataTypes,
-			affectedSystemTypes,
 			sectorTypeMatrix,
 			actorSectorMatrix,
-			actorTypeIncidentTypeMatrix,
-			topExposedIncidents,
-			missingEvidenceItems,
-			conflictingEvidenceItems,
-			journalistRadar
+			typesByMonth,
+			sankeyTriples,
+			orgTypeMatrix,
+			reportingDelays,
+			officialResponse,
+			responseDelays: responseDelays.map((r) => r.days),
+			kpiTrends: buildKpiTrends(kpiMonthly, kpiDelta, exposedMonthly, exposedDelta)
 		};
 	} catch (cause) {
 		console.error(cause);

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
-	import { ArrowUpRight, Check, ChevronDown, Search } from '@lucide/svelte';
+	import { Check, ChevronDown, ChevronLeft, ChevronRight, Search } from '@lucide/svelte';
 
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { actorTypeLabel, copy, formatDate } from '$lib/i18n';
@@ -86,6 +86,75 @@
 		typeFilter = 'all';
 	}
 
+	// ── Pagination: mirrors the incidents directory (Show + pager + infinite) ──
+	type PerPage = '15' | '30' | '60' | 'all';
+	const perPageOptions: PerPage[] = ['15', '30', '60', 'all'];
+	const INFINITE_CHUNK = 30;
+
+	let perPage = $state<PerPage>('15');
+	let page = $state(1);
+	let infiniteCount = $state(INFINITE_CHUNK);
+	let showOpen = $state(false);
+	let sentinel = $state<HTMLDivElement>();
+
+	const isInfinite = $derived(perPage === 'all');
+	const totalPages = $derived(
+		isInfinite ? 1 : Math.max(1, Math.ceil(filtered.length / Number(perPage)))
+	);
+	const visible = $derived.by(() => {
+		if (isInfinite) return filtered.slice(0, infiniteCount);
+		const size = Number(perPage);
+		return filtered.slice((page - 1) * size, page * size);
+	});
+	const hasMore = $derived(isInfinite && infiniteCount < filtered.length);
+
+	// A windowed page list (with gaps): 1 … current-1 current current+1 … N.
+	const pageItems = $derived.by<(number | 'gap')[]>(() => {
+		const tp = totalPages;
+		if (tp <= 7) return Array.from({ length: tp }, (_, i) => i + 1);
+		const wanted = new Set<number>([1, 2, tp - 1, tp, page, page - 1, page + 1]);
+		const nums = [...wanted].filter((n) => n >= 1 && n <= tp).sort((a, b) => a - b);
+		const out: (number | 'gap')[] = [];
+		let prev = 0;
+		for (const n of nums) {
+			if (prev && n - prev > 1) out.push('gap');
+			out.push(n);
+			prev = n;
+		}
+		return out;
+	});
+
+	function goToPage(target: number) {
+		const clamped = Math.min(totalPages, Math.max(1, target));
+		if (clamped === page) return;
+		page = clamped;
+		window.scrollTo({ top: 0, behavior: 'smooth' });
+	}
+	function revealMore() {
+		infiniteCount = Math.min(filtered.length, infiniteCount + INFINITE_CHUNK);
+	}
+
+	// Reset to the first page whenever the result set or page size changes.
+	$effect(() => {
+		void filtered;
+		void perPage;
+		page = 1;
+		infiniteCount = INFINITE_CHUNK;
+	});
+
+	// Infinite scroll (only in "all" mode): reveal the next chunk near the end.
+	$effect(() => {
+		if (!isInfinite || !sentinel) return;
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((entry) => entry.isIntersecting)) revealMore();
+			},
+			{ rootMargin: '720px 0px' }
+		);
+		observer.observe(sentinel);
+		return () => observer.disconnect();
+	});
+
 	// ── Menus ───────────────────────────────────────────────────────────────
 	const sortKeys: { key: Sort; label: () => string }[] = [
 		{ key: 'incidents_desc', label: () => e.sortMost },
@@ -115,19 +184,23 @@
 	<meta name="description" content={e.actorsMetaDescription} />
 </svelte:head>
 
-<svelte:window onkeydown={(ev) => ev.key === 'Escape' && ((typeOpen = false), (sortOpen = false))} />
+<svelte:window
+	onkeydown={(ev) =>
+		ev.key === 'Escape' && ((typeOpen = false), (sortOpen = false), (showOpen = false))}
+/>
 
 <main class="bg-background text-foreground">
 	<!-- ── Header + controls ───────────────────────────────────────────────── -->
-	<section class="border-b border-border">
+	<section>
 		<div class="mx-auto max-w-5xl px-6 pt-14 pb-6 sm:pt-20">
-			<div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-				<h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+			<div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+				<h1 class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
 					{t.nav.actors}
 				</h1>
 				<span
-					class="tnum inline-flex shrink-0 items-center rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground"
+					class="tnum inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground"
 				>
+					<span class="size-1.5 rounded-full bg-brand" aria-hidden="true"></span>
 					{e.actorsCount(filtered.length)}
 				</span>
 			</div>
@@ -153,6 +226,7 @@
 						onclick={() => {
 							typeOpen = !typeOpen;
 							sortOpen = false;
+							showOpen = false;
 						}}
 						aria-expanded={typeOpen}
 						aria-haspopup="listbox"
@@ -211,6 +285,51 @@
 					{/if}
 				</div>
 
+				<!-- Show (page size) -->
+				<div class="relative" use:clickOutside={() => (showOpen = false)}>
+					<button
+						type="button"
+						onclick={() => {
+							showOpen = !showOpen;
+							typeOpen = false;
+							sortOpen = false;
+						}}
+						aria-expanded={showOpen}
+						aria-haspopup="listbox"
+						class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-transparent px-3 text-sm text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 aria-expanded:bg-muted aria-expanded:text-foreground"
+					>
+						<span class="hidden sm:inline">{t.directory.show}:</span>
+						<span class="font-medium text-foreground">
+							{perPage === 'all' ? t.directory.showAll : perPage}
+						</span>
+						<ChevronDown class="size-3.5 opacity-60" />
+					</button>
+
+					{#if showOpen}
+						<div
+							role="listbox"
+							tabindex="-1"
+							class="absolute right-0 z-40 mt-2 w-32 origin-top-right rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg"
+						>
+							{#each perPageOptions as opt (opt)}
+								<button
+									type="button"
+									role="option"
+									aria-selected={perPage === opt}
+									onclick={() => {
+										perPage = opt;
+										showOpen = false;
+									}}
+									class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
+								>
+									<span class="flex-1">{opt === 'all' ? t.directory.showAll : opt}</span>
+									{#if perPage === opt}<Check class="size-4 text-brand" />{/if}
+								</button>
+							{/each}
+						</div>
+					{/if}
+				</div>
+
 				<!-- Sort -->
 				<div class="relative" use:clickOutside={() => (sortOpen = false)}>
 					<button
@@ -218,6 +337,7 @@
 						onclick={() => {
 							sortOpen = !sortOpen;
 							typeOpen = false;
+							showOpen = false;
 						}}
 						aria-expanded={sortOpen}
 						aria-haspopup="listbox"
@@ -259,49 +379,38 @@
 	<!-- ── Results ─────────────────────────────────────────────────────────── -->
 	<section class="mx-auto max-w-5xl px-6 py-4 sm:py-6">
 		{#if filtered.length > 0}
-			<ul class="divide-y divide-border border-b border-border">
-				{#each filtered as a (a.id)}
+			<ul class="space-y-3">
+				{#each visible as a (a.id)}
 					<li>
 						<a
 							href={attackerHref(a)}
-							class="group flex items-start gap-4 rounded-lg px-3 py-5 outline-none transition-colors hover:bg-muted/40 focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand sm:gap-5"
+							class="group block rounded-xl border border-border p-5 outline-none transition-colors hover:border-brand/30 hover:bg-muted/30 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand"
 						>
-							<!-- last seen, quiet column on desktop -->
-							<time
-								class="tnum hidden w-24 shrink-0 pt-0.5 text-xs font-medium text-muted-foreground sm:block"
-							>
-								{formatDate(a.last_incident_date, lang) ?? t.recent.undated}
-							</time>
-
-							<!-- the entry: type overline, name, then aliases / technique -->
-							<div class="min-w-0 flex-1">
-								<div class="flex flex-wrap items-center gap-x-2 text-[11px] font-semibold tracking-wider uppercase">
-									<span class="inline-flex items-center gap-1.5 text-brand">
-										<span class="size-1.5 rounded-full bg-brand" aria-hidden="true"></span>
-										{a.actor_type ? actorTypeLabel(a.actor_type, lang) : e.untyped}
-									</span>
-								</div>
-								<h2
-									class="mt-2 line-clamp-1 text-[15px] leading-snug font-semibold text-foreground transition-colors group-hover:text-brand sm:text-base"
-								>
-									{a.name ?? t.recent.unknownActor}
-								</h2>
-								{#if aliasLine(a).length}
-									<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
-										{#each aliasLine(a) as part, i (i)}
-											{#if i > 0}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
-											<span class="truncate capitalize">{part}</span>
-										{/each}
-									</div>
-								{/if}
+							<!-- kicker: actor type + last seen -->
+							<div class="flex items-center justify-between gap-3">
+								<span class="text-[11px] font-bold tracking-wider text-brand uppercase">
+									{a.actor_type ? actorTypeLabel(a.actor_type, lang) : e.untyped}
+								</span>
+								<time class="tnum shrink-0 text-xs text-muted-foreground">
+									{formatDate(a.last_incident_date, lang) ?? t.recent.undated}
+								</time>
 							</div>
 
-							<!-- incident count + reveal arrow, desktop only -->
-							<div class="hidden shrink-0 items-center gap-2 pt-0.5 sm:flex">
-								<span class="tnum text-[11px] text-muted-foreground">{e.incidents(a.incident_count)}</span>
-								<ArrowUpRight
-									class="size-4 -translate-x-1 text-muted-foreground opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
-								/>
+							<!-- name: the hero of the card -->
+							<h2
+								class="mt-1.5 line-clamp-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand sm:text-lg"
+							>
+								{a.name ?? t.recent.unknownActor}
+							</h2>
+
+							<!-- aliases · technique · incident count -->
+							<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
+								{#each aliasLine(a) as part, i (i)}
+									{#if i > 0}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
+									<span class="truncate capitalize">{part}</span>
+								{/each}
+								{#if aliasLine(a).length}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
+								<span class="tnum shrink-0">{e.incidents(a.incident_count)}</span>
 							</div>
 						</a>
 					</li>
@@ -321,6 +430,75 @@
 					</button>
 				{/if}
 			</div>
+		{/if}
+
+		{#if filtered.length > 0}
+			{#if isInfinite}
+				<div
+					bind:this={sentinel}
+					class="flex min-h-16 flex-col items-center justify-center gap-3 py-8 text-center"
+				>
+					{#if hasMore}
+						<button
+							type="button"
+							onclick={revealMore}
+							class="inline-flex h-9 items-center rounded-lg border border-border bg-transparent px-4 text-sm font-semibold transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/30"
+						>
+							{t.directory.loadMore}
+						</button>
+					{:else}
+						<p class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+							{t.directory.endOfResults}
+						</p>
+					{/if}
+				</div>
+			{:else if totalPages > 1}
+				<nav
+					class="mt-10 flex flex-wrap items-center justify-center gap-1.5"
+					aria-label="Pagination"
+				>
+					<button
+						type="button"
+						onclick={() => goToPage(page - 1)}
+						disabled={page <= 1}
+						aria-label={t.directory.prevPage}
+						class="inline-flex size-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-40"
+					>
+						<ChevronLeft class="size-4" />
+					</button>
+					{#each pageItems as item, i (item === 'gap' ? `gap-${i}` : item)}
+						{#if item === 'gap'}
+							<span class="px-1 text-sm text-muted-foreground">…</span>
+						{:else}
+							<button
+								type="button"
+								onclick={() => goToPage(item)}
+								aria-current={item === page ? 'page' : undefined}
+								class={[
+									'tnum inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-2 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/30',
+									item === page
+										? 'border-brand bg-brand/10 font-semibold text-brand'
+										: 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
+								]}
+							>
+								{item}
+							</button>
+						{/if}
+					{/each}
+					<button
+						type="button"
+						onclick={() => goToPage(page + 1)}
+						disabled={page >= totalPages}
+						aria-label={t.directory.nextPage}
+						class="inline-flex size-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-40"
+					>
+						<ChevronRight class="size-4" />
+					</button>
+				</nav>
+				<p class="tnum mt-3 text-center text-xs text-muted-foreground">
+					{t.directory.pageInfo(page, totalPages)}
+				</p>
+			{/if}
 		{/if}
 	</section>
 </main>

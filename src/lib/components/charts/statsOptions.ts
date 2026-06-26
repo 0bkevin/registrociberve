@@ -171,6 +171,170 @@ export function area(
 	};
 }
 
+/**
+ * ThemeRiver (streamgraph): category composition over time. Bands are coloured
+ * from the brand ramp (no rainbow), so it stays inside the monochrome system.
+ * `points` are [date 'YYYY-MM-DD', value, category] triples.
+ */
+export function themeRiver(
+	points: [string, number, string][],
+	categories: string[],
+	t: ChartTokens,
+	fmt: (n: number) => string = (n) => String(n)
+): EChartsOption {
+	return {
+		animationDuration: 700,
+		color: categories.map((_, i) => t.ramp[i % t.ramp.length]),
+		tooltip: {
+			...tooltip(t, 'axis'),
+			axisPointer: { type: 'line', lineStyle: { color: t.border, opacity: 0.8 } },
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			formatter: (p: any) => {
+				const arr = (Array.isArray(p) ? p : [p]).filter((it) => it.value?.[1] > 0);
+				if (!arr.length) return '';
+				const date = String(arr[0].value[0]).slice(0, 7);
+				const rows = arr
+					.sort((a, b) => b.value[1] - a.value[1])
+					.map((it) => `${it.marker}${it.value[2]} <b>${fmt(it.value[1])}</b>`)
+					.join('<br/>');
+				return `${date}<br/>${rows}`;
+			}
+		},
+		legend: {
+			data: categories,
+			bottom: 0,
+			icon: 'circle',
+			itemWidth: 8,
+			itemHeight: 8,
+			textStyle: { color: t.muted, fontFamily: t.font, fontSize: 12 }
+		},
+		singleAxis: {
+			type: 'time',
+			top: 8,
+			bottom: 42,
+			axisLine: { lineStyle: { color: t.border } },
+			axisTick: { show: false },
+			splitLine: { show: false },
+			axisLabel: { color: t.muted, fontFamily: t.font, fontSize: 11, hideOverlap: true }
+		},
+		series: [
+			{
+				type: 'themeRiver',
+				data: points,
+				label: { show: false },
+				emphasis: { itemStyle: { shadowBlur: 0, shadowColor: 'transparent' } }
+			}
+		]
+	};
+}
+
+/**
+ * Sankey: multi-stage flow (actor type → sector → incident type). Nodes carry
+ * their own brand-ramp colour per stage; links inherit a faint wine tint.
+ */
+export function sankey(
+	nodes: { name: string; itemStyle?: { color: string } }[],
+	links: { source: string; target: string; value: number }[],
+	t: ChartTokens,
+	fmt: (n: number) => string = (n) => String(n)
+): EChartsOption {
+	return {
+		animationDuration: 600,
+		tooltip: {
+			...tooltip(t, 'item'),
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			formatter: (p: any) =>
+				p.dataType === 'edge'
+					? `${p.data.source} → ${p.data.target}<br/><b>${fmt(p.data.value)}</b>`
+					: `${p.name}`
+		},
+		series: [
+			{
+				type: 'sankey',
+				data: nodes,
+				links,
+				top: 6,
+				bottom: 6,
+				left: 4,
+				right: '12%',
+				nodeWidth: 10,
+				nodeGap: 10,
+				emphasis: { focus: 'adjacency' },
+				lineStyle: { color: 'source', opacity: 0.32, curveness: 0.5 },
+				label: { color: t.foreground, fontFamily: t.font, fontSize: 11 },
+				itemStyle: { color: t.brand, borderWidth: 0 }
+			}
+		]
+	};
+}
+
+/**
+ * Boxplot: distribution per category (e.g. reporting delay by incident type).
+ * Vertical, monochrome: hollow wine boxes, neutral whiskers. `data` items are
+ * the 5-number summary [min, Q1, median, Q3, max], aligned to `categories`.
+ */
+export function boxplot(
+	categories: string[],
+	data: number[][],
+	t: ChartTokens,
+	fmt: (n: number) => string = (n) => String(n)
+): EChartsOption {
+	return {
+		animationDuration: 500,
+		grid: { left: 2, right: 10, top: 12, bottom: 64, containLabel: true },
+		tooltip: {
+			...tooltip(t, 'item'),
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			formatter: (p: any) => {
+				if (p.seriesType !== 'boxplot') return '';
+				const v = (p.value as number[]).slice(-5);
+				return `${p.name}<br/>mediana <b>${fmt(v[2])}</b><br/>Q1–Q3 ${fmt(v[1])}–${fmt(v[3])}<br/>mín–máx ${fmt(v[0])}–${fmt(v[4])}`;
+			}
+		},
+		xAxis: {
+			type: 'category',
+			data: categories,
+			axisLine: { lineStyle: { color: t.border } },
+			axisTick: { show: false },
+			axisLabel: { color: t.muted, fontFamily: t.font, fontSize: 11, interval: 0, rotate: 30 }
+		},
+		yAxis: {
+			type: 'value',
+			splitLine: { lineStyle: { color: t.track } },
+			axisLabel: { color: t.muted, fontFamily: t.font, fontSize: 11 }
+		},
+		series: [
+			{
+				type: 'boxplot',
+				data,
+				itemStyle: { color: t.card, borderColor: t.brand, borderWidth: 1.5 },
+				emphasis: { itemStyle: { borderColor: t.brand, borderWidth: 2 } }
+			}
+		]
+	};
+}
+
+/** Sparkline: a bare trend line for a KPI card. No axes, no grid, no tooltip. */
+export function sparkline(values: number[], t: ChartTokens): EChartsOption {
+	return {
+		animation: false,
+		grid: { left: 1, right: 1, top: 3, bottom: 1 },
+		xAxis: { type: 'category', show: false, boundaryGap: false, data: values.map((_, i) => i) },
+		yAxis: { type: 'value', show: false, min: 0 },
+		series: [
+			{
+				type: 'line',
+				data: values,
+				smooth: false,
+				symbol: 'none',
+				lineStyle: { color: t.brand, width: 1.5 },
+				areaStyle: { color: t.brand, opacity: 0.1 },
+				silent: true
+			}
+		]
+	};
+}
+
 // Parse 'rgb(r,g,b)' / 'rgba(r,g,b,a)' into [r,g,b].
 function toRgb(str: string): [number, number, number] {
 	const m = str.match(/\d+\.?\d*/g);

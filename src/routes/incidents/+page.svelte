@@ -2,7 +2,6 @@
 	import { getContext, tick, untrack } from 'svelte';
 	import {
 		ArrowUpDown,
-		ArrowUpRight,
 		Check,
 		ChevronDown,
 		ChevronLeft,
@@ -709,46 +708,38 @@
 					<li>
 						<a
 							href={incidentHref(incident)}
-							class="group flex items-start gap-4 rounded-xl border border-border bg-card p-5 outline-none transition-colors hover:border-brand/40 hover:bg-muted/30 focus-visible:ring-2 focus-visible:ring-brand sm:gap-5"
+							class="group block rounded-xl border border-border p-5 outline-none transition-colors hover:border-brand/30 hover:bg-muted/30 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand"
 						>
-							<!-- date, set apart as a quiet column on desktop -->
-							<time
-								class="tnum hidden w-24 shrink-0 pt-0.5 text-xs font-medium text-muted-foreground sm:block"
-							>
-								{formatDate(rawDate(incident), lang) ?? t.recent.undated}
-							</time>
-
-							<!-- the entry: type overline, title, then target · actor -->
-							<div class="min-w-0 flex-1">
-								<div class="flex flex-wrap items-center gap-x-2 text-[11px] font-semibold tracking-wider uppercase">
-									<span class="inline-flex items-center gap-1.5 text-brand">
-										<span class="size-1.5 rounded-full bg-brand" aria-hidden="true"></span>
-										{typeLabel(incident.incident_type, lang)}
-									</span>
-									<span class="tnum text-muted-foreground sm:hidden">
-										· {formatDate(rawDate(incident), lang) ?? t.recent.undated}
-									</span>
-								</div>
-								<h2
-									class="mt-2 line-clamp-2 text-[15px] leading-snug font-semibold text-foreground transition-colors group-hover:text-brand sm:text-base"
-								>
-									{incident.title ?? '—'}
-								</h2>
-								<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
-									<span class="truncate">{incident.victim_name ?? t.recent.unknownTarget}</span>
-									<span class="text-muted-foreground/40" aria-hidden="true">·</span>
-									<span class="truncate text-brand/90">{incident.attacker_name ?? t.recent.unknownActor}</span>
-								</div>
+							<!-- kicker: type label + date -->
+							<div class="flex items-center justify-between gap-3">
+								<span class="text-[11px] font-bold tracking-wider text-brand uppercase">
+									{typeLabel(incident.incident_type, lang)}
+								</span>
+								<time class="tnum shrink-0 text-xs text-muted-foreground">
+									{formatDate(rawDate(incident), lang) ?? t.recent.undated}
+								</time>
 							</div>
 
-							<!-- source count + reveal arrow, desktop only -->
-							<div class="hidden shrink-0 items-center gap-2 pt-0.5 sm:flex">
-								<span class="tnum text-[11px] text-muted-foreground">
+							<!-- title: the hero of the card -->
+							<h2
+								class="mt-1.5 line-clamp-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand sm:text-lg"
+							>
+								{incident.title ?? '—'}
+							</h2>
+
+							<!-- victim · actor · sources -->
+							<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
+								<span class="truncate font-medium text-foreground">
+									{incident.victim_name ?? t.recent.unknownTarget}
+								</span>
+								<span class="text-muted-foreground/40" aria-hidden="true">·</span>
+								<span class="truncate font-medium text-brand">
+									{incident.attacker_name ?? t.recent.unknownActor}
+								</span>
+								<span class="text-muted-foreground/40" aria-hidden="true">·</span>
+								<span class="tnum shrink-0 text-muted-foreground">
 									{t.recent.sourceCount(incident.evidence_count)}
 								</span>
-								<ArrowUpRight
-									class="size-4 -translate-x-1 text-muted-foreground opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
-								/>
 							</div>
 						</a>
 					</li>
@@ -758,13 +749,13 @@
 			<!-- Skeleton cards: structure first, never a spinner in the content well. -->
 			<ul class="space-y-3">
 				{#each Array(8) as _, i (i)}
-					<li class="flex animate-pulse items-start gap-4 rounded-xl border border-border bg-card p-5 sm:gap-5">
-						<div class="hidden h-3 w-20 shrink-0 rounded bg-muted sm:block"></div>
-						<div class="flex-1 space-y-2">
-							<div class="h-2.5 w-16 rounded bg-muted"></div>
-							<div class="h-4 w-2/3 rounded bg-muted"></div>
-							<div class="h-3 w-2/5 rounded bg-muted"></div>
+					<li class="animate-pulse rounded-xl border border-border p-5">
+						<div class="flex items-center justify-between">
+							<div class="h-2.5 w-20 rounded bg-muted"></div>
+							<div class="h-2.5 w-14 rounded bg-muted"></div>
 						</div>
+						<div class="mt-2 h-5 w-2/3 rounded bg-muted"></div>
+						<div class="mt-2.5 h-3 w-2/5 rounded bg-muted"></div>
 					</li>
 				{/each}
 			</ul>

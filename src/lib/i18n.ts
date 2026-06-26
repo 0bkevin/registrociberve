@@ -126,6 +126,52 @@ type Dict = {
 		browse: string;
 		statistics: string;
 	};
+	incident: {
+		back: string;
+		target: string;
+		threatActor: string;
+		status: string;
+		knownImpact: string;
+		overview: string;
+		impactDetails: string;
+		timeline: string;
+		evidence: string;
+		verificationNote: string;
+		targetProfile: string;
+		attackerProfile: string;
+		aliases: string;
+		location: string;
+		sector: string;
+		orgType: string;
+		domain: string;
+		industry: string;
+		website: string;
+		attackVector: string;
+		malwareFamily: string;
+		exposedRecords: string;
+		affectedPeople: string;
+		backActors: string;
+		backTargets: string;
+		linkedIncidents: string;
+		statIncidents: string;
+		highImpact: string;
+		firstSeen: string;
+		latestSeen: string;
+		actorProfile: string;
+		actorType: string;
+		variant: string;
+		employees: string;
+		noIncidents: string;
+		noAliases: string;
+		viewEvidence: string;
+		inspectSite: string;
+		noDomain: string;
+		noDescription: string;
+		noShortDescription: string;
+		noTimeline: string;
+		noSources: string;
+		unknown: string;
+	};
 	directory: {
 		metaTitle: string;
 		metaDescription: string;
@@ -349,6 +395,52 @@ const es: Dict = {
 		undated: 'Sin fecha',
 		empty: 'Aún no hay entradas en el registro.',
 		sourceCount: (count) => (count === 1 ? '1 fuente' : `${count} fuentes`)
+	},
+	incident: {
+		back: 'Todos los incidentes',
+		target: 'Objetivo',
+		threatActor: 'Actor de amenaza',
+		status: 'Estado',
+		knownImpact: 'Impacto conocido',
+		overview: 'Resumen',
+		impactDetails: 'Detalles del impacto',
+		timeline: 'Cronología',
+		evidence: 'Evidencia y fuentes',
+		verificationNote: 'Nota de verificación',
+		targetProfile: 'Perfil del objetivo',
+		attackerProfile: 'Perfil del atacante',
+		aliases: 'Alias conocidos',
+		location: 'Ubicación',
+		sector: 'Sector',
+		orgType: 'Tipo de organización',
+		domain: 'Dominio',
+		industry: 'Industria',
+		website: 'Sitio web',
+		attackVector: 'Vector de ataque',
+		malwareFamily: 'Familia de malware',
+		exposedRecords: 'Registros expuestos',
+		affectedPeople: 'Personas afectadas',
+		backActors: 'Todos los actores',
+		backTargets: 'Todos los objetivos',
+		linkedIncidents: 'Incidentes vinculados',
+		statIncidents: 'Incidentes',
+		highImpact: 'Alto impacto',
+		firstSeen: 'Primer registro',
+		latestSeen: 'Último registro',
+		actorProfile: 'Perfil del actor',
+		actorType: 'Tipo de actor',
+		variant: 'Variante',
+		employees: 'Empleados',
+		noIncidents: 'No hay incidentes vinculados.',
+		noAliases: 'Sin alias registrados.',
+		viewEvidence: 'Ver evidencia principal',
+		inspectSite: 'Inspeccionar sitio del objetivo',
+		noDomain: 'Sin dominio registrado',
+		noDescription: 'No hay una descripción detallada de este incidente.',
+		noShortDescription: 'No hay una descripción breve de este incidente.',
+		noTimeline: 'No hay eventos de cronología estructurados para este incidente.',
+		noSources: 'No hay fuentes de evidencia asociadas a este incidente.',
+		unknown: 'Desconocido'
 	},
 	cta: {
 		heading: 'Consulta el registro completo',
@@ -608,6 +700,52 @@ const en: Dict = {
 		undated: 'Undated',
 		empty: 'No entries on the record yet.',
 		sourceCount: (count) => (count === 1 ? '1 source' : `${count} sources`)
+	},
+	incident: {
+		back: 'All incidents',
+		target: 'Target',
+		threatActor: 'Threat actor',
+		status: 'Status',
+		knownImpact: 'Known impact',
+		overview: 'Overview',
+		impactDetails: 'Impact details',
+		timeline: 'Timeline',
+		evidence: 'Evidence & sources',
+		verificationNote: 'Verification note',
+		targetProfile: 'Target profile',
+		attackerProfile: 'Attacker profile',
+		aliases: 'Known aliases',
+		location: 'Location',
+		sector: 'Sector',
+		orgType: 'Organization type',
+		domain: 'Domain',
+		industry: 'Industry',
+		website: 'Website',
+		attackVector: 'Attack vector',
+		malwareFamily: 'Malware family',
+		exposedRecords: 'Exposed records',
+		affectedPeople: 'Affected people',
+		backActors: 'All threat actors',
+		backTargets: 'All targets',
+		linkedIncidents: 'Linked incidents',
+		statIncidents: 'Incidents',
+		highImpact: 'High impact',
+		firstSeen: 'First seen',
+		latestSeen: 'Latest seen',
+		actorProfile: 'Actor profile',
+		actorType: 'Actor type',
+		variant: 'Variant',
+		employees: 'Employees',
+		noIncidents: 'No linked incidents recorded.',
+		noAliases: 'No aliases recorded.',
+		viewEvidence: 'View primary evidence',
+		inspectSite: 'Inspect target website',
+		noDomain: 'No domain recorded',
+		noDescription: 'No detailed description is available for this incident.',
+		noShortDescription: 'No short description is available for this incident.',
+		noTimeline: 'No structured timeline events are available for this incident.',
+		noSources: 'No evidence sources are currently attached to this incident.',
+		unknown: 'Unknown'
 	},
 	cta: {
 		heading: 'Consult the full registry',
