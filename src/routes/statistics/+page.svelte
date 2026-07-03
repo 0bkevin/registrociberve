@@ -1,11 +1,18 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
+	import { MediaQuery } from 'svelte/reactivity';
 	import { browser } from '$app/environment';
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
+	import { Maximize2 } from '@lucide/svelte';
 	import type { EChartsOption } from 'echarts';
 
 	import { actorTypeLabel, monthLabel, orgTypeLabel, sectorLabel, typeLabel } from '$lib/i18n';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
+	import * as Dialog from '$lib/components/ui/dialog/index.js';
+	import * as Drawer from '$lib/components/ui/drawer/index.js';
 	import EChart from '$lib/components/charts/EChart.svelte';
+	import DateRangeFilter from './DateRangeFilter.svelte';
 	import {
 		area,
 		boxplot,
@@ -232,12 +239,7 @@
 		);
 		return { xs: xs.map((x) => labelFor(x, xKind)), ys: ys.map((y) => labelFor(y, yKind)), cells, max };
 	}
-	// Sectors down the side, incident types across the top.
-	const sectorTypeMx = $derived(buildMatrix(data.sectorTypeMatrix, 'incident_type', 'sector', 'type', 'sector'));
-	// Actors down the side (long names fit the wide left column), sectors across.
-	const actorSectorMx = $derived(buildMatrix(data.actorSectorMatrix, 'sector', 'actor', 'sector', 'generic'));
-	// Organization ownership down the side, incident types across the top.
-	const orgTypeMx = $derived(buildMatrix(data.orgTypeMatrix, 'incident_type', 'org_type', 'type', 'org'));
+	type Matrix = ReturnType<typeof buildMatrix>;
 
 	// ── Reporting delay by incident type (boxplot) ────────────────────────────
 	// Linear-interpolated percentile over a sorted numeric array.
@@ -250,9 +252,9 @@
 			? sorted[base] + rest * (sorted[base + 1] - sorted[base])
 			: sorted[base];
 	}
-	const reportingBox = $derived.by(() => {
+	function reportingBoxOf(d: StatisticsPageData) {
 		const byType = new Map<string, number[]>();
-		for (const r of data.reportingDelays) {
+		for (const r of d.reportingDelays) {
 			const arr = byType.get(r.type) ?? [];
 			arr.push(r.days);
 			byType.set(r.type, arr);
@@ -265,40 +267,43 @@
 			return [s[0], quantile(s, 0.25), quantile(s, 0.5), quantile(s, 0.75), s[s.length - 1]].map(Math.round);
 		});
 		return { categories, stats };
-	});
+	}
 
 	// ── Official response from the targeted organization ──────────────────────
-	const responseRows = $derived<Row[]>([
-		{ label: es ? 'Respondió' : 'Responded', value: data.officialResponse.responded },
-		{ label: es ? 'Sin respuesta' : 'No response', value: data.officialResponse.no_response },
-		{ label: es ? 'Desconocido' : 'Unknown', value: data.officialResponse.unknown }
-	]);
+	function responseRowsOf(d: StatisticsPageData): Row[] {
+		return [
+			{ label: es ? 'Respondió' : 'Responded', value: d.officialResponse.responded },
+			{ label: es ? 'Sin respuesta' : 'No response', value: d.officialResponse.no_response },
+			{ label: es ? 'Desconocido' : 'Unknown', value: d.officialResponse.unknown }
+		];
+	}
 	const respondedPct = $derived.by(() => {
 		const total = data.officialResponse.responded + data.officialResponse.no_response + data.officialResponse.unknown;
 		return total ? Math.round((data.officialResponse.responded / total) * 100) : 0;
 	});
 	// Delay until that official response (small sample; bucketed + median).
-	const responseDelay = $derived.by(() => {
-		const days = [...data.responseDelays].sort((a, b) => a - b);
+	function responseDelayOf(d: StatisticsPageData) {
+		const days = [...d.responseDelays].sort((a, b) => a - b);
 		const buckets = [
-			{ label: 'same_day', n: days.filter((d) => d === 0).length },
-			{ label: '1_7_days', n: days.filter((d) => d >= 1 && d <= 7).length },
-			{ label: '8_30_days', n: days.filter((d) => d >= 8 && d <= 30).length },
-			{ label: '31_plus_days', n: days.filter((d) => d >= 31).length }
+			{ label: 'same_day', n: days.filter((x) => x === 0).length },
+			{ label: '1_7_days', n: days.filter((x) => x >= 1 && x <= 7).length },
+			{ label: '8_30_days', n: days.filter((x) => x >= 8 && x <= 30).length },
+			{ label: '31_plus_days', n: days.filter((x) => x >= 31).length }
 		];
 		return {
 			rows: buckets.map((b) => ({ label: labelFor(b.label, 'lag'), value: b.n })),
 			median: Math.round(quantile(days, 0.5)),
 			n: days.length
 		};
-	});
+	}
+	const responseDelay = $derived(responseDelayOf(data));
 
 	// ── Streamgraph: incident-type composition over time ──────────────────────
 	// Keep the top 5 types by total; fold the rest into "Otros" so the river has a
 	// fixed, legible set of bands. Emit a value (0 if absent) for every month so
 	// the bands stay continuous.
-	const typesRiver = $derived.by(() => {
-		const rows = data.typesByMonth.filter((r) => r.year != null && r.month != null);
+	function typesRiverOf(d: StatisticsPageData) {
+		const rows = d.typesByMonth.filter((r) => r.year != null && r.month != null);
 		const totals = new Map<string, number>();
 		for (const r of rows) totals.set(r.type, (totals.get(r.type) ?? 0) + r.count);
 		const top = [...totals.entries()]
@@ -322,13 +327,13 @@
 		for (const mk of months)
 			for (const k of keys) points.push([`${mk}-01`, grid.get(`${mk}|${k}`) ?? 0, labelOf(k)]);
 		return { points, categories };
-	});
+	}
 
 	// ── Sankey: actor type → sector → incident type ───────────────────────────
 	// Cap each stage to its top values and keep only flows among them, so the
 	// diagram reads cleanly. Nodes are tinted by stage from the brand ramp.
-	const sankeyData = $derived.by(() => {
-		const triples = data.sankeyTriples;
+	function sankeyDataOf(d: StatisticsPageData) {
+		const triples = d.sankeyTriples;
 		const topBy = (key: 'actor_type' | 'sector' | 'incident_type', n: number) => {
 			const totals = new Map<string, number>();
 			for (const r of triples) totals.set(r[key], (totals.get(r[key]) ?? 0) + r.count);
@@ -371,7 +376,151 @@
 		};
 		const nodes = [...used].map((name) => ({ name, itemStyle: { color: colorFor(name) } }));
 		return { nodes, links };
-	});
+	}
+
+	function evidenceStrengthRowsOf(d: StatisticsPageData): Row[] {
+		return [
+			{ label: es ? 'Con fuente oficial' : 'With official source', value: d.evidenceStrength.with_official_source },
+			{ label: es ? 'Evidencia robusta' : 'Strong evidence bundle', value: d.evidenceStrength.strong_evidence_bundle },
+			{ label: es ? '2+ fuentes de alta confianza' : '2+ high-confidence sources', value: d.evidenceStrength.two_plus_high_confidence },
+			{ label: es ? 'Solo reclamo de actor' : 'Actor claim only', value: d.evidenceStrength.actor_claim_no_official }
+		];
+	}
+	function impactRowsOf(d: StatisticsPageData): Row[] {
+		return [
+			{ label: es ? 'Interrupción de servicio' : 'Service disrupted', value: d.impactSummary.service_disrupted },
+			{ label: es ? 'Exfiltración reclamada' : 'Exfiltration claimed', value: d.impactSummary.exfiltration_claimed },
+			{ label: es ? 'Exfiltración confirmada' : 'Exfiltration confirmed', value: d.impactSummary.exfiltration_confirmed },
+			{ label: es ? 'Con conteo de registros' : 'With record count', value: d.impactSummary.has_exposed_records }
+		];
+	}
+
+	// ── Chart registry: every expandable chart, keyed, buildable from any
+	//    payload (the page's or the modal's range-filtered fetch) ─────────────
+	type EchartKey =
+		| 'activity'
+		| 'typesRiver'
+		| 'sankey'
+		| 'reportingBox'
+		| 'response'
+		| 'responseDelay'
+		| 'types'
+		| 'sectors'
+		| 'actors'
+		| 'sourcesPer'
+		| 'strength'
+		| 'publishers'
+		| 'lag'
+		| 'severity'
+		| 'exposed'
+		| 'dataTypes'
+		| 'impact';
+	type MatrixKey = 'sectorType' | 'actorSector' | 'orgType';
+	type ChartKey = EchartKey | MatrixKey;
+
+	const chartBuilders: Record<EchartKey, (d: StatisticsPageData) => EChartsOption> = {
+		activity: (d) =>
+			area(d.byMonth.map((p) => ({ label: monthLabel(p.year, p.month, lang), value: p.count })), tokens, fmt),
+		typesRiver: (d) => {
+			const r = typesRiverOf(d);
+			return themeRiver(r.points, r.categories, tokens, fmt);
+		},
+		sankey: (d) => {
+			const s = sankeyDataOf(d);
+			return sankey(s.nodes, s.links, tokens, fmt);
+		},
+		reportingBox: (d) => {
+			const b = reportingBoxOf(d);
+			return boxplot(b.categories, b.stats, tokens, fmt);
+		},
+		response: (d) => donut(responseRowsOf(d), tokens, fmt),
+		responseDelay: (d) => horizontalBar(responseDelayOf(d).rows, tokens, fmt),
+		types: (d) => horizontalBar(toRows(d.byAttackType, 'type', 8), tokens, fmt),
+		sectors: (d) => horizontalBar(toRows(d.bySector, 'sector', 8), tokens, fmt),
+		actors: (d) => horizontalBar(toRows(d.byAttacker, 'generic', 10), tokens, fmt),
+		sourcesPer: (d) => horizontalBar(toRows(d.byEvidenceBucket, 'bucket', 6), tokens, fmt),
+		strength: (d) => horizontalBar(evidenceStrengthRowsOf(d), tokens, fmt),
+		publishers: (d) => horizontalBar(toRows(d.topPublishers, 'generic', 8), tokens, fmt),
+		lag: (d) => horizontalBar(toRows(d.byTimelineLagBucket, 'lag', 5), tokens, fmt),
+		severity: (d) => donut(toRows(d.bySeverity, 'impact', 6), tokens, fmt),
+		exposed: (d) => horizontalBar(toRows(d.exposedRecordBuckets, 'bucket', 5), tokens, fmt),
+		dataTypes: (d) => horizontalBar(toRows(d.exposedDataTypes, 'generic', 8), tokens, fmt),
+		impact: (d) => horizontalBar(impactRowsOf(d), tokens, fmt)
+	};
+	const chartOption = (key: EchartKey, d: StatisticsPageData) => chartBuilders[key](d);
+
+	const matrixBuilders: Record<MatrixKey, (d: StatisticsPageData) => Matrix> = {
+		// Sectors down the side, incident types across the top.
+		sectorType: (d) => buildMatrix(d.sectorTypeMatrix, 'incident_type', 'sector', 'type', 'sector'),
+		// Actors down the side (long names fit the wide left column), sectors across.
+		actorSector: (d) => buildMatrix(d.actorSectorMatrix, 'sector', 'actor', 'sector', 'generic'),
+		// Organization ownership down the side, incident types across the top.
+		orgType: (d) => buildMatrix(d.orgTypeMatrix, 'incident_type', 'org_type', 'type', 'org')
+	};
+	const matrixFor = (key: MatrixKey, d: StatisticsPageData) => matrixBuilders[key](d);
+	const MATRIX_KEYS: readonly ChartKey[] = ['sectorType', 'actorSector', 'orgType'];
+	const isMatrixKey = (key: ChartKey): key is MatrixKey => MATRIX_KEYS.includes(key);
+
+	// ── Page-level date range: URL-driven so the server load re-filters ──────
+	const pageFrom = $derived(page.url.searchParams.get('from') ?? '');
+	const pageTo = $derived(page.url.searchParams.get('to') ?? '');
+	function setPageRange(from: string, to: string) {
+		const params = new URLSearchParams(page.url.searchParams);
+		if (from) params.set('from', from);
+		else params.delete('from');
+		if (to) params.set('to', to);
+		else params.delete('to');
+		const qs = params.toString();
+		goto(qs ? `?${qs}` : page.url.pathname, { noScroll: true, keepFocus: true });
+	}
+
+	// ── Expanded-chart modal (Dialog ≥md, Drawer below) ───────────────────────
+	const isDesktop = new MediaQuery('(min-width: 768px)');
+	let modalOpen = $state(false);
+	let expanded = $state<{ key: ChartKey; title: string } | null>(null);
+	let modalFrom = $state('');
+	let modalTo = $state('');
+	let modalData = $state<StatisticsPageData | null>(null);
+	let modalLoading = $state(false);
+	let fetchSeq = 0;
+
+	function openExpanded(key: ChartKey, title: string) {
+		expanded = { key, title };
+		modalFrom = pageFrom;
+		modalTo = pageTo;
+		modalData = null;
+		modalLoading = false;
+		fetchSeq++;
+		modalOpen = true;
+	}
+
+	async function setModalRange(from: string, to: string) {
+		modalFrom = from;
+		modalTo = to;
+		const seq = ++fetchSeq;
+		// The page payload already covers the page's own range: no fetch needed.
+		if (from === pageFrom && to === pageTo) {
+			modalData = null;
+			modalLoading = false;
+			return;
+		}
+		modalLoading = true;
+		try {
+			const params = new URLSearchParams();
+			if (from) params.set('from', from);
+			if (to) params.set('to', to);
+			const res = await fetch(`/statistics/data?${params}`);
+			if (!res.ok) throw new Error(`statistics data ${res.status}`);
+			const payload = (await res.json()) as StatisticsPageData;
+			if (seq === fetchSeq) modalData = payload;
+		} catch (err) {
+			console.error(err);
+		} finally {
+			if (seq === fetchSeq) modalLoading = false;
+		}
+	}
+	// The dataset the expanded chart reads: the modal's own fetch, else the page's.
+	const modalSource = $derived(modalData ?? data);
 
 	// ── KPI ledger cards: value + sparkline + 30-day delta ───────────────────
 	// Exposed records run to the millions, so that card formats compact while the
@@ -389,45 +538,11 @@
 		exposed: sparkline(data.kpiTrends.exposed.series, tokens)
 	});
 
-	// ── Chart options (re-derive when tokens/lang change) ─────────────────────
-	const activityOpt = $derived(
-		area(data.byMonth.map((p) => ({ label: monthLabel(p.year, p.month, lang), value: p.count })), tokens, fmt)
-	);
-	const typesRiverOpt = $derived(themeRiver(typesRiver.points, typesRiver.categories, tokens, fmt));
-	const sankeyOpt = $derived(sankey(sankeyData.nodes, sankeyData.links, tokens, fmt));
-	const reportingBoxOpt = $derived(boxplot(reportingBox.categories, reportingBox.stats, tokens, fmt));
-	const responseOpt = $derived(donut(responseRows, tokens, fmt));
-	const responseDelayOpt = $derived(horizontalBar(responseDelay.rows, tokens, fmt));
-	const typesOpt = $derived(horizontalBar(toRows(data.byAttackType, 'type', 8), tokens, fmt));
-	const sectorsOpt = $derived(horizontalBar(toRows(data.bySector, 'sector', 8), tokens, fmt));
-	const actorsOpt = $derived(horizontalBar(toRows(data.byAttacker, 'generic', 10), tokens, fmt));
-	const sourcesPerOpt = $derived(horizontalBar(toRows(data.byEvidenceBucket, 'bucket', 6), tokens, fmt));
-	const publishersOpt = $derived(horizontalBar(toRows(data.topPublishers, 'generic', 8), tokens, fmt));
-
-	const evidenceStrengthRows = $derived<Row[]>([
-		{ label: es ? 'Con fuente oficial' : 'With official source', value: data.evidenceStrength.with_official_source },
-		{ label: es ? 'Evidencia robusta' : 'Strong evidence bundle', value: data.evidenceStrength.strong_evidence_bundle },
-		{ label: es ? '2+ fuentes de alta confianza' : '2+ high-confidence sources', value: data.evidenceStrength.two_plus_high_confidence },
-		{ label: es ? 'Solo reclamo de actor' : 'Actor claim only', value: data.evidenceStrength.actor_claim_no_official }
-	]);
-	const evidenceStrengthOpt = $derived(horizontalBar(evidenceStrengthRows, tokens, fmt));
 	const archivedPct = $derived(
 		data.sourceCoverage.total_sources
 			? Math.round((data.sourceCoverage.archived / data.sourceCoverage.total_sources) * 100)
 			: 0
 	);
-
-	const lagOpt = $derived(horizontalBar(toRows(data.byTimelineLagBucket, 'lag', 5), tokens, fmt));
-	const impactRows = $derived<Row[]>([
-		{ label: es ? 'Interrupción de servicio' : 'Service disrupted', value: data.impactSummary.service_disrupted },
-		{ label: es ? 'Exfiltración reclamada' : 'Exfiltration claimed', value: data.impactSummary.exfiltration_claimed },
-		{ label: es ? 'Exfiltración confirmada' : 'Exfiltration confirmed', value: data.impactSummary.exfiltration_confirmed },
-		{ label: es ? 'Con conteo de registros' : 'With record count', value: data.impactSummary.has_exposed_records }
-	]);
-	const impactOpt = $derived(horizontalBar(impactRows, tokens, fmt));
-	const severityOpt = $derived(donut(toRows(data.bySeverity, 'impact', 6), tokens, fmt));
-	const exposedOpt = $derived(horizontalBar(toRows(data.exposedRecordBuckets, 'bucket', 5), tokens, fmt));
-	const dataTypesOpt = $derived(horizontalBar(toRows(data.exposedDataTypes, 'generic', 8), tokens, fmt));
 
 	const t = $derived({
 		title: es ? 'Estadísticas del registro' : 'Registry statistics',
@@ -441,6 +556,8 @@
 		peak: es ? 'Mes pico' : 'Peak month',
 		new30: es ? 'nuevos · 30 d' : 'new · 30d',
 		windows: { d30: es ? '30 días' : '30 days', d90: es ? '90 días' : '90 days', y1: es ? '12 meses' : '12 months' },
+		expand: es ? 'Expandir gráfico' : 'Expand chart',
+		activityChart: es ? 'Actividad mensual' : 'Monthly activity',
 		typesTrend: es ? 'Tipos de incidente en el tiempo' : 'Incident types over time',
 		flow: es ? 'Del actor al incidente' : 'From actor to incident',
 		flowNote: es
@@ -501,44 +618,68 @@
 	</div>
 {/snippet}
 
+<!-- The expand affordance every figure carries in its title row. -->
+{#snippet expandBtn(key: ChartKey, title: string)}
+	<button
+		type="button"
+		class="rounded-md p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+		aria-label={t.expand}
+		title={t.expand}
+		onclick={() => openExpanded(key, title)}
+	>
+		<Maximize2 class="size-3.5" />
+	</button>
+{/snippet}
+
 <!-- An open chart: a quiet title over the canvas, no card around it. -->
-{#snippet chart(title: string, option: EChartsOption, h: string)}
+{#snippet chart(key: EchartKey, title: string, h: string)}
 	<figure class="min-w-0">
-		<figcaption class="mb-3 text-sm font-semibold text-foreground">{title}</figcaption>
-		<EChart {option} class={h} />
+		<figcaption class="mb-3 flex items-center justify-between gap-2">
+			<span class="text-sm font-semibold text-foreground">{title}</span>
+			{@render expandBtn(key, title)}
+		</figcaption>
+		<EChart option={chartOption(key, data)} class={h} />
 	</figure>
+{/snippet}
+
+<!-- The heat cells alone (shared between the page figure and the modal). -->
+{#snippet heatCells(mx: Matrix)}
+	<div class="overflow-x-auto">
+		<div
+			class="grid min-w-[560px] gap-1 text-xs"
+			style="grid-template-columns: 120px repeat({mx.xs.length}, minmax(56px, 1fr))"
+		>
+			<div></div>
+			{#each mx.xs as x (x)}
+				<div class="truncate self-end pb-1 text-center font-medium text-muted-foreground">{x}</div>
+			{/each}
+			{#each mx.ys as y, yi (y)}
+				<div class="truncate self-center py-1 pr-2 font-medium text-foreground">{y}</div>
+				{#each mx.cells.filter((c) => c.y === yi) as c (c.x)}
+					<div
+						class={[
+							'tnum flex min-h-9 items-center justify-center rounded-md',
+							mx.max && c.value / mx.max > 0.5 ? 'text-primary-foreground' : 'text-foreground'
+						]}
+						style="--heat: {mx.max ? Math.round((c.value / mx.max) * 100) : 0}%"
+					>
+						{c.value || ''}
+					</div>
+				{/each}
+			{/each}
+		</div>
+	</div>
 {/snippet}
 
 <!-- A heat grid: row labels down the side, column headers across the top, each
      cell tinted from neutral toward brand by its share of the matrix max. -->
-{#snippet heatGrid(title: string, mx: { xs: string[]; ys: string[]; cells: { x: number; y: number; value: number }[]; max: number })}
+{#snippet heatGrid(key: MatrixKey, title: string)}
 	<figure class="min-w-0">
-		<figcaption class="mb-3 text-sm font-semibold text-foreground">{title}</figcaption>
-		<div class="overflow-x-auto">
-			<div
-				class="grid min-w-[560px] gap-1 text-xs"
-				style="grid-template-columns: 120px repeat({mx.xs.length}, minmax(56px, 1fr))"
-			>
-				<div></div>
-				{#each mx.xs as x (x)}
-					<div class="truncate self-end pb-1 text-center font-medium text-muted-foreground">{x}</div>
-				{/each}
-				{#each mx.ys as y, yi (y)}
-					<div class="truncate self-center py-1 pr-2 font-medium text-foreground">{y}</div>
-					{#each mx.cells.filter((c) => c.y === yi) as c (c.x)}
-						<div
-							class={[
-								'tnum flex min-h-9 items-center justify-center rounded-md',
-								mx.max && c.value / mx.max > 0.5 ? 'text-primary-foreground' : 'text-foreground'
-							]}
-							style="--heat: {mx.max ? Math.round((c.value / mx.max) * 100) : 0}%"
-						>
-							{c.value || ''}
-						</div>
-					{/each}
-				{/each}
-			</div>
-		</div>
+		<figcaption class="mb-3 flex items-center justify-between gap-2">
+			<span class="text-sm font-semibold text-foreground">{title}</span>
+			{@render expandBtn(key, title)}
+		</figcaption>
+		{@render heatCells(matrixFor(key, data))}
 	</figure>
 {/snippet}
 
@@ -550,7 +691,7 @@
 			<p class="mt-2 max-w-2xl text-sm text-muted-foreground">{t.lede}</p>
 		</header>
 
-		<!-- KPI ledger cards: value + sparkline + 30-day delta -->
+		<!-- KPI ledger cards: value + sparkline + 30-day delta (always global) -->
 		<dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
 			{#each kpis as kpi (kpi.key)}
 				<div class="rounded-lg border border-border bg-card p-4">
@@ -564,12 +705,20 @@
 			{/each}
 		</dl>
 
+		<!-- Date-range filter: one quiet control that scopes every chart below it -->
+		<div class="mt-10 border-t border-border pt-5">
+			<DateRangeFilter from={pageFrom} to={pageTo} {lang} onchange={setPageRange} />
+		</div>
+
 		<!-- 01 · Activity -->
 		<section class="mt-16">
 			{@render marker('01', t.m1)}
 			<div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-start">
 				<div class="min-w-0">
-					<EChart option={activityOpt} class="h-72 sm:h-80" />
+					<div class="mb-1 flex justify-end">
+						{@render expandBtn('activity', t.activityChart)}
+					</div>
+					<EChart option={chartOption('activity', data)} class="h-72 sm:h-80" />
 					{#if peakMonth.year}
 						<p class="mt-3 text-xs text-muted-foreground">
 							{t.peak}: <span class="font-medium text-foreground">{monthLabel(peakMonth.year, peakMonth.month, lang)}</span>, {fmt(peakMonth.count)}.
@@ -588,7 +737,7 @@
 				</dl>
 			</div>
 			<div class="mt-12">
-				{@render chart(t.typesTrend, typesRiverOpt, 'h-72')}
+				{@render chart('typesRiver', t.typesTrend, 'h-72')}
 			</div>
 		</section>
 
@@ -596,23 +745,26 @@
 		<section class="mt-16">
 			{@render marker('02', t.m2)}
 			<div class="grid gap-x-12 gap-y-10 sm:grid-cols-2">
-				{@render chart(t.types, typesOpt, 'h-64')}
-				{@render chart(t.sectors, sectorsOpt, 'h-64')}
+				{@render chart('types', t.types, 'h-64')}
+				{@render chart('sectors', t.sectors, 'h-64')}
 			</div>
 			<div class="mt-10">
-				{@render chart(t.actors, actorsOpt, 'h-72')}
+				{@render chart('actors', t.actors, 'h-72')}
 			</div>
 			<div class="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-2">
-				{@render heatGrid(t.sectorType, sectorTypeMx)}
-				{@render heatGrid(t.actorSector, actorSectorMx)}
+				{@render heatGrid('sectorType', t.sectorType)}
+				{@render heatGrid('actorSector', t.actorSector)}
 			</div>
 			<div class="mt-10">
-				{@render heatGrid(t.orgType, orgTypeMx)}
+				{@render heatGrid('orgType', t.orgType)}
 			</div>
 			<figure class="mt-12 min-w-0">
-				<figcaption class="text-sm font-semibold text-foreground">{t.flow}</figcaption>
+				<figcaption class="flex items-center justify-between gap-2 text-sm font-semibold text-foreground">
+					<span>{t.flow}</span>
+					{@render expandBtn('sankey', t.flow)}
+				</figcaption>
 				<p class="mt-1 mb-3 max-w-2xl text-xs text-muted-foreground">{t.flowNote}</p>
-				<EChart option={sankeyOpt} class="h-96" />
+				<EChart option={chartOption('sankey', data)} class="h-96" />
 			</figure>
 		</section>
 
@@ -621,20 +773,20 @@
 			{@render marker('03', t.m3)}
 			<div class="grid gap-x-12 gap-y-10 sm:grid-cols-2">
 				<div class="min-w-0">
-					{@render chart(t.sourcesPer, sourcesPerOpt, 'h-56')}
+					{@render chart('sourcesPer', t.sourcesPer, 'h-56')}
 					<p class="mt-3 text-xs text-muted-foreground">
 						{t.avgSources}: <span class="tnum font-semibold text-foreground">{data.evidencePerIncident.avg}</span> · máx. <span class="tnum font-semibold text-foreground">{data.evidencePerIncident.max}</span>
 					</p>
 				</div>
 				<div class="min-w-0">
-					{@render chart(t.strength, evidenceStrengthOpt, 'h-56')}
+					{@render chart('strength', t.strength, 'h-56')}
 					<p class="mt-3 text-xs text-muted-foreground">
 						{t.archived}: <span class="tnum font-semibold text-foreground">{archivedPct}%</span> ({fmt(data.sourceCoverage.archived)} / {fmt(data.sourceCoverage.total_sources)}). {t.strengthNote}
 					</p>
 				</div>
 			</div>
 			<div class="mt-10">
-				{@render chart(t.publishers, publishersOpt, 'h-64')}
+				{@render chart('publishers', t.publishers, 'h-64')}
 			</div>
 		</section>
 
@@ -643,26 +795,29 @@
 			{@render marker('04', t.m4)}
 			<div class="grid gap-x-12 gap-y-10 sm:grid-cols-2">
 				<figure class="min-w-0">
-					<figcaption class="mb-3 text-sm font-semibold text-foreground">{t.lag}</figcaption>
+					<figcaption class="mb-3 flex items-center justify-between gap-2">
+						<span class="text-sm font-semibold text-foreground">{t.lag}</span>
+						{@render expandBtn('lag', t.lag)}
+					</figcaption>
 					{#if data.timelineLag.median_days != null}
 						<p class="mb-4 text-sm text-muted-foreground">
 							{t.lagMedian}: <span class="tnum text-2xl font-semibold text-foreground">{fmt(data.timelineLag.median_days)}</span> {t.lagDays}
 							<span class="text-xs">· {fmt(data.timelineLag.comparable)} {t.lagNote}</span>
 						</p>
 					{/if}
-					<EChart option={lagOpt} class="h-44" />
+					<EChart option={chartOption('lag', data)} class="h-44" />
 				</figure>
-				{@render chart(t.severity, severityOpt, 'h-64')}
+				{@render chart('severity', t.severity, 'h-64')}
 				<div class="min-w-0">
-					{@render chart(t.exposed, exposedOpt, 'h-52')}
+					{@render chart('exposed', t.exposed, 'h-52')}
 					<p class="mt-3 text-xs text-muted-foreground">
 						{t.totalExposed}: <span class="tnum font-semibold text-foreground">{fmt(totalExposed)}</span> ({fmtCompact(totalExposed)}).
 					</p>
 				</div>
-				{@render chart(t.impactInd, impactOpt, 'h-56')}
+				{@render chart('impact', t.impactInd, 'h-56')}
 			</div>
 			<div class="mt-10">
-				{@render chart(t.dataTypes, dataTypesOpt, 'h-64')}
+				{@render chart('dataTypes', t.dataTypes, 'h-64')}
 			</div>
 		</section>
 
@@ -670,29 +825,74 @@
 		<section class="mt-16">
 			{@render marker('05', t.m5)}
 			<figure class="min-w-0">
-				<figcaption class="text-sm font-semibold text-foreground">{t.reportingDelay}</figcaption>
+				<figcaption class="flex items-center justify-between gap-2 text-sm font-semibold text-foreground">
+					<span>{t.reportingDelay}</span>
+					{@render expandBtn('reportingBox', t.reportingDelay)}
+				</figcaption>
 				<p class="mt-1 mb-3 max-w-2xl text-xs text-muted-foreground">{t.reportingDelayNote}</p>
-				<EChart option={reportingBoxOpt} class="h-72" />
+				<EChart option={chartOption('reportingBox', data)} class="h-72" />
 			</figure>
 			<div class="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
 				<div class="min-w-0">
-					{@render chart(t.response, responseOpt, 'h-64')}
+					{@render chart('response', t.response, 'h-64')}
 					<p class="mt-3 text-xs text-muted-foreground">
 						<span class="tnum font-semibold text-foreground">{respondedPct}%</span> {t.respShare} ({fmt(data.officialResponse.responded)} / {fmt(data.officialResponse.responded + data.officialResponse.no_response + data.officialResponse.unknown)}). {t.responseNote}
 					</p>
 				</div>
 				<figure class="min-w-0">
-					<figcaption class="mb-3 text-sm font-semibold text-foreground">{t.responseDelayTitle}</figcaption>
+					<figcaption class="mb-3 flex items-center justify-between gap-2">
+						<span class="text-sm font-semibold text-foreground">{t.responseDelayTitle}</span>
+						{@render expandBtn('responseDelay', t.responseDelayTitle)}
+					</figcaption>
 					<p class="mb-4 text-sm text-muted-foreground">
 						{t.responseDelayNote}: <span class="tnum text-2xl font-semibold text-foreground">{fmt(responseDelay.median)}</span> {t.lagDays}
 						<span class="text-xs">· {t.based} {fmt(responseDelay.n)} {t.respCases}</span>
 					</p>
-					<EChart option={responseDelayOpt} class="h-44" />
+					<EChart option={chartOption('responseDelay', data)} class="h-44" />
 				</figure>
 			</div>
 		</section>
 	</div>
 </main>
+
+<!-- Expanded chart: the same option builders over the modal's own range. -->
+{#snippet expandedBody(chartH: string)}
+	<div class="flex">
+		<DateRangeFilter from={modalFrom} to={modalTo} {lang} onchange={setModalRange} />
+	</div>
+	<div class={['mt-4 min-w-0 transition-opacity', modalLoading && 'opacity-50']}>
+		{#if expanded}
+			{@const key = expanded.key}
+			{#if isMatrixKey(key)}
+				{@render heatCells(matrixFor(key, modalSource))}
+			{:else}
+				<EChart option={chartOption(key, modalSource)} class={chartH} />
+			{/if}
+		{/if}
+	</div>
+{/snippet}
+
+{#if isDesktop.current}
+	<Dialog.Root bind:open={modalOpen}>
+		<Dialog.Content class="sm:max-w-5xl">
+			<Dialog.Header>
+				<Dialog.Title>{expanded?.title}</Dialog.Title>
+			</Dialog.Header>
+			{@render expandedBody('h-[60vh]')}
+		</Dialog.Content>
+	</Dialog.Root>
+{:else}
+	<Drawer.Root bind:open={modalOpen}>
+		<Drawer.Content>
+			<Drawer.Header class="text-left">
+				<Drawer.Title>{expanded?.title}</Drawer.Title>
+			</Drawer.Header>
+			<div class="overflow-y-auto px-4 pb-6">
+				{@render expandedBody('h-[45vh]')}
+			</div>
+		</Drawer.Content>
+	</Drawer.Root>
+{/if}
 
 <style>
 	/* Heat grid cell tint: brand mixed into muted by the per-cell --heat ratio. */

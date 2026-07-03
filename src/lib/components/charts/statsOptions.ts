@@ -66,6 +66,9 @@ export function horizontalBar(
 				type: 'bar',
 				data: data.map((r) => r.value),
 				barWidth: '60%',
+				// Thin marks even when the canvas is tall and rows are few (the
+				// expanded modal): never let a bar grow into a slab.
+				barMaxWidth: 36,
 				itemStyle: { color: t.brand, borderRadius: [0, 4, 4, 0] },
 				// Explicit lift toward the ink: the hovered bar darkens on light,
 				// brightens on dark, instead of relying on zrender's default lift.
