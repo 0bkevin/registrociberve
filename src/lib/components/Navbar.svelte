@@ -117,7 +117,7 @@
 		>
 			<Brandmark class="size-6 {solid ? 'text-brand' : 'text-hero-foreground'}" />
 			<span class="text-[15px] font-bold tracking-tight">
-				Ciberregistro<span class={solid ? 'text-brand' : ''} style={solid ? '' : 'color: var(--hero-accent)'}
+				RegistroCiber<span class={solid ? 'text-brand' : ''} style={solid ? '' : 'color: var(--hero-accent)'}
 					>VE</span
 				>
 			</span>
@@ -224,7 +224,7 @@
 			<a href="/" class="group inline-flex items-center gap-2.5" onclick={() => (menuOpen = false)}>
 				<Brandmark class="size-5 text-brand" />
 				<span class="text-[15px] font-bold tracking-tight">
-					Ciberregistro<span class="text-brand">VE</span>
+					RegistroCiber<span class="text-brand">VE</span>
 				</span>
 			</a>
 			<button

@@ -1,12 +1,12 @@
 services:
   postgres:
     image: postgres:18-alpine
-    container_name: ciberregistrove-postgres
+    container_name: registrociberve-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-ciberregistrove}
-      POSTGRES_USER: ${POSTGRES_USER:-ciberregistrove}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ciberregistrove_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-registrociberve}
+      POSTGRES_USER: ${POSTGRES_USER:-registrociberve}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-registrociberve_dev_password}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:

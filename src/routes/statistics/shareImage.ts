@@ -83,8 +83,8 @@ export async function composeShareImage(input: ShareCardInput): Promise<Blob> {
 	ctx.textBaseline = 'alphabetic';
 	ctx.font = font(700, 20);
 	ctx.fillStyle = T.foreground;
-	ctx.fillText('Ciberregistro', PAD, 60);
-	const w1 = ctx.measureText('Ciberregistro').width;
+	ctx.fillText('RegistroCiber', PAD, 60);
+	const w1 = ctx.measureText('RegistroCiber').width;
 	ctx.fillStyle = T.brand;
 	ctx.fillText('VE', PAD + w1, 60);
 	ctx.font = font(500, 15);

@@ -13,7 +13,7 @@
 		"db:up": "docker compose up -d postgres",
 		"db:down": "docker compose down",
 		"db:logs": "docker compose logs -f postgres",
-		"db:psql": "docker compose exec postgres psql -U ciberregistrove -d ciberregistrove",
+		"db:psql": "docker compose exec postgres psql -U registrociberve -d registrociberve",
 		"db:generate": "drizzle-kit generate",
 		"db:migrate": "drizzle-kit migrate",
 		"db:studio": "drizzle-kit studio",

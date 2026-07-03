@@ -75,7 +75,7 @@
 				<a href="/" class="group inline-flex items-center gap-2.5" aria-label="RegistroCiberVE">
 					<Brandmark class="size-6 text-brand" />
 					<span class="text-[15px] font-bold tracking-tight"
-						>Ciberregistro<span class="text-brand">VE</span></span
+						>RegistroCiber<span class="text-brand">VE</span></span
 					>
 				</a>
 				<p class="mt-4 text-sm leading-relaxed text-muted-foreground">{t.footer.tagline}</p>

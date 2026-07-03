@@ -41,7 +41,7 @@ bun run db:up
 The local connection string is:
 
 ```sh
-postgres://ciberregistrove:ciberregistrove_dev_password@localhost:5432/ciberregistrove
+postgres://registrociberve:registrociberve_dev_password@localhost:5432/registrociberve
 ```
 
 Useful commands:
