@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
+	import { getContext, onMount } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { browser } from '$app/environment';
-	import { goto } from '$app/navigation';
+	import { goto, replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { Maximize2 } from '@lucide/svelte';
-	import type { EChartsOption } from 'echarts';
+	import type { ECharts, EChartsOption } from 'echarts';
 
 	import { actorTypeLabel, monthLabel, orgTypeLabel, sectorLabel, typeLabel } from '$lib/i18n';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
@@ -13,6 +13,8 @@
 	import * as Drawer from '$lib/components/ui/drawer/index.js';
 	import EChart from '$lib/components/charts/EChart.svelte';
 	import DateRangeFilter from './DateRangeFilter.svelte';
+	import ShareMenu from './ShareMenu.svelte';
+	import { composeShareImage } from './shareImage';
 	import {
 		area,
 		boxplot,
@@ -477,15 +479,18 @@
 	// ── Expanded-chart modal (Dialog ≥md, Drawer below) ───────────────────────
 	const isDesktop = new MediaQuery('(min-width: 768px)');
 	let modalOpen = $state(false);
-	let expanded = $state<{ key: ChartKey; title: string } | null>(null);
+	let expanded = $state<ChartKey | null>(null);
 	let modalFrom = $state('');
 	let modalTo = $state('');
 	let modalData = $state<StatisticsPageData | null>(null);
 	let modalLoading = $state(false);
+	let modalChart = $state<ECharts>();
+	// Page-level chart instances, keyed, so sharing works without opening the modal.
+	const pageCharts = $state<Partial<Record<EchartKey, ECharts>>>({});
 	let fetchSeq = 0;
 
-	function openExpanded(key: ChartKey, title: string) {
-		expanded = { key, title };
+	function openExpanded(key: ChartKey) {
+		expanded = key;
 		modalFrom = pageFrom;
 		modalTo = pageTo;
 		modalData = null;
@@ -521,6 +526,75 @@
 	}
 	// The dataset the expanded chart reads: the modal's own fetch, else the page's.
 	const modalSource = $derived(modalData ?? data);
+
+	// ── Share: deep link (?chart=…&from=…&to=…) + branded image card. The same
+	//    handlers serve every figure header (page range) and the modal (its own
+	//    range) — each chart's ShareMenu closes over its key and range. ───────
+	const isChartKey = (k: string | null): k is ChartKey =>
+		!!k && (k in chartBuilders || (MATRIX_KEYS as readonly string[]).includes(k));
+	function shareUrlFor(key: ChartKey, from: string, to: string) {
+		const params = new URLSearchParams();
+		if (from) params.set('from', from);
+		if (to) params.set('to', to);
+		params.set('chart', key);
+		return `${page.url.origin}/statistics?${params}`;
+	}
+	async function copyLinkFor(key: ChartKey, from: string, to: string) {
+		await navigator.clipboard.writeText(shareUrlFor(key, from, to));
+	}
+	async function copyImageFor(key: EchartKey, inst: ECharts | undefined, from: string, to: string) {
+		if (!inst) throw new Error('chart instance not ready');
+		const title = chartTitles[key];
+		const rangeLabel = rangeLabelOf(from, to);
+		const url = shareUrlFor(key, from, to);
+		const blob = await composeShareImage({
+			chartDataUrl: inst.getDataURL({ pixelRatio: 2 }),
+			title,
+			rangeLabel,
+			footnote: es
+				? `${title} — incidentes cibernéticos documentados en Venezuela (${rangeLabel.toLowerCase()}). RegistroCiberVE es un registro público y verificado; escanea el código para explorar este gráfico con sus filtros.`
+				: `${title} — documented cyber incidents in Venezuela (${rangeLabel.toLowerCase()}). RegistroCiberVE is a public, verified registry; scan the code to explore this chart with its filters.`,
+			url,
+			tokens: {
+				background: getComputedStyle(document.documentElement).getPropertyValue('--background').trim(),
+				foreground: tokens.foreground,
+				muted: tokens.muted,
+				border: tokens.border,
+				brand: tokens.brand
+			}
+		});
+		// Clipboard first; if the browser refuses image writes, download instead.
+		try {
+			await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+		} catch {
+			const a = document.createElement('a');
+			a.href = URL.createObjectURL(blob);
+			a.download = `registrociberve-${key}.png`;
+			a.click();
+			URL.revokeObjectURL(a.href);
+		}
+	}
+
+	// A shared link opens straight into its chart; closing the modal drops the
+	// ?chart= param so a refresh doesn't reopen it.
+	onMount(() => {
+		const key = page.url.searchParams.get('chart');
+		if (isChartKey(key)) openExpanded(key);
+	});
+	let wasOpen = false;
+	$effect(() => {
+		if (modalOpen) {
+			wasOpen = true;
+		} else if (wasOpen) {
+			wasOpen = false;
+			if (page.url.searchParams.has('chart')) {
+				const params = new URLSearchParams(page.url.searchParams);
+				params.delete('chart');
+				const qs = params.toString();
+				replaceState(qs ? `?${qs}` : page.url.pathname, {});
+			}
+		}
+	});
 
 	// ── KPI ledger cards: value + sparkline + 30-day delta ───────────────────
 	// Exposed records run to the millions, so that card formats compact while the
@@ -599,14 +673,69 @@
 		totalExposed: es ? 'Total reportado' : 'Total reported',
 		dataTypes: es ? 'Tipos de datos expuestos' : 'Exposed data types'
 	});
+
+	const chartTitles = $derived<Record<ChartKey, string>>({
+		activity: t.activityChart,
+		typesRiver: t.typesTrend,
+		sankey: t.flow,
+		reportingBox: t.reportingDelay,
+		response: t.response,
+		responseDelay: t.responseDelayTitle,
+		types: t.types,
+		sectors: t.sectors,
+		actors: t.actors,
+		sourcesPer: t.sourcesPer,
+		strength: t.strength,
+		publishers: t.publishers,
+		lag: t.lag,
+		severity: t.severity,
+		exposed: t.exposed,
+		dataTypes: t.dataTypes,
+		impact: t.impactInd,
+		sectorType: t.sectorType,
+		actorSector: t.actorSector,
+		orgType: t.orgType
+	});
+
+	const dfShort = $derived(
+		new Intl.DateTimeFormat(es ? 'es-VE' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' })
+	);
+	function rangeLabelOf(from: string, to: string) {
+		const day = (s: string) => dfShort.format(new Date(`${s}T00:00:00`));
+		if (from && to) return `${day(from)} – ${day(to)}`;
+		if (from) return `${es ? 'Desde' : 'From'} ${day(from)}`;
+		if (to) return `${es ? 'Hasta' : 'Until'} ${day(to)}`;
+		return es ? 'Todo el registro' : 'All time';
+	}
+
+	// ── SEO: a shared chart link carries its own title/description/OG tags,
+	//    rendered server-side so previews unfurl with the chart's identity ────
+	const sharedKey = $derived.by(() => {
+		const k = page.url.searchParams.get('chart');
+		return isChartKey(k) ? k : null;
+	});
+	const headTitle = $derived(
+		sharedKey ? `${chartTitles[sharedKey]} | ${t.title} | RegistroCiberVE` : `${t.title} | RegistroCiberVE`
+	);
+	const headDescription = $derived(
+		sharedKey
+			? es
+				? `${chartTitles[sharedKey]} — ${rangeLabelOf(pageFrom, pageTo)}. Panel estadístico del registro público de incidentes cibernéticos de Venezuela.`
+				: `${chartTitles[sharedKey]} — ${rangeLabelOf(pageFrom, pageTo)}. Statistics from Venezuela's public cyber-incident registry.`
+			: 'Panel estadístico de incidentes, verificación, evidencia e impacto del registro RegistroCiberVE.'
+	);
+
 </script>
 
 <svelte:head>
-	<title>{t.title} | RegistroCiberVE</title>
-	<meta
-		name="description"
-		content="Panel estadístico de incidentes, verificación, evidencia e impacto del registro RegistroCiberVE."
-	/>
+	<title>{headTitle}</title>
+	<meta name="description" content={headDescription} />
+	<meta property="og:title" content={headTitle} />
+	<meta property="og:description" content={headDescription} />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content={page.url.href} />
+	<meta property="og:site_name" content="RegistroCiberVE" />
+	<meta name="twitter:card" content="summary" />
 </svelte:head>
 
 <!-- A movement marker: wine ordinal · uppercase name · hairline out to the edge. -->
@@ -619,16 +748,28 @@
 {/snippet}
 
 <!-- The expand affordance every figure carries in its title row. -->
-{#snippet expandBtn(key: ChartKey, title: string)}
+{#snippet expandBtn(key: ChartKey)}
 	<button
 		type="button"
 		class="rounded-md p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
 		aria-label={t.expand}
 		title={t.expand}
-		onclick={() => openExpanded(key, title)}
+		onclick={() => openExpanded(key)}
 	>
 		<Maximize2 class="size-3.5" />
 	</button>
+{/snippet}
+
+<!-- The per-figure action cluster: one share menu + the expand affordance. -->
+{#snippet chartActions(key: ChartKey)}
+	<div class="flex items-center gap-0.5">
+		<ShareMenu
+			{lang}
+			onCopyLink={() => copyLinkFor(key, pageFrom, pageTo)}
+			onCopyImage={isMatrixKey(key) ? undefined : () => copyImageFor(key, pageCharts[key], pageFrom, pageTo)}
+		/>
+		{@render expandBtn(key)}
+	</div>
 {/snippet}
 
 <!-- An open chart: a quiet title over the canvas, no card around it. -->
@@ -636,9 +777,9 @@
 	<figure class="min-w-0">
 		<figcaption class="mb-3 flex items-center justify-between gap-2">
 			<span class="text-sm font-semibold text-foreground">{title}</span>
-			{@render expandBtn(key, title)}
+			{@render chartActions(key)}
 		</figcaption>
-		<EChart option={chartOption(key, data)} class={h} />
+		<EChart option={chartOption(key, data)} class={h} bind:chart={pageCharts[key]} />
 	</figure>
 {/snippet}
 
@@ -677,7 +818,7 @@
 	<figure class="min-w-0">
 		<figcaption class="mb-3 flex items-center justify-between gap-2">
 			<span class="text-sm font-semibold text-foreground">{title}</span>
-			{@render expandBtn(key, title)}
+			{@render chartActions(key)}
 		</figcaption>
 		{@render heatCells(matrixFor(key, data))}
 	</figure>
@@ -716,9 +857,9 @@
 			<div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-start">
 				<div class="min-w-0">
 					<div class="mb-1 flex justify-end">
-						{@render expandBtn('activity', t.activityChart)}
+						{@render chartActions('activity')}
 					</div>
-					<EChart option={chartOption('activity', data)} class="h-72 sm:h-80" />
+					<EChart option={chartOption('activity', data)} class="h-72 sm:h-80" bind:chart={pageCharts.activity} />
 					{#if peakMonth.year}
 						<p class="mt-3 text-xs text-muted-foreground">
 							{t.peak}: <span class="font-medium text-foreground">{monthLabel(peakMonth.year, peakMonth.month, lang)}</span>, {fmt(peakMonth.count)}.
@@ -761,10 +902,10 @@
 			<figure class="mt-12 min-w-0">
 				<figcaption class="flex items-center justify-between gap-2 text-sm font-semibold text-foreground">
 					<span>{t.flow}</span>
-					{@render expandBtn('sankey', t.flow)}
+					{@render chartActions('sankey')}
 				</figcaption>
 				<p class="mt-1 mb-3 max-w-2xl text-xs text-muted-foreground">{t.flowNote}</p>
-				<EChart option={chartOption('sankey', data)} class="h-96" />
+				<EChart option={chartOption('sankey', data)} class="h-96" bind:chart={pageCharts.sankey} />
 			</figure>
 		</section>
 
@@ -797,7 +938,7 @@
 				<figure class="min-w-0">
 					<figcaption class="mb-3 flex items-center justify-between gap-2">
 						<span class="text-sm font-semibold text-foreground">{t.lag}</span>
-						{@render expandBtn('lag', t.lag)}
+						{@render chartActions('lag')}
 					</figcaption>
 					{#if data.timelineLag.median_days != null}
 						<p class="mb-4 text-sm text-muted-foreground">
@@ -805,7 +946,7 @@
 							<span class="text-xs">· {fmt(data.timelineLag.comparable)} {t.lagNote}</span>
 						</p>
 					{/if}
-					<EChart option={chartOption('lag', data)} class="h-44" />
+					<EChart option={chartOption('lag', data)} class="h-44" bind:chart={pageCharts.lag} />
 				</figure>
 				{@render chart('severity', t.severity, 'h-64')}
 				<div class="min-w-0">
@@ -827,10 +968,10 @@
 			<figure class="min-w-0">
 				<figcaption class="flex items-center justify-between gap-2 text-sm font-semibold text-foreground">
 					<span>{t.reportingDelay}</span>
-					{@render expandBtn('reportingBox', t.reportingDelay)}
+					{@render chartActions('reportingBox')}
 				</figcaption>
 				<p class="mt-1 mb-3 max-w-2xl text-xs text-muted-foreground">{t.reportingDelayNote}</p>
-				<EChart option={chartOption('reportingBox', data)} class="h-72" />
+				<EChart option={chartOption('reportingBox', data)} class="h-72" bind:chart={pageCharts.reportingBox} />
 			</figure>
 			<div class="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
 				<div class="min-w-0">
@@ -842,13 +983,13 @@
 				<figure class="min-w-0">
 					<figcaption class="mb-3 flex items-center justify-between gap-2">
 						<span class="text-sm font-semibold text-foreground">{t.responseDelayTitle}</span>
-						{@render expandBtn('responseDelay', t.responseDelayTitle)}
+						{@render chartActions('responseDelay')}
 					</figcaption>
 					<p class="mb-4 text-sm text-muted-foreground">
 						{t.responseDelayNote}: <span class="tnum text-2xl font-semibold text-foreground">{fmt(responseDelay.median)}</span> {t.lagDays}
 						<span class="text-xs">· {t.based} {fmt(responseDelay.n)} {t.respCases}</span>
 					</p>
-					<EChart option={chartOption('responseDelay', data)} class="h-44" />
+					<EChart option={chartOption('responseDelay', data)} class="h-44" bind:chart={pageCharts.responseDelay} />
 				</figure>
 			</div>
 		</section>
@@ -857,16 +998,25 @@
 
 <!-- Expanded chart: the same option builders over the modal's own range. -->
 {#snippet expandedBody(chartH: string)}
-	<div class="flex">
+	<div class="flex flex-wrap items-center justify-between gap-2">
 		<DateRangeFilter from={modalFrom} to={modalTo} {lang} onchange={setModalRange} />
+		{#if expanded}
+			{@const key = expanded}
+			<ShareMenu
+				{lang}
+				class="border border-border p-1.5"
+				onCopyLink={() => copyLinkFor(key, modalFrom, modalTo)}
+				onCopyImage={isMatrixKey(key) ? undefined : () => copyImageFor(key, modalChart, modalFrom, modalTo)}
+			/>
+		{/if}
 	</div>
 	<div class={['mt-4 min-w-0 transition-opacity', modalLoading && 'opacity-50']}>
 		{#if expanded}
-			{@const key = expanded.key}
+			{@const key = expanded}
 			{#if isMatrixKey(key)}
 				{@render heatCells(matrixFor(key, modalSource))}
 			{:else}
-				<EChart option={chartOption(key, modalSource)} class={chartH} />
+				<EChart option={chartOption(key, modalSource)} class={chartH} bind:chart={modalChart} />
 			{/if}
 		{/if}
 	</div>
@@ -876,7 +1026,7 @@
 	<Dialog.Root bind:open={modalOpen}>
 		<Dialog.Content class="sm:max-w-5xl">
 			<Dialog.Header>
-				<Dialog.Title>{expanded?.title}</Dialog.Title>
+				<Dialog.Title>{expanded ? chartTitles[expanded] : ''}</Dialog.Title>
 			</Dialog.Header>
 			{@render expandedBody('h-[60vh]')}
 		</Dialog.Content>
@@ -885,7 +1035,7 @@
 	<Drawer.Root bind:open={modalOpen}>
 		<Drawer.Content>
 			<Drawer.Header class="text-left">
-				<Drawer.Title>{expanded?.title}</Drawer.Title>
+				<Drawer.Title>{expanded ? chartTitles[expanded] : ''}</Drawer.Title>
 			</Drawer.Header>
 			<div class="overflow-y-auto px-4 pb-6">
 				{@render expandedBody('h-[45vh]')}
