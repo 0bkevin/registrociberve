@@ -18,7 +18,7 @@
 	import { expoOut } from 'svelte/easing';
 	import { navigating, page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
-	import { Menu, Search, X } from '@lucide/svelte';
+	import { Menu, Search, X, FileStack, ChartColumn, Users, Building2, Info, ChevronRight, ArrowUpRight } from '@lucide/svelte';
 
 	import Brandmark from './Brandmark.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
@@ -30,12 +30,12 @@
 	const ui = getContext<UIState>(UI_CONTEXT);
 	const t = $derived(copy(ui.lang));
 
-	const links = $derived([
-		{ href: '/incidents', label: t.nav.directory },
-		{ href: '/statistics', label: t.nav.statistics },
-		{ href: '/attackers', label: t.nav.actors },
-		{ href: '/victims', label: t.nav.targets },
-		{ href: '/about', label: t.nav.about }
+	const links = $derived<{ href: string; label: string; icon: typeof FileStack }[]>([
+		{ href: '/incidents', label: t.nav.directory, icon: FileStack },
+		{ href: '/statistics', label: t.nav.statistics, icon: ChartColumn },
+		{ href: '/attackers', label: t.nav.actors, icon: Users },
+		{ href: '/victims', label: t.nav.targets, icon: Building2 },
+		{ href: '/about', label: t.nav.about, icon: Info }
 	]);
 
 	// `/incidents` should stay lit on `/incidents/<slug>`, hence the prefix match.
@@ -155,7 +155,7 @@
 				onclick={openSearch}
 				aria-label={t.search.open}
 				class={[
-					'hidden h-9 min-w-0 flex-1 items-center gap-2 rounded-md border pr-1.5 pl-2.5 text-left transition-colors outline-none focus-visible:ring-2 sm:flex md:max-w-56 md:flex-none',
+					'hidden h-9 min-w-0 max-w-xs flex-1 items-center gap-2 rounded-md border pr-1.5 pl-2.5 text-left transition-colors outline-none focus-visible:ring-2 sm:flex md:max-w-56 md:flex-none',
 					solid
 						? 'border-border bg-muted/40 text-muted-foreground hover:bg-muted/70 focus-visible:ring-ring'
 						: 'border-hero-line bg-hero-panel text-hero-muted hover:border-hero-foreground/40 focus-visible:ring-hero-foreground'
@@ -217,10 +217,10 @@
 		transition:fade={{ duration: 180 }}
 	></div>
 	<div
-		class="fixed top-0 right-0 z-50 flex h-screen w-80 max-w-[85vw] flex-col border-l border-border bg-background p-6 shadow-2xl md:hidden"
+		class="fixed top-0 right-0 z-50 flex h-screen w-80 max-w-[85vw] flex-col overflow-y-auto border-l border-border bg-background px-6 pt-5 pb-8 shadow-2xl md:hidden"
 		transition:fly={{ x: 320, duration: 280, easing: expoOut }}
 	>
-		<div class="mb-8 flex items-center justify-between">
+		<div class="mb-9 flex items-center justify-between">
 			<a href="/" class="group inline-flex items-center gap-2.5" onclick={() => (menuOpen = false)}>
 				<Brandmark class="size-5 text-brand" />
 				<span class="text-[15px] font-bold tracking-tight">
@@ -230,7 +230,7 @@
 			<button
 				type="button"
 				onclick={() => (menuOpen = false)}
-				class="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+				class="-mr-2 inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground"
 				aria-label="Close menu"
 			>
 				<X class="size-5" />
@@ -241,34 +241,36 @@
 		<button
 			type="button"
 			onclick={openPalette}
-			class="mb-6 flex w-full items-center gap-2.5 rounded-md border border-border bg-muted/40 px-3 py-2.5 text-left text-muted-foreground transition-colors hover:bg-muted/70"
+			class="mb-8 flex w-full items-center gap-3 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-left text-muted-foreground transition-colors hover:text-foreground"
 		>
 			<Search class="size-4 shrink-0" />
-			<span class="flex-1 truncate text-[13px]">{t.search.trigger}</span>
-			<kbd class="shrink-0 rounded border border-border bg-background/60 px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted-foreground">
+			<span class="flex-1 truncate text-sm">{t.search.trigger}</span>
+			<kbd
+				class="shrink-0 rounded border border-border px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted-foreground"
+			>
 				{shortcut}
 			</kbd>
 		</button>
 
 		<nav class="flex flex-col" aria-label={t.nav.menu}>
 			{#each links as l (l.href)}
+				{@const Icon = l.icon}
+				{@const active = isActive(l.href)}
 				{@const pending = isPending(l.href)}
 				<a
 					href={l.href}
-					aria-current={isActive(l.href) ? 'page' : undefined}
+					aria-current={active ? 'page' : undefined}
 					aria-busy={pending ? 'true' : undefined}
 					onclick={() => (menuOpen = false)}
 					class={[
-						'flex items-center justify-between border-b border-border/50 py-3.5 text-sm transition-colors',
-						isActive(l.href) || pending
-							? 'font-bold text-foreground'
-							: 'font-semibold text-muted-foreground hover:text-foreground'
+						'flex items-center gap-4 py-3.5 text-[15px] tracking-tight transition-colors',
+						active || pending
+							? 'font-semibold text-brand'
+							: 'font-medium text-muted-foreground hover:text-foreground'
 					]}
 				>
+					<Icon class="size-[18px] shrink-0" />
 					{l.label}
-					{#if isActive(l.href) || pending}
-						<span class="h-4 w-0.5 rounded-full bg-brand"></span>
-					{/if}
 				</a>
 			{/each}
 		</nav>
