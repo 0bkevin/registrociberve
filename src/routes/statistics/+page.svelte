@@ -832,7 +832,13 @@
 			<p class="mt-2 max-w-2xl text-sm text-muted-foreground">{t.lede}</p>
 		</header>
 
-		<!-- KPI ledger cards: value + sparkline + 30-day delta (always global) -->
+		<!-- Date-range filter: one quiet control that scopes everything below it,
+		     KPI ledger included -->
+		<div class="mt-8 border-b border-border pb-5">
+			<DateRangeFilter from={pageFrom} to={pageTo} {lang} onchange={setPageRange} />
+		</div>
+
+		<!-- KPI ledger cards: value + sparkline + 30-day delta, scoped to the range -->
 		<dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
 			{#each kpis as kpi (kpi.key)}
 				<div class="rounded-lg border border-border bg-card p-4">
@@ -845,11 +851,6 @@
 				</div>
 			{/each}
 		</dl>
-
-		<!-- Date-range filter: one quiet control that scopes every chart below it -->
-		<div class="mt-10 border-t border-border pt-5">
-			<DateRangeFilter from={pageFrom} to={pageTo} {lang} onchange={setPageRange} />
-		</div>
 
 		<!-- 01 · Activity -->
 		<section class="mt-16">

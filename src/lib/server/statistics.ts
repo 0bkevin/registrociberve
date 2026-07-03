@@ -5,8 +5,9 @@
  * All incident-scoped aggregates accept an optional date range, applied to the
  * incident's canonical date: COALESCE(primary_timeline_date, attacker_claimed_at,
  * publicly_reported_at). Incidents with no dated summary fall outside any range.
- * The KPI ledger (summary, recent windows, sparklines) stays global: it sits
- * above the filter row on the page and always reads "the whole record".
+ * The KPI ledger follows the range too: totals count entities involved in the
+ * scoped incidents, sparklines/deltas anchor to the range's end instead of
+ * today. Only the "recent windows" strip stays relative to the present.
  */
 import { DATABASE_URL } from '$env/static/private';
 import { error } from '@sveltejs/kit';
@@ -137,10 +138,11 @@ function buildKpiTrends(
 	rows: KpiMonthlyRow[],
 	delta: KpiDeltaRow | undefined,
 	exposedRows: ExposedMonthlyRow[],
-	exposedDelta: ExposedDeltaRow | undefined
+	exposedDelta: ExposedDeltaRow | undefined,
+	endDate?: string
 ): Record<KpiMetric, KpiTrend> {
-	const now = new Date();
-	const endIdx = now.getUTCFullYear() * 12 + now.getUTCMonth();
+	const end = endDate ? new Date(`${endDate}T00:00:00Z`) : new Date();
+	const endIdx = end.getUTCFullYear() * 12 + end.getUTCMonth();
 	const startIdx = endIdx - (KPI_SPARK_MONTHS - 1);
 	const idxOf = (y: number, m: number) => y * 12 + (m - 1);
 	const projectOnSpine = (lookup: Map<number, number>) => {
@@ -214,6 +216,28 @@ export async function loadStatistics(range: StatsRange | null) {
 				)`
 			: sql``;
 
+	// KPI windows anchor to the range's end (or today without a range): the
+	// sparkline spans the 12 months up to that end, the delta its last 30 days.
+	// Both clamp to the range start so nothing outside the filter leaks in.
+	// One-sided ranges widen the open end to 2100, so the anchor itself clamps
+	// to today — otherwise the spine would sit in an empty future.
+	const todayIso = new Date().toISOString().slice(0, 10);
+	const anchorTo = range ? (range.to < todayIso ? range.to : todayIso) : null;
+	const kpiMonthlyWindow = () =>
+		range && anchorTo
+			? sql`COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
+					BETWEEN greatest(${range.from}::date, (date_trunc('month', ${anchorTo}::date) - interval '11 months')::date)
+					AND ${range.to}::date`
+			: sql`COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
+					>= date_trunc('month', current_date) - interval '11 months'`;
+	const kpiDeltaWindow = () =>
+		range && anchorTo
+			? sql`COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
+					BETWEEN greatest(${range.from}::date, (${anchorTo}::date - interval '30 days')::date)
+					AND ${range.to}::date`
+			: sql`COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
+					>= current_date - interval '30 days'`;
+
 	try {
 		const [
 			[summary],
@@ -246,19 +270,38 @@ export async function loadStatistics(range: StatsRange | null) {
 			exposedMonthly,
 			[exposedDelta]
 		] = await Promise.all([
-			sql<SummaryRow[]>`
-				SELECT
-					(SELECT count(*)::int FROM incidents) AS total_incidents,
-					(SELECT count(*)::int FROM victims) AS total_victims,
-					(SELECT count(*)::int FROM attackers) AS total_attackers,
-					(SELECT count(*)::int FROM incident_evidence_sources) AS total_sources,
-					(SELECT count(*)::int FROM incident_chronology_events) AS total_events,
-					count(*) FILTER (WHERE verification_status = 'verified')::int AS verified_incidents,
-					count(*) FILTER (WHERE verification_status = 'partially_verified')::int AS partially_verified_incidents,
-					count(*) FILTER (WHERE verification_status = 'unverified')::int AS unverified_incidents,
-					count(*) FILTER (WHERE verification_status = 'disputed')::int AS disputed_incidents
-				FROM incidents
-			`,
+			// Unfiltered, the totals read the entity tables (the registry's full
+			// ledger); under a range they count entities involved in the scoped
+			// incidents, so the KPI cards follow the filter.
+			range
+				? sql<SummaryRow[]>`
+					SELECT
+						(SELECT count(*)::int FROM incidents i WHERE true ${scope('i.id')}) AS total_incidents,
+						(SELECT count(DISTINCT v.name)::int FROM incident_victims v WHERE true ${scope('v.incident_id')}) AS total_victims,
+						(SELECT count(DISTINCT a.name)::int FROM incident_attackers a
+							WHERE a.name IS NOT NULL AND a.name <> '' ${scope('a.incident_id')}) AS total_attackers,
+						(SELECT count(*)::int FROM incident_evidence_sources s WHERE true ${scope('s.incident_id')}) AS total_sources,
+						(SELECT count(*)::int FROM incident_chronology_events e WHERE true ${scope('e.incident_id')}) AS total_events,
+						count(*) FILTER (WHERE verification_status = 'verified')::int AS verified_incidents,
+						count(*) FILTER (WHERE verification_status = 'partially_verified')::int AS partially_verified_incidents,
+						count(*) FILTER (WHERE verification_status = 'unverified')::int AS unverified_incidents,
+						count(*) FILTER (WHERE verification_status = 'disputed')::int AS disputed_incidents
+					FROM incidents
+					WHERE true ${scope('incidents.id')}
+				`
+				: sql<SummaryRow[]>`
+					SELECT
+						(SELECT count(*)::int FROM incidents) AS total_incidents,
+						(SELECT count(*)::int FROM victims) AS total_victims,
+						(SELECT count(*)::int FROM attackers) AS total_attackers,
+						(SELECT count(*)::int FROM incident_evidence_sources) AS total_sources,
+						(SELECT count(*)::int FROM incident_chronology_events) AS total_events,
+						count(*) FILTER (WHERE verification_status = 'verified')::int AS verified_incidents,
+						count(*) FILTER (WHERE verification_status = 'partially_verified')::int AS partially_verified_incidents,
+						count(*) FILTER (WHERE verification_status = 'unverified')::int AS unverified_incidents,
+						count(*) FILTER (WHERE verification_status = 'disputed')::int AS disputed_incidents
+					FROM incidents
+				`,
 			sql<MonthRow[]>`
 				SELECT
 					EXTRACT(YEAR FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS year,
@@ -600,8 +643,7 @@ export async function loadStatistics(range: StatsRange | null) {
 						date_trunc('month', COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)) AS bucket
 					FROM incidents i
 					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
-					WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
-						>= date_trunc('month', current_date) - interval '11 months'
+					WHERE ${kpiMonthlyWindow()}
 				)
 				SELECT
 					EXTRACT(YEAR FROM b.bucket)::int AS year,
@@ -620,8 +662,7 @@ export async function loadStatistics(range: StatsRange | null) {
 					SELECT i.id AS incident_id
 					FROM incidents i
 					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
-					WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
-						>= current_date - interval '30 days'
+					WHERE ${kpiDeltaWindow()}
 				)
 				SELECT
 					count(DISTINCT b.incident_id)::int AS incidents,
@@ -639,8 +680,7 @@ export async function loadStatistics(range: StatsRange | null) {
 					FROM incidents i
 					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 					LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
-					WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
-						>= date_trunc('month', current_date) - interval '11 months'
+					WHERE ${kpiMonthlyWindow()}
 				)
 				SELECT
 					EXTRACT(YEAR FROM b.bucket)::int AS year,
@@ -655,8 +695,7 @@ export async function loadStatistics(range: StatsRange | null) {
 				FROM incidents i
 				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 				LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
-				WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
-					>= current_date - interval '30 days'
+				WHERE ${kpiDeltaWindow()}
 			`
 		]);
 
@@ -688,7 +727,7 @@ export async function loadStatistics(range: StatsRange | null) {
 			reportingDelays,
 			officialResponse,
 			responseDelays: responseDelays.map((r) => r.days),
-			kpiTrends: buildKpiTrends(kpiMonthly, kpiDelta, exposedMonthly, exposedDelta)
+			kpiTrends: buildKpiTrends(kpiMonthly, kpiDelta, exposedMonthly, exposedDelta, anchorTo ?? undefined)
 		};
 	} catch (cause) {
 		console.error(cause);
