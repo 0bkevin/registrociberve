@@ -44,7 +44,9 @@ export function horizontalBar(
 		grid: { left: 2, right: 44, top: 4, bottom: 2, containLabel: true },
 		tooltip: {
 			...tooltip(t, 'axis'),
-			axisPointer: { type: 'shadow', shadowStyle: { color: t.track, opacity: 0.5 } },
+			// Foreground-tinted wash: --muted is too close to the page background
+			// to read as a hover band in either theme.
+			axisPointer: { type: 'shadow', shadowStyle: { color: t.foreground, opacity: 0.08 } },
 			formatter: (p: unknown) => {
 				const arr = p as { name: string; value: number }[];
 				const it = arr[0];
@@ -65,6 +67,9 @@ export function horizontalBar(
 				data: data.map((r) => r.value),
 				barWidth: '60%',
 				itemStyle: { color: t.brand, borderRadius: [0, 4, 4, 0] },
+				// Explicit lift toward the ink: the hovered bar darkens on light,
+				// brightens on dark, instead of relying on zrender's default lift.
+				emphasis: { itemStyle: { color: mix(toRgb(t.brand), toRgb(t.foreground), 0.16) } },
 				showBackground: true,
 				backgroundStyle: { color: t.track, borderRadius: [0, 4, 4, 0] },
 				label: {

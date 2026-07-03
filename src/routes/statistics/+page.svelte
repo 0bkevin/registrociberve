@@ -158,17 +158,20 @@
 		void ui.theme;
 		if (!browser) return FALLBACK;
 		const cs = getComputedStyle(document.documentElement);
-		// ECharts can't interpolate oklch() (heatmap visualMap goes black), so
-		// resolve each token to an rgb string the canvas + ECharts both understand.
-		const probe = document.createElement('span');
-		probe.style.display = 'none';
-		document.body.appendChild(probe);
+		// zrender (ECharts' color engine) can't parse oklch(), so hover/emphasis
+		// color lifts and visualMap interpolation silently fail — and computed
+		// style keeps oklch() as-is, so a probe element doesn't convert it.
+		// Rasterize each token through a 1×1 canvas to get a plain rgb()/rgba().
+		const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
 		const v = (name: string, fb: string) => {
-			const raw = cs.getPropertyValue(name).trim();
-			if (!raw) return fb;
-			probe.style.color = '';
-			probe.style.color = raw;
-			return getComputedStyle(probe).color || fb;
+			const raw = cs.getPropertyValue(name).trim() || fb;
+			if (!ctx) return fb;
+			ctx.clearRect(0, 0, 1, 1);
+			ctx.fillStyle = '#808080';
+			ctx.fillStyle = raw;
+			ctx.fillRect(0, 0, 1, 1);
+			const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+			return a === 255 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${(a / 255).toFixed(3)})`;
 		};
 		const out: ChartTokens = {
 			brand: v('--brand', FALLBACK.brand),
@@ -188,7 +191,6 @@
 			],
 			font: FALLBACK.font
 		};
-		probe.remove();
 		return out;
 	});
 
