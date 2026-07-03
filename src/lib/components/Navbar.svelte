@@ -147,21 +147,22 @@
 			{/each}
 		</nav>
 
-		<div class="flex items-center gap-1.5">
-			<!-- Search trigger: reads as a field, opens the command palette -->
+		<div class="flex flex-1 items-center justify-end gap-1.5 md:flex-none">
+			<!-- Search trigger: reads as a field, opens the command palette. Grows to
+			     fill the row below md (where the nav is hidden), fixed-width above. -->
 			<button
 				type="button"
 				onclick={openSearch}
 				aria-label={t.search.open}
 				class={[
-					'hidden h-9 items-center gap-2 rounded-md border pr-1.5 pl-2.5 text-left transition-colors outline-none focus-visible:ring-2 sm:flex',
+					'hidden h-9 min-w-0 flex-1 items-center gap-2 rounded-md border pr-1.5 pl-2.5 text-left transition-colors outline-none focus-visible:ring-2 sm:flex md:max-w-56 md:flex-none',
 					solid
 						? 'border-border bg-muted/40 text-muted-foreground hover:bg-muted/70 focus-visible:ring-ring'
 						: 'border-hero-line bg-hero-panel text-hero-muted hover:border-hero-foreground/40 focus-visible:ring-hero-foreground'
 				]}
 			>
 				<Search class="size-4 shrink-0" />
-				<span class="hidden text-[13px] lg:inline">{t.search.placeholder}</span>
+				<span class="hidden flex-1 truncate text-[13px] sm:inline">{t.search.placeholder}</span>
 				<kbd
 					class={[
 						'shrink-0 rounded border px-1.5 py-0.5 font-sans text-[11px] font-medium tracking-tight',
