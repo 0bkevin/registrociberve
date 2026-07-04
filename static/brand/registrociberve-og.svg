@@ -1,59 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc" font-family="'Inter Variable', Inter, Arial, sans-serif">
 	<title id="title">RegistroCiberVE social preview</title>
-	<desc id="desc">Minimal Open Graph image for RegistroCiberVE, a public cybersecurity incident registry for Venezuela.</desc>
+	<desc id="desc">Open Graph image for RegistroCiberVE, a public and verifiable registry of cybersecurity incidents affecting Venezuela.</desc>
 	<defs>
-		<linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
-			<stop offset="0" stop-color="#fdfbfb"/>
-			<stop offset="1" stop-color="#f4eff0"/>
+		<!-- Drenched-wine field, echoing the landing hero: a constant deep vinotinto. -->
+		<linearGradient id="field" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#500e1d"/>
+			<stop offset="1" stop-color="#6b1526"/>
 		</linearGradient>
-		<radialGradient id="quiet-wash" cx="78%" cy="18%" r="78%">
-			<stop offset="0" stop-color="#9b1b34" stop-opacity="0.10"/>
-			<stop offset="0.58" stop-color="#9b1b34" stop-opacity="0.035"/>
-			<stop offset="1" stop-color="#9b1b34" stop-opacity="0"/>
+		<radialGradient id="glow" cx="0.82" cy="0.06" r="0.62">
+			<stop offset="0" stop-color="#8f2331" stop-opacity="0.85"/>
+			<stop offset="0.6" stop-color="#7f1f2c" stop-opacity="0.18"/>
+			<stop offset="1" stop-color="#7f1f2c" stop-opacity="0"/>
 		</radialGradient>
+		<radialGradient id="deep" cx="0.06" cy="1.08" r="0.7">
+			<stop offset="0" stop-color="#360310" stop-opacity="0.8"/>
+			<stop offset="1" stop-color="#360310" stop-opacity="0"/>
+		</radialGradient>
+		<radialGradient id="vignette" cx="0.5" cy="0.42" r="0.85">
+			<stop offset="0.5" stop-color="#2a0210" stop-opacity="0"/>
+			<stop offset="1" stop-color="#26020e" stop-opacity="0.55"/>
+		</radialGradient>
+		<filter id="grain" x="0" y="0" width="100%" height="100%">
+			<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n"/>
+			<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.7 0 0 0 0"/>
+		</filter>
 	</defs>
 
-	<rect width="1200" height="630" fill="url(#surface)"/>
-	<rect width="1200" height="630" fill="url(#quiet-wash)"/>
+	<!-- Background field + atmosphere -->
+	<rect width="1200" height="630" fill="url(#field)"/>
+	<rect width="1200" height="630" fill="url(#glow)"/>
+	<rect width="1200" height="630" fill="url(#deep)"/>
+	<rect width="1200" height="630" fill="url(#vignette)"/>
+	<rect width="1200" height="630" filter="url(#grain)" opacity="0.05" style="mix-blend-mode:soft-light"/>
 
-	<g transform="translate(96 92)">
-		<rect width="72" height="72" rx="16" fill="#9b1b34"/>
-		<g transform="translate(9 9)" fill="none" stroke="#f7f6f1" stroke-linecap="round">
-			<rect x="7.3125" y="6.1875" width="39.375" height="41.625" rx="9.5625" stroke-width="3.9375"/>
-			<path d="M15.75 18h22.5" stroke-width="4.5"/>
-			<path d="M15.75 27h22.5" stroke-width="3.6"/>
-			<path d="M15.75 36h13.5" stroke-width="3.6"/>
+	<!-- Brand lockup -->
+	<g>
+		<rect x="88" y="76" width="58" height="58" rx="14" fill="#fdf3ef"/>
+		<g transform="translate(88 76) scale(1.8125)" fill="none" stroke="#7f1f2f" stroke-linecap="round">
+			<g transform="translate(4 4)">
+				<rect x="3.25" y="2.75" width="17.5" height="18.5" rx="4.25" stroke-width="1.75"/>
+				<path d="M7 8h10" stroke-width="2"/>
+				<path d="M7 12h10" stroke-width="1.6"/>
+				<path d="M7 16h6" stroke-width="1.6"/>
+			</g>
+		</g>
+		<text x="164" y="105" fill="#fdf3ef" font-size="29" font-weight="800" letter-spacing="-0.4">RegistroCiberVE</text>
+		<text x="165" y="127" fill="#e7bdb6" font-size="11.5" font-weight="700" letter-spacing="1.7">REGISTRO DE CIBERINCIDENTES EN VENEZUELA</text>
+	</g>
+
+	<!-- Headline -->
+	<g fill="#fdf3ef" font-weight="800" letter-spacing="-1.6">
+		<text x="88" y="252" font-size="63">Incidentes de</text>
+		<text x="88" y="318" font-size="63">ciberseguridad</text>
+		<text x="88" y="384" font-size="63">en Venezuela</text>
+	</g>
+
+	<!-- Lede -->
+	<g fill="#e4c6c0" font-size="22" font-weight="500" letter-spacing="-0.1">
+		<text x="88" y="446">Registro de incidentes de ciberseguridad en Venezuela.</text>
+	</g>
+
+	<!-- Taxonomy footer -->
+	<g>
+		<path d="M88 506H636" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+		<g fill="#e4c6c0" fill-opacity="0.9" font-size="14" font-weight="700" letter-spacing="1.6">
+			<text x="88" y="537">INCIDENTES</text>
+			<text x="250" y="537">ACTORES</text>
+			<text x="372" y="537">OBJETIVOS</text>
+			<text x="524" y="537">FUENTES</text>
+		</g>
+		<g fill="#f28885">
+			<circle cx="230" cy="532" r="1.6"/>
+			<circle cx="354" cy="532" r="1.6"/>
+			<circle cx="506" cy="532" r="1.6"/>
 		</g>
 	</g>
 
-	<text x="188" y="122" fill="#231d1f" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="760">RegistroCiberVE</text>
-	<text x="188" y="153" fill="#7a1228" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="780" letter-spacing="2.4">REGISTRO PÚBLICO DE EVIDENCIA</text>
+	<!-- Verification rail: an evidence panel echoing the hero's recent-incidents list -->
+	<g>
+		<rect x="702" y="138" width="410" height="386" rx="26" fill="#ffffff" fill-opacity="0.055" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1.25"/>
 
-	<g transform="translate(96 255)">
-		<text x="0" y="0" fill="#231d1f" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="820">Incidentes cibernéticos</text>
-		<text x="0" y="72" fill="#231d1f" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="820">en Venezuela</text>
-		<text x="0" y="128" fill="#6f5f64" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="520">Un registro verificable para consultar, contrastar y citar.</text>
-	</g>
+		<!-- Panel header -->
+		<text x="732" y="180" fill="#e4c6c0" font-size="12" font-weight="700" letter-spacing="1.8">ÚLTIMOS INCIDENTES</text>
+		<circle cx="1011" cy="175.5" r="6.5" fill="#f28885" fill-opacity="0.22"/>
+		<circle cx="1011" cy="175.5" r="3.2" fill="#f28885"/>
+		<text x="1082" y="180" text-anchor="end" fill="#f28885" font-size="11" font-weight="700" letter-spacing="1.4">EN VIVO</text>
+		<path d="M732 198H1082" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
 
-	<g transform="translate(96 478)">
-		<path d="M0 0H544" stroke="#d8c8cc" stroke-width="1"/>
-		<text x="0" y="44" fill="#7a1228" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="780" letter-spacing="1.8">INCIDENTES</text>
-		<text x="176" y="44" fill="#7a1228" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="780" letter-spacing="1.8">ACTORES</text>
-		<text x="320" y="44" fill="#7a1228" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="780" letter-spacing="1.8">OBJETIVOS</text>
-		<text x="476" y="44" fill="#7a1228" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="780" letter-spacing="1.8">FUENTES</text>
-	</g>
-
-	<g transform="translate(856 132)" opacity="0.88">
-		<rect x="0" y="0" width="236" height="318" rx="22" fill="#fffafa" stroke="#e2d4d8"/>
-		<g transform="translate(34 38)" fill="none" stroke="#9b1b34" stroke-linecap="round">
-			<rect x="0" y="0" width="168" height="202" rx="18" stroke-width="3"/>
-			<path d="M34 54h100" stroke-width="6"/>
-			<path d="M34 88h100" stroke-width="4"/>
-			<path d="M34 122h64" stroke-width="4"/>
+		<!-- Row 1 (verified) -->
+		<g>
+			<rect x="732" y="222" width="46" height="8" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+			<rect x="790" y="222" width="92" height="8" rx="4" fill="#f28885" fill-opacity="0.85"/>
+			<rect x="732" y="248" width="286" height="12" rx="6" fill="#fdf3ef" fill-opacity="0.92"/>
+			<rect x="732" y="270" width="182" height="12" rx="6" fill="#fdf3ef" fill-opacity="0.48"/>
+			<circle cx="1066" cy="238" r="9" fill="#8fd89e" fill-opacity="0.18"/>
+			<circle cx="1066" cy="238" r="4.6" fill="#8fd89e"/>
 		</g>
-		<g transform="translate(34 276)">
-			<circle cx="0" cy="0" r="5" fill="#9b1b34"/>
-			<path d="M18 0H132" stroke="#d8c8cc" stroke-width="6" stroke-linecap="round"/>
+		<path d="M732 306H1082" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+
+		<!-- Row 2 (verified) -->
+		<g>
+			<rect x="732" y="325" width="46" height="8" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+			<rect x="790" y="325" width="74" height="8" rx="4" fill="#f28885" fill-opacity="0.85"/>
+			<rect x="732" y="351" width="252" height="12" rx="6" fill="#fdf3ef" fill-opacity="0.92"/>
+			<rect x="732" y="373" width="150" height="12" rx="6" fill="#fdf3ef" fill-opacity="0.48"/>
+			<circle cx="1066" cy="341" r="9" fill="#8fd89e" fill-opacity="0.18"/>
+			<circle cx="1066" cy="341" r="4.6" fill="#8fd89e"/>
+		</g>
+		<path d="M732 409H1082" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+
+		<!-- Row 3 (partial) -->
+		<g>
+			<rect x="732" y="428" width="46" height="8" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+			<rect x="790" y="428" width="104" height="8" rx="4" fill="#f28885" fill-opacity="0.85"/>
+			<rect x="732" y="454" width="270" height="12" rx="6" fill="#fdf3ef" fill-opacity="0.92"/>
+			<rect x="732" y="476" width="168" height="12" rx="6" fill="#fdf3ef" fill-opacity="0.48"/>
+			<circle cx="1066" cy="444" r="9" fill="#efcc83" fill-opacity="0.2"/>
+			<circle cx="1066" cy="444" r="4.6" fill="#efcc83"/>
 		</g>
 	</g>
 </svg>
