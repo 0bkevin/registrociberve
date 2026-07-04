@@ -4,16 +4,17 @@
 	import { browser } from '$app/environment';
 	import { goto, replaceState } from '$app/navigation';
 	import { page } from '$app/state';
-	import { Maximize2 } from '@lucide/svelte';
+	import { ChevronDown, ListFilter, Maximize2, X } from '@lucide/svelte';
 	import type { ECharts, EChartsOption } from 'echarts';
 
-	import { actorTypeLabel, monthLabel, orgTypeLabel, sectorLabel, typeLabel } from '$lib/i18n';
+	import { actorTypeLabel, monthLabel, orgTypeLabel, sectorLabel, typeLabel, verificationLabel } from '$lib/i18n';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import * as Dialog from '$lib/components/ui/dialog/index.js';
 	import * as Drawer from '$lib/components/ui/drawer/index.js';
 	import EChart from '$lib/components/charts/EChart.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import DateRangeFilter from './DateRangeFilter.svelte';
+	import FacetFilter from './FacetFilter.svelte';
 	import ShareMenu from './ShareMenu.svelte';
 	import { composeShareImage } from './shareImage';
 	import { createBreadcrumbJsonLd, localeFor } from '$lib/seo';
@@ -34,6 +35,28 @@
 	type TrendWindow = { label: string; incidents: number };
 	type MatrixRow = Record<string, string | number>;
 	type KpiMetric = 'incidents' | 'organizations' | 'actors' | 'exposed';
+	type StatsRequirement =
+		| 'official_response'
+		| 'official_source'
+		| 'archived_source'
+		| 'high_confidence_source'
+		| 'two_plus_sources'
+		| 'service_disrupted'
+		| 'exfiltration_claimed'
+		| 'exfiltration_confirmed'
+		| 'exposed_records';
+	type FacetOption = { value: string; label: string };
+	type FacetParam =
+		| 'verification'
+		| 'type'
+		| 'severity'
+		| 'sector'
+		| 'org'
+		| 'actor'
+		| 'actor_type'
+		| 'source'
+		| 'must';
+	type FilterChip = { id: string; param: FacetParam; group: string; label: string; value: string };
 
 	type StatisticsPageData = {
 		summary: {
@@ -82,6 +105,16 @@
 		officialResponse: { responded: number; no_response: number; unknown: number };
 		responseDelays: number[];
 		kpiTrends: Record<KpiMetric, { series: number[]; labels?: { year: number; month: number }[]; delta: number }>;
+		filterOptions: {
+			types: string[];
+			sectors: string[];
+			orgTypes: string[];
+			actors: string[];
+			actorTypes: string[];
+			verificationStatuses: string[];
+			severityLevels: string[];
+			sourceCategories: string[];
+		};
 	};
 
 	type LabelKind = 'bucket' | 'generic' | 'impact' | 'lag' | 'org' | 'sector' | 'type';
@@ -142,6 +175,37 @@
 		if (maps[kind]) return maps[kind][raw] ?? humanize(raw);
 		return humanize(raw);
 	}
+	function sourceCategoryLabel(value: string | null | undefined) {
+		const raw = value ?? 'unknown';
+		const labels: Record<string, string> = {
+			official_statement: es ? 'Comunicado oficial' : 'Official statement',
+			media_report: es ? 'Reporte de medios' : 'Media report',
+			threat_actor_claim: es ? 'Reclamo de actor' : 'Threat actor claim',
+			security_research: es ? 'Investigación de seguridad' : 'Security research',
+			public_record: es ? 'Registro público' : 'Public record',
+			social_media: es ? 'Redes sociales' : 'Social media',
+			archive: es ? 'Archivo' : 'Archive',
+			other: es ? 'Otro' : 'Other',
+			unknown: es ? 'Desconocido' : 'Unknown'
+		};
+		return labels[raw] ?? humanize(raw);
+	}
+	function requirementLabel(value: string) {
+		const labels: Record<StatsRequirement, string> = {
+			official_response: es ? 'Respuesta oficial' : 'Official response',
+			official_source: es ? 'Fuente oficial' : 'Official source',
+			archived_source: es ? 'Fuente archivada' : 'Archived source',
+			high_confidence_source: es ? 'Fuente de alta confianza' : 'High-confidence source',
+			two_plus_sources: es ? '2+ fuentes' : '2+ sources',
+			service_disrupted: es ? 'Interrupción de servicio' : 'Service disruption',
+			exfiltration_claimed: es ? 'Exfiltración reclamada' : 'Exfiltration claimed',
+			exfiltration_confirmed: es ? 'Exfiltración confirmada' : 'Exfiltration confirmed',
+			exposed_records: es ? 'Registros expuestos' : 'Exposed records'
+		};
+		return labels[value as StatsRequirement] ?? humanize(value);
+	}
+	const asOptions = (values: string[], labeler: (value: string) => string): FacetOption[] =>
+		values.map((value) => ({ value, label: labeler(value) }));
 
 	const toRows = (arr: CountRow[], kind: LabelKind, max = 8): Row[] =>
 		arr.slice(0, max).map((r) => ({ label: labelFor(r.label, kind), value: r.count }));
@@ -308,6 +372,7 @@
 	// the bands stay continuous.
 	function typesRiverOf(d: StatisticsPageData) {
 		const rows = d.typesByMonth.filter((r) => r.year != null && r.month != null);
+		if (!rows.length) return { points: [], categories: [] };
 		const totals = new Map<string, number>();
 		for (const r of rows) totals.set(r.type, (totals.get(r.type) ?? 0) + r.count);
 		const top = [...totals.entries()]
@@ -465,17 +530,117 @@
 	const MATRIX_KEYS: readonly ChartKey[] = ['sectorType', 'actorSector', 'orgType'];
 	const isMatrixKey = (key: ChartKey): key is MatrixKey => MATRIX_KEYS.includes(key);
 
-	// ── Page-level date range: URL-driven so the server load re-filters ──────
+	// ── Page-level filters: URL-driven so the server load re-filters ─────────
 	const pageFrom = $derived(page.url.searchParams.get('from') ?? '');
 	const pageTo = $derived(page.url.searchParams.get('to') ?? '');
-	function setPageRange(from: string, to: string) {
+	const facetParams: readonly FacetParam[] = [
+		'verification',
+		'type',
+		'severity',
+		'sector',
+		'org',
+		'actor',
+		'actor_type',
+		'source',
+		'must'
+	];
+	function listParam(name: FacetParam) {
+		return (page.url.searchParams.get(name) ?? '')
+			.split(',')
+			.map((value) => value.trim())
+			.filter((value) => value && value !== 'all');
+	}
+	const pageVerification = $derived(listParam('verification'));
+	const pageTypes = $derived(listParam('type'));
+	const pageSeverity = $derived(listParam('severity'));
+	const pageSectors = $derived(listParam('sector'));
+	const pageOrgTypes = $derived(listParam('org'));
+	const pageActors = $derived(listParam('actor'));
+	const pageActorTypes = $derived(listParam('actor_type'));
+	const pageSources = $derived(listParam('source'));
+	const pageMust = $derived(listParam('must'));
+	const activeFacetCount = $derived(
+		pageVerification.length +
+			pageTypes.length +
+			pageSeverity.length +
+			pageSectors.length +
+			pageOrgTypes.length +
+			pageActors.length +
+			pageActorTypes.length +
+			pageSources.length +
+			pageMust.length
+	);
+	const activeFilterCount = $derived(activeFacetCount + (pageFrom || pageTo ? 1 : 0));
+	const hasActiveFilters = $derived(activeFilterCount > 0);
+	let filtersOpen = $state(false);
+	const filterOptions = $derived({
+		verification: asOptions(data.filterOptions.verificationStatuses, (value) => verificationLabel(value, lang)),
+		type: asOptions(data.filterOptions.types, (value) => typeLabel(value, lang)),
+		severity: asOptions(data.filterOptions.severityLevels, (value) => labelFor(value, 'impact')),
+		sector: asOptions(data.filterOptions.sectors, (value) => sectorLabel(value, lang)),
+		org: asOptions(data.filterOptions.orgTypes, (value) => orgTypeLabel(value, lang)),
+		actor: asOptions(data.filterOptions.actors, (value) => value),
+		actorType: asOptions(data.filterOptions.actorTypes, (value) => actorTypeLabel(value, lang)),
+		source: asOptions(data.filterOptions.sourceCategories, sourceCategoryLabel),
+		must: asOptions(
+			[
+				'official_response',
+				'official_source',
+				'archived_source',
+				'high_confidence_source',
+				'two_plus_sources',
+				'service_disrupted',
+				'exfiltration_claimed',
+				'exfiltration_confirmed',
+				'exposed_records'
+			],
+			requirementLabel
+		)
+	});
+	function optionLabel(options: FacetOption[], value: string) {
+		return options.find((option) => option.value === value)?.label ?? humanize(value);
+	}
+	function chipsFor(param: FacetParam, group: string, values: string[], options: FacetOption[]): FilterChip[] {
+		return values.map((value) => ({
+			id: `${param}:${value}`,
+			param,
+			group,
+			label: optionLabel(options, value),
+			value
+		}));
+	}
+	function queryParamsFor(from: string, to: string) {
 		const params = new URLSearchParams(page.url.searchParams);
+		params.delete('chart');
 		if (from) params.set('from', from);
 		else params.delete('from');
 		if (to) params.set('to', to);
 		else params.delete('to');
+		return params;
+	}
+	function navigateWith(params: URLSearchParams) {
 		const qs = params.toString();
 		goto(qs ? `?${qs}` : page.url.pathname, { noScroll: true, keepFocus: true });
+	}
+	function setPageRange(from: string, to: string) {
+		navigateWith(queryParamsFor(from, to));
+	}
+	function setPageList(name: FacetParam, values: string[]) {
+		const params = queryParamsFor(pageFrom, pageTo);
+		if (values.length) params.set(name, values.join(','));
+		else params.delete(name);
+		navigateWith(params);
+	}
+	function removeFilterChip(chip: FilterChip) {
+		setPageList(chip.param, listParam(chip.param).filter((value) => value !== chip.value));
+	}
+	function clearPageFilters() {
+		const params = new URLSearchParams(page.url.searchParams);
+		params.delete('from');
+		params.delete('to');
+		params.delete('chart');
+		for (const name of facetParams) params.delete(name);
+		navigateWith(params);
 	}
 
 	// ── Expanded-chart modal (Dialog ≥md, Drawer below) ───────────────────────
@@ -513,10 +678,9 @@
 		}
 		modalLoading = true;
 		try {
-			const params = new URLSearchParams();
-			if (from) params.set('from', from);
-			if (to) params.set('to', to);
-			const res = await fetch(`/statistics/data?${params}`);
+			const params = queryParamsFor(from, to);
+			const qs = params.toString();
+			const res = await fetch(qs ? `/statistics/data?${qs}` : '/statistics/data');
 			if (!res.ok) throw new Error(`statistics data ${res.status}`);
 			const payload = (await res.json()) as StatisticsPageData;
 			if (seq === fetchSeq) modalData = payload;
@@ -535,9 +699,7 @@
 	const isChartKey = (k: string | null): k is ChartKey =>
 		!!k && (k in chartBuilders || (MATRIX_KEYS as readonly string[]).includes(k));
 	function shareUrlFor(key: ChartKey, from: string, to: string) {
-		const params = new URLSearchParams();
-		if (from) params.set('from', from);
-		if (to) params.set('to', to);
+		const params = queryParamsFor(from, to);
 		params.set('chart', key);
 		return `${page.url.origin}/statistics?${params}`;
 	}
@@ -633,6 +795,23 @@
 		lede: es
 			? 'Actividad, evidencia e impacto de los incidentes documentados.'
 			: 'Activity, evidence, and impact of the documented incidents.',
+		refineData: es ? 'Refinar datos' : 'Refine data',
+		clearFilters: es ? 'Limpiar filtros' : 'Clear filters',
+		filterSearch: es ? 'Buscar...' : 'Search...',
+		filterEmpty: es ? 'Sin opciones' : 'No options',
+		removeFilter: (label: string) => (es ? `Quitar ${label}` : `Remove ${label}`),
+		groupIncident: es ? 'Incidente' : 'Incident',
+		groupTarget: es ? 'Objetivo y actor' : 'Target and actor',
+		groupEvidence: es ? 'Evidencia e impacto' : 'Evidence and impact',
+		filterVerification: es ? 'Verificación' : 'Verification',
+		filterType: es ? 'Tipo' : 'Type',
+		filterSeverity: es ? 'Impacto' : 'Impact',
+		filterSector: es ? 'Sector' : 'Sector',
+		filterOrg: es ? 'Organización' : 'Organization',
+		filterActor: es ? 'Actor' : 'Actor',
+		filterActorType: es ? 'Tipo de actor' : 'Actor type',
+		filterSource: es ? 'Tiene fuente' : 'Has source',
+		filterMust: es ? 'Debe incluir' : 'Must include',
 		m1: es ? 'Actividad' : 'Activity',
 		m2: es ? 'Quién y a quién' : 'Who and whom',
 		m3: es ? 'Evidencia y fuentes' : 'Evidence and sources',
@@ -669,6 +848,7 @@
 		respCases: es ? 'casos con respuesta fechada' : 'cases with a dated response',
 		sourcesPer: es ? 'Fuentes por incidente' : 'Sources per incident',
 		avgSources: es ? 'Promedio por incidente' : 'Average per incident',
+		max: es ? 'máx.' : 'max',
 		strength: es ? 'Fortaleza de la evidencia' : 'Evidence strength',
 		strengthNote: es ? 'Incidentes que cumplen cada condición.' : 'Incidents meeting each condition.',
 		archived: es ? 'Fuentes archivadas' : 'Archived sources',
@@ -683,6 +863,17 @@
 		totalExposed: es ? 'Total reportado' : 'Total reported',
 		dataTypes: es ? 'Tipos de datos expuestos' : 'Exposed data types'
 	});
+	const selectedFilterChips = $derived.by<FilterChip[]>(() => [
+		...chipsFor('verification', t.filterVerification, pageVerification, filterOptions.verification),
+		...chipsFor('type', t.filterType, pageTypes, filterOptions.type),
+		...chipsFor('severity', t.filterSeverity, pageSeverity, filterOptions.severity),
+		...chipsFor('sector', t.filterSector, pageSectors, filterOptions.sector),
+		...chipsFor('org', t.filterOrg, pageOrgTypes, filterOptions.org),
+		...chipsFor('actor_type', t.filterActorType, pageActorTypes, filterOptions.actorType),
+		...chipsFor('actor', t.filterActor, pageActors, filterOptions.actor),
+		...chipsFor('source', t.filterSource, pageSources, filterOptions.source),
+		...chipsFor('must', t.filterMust, pageMust, filterOptions.must)
+	]);
 
 	const chartTitles = $derived<Record<ChartKey, string>>({
 		activity: t.activityChart,
@@ -851,10 +1042,181 @@
 			<p class="mt-2 max-w-2xl text-sm text-muted-foreground">{t.lede}</p>
 		</header>
 
-		<!-- Date-range filter: one quiet control that scopes everything below it,
-		     KPI ledger included -->
-		<div class="mt-8 border-b border-border pb-5">
-			<DateRangeFilter from={pageFrom} to={pageTo} {lang} onchange={setPageRange} />
+		<!-- Filter toolbar: date stays visible; advanced facets are progressive. -->
+		<div class="mt-8 border-y border-border py-4">
+			<div class="flex flex-col gap-3">
+				<div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+					<div class="flex flex-wrap items-center gap-2">
+						<DateRangeFilter from={pageFrom} to={pageTo} {lang} onchange={setPageRange} />
+						<button
+							type="button"
+							class={[
+								'inline-flex h-8 items-center gap-2 rounded-md border px-2.5 text-xs font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
+								filtersOpen || activeFacetCount
+									? 'border-brand/30 bg-brand/5 text-foreground'
+									: 'border-border text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+							]}
+							aria-expanded={filtersOpen}
+							onclick={() => (filtersOpen = !filtersOpen)}
+						>
+							<ListFilter class={['size-3.5 shrink-0', activeFacetCount && 'text-brand']} />
+							<span>{t.refineData}</span>
+							{#if activeFacetCount}
+								<span class="tnum inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-semibold text-primary-foreground">
+									{activeFacetCount}
+								</span>
+							{/if}
+							<ChevronDown class={['size-3 shrink-0 transition-transform', filtersOpen && 'rotate-180']} />
+						</button>
+					</div>
+					{#if hasActiveFilters}
+						<button
+							type="button"
+							class="inline-flex h-8 items-center gap-1.5 self-start rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50 sm:self-auto"
+							onclick={clearPageFilters}
+						>
+							<X class="size-3.5" />
+							<span>{t.clearFilters}</span>
+						</button>
+					{/if}
+				</div>
+
+				{#if selectedFilterChips.length}
+					<div class="flex flex-wrap items-center gap-1.5">
+						{#each selectedFilterChips as chip (chip.id)}
+							<button
+								type="button"
+								class="inline-flex h-7 max-w-full items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 text-xs text-foreground transition-colors outline-none hover:border-brand/30 hover:bg-brand/5 focus-visible:ring-2 focus-visible:ring-ring/50"
+								aria-label={t.removeFilter(chip.label)}
+								onclick={() => removeFilterChip(chip)}
+							>
+								<span class="shrink-0 text-muted-foreground">{chip.group}:</span>
+								<span class="truncate">{chip.label}</span>
+								<X class="size-3 shrink-0 text-muted-foreground" />
+							</button>
+						{/each}
+					</div>
+				{/if}
+
+				{#if filtersOpen}
+					<div class="grid gap-5 border-t border-border pt-4 md:grid-cols-3">
+						<div class="min-w-0">
+							<p class="mb-2 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+								{t.groupIncident}
+							</p>
+							<div class="flex flex-col gap-2">
+								<FacetFilter
+									label={t.filterVerification}
+									options={filterOptions.verification}
+									selected={pageVerification}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('verification', values)}
+								/>
+								<FacetFilter
+									label={t.filterType}
+									options={filterOptions.type}
+									selected={pageTypes}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('type', values)}
+								/>
+								<FacetFilter
+									label={t.filterSeverity}
+									options={filterOptions.severity}
+									selected={pageSeverity}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('severity', values)}
+								/>
+							</div>
+						</div>
+
+						<div class="min-w-0">
+							<p class="mb-2 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+								{t.groupTarget}
+							</p>
+							<div class="flex flex-col gap-2">
+								<FacetFilter
+									label={t.filterSector}
+									options={filterOptions.sector}
+									selected={pageSectors}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('sector', values)}
+								/>
+								<FacetFilter
+									label={t.filterOrg}
+									options={filterOptions.org}
+									selected={pageOrgTypes}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('org', values)}
+								/>
+								<FacetFilter
+									label={t.filterActorType}
+									options={filterOptions.actorType}
+									selected={pageActorTypes}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('actor_type', values)}
+								/>
+								<FacetFilter
+									label={t.filterActor}
+									options={filterOptions.actor}
+									selected={pageActors}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									searchable
+									onchange={(values) => setPageList('actor', values)}
+								/>
+							</div>
+						</div>
+
+						<div class="min-w-0">
+							<p class="mb-2 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+								{t.groupEvidence}
+							</p>
+							<div class="flex flex-col gap-2">
+								<FacetFilter
+									label={t.filterSource}
+									options={filterOptions.source}
+									selected={pageSources}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('source', values)}
+								/>
+								<FacetFilter
+									label={t.filterMust}
+									options={filterOptions.must}
+									selected={pageMust}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('must', values)}
+								/>
+							</div>
+						</div>
+					</div>
+				{/if}
+			</div>
 		</div>
 
 		<!-- KPI ledger cards: value + sparkline + 30-day delta, scoped to the range -->
@@ -936,7 +1298,7 @@
 				<div class="min-w-0">
 					{@render chart('sourcesPer', t.sourcesPer, 'h-56')}
 					<p class="mt-3 text-xs text-muted-foreground">
-						{t.avgSources}: <span class="tnum font-semibold text-foreground">{data.evidencePerIncident.avg}</span> · máx. <span class="tnum font-semibold text-foreground">{data.evidencePerIncident.max}</span>
+						{t.avgSources}: <span class="tnum font-semibold text-foreground">{data.evidencePerIncident.avg}</span> · {t.max} <span class="tnum font-semibold text-foreground">{data.evidencePerIncident.max}</span>
 					</p>
 				</div>
 				<div class="min-w-0">

@@ -1,8 +1,8 @@
-import { loadStatistics, parseRange } from '$lib/server/statistics';
+import { loadStatistics, parseStatisticsFilters } from '$lib/server/statistics';
 
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {
-	const range = parseRange(url.searchParams);
-	return { ...(await loadStatistics(range)), range };
+	const filters = parseStatisticsFilters(url.searchParams);
+	return { ...(await loadStatistics(filters)), filters };
 };

@@ -206,9 +206,9 @@
 				</span>
 			</div>
 
-			<div class="mt-6 flex flex-wrap items-center gap-2">
+			<div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
 				<!-- Search -->
-				<label class="relative min-w-[14rem] flex-1">
+				<label class="relative w-full sm:min-w-[14rem] sm:flex-1">
 					<Search
 						class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
 					/>
@@ -220,158 +220,161 @@
 					/>
 				</label>
 
-				<!-- Sector facet -->
-				<div class="relative ml-auto" use:clickOutside={() => (sectorOpen = false)}>
-					<button
-						type="button"
-						onclick={() => {
-							sectorOpen = !sectorOpen;
-							sortOpen = false;
-							showOpen = false;
-						}}
-						aria-expanded={sectorOpen}
-						aria-haspopup="listbox"
-						class={[
-							'inline-flex h-9 items-center gap-1.5 rounded-lg border bg-transparent px-3 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/30 aria-expanded:bg-muted',
-							sectorFilter !== 'all'
-								? 'border-brand/30 text-foreground'
-								: 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
-						]}
-					>
-						<span class="text-muted-foreground">{e.sectorFacet}:</span>
-						<span class="font-medium {sectorFilter !== 'all' ? 'text-brand' : 'text-foreground'}">
-							{sectorFilter === 'all' ? t.directory.anyOption : sectorLabel(sectorFilter, lang)}
-						</span>
-						<ChevronDown class="size-3.5 opacity-60" />
-					</button>
-
-					{#if sectorOpen}
-						<div
-							role="listbox"
-							tabindex="-1"
-							class="absolute right-0 z-40 mt-2 max-h-72 w-56 origin-top-right overflow-y-auto rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg"
+				<!-- Filter controls -->
+				<div class="flex flex-wrap items-center gap-2 sm:contents">
+					<!-- Sector facet -->
+					<div class="relative sm:ml-auto" use:clickOutside={() => (sectorOpen = false)}>
+						<button
+							type="button"
+							onclick={() => {
+								sectorOpen = !sectorOpen;
+								sortOpen = false;
+								showOpen = false;
+							}}
+							aria-expanded={sectorOpen}
+							aria-haspopup="listbox"
+							class={[
+								'inline-flex h-9 items-center gap-1.5 rounded-lg border bg-transparent px-3 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/30 aria-expanded:bg-muted',
+								sectorFilter !== 'all'
+									? 'border-brand/30 text-foreground'
+									: 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
+							]}
 						>
-							<button
-								type="button"
-								role="option"
-								aria-selected={sectorFilter === 'all'}
-								onclick={() => {
-									sectorFilter = 'all';
-									sectorOpen = false;
-								}}
-								class={[
-									'flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors outline-none hover:bg-muted focus-visible:bg-muted',
-									sectorFilter === 'all' ? 'text-foreground' : 'text-muted-foreground'
-								]}
+							<span class="text-muted-foreground">{e.sectorFacet}:</span>
+							<span class="font-medium {sectorFilter !== 'all' ? 'text-brand' : 'text-foreground'}">
+								{sectorFilter === 'all' ? t.directory.anyOption : sectorLabel(sectorFilter, lang)}
+							</span>
+							<ChevronDown class="size-3.5 opacity-60" />
+						</button>
+	
+						{#if sectorOpen}
+							<div
+								role="listbox"
+								tabindex="-1"
+								class="absolute right-0 z-40 mt-2 max-h-72 w-56 origin-top-right overflow-y-auto rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg"
 							>
-								<span class="flex-1">{t.directory.anyOption}</span>
-								{#if sectorFilter === 'all'}<Check class="size-4 text-brand" />{/if}
-							</button>
-							{#each sectorOptions as opt (opt)}
 								<button
 									type="button"
 									role="option"
-									aria-selected={sectorFilter === opt}
+									aria-selected={sectorFilter === 'all'}
 									onclick={() => {
-										sectorFilter = opt;
+										sectorFilter = 'all';
 										sectorOpen = false;
 									}}
-									class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
+									class={[
+										'flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors outline-none hover:bg-muted focus-visible:bg-muted',
+										sectorFilter === 'all' ? 'text-foreground' : 'text-muted-foreground'
+									]}
 								>
-									<span class="flex-1 truncate">{sectorLabel(opt, lang)}</span>
-									{#if sectorFilter === opt}<Check class="size-4 text-brand" />{/if}
+									<span class="flex-1">{t.directory.anyOption}</span>
+									{#if sectorFilter === 'all'}<Check class="size-4 text-brand" />{/if}
 								</button>
-							{/each}
-						</div>
-					{/if}
-				</div>
-
-				<!-- Show (page size) -->
-				<div class="relative" use:clickOutside={() => (showOpen = false)}>
-					<button
-						type="button"
-						onclick={() => {
-							showOpen = !showOpen;
-							sectorOpen = false;
-							sortOpen = false;
-						}}
-						aria-expanded={showOpen}
-						aria-haspopup="listbox"
-						class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-transparent px-3 text-sm text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 aria-expanded:bg-muted aria-expanded:text-foreground"
-					>
-						<span class="hidden sm:inline">{t.directory.show}:</span>
-						<span class="font-medium text-foreground">
-							{perPage === 'all' ? t.directory.showAll : perPage}
-						</span>
-						<ChevronDown class="size-3.5 opacity-60" />
-					</button>
-
-					{#if showOpen}
-						<div
-							role="listbox"
-							tabindex="-1"
-							class="absolute right-0 z-40 mt-2 w-32 origin-top-right rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg"
+								{#each sectorOptions as opt (opt)}
+									<button
+										type="button"
+										role="option"
+										aria-selected={sectorFilter === opt}
+										onclick={() => {
+											sectorFilter = opt;
+											sectorOpen = false;
+										}}
+										class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
+									>
+										<span class="flex-1 truncate">{sectorLabel(opt, lang)}</span>
+										{#if sectorFilter === opt}<Check class="size-4 text-brand" />{/if}
+									</button>
+								{/each}
+							</div>
+						{/if}
+					</div>
+	
+					<!-- Show (page size) -->
+					<div class="relative" use:clickOutside={() => (showOpen = false)}>
+						<button
+							type="button"
+							onclick={() => {
+								showOpen = !showOpen;
+								sectorOpen = false;
+								sortOpen = false;
+							}}
+							aria-expanded={showOpen}
+							aria-haspopup="listbox"
+							class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-transparent px-3 text-sm text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 aria-expanded:bg-muted aria-expanded:text-foreground"
 						>
-							{#each perPageOptions as opt (opt)}
-								<button
-									type="button"
-									role="option"
-									aria-selected={perPage === opt}
-									onclick={() => {
-										perPage = opt;
-										showOpen = false;
-									}}
-									class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
-								>
-									<span class="flex-1">{opt === 'all' ? t.directory.showAll : opt}</span>
-									{#if perPage === opt}<Check class="size-4 text-brand" />{/if}
-								</button>
-							{/each}
-						</div>
-					{/if}
-				</div>
-
-				<!-- Sort -->
-				<div class="relative" use:clickOutside={() => (sortOpen = false)}>
-					<button
-						type="button"
-						onclick={() => {
-							sortOpen = !sortOpen;
-							sectorOpen = false;
-							showOpen = false;
-						}}
-						aria-expanded={sortOpen}
-						aria-haspopup="listbox"
-						class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-transparent px-3 text-sm text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 aria-expanded:bg-muted aria-expanded:text-foreground"
-					>
-						<span class="hidden sm:inline">{t.directory.sort}:</span>
-						<span class="font-medium text-foreground">{sortLabel}</span>
-						<ChevronDown class="size-3.5 opacity-60" />
-					</button>
-
-					{#if sortOpen}
-						<div
-							role="listbox"
-							tabindex="-1"
-							class="absolute right-0 z-40 mt-2 w-48 origin-top-right rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg"
+							<span class="hidden sm:inline">{t.directory.show}:</span>
+							<span class="font-medium text-foreground">
+								{perPage === 'all' ? t.directory.showAll : perPage}
+							</span>
+							<ChevronDown class="size-3.5 opacity-60" />
+						</button>
+	
+						{#if showOpen}
+							<div
+								role="listbox"
+								tabindex="-1"
+								class="absolute right-0 z-40 mt-2 w-32 origin-top-right rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg"
+							>
+								{#each perPageOptions as opt (opt)}
+									<button
+										type="button"
+										role="option"
+										aria-selected={perPage === opt}
+										onclick={() => {
+											perPage = opt;
+											showOpen = false;
+										}}
+										class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
+									>
+										<span class="flex-1">{opt === 'all' ? t.directory.showAll : opt}</span>
+										{#if perPage === opt}<Check class="size-4 text-brand" />{/if}
+									</button>
+								{/each}
+							</div>
+						{/if}
+					</div>
+	
+					<!-- Sort -->
+					<div class="relative" use:clickOutside={() => (sortOpen = false)}>
+						<button
+							type="button"
+							onclick={() => {
+								sortOpen = !sortOpen;
+								sectorOpen = false;
+								showOpen = false;
+							}}
+							aria-expanded={sortOpen}
+							aria-haspopup="listbox"
+							class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-transparent px-3 text-sm text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 aria-expanded:bg-muted aria-expanded:text-foreground"
 						>
-							{#each sortKeys as s (s.key)}
-								<button
-									type="button"
-									role="option"
-									aria-selected={sortBy === s.key}
-									onclick={() => {
-										sortBy = s.key;
-										sortOpen = false;
-									}}
-									class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
-								>
-									<span class="flex-1">{s.label()}</span>
-									{#if sortBy === s.key}<Check class="size-4 text-brand" />{/if}
-								</button>
-							{/each}
-						</div>
-					{/if}
+							<span class="hidden sm:inline">{t.directory.sort}:</span>
+							<span class="font-medium text-foreground">{sortLabel}</span>
+							<ChevronDown class="size-3.5 opacity-60" />
+						</button>
+	
+						{#if sortOpen}
+							<div
+								role="listbox"
+								tabindex="-1"
+								class="absolute right-0 z-40 mt-2 w-48 origin-top-right rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg"
+							>
+								{#each sortKeys as s (s.key)}
+									<button
+										type="button"
+										role="option"
+										aria-selected={sortBy === s.key}
+										onclick={() => {
+											sortBy = s.key;
+											sortOpen = false;
+										}}
+										class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
+									>
+										<span class="flex-1">{s.label()}</span>
+										{#if sortBy === s.key}<Check class="size-4 text-brand" />{/if}
+									</button>
+								{/each}
+							</div>
+						{/if}
+					</div>
 				</div>
 			</div>
 		</div>

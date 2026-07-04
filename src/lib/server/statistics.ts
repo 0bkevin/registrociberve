@@ -2,20 +2,65 @@
  * Statistics aggregates, shared by the /statistics page load and the
  * /statistics/data JSON endpoint (which feeds the expanded-chart modal).
  *
- * All incident-scoped aggregates accept an optional date range, applied to the
- * incident's canonical date: COALESCE(primary_timeline_date, attacker_claimed_at,
- * publicly_reported_at). Incidents with no dated summary fall outside any range.
- * The KPI ledger follows the range too: totals count entities involved in the
- * scoped incidents, sparklines/deltas anchor to the range's end instead of
- * today. Only the "recent windows" strip stays relative to the present.
+ * Incident-scoped aggregates accept URL-backed filters. The optional date range
+ * is applied to the incident's canonical date: COALESCE(primary_timeline_date,
+ * attacker_claimed_at, publicly_reported_at). Other facets scope the incident
+ * set by type, victim, attacker, evidence, verification, or impact conditions.
+ * The KPI ledger follows the active scope; only the "recent windows" strip stays
+ * relative to the present, while still honoring non-date facets.
  */
 import { DATABASE_URL } from '$env/static/private';
 import { error } from '@sveltejs/kit';
 import postgres from 'postgres';
 
 export type StatsRange = { from: string; to: string };
+export type StatsRequirement =
+	| 'official_response'
+	| 'official_source'
+	| 'archived_source'
+	| 'high_confidence_source'
+	| 'two_plus_sources'
+	| 'service_disrupted'
+	| 'exfiltration_claimed'
+	| 'exfiltration_confirmed'
+	| 'exposed_records';
+
+export type StatsFilters = {
+	range: StatsRange | null;
+	type: string[];
+	sector: string[];
+	org: string[];
+	actor: string[];
+	actorType: string[];
+	verification: string[];
+	severity: string[];
+	source: string[];
+	must: StatsRequirement[];
+};
+
+export type StatsFilterOptions = {
+	types: string[];
+	sectors: string[];
+	orgTypes: string[];
+	actors: string[];
+	actorTypes: string[];
+	verificationStatuses: string[];
+	severityLevels: string[];
+	sourceCategories: string[];
+};
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const REQUIREMENTS = new Set<StatsRequirement>([
+	'official_response',
+	'official_source',
+	'archived_source',
+	'high_confidence_source',
+	'two_plus_sources',
+	'service_disrupted',
+	'exfiltration_claimed',
+	'exfiltration_confirmed',
+	'exposed_records'
+]);
 
 /** Parse ?from=YYYY-MM-DD&to=YYYY-MM-DD; open ends are widened, reversed ends swapped. */
 export function parseRange(params: URLSearchParams): StatsRange | null {
@@ -27,6 +72,32 @@ export function parseRange(params: URLSearchParams): StatsRange | null {
 	const lo = from ?? '1970-01-01';
 	const hi = to ?? '2100-12-31';
 	return lo <= hi ? { from: lo, to: hi } : { from: hi, to: lo };
+}
+
+const toList = (value: string | null, max = 80) =>
+	(value ?? '')
+		.split(',')
+		.map((v) => v.trim())
+		.filter((v) => v !== '' && v !== 'all')
+		.slice(0, max);
+
+export function parseStatisticsFilters(params: URLSearchParams): StatsFilters {
+	const must = toList(params.get('must'), 20).filter((value): value is StatsRequirement =>
+		REQUIREMENTS.has(value as StatsRequirement)
+	);
+
+	return {
+		range: parseRange(params),
+		type: toList(params.get('type')),
+		sector: toList(params.get('sector')),
+		org: toList(params.get('org')),
+		actor: toList(params.get('actor')),
+		actorType: toList(params.get('actor_type')),
+		verification: toList(params.get('verification')),
+		severity: toList(params.get('severity')),
+		source: toList(params.get('source')),
+		must
+	};
 }
 
 type CountRow = { label: string; count: number };
@@ -124,6 +195,7 @@ type KpiDeltaRow = Record<KpiCountMetric, number>;
 type ExposedMonthlyRow = { year: number | null; month: number | null; exposed: number };
 type ExposedDeltaRow = { exposed: number };
 type KpiTrend = { series: number[]; labels: { year: number; month: number }[]; delta: number };
+type Sql = ReturnType<typeof postgres>;
 
 export type StatisticsData = Awaited<ReturnType<typeof loadStatistics>>;
 
@@ -200,17 +272,109 @@ function fillMonthlySeries(rows: MonthRow[], window: number): MonthPoint[] {
 	return Number.isFinite(window) ? filled.slice(-window) : filled;
 }
 
-export async function loadStatistics(range: StatsRange | null) {
+const hasStatsFilters = (filters: StatsFilters) =>
+	Boolean(
+		filters.range ||
+			filters.type.length ||
+			filters.sector.length ||
+			filters.org.length ||
+			filters.actor.length ||
+			filters.actorType.length ||
+			filters.verification.length ||
+			filters.severity.length ||
+			filters.source.length ||
+			filters.must.length
+	);
+
+async function loadStatsFilterOptions(sql: Sql): Promise<StatsFilterOptions> {
+	const [
+		types,
+		sectors,
+		orgTypes,
+		actors,
+		actorTypes,
+		verificationStatuses,
+		severityLevels,
+		sourceCategories
+	] = await Promise.all([
+		sql<{ value: string }[]>`
+			SELECT DISTINCT incident_type::text AS value
+			FROM incidents
+			WHERE incident_type IS NOT NULL
+			ORDER BY value ASC
+		`,
+		sql<{ value: string }[]>`
+			SELECT DISTINCT sector::text AS value
+			FROM incident_victims
+			WHERE sector IS NOT NULL
+			ORDER BY value ASC
+		`,
+		sql<{ value: string }[]>`
+			SELECT DISTINCT organization_type::text AS value
+			FROM incident_victims
+			WHERE organization_type IS NOT NULL
+			ORDER BY value ASC
+		`,
+		sql<{ value: string }[]>`
+			SELECT name AS value
+			FROM incident_attackers
+			WHERE name IS NOT NULL
+				AND name <> ''
+				AND lower(name) NOT IN ('unknown', 'unknown threat actor')
+			GROUP BY name
+			ORDER BY count(DISTINCT incident_id) DESC, name ASC
+			LIMIT 80
+		`,
+		sql<{ value: string }[]>`
+			SELECT DISTINCT COALESCE(a.actor_type::text, 'unknown') AS value
+			FROM incident_attackers ia
+			LEFT JOIN attackers a ON a.id = ia.attacker_id
+			ORDER BY value ASC
+		`,
+		sql<{ value: string }[]>`
+			SELECT DISTINCT verification_status::text AS value
+			FROM incidents
+			WHERE verification_status IS NOT NULL
+			ORDER BY value ASC
+		`,
+		sql<{ value: string }[]>`
+			SELECT DISTINCT COALESCE(i.impact_level::text, imp.victim_risk_rating::text, 'unknown') AS value
+			FROM incidents i
+			LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
+			ORDER BY value ASC
+		`,
+		sql<{ value: string }[]>`
+			SELECT DISTINCT COALESCE(source_category::text, 'unknown') AS value
+			FROM incident_evidence_sources
+			ORDER BY value ASC
+		`
+	]);
+
+	return {
+		types: types.map((row) => row.value),
+		sectors: sectors.map((row) => row.value),
+		orgTypes: orgTypes.map((row) => row.value),
+		actors: actors.map((row) => row.value),
+		actorTypes: actorTypes.map((row) => row.value),
+		verificationStatuses: verificationStatuses.map((row) => row.value),
+		severityLevels: severityLevels.map((row) => row.value),
+		sourceCategories: sourceCategories.map((row) => row.value)
+	};
+}
+
+export async function loadStatistics(filters: StatsFilters) {
 	if (!DATABASE_URL) {
 		error(500, 'DATABASE_URL is not configured.');
 	}
 
 	const sql = postgres(DATABASE_URL, { max: 1 });
+	const range = filters.range;
+	const scoped = hasStatsFilters(filters);
 
 	// Scope a query to incidents whose canonical date falls inside the range.
 	// `idExpr` is a code-controlled column path (never user input), so unsafe()
 	// only splices the identifier; the range bounds stay parameterized.
-	const scope = (idExpr: string) =>
+	const dateScope = (idExpr: string) =>
 		range
 			? sql`AND EXISTS (
 					SELECT 1 FROM incident_date_summaries rng
@@ -219,6 +383,158 @@ export async function loadStatistics(range: StatsRange | null) {
 							BETWEEN ${range.from}::date AND ${range.to}::date
 				)`
 			: sql``;
+	const facetScope = (idExpr: string) => {
+		const id = sql.unsafe(idExpr);
+		return sql`
+			${
+				filters.type.length
+					? sql`AND EXISTS (
+						SELECT 1 FROM incidents ft
+						WHERE ft.id = ${id} AND ft.incident_type::text = ANY(${filters.type})
+					)`
+					: sql``
+			}
+			${
+				filters.verification.length
+					? sql`AND EXISTS (
+						SELECT 1 FROM incidents fv
+						WHERE fv.id = ${id} AND fv.verification_status::text = ANY(${filters.verification})
+					)`
+					: sql``
+			}
+			${
+				filters.severity.length
+					? sql`AND EXISTS (
+						SELECT 1
+						FROM incidents fs
+						LEFT JOIN incident_impacts fsi ON fsi.incident_id = fs.id
+						WHERE fs.id = ${id}
+							AND COALESCE(fs.impact_level::text, fsi.victim_risk_rating::text, 'unknown') = ANY(${filters.severity})
+					)`
+					: sql``
+			}
+			${
+				filters.sector.length
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_victims fsec
+						WHERE fsec.incident_id = ${id}
+							AND COALESCE(fsec.sector::text, 'unknown') = ANY(${filters.sector})
+					)`
+					: sql``
+			}
+			${
+				filters.org.length
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_victims forg
+						WHERE forg.incident_id = ${id}
+							AND COALESCE(forg.organization_type::text, 'unknown') = ANY(${filters.org})
+					)`
+					: sql``
+			}
+			${
+				filters.actor.length
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_attackers factor
+						WHERE factor.incident_id = ${id} AND factor.name = ANY(${filters.actor})
+					)`
+					: sql``
+			}
+			${
+				filters.actorType.length
+					? sql`AND EXISTS (
+						SELECT 1
+						FROM incident_attackers fat
+						LEFT JOIN attackers a ON a.id = fat.attacker_id
+						WHERE fat.incident_id = ${id}
+							AND COALESCE(a.actor_type::text, 'unknown') = ANY(${filters.actorType})
+					)`
+					: sql``
+			}
+			${
+				filters.source.length
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_evidence_sources fsrc
+						WHERE fsrc.incident_id = ${id}
+							AND COALESCE(fsrc.source_category::text, 'unknown') = ANY(${filters.source})
+					)`
+					: sql``
+			}
+			${
+				filters.must.includes('official_response')
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_verifications fr
+						WHERE fr.incident_id = ${id} AND fr.has_official_statement IS TRUE
+					)`
+					: sql``
+			}
+			${
+				filters.must.includes('official_source')
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_evidence_sources fos
+						WHERE fos.incident_id = ${id} AND fos.source_category = 'official_statement'
+					)`
+					: sql``
+			}
+			${
+				filters.must.includes('archived_source')
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_evidence_sources far
+						WHERE far.incident_id = ${id} AND far.archived_url IS NOT NULL AND far.archived_url <> ''
+					)`
+					: sql``
+			}
+			${
+				filters.must.includes('high_confidence_source')
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_evidence_sources fhc
+						WHERE fhc.incident_id = ${id} AND fhc.confidence_level = 'high'
+					)`
+					: sql``
+			}
+			${
+				filters.must.includes('two_plus_sources')
+					? sql`AND (
+						SELECT count(*)
+						FROM incident_evidence_sources ftps
+						WHERE ftps.incident_id = ${id}
+					) >= 2`
+					: sql``
+			}
+			${
+				filters.must.includes('service_disrupted')
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_impacts fim
+						WHERE fim.incident_id = ${id} AND fim.service_disrupted IS TRUE
+					)`
+					: sql``
+			}
+			${
+				filters.must.includes('exfiltration_claimed')
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_impacts fim
+						WHERE fim.incident_id = ${id} AND fim.exfiltration_claimed IS TRUE
+					)`
+					: sql``
+			}
+			${
+				filters.must.includes('exfiltration_confirmed')
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_impacts fim
+						WHERE fim.incident_id = ${id} AND fim.exfiltration_confirmed IS TRUE
+					)`
+					: sql``
+			}
+			${
+				filters.must.includes('exposed_records')
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_impacts fim
+						WHERE fim.incident_id = ${id} AND fim.exposed_record_count IS NOT NULL
+					)`
+					: sql``
+			}
+		`;
+	};
+	const scope = (idExpr: string) => sql`${dateScope(idExpr)} ${facetScope(idExpr)}`;
 
 	// KPI windows anchor to the range's end (or today without a range): the
 	// sparkline spans the 12 months up to that end, the delta its last 30 days.
@@ -231,14 +547,14 @@ export async function loadStatistics(range: StatsRange | null) {
 		range && anchorTo
 			? sql`COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
 					BETWEEN greatest(${range.from}::date, (date_trunc('month', ${anchorTo}::date) - interval '11 months')::date)
-					AND ${range.to}::date`
+					AND ${anchorTo}::date`
 			: sql`COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
 					>= date_trunc('month', current_date) - interval '11 months'`;
 	const kpiDeltaWindow = () =>
 		range && anchorTo
 			? sql`COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
 					BETWEEN greatest(${range.from}::date, (${anchorTo}::date - interval '30 days')::date)
-					AND ${range.to}::date`
+					AND ${anchorTo}::date`
 			: sql`COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)
 					>= current_date - interval '30 days'`;
 
@@ -272,12 +588,13 @@ export async function loadStatistics(range: StatsRange | null) {
 			kpiMonthly,
 			[kpiDelta],
 			exposedMonthly,
-			[exposedDelta]
+			[exposedDelta],
+			filterOptions
 		] = await Promise.all([
 			// Unfiltered, the totals read the entity tables (the registry's full
 			// ledger); under a range they count entities involved in the scoped
 			// incidents, so the KPI cards follow the filter.
-			range
+			scoped
 				? sql<SummaryRow[]>`
 					SELECT
 						(SELECT count(*)::int FROM incidents i WHERE true ${scope('i.id')}) AS total_incidents,
@@ -330,7 +647,7 @@ export async function loadStatistics(range: StatsRange | null) {
 					count(DISTINCT i.id) FILTER (WHERE i.verification_status = 'unverified' AND COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) >= current_date - (w.days || ' days')::interval)::int AS unverified,
 					count(DISTINCT i.id) FILTER (WHERE i.verification_status = 'disputed' AND COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) >= current_date - (w.days || ' days')::interval)::int AS disputed
 				FROM windows w
-				LEFT JOIN incidents i ON true
+				LEFT JOIN incidents i ON true ${facetScope('i.id')}
 				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 				GROUP BY w.label, w.days
 				ORDER BY w.days ASC
@@ -423,9 +740,9 @@ export async function loadStatistics(range: StatsRange | null) {
 					GROUP BY i.id
 				)
 				SELECT
-					min(evidence_count)::int AS min,
-					max(evidence_count)::int AS max,
-					round(avg(evidence_count)::numeric, 2)::text AS avg,
+					COALESCE(min(evidence_count), 0)::int AS min,
+					COALESCE(max(evidence_count), 0)::int AS max,
+					COALESCE(round(avg(evidence_count)::numeric, 2), 0)::text AS avg,
 					count(*) FILTER (WHERE evidence_count = 0)::int AS zero,
 					count(*) FILTER (WHERE evidence_count = 1)::int AS one,
 					count(*) FILTER (WHERE evidence_count BETWEEN 2 AND 3)::int AS two_to_three,
@@ -647,7 +964,7 @@ export async function loadStatistics(range: StatsRange | null) {
 						date_trunc('month', COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)) AS bucket
 					FROM incidents i
 					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
-					WHERE ${kpiMonthlyWindow()}
+					WHERE ${kpiMonthlyWindow()} ${facetScope('i.id')}
 				)
 				SELECT
 					EXTRACT(YEAR FROM b.bucket)::int AS year,
@@ -666,7 +983,7 @@ export async function loadStatistics(range: StatsRange | null) {
 					SELECT i.id AS incident_id
 					FROM incidents i
 					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
-					WHERE ${kpiDeltaWindow()}
+					WHERE ${kpiDeltaWindow()} ${facetScope('i.id')}
 				)
 				SELECT
 					count(DISTINCT b.incident_id)::int AS incidents,
@@ -684,7 +1001,7 @@ export async function loadStatistics(range: StatsRange | null) {
 					FROM incidents i
 					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 					LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
-					WHERE ${kpiMonthlyWindow()}
+					WHERE ${kpiMonthlyWindow()} ${facetScope('i.id')}
 				)
 				SELECT
 					EXTRACT(YEAR FROM b.bucket)::int AS year,
@@ -699,8 +1016,9 @@ export async function loadStatistics(range: StatsRange | null) {
 				FROM incidents i
 				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 				LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
-				WHERE ${kpiDeltaWindow()}
-			`
+				WHERE ${kpiDeltaWindow()} ${facetScope('i.id')}
+			`,
+			loadStatsFilterOptions(sql)
 		]);
 
 		return {
@@ -731,7 +1049,8 @@ export async function loadStatistics(range: StatsRange | null) {
 			reportingDelays,
 			officialResponse,
 			responseDelays: responseDelays.map((r) => r.days),
-			kpiTrends: buildKpiTrends(kpiMonthly, kpiDelta, exposedMonthly, exposedDelta, anchorTo ?? undefined)
+			kpiTrends: buildKpiTrends(kpiMonthly, kpiDelta, exposedMonthly, exposedDelta, anchorTo ?? undefined),
+			filterOptions
 		};
 	} catch (cause) {
 		console.error(cause);
