@@ -68,8 +68,8 @@
 {/snippet}
 
 <footer class="border-t border-border bg-muted/30">
-	<div class="mx-auto max-w-6xl px-6 pt-16 pb-8">
-		<div class="flex flex-col gap-12 sm:flex-row sm:items-start sm:justify-between">
+	<div class="mx-auto max-w-6xl px-6 pt-12 pb-8 sm:pt-16">
+		<div class="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
 			<!-- Brand -->
 			<div class="max-w-sm">
 				<a href="/" class="group inline-flex items-center gap-2.5" aria-label="RegistroCiberVE">
@@ -81,19 +81,21 @@
 				<p class="mt-4 text-sm leading-relaxed text-muted-foreground">{t.footer.tagline}</p>
 			</div>
 
-			<!-- Destinations -->
-			<div class="flex gap-16 sm:gap-20">
+			<!-- Destinations: groups stack on mobile, sit side-by-side from sm up -->
+			<div class="flex flex-col gap-8 sm:flex-row sm:gap-20">
 				{#each groups as g (g.heading)}
 					<nav aria-label={g.heading}>
 						<h3 class="text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
 							{g.heading}
 						</h3>
-						<ul class="mt-4 flex flex-col gap-3 text-sm">
+						<ul
+							class="mt-3 grid grid-cols-2 gap-x-6 gap-y-0.5 text-sm sm:mt-4 sm:flex sm:flex-col sm:gap-y-3"
+						>
 							{#each g.items as l (l.href)}
 								<li>
 									<a
 										href={l.href}
-										class="text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground"
+										class="-mx-1 inline-block px-1 py-1.5 text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground sm:py-0"
 									>
 										{l.label}
 									</a>
@@ -105,11 +107,11 @@
 			</div>
 		</div>
 
-		<!-- Utility bar -->
+		<!-- Utility bar: credit and controls share one row, credit left, controls right -->
 		<div
-			class="mt-14 flex flex-col gap-6 border-t border-border pt-7 lg:flex-row lg:items-center lg:justify-between"
+			class="mt-12 flex flex-wrap items-center justify-between gap-x-4 gap-y-5 border-t border-border pt-7 sm:mt-14"
 		>
-			<div class="text-xs text-muted-foreground">
+			<div class="flex flex-col gap-1 text-xs text-muted-foreground">
 				<p>
 					{t.footer.madeBy}
 					<a
@@ -120,6 +122,7 @@
 						>Kevin Bravo</a
 					>
 				</p>
+				<p>© {year} RegistroCiber<span class="text-brand">VE</span></p>
 			</div>
 
 			<div class="flex flex-wrap items-center gap-3">
