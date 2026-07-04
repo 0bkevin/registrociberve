@@ -123,7 +123,7 @@ type KpiMonthlyRow = {
 type KpiDeltaRow = Record<KpiCountMetric, number>;
 type ExposedMonthlyRow = { year: number | null; month: number | null; exposed: number };
 type ExposedDeltaRow = { exposed: number };
-type KpiTrend = { series: number[]; delta: number };
+type KpiTrend = { series: number[]; labels: { year: number; month: number }[]; delta: number };
 
 export type StatisticsData = Awaited<ReturnType<typeof loadStatistics>>;
 
@@ -147,8 +147,12 @@ function buildKpiTrends(
 	const idxOf = (y: number, m: number) => y * 12 + (m - 1);
 	const projectOnSpine = (lookup: Map<number, number>) => {
 		const series: number[] = [];
-		for (let idx = startIdx; idx <= endIdx; idx++) series.push(lookup.get(idx) ?? 0);
-		return series;
+		const labels: { year: number; month: number }[] = [];
+		for (let idx = startIdx; idx <= endIdx; idx++) {
+			series.push(lookup.get(idx) ?? 0);
+			labels.push({ year: Math.floor(idx / 12), month: (idx % 12) + 1 });
+		}
+		return { series, labels };
 	};
 
 	const countMetrics: KpiCountMetric[] = ['incidents', 'organizations', 'actors'];
@@ -159,7 +163,7 @@ function buildKpiTrends(
 			if (row.year == null || row.month == null) continue;
 			lookup.set(idxOf(row.year, row.month), Number(row[metric] ?? 0));
 		}
-		trends[metric] = { series: projectOnSpine(lookup), delta: Number(delta?.[metric] ?? 0) };
+		trends[metric] = { ...projectOnSpine(lookup), delta: Number(delta?.[metric] ?? 0) };
 	}
 
 	const exposedLookup = new Map<number, number>();
@@ -167,7 +171,7 @@ function buildKpiTrends(
 		if (row.year == null || row.month == null) continue;
 		exposedLookup.set(idxOf(row.year, row.month), Number(row.exposed ?? 0));
 	}
-	trends.exposed = { series: projectOnSpine(exposedLookup), delta: Number(exposedDelta?.exposed ?? 0) };
+	trends.exposed = { ...projectOnSpine(exposedLookup), delta: Number(exposedDelta?.exposed ?? 0) };
 
 	return trends;
 }

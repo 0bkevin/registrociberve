@@ -20,6 +20,11 @@ export type ChartTokens = {
 };
 
 export type Row = { label: string; value: number };
+export type SparklineTooltip = {
+	labels?: string[];
+	metricLabel?: string;
+	fmt?: (n: number) => string;
+};
 
 const tooltip = (t: ChartTokens, trigger: 'item' | 'axis' = 'item') => ({
 	trigger,
@@ -322,22 +327,50 @@ export function boxplot(
 	};
 }
 
-/** Sparkline: a bare trend line for a KPI card. No axes, no grid, no tooltip. */
-export function sparkline(values: number[], t: ChartTokens): EChartsOption {
+/** Sparkline: a compact KPI trend line. Axes stay hidden, but hover reveals the month value. */
+export function sparkline(values: number[], t: ChartTokens, tip: SparklineTooltip = {}): EChartsOption {
+	const labels = tip.labels?.length === values.length ? tip.labels : values.map((_, i) => String(i + 1));
+	const fmt = tip.fmt ?? ((n: number) => String(n));
 	return {
 		animation: false,
 		grid: { left: 1, right: 1, top: 3, bottom: 1 },
-		xAxis: { type: 'category', show: false, boundaryGap: false, data: values.map((_, i) => i) },
+		tooltip: {
+			...tooltip(t, 'axis'),
+			appendToBody: true,
+			confine: false,
+			padding: [7, 10],
+			axisPointer: { type: 'line', lineStyle: { color: t.brand, opacity: 0.5 } },
+			extraCssText:
+				'border-radius:8px;box-shadow:0 8px 24px oklch(0 0 0 / 0.14);min-width:190px;max-width:260px;white-space:nowrap;pointer-events:none;',
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			position: (point: number[], _params: unknown, _dom: unknown, _rect: unknown, size: any) => {
+				const gap = 12;
+				const [x, y] = point;
+				const [contentW] = size.contentSize as [number, number];
+				const [viewW, viewH] = size.viewSize as [number, number];
+				const left = x + gap + contentW <= viewW ? x + gap : Math.max(0, x - contentW - gap);
+				return [left, viewH + gap];
+			},
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			formatter: (p: any) => {
+				const item = Array.isArray(p) ? p[0] : p;
+				const label = tip.metricLabel ? `${tip.metricLabel} · ${item.name}` : item.name;
+				return `<span style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;"><span style="overflow:hidden;text-overflow:ellipsis;">${label}</span><b>${fmt(Number(item.value ?? 0))}</b></span>`;
+			}
+		},
+		xAxis: { type: 'category', show: false, boundaryGap: false, data: labels },
 		yAxis: { type: 'value', show: false, min: 0 },
 		series: [
 			{
 				type: 'line',
 				data: values,
 				smooth: false,
-				symbol: 'none',
+				symbol: 'circle',
+				symbolSize: 5,
+				showSymbol: false,
 				lineStyle: { color: t.brand, width: 1.5 },
-				areaStyle: { color: t.brand, opacity: 0.1 },
-				silent: true
+				itemStyle: { color: t.brand },
+				areaStyle: { color: t.brand, opacity: 0.1 }
 			}
 		]
 	};

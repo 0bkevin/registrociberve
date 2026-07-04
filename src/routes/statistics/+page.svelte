@@ -81,7 +81,7 @@
 		reportingDelays: { type: string; days: number }[];
 		officialResponse: { responded: number; no_response: number; unknown: number };
 		responseDelays: number[];
-		kpiTrends: Record<KpiMetric, { series: number[]; delta: number }>;
+		kpiTrends: Record<KpiMetric, { series: number[]; labels?: { year: number; month: number }[]; delta: number }>;
 	};
 
 	type LabelKind = 'bucket' | 'generic' | 'impact' | 'lag' | 'org' | 'sector' | 'type';
@@ -601,17 +601,25 @@
 	// ── KPI ledger cards: value + sparkline + 30-day delta ───────────────────
 	// Exposed records run to the millions, so that card formats compact while the
 	// count metrics stay exact.
+	const kpiLabels = $derived<Record<KpiMetric, string>>({
+		incidents: es ? 'Incidentes' : 'Incidents',
+		organizations: es ? 'Organizaciones' : 'Organizations',
+		actors: es ? 'Actores' : 'Actors',
+		exposed: es ? 'Datos expuestos' : 'Exposed records'
+	});
 	const kpis = $derived<{ key: KpiMetric; label: string; value: string; delta: string }[]>([
-		{ key: 'incidents', label: es ? 'Incidentes' : 'Incidents', value: fmt(data.summary.total_incidents), delta: `+${fmt(data.kpiTrends.incidents.delta)}` },
-		{ key: 'organizations', label: es ? 'Organizaciones' : 'Organizations', value: fmt(data.summary.total_victims), delta: `+${fmt(data.kpiTrends.organizations.delta)}` },
-		{ key: 'actors', label: es ? 'Actores' : 'Actors', value: fmt(data.summary.total_attackers), delta: `+${fmt(data.kpiTrends.actors.delta)}` },
-		{ key: 'exposed', label: es ? 'Datos expuestos' : 'Exposed records', value: fmtCompact(totalExposed), delta: `+${fmtCompact(data.kpiTrends.exposed.delta)}` }
+		{ key: 'incidents', label: kpiLabels.incidents, value: fmt(data.summary.total_incidents), delta: `+${fmt(data.kpiTrends.incidents.delta)}` },
+		{ key: 'organizations', label: kpiLabels.organizations, value: fmt(data.summary.total_victims), delta: `+${fmt(data.kpiTrends.organizations.delta)}` },
+		{ key: 'actors', label: kpiLabels.actors, value: fmt(data.summary.total_attackers), delta: `+${fmt(data.kpiTrends.actors.delta)}` },
+		{ key: 'exposed', label: kpiLabels.exposed, value: fmtCompact(totalExposed), delta: `+${fmtCompact(data.kpiTrends.exposed.delta)}` }
 	]);
+	const sparkLabels = (key: KpiMetric) =>
+		data.kpiTrends[key].labels?.map((point) => monthLabel(point.year, point.month, lang)) ?? [];
 	const sparkOpts = $derived<Record<KpiMetric, EChartsOption>>({
-		incidents: sparkline(data.kpiTrends.incidents.series, tokens),
-		organizations: sparkline(data.kpiTrends.organizations.series, tokens),
-		actors: sparkline(data.kpiTrends.actors.series, tokens),
-		exposed: sparkline(data.kpiTrends.exposed.series, tokens)
+		incidents: sparkline(data.kpiTrends.incidents.series, tokens, { labels: sparkLabels('incidents'), metricLabel: kpiLabels.incidents, fmt }),
+		organizations: sparkline(data.kpiTrends.organizations.series, tokens, { labels: sparkLabels('organizations'), metricLabel: kpiLabels.organizations, fmt }),
+		actors: sparkline(data.kpiTrends.actors.series, tokens, { labels: sparkLabels('actors'), metricLabel: kpiLabels.actors, fmt }),
+		exposed: sparkline(data.kpiTrends.exposed.series, tokens, { labels: sparkLabels('exposed'), metricLabel: kpiLabels.exposed, fmt: fmtCompact })
 	});
 
 	const archivedPct = $derived(
@@ -855,9 +863,9 @@
 				<div class="rounded-lg border border-border bg-card p-4">
 					<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{kpi.label}</dt>
 					<dd class="tnum mt-1.5 text-3xl font-semibold text-foreground sm:text-4xl">{kpi.value}</dd>
-					<div class="mt-3 flex items-end justify-between gap-2">
-						<EChart option={sparkOpts[kpi.key]} class="h-8 flex-1" />
-						<span class="tnum text-[11px] whitespace-nowrap text-muted-foreground">{kpi.delta} {t.new30}</span>
+					<div class="mt-3 grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
+						<EChart option={sparkOpts[kpi.key]} class="h-8 min-w-0" />
+						<span class="tnum justify-self-end text-right text-[11px] leading-none whitespace-nowrap text-muted-foreground">{kpi.delta} {t.new30}</span>
 					</div>
 				</div>
 			{/each}

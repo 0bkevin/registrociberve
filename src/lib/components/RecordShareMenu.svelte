@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { DropdownMenu } from 'bits-ui';
-	import { Check, Copy, Download, ImageDown, Link, Mail, Share2 } from '@lucide/svelte';
+	import { Check, Copy, Download, Link, Mail, Share2 } from '@lucide/svelte';
 
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import { buttonVariants } from '$lib/components/ui/button';
@@ -32,9 +32,8 @@
 	const labels = {
 		es: {
 			trigger: 'Compartir',
-			shareLink: 'Compartir enlace',
 			copyLink: 'Copiar enlace',
-			shareImage: 'Compartir imagen',
+			image: 'Imagen',
 			copyImage: 'Copiar imagen',
 			downloadImage: 'Descargar imagen',
 			social: 'Redes',
@@ -46,9 +45,8 @@
 		},
 		en: {
 			trigger: 'Share',
-			shareLink: 'Share link',
 			copyLink: 'Copy link',
-			shareImage: 'Share image',
+			image: 'Image',
 			copyImage: 'Copy image',
 			downloadImage: 'Download image',
 			social: 'Social',
@@ -161,29 +159,8 @@
 		URL.revokeObjectURL(href);
 	}
 
-	async function shareLink() {
-		if (navigator.share) {
-			await navigator.share({ title, text: shareText, url });
-			return;
-		}
-		await writeText(url);
-	}
-
 	async function copyLink() {
 		await writeText(url);
-	}
-
-	async function shareImage() {
-		const blob = await createImageBlob();
-		const file = new File([blob], fileName, { type: blob.type });
-		const payload: ShareData = { title, text: shareText, url, files: [file] };
-
-		if (navigator.share && (!navigator.canShare || navigator.canShare(payload))) {
-			await navigator.share(payload);
-			return;
-		}
-
-		downloadBlob(blob);
 	}
 
 	async function copyImage() {
@@ -284,21 +261,13 @@
 			{align}
 			class="z-[70] w-60 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg"
 		>
-			<DropdownMenu.Item class={itemClass} onSelect={() => run(shareLink)}>
-				<Share2 class="size-3.5" />
-				{c.shareLink}
-			</DropdownMenu.Item>
 			<DropdownMenu.Item class={itemClass} onSelect={() => run(copyLink)}>
 				<Link class="size-3.5" />
 				{c.copyLink}
 			</DropdownMenu.Item>
 
 			<div class="my-1 h-px bg-border" role="separator"></div>
-			<div class={sectionClass}>{c.shareImage}</div>
-			<DropdownMenu.Item class={itemClass} onSelect={() => run(shareImage)}>
-				<ImageDown class="size-3.5" />
-				{c.shareImage}
-			</DropdownMenu.Item>
+			<div class={sectionClass}>{c.image}</div>
 			<DropdownMenu.Item class={itemClass} onSelect={() => run(copyImage)}>
 				<Copy class="size-3.5" />
 				{c.copyImage}

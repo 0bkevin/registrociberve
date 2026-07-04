@@ -44,6 +44,10 @@ export type RecordShareImageInput = {
 	tokens: ShareImageTokens;
 };
 
+// A fixed light neutral for the QR panel: QR codes need a light quiet zone to
+// stay scannable, so it stays constant across light and dark themes.
+const QR_LIGHT = 'oklch(0.99 0.004 20)';
+
 export function cssToHex(raw: string): string {
 	const ctx = document.createElement('canvas').getContext('2d');
 	if (!ctx) return '#000000';
@@ -55,7 +59,9 @@ export function cssToHex(raw: string): string {
 }
 
 function cleanText(value: string | number | null | undefined) {
-	return String(value ?? '').replace(/\s+/g, ' ').trim();
+	return String(value ?? '')
+		.replace(/\s+/g, ' ')
+		.trim();
 }
 
 function cleanNumber(value: number | null | undefined) {
@@ -68,24 +74,19 @@ function formatNumber(value: number) {
 }
 
 function font(weight: number, size: number) {
-	return `${weight} ${size}px 'Inter Variable', 'Inter', sans-serif`;
+	return `${weight} ${size}px 'Inter Variable', 'Inter', system-ui, sans-serif`;
 }
 
 function trimToWidth(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
 	if (ctx.measureText(text).width <= maxWidth) return text;
 	let next = text;
-	while (next.length > 0 && ctx.measureText(`${next}...`).width > maxWidth) {
+	while (next.length > 0 && ctx.measureText(`${next}…`).width > maxWidth) {
 		next = next.slice(0, -1);
 	}
-	return `${next.trimEnd()}...`;
+	return `${next.trimEnd()}…`;
 }
 
-function wrapLines(
-	ctx: CanvasRenderingContext2D,
-	text: string,
-	maxWidth: number,
-	maxLines: number
-) {
+function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, maxLines: number) {
 	const words = cleanText(text).split(' ').filter(Boolean);
 	const lines: string[] = [];
 	let line = '';
@@ -109,18 +110,20 @@ function wrapLines(
 	return lines;
 }
 
+// Draws top-anchored wrapped text and returns the y just below the last line.
+// Assumes ctx.textBaseline === 'top' so the return value is a true bottom edge.
 function drawWrappedText(
 	ctx: CanvasRenderingContext2D,
 	text: string,
 	x: number,
-	y: number,
+	top: number,
 	maxWidth: number,
 	lineHeight: number,
 	maxLines: number
 ) {
 	const lines = wrapLines(ctx, text, maxWidth, maxLines);
-	lines.forEach((line, index) => ctx.fillText(line, x, y + index * lineHeight));
-	return y + lines.length * lineHeight;
+	lines.forEach((line, index) => ctx.fillText(line, x, top + index * lineHeight));
+	return top + lines.length * lineHeight;
 }
 
 function roundedRect(
@@ -135,24 +138,43 @@ function roundedRect(
 	ctx.roundRect(x, y, w, h, r);
 }
 
-function drawChartShell(
+// A 1px bordered panel on the card surface: the elevation primitive for the
+// whole image (borders-first, no decorative shadows).
+function panel(
 	ctx: CanvasRenderingContext2D,
-	chart: RecordShareChart,
 	x: number,
 	y: number,
 	w: number,
 	h: number,
+	r: number,
 	tokens: ShareImageTokens
 ) {
-	roundedRect(ctx, x, y, w, h, 10);
+	roundedRect(ctx, x, y, w, h, r);
 	ctx.fillStyle = tokens.card;
 	ctx.fill();
+	ctx.lineWidth = 1;
 	ctx.strokeStyle = tokens.border;
 	ctx.stroke();
+}
 
-	ctx.font = font(720, 12);
-	ctx.fillStyle = tokens.brand;
-	ctx.fillText(cleanText(chart.title).toUpperCase(), x + 16, y + 27);
+type TrackSetter = (value: string) => void;
+
+// Uppercase metadata label with wide tracking, per the type system. Falls back
+// gracefully where the canvas has no letterSpacing support.
+function drawEyebrow(
+	ctx: CanvasRenderingContext2D,
+	text: string,
+	x: number,
+	y: number,
+	color: string,
+	setTrack: TrackSetter,
+	size = 10.5
+) {
+	ctx.font = font(700, size);
+	ctx.fillStyle = color;
+	setTrack('0.11em');
+	ctx.fillText(text.toUpperCase(), x, y);
+	setTrack('0px');
 }
 
 function drawBarChart(
@@ -162,52 +184,71 @@ function drawBarChart(
 	y: number,
 	w: number,
 	h: number,
-	tokens: ShareImageTokens
+	tokens: ShareImageTokens,
+	setTrack: TrackSetter
 ) {
-	drawChartShell(ctx, chart, x, y, w, h, tokens);
-
 	const items = chart.items
 		.map((item) => ({ ...item, label: cleanText(item.label), value: cleanNumber(item.value) }))
-		.filter((item): item is { label: string; value: number; highlight?: boolean } => !!item.label && item.value != null)
+		.filter(
+			(item): item is { label: string; value: number; highlight?: boolean } =>
+				!!item.label && item.value != null
+		)
 		.slice(0, 5);
 	if (items.length === 0) return;
 
 	const max = Math.max(...items.map((item) => item.value), 1);
-	const innerX = x + 16;
-	const innerW = w - 32;
-	const rowH = Math.min(27, (h - 58) / items.length);
-	const barX = innerX + 140;
-	const barW = innerW - 205;
-	const startY = y + 54;
+	const pad = 18;
+	const innerX = x + pad;
+	const innerW = w - pad * 2;
+	const note = cleanText(chart.note);
 
+	const headY = y + 20;
+	const rowsTop = headY + 26;
+	const rowsBottom = y + h - (note ? 34 : 16);
+	const rowH = Math.min(30, (rowsBottom - rowsTop) / items.length);
+
+	const labelW = Math.min(150, innerW * 0.42);
+	const valueW = 56;
+	const trackX = innerX + labelW + 12;
+	const trackW = innerW - labelW - valueW - 24;
+
+	drawEyebrow(ctx, chart.title, innerX, headY, tokens.brand, setTrack, 11);
+
+	ctx.textBaseline = 'middle';
 	items.forEach((item, index) => {
-		const rowY = startY + index * rowH;
-		const barWidth = Math.max(2, (item.value / max) * barW);
+		const midY = rowsTop + rowH * index + rowH / 2;
+		const barY = midY - 4;
+		const valueText = formatNumber(item.value);
 
-		ctx.font = font(600, 12);
+		ctx.font = font(item.highlight ? 650 : 550, 12.5);
 		ctx.fillStyle = item.highlight ? tokens.foreground : tokens.muted;
-		ctx.fillText(trimToWidth(ctx, item.label, 128), innerX, rowY);
+		ctx.fillText(trimToWidth(ctx, item.label, labelW), innerX, midY);
 
+		roundedRect(ctx, trackX, barY, trackW, 8, 4);
 		ctx.fillStyle = tokens.border;
-		ctx.globalAlpha = 0.55;
-		roundedRect(ctx, barX, rowY - 9, barW, 8, 4);
-		ctx.fill();
-		ctx.globalAlpha = item.highlight ? 1 : 0.48;
-		ctx.fillStyle = item.highlight ? tokens.brand : tokens.muted;
-		roundedRect(ctx, barX, rowY - 9, barWidth, 8, 4);
+		ctx.globalAlpha = 0.5;
 		ctx.fill();
 		ctx.globalAlpha = 1;
 
-		ctx.font = font(650, 12);
-		ctx.fillStyle = tokens.foreground;
-		ctx.fillText(formatNumber(item.value), x + w - 16 - ctx.measureText(formatNumber(item.value)).width, rowY);
-	});
+		const barWidth = Math.max(3, (item.value / max) * trackW);
+		roundedRect(ctx, trackX, barY, barWidth, 8, 4);
+		ctx.fillStyle = item.highlight ? tokens.brand : tokens.muted;
+		ctx.globalAlpha = item.highlight ? 1 : 0.55;
+		ctx.fill();
+		ctx.globalAlpha = 1;
 
-	const note = cleanText(chart.note);
+		ctx.font = font(650, 12.5);
+		ctx.fillStyle = tokens.foreground;
+		ctx.textAlign = 'right';
+		ctx.fillText(valueText, x + w - pad, midY);
+		ctx.textAlign = 'left';
+	});
+	ctx.textBaseline = 'top';
+
 	if (note) {
 		ctx.font = font(450, 11.5);
 		ctx.fillStyle = tokens.muted;
-		ctx.fillText(trimToWidth(ctx, note, innerW), innerX, y + h - 15);
+		ctx.fillText(trimToWidth(ctx, note, innerW), innerX, y + h - 26);
 	}
 }
 
@@ -218,55 +259,66 @@ function drawColumnChart(
 	y: number,
 	w: number,
 	h: number,
-	tokens: ShareImageTokens
+	tokens: ShareImageTokens,
+	setTrack: TrackSetter
 ) {
-	drawChartShell(ctx, chart, x, y, w, h, tokens);
-
 	const items = chart.items
 		.map((item) => ({ ...item, label: cleanText(item.label), value: cleanNumber(item.value) }))
-		.filter((item): item is { label: string; value: number; highlight?: boolean } => !!item.label && item.value != null)
+		.filter(
+			(item): item is { label: string; value: number; highlight?: boolean } =>
+				!!item.label && item.value != null
+		)
 		.slice(-16);
 	if (items.length === 0) return;
 
 	const max = Math.max(...items.map((item) => item.value), 1);
-	const innerX = x + 16;
-	const innerY = y + 48;
-	const innerW = w - 32;
-	const innerH = h - 80;
-	const gap = Math.max(3, Math.min(8, innerW / items.length / 5));
+	const pad = 18;
+	const innerX = x + pad;
+	const innerW = w - pad * 2;
+
+	const headY = y + 20;
+	const plotTop = headY + 30;
+	const axisY = y + h - 40;
+	const plotH = axisY - plotTop;
+	const gap = Math.max(3, Math.min(9, innerW / items.length / 5));
 	const barW = Math.max(5, (innerW - gap * (items.length - 1)) / items.length);
-	const baseY = innerY + innerH;
+
+	drawEyebrow(ctx, chart.title, innerX, headY, tokens.brand, setTrack, 11);
 
 	ctx.strokeStyle = tokens.border;
+	ctx.lineWidth = 1;
 	ctx.beginPath();
-	ctx.moveTo(innerX, baseY + 0.5);
-	ctx.lineTo(innerX + innerW, baseY + 0.5);
+	ctx.moveTo(innerX, axisY + 0.5);
+	ctx.lineTo(innerX + innerW, axisY + 0.5);
 	ctx.stroke();
 
 	items.forEach((item, index) => {
-		const barH = Math.max(2, (item.value / max) * innerH);
+		const barH = Math.max(3, (item.value / max) * plotH);
 		const bx = innerX + index * (barW + gap);
-		const by = baseY - barH;
+		const by = axisY - barH;
 
-		ctx.globalAlpha = item.highlight ? 1 : 0.52;
-		ctx.fillStyle = item.highlight ? tokens.brand : tokens.muted;
 		roundedRect(ctx, bx, by, barW, barH, Math.min(5, barW / 2));
+		ctx.fillStyle = item.highlight ? tokens.brand : tokens.muted;
+		ctx.globalAlpha = item.highlight ? 1 : 0.5;
 		ctx.fill();
 		ctx.globalAlpha = 1;
 
-		if (item.highlight || index === 0 || index === items.length - 1 || items.length <= 8) {
-			ctx.font = font(item.highlight ? 720 : 560, 10.5);
+		const showLabel =
+			item.highlight || index === 0 || index === items.length - 1 || items.length <= 8;
+		if (showLabel) {
+			ctx.font = font(item.highlight ? 680 : 550, 10.5);
 			ctx.fillStyle = item.highlight ? tokens.brand : tokens.muted;
-			const label = trimToWidth(ctx, item.label, barW + 16);
-			ctx.fillText(label, bx + barW / 2 - ctx.measureText(label).width / 2, baseY + 19);
+			ctx.textAlign = 'center';
+			ctx.fillText(trimToWidth(ctx, item.label, barW + 20), bx + barW / 2, axisY + 8);
+			ctx.textAlign = 'left';
 		}
 	});
 
 	const peak = items.reduce((best, item) => (item.value > best.value ? item : best), items[0]);
-	ctx.font = font(620, 11.5);
+	ctx.font = font(600, 11.5);
 	ctx.fillStyle = tokens.foreground;
 	const peakText = `${peak.label}: ${formatNumber(peak.value)}`;
-	ctx.fillText(trimToWidth(ctx, peakText, innerW), innerX, y + h - 15);
+	ctx.fillText(trimToWidth(ctx, peakText, innerW), innerX, y + h - 24);
 }
 
 function drawChartBlock(
@@ -276,17 +328,21 @@ function drawChartBlock(
 	y: number,
 	w: number,
 	h: number,
-	tokens: ShareImageTokens
+	tokens: ShareImageTokens,
+	setTrack: TrackSetter
 ) {
-	if (chart.variant === 'columns') drawColumnChart(ctx, chart, x, y, w, h, tokens);
-	else drawBarChart(ctx, chart, x, y, w, h, tokens);
+	panel(ctx, x, y, w, h, 12, tokens);
+	if (chart.variant === 'columns') drawColumnChart(ctx, chart, x, y, w, h, tokens, setTrack);
+	else drawBarChart(ctx, chart, x, y, w, h, tokens, setTrack);
 }
 
 export async function composeRecordShareImage(input: RecordShareImageInput): Promise<Blob> {
 	const W = 1200;
 	const H = 675;
 	const S = 2;
-	const PAD = 48;
+	const PAD = 52;
+	const CONTENT_W = W - PAD * 2;
+	const FOOTER_TOP = 540;
 	const T = input.tokens;
 
 	const canvas = document.createElement('canvas');
@@ -295,96 +351,110 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 	const ctx = canvas.getContext('2d');
 	if (!ctx) throw new Error('canvas 2d context unavailable');
 	ctx.scale(S, S);
-	ctx.textBaseline = 'alphabetic';
+	ctx.textBaseline = 'top';
+	ctx.textAlign = 'left';
 
+	const canTrack = 'letterSpacing' in ctx;
+	const setTrack: TrackSetter = (value) => {
+		if (canTrack) (ctx as unknown as { letterSpacing: string }).letterSpacing = value;
+	};
+
+	// Surface + frame: a bordered document with a thin brand rule along the top,
+	// like institutional letterhead.
 	ctx.fillStyle = T.background;
 	ctx.fillRect(0, 0, W, H);
-	ctx.strokeStyle = T.border;
 	ctx.lineWidth = 1;
+	ctx.strokeStyle = T.border;
 	ctx.strokeRect(0.5, 0.5, W - 1, H - 1);
 	ctx.fillStyle = T.brand;
-	ctx.fillRect(0, 0, W, 5);
+	ctx.fillRect(0, 0, W, 4);
 
-	ctx.font = font(700, 20);
+	// Header: wordmark left, record-kind chip right, centered on one baseline.
+	const headerMid = 58;
+	ctx.textBaseline = 'middle';
+	ctx.font = font(760, 21);
 	ctx.fillStyle = T.foreground;
-	ctx.fillText('RegistroCiber', PAD, 60);
+	ctx.fillText('RegistroCiber', PAD, headerMid);
 	const brandW = ctx.measureText('RegistroCiber').width;
 	ctx.fillStyle = T.brand;
-	ctx.fillText('VE', PAD + brandW, 60);
+	ctx.fillText('VE', PAD + brandW, headerMid);
 
-	ctx.font = font(700, 11);
 	const kind = cleanText(input.kind).toUpperCase();
-	const kindW = ctx.measureText(kind).width + 28;
-	roundedRect(ctx, W - PAD - kindW, 37, kindW, 30, 8);
-	ctx.fillStyle = T.card;
-	ctx.fill();
-	ctx.strokeStyle = T.border;
-	ctx.stroke();
+	ctx.font = font(700, 11);
+	setTrack('0.09em');
+	const kindTextW = ctx.measureText(kind).width;
+	setTrack('0px');
+	const chipPadX = 15;
+	const chipH = 30;
+	const chipW = kindTextW + chipPadX * 2;
+	const chipX = W - PAD - chipW;
+	const chipY = headerMid - chipH / 2;
+	panel(ctx, chipX, chipY, chipW, chipH, 8, T);
+	ctx.font = font(700, 11);
 	ctx.fillStyle = T.brand;
-	ctx.fillText(kind, W - PAD - kindW + 14, 57);
+	setTrack('0.09em');
+	ctx.fillText(kind, chipX + chipPadX, headerMid + 0.5);
+	setTrack('0px');
+	ctx.textBaseline = 'top';
 
-	ctx.font = font(720, 34);
+	// Title.
+	ctx.font = font(760, 35);
 	ctx.fillStyle = T.foreground;
-	const titleBottom = drawWrappedText(ctx, cleanText(input.title), PAD, 118, W - PAD * 2, 40, 2);
+	setTrack('-0.01em');
+	let cursor = drawWrappedText(ctx, cleanText(input.title), PAD, 96, CONTENT_W, 43, 2);
+	setTrack('0px');
 
-	let contentY = titleBottom + 18;
+	// Description.
 	const description = cleanText(input.description);
 	if (description) {
-		ctx.font = font(450, 17);
+		ctx.font = font(440, 17.5);
 		ctx.fillStyle = T.muted;
-		contentY = drawWrappedText(ctx, description, PAD, contentY, W - PAD * 2, 25, 2) + 8;
+		cursor = drawWrappedText(ctx, description, PAD, cursor + 12, CONTENT_W, 25, 2);
 	}
 
+	// Fact row: evenly divided stat cards, flowing directly below the intro so
+	// nothing can collide regardless of title/description length.
 	const facts = input.facts
 		.map((fact) => ({ label: cleanText(fact.label), value: cleanText(fact.value) }))
 		.filter((fact) => fact.label && fact.value)
 		.slice(0, 4);
 	const cols = Math.max(facts.length, 1);
-	const gap = 14;
-	const factW = (W - PAD * 2 - gap * (cols - 1)) / cols;
-	const factH = 76;
-	const factY = Math.min(Math.max(contentY + 18, 220), 252);
+	const gap = 16;
+	const factW = (CONTENT_W - gap * (cols - 1)) / cols;
+	const factH = 82;
+	const factsTop = cursor + 26;
 
 	facts.forEach((fact, index) => {
-		const col = index;
-		const x = PAD + col * (factW + gap);
-		const y = factY;
-
-		roundedRect(ctx, x, y, factW, factH, 10);
-		ctx.fillStyle = T.card;
-		ctx.fill();
-		ctx.strokeStyle = T.border;
-		ctx.stroke();
-
-		ctx.font = font(700, 10.5);
-		ctx.fillStyle = T.muted;
-		ctx.fillText(fact.label.toUpperCase(), x + 16, y + 25);
-
-		ctx.font = font(680, 18);
+		const fx = PAD + index * (factW + gap);
+		panel(ctx, fx, factsTop, factW, factH, 12, T);
+		drawEyebrow(ctx, fact.label, fx + 16, factsTop + 16, T.muted, setTrack);
+		ctx.font = font(640, 19);
 		ctx.fillStyle = T.foreground;
-		drawWrappedText(ctx, fact.value, x + 16, y + 54, factW - 32, 22, 2);
+		drawWrappedText(ctx, fact.value, fx + 16, factsTop + 38, factW - 32, 22, 2);
 	});
 
-	const dataY = factY + factH + 26;
-	const footerY = 542;
+	// Data region: charts fill the space between the facts and the fixed footer.
+	const dataTop = factsTop + factH + 26;
 	const charts = (input.charts ?? [])
 		.map((chart) => ({
 			...chart,
 			title: cleanText(chart.title),
-			items: chart.items.filter((item) => cleanNumber(item.value) != null && cleanText(item.label))
+			items: chart.items.filter(
+				(item) => cleanNumber(item.value) != null && cleanText(item.label)
+			)
 		}))
 		.filter((chart) => chart.title && chart.items.length > 0)
 		.slice(0, 2);
 
 	if (charts.length > 0) {
-		const chartGap = 28;
-		const chartW = charts.length === 1 ? W - PAD * 2 : (W - PAD * 2 - chartGap) / 2;
-		const chartH = Math.max(142, footerY - dataY - 22);
+		const chartGap = 24;
+		const chartW =
+			charts.length === 1 ? CONTENT_W : (CONTENT_W - chartGap) / 2;
+		const chartH = FOOTER_TOP - 20 - dataTop;
 		charts.forEach((chart, index) => {
-			drawChartBlock(ctx, chart, PAD + index * (chartW + chartGap), dataY, chartW, chartH, T);
+			drawChartBlock(ctx, chart, PAD + index * (chartW + chartGap), dataTop, chartW, chartH, T, setTrack);
 		});
 	} else {
-		let sectionY = dataY + 2;
 		const sections = (input.sections ?? [])
 			.map((section) => ({
 				title: cleanText(section.title),
@@ -393,45 +463,46 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 			.filter((section) => section.title && section.items.length > 0)
 			.slice(0, 2);
 
-		if (sections.length > 0 && sectionY < 500) {
+		if (sections.length > 0) {
 			const sectionGap = 32;
-			const sectionW = (W - PAD * 2 - sectionGap) / 2;
+			const sectionW = (CONTENT_W - sectionGap) / 2;
 			sections.forEach((section, index) => {
-				const x = PAD + index * (sectionW + sectionGap);
-				ctx.font = font(720, 12);
-				ctx.fillStyle = T.brand;
-				ctx.fillText(section.title.toUpperCase(), x, sectionY);
-
-				ctx.font = font(450, 14.5);
+				const sx = PAD + index * (sectionW + sectionGap);
+				drawEyebrow(ctx, section.title, sx, dataTop, T.brand, setTrack, 12);
+				ctx.font = font(440, 14.5);
 				ctx.fillStyle = T.muted;
 				section.items.slice(0, 3).forEach((item, itemIndex) => {
-					const y = sectionY + 26 + itemIndex * 24;
-					ctx.fillText('-', x, y);
-					ctx.fillText(trimToWidth(ctx, item, sectionW - 20), x + 16, y);
+					const iy = dataTop + 28 + itemIndex * 26;
+					roundedRect(ctx, sx + 1, iy + 7, 4, 4, 2);
+					ctx.fillStyle = T.brand;
+					ctx.fill();
+					ctx.fillStyle = T.muted;
+					ctx.fillText(trimToWidth(ctx, item, sectionW - 18), sx + 16, iy);
 				});
 			});
-			sectionY += 104;
 		}
 	}
 
+	// Footer: divider, sourcing note + canonical URL on the left, QR on the right.
 	ctx.strokeStyle = T.border;
+	ctx.lineWidth = 1;
 	ctx.beginPath();
-	ctx.moveTo(PAD, footerY);
-	ctx.lineTo(W - PAD, footerY);
+	ctx.moveTo(PAD, FOOTER_TOP + 0.5);
+	ctx.lineTo(W - PAD, FOOTER_TOP + 0.5);
 	ctx.stroke();
 
-	const qrBox = 106;
+	const qrBox = 104;
 	const qrX = W - PAD - qrBox;
-	const qrY = footerY + 18;
+	const qrY = FOOTER_TOP + 18;
+	const textMax = qrX - PAD - 32;
+
 	const footnote = cleanText(
 		input.footnote ?? 'Compiled from public sources. Open the record for evidence and context.'
 	);
-	const textMax = qrX - PAD - 34;
-
-	ctx.font = font(450, 14);
+	ctx.font = font(440, 14);
 	ctx.fillStyle = T.muted;
-	const noteBottom = drawWrappedText(ctx, footnote, PAD, footerY + 35, textMax, 21, 3);
-	ctx.font = font(620, 13);
+	const noteBottom = drawWrappedText(ctx, footnote, PAD, FOOTER_TOP + 22, textMax, 20, 3);
+	ctx.font = font(600, 13.5);
 	ctx.fillStyle = T.brand;
 	ctx.fillText(trimToWidth(ctx, input.url, textMax), PAD, noteBottom + 8);
 
@@ -441,17 +512,19 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 		margin: 0,
 		color: {
 			dark: cssToHex(T.brand),
-			light: cssToHex('oklch(0.99 0.004 20)')
+			light: cssToHex(QR_LIGHT)
 		}
 	});
-	ctx.fillStyle = 'oklch(0.99 0.004 20)';
-	roundedRect(ctx, qrX, qrY, qrBox, qrBox, 10);
+	panel(ctx, qrX, qrY, qrBox, qrBox, 12, T);
+	ctx.fillStyle = QR_LIGHT;
+	roundedRect(ctx, qrX + 6, qrY + 6, qrBox - 12, qrBox - 12, 8);
 	ctx.fill();
-	ctx.strokeStyle = T.border;
-	ctx.stroke();
 	ctx.drawImage(qr, qrX + 8, qrY + 8, qrBox - 16, qrBox - 16);
 
 	return await new Promise<Blob>((resolve, reject) => {
-		canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('toBlob failed'))), 'image/png');
+		canvas.toBlob(
+			(blob) => (blob ? resolve(blob) : reject(new Error('toBlob failed'))),
+			'image/png'
+		);
 	});
 }
