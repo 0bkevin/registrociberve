@@ -4,6 +4,7 @@
 	import { ArrowLeft, Globe } from '@lucide/svelte';
 
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
+	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
@@ -47,14 +48,19 @@
 			employee_count_max: number | null;
 			social_links: { platform: string; url: string; handle?: string }[];
 		};
-		summary: {
-			incident_count: number;
-			first_incident_date: string | null;
-			last_incident_date: string | null;
-			high_impact_count: number;
-		};
-		incidents: Incident[];
+	summary: {
+		incident_count: number;
+		first_incident_date: string | null;
+		last_incident_date: string | null;
+		high_impact_count: number;
 	};
+	share_stats: {
+		registry_total: number;
+		victim_total: number;
+		rank: number | null;
+	};
+	incidents: Incident[];
+};
 
 	let { data }: { data: { record: VictimRecord } } = $props();
 
@@ -66,10 +72,30 @@
 	const victim = $derived(record.victim);
 	const summary = $derived(record.summary);
 	const incidents = $derived(record.incidents);
+	const uniqueIncidents = $derived.by(() => Array.from(new Map(incidents.map((incident) => [incident.id, incident])).values()));
 
 	const humanize = (value: string | null | undefined) => value?.replaceAll('_', ' ') ?? t.incident.unknown;
 	const incidentHref = (incident: Incident) =>
 		`/incidents/${encodeURIComponent(incident.slug ?? incident.source_key)}`;
+	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
+	const fmtNum = (value: number) => nf.format(value);
+	const yearOf = (date: string | null | undefined) => date?.slice(0, 4) ?? null;
+	function countByLabel<T>(items: T[], getLabel: (item: T) => string | null | undefined, limit = 5) {
+		const counts = new Map<string, { label: string; value: number }>();
+		for (const item of items) {
+			const label = getLabel(item)?.trim();
+			if (!label) continue;
+			const key = label.toLocaleLowerCase();
+			const current = counts.get(key);
+			counts.set(key, { label: current?.label ?? label, value: (current?.value ?? 0) + 1 });
+		}
+		return [...counts.values()].sort((a, b) => b.value - a.value || a.label.localeCompare(b.label)).slice(0, limit);
+	}
+	function yearlyItems(items: Incident[]) {
+		return countByLabel(items, (incident) => yearOf(incident.incident_date), 16).sort(
+			(a, b) => Number(a.label) - Number(b.label)
+		);
+	}
 
 	// A one-line descriptor for the lede: the recorded sector and organization type.
 	const descriptors = $derived(
@@ -87,6 +113,21 @@
 		if (victim.employee_count_min) return `${victim.employee_count_min}+`;
 		return null;
 	});
+	const activeRange = $derived.by(() => {
+		const first = yearOf(summary.first_incident_date);
+		const last = yearOf(summary.last_incident_date);
+		if (first && last && first !== last) return `${first}-${last}`;
+		return first ?? last ?? t.recent.undated;
+	});
+	const rankText = $derived(
+		record.share_stats.rank
+			? `#${fmtNum(record.share_stats.rank)} / ${fmtNum(record.share_stats.victim_total)}`
+			: null
+	);
+	const victimYearItems = $derived(yearlyItems(uniqueIncidents));
+	const topActorItems = $derived(
+		countByLabel(incidents, (incident) => incident.attacker_name ?? t.recent.unknownActor)
+	);
 	const seoTitle = $derived(buildSeoTitle(compactText(victim.name, t.recent.unknownTarget, 78)));
 	const seoDescription = $derived(
 		compactText(
@@ -95,6 +136,41 @@
 		)
 	);
 	const canonicalPath = $derived(`/victims/${encodeURIComponent(victim.id)}`);
+	const shareUrl = $derived(`${page.url.origin}${canonicalPath}`);
+	const shareTitle = $derived(victim.name ?? t.recent.unknownTarget);
+	const shareLabels = $derived({
+		rank: lang === 'es' ? 'Rango' : 'Rank',
+		active: lang === 'es' ? 'Actividad' : 'Active',
+		yearly: lang === 'es' ? 'Incidentes por año' : 'Incidents by year',
+		actors: lang === 'es' ? 'Actores vinculados' : 'Linked actors'
+	});
+	const shareImage = $derived.by(() => ({
+		kind: lang === 'es' ? 'Objetivo' : 'Target',
+		title: shareTitle,
+		description: descriptors || victim.domain,
+		facts: [
+			{ label: t.incident.sector, value: sectorLabel(victim.sector, lang) },
+			{ label: t.incident.statIncidents, value: `${fmtNum(summary.incident_count)} / ${fmtNum(record.share_stats.registry_total)}` },
+			{ label: t.incident.highImpact, value: summary.high_impact_count },
+			{ label: shareLabels.rank, value: rankText }
+		],
+		charts: [
+			{
+				title: shareLabels.yearly,
+				variant: 'columns' as const,
+				items: victimYearItems
+			},
+			{
+				title: shareLabels.actors,
+				variant: 'bars' as const,
+				items: topActorItems
+			}
+		],
+		footnote:
+			lang === 'es'
+				? `${orgTypeLabel(victim.organization_type, lang)}. Actividad registrada: ${activeRange}. Abre la ficha para ver contexto y casos vinculados.`
+				: `${orgTypeLabel(victim.organization_type, lang)}. Recorded activity: ${activeRange}. Open the record for context and linked cases.`
+	}));
 	const victimStructuredData = $derived.by<JsonLd[]>(() => {
 		const items: JsonLd[] = [
 			createBreadcrumbJsonLd(page.url.origin, [
@@ -129,13 +205,16 @@
 
 <main class="bg-background text-foreground">
 	<div class="mx-auto max-w-6xl px-6 py-10">
-		<a
-			href="/victims"
-			class="group inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:underline"
-		>
-			<ArrowLeft class="size-4 transition-transform group-hover:-translate-x-0.5" />
-			{t.incident.backTargets}
-		</a>
+		<div class="flex items-center justify-between gap-4">
+			<a
+				href="/victims"
+				class="group inline-flex min-w-0 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:underline"
+			>
+				<ArrowLeft class="size-4 shrink-0 transition-transform group-hover:-translate-x-0.5" />
+				<span class="truncate">{t.incident.backTargets}</span>
+			</a>
+			<RecordShareMenu lang={lang} title={shareTitle} text={seoDescription} url={shareUrl} image={shareImage} />
+		</div>
 
 		<header class="mt-6">
 			<span

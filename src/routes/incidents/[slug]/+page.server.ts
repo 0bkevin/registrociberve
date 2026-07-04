@@ -78,6 +78,16 @@ type IncidentRecord = {
 		review_notes: string[];
 		review_recommendation: string | null;
 	};
+	share_stats: {
+		registry_total: number;
+		same_type_count: number;
+		same_year_count: number | null;
+		actor_incident_count: number | null;
+		actor_high_impact_count: number | null;
+		victim_incident_count: number | null;
+		victim_high_impact_count: number | null;
+		yearly_counts: { label: string; value: number; highlight: boolean }[];
+	};
 };
 
 const stringArray = (value: unknown) => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []);
@@ -151,7 +161,8 @@ export const load: PageServerLoad = async ({ params }) => {
 					'ambiguities_conflicts', COALESCE(ver.conflicting_evidence_items, '[]'::jsonb),
 					'review_notes', COALESCE(ver.analyst_notes, '[]'::jsonb),
 					'review_recommendation', NULL::text
-				) AS verification
+				) AS verification,
+				share.stats AS share_stats
 			FROM incidents i
 			LEFT JOIN incident_victims v ON v.incident_id = i.id
 			LEFT JOIN victims vv ON vv.id = v.victim_id
@@ -188,6 +199,88 @@ export const load: PageServerLoad = async ({ params }) => {
 				FROM incident_evidence_sources
 				WHERE incident_id = i.id
 			) sources ON true
+			LEFT JOIN LATERAL (
+				WITH current_dates AS (
+					SELECT
+						COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) AS incident_date,
+						date_part('year', COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS incident_year
+				),
+				year_counts AS (
+					SELECT
+						date_part('year', COALESCE(yt.primary_timeline_date, yt.attacker_claimed_at, yt.publicly_reported_at))::int AS year,
+						count(*)::int AS value
+					FROM incidents yi
+					LEFT JOIN incident_date_summaries yt ON yt.incident_id = yi.id
+					WHERE COALESCE(yt.primary_timeline_date, yt.attacker_claimed_at, yt.publicly_reported_at) IS NOT NULL
+					GROUP BY year
+				)
+				SELECT jsonb_build_object(
+					'registry_total', (SELECT count(*)::int FROM incidents),
+					'same_type_count', (
+						SELECT count(*)::int
+						FROM incidents same_type
+						WHERE same_type.incident_type = i.incident_type
+					),
+					'same_year_count', (
+						SELECT count(*)::int
+						FROM incidents same_year
+						LEFT JOIN incident_date_summaries same_date ON same_date.incident_id = same_year.id
+						CROSS JOIN current_dates cd
+						WHERE cd.incident_year IS NOT NULL
+							AND date_part('year', COALESCE(same_date.primary_timeline_date, same_date.attacker_claimed_at, same_date.publicly_reported_at))::int = cd.incident_year
+					),
+					'actor_incident_count', CASE
+						WHEN a.attacker_id IS NULL THEN NULL
+						ELSE (
+							SELECT count(DISTINCT actor_link.incident_id)::int
+							FROM incident_attackers actor_link
+							WHERE actor_link.attacker_id = a.attacker_id
+						)
+					END,
+					'actor_high_impact_count', CASE
+						WHEN a.attacker_id IS NULL THEN NULL
+						ELSE (
+							SELECT count(DISTINCT actor_link.incident_id)::int
+							FROM incident_attackers actor_link
+							JOIN incidents actor_incident ON actor_incident.id = actor_link.incident_id
+							WHERE actor_link.attacker_id = a.attacker_id
+								AND actor_incident.impact_level IN ('high', 'critical')
+						)
+					END,
+					'victim_incident_count', CASE
+						WHEN v.victim_id IS NULL THEN NULL
+						ELSE (
+							SELECT count(DISTINCT victim_link.incident_id)::int
+							FROM incident_victims victim_link
+							WHERE victim_link.victim_id = v.victim_id
+						)
+					END,
+					'victim_high_impact_count', CASE
+						WHEN v.victim_id IS NULL THEN NULL
+						ELSE (
+							SELECT count(DISTINCT victim_link.incident_id)::int
+							FROM incident_victims victim_link
+							JOIN incidents victim_incident ON victim_incident.id = victim_link.incident_id
+							WHERE victim_link.victim_id = v.victim_id
+								AND victim_incident.impact_level IN ('high', 'critical')
+						)
+					END,
+					'yearly_counts', (
+						SELECT COALESCE(
+							jsonb_agg(
+								jsonb_build_object(
+									'label', year::text,
+									'value', value,
+									'highlight', year = (SELECT incident_year FROM current_dates)
+								)
+								ORDER BY year
+							),
+							'[]'::jsonb
+						)
+						FROM year_counts
+					)
+				) AS stats
+			) share ON true
 			WHERE i.id::text = ${params.slug} OR i.id::text = ${params.slug}
 			ORDER BY i.updated_at DESC
 			LIMIT 1

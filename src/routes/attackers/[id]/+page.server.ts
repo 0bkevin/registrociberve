@@ -22,6 +22,11 @@ type AttackerRecord = {
 		last_incident_date: string | null;
 		high_impact_count: number;
 	};
+	share_stats: {
+		registry_total: number;
+		actor_total: number;
+		rank: number | null;
+	};
 	incidents: {
 		id: string;
 		source_key: string;
@@ -67,6 +72,7 @@ export const load: PageServerLoad = async ({ params }) => {
 					'last_incident_date', max(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text,
 					'high_impact_count', count(*) FILTER (WHERE i.impact_level IN ('high', 'critical'))::int
 				) AS summary,
+				share.stats AS share_stats,
 				COALESCE(incidents.items, '[]'::jsonb) AS incidents
 			FROM attackers a
 			LEFT JOIN incident_attackers ia ON ia.attacker_id = a.id
@@ -96,8 +102,29 @@ export const load: PageServerLoad = async ({ params }) => {
 				LEFT JOIN incident_victims iv ON iv.incident_id = i_list.id
 				WHERE ia_list.attacker_id = a.id
 			) incidents ON true
+			LEFT JOIN LATERAL (
+				WITH actor_counts AS (
+					SELECT
+						rank_actor.id,
+						count(DISTINCT rank_link.incident_id)::int AS incident_count
+					FROM attackers rank_actor
+					LEFT JOIN incident_attackers rank_link ON rank_link.attacker_id = rank_actor.id
+					GROUP BY rank_actor.id
+				),
+				ranked AS (
+					SELECT
+						id,
+						dense_rank() OVER (ORDER BY incident_count DESC) AS rank
+					FROM actor_counts
+				)
+				SELECT jsonb_build_object(
+					'registry_total', (SELECT count(*)::int FROM incidents),
+					'actor_total', (SELECT count(*)::int FROM attackers),
+					'rank', (SELECT rank::int FROM ranked WHERE ranked.id = a.id)
+				) AS stats
+			) share ON true
 			WHERE a.id = ${params.id}
-			GROUP BY a.id, incidents.items
+			GROUP BY a.id, incidents.items, share.stats
 			LIMIT 1
 		`;
 

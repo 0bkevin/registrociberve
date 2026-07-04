@@ -14,6 +14,7 @@
 	} from '@lucide/svelte';
 
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
+	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import * as Tooltip from '$lib/components/ui/tooltip';
@@ -24,7 +25,8 @@
 		formatDate,
 		orgTypeLabel,
 		sectorLabel,
-		typeLabel
+		typeLabel,
+		verificationLabel
 	} from '$lib/i18n';
 	import {
 		buildSeoTitle,
@@ -104,6 +106,16 @@
 				review_notes: string[];
 				review_recommendation: string | null;
 			};
+			share_stats: {
+				registry_total: number;
+				same_type_count: number;
+				same_year_count: number | null;
+				actor_incident_count: number | null;
+				actor_high_impact_count: number | null;
+				victim_incident_count: number | null;
+				victim_high_impact_count: number | null;
+				yearly_counts: { label: string; value: number; highlight: boolean }[];
+			};
 		};
 	};
 
@@ -157,6 +169,10 @@
 
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmtNum = (value: number) => nf.format(value);
+	const shortName = (value: string | null | undefined, fallback: string) => {
+		const text = value ?? fallback;
+		return text.length > 34 ? `${text.slice(0, 31).trimEnd()}...` : text;
+	};
 
 	// The impact section opens when there is any figure, summary, or descriptor.
 	const hasImpact = $derived(
@@ -176,6 +192,60 @@
 	const canonicalPath = $derived(
 		`/incidents/${encodeURIComponent(record.incident.slug ?? record.incident.source_key)}`
 	);
+	const shareUrl = $derived(`${page.url.origin}${canonicalPath}`);
+	const shareTitle = $derived(record.incident.title ?? 'Untitled incident');
+	const incidentYear = $derived(incidentDate?.slice(0, 4) ?? null);
+	const shareLabels = $derived({
+		sources: lang === 'es' ? 'Fuentes' : 'Sources',
+		context: lang === 'es' ? 'Contexto del registro' : 'Registry context',
+		yearly: lang === 'es' ? 'Incidentes por año' : 'Incidents by year'
+	});
+	const shareImage = $derived.by(() => ({
+		kind: lang === 'es' ? 'Incidente' : 'Incident',
+		title: shareTitle,
+		description: record.incident.short_description,
+		facts: [
+			{ label: t.recent.date, value: incidentDateLabel },
+			{ label: t.incident.threatActor, value: record.attacker.name ?? t.recent.unknownActor },
+			{ label: t.incident.target, value: record.victim.name ?? t.recent.unknownTarget },
+			{ label: shareLabels.sources, value: t.recent.sourceCount(sourceCount) }
+		],
+		charts: [
+			{
+				title: shareLabels.context,
+				variant: 'bars' as const,
+				items: [
+					{
+						label: typeLabel(record.incident.incident_type, lang),
+						value: record.share_stats.same_type_count,
+						highlight: true
+					},
+					{
+						label: incidentYear ?? t.recent.undated,
+						value: record.share_stats.same_year_count,
+						highlight: true
+					},
+					{
+						label: shortName(record.attacker.name, t.recent.unknownActor),
+						value: record.share_stats.actor_incident_count
+					},
+					{
+						label: shortName(record.victim.name, t.recent.unknownTarget),
+						value: record.share_stats.victim_incident_count
+					}
+				]
+			},
+			{
+				title: shareLabels.yearly,
+				variant: 'columns' as const,
+				items: record.share_stats.yearly_counts
+			}
+		],
+		footnote:
+			lang === 'es'
+				? `${verificationLabel(record.incident.verification_status, lang)}. Registro de ${fmtNum(record.share_stats.registry_total)} incidentes compilado desde fuentes publicas.`
+				: `${verificationLabel(record.incident.verification_status, lang)}. Registry of ${fmtNum(record.share_stats.registry_total)} incidents compiled from public sources.`
+	}));
 	const incidentStructuredData = $derived.by<JsonLd[]>(() => {
 		const about: JsonLd[] = [
 			{ '@type': 'Thing', name: typeLabel(record.incident.incident_type, lang) }
@@ -214,13 +284,16 @@
 
 <main class="bg-background text-foreground">
 	<div class="mx-auto max-w-6xl px-6 py-10">
-		<a
-			href="/incidents"
-			class="group inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:underline"
-		>
-			<ArrowLeft class="size-4 transition-transform group-hover:-translate-x-0.5" />
-			{t.incident.back}
-		</a>
+		<div class="flex items-center justify-between gap-4">
+			<a
+				href="/incidents"
+				class="group inline-flex min-w-0 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:underline"
+			>
+				<ArrowLeft class="size-4 shrink-0 transition-transform group-hover:-translate-x-0.5" />
+				<span class="truncate">{t.incident.back}</span>
+			</a>
+			<RecordShareMenu lang={lang} title={shareTitle} text={seoDescription} url={shareUrl} image={shareImage} />
+		</div>
 
 		<!-- Full-width header: the title and lede run edge to edge across the page. -->
 		<header class="mt-6">
