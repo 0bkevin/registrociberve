@@ -12,8 +12,10 @@
 	} from '@lucide/svelte';
 
 	import NewIncidentReportDialog from '$lib/components/NewIncidentReportDialog.svelte';
+	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, formatDate, orgTypeLabel, sectorLabel, typeLabel } from '$lib/i18n';
+	import { buildSeoTitle, localeFor } from '$lib/seo';
 
 	type Incident = {
 		id: string;
@@ -70,6 +72,7 @@
 	const td = $derived(t.directory);
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmt = $derived((n: number) => nf.format(n));
+	const seoTitle = $derived(buildSeoTitle(td.metaTitle));
 
 	// ── Filter + sort state (facets are multi-select arrays) ─────────────────
 	const parseList = (v: string) =>
@@ -397,10 +400,12 @@
 	});
 </script>
 
-<svelte:head>
-	<title>{td.metaTitle} | RegistroCiberVE</title>
-	<meta name="description" content={td.metaDescription} />
-</svelte:head>
+<SeoHead
+	title={seoTitle}
+	description={td.metaDescription}
+	canonicalPath="/incidents"
+	locale={localeFor(lang)}
+/>
 
 <svelte:window onkeydown={(e) => e.key === 'Escape' && closeAllMenus()} />
 

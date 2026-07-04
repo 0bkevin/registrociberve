@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { ArrowUpDown, ExternalLink, Filter, GitBranch, Search, ShieldAlert, UsersRound } from '@lucide/svelte';
 
+	import SeoHead from '$lib/components/SeoHead.svelte';
+	import { buildSeoTitle } from '$lib/seo';
+
 	type Campaign = {
 		attacker_id: string;
 		attacker_name: string | null;
@@ -30,6 +33,9 @@
 	};
 
 	let { data }: { data: CampaignsPageData } = $props();
+	const seoTitle = buildSeoTitle('Campaigns');
+	const seoDescription =
+		'Campaign and attacker group view for RegistroCiberVE incidents, grouped by linked activity, sectors, and attack types.';
 
 	let search = $state('');
 	let sectorFilter = $state('all');
@@ -84,10 +90,11 @@
 	}
 </script>
 
-<svelte:head>
-	<title>Campaigns | RegistroCiberVE</title>
-	<meta name="description" content="Campaign and attacker group view for RegistroCiberVE incidents." />
-</svelte:head>
+<SeoHead
+	title={seoTitle}
+	description={seoDescription}
+	canonicalPath="/campaigns"
+/>
 
 <main class="min-h-screen bg-[#f7f6f1] text-[#15110d] antialiased">
 	<section class="border-b border-[#15110d]/15 bg-[#15110d] text-[#f7f6f1]">

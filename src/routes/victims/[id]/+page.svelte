@@ -1,11 +1,20 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { getContext } from 'svelte';
 	import { ArrowLeft, Globe } from '@lucide/svelte';
 
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
+	import SeoHead from '$lib/components/SeoHead.svelte';
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, formatDate, orgTypeLabel, sectorLabel, typeLabel } from '$lib/i18n';
+	import {
+		buildSeoTitle,
+		compactText,
+		createBreadcrumbJsonLd,
+		localeFor,
+		type JsonLd
+	} from '$lib/seo';
 
 	type Incident = {
 		id: string;
@@ -78,12 +87,45 @@
 		if (victim.employee_count_min) return `${victim.employee_count_min}+`;
 		return null;
 	});
+	const seoTitle = $derived(buildSeoTitle(compactText(victim.name, t.recent.unknownTarget, 78)));
+	const seoDescription = $derived(
+		compactText(
+			`${victim.name ?? t.recent.unknownTarget} appears in ${summary.incident_count} ${summary.incident_count === 1 ? 'documented incident' : 'documented incidents'} in RegistroCiberVE${descriptors ? ` (${descriptors})` : ''}${victim.domain ? `, domain ${victim.domain}` : ''}.`,
+			`${victim.name ?? t.recent.unknownTarget} target profile in RegistroCiberVE.`
+		)
+	);
+	const canonicalPath = $derived(`/victims/${encodeURIComponent(victim.id)}`);
+	const victimStructuredData = $derived.by<JsonLd[]>(() => {
+		const items: JsonLd[] = [
+			createBreadcrumbJsonLd(page.url.origin, [
+				{ name: 'RegistroCiberVE', path: '/' },
+				{ name: t.nav.targets, path: '/victims' },
+				{ name: victim.name ?? t.recent.unknownTarget, path: canonicalPath }
+			])
+		];
+
+		if (victim.name) {
+			items.push({
+				'@type': 'Organization',
+				name: victim.name,
+				url: victim.website_url ?? undefined,
+				sameAs: victim.social_links.map((link) => link.url).filter(Boolean),
+				identifier: victim.domain ?? undefined
+			});
+		}
+
+		return items;
+	});
 </script>
 
-<svelte:head>
-	<title>{victim.name ?? 'Target'} | RegistroCiberVE</title>
-	<meta name="description" content={`${victim.name ?? 'Target'} — RegistroCiberVE target profile.`} />
-</svelte:head>
+<SeoHead
+	title={seoTitle}
+	description={seoDescription}
+	canonicalPath={canonicalPath}
+	type="profile"
+	locale={localeFor(lang)}
+	structuredData={victimStructuredData}
+/>
 
 <main class="bg-background text-foreground">
 	<div class="mx-auto max-w-6xl px-6 py-10">

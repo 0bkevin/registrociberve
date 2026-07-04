@@ -198,6 +198,11 @@
 		@apply bg-background text-foreground;
 		font-feature-settings: 'cv11', 'ss01';
 	}
+	button:not(:disabled),
+	[role='button']:not([aria-disabled='true']),
+	[data-slot='button']:not([aria-disabled='true']) {
+		cursor: pointer;
+	}
 	html {
 		@apply font-sans;
 		-webkit-text-size-adjust: 100%;

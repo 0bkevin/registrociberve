@@ -1,10 +1,19 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { getContext } from 'svelte';
 	import { ArrowLeft, User } from '@lucide/svelte';
 
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
+	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { actorTypeLabel, copy, formatDate, typeLabel } from '$lib/i18n';
+	import {
+		buildSeoTitle,
+		compactText,
+		createBreadcrumbJsonLd,
+		localeFor,
+		type JsonLd
+	} from '$lib/seo';
 
 	type Incident = {
 		id: string;
@@ -61,12 +70,37 @@
 		attacker.summary ?? (attacker.actor_type ? actorTypeLabel(attacker.actor_type, lang) : null)
 	);
 	const malware = $derived(attacker.malware_family ?? attacker.malware_type);
+	const seoTitle = $derived(buildSeoTitle(compactText(attacker.name, t.recent.unknownActor, 78)));
+	const seoDescription = $derived(
+		compactText(
+			attacker.summary,
+			`${attacker.name ?? t.recent.unknownActor} appears in ${summary.incident_count} ${summary.incident_count === 1 ? 'documented incident' : 'documented incidents'} in RegistroCiberVE${attacker.actor_type ? ` as ${actorTypeLabel(attacker.actor_type, lang)}` : ''}.`
+		)
+	);
+	const canonicalPath = $derived(`/attackers/${encodeURIComponent(attacker.id)}`);
+	const attackerStructuredData = $derived.by<JsonLd[]>(() => [
+		createBreadcrumbJsonLd(page.url.origin, [
+			{ name: 'RegistroCiberVE', path: '/' },
+			{ name: t.nav.actors, path: '/attackers' },
+			{ name: attacker.name ?? t.recent.unknownActor, path: canonicalPath }
+		]),
+		{
+			'@type': 'Thing',
+			name: attacker.name ?? t.recent.unknownActor,
+			alternateName: attacker.aliases,
+			description: seoDescription
+		}
+	]);
 </script>
 
-<svelte:head>
-	<title>{attacker.name ?? 'Threat actor'} | RegistroCiberVE</title>
-	<meta name="description" content={`${attacker.name ?? 'Threat actor'} — RegistroCiberVE threat actor profile.`} />
-</svelte:head>
+<SeoHead
+	title={seoTitle}
+	description={seoDescription}
+	canonicalPath={canonicalPath}
+	type="profile"
+	locale={localeFor(lang)}
+	structuredData={attackerStructuredData}
+/>
 
 <main class="bg-background text-foreground">
 	<div class="mx-auto max-w-6xl px-6 py-10">

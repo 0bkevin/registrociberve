@@ -7,13 +7,23 @@
 	 * no hardcoded hex, no colored side-stripes.
 	 */
 	import { getContext } from 'svelte';
+	import { page } from '$app/state';
 	import { Info, Library } from '@lucide/svelte';
 
+	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, typeLabel } from '$lib/i18n';
+	import { buildSeoTitle, createBreadcrumbJsonLd, localeFor } from '$lib/seo';
 
 	const ui = getContext<UIState>(UI_CONTEXT);
 	const t = $derived(copy(ui.lang));
+	const seoTitle = $derived(buildSeoTitle(t.about.metaTitle));
+	const aboutStructuredData = $derived(
+		createBreadcrumbJsonLd(page.url.origin, [
+			{ name: 'RegistroCiberVE', path: '/' },
+			{ name: t.about.metaTitle, path: '/about' }
+		])
+	);
 
 	// The incident-type vocabulary the registry uses, shown as the umbrella's reach.
 	// Ordered most-common-first, mirroring the record (data breaches lead, then DDoS).
@@ -74,10 +84,13 @@
 	];
 </script>
 
-<svelte:head>
-	<title>{t.about.metaTitle} | RegistroCiberVE</title>
-	<meta name="description" content={t.about.metaDescription} />
-</svelte:head>
+<SeoHead
+	title={seoTitle}
+	description={t.about.metaDescription}
+	canonicalPath="/about"
+	locale={localeFor(ui.lang)}
+	structuredData={aboutStructuredData}
+/>
 
 <main class="bg-background text-foreground">
 	<!-- Header -->

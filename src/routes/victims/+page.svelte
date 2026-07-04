@@ -2,8 +2,10 @@
 	import { getContext } from 'svelte';
 	import { Check, ChevronDown, ChevronLeft, ChevronRight, Search } from '@lucide/svelte';
 
+	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, formatDate, orgTypeLabel, sectorLabel } from '$lib/i18n';
+	import { buildSeoTitle, localeFor } from '$lib/seo';
 
 	type Victim = {
 		id: string;
@@ -35,6 +37,7 @@
 	const e = $derived(t.entity);
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmt = $derived((n: number) => nf.format(n));
+	const seoTitle = $derived(buildSeoTitle(e.victimsMetaTitle));
 
 	type Sort = 'incidents_desc' | 'latest_desc' | 'name_asc';
 
@@ -175,10 +178,12 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{e.victimsMetaTitle} | RegistroCiberVE</title>
-	<meta name="description" content={e.victimsMetaDescription} />
-</svelte:head>
+<SeoHead
+	title={seoTitle}
+	description={e.victimsMetaDescription}
+	canonicalPath="/victims"
+	locale={localeFor(lang)}
+/>
 
 <svelte:window
 	onkeydown={(ev) =>

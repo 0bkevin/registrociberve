@@ -1,5 +1,5 @@
 <script lang="ts">
-
+	import { page } from '$app/state';
 	import { getContext } from 'svelte';
 	import {
 		ArrowRight,
@@ -23,9 +23,16 @@
 	import type { LandingData } from '$lib/landing/types';
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import SeoHead from '$lib/components/SeoHead.svelte';
 	import CountUp from '$lib/components/CountUp.svelte';
 	import RecordTimeline from '$lib/components/charts/RecordTimeline.svelte';
 	import BarList from '$lib/components/charts/BarList.svelte';
+	import {
+		buildSeoTitle,
+		createOrganizationJsonLd,
+		createWebsiteJsonLd,
+		localeFor
+	} from '$lib/seo';
 
 	let { data }: { data: LandingData } = $props();
 
@@ -92,7 +99,31 @@
 	const pct = (n: number) => `${Math.round(n * 100)}%`;
 	const rank2 = (n: number) => n.toString().padStart(2, '0');
 	const topActors = $derived(actorRows.slice(0, 8));
+	const seoTitle = $derived(
+		buildSeoTitle(
+			lang === 'es'
+				? 'Registro de incidentes de ciberseguridad en Venezuela'
+				: 'Cybersecurity incident registry for Venezuela'
+		)
+	);
+	const seoDescription = $derived(
+		lang === 'es'
+			? 'RegistroCiberVE documenta incidentes de ciberseguridad que afectan a Venezuela, con objetivos, actores, fechas y fuentes de evidencia.'
+			: 'RegistroCiberVE documents cybersecurity incidents affecting Venezuela, with targets, actors, dates, and evidence sources.'
+	);
+	const homeStructuredData = $derived([
+		createOrganizationJsonLd(page.url.origin),
+		createWebsiteJsonLd(page.url.origin, seoDescription)
+	]);
 </script>
+
+<SeoHead
+	title={seoTitle}
+	description={seoDescription}
+	canonicalPath="/"
+	locale={localeFor(lang)}
+	structuredData={homeStructuredData}
+/>
 
 <!-- Movement marker: the broadsheet's section rule. A wine ordinal, a short
      uppercase section name, and a hairline that runs out to the column edge —

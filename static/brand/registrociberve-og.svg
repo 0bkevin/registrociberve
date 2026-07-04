@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+	<title id="title">RegistroCiberVE social preview</title>
+	<desc id="desc">Minimal Open Graph image for RegistroCiberVE, a public cybersecurity incident registry for Venezuela.</desc>
+	<defs>
+		<linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#fdfbfb"/>
+			<stop offset="1" stop-color="#f4eff0"/>
+		</linearGradient>
+		<radialGradient id="quiet-wash" cx="78%" cy="18%" r="78%">
+			<stop offset="0" stop-color="#9b1b34" stop-opacity="0.10"/>
+			<stop offset="0.58" stop-color="#9b1b34" stop-opacity="0.035"/>
+			<stop offset="1" stop-color="#9b1b34" stop-opacity="0"/>
+		</radialGradient>
+	</defs>
+
+	<rect width="1200" height="630" fill="url(#surface)"/>
+	<rect width="1200" height="630" fill="url(#quiet-wash)"/>
+
+	<g transform="translate(96 92)">
+		<rect width="72" height="72" rx="16" fill="#9b1b34"/>
+		<g transform="translate(9 9)" fill="none" stroke="#f7f6f1" stroke-linecap="round">
+			<rect x="7.3125" y="6.1875" width="39.375" height="41.625" rx="9.5625" stroke-width="3.9375"/>
+			<path d="M15.75 18h22.5" stroke-width="4.5"/>
+			<path d="M15.75 27h22.5" stroke-width="3.6"/>
+			<path d="M15.75 36h13.5" stroke-width="3.6"/>
+		</g>
+	</g>
+
+	<text x="188" y="122" fill="#231d1f" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="760">RegistroCiberVE</text>
+	<text x="188" y="153" fill="#7a1228" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="780" letter-spacing="2.4">REGISTRO PÚBLICO DE EVIDENCIA</text>
+
+	<g transform="translate(96 255)">
+		<text x="0" y="0" fill="#231d1f" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="820">Incidentes cibernéticos</text>
+		<text x="0" y="72" fill="#231d1f" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="820">en Venezuela</text>
+		<text x="0" y="128" fill="#6f5f64" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="520">Un registro verificable para consultar, contrastar y citar.</text>
+	</g>
+
+	<g transform="translate(96 478)">
+		<path d="M0 0H544" stroke="#d8c8cc" stroke-width="1"/>
+		<text x="0" y="44" fill="#7a1228" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="780" letter-spacing="1.8">INCIDENTES</text>
+		<text x="176" y="44" fill="#7a1228" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="780" letter-spacing="1.8">ACTORES</text>
+		<text x="320" y="44" fill="#7a1228" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="780" letter-spacing="1.8">OBJETIVOS</text>
+		<text x="476" y="44" fill="#7a1228" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="780" letter-spacing="1.8">FUENTES</text>
+	</g>
+
+	<g transform="translate(856 132)" opacity="0.88">
+		<rect x="0" y="0" width="236" height="318" rx="22" fill="#fffafa" stroke="#e2d4d8"/>
+		<g transform="translate(34 38)" fill="none" stroke="#9b1b34" stroke-linecap="round">
+			<rect x="0" y="0" width="168" height="202" rx="18" stroke-width="3"/>
+			<path d="M34 54h100" stroke-width="6"/>
+			<path d="M34 88h100" stroke-width="4"/>
+			<path d="M34 122h64" stroke-width="4"/>
+		</g>
+		<g transform="translate(34 276)">
+			<circle cx="0" cy="0" r="5" fill="#9b1b34"/>
+			<path d="M18 0H132" stroke="#d8c8cc" stroke-width="6" stroke-linecap="round"/>
+		</g>
+	</g>
+</svg>

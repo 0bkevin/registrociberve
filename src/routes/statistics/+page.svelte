@@ -12,9 +12,11 @@
 	import * as Dialog from '$lib/components/ui/dialog/index.js';
 	import * as Drawer from '$lib/components/ui/drawer/index.js';
 	import EChart from '$lib/components/charts/EChart.svelte';
+	import SeoHead from '$lib/components/SeoHead.svelte';
 	import DateRangeFilter from './DateRangeFilter.svelte';
 	import ShareMenu from './ShareMenu.svelte';
 	import { composeShareImage } from './shareImage';
+	import { createBreadcrumbJsonLd, localeFor } from '$lib/seo';
 	import {
 		area,
 		boxplot,
@@ -722,21 +724,30 @@
 			? es
 				? `${chartTitles[sharedKey]} — ${rangeLabelOf(pageFrom, pageTo)}. Panel estadístico del registro público de incidentes cibernéticos de Venezuela.`
 				: `${chartTitles[sharedKey]} — ${rangeLabelOf(pageFrom, pageTo)}. Statistics from Venezuela's public cyber-incident registry.`
-			: 'Panel estadístico de incidentes, verificación, evidencia e impacto del registro RegistroCiberVE.'
+			: es
+				? 'Panel estadístico de incidentes, verificación, evidencia e impacto del registro RegistroCiberVE.'
+				: 'Statistics dashboard for incidents, verification, evidence, and impact in the RegistroCiberVE registry.'
+	);
+	const statsSocialPath = $derived(
+		sharedKey ? `${page.url.pathname}${page.url.search}` : '/statistics'
+	);
+	const statsStructuredData = $derived(
+		createBreadcrumbJsonLd(page.url.origin, [
+			{ name: 'RegistroCiberVE', path: '/' },
+			{ name: t.title, path: '/statistics' }
+		])
 	);
 
 </script>
 
-<svelte:head>
-	<title>{headTitle}</title>
-	<meta name="description" content={headDescription} />
-	<meta property="og:title" content={headTitle} />
-	<meta property="og:description" content={headDescription} />
-	<meta property="og:type" content="website" />
-	<meta property="og:url" content={page.url.href} />
-	<meta property="og:site_name" content="RegistroCiberVE" />
-	<meta name="twitter:card" content="summary" />
-</svelte:head>
+<SeoHead
+	title={headTitle}
+	description={headDescription}
+	canonicalPath="/statistics"
+	socialPath={statsSocialPath}
+	locale={localeFor(lang)}
+	structuredData={statsStructuredData}
+/>
 
 <!-- A movement marker: wine ordinal · uppercase name · hairline out to the edge. -->
 {#snippet marker(ordinal: string, label: string)}

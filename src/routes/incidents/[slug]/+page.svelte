@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { getContext } from 'svelte';
 	import {
 		Activity,
@@ -13,6 +14,7 @@
 	} from '@lucide/svelte';
 
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
+	import SeoHead from '$lib/components/SeoHead.svelte';
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import * as Tooltip from '$lib/components/ui/tooltip';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
@@ -24,6 +26,13 @@
 		sectorLabel,
 		typeLabel
 	} from '$lib/i18n';
+	import {
+		buildSeoTitle,
+		compactText,
+		createBreadcrumbJsonLd,
+		localeFor,
+		type JsonLd
+	} from '$lib/seo';
 
 	type RecordData = {
 		record: {
@@ -156,15 +165,52 @@
 			record.impact.leaked_record_count != null ||
 			record.impact.affected_people_count != null
 	);
+	const sourceCount = $derived(record.sources.filter((source) => source.url).length);
+	const seoTitle = $derived(buildSeoTitle(compactText(record.incident.title, 'Incident record', 78)));
+	const seoDescription = $derived(
+		compactText(
+			record.incident.short_description,
+			`${record.incident.title ?? 'Incident record'} affecting ${record.victim.name ?? 'a Venezuelan target'}${record.attacker.name ? ` and linked to ${record.attacker.name}` : ''}. Includes timeline, impact, and ${sourceCount} evidence ${sourceCount === 1 ? 'source' : 'sources'}.`
+		)
+	);
+	const canonicalPath = $derived(
+		`/incidents/${encodeURIComponent(record.incident.slug ?? record.incident.source_key)}`
+	);
+	const incidentStructuredData = $derived.by<JsonLd[]>(() => {
+		const about: JsonLd[] = [
+			{ '@type': 'Thing', name: typeLabel(record.incident.incident_type, lang) }
+		];
+		if (record.victim.name) about.push({ '@type': 'Organization', name: record.victim.name });
+		if (record.attacker.name) about.push({ '@type': 'Thing', name: record.attacker.name });
+
+		return [
+			createBreadcrumbJsonLd(page.url.origin, [
+				{ name: 'RegistroCiberVE', path: '/' },
+				{ name: t.directory.metaTitle, path: '/incidents' },
+				{ name: record.incident.title ?? 'Incident record', path: canonicalPath }
+			]),
+			{
+				'@type': 'Article',
+				headline: record.incident.title ?? 'Incident record',
+				description: seoDescription,
+				url: `${page.url.origin}${canonicalPath}`,
+				datePublished: incidentDate ?? undefined,
+				publisher: { '@id': `${page.url.origin}/#organization` },
+				about,
+				citation: record.sources.map((source) => source.url).filter(Boolean)
+			}
+		];
+	});
 </script>
 
-<svelte:head>
-	<title>{record.incident.title ?? 'Incident'} | RegistroCiberVE</title>
-	<meta
-		name="description"
-		content={record.incident.short_description ?? 'RegistroCiberVE incident record'}
-	/>
-</svelte:head>
+<SeoHead
+	title={seoTitle}
+	description={seoDescription}
+	canonicalPath={canonicalPath}
+	type="article"
+	locale={localeFor(lang)}
+	structuredData={incidentStructuredData}
+/>
 
 <main class="bg-background text-foreground">
 	<div class="mx-auto max-w-6xl px-6 py-10">

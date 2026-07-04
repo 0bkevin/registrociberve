@@ -42,8 +42,8 @@ export const load: PageServerLoad = async () => {
 				count(DISTINCT v.sector)::int AS sector_count,
 				min(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text AS first_incident_date,
 				max(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text AS last_incident_date,
-				COALESCE(sectors.items, ARRAY[]::text[]) AS top_sectors,
-				COALESCE(types.items, ARRAY[]::text[]) AS top_attack_types,
+				COALESCE(sectors.items::text[], ARRAY[]::text[]) AS top_sectors,
+				COALESCE(types.items::text[], ARRAY[]::text[]) AS top_attack_types,
 				latest.source_key AS latest_incident_slug,
 				latest.source_key AS latest_incident_source_key,
 				latest.title AS latest_incident_title

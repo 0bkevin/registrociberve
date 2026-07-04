@@ -3,7 +3,6 @@
 	import { onMount, setContext, untrack } from 'svelte';
 	import { page } from '$app/state';
 
-	import favicon from '$lib/assets/favicon.svg';
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import CommandSearch from '$lib/components/CommandSearch.svelte';
@@ -55,7 +54,11 @@
 	});
 </script>
 
-<svelte:head><link rel="icon" href={favicon} /></svelte:head>
+<svelte:head>
+	<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+	<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+	<meta name="application-name" content="RegistroCiberVE" />
+</svelte:head>
 
 {#if bareShell}
 	{@render children()}
