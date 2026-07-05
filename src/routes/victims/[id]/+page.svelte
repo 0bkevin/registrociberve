@@ -9,6 +9,7 @@
 	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
+	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, formatDate, orgTypeLabel, sectorLabel, typeLabel } from '$lib/i18n';
 	import {
@@ -160,7 +161,7 @@
 		)
 	);
 	const canonicalPath = $derived(`/victims/${encodeURIComponent(victim.id)}`);
-	const shareUrl = $derived(`${page.url.origin}${canonicalPath}`);
+	const shareUrl = $derived(localizedUrl(canonicalPath, page.url.origin, lang));
 	const shareTitle = $derived(victim.name ?? t.recent.unknownTarget);
 	const shareLabels = $derived({
 		incidents: t.incident.statIncidents,
@@ -225,6 +226,12 @@
 				? `Actividad registrada: ${activeRange}. Abre la ficha para ver contexto y casos vinculados.`
 				: `Recorded activity: ${activeRange}. Open the record for context and linked cases.`
 	}));
+	const socialImagePath = $derived(buildRecordSocialImagePath(shareImage));
+	const socialImageAlt = $derived(
+		lang === 'es'
+			? `Imagen social del objetivo: ${shareTitle}`
+			: `Social image for target: ${shareTitle}`
+	);
 	const victimStructuredData = $derived.by<JsonLd[]>(() => {
 		const items: JsonLd[] = [
 			createBreadcrumbJsonLd(page.url.origin, [
@@ -255,6 +262,8 @@
 	description={seoDescription}
 	canonicalPath={canonicalPath}
 	type="profile"
+	image={socialImagePath}
+	imageAlt={socialImageAlt}
 	locale={localeFor(lang)}
 	structuredData={victimStructuredData}
 />

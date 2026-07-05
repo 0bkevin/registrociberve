@@ -7,6 +7,7 @@
 	import { cn } from '$lib/utils';
 	import type { Lang } from '$lib/ui';
 	import type { RecordShareImageInput, ShareImageTokens } from '$lib/share/recordShareImage';
+	import { buildRecordShareText, cleanShareText, compactShareText } from '$lib/share/recordShareContent';
 
 	type ShareImageSpec = Omit<RecordShareImageInput, 'url' | 'tokens'>;
 	type ShareTarget = {
@@ -34,11 +35,13 @@
 		es: {
 			trigger: 'Compartir',
 			copyLink: 'Copiar enlace',
+			copyText: 'Copiar texto',
 			image: 'Imagen',
 			copyImage: 'Copiar imagen',
 			downloadImage: 'Descargar imagen',
 			social: 'Redes',
 			copied: 'Copiado',
+			downloaded: 'Descargado',
 			ready: 'Listo',
 			failed: 'No se pudo compartir',
 			on: (name: string) => `Compartir en ${name}`,
@@ -47,11 +50,13 @@
 		en: {
 			trigger: 'Share',
 			copyLink: 'Copy link',
+			copyText: 'Copy text',
 			image: 'Image',
 			copyImage: 'Copy image',
 			downloadImage: 'Download image',
 			social: 'Social',
 			copied: 'Copied',
+			downloaded: 'Downloaded',
 			ready: 'Ready',
 			failed: 'Unable to share',
 			on: (name: string) => `Share on ${name}`,
@@ -60,20 +65,16 @@
 	} as const;
 
 	const c = $derived(labels[lang]);
-	const shareText = $derived(cleanText(text) || cleanText(title));
+	const shareText = $derived.by(() => buildRecordShareText(title, text, image));
 	const fileName = $derived(`${slugify(title || 'registrociberve-record')}.png`);
 	const socialTargets = $derived.by<ShareTarget[]>(() => buildShareTargets(c, title, shareText, url));
 
-	let status = $state<'idle' | 'busy' | 'done' | 'error'>('idle');
+	let status = $state<'idle' | 'busy' | 'done' | 'downloaded' | 'error'>('idle');
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
 	const itemClass =
 		'flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[13px] outline-none transition-colors data-highlighted:bg-accent data-highlighted:text-accent-foreground';
 	const sectionClass = 'px-2.5 pt-2 pb-1 text-[10px] font-bold tracking-widest text-muted-foreground uppercase';
-
-	function cleanText(value: string | null | undefined) {
-		return (value ?? '').replace(/\s+/g, ' ').trim();
-	}
 
 	function slugify(value: string) {
 		const slug = value
@@ -105,12 +106,11 @@
 		};
 	}
 
-	async function run(action: () => Promise<void> | void) {
+	async function run(action: () => Promise<'done' | 'downloaded' | void> | 'done' | 'downloaded' | void) {
 		if (status === 'busy') return;
 		status = 'busy';
 		try {
-			await action();
-			status = 'done';
+			status = (await action()) ?? 'done';
 			clearTimeout(timer);
 			timer = setTimeout(() => (status = 'idle'), 1800);
 		} catch (error) {
@@ -127,8 +127,12 @@
 
 	async function writeText(value: string) {
 		if (navigator.clipboard?.writeText) {
-			await navigator.clipboard.writeText(value);
-			return;
+			try {
+				await navigator.clipboard.writeText(value);
+				return;
+			} catch {
+				// Some browsers expose the async clipboard API but deny it at runtime.
+			}
 		}
 
 		const area = document.createElement('textarea');
@@ -138,8 +142,9 @@
 		area.style.opacity = '0';
 		document.body.append(area);
 		area.select();
-		document.execCommand('copy');
+		const copied = document.execCommand('copy');
 		area.remove();
+		if (!copied) throw new Error('Text copy was blocked by the browser');
 	}
 
 	function imageInput(): RecordShareImageInput {
@@ -189,11 +194,15 @@
 		await writeText(url);
 	}
 
-	async function copyImage() {
+	async function copyShareText() {
+		await writeText(shareBody(shareText, url));
+	}
+
+	async function copyImage(): Promise<'downloaded' | void> {
 		const ClipboardItemCtor = globalThis.ClipboardItem;
 		if (!ClipboardItemCtor || !canWritePngToClipboard(ClipboardItemCtor)) {
 			downloadBlob(asPngBlob(await createImageBlob()));
-			return;
+			return 'downloaded';
 		}
 
 		let generatedBlob: Blob | null = null;
@@ -206,11 +215,35 @@
 			await navigator.clipboard.write([new ClipboardItemCtor({ 'image/png': pngBlob })]);
 		} catch {
 			downloadBlob(generatedBlob ?? (await pngBlob));
+			return 'downloaded';
 		}
 	}
 
-	async function downloadImage() {
+	async function downloadImage(): Promise<'downloaded'> {
 		downloadBlob(await createImageBlob());
+		return 'downloaded';
+	}
+
+	function shareBody(plainText: string, shareUrl: string) {
+		return [plainText.trim(), cleanShareText(shareUrl)].filter(Boolean).join('\n\n');
+	}
+
+	function compactPlatformText(value: string, maxLength: number) {
+		const lines = value.split('\n').map(cleanShareText).filter(Boolean);
+		const kept: string[] = [];
+
+		for (const line of lines) {
+			const candidate = [...kept, line].join('\n');
+			if (candidate.length > maxLength) {
+				const firstFact = line.split(' · ')[0];
+				const fallback = [...kept, firstFact].join('\n');
+				if (firstFact !== line && fallback.length <= maxLength) kept.push(firstFact);
+				break;
+			}
+			kept.push(line);
+		}
+
+		return kept.length > 0 ? kept.join('\n') : compactShareText(lines[0] ?? value, maxLength);
 	}
 
 	function openShareTarget(target: ShareTarget) {
@@ -230,43 +263,45 @@
 	): ShareTarget[] {
 		const encodedUrl = encodeURIComponent(shareUrl);
 		const encodedTitle = encodeURIComponent(shareTitle);
-		const encodedText = encodeURIComponent(`${plainText} ${shareUrl}`.trim());
+		const encodedText = encodeURIComponent(plainText);
+		const encodedCompactText = encodeURIComponent(compactPlatformText(plainText, 210));
+		const encodedBody = encodeURIComponent(shareBody(plainText, shareUrl));
 
 		return [
 			{
 				id: 'x',
 				label: copy.on('X'),
 				platform: 'x',
-				href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`
+				href: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedCompactText}`
 			},
 			{
 				id: 'facebook',
 				label: copy.on('Facebook'),
 				platform: 'facebook',
-				href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`
+				href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&quote=${encodedText}`
 			},
 			{
 				id: 'linkedin',
 				label: copy.on('LinkedIn'),
 				platform: 'linkedin',
-				href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`
+				href: `https://www.linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedTitle}&summary=${encodedText}`
 			},
 			{
 				id: 'whatsapp',
 				label: copy.on('WhatsApp'),
 				platform: 'whatsapp',
-				href: `https://wa.me/?text=${encodedText}`
+				href: `https://wa.me/?text=${encodedBody}`
 			},
 			{
 				id: 'telegram',
 				label: copy.on('Telegram'),
 				platform: 'telegram',
-				href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`
+				href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`
 			},
 			{
 				id: 'email',
 				label: copy.email,
-				href: `mailto:?subject=${encodedTitle}&body=${encodedText}`,
+				href: `mailto:?subject=${encodedTitle}&body=${encodedBody}`,
 				sameWindow: true
 			}
 		];
@@ -286,8 +321,10 @@
 		{:else}
 			<Share2 class="size-3.5" />
 		{/if}
-		<span>{status === 'done' ? c.ready : status === 'error' ? c.failed : c.trigger}</span>
-		<span class="sr-only" aria-live="polite">{status === 'error' ? c.failed : status === 'done' ? c.copied : ''}</span>
+		<span>{status === 'downloaded' ? c.downloaded : status === 'done' ? c.ready : status === 'error' ? c.failed : c.trigger}</span>
+		<span class="sr-only" aria-live="polite">
+			{status === 'error' ? c.failed : status === 'downloaded' ? c.downloaded : status === 'done' ? c.copied : ''}
+		</span>
 	</DropdownMenu.Trigger>
 
 	<DropdownMenu.Portal>
@@ -299,6 +336,10 @@
 			<DropdownMenu.Item class={itemClass} onSelect={() => run(copyLink)}>
 				<Link class="size-3.5" />
 				{c.copyLink}
+			</DropdownMenu.Item>
+			<DropdownMenu.Item class={itemClass} onSelect={() => run(copyShareText)}>
+				<Copy class="size-3.5" />
+				{c.copyText}
 			</DropdownMenu.Item>
 
 			<div class="my-1 h-px bg-border" role="separator"></div>

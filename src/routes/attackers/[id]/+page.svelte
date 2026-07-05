@@ -8,6 +8,7 @@
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
 	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
+	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { actorTypeLabel, copy, formatDate, technicalDescriptorLabel, typeLabel } from '$lib/i18n';
 	import {
@@ -141,7 +142,7 @@
 		)
 	);
 	const canonicalPath = $derived(`/attackers/${encodeURIComponent(attacker.id)}`);
-	const shareUrl = $derived(`${page.url.origin}${canonicalPath}`);
+	const shareUrl = $derived(localizedUrl(canonicalPath, page.url.origin, lang));
 	const shareTitle = $derived(attacker.name ?? t.recent.unknownActor);
 	const shareLabels = $derived({
 		incidents: t.incident.statIncidents,
@@ -220,6 +221,12 @@
 				? `Perfil compilado desde ${fmtNum(summary.incident_count)} incidentes documentados y fuentes publicas.`
 				: `Profile compiled from ${fmtNum(summary.incident_count)} documented incidents and public sources.`
 	}));
+	const socialImagePath = $derived(buildRecordSocialImagePath(shareImage));
+	const socialImageAlt = $derived(
+		lang === 'es'
+			? `Imagen social del actor de amenaza: ${shareTitle}`
+			: `Social image for threat actor: ${shareTitle}`
+	);
 	const attackerStructuredData = $derived.by<JsonLd[]>(() => [
 		createBreadcrumbJsonLd(page.url.origin, [
 			{ name: 'RegistroCiberVE', path: '/' },
@@ -243,6 +250,8 @@
 	description={seoDescription}
 	canonicalPath={canonicalPath}
 	type="profile"
+	image={socialImagePath}
+	imageAlt={socialImageAlt}
 	locale={localeFor(lang)}
 	structuredData={attackerStructuredData}
 />
