@@ -15,6 +15,8 @@
 		compactText,
 		createBreadcrumbJsonLd,
 		localeFor,
+		localizedUrl,
+		schemaLanguageFor,
 		type JsonLd
 	} from '$lib/seo';
 
@@ -182,9 +184,12 @@
 		]),
 		{
 			'@type': 'Thing',
+			'@id': `${localizedUrl(canonicalPath, page.url.origin, lang)}#entity`,
 			name: attacker.name ?? t.recent.unknownActor,
 			alternateName: attacker.aliases,
-			description: seoDescription
+			description: seoDescription,
+			url: localizedUrl(canonicalPath, page.url.origin, lang),
+			inLanguage: schemaLanguageFor(lang)
 		}
 	]);
 </script>

@@ -1,11 +1,12 @@
 <script lang="ts">
+	import { page as pageState } from '$app/state';
 	import { getContext } from 'svelte';
 	import { Check, ChevronDown, ChevronLeft, ChevronRight, Search } from '@lucide/svelte';
 
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { actorTypeLabel, copy, formatDate, technicalDescriptorLabel } from '$lib/i18n';
-	import { buildSeoTitle, localeFor } from '$lib/seo';
+	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor } from '$lib/seo';
 
 	type Attacker = {
 		id: string;
@@ -39,6 +40,20 @@
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmt = $derived((n: number) => nf.format(n));
 	const seoTitle = $derived(buildSeoTitle(e.actorsMetaTitle));
+	const attackersStructuredData = $derived([
+		createBreadcrumbJsonLd(pageState.url.origin, [
+			{ name: 'RegistroCiberVE', path: '/' },
+			{ name: t.nav.actors, path: '/attackers' }
+		]),
+		createItemListJsonLd(
+			pageState.url.origin,
+			data.attackers.slice(0, 30).map((attacker) => ({
+				name: attacker.name ?? t.recent.unknownActor,
+				path: `/attackers/${encodeURIComponent(attacker.id)}`,
+				description: attacker.summary ?? actorTypeLabel(attacker.actor_type, lang)
+			}))
+		)
+	]);
 
 	type Sort = 'incidents_desc' | 'latest_desc' | 'name_asc';
 
@@ -229,6 +244,7 @@
 	description={e.actorsMetaDescription}
 	canonicalPath="/attackers"
 	locale={localeFor(lang)}
+	structuredData={attackersStructuredData}
 />
 
 <svelte:window

@@ -30,6 +30,7 @@
 	import {
 		buildSeoTitle,
 		createOrganizationJsonLd,
+		createRegistryDatasetJsonLd,
 		createWebsiteJsonLd,
 		localeFor
 	} from '$lib/seo';
@@ -113,7 +114,8 @@
 	);
 	const homeStructuredData = $derived([
 		createOrganizationJsonLd(page.url.origin),
-		createWebsiteJsonLd(page.url.origin, seoDescription)
+		createWebsiteJsonLd(page.url.origin, seoDescription, lang),
+		createRegistryDatasetJsonLd(page.url.origin, seoDescription, lang)
 	]);
 </script>
 

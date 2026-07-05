@@ -33,6 +33,8 @@
 		compactText,
 		createBreadcrumbJsonLd,
 		localeFor,
+		localizedUrl,
+		schemaLanguageFor,
 		type JsonLd
 	} from '$lib/seo';
 
@@ -261,9 +263,11 @@
 			]),
 			{
 				'@type': 'Article',
+				mainEntityOfPage: { '@id': `${localizedUrl(canonicalPath, page.url.origin, lang)}#webpage` },
 				headline: record.incident.title ?? 'Incident record',
 				description: seoDescription,
-				url: `${page.url.origin}${canonicalPath}`,
+				url: localizedUrl(canonicalPath, page.url.origin, lang),
+				inLanguage: schemaLanguageFor(lang),
 				datePublished: incidentDate ?? undefined,
 				publisher: { '@id': `${page.url.origin}/#organization` },
 				about,

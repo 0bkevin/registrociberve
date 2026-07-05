@@ -6,10 +6,14 @@ export const DEFAULT_SOCIAL_IMAGE_ALT =
 	'RegistroCiberVE, registro publico de incidentes de ciberseguridad en Venezuela';
 export const DEFAULT_SOCIAL_IMAGE_WIDTH = 1200;
 export const DEFAULT_SOCIAL_IMAGE_HEIGHT = 630;
+export const DEFAULT_LOGO_IMAGE = '/brand/apple-touch-icon.png';
+export const DEFAULT_LOGO_IMAGE_WIDTH = 180;
+export const DEFAULT_LOGO_IMAGE_HEIGHT = 180;
 export const DEFAULT_ROBOTS =
 	'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
 export type JsonLd = Record<string, unknown>;
+export type SeoLang = 'es' | 'en';
 
 export function buildSeoTitle(title: string) {
 	return title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
@@ -31,8 +35,24 @@ export function toAbsoluteUrl(value: string, origin: string) {
 	return `${origin}${path}`;
 }
 
+export function localizedPath(path: string, lang: SeoLang) {
+	const [pathname, search = ''] = path.split('?');
+	const params = new URLSearchParams(search);
+	params.set('lang', lang);
+	const query = params.toString();
+	return query ? `${pathname}?${query}` : pathname;
+}
+
+export function localizedUrl(path: string, origin: string, lang: SeoLang) {
+	return toAbsoluteUrl(localizedPath(path, lang), origin);
+}
+
 export function localeFor(lang: string | null | undefined) {
 	return lang === 'en' ? 'en_US' : 'es_VE';
+}
+
+export function schemaLanguageFor(lang: string | null | undefined) {
+	return lang === 'en' ? 'en-US' : 'es-VE';
 }
 
 export function createOrganizationJsonLd(origin: string): JsonLd {
@@ -41,23 +61,58 @@ export function createOrganizationJsonLd(origin: string): JsonLd {
 		'@id': `${origin}/#organization`,
 		name: SITE_NAME,
 		url: origin,
+		description: SITE_DESCRIPTION,
 		logo: {
 			'@type': 'ImageObject',
-			url: toAbsoluteUrl('/brand/registrociberve-logo.png', origin),
-			width: 1254,
-			height: 1254
+			url: toAbsoluteUrl(DEFAULT_LOGO_IMAGE, origin),
+			width: DEFAULT_LOGO_IMAGE_WIDTH,
+			height: DEFAULT_LOGO_IMAGE_HEIGHT
 		}
 	};
 }
 
-export function createWebsiteJsonLd(origin: string, description = SITE_DESCRIPTION): JsonLd {
+export function createWebsiteJsonLd(origin: string, description = SITE_DESCRIPTION, lang = 'es'): JsonLd {
 	return {
 		'@type': 'WebSite',
 		'@id': `${origin}/#website`,
 		name: SITE_NAME,
 		url: origin,
 		description,
+		inLanguage: schemaLanguageFor(lang),
 		publisher: { '@id': `${origin}/#organization` }
+	};
+}
+
+export function createRegistryDatasetJsonLd(
+	origin: string,
+	description = SITE_DESCRIPTION,
+	lang = 'es'
+): JsonLd {
+	return {
+		'@type': 'Dataset',
+		'@id': `${origin}/#dataset`,
+		name: SITE_NAME,
+		description,
+		url: origin,
+		inLanguage: schemaLanguageFor(lang),
+		creator: { '@id': `${origin}/#organization` },
+		publisher: { '@id': `${origin}/#organization` },
+		spatialCoverage: {
+			'@type': 'Place',
+			name: 'Venezuela'
+		},
+		about: [
+			{ '@type': 'Thing', name: 'Cybersecurity incidents' },
+			{ '@type': 'Thing', name: 'Threat actors' },
+			{ '@type': 'Thing', name: 'Cybersecurity evidence' }
+		],
+		keywords: [
+			'ciberseguridad',
+			'Venezuela',
+			'incidentes de ciberseguridad',
+			'cybersecurity incidents',
+			'threat actors'
+		]
 	};
 }
 
@@ -72,6 +127,23 @@ export function createBreadcrumbJsonLd(
 			position: index + 1,
 			name: item.name,
 			item: toAbsoluteUrl(item.path, origin)
+		}))
+	};
+}
+
+export function createItemListJsonLd(
+	origin: string,
+	items: { name: string; path: string; description?: string | null }[]
+): JsonLd {
+	return {
+		'@type': 'ItemList',
+		numberOfItems: items.length,
+		itemListElement: items.map((item, index) => ({
+			'@type': 'ListItem',
+			position: index + 1,
+			url: toAbsoluteUrl(item.path, origin),
+			name: item.name,
+			description: item.description || undefined
 		}))
 	};
 }

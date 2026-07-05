@@ -1,4 +1,5 @@
 import { DATABASE_URL } from '$env/static/private';
+import { localizedPath, type SeoLang } from '$lib/seo';
 import type { RequestHandler } from './$types';
 import postgres from 'postgres';
 
@@ -15,7 +16,6 @@ const staticEntries: SitemapEntry[] = [
 	{ path: '/statistics', priority: '0.8', changefreq: 'daily' },
 	{ path: '/victims', priority: '0.8', changefreq: 'weekly' },
 	{ path: '/attackers', priority: '0.8', changefreq: 'weekly' },
-	{ path: '/campaigns', priority: '0.7', changefreq: 'weekly' },
 	{ path: '/about', priority: '0.6', changefreq: 'monthly' }
 ];
 
@@ -32,6 +32,12 @@ function toIsoDate(value: string | null | undefined) {
 	if (!value) return null;
 	const date = new Date(value);
 	return Number.isNaN(date.valueOf()) ? null : date.toISOString();
+}
+
+function renderAlternateLinks(origin: string, path: string) {
+	return `\t\t<xhtml:link rel="alternate" hreflang="es-VE" href="${escapeXml(`${origin}${localizedPath(path, 'es')}`)}" />
+\t\t<xhtml:link rel="alternate" hreflang="en" href="${escapeXml(`${origin}${localizedPath(path, 'en')}`)}" />
+\t\t<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(`${origin}${path}`)}" />`;
 }
 
 async function loadDynamicEntries(): Promise<SitemapEntry[]> {
@@ -90,19 +96,22 @@ export const GET: RequestHandler = async ({ url }) => {
 	const origin = url.origin;
 	const entries = [...staticEntries, ...(await loadDynamicEntries())];
 	const seen = new Set<string>();
+	const langs: SeoLang[] = ['es', 'en'];
 
 	const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entries
 	.filter((entry) => {
 		if (seen.has(entry.path)) return false;
 		seen.add(entry.path);
 		return true;
 	})
+	.flatMap((entry) => langs.map((lang) => ({ ...entry, locPath: localizedPath(entry.path, lang) })))
 	.map((entry) => {
 		const lastmod = toIsoDate(entry.lastmod);
 		return `\t<url>
-\t\t<loc>${escapeXml(`${origin}${entry.path}`)}</loc>
+\t\t<loc>${escapeXml(`${origin}${entry.locPath}`)}</loc>
+${renderAlternateLinks(origin, entry.path)}
 ${lastmod ? `\t\t<lastmod>${lastmod}</lastmod>\n` : ''}${entry.changefreq ? `\t\t<changefreq>${entry.changefreq}</changefreq>\n` : ''}${entry.priority ? `\t\t<priority>${entry.priority}</priority>\n` : ''}\t</url>`;
 	})
 	.join('\n')}

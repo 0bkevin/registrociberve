@@ -16,6 +16,8 @@
 		compactText,
 		createBreadcrumbJsonLd,
 		localeFor,
+		localizedUrl,
+		schemaLanguageFor,
 		type JsonLd
 	} from '$lib/seo';
 
@@ -202,10 +204,12 @@
 		if (victim.name) {
 			items.push({
 				'@type': 'Organization',
+				'@id': `${localizedUrl(canonicalPath, page.url.origin, lang)}#entity`,
 				name: victim.name,
 				url: victim.website_url ?? undefined,
 				sameAs: victim.social_links.map((link) => link.url).filter(Boolean),
-				identifier: victim.domain ?? undefined
+				identifier: victim.domain ?? undefined,
+				inLanguage: schemaLanguageFor(lang)
 			});
 		}
 

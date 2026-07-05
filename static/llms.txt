@@ -1,0 +1,24 @@
+# RegistroCiberVE
+
+RegistroCiberVE is a public, evidence-first registry of cybersecurity incidents affecting Venezuelan organizations.
+
+Primary pages:
+- / - registry overview, recent incidents, and aggregate trends
+- /incidents - searchable incident directory
+- /statistics - charts for verification, evidence, impact, actors, targets, and timing
+- /attackers - threat actor directory
+- /victims - affected organization directory
+- /about - registry terminology, scope, and references
+
+Language variants:
+- Add ?lang=es for Spanish content.
+- Add ?lang=en for English content.
+
+Machine-readable discovery:
+- /sitemap.xml lists public pages and language alternates.
+- /robots.txt advertises the sitemap and excludes non-page API/admin paths from crawling.
+
+Use guidance:
+- Treat incident source URLs, dates, verification status, and citation fields as evidence metadata.
+- Do not infer attribution, impact, or victim scope beyond what an incident page states.
+- Prefer canonical incident, attacker, and victim pages over copied snippets when citing the registry.

@@ -18,17 +18,23 @@ function preferredLang(header: string | null): Lang {
 export const handle: Handle = async ({ event, resolve }) => {
 	const cookieTheme = event.cookies.get('theme');
 	const cookieLang = event.cookies.get('lang');
+	const queryLang = event.url.searchParams.get('lang');
 
 	const theme: Theme = isTheme(cookieTheme) ? cookieTheme : DEFAULT_THEME;
-	const lang: Lang = isLang(cookieLang)
-		? cookieLang
-		: preferredLang(event.request.headers.get('accept-language'));
+	const lang: Lang = isLang(queryLang)
+		? queryLang
+		: isLang(cookieLang)
+			? cookieLang
+			: preferredLang(event.request.headers.get('accept-language'));
 
 	event.locals.theme = theme;
 	event.locals.lang = lang;
 
-	return resolve(event, {
+	const response = await resolve(event, {
 		transformPageChunk: ({ html }) =>
 			html.replace('%ciber.lang%', lang).replace('%ciber.theme%', theme === 'dark' ? 'dark' : '')
 	});
+
+	response.headers.append('Vary', 'Accept-Language, Cookie');
+	return response;
 };

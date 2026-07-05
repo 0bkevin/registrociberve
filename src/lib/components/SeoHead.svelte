@@ -9,6 +9,9 @@
 		DEFAULT_SOCIAL_IMAGE_WIDTH,
 		SITE_NAME,
 		type JsonLd,
+		type SeoLang,
+		localizedUrl,
+		schemaLanguageFor,
 		toAbsoluteUrl
 	} from '$lib/seo';
 
@@ -23,6 +26,7 @@
 		imageWidth?: number;
 		imageHeight?: number;
 		locale?: string;
+		lang?: SeoLang;
 		robots?: string;
 		structuredData?: JsonLd | JsonLd[];
 	};
@@ -38,14 +42,22 @@
 		imageWidth = DEFAULT_SOCIAL_IMAGE_WIDTH,
 		imageHeight = DEFAULT_SOCIAL_IMAGE_HEIGHT,
 		locale = 'es_VE',
+		lang,
 		robots = DEFAULT_ROBOTS,
 		structuredData = []
 	}: Props = $props();
 
 	const origin = $derived(page.url.origin);
-	const canonicalHref = $derived(toAbsoluteUrl(canonicalPath ?? page.url.pathname, origin));
-	const socialHref = $derived(toAbsoluteUrl(socialPath ?? canonicalPath ?? page.url.pathname, origin));
+	const contentLang = $derived(lang ?? (locale === 'en_US' ? 'en' : 'es'));
+	const canonicalBasePath = $derived(canonicalPath ?? page.url.pathname);
+	const socialBasePath = $derived(socialPath ?? canonicalBasePath);
+	const canonicalHref = $derived(localizedUrl(canonicalBasePath, origin, contentLang));
+	const socialHref = $derived(localizedUrl(socialBasePath, origin, contentLang));
+	const alternateEsHref = $derived(localizedUrl(canonicalBasePath, origin, 'es'));
+	const alternateEnHref = $derived(localizedUrl(canonicalBasePath, origin, 'en'));
+	const alternateDefaultHref = $derived(toAbsoluteUrl(canonicalBasePath, origin));
 	const imageHref = $derived(toAbsoluteUrl(image, origin));
+	const schemaLanguage = $derived(schemaLanguageFor(contentLang));
 	const structuredItems = $derived(Array.isArray(structuredData) ? structuredData : [structuredData]);
 	const jsonLd = $derived(
 		JSON.stringify({
@@ -58,6 +70,14 @@
 					description,
 					url: canonicalHref,
 					image: imageHref,
+					inLanguage: schemaLanguage,
+					isAccessibleForFree: true,
+					primaryImageOfPage: {
+						'@type': 'ImageObject',
+						url: imageHref,
+						width: imageWidth,
+						height: imageHeight
+					},
 					isPartOf: {
 						'@type': 'WebSite',
 						'@id': `${origin}/#website`,
@@ -84,6 +104,9 @@
 	<meta name="description" content={description} />
 	<meta name="robots" content={robots} />
 	<link rel="canonical" href={canonicalHref} />
+	<link rel="alternate" hreflang="es-VE" href={alternateEsHref} />
+	<link rel="alternate" hreflang="en" href={alternateEnHref} />
+	<link rel="alternate" hreflang="x-default" href={alternateDefaultHref} />
 
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
@@ -91,6 +114,7 @@
 	<meta property="og:url" content={socialHref} />
 	<meta property="og:site_name" content={SITE_NAME} />
 	<meta property="og:locale" content={locale} />
+	<meta property="og:locale:alternate" content={locale === 'en_US' ? 'es_VE' : 'en_US'} />
 	<meta property="og:image" content={imageHref} />
 	<meta property="og:image:secure_url" content={imageHref} />
 	<meta property="og:image:type" content="image/png" />
@@ -101,6 +125,7 @@
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />
+	<meta name="twitter:url" content={socialHref} />
 	<meta name="twitter:image" content={imageHref} />
 	<meta name="twitter:image:alt" content={imageAlt} />
 

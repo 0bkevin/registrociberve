@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page as pageState } from '$app/state';
 	import { getContext, tick, untrack } from 'svelte';
 	import {
 		ArrowUpDown,
@@ -15,7 +16,7 @@
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, formatDate, orgTypeLabel, sectorLabel, typeLabel } from '$lib/i18n';
-	import { buildSeoTitle, localeFor } from '$lib/seo';
+	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor } from '$lib/seo';
 
 	type Incident = {
 		id: string;
@@ -73,6 +74,20 @@
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmt = $derived((n: number) => nf.format(n));
 	const seoTitle = $derived(buildSeoTitle(td.metaTitle));
+	const incidentsStructuredData = $derived([
+		createBreadcrumbJsonLd(pageState.url.origin, [
+			{ name: 'RegistroCiberVE', path: '/' },
+			{ name: td.title, path: '/incidents' }
+		]),
+		createItemListJsonLd(
+			pageState.url.origin,
+			data.incidents.slice(0, 30).map((incident) => ({
+				name: incident.title ?? 'Incident record',
+				path: `/incidents/${encodeURIComponent(incident.slug ?? incident.source_key)}`,
+				description: incident.short_description
+			}))
+		)
+	]);
 
 	// ── Filter + sort state (facets are multi-select arrays) ─────────────────
 	const parseList = (v: string) =>
@@ -405,6 +420,7 @@
 	description={td.metaDescription}
 	canonicalPath="/incidents"
 	locale={localeFor(lang)}
+	structuredData={incidentsStructuredData}
 />
 
 <svelte:window onkeydown={(e) => e.key === 'Escape' && closeAllMenus()} />

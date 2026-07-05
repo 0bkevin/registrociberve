@@ -1,11 +1,12 @@
 <script lang="ts">
+	import { page as pageState } from '$app/state';
 	import { getContext } from 'svelte';
 	import { Check, ChevronDown, ChevronLeft, ChevronRight, Search } from '@lucide/svelte';
 
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, formatDate, orgTypeLabel, sectorLabel } from '$lib/i18n';
-	import { buildSeoTitle, localeFor } from '$lib/seo';
+	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor } from '$lib/seo';
 
 	type Victim = {
 		id: string;
@@ -38,6 +39,22 @@
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmt = $derived((n: number) => nf.format(n));
 	const seoTitle = $derived(buildSeoTitle(e.victimsMetaTitle));
+	const victimsStructuredData = $derived([
+		createBreadcrumbJsonLd(pageState.url.origin, [
+			{ name: 'RegistroCiberVE', path: '/' },
+			{ name: t.nav.targets, path: '/victims' }
+		]),
+		createItemListJsonLd(
+			pageState.url.origin,
+			data.victims.slice(0, 30).map((victim) => ({
+				name: victim.name ?? t.recent.unknownTarget,
+				path: `/victims/${encodeURIComponent(victim.id)}`,
+				description: [victim.domain, victim.sector ? sectorLabel(victim.sector, lang) : null]
+					.filter(Boolean)
+					.join(' · ')
+			}))
+		)
+	]);
 
 	type Sort = 'incidents_desc' | 'latest_desc' | 'name_asc';
 
@@ -225,6 +242,7 @@
 	description={e.victimsMetaDescription}
 	canonicalPath="/victims"
 	locale={localeFor(lang)}
+	structuredData={victimsStructuredData}
 />
 
 <svelte:window

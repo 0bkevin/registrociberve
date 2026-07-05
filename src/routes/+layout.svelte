@@ -58,6 +58,11 @@
 	<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
 	<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
 	<meta name="application-name" content="RegistroCiberVE" />
+	<meta name="color-scheme" content="light dark" />
+	<meta name="format-detection" content="telephone=no" />
+	<meta name="referrer" content="strict-origin-when-cross-origin" />
+	<meta name="theme-color" content="#fdfcfc" media="(prefers-color-scheme: light)" />
+	<meta name="theme-color" content="#0c0a0b" media="(prefers-color-scheme: dark)" />
 </svelte:head>
 
 {#if bareShell}
