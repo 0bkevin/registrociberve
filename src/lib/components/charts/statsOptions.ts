@@ -19,11 +19,25 @@ export type ChartTokens = {
 	font: string;
 };
 
-export type Row = { label: string; value: number };
+export type ChartFilterMeta = {
+	range?: { from: string; to: string };
+	filters?: { param: string; values: string[] }[];
+};
+
+export type ChartDataPoint<T> = {
+	name?: string;
+	value: T;
+	filter?: ChartFilterMeta;
+};
+
+export type ThemeRiverPoint = [string, number, string];
+
+export type Row = { label: string; value: number; filter?: ChartFilterMeta };
 export type SparklineTooltip = {
 	labels?: string[];
 	metricLabel?: string;
 	fmt?: (n: number) => string;
+	filters?: ChartFilterMeta[];
 };
 
 const tooltip = (t: ChartTokens, trigger: 'item' | 'axis' = 'item') => ({
@@ -69,7 +83,8 @@ export function horizontalBar(
 		series: [
 			{
 				type: 'bar',
-				data: data.map((r) => r.value),
+				cursor: 'pointer',
+				data: data.map((r) => ({ value: r.value, filter: r.filter })),
 				barWidth: '60%',
 				// Thin marks even when the canvas is tall and rows are few (the
 				// expanded modal): never let a bar grow into a slab.
@@ -121,6 +136,7 @@ export function donut(
 		series: [
 			{
 				type: 'pie',
+				cursor: 'pointer',
 				radius: ['56%', '82%'],
 				center: ['50%', '44%'],
 				avoidLabelOverlap: true,
@@ -130,6 +146,7 @@ export function donut(
 				data: rows.map((r, i) => ({
 					name: r.label,
 					value: r.value,
+					filter: r.filter,
 					itemStyle: { color: t.ramp[i % t.ramp.length] }
 				}))
 			}
@@ -139,7 +156,7 @@ export function donut(
 
 /** Area line: the activity-over-time stream. */
 export function area(
-	points: { label: string; value: number }[],
+	points: { label: string; value: number; filter?: ChartFilterMeta }[],
 	t: ChartTokens,
 	fmt: (n: number) => string = (n) => String(n)
 ): EChartsOption {
@@ -171,7 +188,8 @@ export function area(
 		series: [
 			{
 				type: 'line',
-				data: points.map((p) => p.value),
+				cursor: 'pointer',
+				data: points.map((p) => ({ value: p.value, filter: p.filter })),
 				smooth: false,
 				symbol: 'circle',
 				symbolSize: 6,
@@ -190,7 +208,7 @@ export function area(
  * `points` are [date 'YYYY-MM-DD', value, category] triples.
  */
 export function themeRiver(
-	points: [string, number, string][],
+	points: ThemeRiverPoint[],
 	categories: string[],
 	t: ChartTokens,
 	fmt: (n: number) => string = (n) => String(n)
@@ -233,6 +251,7 @@ export function themeRiver(
 		series: [
 			{
 				type: 'themeRiver',
+				cursor: 'pointer',
 				data: points,
 				label: { show: false },
 				emphasis: { itemStyle: { shadowBlur: 0, shadowColor: 'transparent' } }
@@ -246,8 +265,15 @@ export function themeRiver(
  * their own brand-ramp colour per stage; links inherit a faint wine tint.
  */
 export function sankey(
-	nodes: { name: string; itemStyle?: { color: string } }[],
-	links: { source: string; target: string; value: number }[],
+	nodes: { name: string; displayName?: string; itemStyle?: { color: string }; filter?: ChartFilterMeta }[],
+	links: {
+		source: string;
+		target: string;
+		value: number;
+		filter?: ChartFilterMeta;
+		sourceLabel?: string;
+		targetLabel?: string;
+	}[],
 	t: ChartTokens,
 	fmt: (n: number) => string = (n) => String(n)
 ): EChartsOption {
@@ -258,8 +284,8 @@ export function sankey(
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			formatter: (p: any) =>
 				p.dataType === 'edge'
-					? `${p.data.source} → ${p.data.target}<br/><b>${fmt(p.data.value)}</b>`
-					: `${p.name}`
+					? `${p.data.sourceLabel ?? p.data.source} → ${p.data.targetLabel ?? p.data.target}<br/><b>${fmt(p.data.value)}</b>`
+					: `${p.data.displayName ?? p.name}`
 		},
 		series: [
 			{
@@ -272,9 +298,16 @@ export function sankey(
 				right: '12%',
 				nodeWidth: 10,
 				nodeGap: 10,
+				cursor: 'pointer',
 				emphasis: { focus: 'adjacency' },
 				lineStyle: { color: 'source', opacity: 0.32, curveness: 0.5 },
-				label: { color: t.foreground, fontFamily: t.font, fontSize: 11 },
+				label: {
+					color: t.foreground,
+					fontFamily: t.font,
+					fontSize: 11,
+					// eslint-disable-next-line @typescript-eslint/no-explicit-any
+					formatter: (p: any) => p.data.displayName ?? p.name
+				},
 				itemStyle: { color: t.brand, borderWidth: 0 }
 			}
 		]
@@ -288,7 +321,7 @@ export function sankey(
  */
 export function boxplot(
 	categories: string[],
-	data: number[][],
+	data: (number[] | ChartDataPoint<number[]>)[],
 	t: ChartTokens,
 	fmt: (n: number) => string = (n) => String(n)
 ): EChartsOption {
@@ -319,6 +352,7 @@ export function boxplot(
 		series: [
 			{
 				type: 'boxplot',
+				cursor: 'pointer',
 				data,
 				itemStyle: { color: t.card, borderColor: t.brand, borderWidth: 1.5 },
 				emphasis: { itemStyle: { borderColor: t.brand, borderWidth: 2 } }
@@ -363,7 +397,8 @@ export function sparkline(values: number[], t: ChartTokens, tip: SparklineToolti
 		series: [
 			{
 				type: 'line',
-				data: values,
+				cursor: 'pointer',
+				data: values.map((value, i) => ({ value, filter: tip.filters?.[i] })),
 				smooth: false,
 				symbol: 'circle',
 				symbolSize: 5,
@@ -435,6 +470,7 @@ export function heatmap(
 		series: [
 			{
 				type: 'heatmap',
+				cursor: 'pointer',
 				data: cells.map((c) => [c.x, c.y, c.value]),
 				label: { show: false },
 				itemStyle: { borderColor: t.card, borderWidth: 3, borderRadius: 4 }
