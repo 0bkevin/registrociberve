@@ -3,6 +3,8 @@
 	import { getContext } from 'svelte';
 	import { ArrowLeft, Globe } from '@lucide/svelte';
 
+	import AreaTrend from '$lib/components/charts/AreaTrend.svelte';
+	import BarList from '$lib/components/charts/BarList.svelte';
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
 	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
@@ -128,6 +130,23 @@
 	const topActorItems = $derived(
 		countByLabel(incidents, (incident) => incident.attacker_name ?? t.recent.unknownActor)
 	);
+	// Rows for the on-page activity picture, reusing the same tallies that feed the
+	// share image. The year series is continuous and starts at the target's first
+	// active year (its first recorded incident), running through the last, so the
+	// timeline begins when the target first appears; quiet years in between are zero.
+	// A single active year is not a trend, so the chart only shows with two or more.
+	const yearSeries = $derived.by(() => {
+		if (victimYearItems.length === 0) return [];
+		const counts = new Map(victimYearItems.map((item) => [Number(item.label), item.value]));
+		const years = [...counts.keys()];
+		const min = Math.min(...years);
+		const max = Math.max(...years);
+		const out: { label: string; count: number }[] = [];
+		for (let year = min; year <= max; year++) out.push({ label: String(year), count: counts.get(year) ?? 0 });
+		return out;
+	});
+	const showYearTrend = $derived(yearSeries.length >= 2);
+	const topActorRows = $derived(topActorItems.map((item) => ({ label: item.label, count: item.value })));
 	const seoTitle = $derived(buildSeoTitle(compactText(victim.name, t.recent.unknownTarget, 78)));
 	const seoDescription = $derived(
 		compactText(
@@ -236,25 +255,46 @@
 			{/if}
 		</header>
 
-		<!-- Key facts: the target's activity at a glance. -->
-		<dl class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-			<div class="rounded-xl border border-border bg-card p-5 shadow-sm">
-				<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t.incident.statIncidents}</dt>
-				<dd class="tnum mt-2 text-2xl font-bold text-foreground">{summary.incident_count}</dd>
+		<!-- Key figures: the target's recorded activity at a glance, in the registry's
+		     ledger voice (border-first, no decorative elevation). -->
+		<dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+			<div class="rounded-lg border border-border bg-card p-4">
+				<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.incident.statIncidents}</dt>
+				<dd class="figure-num mt-2 text-3xl font-semibold text-foreground">{fmtNum(summary.incident_count)}</dd>
 			</div>
-			<div class="rounded-xl border border-border bg-card p-5 shadow-sm">
-				<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t.incident.highImpact}</dt>
-				<dd class="tnum mt-2 text-2xl font-bold text-foreground">{summary.high_impact_count}</dd>
+			<div class="rounded-lg border border-border bg-card p-4">
+				<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.incident.highImpact}</dt>
+				<dd class="figure-num mt-2 text-3xl font-semibold text-foreground">{fmtNum(summary.high_impact_count)}</dd>
 			</div>
-			<div class="rounded-xl border border-border bg-card p-5 shadow-sm">
-				<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t.incident.firstSeen}</dt>
-				<dd class="tnum mt-2 text-base font-bold text-foreground">{formatDate(summary.first_incident_date, lang) ?? t.recent.undated}</dd>
+			<div class="rounded-lg border border-border bg-card p-4">
+				<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.incident.firstSeen}</dt>
+				<dd class="tnum mt-2 text-base font-semibold text-foreground">{formatDate(summary.first_incident_date, lang) ?? t.recent.undated}</dd>
 			</div>
-			<div class="rounded-xl border border-border bg-card p-5 shadow-sm">
-				<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t.incident.latestSeen}</dt>
-				<dd class="tnum mt-2 text-base font-bold text-foreground">{formatDate(summary.last_incident_date, lang) ?? t.recent.undated}</dd>
+			<div class="rounded-lg border border-border bg-card p-4">
+				<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.incident.latestSeen}</dt>
+				<dd class="tnum mt-2 text-base font-semibold text-foreground">{formatDate(summary.last_incident_date, lang) ?? t.recent.undated}</dd>
 			</div>
 		</dl>
+
+		<!-- Activity picture: a temporal area trend for incidents by year (reads
+		     left-to-right as a timeline, gap-filled) beside a ranked bar list of the
+		     actors most linked to this target. Both are pure-token marks: wine. -->
+		{#if showYearTrend || topActorRows.length > 0}
+			<div class="mt-3 grid gap-3 sm:mt-4 sm:grid-cols-2 sm:gap-4">
+				{#if showYearTrend}
+					<div class="rounded-lg border border-border bg-card p-4">
+						<h2 class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{shareLabels.yearly}</h2>
+						<AreaTrend points={yearSeries} format={fmtNum} unit={lang === 'es' ? 'incidentes' : 'incidents'} class="mt-4" />
+					</div>
+				{/if}
+				{#if topActorRows.length > 0}
+					<div class="rounded-lg border border-border bg-card p-4">
+						<h2 class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{shareLabels.actors}</h2>
+						<BarList rows={topActorRows} format={fmtNum} max={5} class="mt-3" />
+					</div>
+				{/if}
+			</div>
+		{/if}
 
 		<div class="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
 			<div class="space-y-14">
@@ -266,7 +306,7 @@
 							{#each incidents as incident (incident.id)}
 								<a
 									href={incidentHref(incident)}
-									class="group block rounded-xl border border-border bg-card p-5 shadow-sm transition outline-none hover:border-brand/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-brand"
+									class="group block rounded-xl border border-border bg-card p-5 transition-colors outline-none hover:border-brand/40 hover:bg-muted/30 focus-visible:ring-2 focus-visible:ring-brand"
 								>
 									<div class="flex flex-wrap items-start justify-between gap-3">
 										<h3 class="text-lg leading-snug font-bold text-foreground transition-colors group-hover:text-brand">

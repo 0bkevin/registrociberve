@@ -26,8 +26,10 @@
 		sankey,
 		sparkline,
 		themeRiver,
+		type ChartFilterMeta,
 		type ChartTokens,
-		type Row
+		type Row,
+		type ThemeRiverPoint
 	} from '$lib/components/charts/statsOptions';
 
 	type CountRow = { label: string; count: number };
@@ -55,8 +57,17 @@
 		| 'actor'
 		| 'actor_type'
 		| 'source'
+		| 'source_count'
+		| 'lag'
+		| 'response'
+		| 'response_delay'
+		| 'publisher'
+		| 'evidence'
+		| 'exposed'
+		| 'data_type'
 		| 'must';
 	type FilterChip = { id: string; param: FacetParam; group: string; label: string; value: string };
+	type EChartClickEvent = { data?: unknown };
 
 	type StatisticsPageData = {
 		summary: {
@@ -207,8 +218,53 @@
 	const asOptions = (values: string[], labeler: (value: string) => string): FacetOption[] =>
 		values.map((value) => ({ value, label: labeler(value) }));
 
-	const toRows = (arr: CountRow[], kind: LabelKind, max = 8): Row[] =>
-		arr.slice(0, max).map((r) => ({ label: labelFor(r.label, kind), value: r.count }));
+	function responseStatusLabel(value: string) {
+		const labels: Record<string, string> = {
+			responded: es ? 'Respondió' : 'Responded',
+			no_response: es ? 'Sin respuesta' : 'No response',
+			unknown: es ? 'Desconocido' : 'Unknown'
+		};
+		return labels[value] ?? humanize(value);
+	}
+	function evidenceFilterLabel(value: string) {
+		const labels: Record<string, string> = {
+			with_official_source: es ? 'Con fuente oficial' : 'With official source',
+			strong_evidence_bundle: es ? 'Evidencia robusta' : 'Strong evidence bundle',
+			two_plus_high_confidence: es ? '2+ fuentes de alta confianza' : '2+ high-confidence sources',
+			actor_claim_no_official: es ? 'Solo reclamo de actor' : 'Actor claim only'
+		};
+		return labels[value] ?? humanize(value);
+	}
+	function publisherKey(value: string | null | undefined) {
+		return (value && value !== '' ? value : 'unknown').replace(/^www\./, '').toLowerCase();
+	}
+	function pad2(value: number) {
+		return String(value).padStart(2, '0');
+	}
+	function monthRange(year: number, month: number) {
+		const last = new Date(Date.UTC(year, month, 0)).getUTCDate();
+		return { from: `${year}-${pad2(month)}-01`, to: `${year}-${pad2(month)}-${pad2(last)}` };
+	}
+	function filterFor(param: FacetParam, values: string | string[]): ChartFilterMeta {
+		const list = Array.isArray(values) ? values : [values];
+		return { filters: [{ param, values: list.filter(Boolean) }] };
+	}
+	function rangeFilter(year: number, month: number): ChartFilterMeta {
+		return { range: monthRange(year, month) };
+	}
+	function combineFilters(...metas: ChartFilterMeta[]): ChartFilterMeta {
+		return {
+			range: metas.find((meta) => meta.range)?.range,
+			filters: metas.flatMap((meta) => meta.filters ?? [])
+		};
+	}
+
+	const toFilterRows = (arr: CountRow[], kind: LabelKind, param: FacetParam, max = 8): Row[] =>
+		arr.slice(0, max).map((r) => ({
+			label: labelFor(r.label, kind),
+			value: r.count,
+			filter: filterFor(param, r.label)
+		}));
 
 	// ── Token resolution: follow the live theme ──────────────────────────────
 	const FALLBACK: ChartTokens = {
@@ -303,9 +359,24 @@
 			if (c > max) max = c;
 		}
 		const cells = ys.flatMap((y, yi) =>
-			xs.map((x, xi) => ({ x: xi, y: yi, value: lookup.get(`${x}|${y}`) ?? 0 }))
+			xs.map((x, xi) => {
+				const value = lookup.get(`${x}|${y}`) ?? 0;
+				const filters = [
+					xKey === 'incident_type' ? { param: 'type', values: [x] } : null,
+					xKey === 'sector' ? { param: 'sector', values: [x] } : null,
+					yKey === 'sector' ? { param: 'sector', values: [y] } : null,
+					yKey === 'actor' ? { param: 'actor', values: [y] } : null,
+					yKey === 'org_type' ? { param: 'org', values: [y] } : null
+				].filter((filter): filter is { param: string; values: string[] } => filter != null);
+				return { x: xi, y: yi, value, filter: value ? { filters } : undefined };
+			})
 		);
-		return { xs: xs.map((x) => labelFor(x, xKind)), ys: ys.map((y) => labelFor(y, yKind)), cells, max };
+		return {
+			xs: xs.map((raw) => ({ raw, label: labelFor(raw, xKind) })),
+			ys: ys.map((raw) => ({ raw, label: labelFor(raw, yKind) })),
+			cells,
+			max
+		};
 	}
 	type Matrix = ReturnType<typeof buildMatrix>;
 
@@ -334,15 +405,18 @@
 			const s = [...v].sort((a, b) => a - b);
 			return [s[0], quantile(s, 0.25), quantile(s, 0.5), quantile(s, 0.75), s[s.length - 1]].map(Math.round);
 		});
-		return { categories, stats };
+		return {
+			categories,
+			stats: stats.map((value, i) => ({ value, filter: filterFor('type', kept[i][0]) }))
+		};
 	}
 
 	// ── Official response from the targeted organization ──────────────────────
 	function responseRowsOf(d: StatisticsPageData): Row[] {
 		return [
-			{ label: es ? 'Respondió' : 'Responded', value: d.officialResponse.responded },
-			{ label: es ? 'Sin respuesta' : 'No response', value: d.officialResponse.no_response },
-			{ label: es ? 'Desconocido' : 'Unknown', value: d.officialResponse.unknown }
+			{ label: responseStatusLabel('responded'), value: d.officialResponse.responded, filter: filterFor('response', 'responded') },
+			{ label: responseStatusLabel('no_response'), value: d.officialResponse.no_response, filter: filterFor('response', 'no_response') },
+			{ label: responseStatusLabel('unknown'), value: d.officialResponse.unknown, filter: filterFor('response', 'unknown') }
 		];
 	}
 	const respondedPct = $derived.by(() => {
@@ -359,7 +433,7 @@
 			{ label: '31_plus_days', n: days.filter((x) => x >= 31).length }
 		];
 		return {
-			rows: buckets.map((b) => ({ label: labelFor(b.label, 'lag'), value: b.n })),
+			rows: buckets.map((b) => ({ label: labelFor(b.label, 'lag'), value: b.n, filter: filterFor('response_delay', b.label) })),
 			median: Math.round(quantile(days, 0.5)),
 			n: days.length
 		};
@@ -372,13 +446,14 @@
 	// the bands stay continuous.
 	function typesRiverOf(d: StatisticsPageData) {
 		const rows = d.typesByMonth.filter((r) => r.year != null && r.month != null);
-		if (!rows.length) return { points: [], categories: [] };
+		if (!rows.length) return { points: [], categories: [], filters: [] };
 		const totals = new Map<string, number>();
 		for (const r of rows) totals.set(r.type, (totals.get(r.type) ?? 0) + r.count);
 		const top = [...totals.entries()]
 			.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
 			.slice(0, 5)
 			.map(([k]) => k);
+		const otherTypes = [...totals.keys()].filter((type) => !top.includes(type));
 		const otros = es ? 'Otros' : 'Other';
 		const catKey = (type: string) => (top.includes(type) ? type : '__other__');
 
@@ -392,10 +467,18 @@
 		}
 		const labelOf = (k: string) => (k === '__other__' ? otros : labelFor(k, 'type'));
 		const categories = keys.map(labelOf);
-		const points: [string, number, string][] = [];
-		for (const mk of months)
-			for (const k of keys) points.push([`${mk}-01`, grid.get(`${mk}|${k}`) ?? 0, labelOf(k)]);
-		return { points, categories };
+		const points: ThemeRiverPoint[] = [];
+		const filters: ChartFilterMeta[] = [];
+		for (const mk of months) {
+			const [year, month] = mk.split('-').map(Number);
+			for (const k of keys) {
+				const types = k === '__other__' ? otherTypes : [k];
+				const name = labelOf(k);
+				points.push([`${mk}-01`, grid.get(`${mk}|${k}`) ?? 0, name]);
+				filters.push(combineFilters(rangeFilter(year, month), filterFor('type', types)));
+			}
+		}
+		return { points, categories, filters };
 	}
 
 	// ── Sankey: actor type → sector → incident type ───────────────────────────
@@ -420,47 +503,104 @@
 		const aLabel = (v: string) => `${actorTypeLabel(v, lang)}`;
 		const sLabel = (v: string) => sectorLabel(v, lang);
 		const tLabel = (v: string) => typeLabel(v, lang);
+		const aNode = (v: string) => `actor:${v}`;
+		const sNode = (v: string) => `sector:${v}`;
+		const tNode = (v: string) => `type:${v}`;
 
-		const link1 = new Map<string, number>();
-		const link2 = new Map<string, number>();
+		type SankeyLink = {
+			source: string;
+			target: string;
+			value: number;
+			filter: ChartFilterMeta;
+			sourceLabel: string;
+			targetLabel: string;
+		};
+		const link1 = new Map<string, SankeyLink>();
+		const link2 = new Map<string, SankeyLink>();
+		const addLink = (
+			map: Map<string, SankeyLink>,
+			source: string,
+			target: string,
+			count: number,
+			filter: ChartFilterMeta,
+			sourceLabel: string,
+			targetLabel: string
+		) => {
+			const key = `${source}|${target}`;
+			const existing = map.get(key);
+			if (existing) existing.value += count;
+			else map.set(key, { source, target, value: count, filter, sourceLabel, targetLabel });
+		};
 		for (const r of triples) {
 			if (actors.has(r.actor_type) && sectors.has(r.sector))
-				link1.set(`${aLabel(r.actor_type)}|${sLabel(r.sector)}`, (link1.get(`${aLabel(r.actor_type)}|${sLabel(r.sector)}`) ?? 0) + r.count);
+				addLink(
+					link1,
+					aNode(r.actor_type),
+					sNode(r.sector),
+					r.count,
+					{ filters: [{ param: 'actor_type', values: [r.actor_type] }, { param: 'sector', values: [r.sector] }] },
+					aLabel(r.actor_type),
+					sLabel(r.sector)
+				);
 			if (sectors.has(r.sector) && types.has(r.incident_type))
-				link2.set(`${sLabel(r.sector)}|${tLabel(r.incident_type)}`, (link2.get(`${sLabel(r.sector)}|${tLabel(r.incident_type)}`) ?? 0) + r.count);
+				addLink(
+					link2,
+					sNode(r.sector),
+					tNode(r.incident_type),
+					r.count,
+					{ filters: [{ param: 'sector', values: [r.sector] }, { param: 'type', values: [r.incident_type] }] },
+					sLabel(r.sector),
+					tLabel(r.incident_type)
+				);
 		}
-		const links = [
-			...[...link1].map(([k, v]) => ({ source: k.split('|')[0], target: k.split('|')[1], value: v })),
-			...[...link2].map(([k, v]) => ({ source: k.split('|')[0], target: k.split('|')[1], value: v }))
-		];
+		const links = [...link1.values(), ...link2.values()];
 		const used = new Set<string>();
 		for (const l of links) {
 			used.add(l.source);
 			used.add(l.target);
 		}
+		const nodeFilters = new Map<string, ChartFilterMeta>();
+		const nodeLabels = new Map<string, string>();
+		for (const actorType of actors) {
+			nodeFilters.set(aNode(actorType), filterFor('actor_type', actorType));
+			nodeLabels.set(aNode(actorType), aLabel(actorType));
+		}
+		for (const sector of sectors) {
+			nodeFilters.set(sNode(sector), filterFor('sector', sector));
+			nodeLabels.set(sNode(sector), sLabel(sector));
+		}
+		for (const incidentType of types) {
+			nodeFilters.set(tNode(incidentType), filterFor('type', incidentType));
+			nodeLabels.set(tNode(incidentType), tLabel(incidentType));
+		}
 		const colorFor = (name: string) => {
-			if ([...actors].some((a) => aLabel(a) === name)) return tokens.ramp[0];
-			if ([...sectors].some((s) => sLabel(s) === name)) return tokens.ramp[2];
+			if (name.startsWith('actor:')) return tokens.ramp[0];
+			if (name.startsWith('sector:')) return tokens.ramp[2];
 			return tokens.ramp[4];
 		};
-		const nodes = [...used].map((name) => ({ name, itemStyle: { color: colorFor(name) } }));
+		const nodes = [...used].map((name) => ({
+			name,
+			displayName: nodeLabels.get(name) ?? name,
+			itemStyle: { color: colorFor(name) },
+			filter: nodeFilters.get(name)
+		}));
 		return { nodes, links };
 	}
 
 	function evidenceStrengthRowsOf(d: StatisticsPageData): Row[] {
 		return [
-			{ label: es ? 'Con fuente oficial' : 'With official source', value: d.evidenceStrength.with_official_source },
-			{ label: es ? 'Evidencia robusta' : 'Strong evidence bundle', value: d.evidenceStrength.strong_evidence_bundle },
-			{ label: es ? '2+ fuentes de alta confianza' : '2+ high-confidence sources', value: d.evidenceStrength.two_plus_high_confidence },
-			{ label: es ? 'Solo reclamo de actor' : 'Actor claim only', value: d.evidenceStrength.actor_claim_no_official }
+			{ label: evidenceFilterLabel('with_official_source'), value: d.evidenceStrength.with_official_source, filter: filterFor('evidence', 'with_official_source') },
+			{ label: evidenceFilterLabel('strong_evidence_bundle'), value: d.evidenceStrength.strong_evidence_bundle, filter: filterFor('evidence', 'strong_evidence_bundle') },
+			{ label: evidenceFilterLabel('two_plus_high_confidence'), value: d.evidenceStrength.two_plus_high_confidence, filter: filterFor('evidence', 'two_plus_high_confidence') },
+			{ label: evidenceFilterLabel('actor_claim_no_official'), value: d.evidenceStrength.actor_claim_no_official, filter: filterFor('evidence', 'actor_claim_no_official') }
 		];
 	}
 	function impactRowsOf(d: StatisticsPageData): Row[] {
 		return [
-			{ label: es ? 'Interrupción de servicio' : 'Service disrupted', value: d.impactSummary.service_disrupted },
-			{ label: es ? 'Exfiltración reclamada' : 'Exfiltration claimed', value: d.impactSummary.exfiltration_claimed },
-			{ label: es ? 'Exfiltración confirmada' : 'Exfiltration confirmed', value: d.impactSummary.exfiltration_confirmed },
-			{ label: es ? 'Con conteo de registros' : 'With record count', value: d.impactSummary.has_exposed_records }
+			{ label: es ? 'Interrupción de servicio' : 'Service disrupted', value: d.impactSummary.service_disrupted, filter: filterFor('must', 'service_disrupted') },
+			{ label: es ? 'Exfiltración reclamada' : 'Exfiltration claimed', value: d.impactSummary.exfiltration_claimed, filter: filterFor('must', 'exfiltration_claimed') },
+			{ label: es ? 'Exfiltración confirmada' : 'Exfiltration confirmed', value: d.impactSummary.exfiltration_confirmed, filter: filterFor('must', 'exfiltration_confirmed') },
+			{ label: es ? 'Con conteo de registros' : 'With record count', value: d.impactSummary.has_exposed_records, filter: filterFor('must', 'exposed_records') }
 		];
 	}
 
@@ -489,7 +629,7 @@
 
 	const chartBuilders: Record<EchartKey, (d: StatisticsPageData) => EChartsOption> = {
 		activity: (d) =>
-			area(d.byMonth.map((p) => ({ label: monthLabel(p.year, p.month, lang), value: p.count })), tokens, fmt),
+			area(d.byMonth.map((p) => ({ label: monthLabel(p.year, p.month, lang), value: p.count, filter: rangeFilter(p.year, p.month) })), tokens, fmt),
 		typesRiver: (d) => {
 			const r = typesRiverOf(d);
 			return themeRiver(r.points, r.categories, tokens, fmt);
@@ -504,19 +644,26 @@
 		},
 		response: (d) => donut(responseRowsOf(d), tokens, fmt),
 		responseDelay: (d) => horizontalBar(responseDelayOf(d).rows, tokens, fmt),
-		types: (d) => horizontalBar(toRows(d.byAttackType, 'type', 8), tokens, fmt),
-		sectors: (d) => horizontalBar(toRows(d.bySector, 'sector', 8), tokens, fmt),
-		actors: (d) => horizontalBar(toRows(d.byAttacker, 'generic', 10), tokens, fmt),
-		sourcesPer: (d) => horizontalBar(toRows(d.byEvidenceBucket, 'bucket', 6), tokens, fmt),
+		types: (d) => horizontalBar(toFilterRows(d.byAttackType, 'type', 'type', 8), tokens, fmt),
+		sectors: (d) => horizontalBar(toFilterRows(d.bySector, 'sector', 'sector', 8), tokens, fmt),
+		actors: (d) => horizontalBar(toFilterRows(d.byAttacker, 'generic', 'actor', 10), tokens, fmt),
+		sourcesPer: (d) => horizontalBar(toFilterRows(d.byEvidenceBucket, 'bucket', 'source_count', 6), tokens, fmt),
 		strength: (d) => horizontalBar(evidenceStrengthRowsOf(d), tokens, fmt),
-		publishers: (d) => horizontalBar(toRows(d.topPublishers, 'generic', 8), tokens, fmt),
-		lag: (d) => horizontalBar(toRows(d.byTimelineLagBucket, 'lag', 5), tokens, fmt),
-		severity: (d) => donut(toRows(d.bySeverity, 'impact', 6), tokens, fmt),
-		exposed: (d) => horizontalBar(toRows(d.exposedRecordBuckets, 'bucket', 5), tokens, fmt),
-		dataTypes: (d) => horizontalBar(toRows(d.exposedDataTypes, 'generic', 8), tokens, fmt),
+		publishers: (d) =>
+			horizontalBar(
+				d.topPublishers.slice(0, 8).map((r) => ({ label: r.label, value: r.count, filter: filterFor('publisher', publisherKey(r.label)) })),
+				tokens,
+				fmt
+			),
+		lag: (d) => horizontalBar(toFilterRows(d.byTimelineLagBucket, 'lag', 'lag', 5), tokens, fmt),
+		severity: (d) => donut(toFilterRows(d.bySeverity, 'impact', 'severity', 6), tokens, fmt),
+		exposed: (d) => horizontalBar(toFilterRows(d.exposedRecordBuckets, 'bucket', 'exposed', 5), tokens, fmt),
+		dataTypes: (d) => horizontalBar(toFilterRows(d.exposedDataTypes, 'generic', 'data_type', 8), tokens, fmt),
 		impact: (d) => horizontalBar(impactRowsOf(d), tokens, fmt)
 	};
 	const chartOption = (key: EchartKey, d: StatisticsPageData) => chartBuilders[key](d);
+	const chartPointFilters = (key: EchartKey, d: StatisticsPageData) =>
+		key === 'typesRiver' ? typesRiverOf(d).filters : undefined;
 
 	const matrixBuilders: Record<MatrixKey, (d: StatisticsPageData) => Matrix> = {
 		// Sectors down the side, incident types across the top.
@@ -542,6 +689,14 @@
 		'actor',
 		'actor_type',
 		'source',
+		'source_count',
+		'lag',
+		'response',
+		'response_delay',
+		'publisher',
+		'evidence',
+		'exposed',
+		'data_type',
 		'must'
 	];
 	function listParam(name: FacetParam) {
@@ -558,6 +713,14 @@
 	const pageActors = $derived(listParam('actor'));
 	const pageActorTypes = $derived(listParam('actor_type'));
 	const pageSources = $derived(listParam('source'));
+	const pageSourceCounts = $derived(listParam('source_count'));
+	const pageLags = $derived(listParam('lag'));
+	const pageResponse = $derived(listParam('response'));
+	const pageResponseDelay = $derived(listParam('response_delay'));
+	const pagePublishers = $derived(listParam('publisher'));
+	const pageEvidence = $derived(listParam('evidence'));
+	const pageExposed = $derived(listParam('exposed'));
+	const pageDataTypes = $derived(listParam('data_type'));
 	const pageMust = $derived(listParam('must'));
 	const activeFacetCount = $derived(
 		pageVerification.length +
@@ -568,6 +731,14 @@
 			pageActors.length +
 			pageActorTypes.length +
 			pageSources.length +
+			pageSourceCounts.length +
+			pageLags.length +
+			pageResponse.length +
+			pageResponseDelay.length +
+			pagePublishers.length +
+			pageEvidence.length +
+			pageExposed.length +
+			pageDataTypes.length +
 			pageMust.length
 	);
 	const activeFilterCount = $derived(activeFacetCount + (pageFrom || pageTo ? 1 : 0));
@@ -582,6 +753,15 @@
 		actor: asOptions(data.filterOptions.actors, (value) => value),
 		actorType: asOptions(data.filterOptions.actorTypes, (value) => actorTypeLabel(value, lang)),
 		source: asOptions(data.filterOptions.sourceCategories, sourceCategoryLabel),
+		sourceCount: asOptions(['0', '1', '2_3', '4_5', '6_plus'], (value) => labelFor(value, 'bucket')),
+		lag: asOptions(['before_claim', 'same_day', '1_7_days', '8_30_days', '31_plus_days'], (value) => labelFor(value, 'lag')),
+		response: asOptions(['responded', 'no_response', 'unknown'], responseStatusLabel),
+		responseDelay: asOptions(['same_day', '1_7_days', '8_30_days', '31_plus_days'], (value) => labelFor(value, 'lag')),
+		evidence: asOptions(
+			['with_official_source', 'strong_evidence_bundle', 'two_plus_high_confidence', 'actor_claim_no_official'],
+			evidenceFilterLabel
+		),
+		exposed: asOptions(['under_100k', '100k_1m', '1m_10m', '10m_plus'], (value) => labelFor(value, 'bucket')),
 		must: asOptions(
 			[
 				'official_response',
@@ -620,7 +800,7 @@
 	}
 	function navigateWith(params: URLSearchParams) {
 		const qs = params.toString();
-		goto(qs ? `?${qs}` : page.url.pathname, { noScroll: true, keepFocus: true });
+		return goto(qs ? `?${qs}` : page.url.pathname, { noScroll: true, keepFocus: true });
 	}
 	function setPageRange(from: string, to: string) {
 		navigateWith(queryParamsFor(from, to));
@@ -641,6 +821,32 @@
 		params.delete('chart');
 		for (const name of facetParams) params.delete(name);
 		navigateWith(params);
+	}
+	function chartFilterFromDatum(datum: unknown): ChartFilterMeta | null {
+		if (!datum || typeof datum !== 'object') return null;
+		const filter = (datum as { filter?: unknown }).filter;
+		if (!filter || typeof filter !== 'object') return null;
+		return filter as ChartFilterMeta;
+	}
+	function applyChartFilters(filter: ChartFilterMeta, from = pageFrom, to = pageTo) {
+		const params = queryParamsFor(from, to);
+		if (filter.range) {
+			params.set('from', filter.range.from);
+			params.set('to', filter.range.to);
+		}
+		for (const item of filter.filters ?? []) {
+			if (!(facetParams as readonly string[]).includes(item.param)) continue;
+			const values = item.values.map((value) => value.trim()).filter(Boolean);
+			if (values.length) params.set(item.param, values.join(','));
+			else params.delete(item.param);
+		}
+		void navigateWith(params).then(() => {
+			if (modalOpen) modalOpen = false;
+		});
+	}
+	function applyChartClick(event: EChartClickEvent, from = pageFrom, to = pageTo) {
+		const filter = chartFilterFromDatum(event.data);
+		if (filter) applyChartFilters(filter, from, to);
 	}
 
 	// ── Expanded-chart modal (Dialog ≥md, Drawer below) ───────────────────────
@@ -777,11 +983,13 @@
 	]);
 	const sparkLabels = (key: KpiMetric) =>
 		data.kpiTrends[key].labels?.map((point) => monthLabel(point.year, point.month, lang)) ?? [];
+	const sparkFilters = (key: KpiMetric) =>
+		data.kpiTrends[key].labels?.map((point) => rangeFilter(point.year, point.month)) ?? [];
 	const sparkOpts = $derived<Record<KpiMetric, EChartsOption>>({
-		incidents: sparkline(data.kpiTrends.incidents.series, tokens, { labels: sparkLabels('incidents'), metricLabel: kpiLabels.incidents, fmt }),
-		organizations: sparkline(data.kpiTrends.organizations.series, tokens, { labels: sparkLabels('organizations'), metricLabel: kpiLabels.organizations, fmt }),
-		actors: sparkline(data.kpiTrends.actors.series, tokens, { labels: sparkLabels('actors'), metricLabel: kpiLabels.actors, fmt }),
-		exposed: sparkline(data.kpiTrends.exposed.series, tokens, { labels: sparkLabels('exposed'), metricLabel: kpiLabels.exposed, fmt: fmtCompact })
+		incidents: sparkline(data.kpiTrends.incidents.series, tokens, { labels: sparkLabels('incidents'), metricLabel: kpiLabels.incidents, fmt, filters: sparkFilters('incidents') }),
+		organizations: sparkline(data.kpiTrends.organizations.series, tokens, { labels: sparkLabels('organizations'), metricLabel: kpiLabels.organizations, fmt, filters: sparkFilters('organizations') }),
+		actors: sparkline(data.kpiTrends.actors.series, tokens, { labels: sparkLabels('actors'), metricLabel: kpiLabels.actors, fmt, filters: sparkFilters('actors') }),
+		exposed: sparkline(data.kpiTrends.exposed.series, tokens, { labels: sparkLabels('exposed'), metricLabel: kpiLabels.exposed, fmt: fmtCompact, filters: sparkFilters('exposed') })
 	});
 
 	const archivedPct = $derived(
@@ -811,6 +1019,14 @@
 		filterActor: es ? 'Actor' : 'Actor',
 		filterActorType: es ? 'Tipo de actor' : 'Actor type',
 		filterSource: es ? 'Tiene fuente' : 'Has source',
+		filterSourceCount: es ? 'Fuentes' : 'Sources',
+		filterLag: es ? 'Demora' : 'Delay',
+		filterResponse: es ? 'Respuesta' : 'Response',
+		filterResponseDelay: es ? 'Demora respuesta' : 'Response delay',
+		filterPublisher: es ? 'Publicador' : 'Publisher',
+		filterEvidence: es ? 'Evidencia' : 'Evidence',
+		filterExposed: es ? 'Registros' : 'Records',
+		filterDataType: es ? 'Dato expuesto' : 'Exposed data',
 		filterMust: es ? 'Debe incluir' : 'Must include',
 		m1: es ? 'Actividad' : 'Activity',
 		m2: es ? 'Quién y a quién' : 'Who and whom',
@@ -872,6 +1088,14 @@
 		...chipsFor('actor_type', t.filterActorType, pageActorTypes, filterOptions.actorType),
 		...chipsFor('actor', t.filterActor, pageActors, filterOptions.actor),
 		...chipsFor('source', t.filterSource, pageSources, filterOptions.source),
+		...chipsFor('source_count', t.filterSourceCount, pageSourceCounts, filterOptions.sourceCount),
+		...chipsFor('lag', t.filterLag, pageLags, filterOptions.lag),
+		...chipsFor('response', t.filterResponse, pageResponse, filterOptions.response),
+		...chipsFor('response_delay', t.filterResponseDelay, pageResponseDelay, filterOptions.responseDelay),
+		...chipsFor('publisher', t.filterPublisher, pagePublishers, asOptions(pagePublishers, humanize)),
+		...chipsFor('evidence', t.filterEvidence, pageEvidence, filterOptions.evidence),
+		...chipsFor('exposed', t.filterExposed, pageExposed, filterOptions.exposed),
+		...chipsFor('data_type', t.filterDataType, pageDataTypes, asOptions(pageDataTypes, humanize)),
 		...chipsFor('must', t.filterMust, pageMust, filterOptions.must)
 	]);
 
@@ -989,33 +1213,44 @@
 			<span class="text-sm font-semibold text-foreground">{title}</span>
 			{@render chartActions(key)}
 		</figcaption>
-		<EChart option={chartOption(key, data)} class={h} bind:chart={pageCharts[key]} />
+		<EChart
+			option={chartOption(key, data)}
+			class={h}
+			bind:chart={pageCharts[key]}
+			pointFilters={chartPointFilters(key, data)}
+			onpointclick={applyChartClick}
+		/>
 	</figure>
 {/snippet}
 
 <!-- The heat cells alone (shared between the page figure and the modal). -->
-{#snippet heatCells(mx: Matrix)}
+{#snippet heatCells(mx: Matrix, from: string, to: string)}
 	<div class="overflow-x-auto">
 		<div
 			class="grid min-w-[560px] gap-1 text-xs"
 			style="grid-template-columns: 120px repeat({mx.xs.length}, minmax(56px, 1fr))"
 		>
 			<div></div>
-			{#each mx.xs as x (x)}
-				<div class="truncate self-end pb-1 text-center font-medium text-muted-foreground">{x}</div>
+			{#each mx.xs as x (x.raw)}
+				<div class="truncate self-end pb-1 text-center font-medium text-muted-foreground">{x.label}</div>
 			{/each}
-			{#each mx.ys as y, yi (y)}
-				<div class="truncate self-center py-1 pr-2 font-medium text-foreground">{y}</div>
+			{#each mx.ys as y, yi (y.raw)}
+				<div class="truncate self-center py-1 pr-2 font-medium text-foreground">{y.label}</div>
 				{#each mx.cells.filter((c) => c.y === yi) as c (c.x)}
-					<div
+					<button
+						type="button"
 						class={[
-							'tnum flex min-h-9 items-center justify-center rounded-md',
+							'tnum flex min-h-9 appearance-none items-center justify-center rounded-md border-0 p-0 transition outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-default',
+							c.value && 'cursor-pointer hover:ring-1 hover:ring-brand/35',
 							mx.max && c.value / mx.max > 0.5 ? 'text-primary-foreground' : 'text-foreground'
 						]}
 						style="--heat: {mx.max ? Math.round((c.value / mx.max) * 100) : 0}%"
+						disabled={!c.value || !c.filter}
+						aria-label={`${y.label} · ${mx.xs[c.x]?.label}: ${fmt(c.value)}`}
+						onclick={() => c.filter && applyChartFilters(c.filter, from, to)}
 					>
 						{c.value || ''}
-					</div>
+					</button>
 				{/each}
 			{/each}
 		</div>
@@ -1030,7 +1265,7 @@
 			<span class="text-sm font-semibold text-foreground">{title}</span>
 			{@render chartActions(key)}
 		</figcaption>
-		{@render heatCells(matrixFor(key, data))}
+		{@render heatCells(matrixFor(key, data), pageFrom, pageTo)}
 	</figure>
 {/snippet}
 
@@ -1226,7 +1461,7 @@
 					<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{kpi.label}</dt>
 					<dd class="tnum mt-1.5 text-3xl font-semibold text-foreground sm:text-4xl">{kpi.value}</dd>
 					<div class="mt-3 grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
-						<EChart option={sparkOpts[kpi.key]} class="h-8 min-w-0" />
+						<EChart option={sparkOpts[kpi.key]} class="h-8 min-w-0" onpointclick={applyChartClick} />
 						<span class="tnum justify-self-end text-right text-[11px] leading-none whitespace-nowrap text-muted-foreground">{kpi.delta} {t.new30}</span>
 					</div>
 				</div>
@@ -1241,7 +1476,7 @@
 					<div class="mb-1 flex justify-end">
 						{@render chartActions('activity')}
 					</div>
-					<EChart option={chartOption('activity', data)} class="h-72 sm:h-80" bind:chart={pageCharts.activity} />
+					<EChart option={chartOption('activity', data)} class="h-72 sm:h-80" bind:chart={pageCharts.activity} onpointclick={applyChartClick} />
 					{#if peakMonth.year}
 						<p class="mt-3 text-xs text-muted-foreground">
 							{t.peak}: <span class="font-medium text-foreground">{monthLabel(peakMonth.year, peakMonth.month, lang)}</span>, {fmt(peakMonth.count)}.
@@ -1287,7 +1522,7 @@
 					{@render chartActions('sankey')}
 				</figcaption>
 				<p class="mt-1 mb-3 max-w-2xl text-xs text-muted-foreground">{t.flowNote}</p>
-				<EChart option={chartOption('sankey', data)} class="h-96" bind:chart={pageCharts.sankey} />
+				<EChart option={chartOption('sankey', data)} class="h-96" bind:chart={pageCharts.sankey} onpointclick={applyChartClick} />
 			</figure>
 		</section>
 
@@ -1328,7 +1563,7 @@
 							<span class="text-xs">· {fmt(data.timelineLag.comparable)} {t.lagNote}</span>
 						</p>
 					{/if}
-					<EChart option={chartOption('lag', data)} class="h-44" bind:chart={pageCharts.lag} />
+					<EChart option={chartOption('lag', data)} class="h-44" bind:chart={pageCharts.lag} onpointclick={applyChartClick} />
 				</figure>
 				{@render chart('severity', t.severity, 'h-64')}
 				<div class="min-w-0">
@@ -1353,7 +1588,7 @@
 					{@render chartActions('reportingBox')}
 				</figcaption>
 				<p class="mt-1 mb-3 max-w-2xl text-xs text-muted-foreground">{t.reportingDelayNote}</p>
-				<EChart option={chartOption('reportingBox', data)} class="h-72" bind:chart={pageCharts.reportingBox} />
+				<EChart option={chartOption('reportingBox', data)} class="h-72" bind:chart={pageCharts.reportingBox} onpointclick={applyChartClick} />
 			</figure>
 			<div class="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
 				<div class="min-w-0">
@@ -1371,7 +1606,7 @@
 						{t.responseDelayNote}: <span class="tnum text-2xl font-semibold text-foreground">{fmt(responseDelay.median)}</span> {t.lagDays}
 						<span class="text-xs">· {t.based} {fmt(responseDelay.n)} {t.respCases}</span>
 					</p>
-					<EChart option={chartOption('responseDelay', data)} class="h-44" bind:chart={pageCharts.responseDelay} />
+					<EChart option={chartOption('responseDelay', data)} class="h-44" bind:chart={pageCharts.responseDelay} onpointclick={applyChartClick} />
 				</figure>
 			</div>
 		</section>
@@ -1396,9 +1631,15 @@
 		{#if expanded}
 			{@const key = expanded}
 			{#if isMatrixKey(key)}
-				{@render heatCells(matrixFor(key, modalSource))}
+				{@render heatCells(matrixFor(key, modalSource), modalFrom, modalTo)}
 			{:else}
-				<EChart option={chartOption(key, modalSource)} class={chartH} bind:chart={modalChart} />
+				<EChart
+					option={chartOption(key, modalSource)}
+					class={chartH}
+					bind:chart={modalChart}
+					pointFilters={chartPointFilters(key, modalSource)}
+					onpointclick={(event) => applyChartClick(event, modalFrom, modalTo)}
+				/>
 			{/if}
 		{/if}
 	</div>

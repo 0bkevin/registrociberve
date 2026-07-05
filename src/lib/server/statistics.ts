@@ -35,6 +35,14 @@ export type StatsFilters = {
 	verification: string[];
 	severity: string[];
 	source: string[];
+	sourceCount: string[];
+	lag: string[];
+	response: string[];
+	responseDelay: string[];
+	publisher: string[];
+	evidence: string[];
+	exposed: string[];
+	dataType: string[];
 	must: StatsRequirement[];
 };
 
@@ -61,6 +69,16 @@ const REQUIREMENTS = new Set<StatsRequirement>([
 	'exfiltration_confirmed',
 	'exposed_records'
 ]);
+const SOURCE_COUNT_BUCKETS = new Set(['0', '1', '2_3', '4_5', '6_plus']);
+const LAG_BUCKETS = new Set(['before_claim', 'same_day', '1_7_days', '8_30_days', '31_plus_days']);
+const RESPONSE_STATUSES = new Set(['responded', 'no_response', 'unknown']);
+const EVIDENCE_FILTERS = new Set([
+	'with_official_source',
+	'strong_evidence_bundle',
+	'two_plus_high_confidence',
+	'actor_claim_no_official'
+]);
+const EXPOSED_BUCKETS = new Set(['under_100k', '100k_1m', '1m_10m', '10m_plus']);
 
 /** Parse ?from=YYYY-MM-DD&to=YYYY-MM-DD; open ends are widened, reversed ends swapped. */
 export function parseRange(params: URLSearchParams): StatsRange | null {
@@ -85,6 +103,12 @@ export function parseStatisticsFilters(params: URLSearchParams): StatsFilters {
 	const must = toList(params.get('must'), 20).filter((value): value is StatsRequirement =>
 		REQUIREMENTS.has(value as StatsRequirement)
 	);
+	const sourceCount = toList(params.get('source_count'), 10).filter((value) => SOURCE_COUNT_BUCKETS.has(value));
+	const lag = toList(params.get('lag'), 10).filter((value) => LAG_BUCKETS.has(value));
+	const response = toList(params.get('response'), 10).filter((value) => RESPONSE_STATUSES.has(value));
+	const responseDelay = toList(params.get('response_delay'), 10).filter((value) => LAG_BUCKETS.has(value));
+	const evidence = toList(params.get('evidence'), 10).filter((value) => EVIDENCE_FILTERS.has(value));
+	const exposed = toList(params.get('exposed'), 10).filter((value) => EXPOSED_BUCKETS.has(value));
 
 	return {
 		range: parseRange(params),
@@ -96,6 +120,14 @@ export function parseStatisticsFilters(params: URLSearchParams): StatsFilters {
 		verification: toList(params.get('verification')),
 		severity: toList(params.get('severity')),
 		source: toList(params.get('source')),
+		sourceCount,
+		lag,
+		response,
+		responseDelay,
+		publisher: toList(params.get('publisher')),
+		evidence,
+		exposed,
+		dataType: toList(params.get('data_type')),
 		must
 	};
 }
@@ -283,6 +315,14 @@ const hasStatsFilters = (filters: StatsFilters) =>
 			filters.verification.length ||
 			filters.severity.length ||
 			filters.source.length ||
+			filters.sourceCount.length ||
+			filters.lag.length ||
+			filters.response.length ||
+			filters.responseDelay.length ||
+			filters.publisher.length ||
+			filters.evidence.length ||
+			filters.exposed.length ||
+			filters.dataType.length ||
 			filters.must.length
 	);
 
@@ -444,9 +484,9 @@ export async function loadStatistics(filters: StatsFilters) {
 					? sql`AND EXISTS (
 						SELECT 1
 						FROM incident_attackers fat
-						LEFT JOIN attackers a ON a.id = fat.attacker_id
+						LEFT JOIN attackers fat_actor ON fat_actor.id = fat.attacker_id
 						WHERE fat.incident_id = ${id}
-							AND COALESCE(a.actor_type::text, 'unknown') = ANY(${filters.actorType})
+							AND COALESCE(fat_actor.actor_type::text, 'unknown') = ANY(${filters.actorType})
 					)`
 					: sql``
 			}
@@ -456,6 +496,133 @@ export async function loadStatistics(filters: StatsFilters) {
 						SELECT 1 FROM incident_evidence_sources fsrc
 						WHERE fsrc.incident_id = ${id}
 							AND COALESCE(fsrc.source_category::text, 'unknown') = ANY(${filters.source})
+					)`
+					: sql``
+			}
+			${
+				filters.sourceCount.length
+					? sql`AND (
+						SELECT CASE
+							WHEN count(*) = 0 THEN '0'
+							WHEN count(*) = 1 THEN '1'
+							WHEN count(*) BETWEEN 2 AND 3 THEN '2_3'
+							WHEN count(*) BETWEEN 4 AND 5 THEN '4_5'
+							ELSE '6_plus'
+						END
+						FROM incident_evidence_sources fcnt
+						WHERE fcnt.incident_id = ${id}
+					) = ANY(${filters.sourceCount})`
+					: sql``
+			}
+			${
+				filters.lag.length
+					? sql`AND EXISTS (
+						SELECT 1
+						FROM incident_date_summaries flag
+						WHERE flag.incident_id = ${id}
+							AND flag.attacker_claimed_at IS NOT NULL
+							AND flag.publicly_reported_at IS NOT NULL
+							AND CASE
+								WHEN flag.publicly_reported_at - flag.attacker_claimed_at < 0 THEN 'before_claim'
+								WHEN flag.publicly_reported_at - flag.attacker_claimed_at = 0 THEN 'same_day'
+								WHEN flag.publicly_reported_at - flag.attacker_claimed_at BETWEEN 1 AND 7 THEN '1_7_days'
+								WHEN flag.publicly_reported_at - flag.attacker_claimed_at BETWEEN 8 AND 30 THEN '8_30_days'
+								ELSE '31_plus_days'
+							END = ANY(${filters.lag})
+					)`
+					: sql``
+			}
+			${
+				filters.response.length
+					? sql`AND EXISTS (
+						SELECT 1
+						FROM incident_verifications fresp
+						WHERE fresp.incident_id = ${id}
+							AND CASE
+								WHEN fresp.has_official_statement IS TRUE THEN 'responded'
+								WHEN fresp.has_official_statement IS FALSE THEN 'no_response'
+								ELSE 'unknown'
+							END = ANY(${filters.response})
+					)`
+					: sql``
+			}
+			${
+				filters.responseDelay.length
+					? sql`AND EXISTS (
+						SELECT 1
+						FROM incident_date_summaries frd
+						JOIN (
+							SELECT incident_id, min(published_at) AS responded_at
+							FROM incident_evidence_sources
+							WHERE source_category = 'official_statement' AND published_at IS NOT NULL
+							GROUP BY incident_id
+						) fro ON fro.incident_id = frd.incident_id
+						WHERE frd.incident_id = ${id}
+							AND COALESCE(frd.publicly_reported_at, frd.primary_timeline_date) IS NOT NULL
+							AND fro.responded_at - COALESCE(frd.publicly_reported_at, frd.primary_timeline_date) >= 0
+							AND CASE
+								WHEN fro.responded_at - COALESCE(frd.publicly_reported_at, frd.primary_timeline_date) = 0 THEN 'same_day'
+								WHEN fro.responded_at - COALESCE(frd.publicly_reported_at, frd.primary_timeline_date) BETWEEN 1 AND 7 THEN '1_7_days'
+								WHEN fro.responded_at - COALESCE(frd.publicly_reported_at, frd.primary_timeline_date) BETWEEN 8 AND 30 THEN '8_30_days'
+								ELSE '31_plus_days'
+							END = ANY(${filters.responseDelay})
+					)`
+					: sql``
+			}
+			${
+				filters.publisher.length
+					? sql`AND EXISTS (
+						SELECT 1
+						FROM incident_evidence_sources fpub
+						WHERE fpub.incident_id = ${id}
+							AND lower(regexp_replace(COALESCE(NULLIF(fpub.publisher_name, ''), 'unknown'), '^www\\.', '')) = ANY(${filters.publisher})
+					)`
+					: sql``
+			}
+			${
+				filters.evidence.length
+					? sql`AND EXISTS (
+						SELECT 1
+						FROM (
+							SELECT
+								count(*)::int AS source_count,
+								count(*) FILTER (WHERE fev.confidence_level = 'high')::int AS high_sources,
+								count(*) FILTER (WHERE fev.source_category = 'official_statement')::int AS official_sources,
+								count(*) FILTER (WHERE fev.source_category = 'threat_actor_claim')::int AS actor_claim_sources
+							FROM incident_evidence_sources fev
+							WHERE fev.incident_id = ${id}
+						) ev
+						WHERE ('with_official_source' = ANY(${filters.evidence}) AND ev.official_sources >= 1)
+							OR ('strong_evidence_bundle' = ANY(${filters.evidence}) AND ev.source_count >= 4 AND ev.high_sources >= 2)
+							OR ('two_plus_high_confidence' = ANY(${filters.evidence}) AND ev.high_sources >= 2)
+							OR ('actor_claim_no_official' = ANY(${filters.evidence}) AND ev.actor_claim_sources >= 1 AND ev.official_sources = 0)
+					)`
+					: sql``
+			}
+			${
+				filters.exposed.length
+					? sql`AND EXISTS (
+						SELECT 1
+						FROM incident_impacts fexp
+						WHERE fexp.incident_id = ${id}
+							AND fexp.exposed_record_count IS NOT NULL
+							AND CASE
+								WHEN fexp.exposed_record_count < 100000 THEN 'under_100k'
+								WHEN fexp.exposed_record_count < 1000000 THEN '100k_1m'
+								WHEN fexp.exposed_record_count < 10000000 THEN '1m_10m'
+								ELSE '10m_plus'
+							END = ANY(${filters.exposed})
+					)`
+					: sql``
+			}
+			${
+				filters.dataType.length
+					? sql`AND EXISTS (
+						SELECT 1
+						FROM incident_impacts fdt,
+							jsonb_array_elements_text(CASE WHEN jsonb_typeof(fdt.exposed_data_types) = 'array' THEN fdt.exposed_data_types ELSE '[]'::jsonb END) AS value
+						WHERE fdt.incident_id = ${id}
+							AND value = ANY(${filters.dataType})
 					)`
 					: sql``
 			}
