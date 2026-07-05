@@ -26,6 +26,7 @@
 		align?: 'start' | 'center' | 'end';
 		class?: string;
 	};
+	type ShareImageModule = typeof import('$lib/share/recordShareImage');
 
 	let { lang, title, text = null, url, image, align = 'end', class: className = '' }: Props = $props();
 
@@ -145,8 +146,20 @@
 		return { ...image, url, tokens: readTokens() };
 	}
 
+	async function loadShareImageModule(): Promise<ShareImageModule> {
+		try {
+			return await import('$lib/share/recordShareImage');
+		} catch (error) {
+			if (import.meta.env.DEV) {
+				return await import(/* @vite-ignore */ `/src/lib/share/recordShareImage.ts?t=${Date.now()}`);
+			}
+
+			throw error;
+		}
+	}
+
 	async function createImageBlob() {
-		const { composeRecordShareImage } = await import('$lib/share/recordShareImage');
+		const { composeRecordShareImage } = await loadShareImageModule();
 		return await composeRecordShareImage(imageInput());
 	}
 
@@ -169,7 +182,7 @@
 		document.body.append(link);
 		link.click();
 		link.remove();
-		URL.revokeObjectURL(href);
+		setTimeout(() => URL.revokeObjectURL(href), 30_000);
 	}
 
 	async function copyLink() {
@@ -273,7 +286,7 @@
 		{:else}
 			<Share2 class="size-3.5" />
 		{/if}
-		<span>{status === 'done' ? c.ready : c.trigger}</span>
+		<span>{status === 'done' ? c.ready : status === 'error' ? c.failed : c.trigger}</span>
 		<span class="sr-only" aria-live="polite">{status === 'error' ? c.failed : status === 'done' ? c.copied : ''}</span>
 	</DropdownMenu.Trigger>
 

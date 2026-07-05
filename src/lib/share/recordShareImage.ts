@@ -1,5 +1,3 @@
-import QRCode from 'qrcode';
-
 export type ShareImageTokens = {
 	background: string;
 	foreground: string;
@@ -430,6 +428,43 @@ function drawRanked(
 	ctx.textBaseline = 'top';
 }
 
+async function drawQrPanel(
+	ctx: CanvasRenderingContext2D,
+	url: string,
+	x: number,
+	y: number,
+	size: number,
+	scale: number,
+	tokens: ShareImageTokens
+) {
+	panel(ctx, x, y, size, size, 12, tokens);
+	ctx.fillStyle = QR_LIGHT;
+	roundedRect(ctx, x + 6, y + 6, size - 12, size - 12, 8);
+	ctx.fill();
+
+	try {
+		const QRCode = await import('qrcode');
+		const qr = document.createElement('canvas');
+		await QRCode.toCanvas(qr, url, {
+			width: (size - 16) * scale,
+			margin: 0,
+			color: {
+				dark: cssToHex(tokens.primary),
+				light: cssToHex(QR_LIGHT)
+			}
+		});
+		ctx.drawImage(qr, x + 8, y + 8, size - 16, size - 16);
+	} catch {
+		ctx.font = font(700, 10.5);
+		ctx.fillStyle = tokens.brand;
+		ctx.textAlign = 'center';
+		ctx.textBaseline = 'middle';
+		ctx.fillText('OPEN RECORD', x + size / 2, y + size / 2);
+		ctx.textAlign = 'left';
+		ctx.textBaseline = 'top';
+	}
+}
+
 // The incident feature: a documented figure or impact statement, set in a wine-
 // tinted record panel. A field on a record, not a hero metric. All body text is
 // clamped to the panel height so a long summary can never spill past the border.
@@ -688,20 +723,7 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 	ctx.fillStyle = T.brand;
 	ctx.fillText(trimToWidth(ctx, input.url, textMax), PAD, noteBottom + 10);
 
-	const qr = document.createElement('canvas');
-	await QRCode.toCanvas(qr, input.url, {
-		width: (qrBox - 16) * S,
-		margin: 0,
-		color: {
-			dark: cssToHex(T.primary),
-			light: cssToHex(QR_LIGHT)
-		}
-	});
-	panel(ctx, qrX, qrY, qrBox, qrBox, 12, T);
-	ctx.fillStyle = QR_LIGHT;
-	roundedRect(ctx, qrX + 6, qrY + 6, qrBox - 12, qrBox - 12, 8);
-	ctx.fill();
-	ctx.drawImage(qr, qrX + 8, qrY + 8, qrBox - 16, qrBox - 16);
+	await drawQrPanel(ctx, input.url, qrX, qrY, qrBox, S, T);
 
 	return await new Promise<Blob>((resolve, reject) => {
 		canvas.toBlob(
