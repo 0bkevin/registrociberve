@@ -1,7 +1,6 @@
-import { DATABASE_URL } from '$env/static/private';
 import { localizedPath, type SeoLang } from '$lib/seo';
+import { createSql, hasDatabaseConnection } from '$lib/server/db/runtime';
 import type { RequestHandler } from './$types';
-import postgres from 'postgres';
 
 type SitemapEntry = {
 	path: string;
@@ -40,10 +39,10 @@ function renderAlternateLinks(origin: string, path: string) {
 \t\t<xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(`${origin}${path}`)}" />`;
 }
 
-async function loadDynamicEntries(): Promise<SitemapEntry[]> {
-	if (!DATABASE_URL) return [];
+async function loadDynamicEntries(platform?: App.Platform | null): Promise<SitemapEntry[]> {
+	if (!hasDatabaseConnection(platform)) return [];
 
-	const sql = postgres(DATABASE_URL, { max: 1 });
+	const sql = createSql(platform);
 
 	try {
 		const [incidents, victims, attackers] = await Promise.all([
@@ -92,9 +91,9 @@ async function loadDynamicEntries(): Promise<SitemapEntry[]> {
 	}
 }
 
-export const GET: RequestHandler = async ({ url }) => {
+export const GET: RequestHandler = async ({ platform, url }) => {
 	const origin = url.origin;
-	const entries = [...staticEntries, ...(await loadDynamicEntries())];
+	const entries = [...staticEntries, ...(await loadDynamicEntries(platform))];
 	const seen = new Set<string>();
 	const langs: SeoLang[] = ['es', 'en'];
 

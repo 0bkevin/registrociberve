@@ -5,6 +5,7 @@
 
 	import AreaTrend from '$lib/components/charts/AreaTrend.svelte';
 	import BarList from '$lib/components/charts/BarList.svelte';
+	import EntityMark from '$lib/components/EntityMark.svelte';
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
 	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
@@ -52,6 +53,7 @@
 			employee_count_min: number | null;
 			employee_count_max: number | null;
 			social_links: { platform: string; url: string; handle?: string }[];
+			logo_path: string | null;
 		};
 	summary: {
 		incident_count: number;
@@ -288,12 +290,15 @@
 				{t.incident.target}
 			</span>
 
-			<h1 class="mt-4 text-balance text-4xl leading-[1.08] font-bold tracking-tight text-foreground sm:text-5xl">
-				{victim.name ?? t.recent.unknownTarget}
-			</h1>
+			<div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+				<EntityMark name={victim.name} src={victim.logo_path} size="2xl" loading="eager" class="shrink-0" />
+				<h1 class="text-balance text-3xl leading-[1.08] font-bold tracking-tight text-foreground sm:min-w-0 sm:flex-1 sm:text-4xl md:text-5xl">
+					{victim.name ?? t.recent.unknownTarget}
+				</h1>
+			</div>
 
 			{#if descriptors || victim.domain}
-				<p class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-lg text-muted-foreground">
+				<p class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-lg text-muted-foreground">
 					{#if descriptors}<span>{descriptors}</span>{/if}
 					{#if descriptors && victim.domain}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
 					{#if victim.domain}<span class="font-mono text-base">{victim.domain}</span>{/if}

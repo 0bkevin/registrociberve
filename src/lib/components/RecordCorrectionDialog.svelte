@@ -10,6 +10,7 @@
 	import * as Field from '$lib/components/ui/field/index.js';
 	import { Input } from '$lib/components/ui/input/index.js';
 	import { Textarea } from '$lib/components/ui/textarea/index.js';
+	import TurnstileField from '$lib/components/TurnstileField.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import {
 		correctionReportSchema,
@@ -89,6 +90,17 @@
 	let errors = $state<SubmissionErrors>({});
 	let isSubmitting = $state(false);
 	let isSuccess = $state(false);
+	let turnstileToken = $state('');
+	let botTrap = $state('');
+	let formStartedAt = $state(Date.now());
+	let protectionResetKey = $state(0);
+
+	function resetProtection() {
+		turnstileToken = '';
+		botTrap = '';
+		formStartedAt = Date.now();
+		protectionResetKey += 1;
+	}
 
 	function resetForm() {
 		issue = '';
@@ -96,6 +108,7 @@
 		errors = {};
 		isSuccess = false;
 		isSubmitting = false;
+		resetProtection();
 	}
 
 	function openDialog() {
@@ -131,7 +144,12 @@
 			const response = await fetch('/api/reports/correction', {
 				method: 'POST',
 				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify(result.data)
+				body: JSON.stringify({
+					...result.data,
+					turnstileToken,
+					botTrap,
+					formStartedAt
+				})
 			});
 			const responseBody = (await response.json().catch(() => null)) as
 				| { message?: string; errors?: SubmissionErrors }
@@ -139,14 +157,17 @@
 
 			if (!response.ok) {
 				errors = responseBody?.errors ?? { form: responseBody?.message ?? copy.formError };
+				resetProtection();
 				return;
 			}
 
 			isSuccess = true;
 			issue = '';
 			sourceUrl = '';
+			resetProtection();
 		} catch {
 			errors = { form: copy.formError };
+			resetProtection();
 		} finally {
 			isSubmitting = false;
 		}
@@ -209,6 +230,18 @@
 				{#if errors.sourceUrl}<Field.Error>{errors.sourceUrl}</Field.Error>{/if}
 			</Field.Field>
 		</Field.Group>
+
+		<input
+			bind:value={botTrap}
+			type="text"
+			name="company"
+			tabindex="-1"
+			autocomplete="off"
+			aria-hidden="true"
+			class="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
+		/>
+
+		<TurnstileField bind:token={turnstileToken} resetKey={protectionResetKey} />
 
 		{#if errors.form}
 			<p class="rounded-md border border-destructive/20 bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">

@@ -9,10 +9,9 @@
  * The KPI ledger follows the active scope; only the "recent windows" strip stays
  * relative to the present, while still honoring non-date facets.
  */
-import { DATABASE_URL } from '$env/static/private';
 import { error } from '@sveltejs/kit';
-import postgres from 'postgres';
 
+import { createSql, type Sql } from '$lib/server/db/runtime';
 import { fieldRef, hashSource, translateRefs } from '$lib/server/translation';
 import type { Lang } from '$lib/ui';
 
@@ -230,8 +229,6 @@ type KpiDeltaRow = Record<KpiCountMetric, number>;
 type ExposedMonthlyRow = { year: number | null; month: number | null; exposed: number };
 type ExposedDeltaRow = { exposed: number };
 type KpiTrend = { series: number[]; labels: { year: number; month: number }[]; delta: number };
-type Sql = ReturnType<typeof postgres>;
-
 export type StatisticsData = Awaited<ReturnType<typeof loadStatistics>>;
 
 const MONTHS_WINDOW = 24;
@@ -405,12 +402,12 @@ async function loadStatsFilterOptions(sql: Sql): Promise<StatsFilterOptions> {
 	};
 }
 
-export async function loadStatistics(filters: StatsFilters, lang: Lang = 'es') {
-	if (!DATABASE_URL) {
-		error(500, 'DATABASE_URL is not configured.');
-	}
-
-	const sql = postgres(DATABASE_URL, { max: 1 });
+export async function loadStatistics(
+	filters: StatsFilters,
+	lang: Lang = 'es',
+	platform?: App.Platform | null
+) {
+	const sql = createSql(platform);
 	const range = filters.range;
 	const scoped = hasStatsFilters(filters);
 
@@ -1200,7 +1197,8 @@ export async function loadStatistics(filters: StatsFilters, lang: Lang = 'es') {
 					recordId: 'exposed_data_types',
 					fieldName: hashSource(row.label)
 				})
-			)
+			),
+			platform
 		);
 
 		return {

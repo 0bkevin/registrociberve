@@ -5,6 +5,7 @@
 
 	import AreaTrend from '$lib/components/charts/AreaTrend.svelte';
 	import BarList from '$lib/components/charts/BarList.svelte';
+	import EntityMark from '$lib/components/EntityMark.svelte';
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
 	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
@@ -47,6 +48,7 @@
 			malware_family: string | null;
 			variant: string | null;
 			attack_vector: string | null;
+			logo_path: string | null;
 		};
 	summary: {
 		incident_count: number;
@@ -276,12 +278,15 @@
 				{t.incident.threatActor}
 			</span>
 
-			<h1 class="mt-4 text-balance text-4xl leading-[1.08] font-bold tracking-tight text-foreground sm:text-5xl">
-				{attacker.name ?? t.recent.unknownActor}
-			</h1>
+			<div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+				<EntityMark name={attacker.name} src={attacker.logo_path} size="2xl" tone="brand" loading="eager" class="shrink-0" />
+				<h1 class="text-balance text-3xl leading-[1.08] font-bold tracking-tight text-foreground sm:min-w-0 sm:flex-1 sm:text-4xl md:text-5xl">
+					{attacker.name ?? t.recent.unknownActor}
+				</h1>
+			</div>
 
 			{#if lede}
-				<p class="mt-4 max-w-prose text-lg leading-relaxed text-muted-foreground">{lede}</p>
+				<p class="mt-5 max-w-prose text-lg leading-relaxed text-muted-foreground">{lede}</p>
 			{/if}
 		</header>
 

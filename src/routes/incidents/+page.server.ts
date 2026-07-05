@@ -12,7 +12,7 @@ import type { PageServerLoad } from './$types';
 
 const PER_PAGE = new Set(['15', '30', '60', 'all']);
 
-export const load: PageServerLoad = async ({ locals, url }) => {
+export const load: PageServerLoad = async ({ locals, platform, url }) => {
 	try {
 		const search = url.searchParams.get('search');
 		const status = url.searchParams.get('status');
@@ -33,8 +33,8 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		const pageNumber = show === 'all' ? 1 : requestedPage;
 
 		const [summary, options, page] = await Promise.all([
-			loadIncidentSummary(),
-			loadIncidentOptions(),
+			loadIncidentSummary(platform),
+			loadIncidentOptions(platform),
 			loadIncidentPage({
 				search,
 				status,
@@ -47,7 +47,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 				sort,
 				page: pageNumber,
 				pageSize
-			}, locals.lang)
+			}, locals.lang, platform)
 		]);
 
 		return {

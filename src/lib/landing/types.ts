@@ -13,8 +13,12 @@ export type RecentIncident = {
 	title: string;
 	incident_type: string | null;
 	verification_status: string | null;
+	victim_id: string | null;
 	victim_name: string | null;
+	attacker_id: string | null;
 	attacker_name: string | null;
+	victim_logo_path: string | null;
+	attacker_logo_path: string | null;
 	incident_date: string | null;
 	evidence_count: number;
 };

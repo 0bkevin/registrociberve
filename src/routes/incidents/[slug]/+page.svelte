@@ -13,6 +13,7 @@
 		User
 	} from '@lucide/svelte';
 
+	import EntityMark from '$lib/components/EntityMark.svelte';
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
 	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
@@ -61,6 +62,7 @@
 				organization_type: string | null;
 				country: string | null;
 				social_links: { platform: string; url: string; handle?: string }[];
+				logo_path: string | null;
 			};
 			attacker: {
 				id: string | null;
@@ -70,6 +72,7 @@
 				summary: string | null;
 				attack_vector: string | null;
 				malware_family: string | null;
+				logo_path: string | null;
 			};
 			timeline: {
 				best_estimated_incident_date: string | null;
@@ -321,7 +324,7 @@
 				</span>
 			</div>
 
-			<h1 class="mt-4 text-balance text-4xl leading-[1.08] font-bold tracking-tight text-foreground sm:text-5xl">
+			<h1 class="mt-4 text-balance text-3xl leading-[1.08] font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
 				{record.incident.title ?? 'Untitled incident'}
 			</h1>
 
@@ -341,26 +344,29 @@
 						{t.incident.target}
 					</dt>
 					<dd class="mt-2 min-w-0">
-						<Tooltip.Root>
-							<Tooltip.Trigger>
-								{#snippet child({ props })}
-									{#if victimHref}
-										<a
-											href={victimHref}
-											{...props}
-											class="block max-w-full truncate text-lg font-bold text-foreground outline-none transition-colors hover:text-brand focus-visible:underline"
-										>
-											{record.victim.name ?? t.recent.unknownTarget}
-										</a>
-									{:else}
-										<span {...props} class="block max-w-full truncate text-lg font-bold text-foreground">
-											{record.victim.name ?? t.recent.unknownTarget}
-										</span>
-									{/if}
-								{/snippet}
-							</Tooltip.Trigger>
-							<Tooltip.Content>{record.victim.name ?? t.recent.unknownTarget}</Tooltip.Content>
-						</Tooltip.Root>
+						<div class="flex min-w-0 items-center gap-3">
+							<EntityMark name={record.victim.name} src={record.victim.logo_path} size="sm" />
+							<Tooltip.Root>
+								<Tooltip.Trigger>
+									{#snippet child({ props })}
+										{#if victimHref}
+											<a
+												href={victimHref}
+												{...props}
+												class="block max-w-full truncate text-lg font-bold text-foreground outline-none transition-colors hover:text-brand focus-visible:underline"
+											>
+												{record.victim.name ?? t.recent.unknownTarget}
+											</a>
+										{:else}
+											<span {...props} class="block max-w-full truncate text-lg font-bold text-foreground">
+												{record.victim.name ?? t.recent.unknownTarget}
+											</span>
+										{/if}
+									{/snippet}
+								</Tooltip.Trigger>
+								<Tooltip.Content>{record.victim.name ?? t.recent.unknownTarget}</Tooltip.Content>
+							</Tooltip.Root>
+						</div>
 					</dd>
 					<p class="mt-0.5 truncate text-xs text-muted-foreground">{sectorLabel(record.victim.sector, lang)}</p>
 				</div>
@@ -371,26 +377,29 @@
 						{t.incident.threatActor}
 					</dt>
 					<dd class="mt-2 min-w-0">
-						<Tooltip.Root>
-							<Tooltip.Trigger>
-								{#snippet child({ props })}
-									{#if attackerHref}
-										<a
-											href={attackerHref}
-											{...props}
-											class="block max-w-full truncate text-lg font-bold text-brand outline-none transition-opacity hover:opacity-80 focus-visible:underline"
-										>
-											{record.attacker.name ?? t.recent.unknownActor}
-										</a>
-									{:else}
-										<span {...props} class="block max-w-full truncate text-lg font-bold text-brand">
-											{record.attacker.name ?? t.recent.unknownActor}
-										</span>
-									{/if}
-								{/snippet}
-							</Tooltip.Trigger>
-							<Tooltip.Content>{record.attacker.name ?? t.recent.unknownActor}</Tooltip.Content>
-						</Tooltip.Root>
+						<div class="flex min-w-0 items-center gap-3">
+							<EntityMark name={record.attacker.name} src={record.attacker.logo_path} size="sm" tone="brand" />
+							<Tooltip.Root>
+								<Tooltip.Trigger>
+									{#snippet child({ props })}
+										{#if attackerHref}
+											<a
+												href={attackerHref}
+												{...props}
+												class="block max-w-full truncate text-lg font-bold text-brand outline-none transition-opacity hover:opacity-80 focus-visible:underline"
+											>
+												{record.attacker.name ?? t.recent.unknownActor}
+											</a>
+										{:else}
+											<span {...props} class="block max-w-full truncate text-lg font-bold text-brand">
+												{record.attacker.name ?? t.recent.unknownActor}
+											</span>
+										{/if}
+									{/snippet}
+								</Tooltip.Trigger>
+								<Tooltip.Content>{record.attacker.name ?? t.recent.unknownActor}</Tooltip.Content>
+							</Tooltip.Root>
+						</div>
 					</dd>
 					<p class="mt-0.5 truncate text-xs text-muted-foreground">{actorTypeLabel(record.attacker.actor_type, lang)}</p>
 				</div>
@@ -584,14 +593,19 @@
 						<h3 class="text-xs font-bold tracking-widest uppercase">{t.incident.targetProfile}</h3>
 					</div>
 
-					{#if victimHref}
-						<a href={victimHref} class="mb-1 block text-xl font-bold text-foreground outline-none transition-colors hover:text-brand focus-visible:underline">
-							{record.victim.name ?? t.recent.unknownTarget}
-						</a>
-					{:else}
-						<p class="mb-1 text-xl font-bold text-foreground">{record.victim.name ?? t.recent.unknownTarget}</p>
-					{/if}
-					<p class="font-mono text-sm text-muted-foreground">{record.victim.domain ?? t.incident.noDomain}</p>
+					<div class="flex min-w-0 items-start gap-3">
+						<EntityMark name={record.victim.name} src={record.victim.logo_path} size="lg" />
+						<div class="min-w-0 flex-1">
+							{#if victimHref}
+								<a href={victimHref} class="mb-1 block text-xl font-bold text-foreground outline-none transition-colors hover:text-brand focus-visible:underline">
+									{record.victim.name ?? t.recent.unknownTarget}
+								</a>
+							{:else}
+								<p class="mb-1 text-xl font-bold text-foreground">{record.victim.name ?? t.recent.unknownTarget}</p>
+							{/if}
+							<p class="truncate font-mono text-sm text-muted-foreground">{record.victim.domain ?? t.incident.noDomain}</p>
+						</div>
+					</div>
 
 					{#if record.victim.website_url || record.victim.social_links.length > 0}
 						<!-- The target's web presence: an icon-only website link beside the
@@ -652,13 +666,18 @@
 						<h3 class="text-xs font-bold tracking-widest uppercase">{t.incident.attackerProfile}</h3>
 					</div>
 
-					{#if attackerHref}
-						<a href={attackerHref} class="mb-3 block text-xl font-bold text-brand outline-none transition-opacity hover:opacity-80 focus-visible:underline">
-							{record.attacker.name ?? t.recent.unknownActor}
-						</a>
-					{:else}
-						<p class="mb-3 text-xl font-bold text-brand">{record.attacker.name ?? t.recent.unknownActor}</p>
-					{/if}
+					<div class="mb-3 flex min-w-0 items-start gap-3">
+						<EntityMark name={record.attacker.name} src={record.attacker.logo_path} size="lg" tone="brand" />
+						<div class="min-w-0 flex-1">
+							{#if attackerHref}
+								<a href={attackerHref} class="block text-xl font-bold text-brand outline-none transition-opacity hover:opacity-80 focus-visible:underline">
+									{record.attacker.name ?? t.recent.unknownActor}
+								</a>
+							{:else}
+								<p class="text-xl font-bold text-brand">{record.attacker.name ?? t.recent.unknownActor}</p>
+							{/if}
+						</div>
+					</div>
 					{#if record.attacker.summary}
 						<p class="mb-6 text-base leading-relaxed text-muted-foreground">{record.attacker.summary}</p>
 					{/if}

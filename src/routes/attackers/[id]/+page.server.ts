@@ -1,7 +1,7 @@
-import { DATABASE_URL } from '$env/static/private';
 import { error } from '@sveltejs/kit';
-import postgres from 'postgres';
 
+import { getAttackerLogoPath } from '$lib/entity-logos.generated';
+import { createSql } from '$lib/server/db/runtime';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
 import type { PageServerLoad } from './$types';
@@ -14,10 +14,11 @@ type AttackerRecord = {
 		actor_type: string | null;
 		summary: string | null;
 		malware_type: string | null;
-		malware_family: string | null;
-		variant: string | null;
-		attack_vector: string | null;
-	};
+			malware_family: string | null;
+			variant: string | null;
+			attack_vector: string | null;
+			logo_path: string | null;
+		};
 	summary: {
 		incident_count: number;
 		first_incident_date: string | null;
@@ -47,12 +48,8 @@ type AttackerRecord = {
 
 const stringArray = (value: unknown) => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []);
 
-export const load: PageServerLoad = async ({ locals, params }) => {
-	if (!DATABASE_URL) {
-		error(500, 'DATABASE_URL is not configured.');
-	}
-
-	const sql = postgres(DATABASE_URL, { max: 1 });
+export const load: PageServerLoad = async ({ locals, params, platform }) => {
+	const sql = createSql(platform);
 
 	try {
 		const [record] = await sql<AttackerRecord[]>`
@@ -138,32 +135,37 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 			...record,
 			attacker: {
 				...record.attacker,
-				aliases: stringArray(record.attacker.aliases)
+				aliases: stringArray(record.attacker.aliases),
+				logo_path: getAttackerLogoPath(record.attacker.id)
 			}
 		};
 
-		await translateRefs(locals.lang, [
-			fieldRef(translatedRecord.attacker, 'summary', {
-				context: 'Threat actor profile summary',
-				recordType: 'attacker',
-				recordId: translatedRecord.attacker.id,
-				fieldName: 'profile_summary'
-			}),
-			...translatedRecord.incidents.flatMap((incident) => [
-				fieldRef(incident, 'title', {
-					context: 'Linked incident title',
-					recordType: 'incident',
-					recordId: incident.id,
-					fieldName: 'title'
+		await translateRefs(
+			locals.lang,
+			[
+				fieldRef(translatedRecord.attacker, 'summary', {
+					context: 'Threat actor profile summary',
+					recordType: 'attacker',
+					recordId: translatedRecord.attacker.id,
+					fieldName: 'profile_summary'
 				}),
-				fieldRef(incident, 'short_description', {
-					context: 'Linked incident short description',
-					recordType: 'incident',
-					recordId: incident.id,
-					fieldName: 'description'
-				})
-			])
-		]);
+				...translatedRecord.incidents.flatMap((incident) => [
+					fieldRef(incident, 'title', {
+						context: 'Linked incident title',
+						recordType: 'incident',
+						recordId: incident.id,
+						fieldName: 'title'
+					}),
+					fieldRef(incident, 'short_description', {
+						context: 'Linked incident short description',
+						recordType: 'incident',
+						recordId: incident.id,
+						fieldName: 'description'
+					})
+				])
+			],
+			platform
+		);
 
 		return { record: translatedRecord };
 	} catch (cause) {

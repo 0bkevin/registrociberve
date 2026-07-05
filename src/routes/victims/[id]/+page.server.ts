@@ -1,7 +1,7 @@
-import { DATABASE_URL } from '$env/static/private';
 import { error } from '@sveltejs/kit';
-import postgres from 'postgres';
 
+import { getVictimLogoPath } from '$lib/entity-logos.generated';
+import { createSql } from '$lib/server/db/runtime';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
 import type { PageServerLoad } from './$types';
@@ -22,6 +22,7 @@ type VictimRecord = {
 		employee_count_min: number | null;
 		employee_count_max: number | null;
 		social_links: { platform: string; url: string; handle?: string }[];
+		logo_path: string | null;
 	};
 	summary: {
 		incident_count: number;
@@ -49,12 +50,8 @@ type VictimRecord = {
 	}[];
 };
 
-export const load: PageServerLoad = async ({ locals, params }) => {
-	if (!DATABASE_URL) {
-		error(500, 'DATABASE_URL is not configured.');
-	}
-
-	const sql = postgres(DATABASE_URL, { max: 1 });
+export const load: PageServerLoad = async ({ locals, params, platform }) => {
+	const sql = createSql(platform);
 
 	try {
 		const [record] = await sql<VictimRecord[]>`
@@ -149,31 +146,39 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 
 		const translatedRecord = {
 			...record,
-			victim: { ...record.victim, social_links: socialLinks }
+			victim: {
+				...record.victim,
+				social_links: socialLinks,
+				logo_path: getVictimLogoPath(record.victim.id)
+			}
 		};
 
-		await translateRefs(locals.lang, [
-			fieldRef(translatedRecord.victim, 'industry', {
-				context: 'Affected organization industry',
-				recordType: 'victim',
-				recordId: translatedRecord.victim.id,
-				fieldName: 'industry'
-			}),
-			...translatedRecord.incidents.flatMap((incident) => [
-				fieldRef(incident, 'title', {
-					context: 'Linked incident title',
-					recordType: 'incident',
-					recordId: incident.id,
-					fieldName: 'title'
+		await translateRefs(
+			locals.lang,
+			[
+				fieldRef(translatedRecord.victim, 'industry', {
+					context: 'Affected organization industry',
+					recordType: 'victim',
+					recordId: translatedRecord.victim.id,
+					fieldName: 'industry'
 				}),
-				fieldRef(incident, 'short_description', {
-					context: 'Linked incident short description',
-					recordType: 'incident',
-					recordId: incident.id,
-					fieldName: 'description'
-				})
-			])
-		]);
+				...translatedRecord.incidents.flatMap((incident) => [
+					fieldRef(incident, 'title', {
+						context: 'Linked incident title',
+						recordType: 'incident',
+						recordId: incident.id,
+						fieldName: 'title'
+					}),
+					fieldRef(incident, 'short_description', {
+						context: 'Linked incident short description',
+						recordType: 'incident',
+						recordId: incident.id,
+						fieldName: 'description'
+					})
+				])
+			],
+			platform
+		);
 
 		return { record: translatedRecord };
 	} catch (cause) {

@@ -6,7 +6,6 @@
 		ArrowUpRight,
 		Building2,
 		ChevronDown,
-		Crosshair,
 		Layers,
 		Users
 	} from '@lucide/svelte';
@@ -21,6 +20,7 @@
 		typeLabel
 	} from '$lib/i18n';
 	import type { LandingData } from '$lib/landing/types';
+	import EntityMark from '$lib/components/EntityMark.svelte';
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
@@ -483,11 +483,11 @@
 								</h3>
 								<div class="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
 									<span class="inline-flex min-w-0 items-center gap-1.5">
-										<Building2 class="size-3.5 shrink-0" />
+										<EntityMark name={it.victim_name} src={it.victim_logo_path} size="xs" />
 										<span class="truncate">{it.victim_name ?? t.recent.unknownTarget}</span>
 									</span>
 									<span class="inline-flex min-w-0 items-center gap-1.5 text-brand">
-										<Crosshair class="size-3.5 shrink-0" />
+										<EntityMark name={it.attacker_name} src={it.attacker_logo_path} size="xs" tone="brand" />
 										<span class="truncate">{it.attacker_name ?? t.recent.unknownActor}</span>
 									</span>
 								</div>

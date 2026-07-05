@@ -1,7 +1,7 @@
-import { DATABASE_URL } from '$env/static/private';
 import { error } from '@sveltejs/kit';
-import postgres from 'postgres';
 
+import { getAttackerLogoPath, getVictimLogoPath } from '$lib/entity-logos.generated';
+import { createSql } from '$lib/server/db/runtime';
 import type {
 	CountRow,
 	LandingData,
@@ -21,12 +21,8 @@ type MonthRow = { year: number | null; month: number | null; count: number };
  * affected sector, threat actor, organization type — and closes on what was
  * last added (recent). The breakdowns mirror the dedicated /statistics queries.
  */
-export async function loadLandingData(lang: Lang = 'es'): Promise<LandingData> {
-	if (!DATABASE_URL) {
-		error(500, 'DATABASE_URL is not configured.');
-	}
-
-	const sql = postgres(DATABASE_URL, { max: 1 });
+export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform | null): Promise<LandingData> {
+	const sql = createSql(platform);
 
 	try {
 		const [[summary], monthlyRows, byType, bySector, byActor, byOrgType, recent] =
@@ -89,17 +85,19 @@ export async function loadLandingData(lang: Lang = 'es'): Promise<LandingData> {
 						i.title,
 						i.incident_type,
 						i.verification_status,
+						v.victim_id,
 						v.name AS victim_name,
+						a.attacker_id,
 						a.name AS attacker_name,
 						COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)::text AS incident_date,
 						COALESCE(evidence.evidence_count, 0)::int AS evidence_count
 					FROM incidents i
 					LEFT JOIN LATERAL (
-						SELECT name FROM incident_victims
+						SELECT victim_id::text, name FROM incident_victims
 						WHERE incident_id = i.id ORDER BY name ASC NULLS LAST LIMIT 1
 					) v ON true
 					LEFT JOIN LATERAL (
-						SELECT name FROM incident_attackers
+						SELECT attacker_id::text, name FROM incident_attackers
 						WHERE incident_id = i.id ORDER BY name ASC NULLS LAST LIMIT 1
 					) a ON true
 					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
@@ -135,6 +133,11 @@ export async function loadLandingData(lang: Lang = 'es'): Promise<LandingData> {
 		const byMonth = filled.slice(-MONTHS_WINDOW);
 		let peakMonth: MonthPoint = { year: 0, month: 0, count: 0 };
 		for (const m of byMonth) if (m.count > peakMonth.count) peakMonth = { ...m };
+		const recentWithLogos = recent.map((incident) => ({
+			...incident,
+			victim_logo_path: getVictimLogoPath(incident.victim_id),
+			attacker_logo_path: getAttackerLogoPath(incident.attacker_id)
+		}));
 
 		const data = {
 			summary,
@@ -144,19 +147,20 @@ export async function loadLandingData(lang: Lang = 'es'): Promise<LandingData> {
 			bySector,
 			byActor,
 			byOrgType,
-			recent
+			recent: recentWithLogos
 		};
 
 		await translateRefs(
 			lang,
-			recent.map((incident) =>
+			recentWithLogos.map((incident) =>
 				fieldRef(incident, 'title', {
 					context: 'Recent incident title',
 					recordType: 'incident',
 					recordId: incident.id,
 					fieldName: 'title'
 				})
-			)
+			),
+			platform
 		);
 
 		return data;

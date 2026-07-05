@@ -11,7 +11,15 @@ declare global {
 		}
 		// interface PageData {}
 		// interface PageState {}
-		// interface Platform {}
+		interface Platform {
+			env?: {
+				DATABASE_URL?: string;
+				HYPERDRIVE?: {
+					connectionString: string;
+				};
+				TURNSTILE_SECRET_KEY?: string;
+			};
+		}
 	}
 }
 

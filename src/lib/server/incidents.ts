@@ -1,6 +1,4 @@
-import { DATABASE_URL } from '$env/static/private';
-import postgres from 'postgres';
-
+import { createSql, type Sql } from '$lib/server/db/runtime';
 import type { Lang } from '$lib/ui';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
@@ -89,15 +87,7 @@ const normalizeSort = (value: string | null | undefined) => {
 	return 'date_desc';
 };
 
-const createSql = () => {
-	if (!DATABASE_URL) {
-		throw new Error('DATABASE_URL is not configured.');
-	}
-
-	return postgres(DATABASE_URL, { max: 1 });
-};
-
-const orderByFor = (sql: ReturnType<typeof postgres>, sort: string) => {
+const orderByFor = (sql: Sql, sort: string) => {
 	if (sort === 'title_asc') {
 		return sql`title_sort ASC NULLS LAST, id ASC`;
 	}
@@ -131,7 +121,7 @@ const toList = (value: FacetParam): string[] => {
 	return raw.map((v) => String(v).trim()).filter((v) => v !== '' && v !== 'all');
 };
 
-const incidentWhere = (sql: ReturnType<typeof postgres>, filters: IncidentListFilters) => {
+const incidentWhere = (sql: Sql, filters: IncidentListFilters) => {
 	const search = normalizeText(filters.search);
 	const status = normalizeOption(filters.status) || null;
 	const types = toList(filters.type);
@@ -144,66 +134,74 @@ const incidentWhere = (sql: ReturnType<typeof postgres>, filters: IncidentListFi
 	const hasSources = filters.hasSources === true;
 
 	return sql`
-		(
-			${search} = ''
-			OR concat_ws(' ', i.title, i.incident_type, i.description) ILIKE ${`%${search}%`}
-			OR EXISTS (
-				SELECT 1
-				FROM incident_victims v_search
-				WHERE
-					v_search.incident_id = i.id
-					AND concat_ws(' ', v_search.name, v_search.sector, v_search.industry, v_search.organization_type) ILIKE ${`%${search}%`}
+			(
+				${search} = ''
+				OR concat_ws(' ', i.title, i.incident_type, i.description) ILIKE ${`%${search}%`}
+				OR EXISTS (
+					SELECT 1
+					FROM incident_victims v_search
+					WHERE
+						v_search.incident_id = i.id
+						AND concat_ws(' ', v_search.name, v_search.sector, v_search.industry, v_search.organization_type) ILIKE ${`%${search}%`}
+				)
+				OR EXISTS (
+					SELECT 1
+					FROM incident_attackers a_search
+					WHERE
+						a_search.incident_id = i.id
+						AND concat_ws(' ', a_search.name, a_search.incident_role, a_search.observed_summary) ILIKE ${`%${search}%`}
+				)
 			)
-			OR EXISTS (
-				SELECT 1
-				FROM incident_attackers a_search
-				WHERE
-					a_search.incident_id = i.id
-					AND concat_ws(' ', a_search.name, a_search.incident_role, a_search.observed_summary) ILIKE ${`%${search}%`}
+			AND (${status}::text IS NULL OR i.verification_status::text = ${status})
+			${
+				types.length
+					? sql`AND i.incident_type::text IN ${sql(types)}`
+					: sql``
+			}
+			${
+				sectors.length
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_victims fv
+						WHERE fv.incident_id = i.id AND fv.sector::text IN ${sql(sectors)}
+					)`
+					: sql``
+			}
+			${
+				orgTypes.length
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_victims fo
+						WHERE fo.incident_id = i.id AND fo.organization_type::text IN ${sql(orgTypes)}
+					)`
+					: sql``
+			}
+			${
+				actors.length
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_attackers fa
+						WHERE fa.incident_id = i.id AND fa.name IN ${sql(actors)}
+					)`
+					: sql``
+			}
+			${
+				years.length
+					? sql`AND EXTRACT(YEAR FROM (
+						SELECT COALESCE(ds.primary_timeline_date, ds.attacker_claimed_at, ds.publicly_reported_at)
+						FROM incident_date_summaries ds
+						WHERE ds.incident_id = i.id
+					))::int IN ${sql(years)}`
+					: sql``
+			}
+			AND (
+				${hasSources} = false
+				OR EXISTS (
+					SELECT 1 FROM incident_evidence_sources fe WHERE fe.incident_id = i.id
+				)
 			)
-		)
-		AND (${status}::text IS NULL OR i.verification_status::text = ${status})
-		AND (${types.length === 0} OR i.incident_type::text = ANY(${types}))
-		AND (
-			${sectors.length === 0}
-			OR EXISTS (
-				SELECT 1 FROM incident_victims fv
-				WHERE fv.incident_id = i.id AND fv.sector::text = ANY(${sectors})
-			)
-		)
-		AND (
-			${orgTypes.length === 0}
-			OR EXISTS (
-				SELECT 1 FROM incident_victims fo
-				WHERE fo.incident_id = i.id AND fo.organization_type::text = ANY(${orgTypes})
-			)
-		)
-		AND (
-			${actors.length === 0}
-			OR EXISTS (
-				SELECT 1 FROM incident_attackers fa
-				WHERE fa.incident_id = i.id AND fa.name = ANY(${actors})
-			)
-		)
-		AND (
-			${years.length === 0}
-			OR EXTRACT(YEAR FROM (
-				SELECT COALESCE(ds.primary_timeline_date, ds.attacker_claimed_at, ds.publicly_reported_at)
-				FROM incident_date_summaries ds
-				WHERE ds.incident_id = i.id
-			))::int = ANY(${years})
-		)
-		AND (
-			${hasSources} = false
-			OR EXISTS (
-				SELECT 1 FROM incident_evidence_sources fe WHERE fe.incident_id = i.id
-			)
-		)
-	`;
+		`;
 };
 
-export async function loadIncidentOptions() {
-	const sql = createSql();
+export async function loadIncidentOptions(platform?: App.Platform | null) {
+	const sql = createSql(platform);
 
 	try {
 		const [types, statuses, sectors, orgTypes, actors, years] = await Promise.all([
@@ -264,8 +262,8 @@ export async function loadIncidentOptions() {
 	}
 }
 
-export async function loadIncidentSummary() {
-	const sql = createSql();
+export async function loadIncidentSummary(platform?: App.Platform | null) {
+	const sql = createSql(platform);
 
 	try {
 		const [summary] = await sql<IncidentSummary[]>`
@@ -286,9 +284,10 @@ export async function loadIncidentSummary() {
 
 export async function loadIncidentPage(
 	filters: IncidentListFilters = {},
-	lang: Lang = 'es'
+	lang: Lang = 'es',
+	platform?: App.Platform | null
 ): Promise<IncidentListResult> {
-	const sql = createSql();
+	const sql = createSql(platform);
 	const sort = normalizeSort(filters.sort);
 	const page = normalizePage(filters.page);
 	const pageSize = normalizePageSize(filters.pageSize);
@@ -427,7 +426,8 @@ export async function loadIncidentPage(
 					recordId: incident.id,
 					fieldName: 'impact_description'
 				})
-			])
+			]),
+			platform
 		);
 
 		return {

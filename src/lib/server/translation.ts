@@ -3,8 +3,8 @@ import { createHash } from 'node:crypto';
 import { env } from '$env/dynamic/private';
 import { GT } from 'generaltranslation';
 import { nanoid } from 'nanoid';
-import postgres from 'postgres';
 
+import { createSql as createRuntimeSql } from '$lib/server/db/runtime';
 import type { Lang } from '$lib/ui';
 
 type TranslationMetadata = {
@@ -153,9 +153,12 @@ const translatedText = (result: unknown) => {
 	return result.translation;
 };
 
-const createSql = () => {
-	const url = env.DATABASE_URL?.trim();
-	return url ? postgres(url, { max: 1 }) : null;
+const createSql = (platform?: App.Platform | null) => {
+	try {
+		return createRuntimeSql(platform);
+	} catch {
+		return null;
+	}
 };
 
 const normalizeOptions = (options: string | TranslationRefOptions): TranslationRefOptions =>
@@ -245,8 +248,12 @@ const applyCachedTranslations = (targetLocale: string, items: PreparedTranslatio
 	return missing;
 };
 
-async function applyStoredTranslations(targetLocale: string, items: PreparedTranslation[]) {
-	const sql = createSql();
+async function applyStoredTranslations(
+	targetLocale: string,
+	items: PreparedTranslation[],
+	platform?: App.Platform | null
+) {
+	const sql = createSql(platform);
 	if (!sql || items.length === 0) return items;
 
 	try {
@@ -333,8 +340,13 @@ const warnMissingTranslations = (targetLocale: string, items: PreparedTranslatio
 	);
 };
 
-async function upsertStoredTranslations(targetLocale: string, items: PreparedTranslation[], translated: string[]) {
-	const sql = createSql();
+async function upsertStoredTranslations(
+	targetLocale: string,
+	items: PreparedTranslation[],
+	translated: string[],
+	platform?: App.Platform | null
+) {
+	const sql = createSql(platform);
 	if (!sql || items.length === 0) return;
 
 	const now = new Date();
@@ -373,7 +385,11 @@ async function upsertStoredTranslations(targetLocale: string, items: PreparedTra
 	}
 }
 
-async function fillMissingTranslations(targetLocale: string, items: PreparedTranslation[]) {
+async function fillMissingTranslations(
+	targetLocale: string,
+	items: PreparedTranslation[],
+	platform?: App.Platform | null
+) {
 	if (!hasCredentials() || items.length === 0) return;
 
 	const gt = clientFor(targetLocale);
@@ -406,23 +422,23 @@ async function fillMissingTranslations(targetLocale: string, items: PreparedTran
 		successfulItems.forEach((item, index) => {
 			remember(cacheKey(item.sourceHash, targetLocale, item.context), successfulTranslations[index]);
 		});
-		await upsertStoredTranslations(targetLocale, successfulItems, successfulTranslations);
+		await upsertStoredTranslations(targetLocale, successfulItems, successfulTranslations, platform);
 	}
 }
 
-export async function translateRefs(lang: Lang, refs: TranslationRef[]) {
+export async function translateRefs(lang: Lang, refs: TranslationRef[], platform?: App.Platform | null) {
 	const targetLocale = targetLocaleFor(lang);
 	if (!shouldTranslate(lang, targetLocale)) return;
 
 	const prepared = prepareRefs(refs);
 	const uncached = applyCachedTranslations(targetLocale, prepared);
-	const missing = await applyStoredTranslations(targetLocale, uncached);
+	const missing = await applyStoredTranslations(targetLocale, uncached, platform);
 
 	if (missing.length === 0) return;
 	warnMissingTranslations(targetLocale, missing);
 
 	if (runtimeFallbackEnabled()) {
-		void fillMissingTranslations(targetLocale, missing).catch((cause) => {
+		void fillMissingTranslations(targetLocale, missing, platform).catch((cause) => {
 			console.warn('General Translation background fill failed; using source text for now.', cause);
 		});
 	}

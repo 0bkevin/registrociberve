@@ -1,7 +1,7 @@
-import { DATABASE_URL } from '$env/static/private';
 import { error } from '@sveltejs/kit';
-import postgres from 'postgres';
 
+import { getAttackerLogoPath } from '$lib/entity-logos.generated';
+import { createSql } from '$lib/server/db/runtime';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
 import type { PageServerLoad } from './$types';
@@ -22,14 +22,11 @@ type AttackerRow = {
 	latest_incident_slug: string | null;
 	latest_incident_source_key: string | null;
 	latest_incident_title: string | null;
+	logo_path: string | null;
 };
 
-export const load: PageServerLoad = async ({ locals }) => {
-	if (!DATABASE_URL) {
-		error(500, 'DATABASE_URL is not configured.');
-	}
-
-	const sql = postgres(DATABASE_URL, { max: 1 });
+export const load: PageServerLoad = async ({ locals, platform }) => {
+	const sql = createSql(platform);
 
 	try {
 		const attackers = await sql<AttackerRow[]>`
@@ -103,9 +100,14 @@ export const load: PageServerLoad = async ({ locals }) => {
 			FROM attackers
 		`;
 
+		const attackersWithLogos = attackers.map((attacker) => ({
+			...attacker,
+			logo_path: getAttackerLogoPath(attacker.id)
+		}));
+
 		await translateRefs(
 			locals.lang,
-			attackers.flatMap((attacker) => [
+			attackersWithLogos.flatMap((attacker) => [
 				fieldRef(attacker, 'summary', {
 					context: 'Threat actor profile summary',
 					recordType: 'attacker',
@@ -118,10 +120,11 @@ export const load: PageServerLoad = async ({ locals }) => {
 					recordId: attacker.latest_incident_source_key,
 					fieldName: 'title'
 				})
-			])
+			]),
+			platform
 		);
 
-		return { attackers, summary };
+		return { attackers: attackersWithLogos, summary };
 	} catch (cause) {
 		console.error(cause);
 		error(500, 'Unable to load attackers from the database.');

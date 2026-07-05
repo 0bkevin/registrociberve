@@ -16,7 +16,7 @@ const parsePageSize = (show: string | null) => {
 	return n === 15 || n === 30 || n === 60 ? n : INCIDENT_PAGE_SIZE;
 };
 
-export const GET: RequestHandler = async ({ locals, url }) => {
+export const GET: RequestHandler = async ({ locals, platform, url }) => {
 	const page = await loadIncidentPage({
 		search: url.searchParams.get('search'),
 		status: url.searchParams.get('status'),
@@ -29,7 +29,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 		sort: url.searchParams.get('sort'),
 		page: parsePage(url.searchParams.get('page')),
 		pageSize: parsePageSize(url.searchParams.get('show'))
-	}, locals.lang);
+	}, locals.lang, platform);
 
 	return json(page);
 };

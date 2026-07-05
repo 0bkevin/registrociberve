@@ -1,17 +1,27 @@
 import { json } from '@sveltejs/kit';
 
-import { db, schema } from '$lib/server/db';
+import { createDb, schema } from '$lib/server/db';
+import { verifySubmissionProtection } from '$lib/server/submission-protection';
 import { correctionReportSchema, formatSubmissionErrors } from '$lib/submissions/schemas';
 
 import type { RequestHandler } from './$types';
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async (event) => {
+	const { request } = event;
 	let body: unknown;
 
 	try {
 		body = await request.json();
 	} catch {
 		return json({ message: 'Invalid JSON payload.', errors: { form: 'Invalid JSON payload.' } }, { status: 400 });
+	}
+
+	const protection = await verifySubmissionProtection(event, body);
+	if (!protection.ok) {
+		return json(
+			{ message: protection.errors.form, errors: protection.errors },
+			{ status: protection.status }
+		);
 	}
 
 	const result = correctionReportSchema.safeParse(body);
@@ -22,8 +32,11 @@ export const POST: RequestHandler = async ({ request }) => {
 		);
 	}
 
+	let connection: ReturnType<typeof createDb> | null = null;
+
 	try {
-		await db.insert(schema.recordCorrectionReports).values({
+		connection = createDb(event.platform);
+		await connection.db.insert(schema.recordCorrectionReports).values({
 			recordType: result.data.recordType,
 			recordId: result.data.recordId,
 			recordTitle: result.data.recordTitle,
@@ -41,5 +54,7 @@ export const POST: RequestHandler = async ({ request }) => {
 			{ message: 'Unable to save the report right now.', errors: { form: 'Unable to save the report right now.' } },
 			{ status: 500 }
 		);
+	} finally {
+		await connection?.sql.end({ timeout: 1 });
 	}
 };

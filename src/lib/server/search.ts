@@ -1,6 +1,4 @@
-import { DATABASE_URL } from '$env/static/private';
-import postgres from 'postgres';
-
+import { createSql, hasDatabaseConnection } from '$lib/server/db/runtime';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 import type { Lang } from '$lib/ui';
 
@@ -44,12 +42,16 @@ const GROUP_LIMIT = 6;
 
 const empty = (): SearchResults => ({ incidents: [], actors: [], objectives: [] });
 
-export async function searchAll(query: string | null | undefined, lang: Lang = 'es'): Promise<SearchResults> {
+export async function searchAll(
+	query: string | null | undefined,
+	lang: Lang = 'es',
+	platform?: App.Platform | null
+): Promise<SearchResults> {
 	const q = query?.trim() ?? '';
-	if (!q || !DATABASE_URL) return empty();
+	if (!q || !hasDatabaseConnection(platform)) return empty();
 
 	const pat = `%${q}%`;
-	const sql = postgres(DATABASE_URL, { max: 1 });
+	const sql = createSql(platform);
 
 	try {
 		const [incidents, actors, objectives] = await Promise.all([
@@ -120,7 +122,8 @@ export async function searchAll(query: string | null | undefined, lang: Lang = '
 					recordId: incident.id,
 					fieldName: 'title'
 				})
-			)
+			),
+			platform
 		);
 
 		return { incidents, actors, objectives };

@@ -3,6 +3,7 @@
 	import { getContext } from 'svelte';
 	import { Check, ChevronDown, ChevronLeft, ChevronRight, Search } from '@lucide/svelte';
 
+	import EntityMark from '$lib/components/EntityMark.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, formatDate, orgTypeLabel, sectorLabel } from '$lib/i18n';
@@ -23,6 +24,7 @@
 		latest_incident_slug: string | null;
 		latest_incident_source_key: string | null;
 		latest_incident_title: string | null;
+		logo_path: string | null;
 	};
 
 	type VictimsPageData = {
@@ -104,7 +106,8 @@
 				key: victim.id,
 				label: victim.name ?? t.recent.unknownTarget,
 				count: victim.incident_count,
-				href: victimHref(victim)
+				href: victimHref(victim),
+				logo_path: victim.logo_path
 			}))
 	);
 	const topTargetPeak = $derived(Math.max(1, ...topTargetRows.map((row) => row.count)));
@@ -490,7 +493,10 @@
 								class="block rounded-lg px-2.5 py-2 transition-colors outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring/30"
 							>
 								<span class="flex min-w-0 items-center justify-between gap-3 text-xs">
-									<span class="truncate font-semibold text-foreground">{row.label}</span>
+									<span class="flex min-w-0 items-center gap-2">
+										<EntityMark name={row.label} src={row.logo_path} size="xs" />
+										<span class="truncate font-semibold text-foreground">{row.label}</span>
+									</span>
 									<span class="tnum shrink-0 text-muted-foreground">{fmt(row.count)}</span>
 								</span>
 								<span
@@ -518,33 +524,36 @@
 					<li>
 						<a
 							href={victimHref(v)}
-							class="group block rounded-xl border border-border p-5 outline-none transition-colors hover:border-brand/30 hover:bg-muted/30 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand"
+							class="group flex gap-4 rounded-xl border border-border p-5 outline-none transition-colors hover:border-brand/30 hover:bg-muted/30 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand"
 						>
-							<!-- kicker: sector + last seen -->
-							<div class="flex items-center justify-between gap-3">
-								<span class="text-[11px] font-bold tracking-wider text-brand uppercase">
-									{v.sector ? sectorLabel(v.sector, lang) : e.noSector}
-								</span>
-								<time class="tnum shrink-0 text-xs text-muted-foreground">
-									{formatDate(v.last_incident_date, lang) ?? t.recent.undated}
-								</time>
-							</div>
+							<EntityMark name={v.name} src={v.logo_path} size="md" />
+							<div class="min-w-0 flex-1">
+								<!-- kicker: sector + last seen -->
+								<div class="flex items-center justify-between gap-3">
+									<span class="truncate text-[11px] font-bold tracking-wider text-brand uppercase">
+										{v.sector ? sectorLabel(v.sector, lang) : e.noSector}
+									</span>
+									<time class="tnum shrink-0 text-xs text-muted-foreground">
+										{formatDate(v.last_incident_date, lang) ?? t.recent.undated}
+									</time>
+								</div>
 
-							<!-- name: the hero of the card -->
-							<h2
-								class="mt-1.5 line-clamp-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand sm:text-lg"
-							>
-								{v.name ?? t.recent.unknownTarget}
-							</h2>
+								<!-- name: the hero of the card -->
+								<h2
+									class="mt-1.5 line-clamp-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand sm:text-lg"
+								>
+									{v.name ?? t.recent.unknownTarget}
+								</h2>
 
-							<!-- domain · org type · incident count -->
-							<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
-								{#each metaLine(v) as part, i (i)}
-									{#if i > 0}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
-									<span class="truncate">{part}</span>
-								{/each}
-								{#if metaLine(v).length}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
-								<span class="tnum shrink-0">{e.incidents(v.incident_count)}</span>
+								<!-- domain · org type · incident count -->
+								<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
+									{#each metaLine(v) as part, i (i)}
+										{#if i > 0}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
+										<span class="truncate">{part}</span>
+									{/each}
+									{#if metaLine(v).length}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
+									<span class="tnum shrink-0">{e.incidents(v.incident_count)}</span>
+								</div>
 							</div>
 						</a>
 					</li>

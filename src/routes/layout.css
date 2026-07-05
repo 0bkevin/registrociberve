@@ -74,6 +74,16 @@
 	--hero-accent: oklch(0.74 0.13 22);
 	--hero-panel: oklch(1 0 0 / 0.06);
 
+	/*
+	 * Logo substrate: a constant, faintly warm near-white, identical in light and
+	 * dark. Fetched entity logos are favicons authored for light backgrounds, so
+	 * they seat on this instead of a theme-following surface. In light mode it
+	 * disappears into the page (the logo just floats, no card); in dark mode it
+	 * keeps transparent dark-ink logos legible and white-bg logos from glaring as
+	 * hard rectangles. Never overridden in .dark.
+	 */
+	--logo-surface: oklch(0.98 0.005 20);
+
 	--radius: 0.5rem;
 
 	--sidebar: oklch(0.985 0.004 20);
@@ -144,6 +154,7 @@
 	--color-hero-bar-peak: var(--hero-bar-peak);
 	--color-hero-accent: var(--hero-accent);
 	--color-hero-panel: var(--hero-panel);
+	--color-logo-surface: var(--logo-surface);
 	--color-hero-verified: var(--hero-verified);
 	--color-hero-partial: var(--hero-partial);
 	--color-verified: var(--verified);

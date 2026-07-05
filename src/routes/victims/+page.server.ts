@@ -1,7 +1,7 @@
-import { DATABASE_URL } from '$env/static/private';
 import { error } from '@sveltejs/kit';
-import postgres from 'postgres';
 
+import { getVictimLogoPath } from '$lib/entity-logos.generated';
+import { createSql } from '$lib/server/db/runtime';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
 import type { PageServerLoad } from './$types';
@@ -26,14 +26,11 @@ type VictimRow = {
 	latest_incident_slug: string | null;
 	latest_incident_source_key: string | null;
 	latest_incident_title: string | null;
+	logo_path: string | null;
 };
 
-export const load: PageServerLoad = async ({ locals }) => {
-	if (!DATABASE_URL) {
-		error(500, 'DATABASE_URL is not configured.');
-	}
-
-	const sql = postgres(DATABASE_URL, { max: 1 });
+export const load: PageServerLoad = async ({ locals, platform }) => {
+	const sql = createSql(platform);
 
 	try {
 		const victims = await sql<VictimRow[]>`
@@ -87,9 +84,14 @@ export const load: PageServerLoad = async ({ locals }) => {
 			FROM victims
 		`;
 
+		const victimsWithLogos = victims.map((victim) => ({
+			...victim,
+			logo_path: getVictimLogoPath(victim.id)
+		}));
+
 		await translateRefs(
 			locals.lang,
-			victims.flatMap((victim) => [
+			victimsWithLogos.flatMap((victim) => [
 				fieldRef(victim, 'industry', {
 					context: 'Affected organization industry',
 					recordType: 'victim',
@@ -102,10 +104,11 @@ export const load: PageServerLoad = async ({ locals }) => {
 					recordId: victim.latest_incident_source_key,
 					fieldName: 'title'
 				})
-			])
+			]),
+			platform
 		);
 
-		return { victims, summary };
+		return { victims: victimsWithLogos, summary };
 	} catch (cause) {
 		console.error(cause);
 		error(500, 'Unable to load victims from the database.');

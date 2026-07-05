@@ -3,6 +3,7 @@
 	import { getContext } from 'svelte';
 	import { Check, ChevronDown, ChevronLeft, ChevronRight, Search } from '@lucide/svelte';
 
+	import EntityMark from '$lib/components/EntityMark.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { actorTypeLabel, copy, formatDate, technicalDescriptorLabel } from '$lib/i18n';
@@ -24,6 +25,7 @@
 		latest_incident_slug: string | null;
 		latest_incident_source_key: string | null;
 		latest_incident_title: string | null;
+		logo_path: string | null;
 	};
 
 	type AttackersPageData = {
@@ -106,7 +108,8 @@
 				key: attacker.id,
 				label: attacker.name ?? t.recent.unknownActor,
 				count: attacker.incident_count,
-				href: attackerHref(attacker)
+				href: attackerHref(attacker),
+				logo_path: attacker.logo_path
 			}))
 	);
 	const topActorPeak = $derived(Math.max(1, ...topActorRows.map((row) => row.count)));
@@ -492,7 +495,10 @@
 								class="block rounded-lg px-2.5 py-2 transition-colors outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring/30"
 							>
 								<span class="flex min-w-0 items-center justify-between gap-3 text-xs">
-									<span class="truncate font-semibold text-foreground">{row.label}</span>
+									<span class="flex min-w-0 items-center gap-2">
+										<EntityMark name={row.label} src={row.logo_path} size="xs" tone="brand" />
+										<span class="truncate font-semibold text-foreground">{row.label}</span>
+									</span>
 									<span class="tnum shrink-0 text-muted-foreground">{fmt(row.count)}</span>
 								</span>
 								<span
@@ -520,33 +526,36 @@
 					<li>
 						<a
 							href={attackerHref(a)}
-							class="group block rounded-xl border border-border p-5 outline-none transition-colors hover:border-brand/30 hover:bg-muted/30 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand"
+							class="group flex gap-4 rounded-xl border border-border p-5 outline-none transition-colors hover:border-brand/30 hover:bg-muted/30 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand"
 						>
-							<!-- kicker: actor type + last seen -->
-							<div class="flex items-center justify-between gap-3">
-								<span class="text-[11px] font-bold tracking-wider text-brand uppercase">
-									{a.actor_type ? actorTypeLabel(a.actor_type, lang) : e.untyped}
-								</span>
-								<time class="tnum shrink-0 text-xs text-muted-foreground">
-									{formatDate(a.last_incident_date, lang) ?? t.recent.undated}
-								</time>
-							</div>
+							<EntityMark name={a.name} src={a.logo_path} size="md" tone="brand" />
+							<div class="min-w-0 flex-1">
+								<!-- kicker: actor type + last seen -->
+								<div class="flex items-center justify-between gap-3">
+									<span class="truncate text-[11px] font-bold tracking-wider text-brand uppercase">
+										{a.actor_type ? actorTypeLabel(a.actor_type, lang) : e.untyped}
+									</span>
+									<time class="tnum shrink-0 text-xs text-muted-foreground">
+										{formatDate(a.last_incident_date, lang) ?? t.recent.undated}
+									</time>
+								</div>
 
-							<!-- name: the hero of the card -->
-							<h2
-								class="mt-1.5 line-clamp-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand sm:text-lg"
-							>
-								{a.name ?? t.recent.unknownActor}
-							</h2>
+								<!-- name: the hero of the card -->
+								<h2
+									class="mt-1.5 line-clamp-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand sm:text-lg"
+								>
+									{a.name ?? t.recent.unknownActor}
+								</h2>
 
-							<!-- aliases · technique · incident count -->
-							<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
-								{#each aliasLine(a, lang) as part, i (i)}
-									{#if i > 0}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
-									<span class="truncate">{part}</span>
-								{/each}
-								{#if aliasLine(a, lang).length}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
-								<span class="tnum shrink-0">{e.incidents(a.incident_count)}</span>
+								<!-- aliases · technique · incident count -->
+								<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
+									{#each aliasLine(a, lang) as part, i (i)}
+										{#if i > 0}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
+										<span class="truncate">{part}</span>
+									{/each}
+									{#if aliasLine(a, lang).length}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
+									<span class="tnum shrink-0">{e.incidents(a.incident_count)}</span>
+								</div>
 							</div>
 						</a>
 					</li>
