@@ -2,6 +2,8 @@ import { DATABASE_URL } from '$env/static/private';
 import { error } from '@sveltejs/kit';
 import postgres from 'postgres';
 
+import { fieldRef, translateRefs } from '$lib/server/translation';
+
 import type { PageServerLoad } from './$types';
 
 type AttackerRecord = {
@@ -45,7 +47,7 @@ type AttackerRecord = {
 
 const stringArray = (value: unknown) => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []);
 
-export const load: PageServerLoad = async ({ params }) => {
+export const load: PageServerLoad = async ({ locals, params }) => {
 	if (!DATABASE_URL) {
 		error(500, 'DATABASE_URL is not configured.');
 	}
@@ -132,15 +134,38 @@ export const load: PageServerLoad = async ({ params }) => {
 			error(404, 'Attacker not found.');
 		}
 
-		return {
-			record: {
-				...record,
-				attacker: {
-					...record.attacker,
-					aliases: stringArray(record.attacker.aliases)
-				}
+		const translatedRecord = {
+			...record,
+			attacker: {
+				...record.attacker,
+				aliases: stringArray(record.attacker.aliases)
 			}
 		};
+
+		await translateRefs(locals.lang, [
+			fieldRef(translatedRecord.attacker, 'summary', {
+				context: 'Threat actor profile summary',
+				recordType: 'attacker',
+				recordId: translatedRecord.attacker.id,
+				fieldName: 'profile_summary'
+			}),
+			...translatedRecord.incidents.flatMap((incident) => [
+				fieldRef(incident, 'title', {
+					context: 'Linked incident title',
+					recordType: 'incident',
+					recordId: incident.id,
+					fieldName: 'title'
+				}),
+				fieldRef(incident, 'short_description', {
+					context: 'Linked incident short description',
+					recordType: 'incident',
+					recordId: incident.id,
+					fieldName: 'description'
+				})
+			])
+		]);
+
+		return { record: translatedRecord };
 	} catch (cause) {
 		if (cause && typeof cause === 'object' && 'status' in cause) {
 			throw cause;

@@ -5,6 +5,6 @@ import { loadStatistics, parseStatisticsFilters } from '$lib/server/statistics';
 import type { RequestHandler } from './$types';
 
 /** Filtered statistics payload for the expanded-chart modal. */
-export const GET: RequestHandler = async ({ url }) => {
-	return json(await loadStatistics(parseStatisticsFilters(url.searchParams)));
+export const GET: RequestHandler = async ({ locals, url }) => {
+	return json(await loadStatistics(parseStatisticsFilters(url.searchParams), locals.lang));
 };

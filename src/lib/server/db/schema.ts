@@ -409,6 +409,38 @@ export const incidentSubmissions = pgTable(
 	]
 );
 
+export const recordTranslations = pgTable(
+	'record_translations',
+	{
+		id: primaryId().primaryKey(),
+		recordType: text('record_type').notNull(),
+		recordId: text('record_id').notNull(),
+		fieldName: text('field_name').notNull(),
+		sourceLocale: text('source_locale').notNull().default('es'),
+		targetLocale: text('target_locale').notNull(),
+		sourceHash: text('source_hash').notNull(),
+		sourceText: text('source_text').notNull(),
+		translatedText: text('translated_text').notNull(),
+		provider: text('provider').notNull().default('generaltranslation'),
+		...timestamps
+	},
+	(table) => [
+		unique('record_translations_current_key').on(
+			table.recordType,
+			table.recordId,
+			table.fieldName,
+			table.sourceLocale,
+			table.targetLocale
+		),
+		index('record_translations_lookup_idx').on(
+			table.recordType,
+			table.recordId,
+			table.targetLocale
+		),
+		index('record_translations_source_hash_idx').on(table.sourceHash)
+	]
+);
+
 
 
 
@@ -508,3 +540,5 @@ export type RecordCorrectionReport = typeof recordCorrectionReports.$inferSelect
 export type NewRecordCorrectionReport = typeof recordCorrectionReports.$inferInsert;
 export type IncidentSubmission = typeof incidentSubmissions.$inferSelect;
 export type NewIncidentSubmission = typeof incidentSubmissions.$inferInsert;
+export type RecordTranslation = typeof recordTranslations.$inferSelect;
+export type NewRecordTranslation = typeof recordTranslations.$inferInsert;

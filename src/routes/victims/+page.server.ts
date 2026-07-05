@@ -2,6 +2,8 @@ import { DATABASE_URL } from '$env/static/private';
 import { error } from '@sveltejs/kit';
 import postgres from 'postgres';
 
+import { fieldRef, translateRefs } from '$lib/server/translation';
+
 import type { PageServerLoad } from './$types';
 
 type VictimRow = {
@@ -26,7 +28,7 @@ type VictimRow = {
 	latest_incident_title: string | null;
 };
 
-export const load: PageServerLoad = async () => {
+export const load: PageServerLoad = async ({ locals }) => {
 	if (!DATABASE_URL) {
 		error(500, 'DATABASE_URL is not configured.');
 	}
@@ -84,6 +86,24 @@ export const load: PageServerLoad = async () => {
 				(SELECT count(*)::int FROM incident_victims WHERE victim_id IS NOT NULL) AS linked_incidents
 			FROM victims
 		`;
+
+		await translateRefs(
+			locals.lang,
+			victims.flatMap((victim) => [
+				fieldRef(victim, 'industry', {
+					context: 'Affected organization industry',
+					recordType: 'victim',
+					recordId: victim.id,
+					fieldName: 'industry'
+				}),
+				fieldRef(victim, 'latest_incident_title', {
+					context: 'Latest incident title',
+					recordType: 'incident',
+					recordId: victim.latest_incident_source_key,
+					fieldName: 'title'
+				})
+			])
+		);
 
 		return { victims, summary };
 	} catch (cause) {

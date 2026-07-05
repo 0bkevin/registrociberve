@@ -1,6 +1,9 @@
 import { DATABASE_URL } from '$env/static/private';
 import postgres from 'postgres';
 
+import type { Lang } from '$lib/ui';
+import { fieldRef, translateRefs } from '$lib/server/translation';
+
 export type IncidentRow = {
 	id: string;
 	source_key: string;
@@ -11,6 +14,7 @@ export type IncidentRow = {
 	incident_status: string | null;
 	verification_status: string | null;
 	impact_level: string | null;
+	victim_id: string | null;
 	victim_name: string | null;
 	sector: string | null;
 	industry: string | null;
@@ -280,7 +284,10 @@ export async function loadIncidentSummary() {
 	}
 }
 
-export async function loadIncidentPage(filters: IncidentListFilters = {}): Promise<IncidentListResult> {
+export async function loadIncidentPage(
+	filters: IncidentListFilters = {},
+	lang: Lang = 'es'
+): Promise<IncidentListResult> {
 	const sql = createSql();
 	const sort = normalizeSort(filters.sort);
 	const page = normalizePage(filters.page);
@@ -336,6 +343,7 @@ export async function loadIncidentPage(filters: IncidentListFilters = {}): Promi
 				i.incident_status,
 				i.verification_status,
 				i.impact_level,
+				v.victim_id,
 				v.name AS victim_name,
 				v.sector,
 				v.industry,
@@ -354,6 +362,7 @@ export async function loadIncidentPage(filters: IncidentListFilters = {}): Promi
 			LEFT JOIN LATERAL (
 				SELECT
 					v_item.name,
+					v_item.victim_id::text,
 					v_item.sector,
 					v_item.industry,
 					v_item.organization_type
@@ -390,6 +399,36 @@ export async function loadIncidentPage(filters: IncidentListFilters = {}): Promi
 		`;
 
 		const total = totalRow?.total ?? 0;
+
+		await translateRefs(
+			lang,
+			incidents.flatMap((incident) => [
+				fieldRef(incident, 'title', {
+					context: 'Incident title',
+					recordType: 'incident',
+					recordId: incident.id,
+					fieldName: 'title'
+				}),
+				fieldRef(incident, 'short_description', {
+					context: 'Incident short description',
+					recordType: 'incident',
+					recordId: incident.id,
+					fieldName: 'description'
+				}),
+				fieldRef(incident, 'industry', {
+					context: 'Affected organization industry',
+					recordType: 'incident_victim',
+					recordId: incident.victim_id ? `${incident.id}:${incident.victim_id}` : null,
+					fieldName: 'industry'
+				}),
+				fieldRef(incident, 'impact_summary', {
+					context: 'Incident impact summary',
+					recordType: 'incident_impact',
+					recordId: incident.id,
+					fieldName: 'impact_description'
+				})
+			])
+		);
 
 		return {
 			incidents,

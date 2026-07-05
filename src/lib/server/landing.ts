@@ -9,6 +9,8 @@ import type {
 	RecentIncident,
 	SummaryRow
 } from '$lib/landing/types';
+import { fieldRef, translateRefs } from '$lib/server/translation';
+import type { Lang } from '$lib/ui';
 
 type MonthRow = { year: number | null; month: number | null; count: number };
 
@@ -19,7 +21,7 @@ type MonthRow = { year: number | null; month: number | null; count: number };
  * affected sector, threat actor, organization type — and closes on what was
  * last added (recent). The breakdowns mirror the dedicated /statistics queries.
  */
-export async function loadLandingData(): Promise<LandingData> {
+export async function loadLandingData(lang: Lang = 'es'): Promise<LandingData> {
 	if (!DATABASE_URL) {
 		error(500, 'DATABASE_URL is not configured.');
 	}
@@ -134,7 +136,7 @@ export async function loadLandingData(): Promise<LandingData> {
 		let peakMonth: MonthPoint = { year: 0, month: 0, count: 0 };
 		for (const m of byMonth) if (m.count > peakMonth.count) peakMonth = { ...m };
 
-		return {
+		const data = {
 			summary,
 			byMonth,
 			peakMonth,
@@ -144,6 +146,20 @@ export async function loadLandingData(): Promise<LandingData> {
 			byOrgType,
 			recent
 		};
+
+		await translateRefs(
+			lang,
+			recent.map((incident) =>
+				fieldRef(incident, 'title', {
+					context: 'Recent incident title',
+					recordType: 'incident',
+					recordId: incident.id,
+					fieldName: 'title'
+				})
+			)
+		);
+
+		return data;
 	} catch (cause) {
 		console.error(cause);
 		error(500, 'Unable to load data from the database.');

@@ -13,6 +13,9 @@ import { DATABASE_URL } from '$env/static/private';
 import { error } from '@sveltejs/kit';
 import postgres from 'postgres';
 
+import { fieldRef, hashSource, translateRefs } from '$lib/server/translation';
+import type { Lang } from '$lib/ui';
+
 export type StatsRange = { from: string; to: string };
 export type StatsRequirement =
 	| 'official_response'
@@ -402,7 +405,7 @@ async function loadStatsFilterOptions(sql: Sql): Promise<StatsFilterOptions> {
 	};
 }
 
-export async function loadStatistics(filters: StatsFilters) {
+export async function loadStatistics(filters: StatsFilters, lang: Lang = 'es') {
 	if (!DATABASE_URL) {
 		error(500, 'DATABASE_URL is not configured.');
 	}
@@ -1187,6 +1190,18 @@ export async function loadStatistics(filters: StatsFilters) {
 			`,
 			loadStatsFilterOptions(sql)
 		]);
+
+		await translateRefs(
+			lang,
+			exposedDataTypes.map((row) =>
+				fieldRef(row, 'label', {
+					context: 'Exposed data type statistics label',
+					recordType: 'term',
+					recordId: 'exposed_data_types',
+					fieldName: hashSource(row.label)
+				})
+			)
+		);
 
 		return {
 			summary,

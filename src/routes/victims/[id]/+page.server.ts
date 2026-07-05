@@ -2,6 +2,8 @@ import { DATABASE_URL } from '$env/static/private';
 import { error } from '@sveltejs/kit';
 import postgres from 'postgres';
 
+import { fieldRef, translateRefs } from '$lib/server/translation';
+
 import type { PageServerLoad } from './$types';
 
 type VictimRecord = {
@@ -47,7 +49,7 @@ type VictimRecord = {
 	}[];
 };
 
-export const load: PageServerLoad = async ({ params }) => {
+export const load: PageServerLoad = async ({ locals, params }) => {
 	if (!DATABASE_URL) {
 		error(500, 'DATABASE_URL is not configured.');
 	}
@@ -145,7 +147,35 @@ export const load: PageServerLoad = async ({ params }) => {
 				)
 			: [];
 
-		return { record: { ...record, victim: { ...record.victim, social_links: socialLinks } } };
+		const translatedRecord = {
+			...record,
+			victim: { ...record.victim, social_links: socialLinks }
+		};
+
+		await translateRefs(locals.lang, [
+			fieldRef(translatedRecord.victim, 'industry', {
+				context: 'Affected organization industry',
+				recordType: 'victim',
+				recordId: translatedRecord.victim.id,
+				fieldName: 'industry'
+			}),
+			...translatedRecord.incidents.flatMap((incident) => [
+				fieldRef(incident, 'title', {
+					context: 'Linked incident title',
+					recordType: 'incident',
+					recordId: incident.id,
+					fieldName: 'title'
+				}),
+				fieldRef(incident, 'short_description', {
+					context: 'Linked incident short description',
+					recordType: 'incident',
+					recordId: incident.id,
+					fieldName: 'description'
+				})
+			])
+		]);
+
+		return { record: translatedRecord };
 	} catch (cause) {
 		if (cause && typeof cause === 'object' && 'status' in cause) {
 			throw cause;

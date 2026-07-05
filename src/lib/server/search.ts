@@ -1,6 +1,9 @@
 import { DATABASE_URL } from '$env/static/private';
 import postgres from 'postgres';
 
+import { fieldRef, translateRefs } from '$lib/server/translation';
+import type { Lang } from '$lib/ui';
+
 /**
  * Unified registry search across the three entities the palette exposes:
  * incidents (events), actors (attackers), and objectives (victims). Each group
@@ -41,7 +44,7 @@ const GROUP_LIMIT = 6;
 
 const empty = (): SearchResults => ({ incidents: [], actors: [], objectives: [] });
 
-export async function searchAll(query: string | null | undefined): Promise<SearchResults> {
+export async function searchAll(query: string | null | undefined, lang: Lang = 'es'): Promise<SearchResults> {
 	const q = query?.trim() ?? '';
 	if (!q || !DATABASE_URL) return empty();
 
@@ -107,6 +110,18 @@ export async function searchAll(query: string | null | undefined): Promise<Searc
 				LIMIT ${GROUP_LIMIT}
 			`
 		]);
+
+		await translateRefs(
+			lang,
+			incidents.map((incident) =>
+				fieldRef(incident, 'title', {
+					context: 'Search result incident title',
+					recordType: 'incident',
+					recordId: incident.id,
+					fieldName: 'title'
+				})
+			)
+		);
 
 		return { incidents, actors, objectives };
 	} finally {

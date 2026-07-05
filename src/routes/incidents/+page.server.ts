@@ -12,7 +12,7 @@ import type { PageServerLoad } from './$types';
 
 const PER_PAGE = new Set(['15', '30', '60', 'all']);
 
-export const load: PageServerLoad = async ({ url }) => {
+export const load: PageServerLoad = async ({ locals, url }) => {
 	try {
 		const search = url.searchParams.get('search');
 		const status = url.searchParams.get('status');
@@ -47,7 +47,7 @@ export const load: PageServerLoad = async ({ url }) => {
 				sort,
 				page: pageNumber,
 				pageSize
-			})
+			}, locals.lang)
 		]);
 
 		return {

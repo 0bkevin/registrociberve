@@ -1,10 +1,8 @@
 import type { Lang } from '$lib/ui';
 
 /**
- * Landing + shared-shell copy, bilingual (Spanish / English).
- * Scope note: only the landing and the app-shell chrome are translated for now;
- * the rest of the app stays English until a dedicated i18n pass.
- * Incident titles are NOT translated here: they are Spanish source data.
+ * Shared UI copy and enum label maps.
+ * Database-backed free text is translated server-side through General Translation.
  */
 
 type Dict = {

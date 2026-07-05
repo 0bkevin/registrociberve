@@ -37,13 +37,13 @@ export function toggleTheme(ui: UIState) {
 
 export function setLang(ui: UIState, lang: Lang) {
 	ui.lang = lang;
+	persist('lang', lang);
 	if (browser) {
 		document.documentElement.lang = lang;
 		const url = new URL(window.location.href);
 		url.searchParams.set('lang', lang);
-		window.history.replaceState(window.history.state, '', url);
+		window.location.assign(url.toString());
 	}
-	persist('lang', lang);
 }
 
 export function toggleLang(ui: UIState) {

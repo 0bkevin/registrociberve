@@ -2,6 +2,8 @@ import { DATABASE_URL } from '$env/static/private';
 import { error } from '@sveltejs/kit';
 import postgres from 'postgres';
 
+import { fieldRef, translateRefs } from '$lib/server/translation';
+
 import type { PageServerLoad } from './$types';
 
 type AttackerRow = {
@@ -22,7 +24,7 @@ type AttackerRow = {
 	latest_incident_title: string | null;
 };
 
-export const load: PageServerLoad = async () => {
+export const load: PageServerLoad = async ({ locals }) => {
 	if (!DATABASE_URL) {
 		error(500, 'DATABASE_URL is not configured.');
 	}
@@ -100,6 +102,24 @@ export const load: PageServerLoad = async () => {
 				)::int AS with_aliases
 			FROM attackers
 		`;
+
+		await translateRefs(
+			locals.lang,
+			attackers.flatMap((attacker) => [
+				fieldRef(attacker, 'summary', {
+					context: 'Threat actor profile summary',
+					recordType: 'attacker',
+					recordId: attacker.id,
+					fieldName: 'profile_summary'
+				}),
+				fieldRef(attacker, 'latest_incident_title', {
+					context: 'Latest incident title',
+					recordType: 'incident',
+					recordId: attacker.latest_incident_source_key,
+					fieldName: 'title'
+				})
+			])
+		);
 
 		return { attackers, summary };
 	} catch (cause) {

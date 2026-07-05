@@ -2,6 +2,8 @@ import { DATABASE_URL } from '$env/static/private';
 import { error } from '@sveltejs/kit';
 import postgres from 'postgres';
 
+import { arrayRefs, fieldRef, translateRefs } from '$lib/server/translation';
+
 import type { PageServerLoad } from './$types';
 
 type IncidentRecord = {
@@ -46,6 +48,7 @@ type IncidentRecord = {
 		first_public_report_date: string | null;
 		actor_claim_date: string | null;
 		events: {
+			id: string;
 			date: string | null;
 			type: string | null;
 			description: string | null;
@@ -61,6 +64,7 @@ type IncidentRecord = {
 		affected_people_count: number | null;
 	};
 	sources: {
+		id: string;
 		url: string | null;
 		title: string | null;
 		publisher_site: string | null;
@@ -92,7 +96,7 @@ type IncidentRecord = {
 
 const stringArray = (value: unknown) => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []);
 
-export const load: PageServerLoad = async ({ params }) => {
+export const load: PageServerLoad = async ({ locals, params }) => {
 	if (!DATABASE_URL) {
 		error(500, 'DATABASE_URL is not configured.');
 	}
@@ -173,6 +177,7 @@ export const load: PageServerLoad = async ({ params }) => {
 			LEFT JOIN LATERAL (
 				SELECT jsonb_agg(
 					jsonb_build_object(
+						'id', id::text,
 						'date', occurred_at::text,
 						'type', event_type,
 						'description', description
@@ -185,6 +190,7 @@ export const load: PageServerLoad = async ({ params }) => {
 			LEFT JOIN LATERAL (
 				SELECT jsonb_agg(
 					jsonb_build_object(
+						'id', id::text,
 						'url', url,
 						'title', title,
 						'publisher_site', publisher_name,
@@ -297,31 +303,132 @@ export const load: PageServerLoad = async ({ params }) => {
 				)
 			: [];
 
-		return {
-			record: {
-				...record,
-				victim: {
-					...record.victim,
-					social_links: socialLinks
-				},
-				attacker: {
-					...record.attacker,
-					aliases: stringArray(record.attacker.aliases)
-				},
-				impact: {
-					...record.impact,
-					affected_systems: stringArray(record.impact.affected_systems),
-					compromised_information: stringArray(record.impact.compromised_information),
-					data_formats: stringArray(record.impact.data_formats)
-				},
-				verification: {
-					...record.verification,
-					missing_evidence: stringArray(record.verification.missing_evidence),
-					ambiguities_conflicts: stringArray(record.verification.ambiguities_conflicts),
-					review_notes: stringArray(record.verification.review_notes)
-				}
+		const translatedRecord = {
+			...record,
+			victim: {
+				...record.victim,
+				social_links: socialLinks
+			},
+			attacker: {
+				...record.attacker,
+				aliases: stringArray(record.attacker.aliases)
+			},
+			impact: {
+				...record.impact,
+				affected_systems: stringArray(record.impact.affected_systems),
+				compromised_information: stringArray(record.impact.compromised_information),
+				data_formats: stringArray(record.impact.data_formats)
+			},
+			verification: {
+				...record.verification,
+				missing_evidence: stringArray(record.verification.missing_evidence),
+				ambiguities_conflicts: stringArray(record.verification.ambiguities_conflicts),
+				review_notes: stringArray(record.verification.review_notes)
 			}
 		};
+
+		await translateRefs(locals.lang, [
+			fieldRef(translatedRecord.incident, 'title', {
+				context: 'Incident title',
+				recordType: 'incident',
+				recordId: translatedRecord.incident.id,
+				fieldName: 'title'
+			}),
+			fieldRef(translatedRecord.incident, 'short_description', {
+				context: 'Incident short description',
+				recordType: 'incident',
+				recordId: translatedRecord.incident.id,
+				fieldName: 'description'
+			}),
+			fieldRef(translatedRecord.incident, 'detailed_description', {
+				context: 'Incident detailed description',
+				recordType: 'incident',
+				recordId: translatedRecord.incident.id,
+				fieldName: 'description'
+			}),
+			fieldRef(translatedRecord.victim, 'industry', {
+				context: 'Affected organization industry',
+				recordType: 'incident_victim',
+				recordId: translatedRecord.victim.id
+					? `${translatedRecord.incident.id}:${translatedRecord.victim.id}`
+					: null,
+				fieldName: 'industry'
+			}),
+			fieldRef(translatedRecord.attacker, 'summary', {
+				context: 'Threat actor incident summary',
+				recordType: 'incident_attacker',
+				recordId: translatedRecord.attacker.id
+					? `${translatedRecord.incident.id}:${translatedRecord.attacker.id}`
+					: null,
+				fieldName: 'observed_summary'
+			}),
+			fieldRef(translatedRecord.impact, 'impact_summary', {
+				context: 'Incident impact summary',
+				recordType: 'incident_impact',
+				recordId: translatedRecord.incident.id,
+				fieldName: 'impact_description'
+			}),
+			fieldRef(translatedRecord.verification, 'review_recommendation', {
+				context: 'Incident review recommendation',
+				recordType: 'incident_verification',
+				recordId: translatedRecord.incident.id,
+				fieldName: 'review_recommendation'
+			}),
+			...translatedRecord.timeline.events.flatMap((event) => [
+				fieldRef(event, 'description', {
+					context: 'Incident timeline event description',
+					recordType: 'incident_chronology_event',
+					recordId: event.id,
+					fieldName: 'description'
+				})
+			]),
+			...translatedRecord.sources.flatMap((source) => [
+				fieldRef(source, 'title', {
+					context: 'Incident evidence source title',
+					recordType: 'incident_evidence_source',
+					recordId: source.id,
+					fieldName: 'title'
+				})
+			]),
+			...arrayRefs(translatedRecord.impact.affected_systems, {
+				context: 'Affected system type',
+				recordType: 'incident_impact',
+				recordId: translatedRecord.incident.id,
+				fieldName: 'affected_system_types'
+			}),
+			...arrayRefs(translatedRecord.impact.compromised_information, {
+				context: 'Compromised information type',
+				recordType: 'incident_impact',
+				recordId: translatedRecord.incident.id,
+				fieldName: 'exposed_data_types'
+			}),
+			...arrayRefs(translatedRecord.impact.data_formats, {
+				context: 'Exposed data format',
+				recordType: 'incident_impact',
+				recordId: translatedRecord.incident.id,
+				fieldName: 'exposed_file_types'
+			}),
+			...arrayRefs(translatedRecord.verification.missing_evidence, {
+				context: 'Missing evidence note',
+				recordType: 'incident_verification',
+				recordId: translatedRecord.incident.id,
+				fieldName: 'missing_evidence_items'
+			}),
+			...arrayRefs(translatedRecord.verification.ambiguities_conflicts, {
+				context: 'Evidence ambiguity or conflict note',
+				recordType: 'incident_verification',
+				recordId: translatedRecord.incident.id,
+				fieldName: 'conflicting_evidence_items'
+			}),
+			...arrayRefs(translatedRecord.verification.review_notes, {
+				context: 'Incident verification analyst note',
+				recordType: 'incident_verification',
+				recordId: translatedRecord.incident.id,
+				fieldName: 'analyst_notes'
+			})
+		]);
+
+		return { record: translatedRecord };
 	} catch (cause) {
 		if (cause && typeof cause === 'object' && 'status' in cause) {
 			throw cause;
