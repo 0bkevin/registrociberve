@@ -102,13 +102,16 @@
 	}
 
 	// A one-line descriptor for the lede: the recorded sector and organization type.
+	// Deduped, since some records map both to the same label (e.g. "Government").
 	const descriptors = $derived(
 		[
-			victim.sector ? sectorLabel(victim.sector, lang) : null,
-			victim.organization_type ? orgTypeLabel(victim.organization_type, lang) : null
-		]
-			.filter(Boolean)
-			.join(' · ')
+			...new Set(
+				[
+					victim.sector ? sectorLabel(victim.sector, lang) : null,
+					victim.organization_type ? orgTypeLabel(victim.organization_type, lang) : null
+				].filter(Boolean)
+			)
+		].join(' · ')
 	);
 
 	const employeeRange = $derived.by(() => {
@@ -160,37 +163,67 @@
 	const shareUrl = $derived(`${page.url.origin}${canonicalPath}`);
 	const shareTitle = $derived(victim.name ?? t.recent.unknownTarget);
 	const shareLabels = $derived({
+		incidents: t.incident.statIncidents,
+		highImpact: t.incident.highImpact,
 		rank: lang === 'es' ? 'Rango' : 'Rank',
-		active: lang === 'es' ? 'Actividad' : 'Active',
+		active: lang === 'es' ? 'Activo' : 'Active',
+		employees: lang === 'es' ? 'Empleados' : 'Employees',
 		yearly: lang === 'es' ? 'Incidentes por año' : 'Incidents by year',
 		actors: lang === 'es' ? 'Actores vinculados' : 'Linked actors'
 	});
+	// Lollipop timeline points; the peak year is highlighted (latest on a tie). A
+	// single active year still shows, so the feature zone is never half-empty.
+	const shareTimeline = $derived.by(() => {
+		if (yearSeries.length === 0) return null;
+		let peak = -1;
+		let peakVal = -1;
+		yearSeries.forEach((point, index) => {
+			if (point.count >= peakVal) {
+				peakVal = point.count;
+				peak = index;
+			}
+		});
+		return {
+			title: shareLabels.yearly,
+			points: yearSeries.map((point, index) => ({
+				year: point.label,
+				value: point.count,
+				highlight: index === peak && peakVal > 0
+			}))
+		};
+	});
 	const shareImage = $derived.by(() => ({
 		kind: lang === 'es' ? 'Objetivo' : 'Target',
+		eyebrow: descriptors || (victim.organization_type ? orgTypeLabel(victim.organization_type, lang) : null),
 		title: shareTitle,
-		description: descriptors || victim.domain,
-		facts: [
-			{ label: t.incident.sector, value: sectorLabel(victim.sector, lang) },
-			{ label: t.incident.statIncidents, value: `${fmtNum(summary.incident_count)} / ${fmtNum(record.share_stats.registry_total)}` },
-			{ label: t.incident.highImpact, value: summary.high_impact_count },
-			{ label: shareLabels.rank, value: rankText }
-		],
-		charts: [
+		description: [victim.domain, victim.country].filter(Boolean).join(' · ') || null,
+		metrics: [
 			{
-				title: shareLabels.yearly,
-				variant: 'columns' as const,
-				items: victimYearItems
+				label: shareLabels.incidents,
+				value: `${fmtNum(summary.incident_count)} / ${fmtNum(record.share_stats.registry_total)}`,
+				strong: true
 			},
-			{
-				title: shareLabels.actors,
-				variant: 'bars' as const,
-				items: topActorItems
-			}
-		],
+			{ label: shareLabels.highImpact, value: fmtNum(summary.high_impact_count) },
+			{ label: shareLabels.rank, value: rankText },
+			{ label: shareLabels.active, value: activeRange },
+			{ label: shareLabels.employees, value: employeeRange }
+		].filter((metric) => metric.value != null && metric.value !== '').slice(0, 4),
+		timeline: shareTimeline,
+		ranked:
+			topActorItems.length > 0
+				? {
+						title: shareLabels.actors,
+						items: topActorItems.map((item, index) => ({
+							label: item.label,
+							value: item.value,
+							highlight: index === 0
+						}))
+					}
+				: null,
 		footnote:
 			lang === 'es'
-				? `${orgTypeLabel(victim.organization_type, lang)}. Actividad registrada: ${activeRange}. Abre la ficha para ver contexto y casos vinculados.`
-				: `${orgTypeLabel(victim.organization_type, lang)}. Recorded activity: ${activeRange}. Open the record for context and linked cases.`
+				? `Actividad registrada: ${activeRange}. Abre la ficha para ver contexto y casos vinculados.`
+				: `Recorded activity: ${activeRange}. Open the record for context and linked cases.`
 	}));
 	const victimStructuredData = $derived.by<JsonLd[]>(() => {
 		const items: JsonLd[] = [
