@@ -144,37 +144,81 @@
 	const shareUrl = $derived(`${page.url.origin}${canonicalPath}`);
 	const shareTitle = $derived(attacker.name ?? t.recent.unknownActor);
 	const shareLabels = $derived({
+		incidents: t.incident.statIncidents,
+		highImpact: t.incident.highImpact,
 		rank: lang === 'es' ? 'Rango' : 'Rank',
-		active: lang === 'es' ? 'Actividad' : 'Active',
+		malware: 'Malware',
+		firstSeen: lang === 'es' ? 'Primer registro' : 'First seen',
+		active: lang === 'es' ? 'Activo' : 'Active',
 		yearly: lang === 'es' ? 'Incidentes por año' : 'Incidents by year',
 		topTargets: lang === 'es' ? 'Objetivos principales' : 'Top targets'
 	});
+	// Malware family only earns a metric slot when it adds information: many groups
+	// name their strain after themselves, so drop it when it just echoes the name.
+	const shareMalware = $derived(
+		malware && malware.toLocaleLowerCase() !== (attacker.name ?? '').toLocaleLowerCase()
+			? malware
+			: null
+	);
+	// Lollipop timeline points; the peak year is highlighted (latest on a tie) so the
+	// eye lands on the actor's most active year. A single active year still shows, so
+	// the feature zone is never half-empty.
+	const shareTimeline = $derived.by(() => {
+		if (yearSeries.length === 0) return null;
+		let peak = -1;
+		let peakVal = -1;
+		yearSeries.forEach((point, index) => {
+			if (point.count >= peakVal) {
+				peakVal = point.count;
+				peak = index;
+			}
+		});
+		return {
+			title: shareLabels.yearly,
+			points: yearSeries.map((point, index) => ({
+				year: point.label,
+				value: point.count,
+				highlight: index === peak && peakVal > 0
+			}))
+		};
+	});
 	const shareImage = $derived.by(() => ({
 		kind: lang === 'es' ? 'Actor de amenaza' : 'Threat actor',
+		eyebrow: [
+			attacker.actor_type ? actorTypeLabel(attacker.actor_type, lang) : null,
+			`${shareLabels.active} ${activeRange}`
+		]
+			.filter(Boolean)
+			.join(' · '),
 		title: shareTitle,
 		description: lede,
-		facts: [
-			{ label: t.incident.statIncidents, value: `${fmtNum(summary.incident_count)} / ${fmtNum(record.share_stats.registry_total)}` },
-			{ label: t.incident.highImpact, value: summary.high_impact_count },
-			{ label: shareLabels.rank, value: rankText },
-			{ label: shareLabels.active, value: activeRange }
-		],
-		charts: [
+		metrics: [
 			{
-				title: shareLabels.yearly,
-				variant: 'columns' as const,
-				items: actorYearItems
+				label: shareLabels.incidents,
+				value: `${fmtNum(summary.incident_count)} / ${fmtNum(record.share_stats.registry_total)}`,
+				strong: true
 			},
-			{
-				title: shareLabels.topTargets,
-				variant: 'bars' as const,
-				items: topVictimItems
-			}
-		],
+			{ label: shareLabels.highImpact, value: fmtNum(summary.high_impact_count) },
+			{ label: shareLabels.rank, value: rankText },
+			{ label: shareLabels.malware, value: shareMalware },
+			{ label: shareLabels.firstSeen, value: yearOf(summary.first_incident_date) }
+		].filter((metric) => metric.value != null && metric.value !== '').slice(0, 4),
+		timeline: shareTimeline,
+		ranked:
+			topVictimItems.length > 0
+				? {
+						title: shareLabels.topTargets,
+						items: topVictimItems.map((item, index) => ({
+							label: item.label,
+							value: item.value,
+							highlight: index === 0
+						}))
+					}
+				: null,
 		footnote:
 			lang === 'es'
-				? `${actorTypeLabel(attacker.actor_type, lang)}. Perfil compilado desde incidentes documentados y fuentes publicas.`
-				: `${actorTypeLabel(attacker.actor_type, lang)}. Profile compiled from documented incidents and public sources.`
+				? `Perfil compilado desde ${fmtNum(summary.incident_count)} incidentes documentados y fuentes publicas.`
+				: `Profile compiled from ${fmtNum(summary.incident_count)} documented incidents and public sources.`
 	}));
 	const attackerStructuredData = $derived.by<JsonLd[]>(() => [
 		createBreadcrumbJsonLd(page.url.origin, [

@@ -25,8 +25,7 @@
 		formatDate,
 		orgTypeLabel,
 		sectorLabel,
-		typeLabel,
-		verificationLabel
+		typeLabel
 	} from '$lib/i18n';
 	import {
 		buildSeoTitle,
@@ -171,10 +170,6 @@
 
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmtNum = (value: number) => nf.format(value);
-	const shortName = (value: string | null | undefined, fallback: string) => {
-		const text = value ?? fallback;
-		return text.length > 34 ? `${text.slice(0, 31).trimEnd()}...` : text;
-	};
 
 	// The impact section opens when there is any figure, summary, or descriptor.
 	const hasImpact = $derived(
@@ -196,57 +191,58 @@
 	);
 	const shareUrl = $derived(`${page.url.origin}${canonicalPath}`);
 	const shareTitle = $derived(record.incident.title ?? 'Untitled incident');
-	const incidentYear = $derived(incidentDate?.slice(0, 4) ?? null);
 	const shareLabels = $derived({
+		target: t.incident.target,
+		actor: t.incident.threatActor,
+		type: lang === 'es' ? 'Tipo' : 'Type',
 		sources: lang === 'es' ? 'Fuentes' : 'Sources',
-		context: lang === 'es' ? 'Contexto del registro' : 'Registry context',
-		yearly: lang === 'es' ? 'Incidentes por año' : 'Incidents by year'
+		recordsExposed: lang === 'es' ? 'Registros expuestos' : 'Records exposed',
+		peopleAffected: lang === 'es' ? 'Personas afectadas' : 'People affected',
+		documentedImpact: lang === 'es' ? 'Impacto documentado' : 'Documented impact'
+	});
+	// The single documented figure that defines this incident: leaked records, then
+	// affected people, then the claim itself. Not registry-wide stats, this record.
+	const shareHighlight = $derived.by(() => {
+		const type = typeLabel(record.incident.incident_type, lang);
+		const same = record.share_stats.same_type_count;
+		const context =
+			same > 1
+				? lang === 'es'
+					? `1 de ${fmtNum(same)} registros de ${type.toLowerCase()}`
+					: `1 of ${fmtNum(same)} ${type.toLowerCase()} records`
+				: null;
+		const descriptors = impactDetails.map(humanize).filter(Boolean).slice(0, 4).join(' · ') || null;
+		const figureNote = record.impact.impact_summary ?? descriptors;
+
+		if (record.impact.leaked_record_count != null) {
+			return { variant: 'figure' as const, label: shareLabels.recordsExposed, value: fmtNum(record.impact.leaked_record_count), note: figureNote, context };
+		}
+		if (record.impact.affected_people_count != null) {
+			return { variant: 'figure' as const, label: shareLabels.peopleAffected, value: fmtNum(record.impact.affected_people_count), note: figureNote, context };
+		}
+		// No documented figure: set the impact statement instead of repeating the type.
+		const statement = record.impact.impact_summary ?? descriptors;
+		if (statement) {
+			return { variant: 'statement' as const, label: shareLabels.documentedImpact, note: statement, context };
+		}
+		return null;
 	});
 	const shareImage = $derived.by(() => ({
 		kind: lang === 'es' ? 'Incidente' : 'Incident',
+		eyebrow: `${typeLabel(record.incident.incident_type, lang)} · ${incidentDateLabel}`,
 		title: shareTitle,
 		description: record.incident.short_description,
-		facts: [
-			{ label: t.recent.date, value: incidentDateLabel },
-			{ label: t.incident.threatActor, value: record.attacker.name ?? t.recent.unknownActor },
-			{ label: t.incident.target, value: record.victim.name ?? t.recent.unknownTarget },
-			{ label: shareLabels.sources, value: t.recent.sourceCount(sourceCount) }
+		metrics: [
+			{ label: shareLabels.target, value: record.victim.name ?? t.recent.unknownTarget, strong: true },
+			{ label: shareLabels.actor, value: record.attacker.name ?? t.recent.unknownActor },
+			{ label: shareLabels.type, value: typeLabel(record.incident.incident_type, lang) },
+			{ label: shareLabels.sources, value: fmtNum(sourceCount) }
 		],
-		charts: [
-			{
-				title: shareLabels.context,
-				variant: 'bars' as const,
-				items: [
-					{
-						label: typeLabel(record.incident.incident_type, lang),
-						value: record.share_stats.same_type_count,
-						highlight: true
-					},
-					{
-						label: incidentYear ?? t.recent.undated,
-						value: record.share_stats.same_year_count,
-						highlight: true
-					},
-					{
-						label: shortName(record.attacker.name, t.recent.unknownActor),
-						value: record.share_stats.actor_incident_count
-					},
-					{
-						label: shortName(record.victim.name, t.recent.unknownTarget),
-						value: record.share_stats.victim_incident_count
-					}
-				]
-			},
-			{
-				title: shareLabels.yearly,
-				variant: 'columns' as const,
-				items: record.share_stats.yearly_counts
-			}
-		],
+		highlight: shareHighlight,
 		footnote:
 			lang === 'es'
-				? `${verificationLabel(record.incident.verification_status, lang)}. Registro de ${fmtNum(record.share_stats.registry_total)} incidentes compilado desde fuentes publicas.`
-				: `${verificationLabel(record.incident.verification_status, lang)}. Registry of ${fmtNum(record.share_stats.registry_total)} incidents compiled from public sources.`
+				? `Compilado desde ${t.recent.sourceCount(sourceCount)}. Registro de ${fmtNum(record.share_stats.registry_total)} incidentes documentados.`
+				: `Compiled from ${t.recent.sourceCount(sourceCount)}. Registry of ${fmtNum(record.share_stats.registry_total)} documented incidents.`
 	}));
 	const incidentStructuredData = $derived.by<JsonLd[]>(() => {
 		const about: JsonLd[] = [

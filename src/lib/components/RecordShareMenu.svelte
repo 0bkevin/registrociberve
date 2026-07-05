@@ -98,7 +98,9 @@
 			muted: token(styles, '--muted-foreground', 'oklch(0.5 0.012 20)'),
 			border: token(styles, '--border', 'oklch(0.9 0.006 20)'),
 			brand: token(styles, '--brand', 'oklch(0.4 0.13 16)'),
-			card: token(styles, '--card', 'oklch(0.995 0.004 20)')
+			card: token(styles, '--card', 'oklch(0.995 0.004 20)'),
+			primary: token(styles, '--primary', 'oklch(0.4 0.13 16)'),
+			primaryForeground: token(styles, '--primary-foreground', 'oklch(0.99 0.004 20)')
 		};
 	}
 
@@ -148,6 +150,17 @@
 		return await composeRecordShareImage(imageInput());
 	}
 
+	function asPngBlob(blob: Blob) {
+		return blob.type === 'image/png' ? blob : blob.slice(0, blob.size, 'image/png');
+	}
+
+	function canWritePngToClipboard(ClipboardItemCtor: typeof ClipboardItem) {
+		return (
+			!!navigator.clipboard?.write &&
+			(!ClipboardItemCtor.supports || ClipboardItemCtor.supports('image/png'))
+		);
+	}
+
 	function downloadBlob(blob: Blob) {
 		const href = URL.createObjectURL(blob);
 		const link = document.createElement('a');
@@ -164,14 +177,23 @@
 	}
 
 	async function copyImage() {
-		const blob = await createImageBlob();
 		const ClipboardItemCtor = globalThis.ClipboardItem;
-		if (navigator.clipboard?.write && ClipboardItemCtor) {
-			await navigator.clipboard.write([new ClipboardItemCtor({ [blob.type]: blob })]);
+		if (!ClipboardItemCtor || !canWritePngToClipboard(ClipboardItemCtor)) {
+			downloadBlob(asPngBlob(await createImageBlob()));
 			return;
 		}
 
-		downloadBlob(blob);
+		let generatedBlob: Blob | null = null;
+		const pngBlob = createImageBlob().then((blob) => {
+			generatedBlob = asPngBlob(blob);
+			return generatedBlob;
+		});
+
+		try {
+			await navigator.clipboard.write([new ClipboardItemCtor({ 'image/png': pngBlob })]);
+		} catch {
+			downloadBlob(generatedBlob ?? (await pngBlob));
+		}
 	}
 
 	async function downloadImage() {
