@@ -7,7 +7,7 @@
 	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
-	import { actorTypeLabel, copy, formatDate, typeLabel } from '$lib/i18n';
+	import { actorTypeLabel, copy, formatDate, technicalDescriptorLabel, typeLabel } from '$lib/i18n';
 	import {
 		buildSeoTitle,
 		compactText,
@@ -69,7 +69,8 @@
 	const incidents = $derived(record.incidents);
 	const uniqueIncidents = $derived.by(() => Array.from(new Map(incidents.map((incident) => [incident.id, incident])).values()));
 
-	const humanize = (value: string | null | undefined) => value?.replaceAll('_', ' ') ?? t.incident.unknown;
+	const descriptorLabel = (value: string | null | undefined, currentLang: typeof lang) =>
+		technicalDescriptorLabel(value, currentLang) || t.incident.unknown;
 	const incidentHref = (incident: Incident) =>
 		`/incidents/${encodeURIComponent(incident.slug ?? incident.source_key)}`;
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
@@ -203,7 +204,7 @@
 			</h1>
 
 			{#if lede}
-				<p class="mt-4 max-w-prose text-lg leading-relaxed text-muted-foreground capitalize">{lede}</p>
+				<p class="mt-4 max-w-prose text-lg leading-relaxed text-muted-foreground">{lede}</p>
 			{/if}
 		</header>
 
@@ -291,19 +292,19 @@
 						{#if malware}
 							<div class="flex flex-col gap-1 border-b border-border pb-3">
 								<dt class="font-medium text-muted-foreground">{t.incident.malwareFamily}</dt>
-								<dd class="text-base font-bold text-foreground capitalize">{humanize(malware)}</dd>
+								<dd class="text-base font-bold text-foreground">{descriptorLabel(malware, lang)}</dd>
 							</div>
 						{/if}
 						{#if attacker.variant}
 							<div class="flex flex-col gap-1 border-b border-border pb-3">
 								<dt class="font-medium text-muted-foreground">{t.incident.variant}</dt>
-								<dd class="text-base font-bold text-foreground capitalize">{humanize(attacker.variant)}</dd>
+								<dd class="text-base font-bold text-foreground">{descriptorLabel(attacker.variant, lang)}</dd>
 							</div>
 						{/if}
 						{#if attacker.attack_vector}
 							<div class="flex flex-col gap-1 border-b border-border pb-3">
 								<dt class="font-medium text-muted-foreground">{t.incident.attackVector}</dt>
-								<dd class="text-base font-bold text-foreground capitalize">{humanize(attacker.attack_vector)}</dd>
+								<dd class="text-base font-bold text-foreground">{descriptorLabel(attacker.attack_vector, lang)}</dd>
 							</div>
 						{/if}
 					</dl>

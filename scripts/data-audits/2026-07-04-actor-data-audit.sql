@@ -6,7 +6,7 @@ SET
 	attacker_id = 'UFclUDqtixWulbmulGaQ-',
 	name = 'Actor desconocido',
 	incident_role = 'unknown',
-	observed_summary = 'Ataque DDoS confirmado por fuentes periodisticas y de derechos digitales; la autoría permanece no identificada y no hay evidencia técnica pública que confirme origen estatal.',
+	observed_summary = 'Ataque de denegación de servicio distribuida confirmado por fuentes periodísticas y de derechos digitales; la autoría permanece no identificada y no hay evidencia técnica pública que confirme origen estatal.',
 	updated_at = now()
 WHERE attacker_id = 'soI_oL5NvsttJpS-zXrEO';
 
@@ -39,7 +39,7 @@ WHERE attacker_id = 'rK7Gx4-LlMRkGmEdyFe0r';
 UPDATE attackers
 SET
 	aliases = '["Sistem Fail", "FailSistem", "@FailSistema", "@FailSistem"]'::jsonb,
-	profile_summary = 'TeamHDP es una identidad hacktivista venezolana asociada a defacements, hack-and-leak y filtraciones de archivos de instituciones estatales. También aparece vinculada a los alias Sistem Fail / FailSistem. La atribución e impacto varían por incidente y deben leerse según sus fuentes específicas.',
+	profile_summary = 'TeamHDP es una identidad hacktivista venezolana asociada a desfiguraciones de sitios web, intrusiones seguidas de filtración y filtraciones de archivos de instituciones estatales. También aparece vinculada a los alias Sistem Fail / FailSistem. La atribución y el impacto varían por incidente y deben leerse según sus fuentes específicas.',
 	updated_at = now()
 WHERE id = 'vkTBRBHSOzCVdcOhyH66K';
 
@@ -85,7 +85,7 @@ WHERE attacker_id = 'tYCUQBWxU0Upw_gbzv9lK';
 UPDATE attackers
 SET
 	name = 'Babuk2 / SkyWave / Bjorka',
-	profile_summary = 'Babuk2, vinculado en fuentes abiertas con alias como SkyWave y Bjorka, es una identidad de extorsión/ransomware que reutilizó la marca Babuk. Investigadores han señalado que varias reivindicaciones de Babuk2 parecen falsas, recicladas o insuficientemente probadas; no debe confundirse automáticamente con la operación Babuk original.',
+	profile_summary = 'Babuk2, vinculado en fuentes abiertas con alias como SkyWave y Bjorka, es una identidad de extorsión digital que reutilizó la marca Babuk. Investigadores han señalado que varias reivindicaciones de Babuk2 parecen falsas, recicladas o insuficientemente probadas; no debe confundirse automáticamente con la operación Babuk original.',
 	aliases = '["Babuk", "Babuk2", "SkyWave", "Bjorka"]'::jsonb,
 	known_malware_families = '["Babuk2"]'::jsonb,
 	updated_at = now()
@@ -102,8 +102,8 @@ UPDATE attackers
 SET
 	name = 'Operadores no atribuidos de la campaña Bandidos/Bandook',
 	actor_type = 'unknown',
-	profile_summary = 'Bandidos es el nombre dado por ESET a una campaña de espionaje contra redes corporativas de países hispanohablantes, con fuerte concentración de detecciones en Venezuela, que usó variantes del RAT Bandook. Los operadores no fueron atribuidos públicamente a una persona, grupo o Estado concreto.',
-	aliases = '["Bandidos", "operadores del RAT Bandook"]'::jsonb,
+	profile_summary = 'Bandidos es el nombre dado por ESET a una campaña de espionaje contra redes corporativas de países hispanohablantes, con fuerte concentración de detecciones en Venezuela, que usó variantes del troyano de acceso remoto Bandook. Los operadores no fueron atribuidos públicamente a una persona, grupo o Estado concreto.',
+	aliases = '["Bandidos", "operadores del troyano de acceso remoto Bandook"]'::jsonb,
 	updated_at = now()
 WHERE id = 'ypR_YWvGSJJY-o5u3hwZL';
 
@@ -117,14 +117,14 @@ WHERE attacker_id = 'ypR_YWvGSJJY-o5u3hwZL';
 
 UPDATE attackers
 SET
-	profile_summary = 'BaphyHack es un alias observado en reclamos de filtración publicados en foros como DarkForums. Los incidentes vinculados deben leerse como afirmaciones del actor o de foro salvo corroboración externa.',
+	profile_summary = 'BaphyHack es un alias observado en reclamos de filtración publicados en foros como DarkForums. Los incidentes vinculados deben leerse como afirmaciones del actor o de fuentes de foro salvo corroboración externa.',
 	updated_at = now()
 WHERE id = 'mt1mkCs5i1KdclmAQSsD3';
 
 UPDATE incident_attackers
 SET
 	observed_summary = CASE incident_id
-		WHEN 'W-il9FSVwlPWd8kJoAUUm' THEN 'BaphyHack afirmó haber publicado o vendido datos de Credix; el registro permanece basado en fuentes de foro/OSINT, no en confirmación de la víctima.'
+		WHEN 'W-il9FSVwlPWd8kJoAUUm' THEN 'BaphyHack afirmó haber publicado o vendido datos de Credix; el registro permanece basado en fuentes de foro y de fuentes abiertas, no en confirmación de la víctima.'
 		WHEN 'L5V1o_pVhQ9HJAgiZQbJp' THEN 'BaphyHack afirmó haber publicado la base de datos de SmartBuy en DarkForums; no hay confirmación independiente de intrusión.'
 		ELSE observed_summary
 	END,
@@ -146,32 +146,32 @@ WHERE attacker_id = 'CVovl5LPncFqOVN_HbfRP';
 UPDATE attackers
 SET
 	actor_type = 'cybercriminal',
-	profile_summary = 'Coinbase Cartel es una identidad de extorsión por robo de datos observada en sitios de filtración. Las fuentes públicas la describen principalmente como extorsión de datos; no hay evidencia suficiente para tratarla como una familia de ransomware con cifrado confirmado.',
-	known_malware_types = '["data extortion"]'::jsonb,
+	profile_summary = 'Coinbase Cartel es una identidad de extorsión por robo de datos observada en sitios de filtración. Las fuentes públicas la describen principalmente como extorsión de datos; no hay evidencia suficiente para tratarla como una familia de programas de secuestro de datos con cifrado confirmado.',
+	known_malware_types = '["extorsión de datos"]'::jsonb,
 	known_malware_families = '[]'::jsonb,
 	updated_at = now()
 WHERE id = 'L2J0lXAXdqHyiKM2xocoC';
 
 UPDATE attackers
 SET
-	name = 'Operadoras venezolanas de Internet y atacantes DDoS no identificados',
+	name = 'Operadoras venezolanas de Internet y atacantes de denegación de servicio distribuida no identificados',
 	actor_type = 'unknown',
-	profile_summary = 'Registro compuesto para un episodio que combinó bloqueos selectivos por operadoras venezolanas con ataques DDoS no identificados contra medios independientes. El componente ISP corresponde al bloqueo documentado; la autoría del DDoS permanece no identificada.',
+	profile_summary = 'Registro compuesto para un episodio que combinó bloqueos selectivos por operadoras venezolanas con ataques de denegación de servicio distribuida no identificados contra medios independientes. El componente de bloqueo por proveedor de Internet corresponde al bloqueo documentado; la autoría del ataque permanece no identificada.',
 	updated_at = now()
 WHERE id = '5Sb9_NVrSd6ppCK6wpIAt';
 
 UPDATE incident_attackers
 SET
-	name = 'Operadoras venezolanas de Internet y atacantes DDoS no identificados',
+	name = 'Operadoras venezolanas de Internet y atacantes de denegación de servicio distribuida no identificados',
 	incident_role = 'suspected_actor',
-	observed_summary = 'Las fuentes documentan bloqueos por ISP y ataques DDoS, pero no identifican al actor DDoS. No debe leerse como atribución forense única.',
+	observed_summary = 'Las fuentes documentan bloqueos por proveedores de Internet y ataques de denegación de servicio distribuida, pero no identifican al actor del ataque. No debe leerse como atribución forense única.',
 	updated_at = now()
 WHERE attacker_id = '5Sb9_NVrSd6ppCK6wpIAt';
 
 UPDATE attackers
 SET
 	name = 'Estados Unidos (operación Absolute Resolve; rol cibernético no confirmado)',
-	profile_summary = 'Actor estatal asociado en el registro a la operación Absolute Resolve. Fuentes públicas mencionan capacidades o efectos cibernéticos como parte del contexto operativo, pero no confirman que U.S. Cyber Command haya causado por sí solo la interrupción eléctrica registrada.',
+	profile_summary = 'Actor estatal asociado en el registro a la operación Absolute Resolve. Fuentes públicas mencionan capacidades o efectos cibernéticos como parte del contexto operativo, pero no confirman que el Comando Cibernético de Estados Unidos haya causado por sí solo la interrupción eléctrica registrada.',
 	updated_at = now()
 WHERE id = 'YlIO8gSl4r2WfR50iA0gN';
 
@@ -185,7 +185,7 @@ WHERE attacker_id = 'YlIO8gSl4r2WfR50iA0gN';
 
 UPDATE attackers
 SET
-	profile_summary = 'Atribución presunta a fuerzas militares o estatales venezolanas en ataques DDoS contra medios digitales independientes, basada en la evaluación de Freedom House. No representa una confirmación forense individualizada.',
+	profile_summary = 'Atribución presunta a fuerzas militares o estatales venezolanas en ataques de denegación de servicio distribuida contra medios digitales independientes, basada en la evaluación de Freedom House. No representa una confirmación forense individualizada.',
 	updated_at = now()
 WHERE id = 'bsQS6IvgZn2bCfCXEpmxC';
 
@@ -198,19 +198,19 @@ WHERE id = 'LhRCn6dvX5oni8H96RKkP';
 
 UPDATE attackers
 SET
-	profile_summary = 'NightSpire es un grupo de ransomware/extorsión observado a comienzos de 2025, con sitio de filtración activo desde marzo de 2025 y tácticas de doble extorsión. Sus reclamos por víctima deben leerse como afirmaciones del actor salvo confirmación independiente.',
+	profile_summary = 'NightSpire es un grupo de extorsión digital con secuestro de datos observado a comienzos de 2025, con sitio de filtración activo desde marzo de 2025 y tácticas de doble extorsión. Sus reclamos por víctima deben leerse como afirmaciones del actor salvo confirmación independiente.',
 	updated_at = now()
 WHERE id = '_DZ5puw1QQQBBFVwUHkTZ';
 
 UPDATE attackers
 SET
-	profile_summary = 'Nova, también rastreado como RALord en algunos índices, es una operación de ransomware/extorsión con sitio de filtraciones. Sus reclamos deben verificarse por víctima; el caso Cisneros involucra un conglomerado de origen venezolano con sede actual en Miami.',
+	profile_summary = 'Nova, también rastreado como RALord en algunos índices, es una operación de extorsión digital con sitio de filtraciones. Sus reclamos deben verificarse por víctima; el caso Cisneros involucra un conglomerado de origen venezolano con sede actual en Miami.',
 	updated_at = now()
 WHERE id = '1VHPQznBA0abd-TeVl0pQ';
 
 UPDATE attackers
 SET
-	profile_summary = 'Orion Leaks (también observado como OrionTeam u Orion) opera como identidad o sitio de filtraciones para publicar datos presuntamente adquiridos ilícitamente. La capacidad de intrusión o ransomware no está verificada independientemente para cada víctima.',
+	profile_summary = 'Orion Leaks (también observado como OrionTeam u Orion) opera como identidad o sitio de filtraciones para publicar datos presuntamente adquiridos de forma ilícita. La capacidad de intrusión o secuestro de datos no está verificada independientemente para cada víctima.',
 	updated_at = now()
 WHERE id = 'iEVmmfoR3nAg5xZejXizc';
 
@@ -223,13 +223,13 @@ WHERE id = 'VC1DRxEdE-EKLoLXd-cyO';
 
 UPDATE attackers
 SET
-	profile_summary = 'Royal fue una operación de ransomware activa desde 2022, posteriormente vinculada a la evolución o rebranding hacia BlackSuit. Los registros locales de EPA corresponden a un reclamo Royal de 2023.',
+	profile_summary = 'Royal fue una operación de secuestro de datos activa desde 2022, posteriormente vinculada a la evolución o cambio de marca hacia BlackSuit. Los registros locales de EPA corresponden a un reclamo Royal de 2023.',
 	updated_at = now()
 WHERE id = 'qWg-oWgOtLfPYNprzR27r';
 
 UPDATE attackers
 SET
-	profile_summary = 'The Gentlemen es una operación de ransomware como servicio (RaaS) de doble extorsión observada públicamente desde mediados de 2025. Opera un sitio de filtración y utiliza un casillero basado en Go contra varias plataformas; los reclamos por víctima requieren verificación independiente.',
+	profile_summary = 'The Gentlemen es una operación de doble extorsión ofrecida como servicio y observada públicamente desde mediados de 2025. Opera un sitio de filtración y utiliza un programa de cifrado escrito en Go contra varias plataformas; los reclamos por víctima requieren verificación independiente.',
 	updated_at = now()
 WHERE id = 'l7MQWgRl5v85lJsHzZQ_f';
 
@@ -260,7 +260,7 @@ WHERE id = 'dLxOUSMLBhPz4XbJnI_QI';
 
 UPDATE attackers
 SET
-	profile_summary = 'anonmoose es un handle de foro observado en un repost o reclamo relacionado con IVOO Electronics. No hay fuente pública accesible que confirme que fuera el intruso original ni que Chucky haya sido el publicador inicial.',
+	profile_summary = 'anonmoose es un nombre de usuario de foro observado en una republicación o reclamo relacionado con IVOO Electronics. No hay fuente pública accesible que confirme que fuera el intruso original ni que Chucky haya sido el publicador inicial.',
 	updated_at = now()
 WHERE id = 'UxwO4s-Q2WWejmSxwP4D9';
 
@@ -272,13 +272,13 @@ WHERE id = 'DRewHfKimb6srsh64wlpg';
 
 UPDATE attackers
 SET
-	profile_summary = 'Alias reportado en el registro de INPSASEL. La fuente oficial confirma un ciberataque al portal, pero no atribuye públicamente la autoría a ctf; mantener como atribución no verificada.',
+	profile_summary = 'Alias reportado en el registro de INPSASEL. La fuente oficial confirma un ciberataque al portal, pero no atribuye públicamente la autoría a ctf; se mantiene como atribución no verificada.',
 	updated_at = now()
 WHERE id = '-lx8m5Pcbb8IfC1Hall93';
 
 UPDATE attackers
 SET
-	profile_summary = 'Freshtools se modela como marketplace/fuente de venta de accesos cPanel y webmail, no como persona o grupo único. Los vendedores observados incluyen seller271 y seller305.',
+	profile_summary = 'Freshtools se modela como mercado o fuente de venta de accesos a cPanel y correo web, no como persona o grupo único. Los vendedores observados incluyen seller271 y seller305.',
 	aliases = '["seller271", "seller305"]'::jsonb,
 	updated_at = now()
 WHERE id = 'qTM6qDmKZt4xbsuaLkmPV';
@@ -286,51 +286,51 @@ WHERE id = 'qTM6qDmKZt4xbsuaLkmPV';
 UPDATE incident_attackers
 SET
 	incident_role = 'other',
-	observed_summary = 'FreshTools funciona como marketplace/fuente de venta de accesos; el vendedor concreto y la autenticidad de las credenciales no están confirmados independientemente.',
+	observed_summary = 'FreshTools funciona como mercado o fuente de venta de accesos; el vendedor concreto y la autenticidad de las credenciales no están confirmados independientemente.',
 	updated_at = now()
 WHERE attacker_id = 'qTM6qDmKZt4xbsuaLkmPV';
 
 UPDATE attackers
 SET
-	profile_summary = 'Alias de contacto observado en publicaciones de venta de bases de datos/leads en Telegram. Se conserva como claim genérico de catálogo, no como actor confirmado de una brecha específica.',
+	profile_summary = 'Alias de contacto observado en publicaciones de venta de bases de datos y contactos comerciales en Telegram. Se conserva como reclamo genérico de catálogo, no como actor confirmado de una brecha específica.',
 	updated_at = now()
 WHERE id = 'M6sMZh4Ds1WRRDU2PVxtp';
 
 UPDATE attackers
 SET
-	profile_summary = 'Handle de LeakBase observado en un reclamo de venta de acceso o respaldo de Global C&D Venezuela. No hay perfil público más amplio confirmado.',
-	known_attack_vectors = '["database backup sale", "underground forum sale"]'::jsonb,
+	profile_summary = 'Nombre de usuario en LeakBase observado en un reclamo de venta de acceso o respaldo de Global C&D Venezuela. No hay perfil público más amplio confirmado.',
+	known_attack_vectors = '["venta de respaldo de base de datos", "venta en foro clandestino"]'::jsonb,
 	updated_at = now()
 WHERE id = 'RPrMF2FRlIzh5LFvxvgmu';
 
 UPDATE attackers
 SET
-	profile_summary = 'Handle de foro que presuntamente ofreció acceso FortiOS administrativo a un banco venezolano no identificado. No hay confirmación oficial ni identificación pública del banco afectado.',
+	profile_summary = 'Nombre de usuario de foro que presuntamente ofreció acceso administrativo FortiOS a un banco venezolano no identificado. No hay confirmación oficial ni identificación pública del banco afectado.',
 	updated_at = now()
 WHERE id = 'Dnt-VD1wPFliQgxbZsvbv';
 
 UPDATE attackers
 SET
-	profile_summary = 'Handle de foro observado en un reclamo de filtración de datos de INCES. No hay perfil público más amplio confirmado fuera de ese reclamo.',
+	profile_summary = 'Nombre de usuario de foro observado en un reclamo de filtración de datos de INCES. No hay perfil público más amplio confirmado fuera de ese reclamo.',
 	updated_at = now()
 WHERE id = 'wMHBk4ZJPZS-K0Xf_v0Xn';
 
 UPDATE attackers
 SET
-	profile_summary = 'Alias que ofreció un supuesto dump de 360NET C.A. por 350 USDT en un foro onion. La autenticidad del volcado no está confirmada.',
+	profile_summary = 'Alias que ofreció un supuesto volcado de 360NET C.A. por 350 USDT en un foro de la red Tor. La autenticidad del volcado no está confirmada.',
 	updated_at = now()
 WHERE id = 'lXW0YnoYYfvt313tdGK_J';
 
 UPDATE attackers
 SET
-	profile_summary = 'Un actor de amenazas no identificado que afirmó acceder a repositorios internos de código fuente del Ministerio de Ciencia y Tecnología de Venezuela (MINCYT) bajo el handle @yefrey_so, publicando capturas en X. El alcance real no está confirmado.',
+	profile_summary = 'Un actor de amenazas no identificado afirmó acceder a repositorios internos de código fuente del Ministerio de Ciencia y Tecnología de Venezuela (MINCYT) con el alias @yefrey_so y publicó capturas en X. El alcance real no está confirmado.',
 	aliases = '["@yefrey_so"]'::jsonb,
 	updated_at = now()
 WHERE id = 'PK6nehW4a9v8orQ3_MTNw';
 
 UPDATE attackers
 SET
-	profile_summary = 'MDGhost es un alias observado en foros y canales OSINT con reclamos de filtración de datos contra objetivos venezolanos. Los registros locales deben leerse como reclamos del actor, no como brechas confirmadas forensicamente.',
+	profile_summary = 'MDGhost es un alias observado en foros y canales de fuentes abiertas con reclamos de filtración de datos contra objetivos venezolanos. Los registros locales deben leerse como reclamos del actor, no como brechas confirmadas por análisis forense.',
 	updated_at = now()
 WHERE id = '5HpL0rCOK2YkBXiKCBpk7';
 
@@ -342,27 +342,27 @@ WHERE id = 'P1whjg18p5cg0c6wApQpK';
 
 UPDATE attackers
 SET
-	profile_summary = 'Kazu es un alias observado en un reclamo sobre SINCOOP/SUNACOOP. La fuente pública disponible no sostiene todos los detalles originalmente capturados, por lo que el registro se conserva como claim no confirmado.',
+	profile_summary = 'Kazu es un alias observado en un reclamo sobre SINCOOP/SUNACOOP. La fuente pública disponible no sostiene todos los detalles originalmente capturados, por lo que el registro se conserva como reclamo no confirmado.',
 	updated_at = now()
 WHERE id = 'eryz52rIpixXLbB9PqqLY';
 
 UPDATE attackers
 SET
-	profile_summary = 'HvcKMvsoneria33 es un alias o handle asociado en fuentes abiertas a BlackHex Brotherhood y a reclamos contra entidades venezolanas. Las atribuciones por víctima se conservan como claims no verificados salvo fuente independiente.',
+	profile_summary = 'HvcKMvsoneria33 es un alias o nombre de usuario asociado en fuentes abiertas a BlackHex Brotherhood y a reclamos contra entidades venezolanas. Las atribuciones por víctima se conservan como reclamos no verificados salvo fuente independiente.',
 	aliases = '["BlackHexBrother", "BlackHex Brotherhood"]'::jsonb,
 	updated_at = now()
 WHERE id = 'QyjeyMJJhxKT79dL8j_0w';
 
 UPDATE attackers
 SET
-	profile_summary = 'BlackHexBrotherHood / BlackHex Brotherhood es un canal o identidad de Telegram vinculada a reclamos contra entidades venezolanas. El caso CPNB se mantiene como reclamo no verificado apoyado por rastreadores OSINT y trazas públicas del canal.',
+	profile_summary = 'BlackHexBrotherHood / BlackHex Brotherhood es un canal o identidad de Telegram vinculada a reclamos contra entidades venezolanas. El caso CPNB se mantiene como reclamo no verificado apoyado por rastreadores de fuentes abiertas y trazas públicas del canal.',
 	aliases = '["BlackHex Brotherhood", "BlackHexBrother"]'::jsonb,
 	updated_at = now()
 WHERE id = 'ezEMQqr4H6OKpploHQqxi';
 
 UPDATE attackers
 SET
-	profile_summary = 'SoftVoid aparece como alias asociado al ecosistema Chronus/Chronus Leaks en fuentes abiertas. El reclamo contra Digitel se conserva como no verificado y dependiente de rastreadores OSINT, no de confirmación de la víctima.',
+	profile_summary = 'SoftVoid aparece como alias asociado al ecosistema Chronus/Chronus Leaks en fuentes abiertas. El reclamo contra Digitel se conserva como no verificado y dependiente de rastreadores de fuentes abiertas, no de confirmación de la víctima.',
 	aliases = '["Chronus Leaks", "Chronus Team"]'::jsonb,
 	updated_at = now()
 WHERE id = 'avBoQzOzv50ddadOzrwCp';
@@ -375,7 +375,7 @@ WHERE id = 'pcUsH_IKGdLyiovuK9clD';
 
 UPDATE attackers
 SET
-	profile_summary = 'Anonymous Venezuela se modela como cuenta o celula afiliada a Anonymous usada en reclamos locales. No debe tratarse automaticamente como organizacion separada de Anonymous sin evidencia por incidente.',
+	profile_summary = 'Anonymous Venezuela se modela como cuenta o célula afiliada a Anonymous usada en reclamos locales. No debe tratarse automáticamente como organización separada de Anonymous sin evidencia por incidente.',
 	updated_at = now()
 WHERE id = 'OS3Gq-soYLNAC3LFKWCrY';
 
@@ -395,14 +395,14 @@ WHERE id = 'esZJ-HeGTrF-4CoKzRqjS';
 
 UPDATE incidents
 SET
-	title = 'DDoS contra medios digitales independientes probablemente perpetrados por fuerzas militares venezolanas, según Freedom House',
-	description = 'El informe Freedom on the Net 2020 de Freedom House documentó que varios medios digitales independientes de Venezuela fueron blanco de ataques de denegación de servicio distribuida (DDoS) durante el periodo junio 2019-mayo 2020, los cuales la organización evaluó como probablemente perpetrados por fuerzas militares como mecanismo de censura. La atribución debe leerse como evaluación de fuente secundaria, no como confirmación forense individualizada.',
+	title = 'Denegación de servicio distribuida contra medios digitales independientes probablemente perpetrada por fuerzas militares venezolanas, según Freedom House',
+	description = 'El informe Freedom on the Net 2020 de Freedom House documentó que varios medios digitales independientes de Venezuela fueron blanco de ataques de denegación de servicio distribuida durante el periodo junio 2019-mayo 2020, los cuales la organización evaluó como probablemente perpetrados por fuerzas militares como mecanismo de censura. La atribución debe leerse como evaluación de fuente secundaria, no como confirmación forense individualizada.',
 	updated_at = now()
 WHERE id = '5TNJ_DuGmxQY47w57QT0Q';
 
 UPDATE incidents
 SET
-	description = 'El 16 de diciembre de 2025, rastreadores de ransomware registraron que Devman incluyó a Productos Lácteos Flor de Aragua, C.A. como víctima. El actor afirmó haber robado datos financieros, de clientes y de recursos humanos, pero el alcance no fue confirmado por la empresa. Una fuente secundaria replicó un dominio incorrecto del leak site (www.unre.com), por lo que se conserva el dominio verificado de la víctima, flordearagua.com.',
+	description = 'El 16 de diciembre de 2025, rastreadores de sitios de extorsión digital registraron que Devman incluyó a Productos Lácteos Flor de Aragua, C.A. como víctima. El actor afirmó haber robado datos financieros, de clientes y de recursos humanos, pero el alcance no fue confirmado por la empresa. Una fuente secundaria replicó un dominio incorrecto del sitio de filtración (www.unre.com), por lo que se conserva el dominio verificado de la víctima, flordearagua.com.',
 	updated_at = now()
 WHERE id = 'mnCvSu9BwIRwg9pLNi2io';
 
@@ -416,7 +416,7 @@ WHERE incident_id = 'mnCvSu9BwIRwg9pLNi2io';
 UPDATE incidents
 SET
 	title = 'J Group reclama ataque contra Dayco Host (Dayco Telecom C.A.)',
-	description = 'En junio de 2025, J Group supuestamente lanzó un ataque de ransomware contra Dayco Host / Dayco Telecom C.A. (daycohost.com), organización privada de tecnologías de información en Venezuela. No está claro si se filtró algún dato o si se produjeron pérdidas materiales debido al incidente.',
+	description = 'En junio de 2025, J Group supuestamente lanzó un ataque de secuestro de datos contra Dayco Host / Dayco Telecom C.A. (daycohost.com), organización privada de tecnologías de información en Venezuela. No está claro si se filtró algún dato o si se produjeron pérdidas materiales debido al incidente.',
 	updated_at = now()
 WHERE id = '7yMwfsCCQqnhIiKY5JvdB';
 
@@ -442,25 +442,25 @@ WHERE id = 'fHn-CfDb6wWFj3ftxdkNJ';
 
 UPDATE incidents
 SET
-	description = 'El 15 de abril de 2026, el handle anonmoose fue asociado a un repost o reclamo relacionado con datos de IVOO Electronics. Existen reportes públicos sobre datos de IVOO ofrecidos en foros, pero no se encontró fuente accesible que confirme que anonmoose fuera el intruso original ni que Chucky haya sido el primer publicador. El alcance exacto permanece no verificado.',
+	description = 'El 15 de abril de 2026, el alias anonmoose fue asociado a una republicación o reclamo relacionado con datos de IVOO Electronics. Existen reportes públicos sobre datos de IVOO ofrecidos en foros, pero no se encontró fuente accesible que confirme que anonmoose fuera el intruso original ni que Chucky haya sido el primer publicador. El alcance exacto permanece no verificado.',
 	updated_at = now()
 WHERE id = '7kusJF8Bj2OB79vQzvp0C';
 
 UPDATE incidents
 SET
-	description = 'El 2 de octubre de 2025, el handle mainstr publicó en LeakBase un reclamo de venta de acceso o respaldo de 700 GB atribuido a Global C&D Venezuela. El dominio globalcyd.com corresponde a una entidad real, pero no hay confirmación independiente de la intrusión ni del contenido ofrecido.',
+	description = 'El 2 de octubre de 2025, el alias mainstr publicó en LeakBase un reclamo de venta de acceso o respaldo de 700 GB atribuido a Global C&D Venezuela. El dominio globalcyd.com corresponde a una entidad real, pero no hay confirmación independiente de la intrusión ni del contenido ofrecido.',
 	updated_at = now()
 WHERE id = 'jr4NG9Dk04Oo_y8xqlwYr';
 
 UPDATE incidents
 SET
-	description = 'El 6 de octubre de 2024, un actor que operaba bajo el handle @yefrey_so afirmó haber obtenido acceso no autorizado a repositorios internos de código fuente del Ministerio del Poder Popular para Ciencia y Tecnología (MINCYT). El atacante publicó capturas de pantalla en X; el alcance total y la autenticidad del acceso no han sido confirmados por fuentes independientes.',
+	description = 'El 6 de octubre de 2024, un actor que operaba con el alias @yefrey_so afirmó haber obtenido acceso no autorizado a repositorios internos de código fuente del Ministerio del Poder Popular para Ciencia y Tecnología (MINCYT). El atacante publicó capturas de pantalla en X; el alcance total y la autenticidad del acceso no han sido confirmados por fuentes independientes.',
 	updated_at = now()
 WHERE id = 'iiwunlOOwoRd-OiN89pXM';
 
 UPDATE incident_attackers
 SET
-	observed_summary = 'El reclamo oficial de ataque a INPSASEL fue confirmado por el Ministerio del Trabajo; la atribución específica al alias ctf proviene del registro OSINT y permanece no verificada.',
+	observed_summary = 'El reclamo oficial de ataque a INPSASEL fue confirmado por el Ministerio del Trabajo; la atribución específica al alias ctf proviene del registro de fuentes abiertas y permanece no verificada.',
 	incident_role = 'suspected_actor',
 	updated_at = now()
 WHERE attacker_id = '-lx8m5Pcbb8IfC1Hall93';
@@ -468,26 +468,26 @@ WHERE attacker_id = '-lx8m5Pcbb8IfC1Hall93';
 UPDATE incident_attackers
 SET
 	incident_role = 'other',
-	observed_summary = 'HackNotice y fuentes OSINT mencionan a cantpwn como líder o miembro de L4TAMFUCK3RS; el actor directo del reclamo es la etiqueta/grupo L4TAMFUCK3R$.',
+	observed_summary = 'HackNotice y fuentes abiertas mencionan a cantpwn como líder o miembro de L4TAMFUCK3RS; el actor directo del reclamo es la etiqueta o grupo L4TAMFUCK3R$.',
 	updated_at = now()
 WHERE incident_id = 'banavih-dataset-sale-2026-06-23'
 	AND attacker_id = 'DRewHfKimb6srsh64wlpg';
 
 UPDATE incident_attackers
 SET
-	observed_summary = 'MDGhost afirmó haber comprometido o filtrado datos; la autenticidad y el alcance dependen de fuentes de foro/OSINT y no de confirmación forense pública.',
+	observed_summary = 'MDGhost afirmó haber comprometido o filtrado datos; la autenticidad y el alcance dependen de fuentes de foro y fuentes abiertas, no de confirmación forense pública.',
 	updated_at = now()
 WHERE attacker_id = '5HpL0rCOK2YkBXiKCBpk7';
 
 UPDATE incident_attackers
 SET
-	observed_summary = 'BlackHexBrotherHood / BlackHex Brotherhood es una identidad o canal de Telegram observado en rastreadores OSINT; el caso CPNB se conserva como reclamo no verificado, no como intrusión confirmada.',
+	observed_summary = 'BlackHexBrotherHood / BlackHex Brotherhood es una identidad o canal de Telegram observado en rastreadores de fuentes abiertas; el caso CPNB se conserva como reclamo no verificado, no como intrusión confirmada.',
 	updated_at = now()
 WHERE attacker_id = 'ezEMQqr4H6OKpploHQqxi';
 
 UPDATE incident_attackers
 SET
-	observed_summary = 'SoftVoid aparece como alias asociado al ecosistema Chronus/Chronus Leaks; el reclamo contra Digitel depende de rastreadores OSINT y permanece sin confirmación de la víctima.',
+	observed_summary = 'SoftVoid aparece como alias asociado al ecosistema Chronus/Chronus Leaks; el reclamo contra Digitel depende de rastreadores de fuentes abiertas y permanece sin confirmación de la víctima.',
 	updated_at = now()
 WHERE attacker_id = 'avBoQzOzv50ddadOzrwCp';
 
@@ -499,7 +499,7 @@ WHERE attacker_id = 'dLxOUSMLBhPz4XbJnI_QI';
 
 UPDATE incident_attackers
 SET
-	observed_summary = 'anonmoose es un handle de foro asociado a un repost o reclamo de IVOO; no hay fuente pública que confirme que fuera el intruso original ni que otro actor llamado Chucky fuera el primer publicador.',
+	observed_summary = 'anonmoose es un nombre de usuario de foro asociado a una republicación o reclamo de IVOO; no hay fuente pública que confirme que fuera el intruso original ni que otro actor llamado Chucky fuera el primer publicador.',
 	updated_at = now()
 WHERE attacker_id = 'UxwO4s-Q2WWejmSxwP4D9';
 
@@ -511,31 +511,31 @@ WHERE attacker_id = 'eryz52rIpixXLbB9PqqLY';
 
 UPDATE incident_attackers
 SET
-	observed_summary = 'Handle de foro observado en un reclamo sobre Banco Plaza; no hay perfil público más amplio ni confirmación independiente del exploit.',
+	observed_summary = 'Nombre de usuario de foro observado en un reclamo sobre Banco Plaza; no hay perfil público más amplio ni confirmación independiente de la explotación.',
 	updated_at = now()
 WHERE attacker_id = 'P1whjg18p5cg0c6wApQpK';
 
 UPDATE incident_attackers
 SET
-	observed_summary = 'Handle de foro que ofreció un supuesto acceso FortiOS administrativo a un banco venezolano no identificado; reclamo no confirmado.',
+	observed_summary = 'Nombre de usuario de foro que ofreció un supuesto acceso administrativo FortiOS a un banco venezolano no identificado; reclamo no confirmado.',
 	updated_at = now()
 WHERE attacker_id = 'Dnt-VD1wPFliQgxbZsvbv';
 
 UPDATE incident_attackers
 SET
-	observed_summary = 'Handle de foro observado en un reclamo de filtración de INCES; no hay perfil público más amplio confirmado.',
+	observed_summary = 'Nombre de usuario de foro observado en un reclamo de filtración de INCES; no hay perfil público más amplio confirmado.',
 	updated_at = now()
 WHERE attacker_id = 'wMHBk4ZJPZS-K0Xf_v0Xn';
 
 UPDATE incident_attackers
 SET
-	observed_summary = 'Alias que ofreció un supuesto dump de 360NET C.A. por 350 USDT; la autenticidad del volcado no está confirmada.',
+	observed_summary = 'Alias que ofreció un supuesto volcado de 360NET C.A. por 350 USDT; la autenticidad del volcado no está confirmada.',
 	updated_at = now()
 WHERE attacker_id = 'lXW0YnoYYfvt313tdGK_J';
 
 UPDATE incident_attackers
 SET
-	observed_summary = 'El handle @yefrey_so afirmó acceso y publicó capturas; el alcance real no está confirmado.',
+	observed_summary = 'El alias @yefrey_so afirmó tener acceso y publicó capturas; el alcance real no está confirmado.',
 	updated_at = now()
 WHERE attacker_id = 'PK6nehW4a9v8orQ3_MTNw';
 

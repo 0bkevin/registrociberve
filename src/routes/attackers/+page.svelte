@@ -4,7 +4,7 @@
 
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
-	import { actorTypeLabel, copy, formatDate } from '$lib/i18n';
+	import { actorTypeLabel, copy, formatDate, technicalDescriptorLabel } from '$lib/i18n';
 	import { buildSeoTitle, localeFor } from '$lib/seo';
 
 	type Attacker = {
@@ -46,16 +46,55 @@
 	let typeFilter = $state('all');
 	let sortBy = $state<Sort>('incidents_desc');
 
-	const humanize = (value: string | null | undefined) => value?.replaceAll('_', ' ') ?? '';
 	const attackerHref = (a: Attacker) => `/attackers/${encodeURIComponent(a.id)}`;
-	const aliasLine = (a: Attacker) => {
+	const aliasLine = (a: Attacker, currentLang: typeof lang) => {
 		const parts: string[] = [];
 		if (a.aliases.length)
 			parts.push(a.aliases.slice(0, 2).join(', ') + (a.aliases.length > 2 ? ` +${a.aliases.length - 2}` : ''));
-		const tech = humanize(a.malware_family ?? a.attack_vector);
+		const tech = technicalDescriptorLabel(a.malware_family ?? a.attack_vector, currentLang);
 		if (tech) parts.push(tech);
 		return parts;
 	};
+	const barWidth = (count: number, peak: number) => `${peak > 0 ? (count / peak) * 100 : 0}%`;
+
+	const summaryMetrics = $derived([
+		{ label: e.statsRecords, value: data.summary.total },
+		{ label: e.statsActorTypes, value: data.summary.actor_types },
+		{ label: e.statsIncidentRelationships, value: data.summary.linked_incidents },
+		{ label: e.statsWithAliases, value: data.summary.with_aliases }
+	]);
+
+	const actorTypeRows = $derived.by(() => {
+		const counts = new Map<string, number>();
+		for (const attacker of data.attackers) {
+			if (!attacker.actor_type) continue;
+			counts.set(attacker.actor_type, (counts.get(attacker.actor_type) ?? 0) + 1);
+		}
+
+		return [...counts.entries()]
+			.map(([key, count]) => ({ key, label: actorTypeLabel(key, lang), count }))
+			.sort((left, right) => right.count - left.count || left.label.localeCompare(right.label))
+			.slice(0, 6);
+	});
+	const actorTypePeak = $derived(Math.max(1, ...actorTypeRows.map((row) => row.count)));
+
+	const topActorRows = $derived(
+		data.attackers
+			.filter((attacker) => attacker.incident_count > 0)
+			.slice()
+			.sort(
+				(left, right) =>
+					right.incident_count - left.incident_count || (left.name ?? '').localeCompare(right.name ?? '')
+			)
+			.slice(0, 6)
+			.map((attacker) => ({
+				key: attacker.id,
+				label: attacker.name ?? t.recent.unknownActor,
+				count: attacker.incident_count,
+				href: attackerHref(attacker)
+			}))
+	);
+	const topActorPeak = $derived(Math.max(1, ...topActorRows.map((row) => row.count)));
 
 	const typeOptions = $derived(
 		[...new Set(data.attackers.map((a) => a.actor_type).filter((v): v is string => Boolean(v)))].sort()
@@ -87,6 +126,9 @@
 	function resetFilters() {
 		search = '';
 		typeFilter = 'all';
+	}
+	function selectTypeFilter(key: string) {
+		typeFilter = typeFilter === key ? 'all' : key;
 	}
 
 	// ── Pagination: mirrors the incidents directory (Show + pager + infinite) ──
@@ -209,6 +251,17 @@
 					{e.actorsCount(filtered.length)}
 				</span>
 			</div>
+
+			<dl
+				class="mt-5 grid overflow-hidden rounded-xl border border-border bg-muted/20 divide-y divide-border sm:grid-cols-4 sm:divide-x sm:divide-y-0"
+			>
+				{#each summaryMetrics as metric (metric.label)}
+					<div class="px-4 py-3">
+						<dt class="text-xs font-medium text-muted-foreground">{metric.label}</dt>
+						<dd class="tnum mt-1 text-lg font-bold text-foreground">{fmt(metric.value)}</dd>
+					</div>
+				{/each}
+			</dl>
 
 			<div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
 				<!-- Search -->
@@ -381,6 +434,65 @@
 					</div>
 				</div>
 			</div>
+
+			<div class="mt-6 grid gap-4 lg:grid-cols-2">
+				<section class="rounded-xl border border-border bg-card/40 p-4">
+					<h2 class="text-sm font-bold text-foreground">{e.chartActorTypes}</h2>
+					<div class="mt-4 space-y-2.5">
+						{#each actorTypeRows as row (row.key)}
+							<button
+								type="button"
+								onclick={() => selectTypeFilter(row.key)}
+								aria-pressed={typeFilter === row.key}
+								class={[
+									'block w-full rounded-lg px-2.5 py-2 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/30',
+									typeFilter === row.key ? 'bg-brand/10 text-brand' : 'hover:bg-muted/60'
+								]}
+							>
+								<span class="flex min-w-0 items-center justify-between gap-3 text-xs">
+									<span class="truncate font-semibold text-foreground">{row.label}</span>
+									<span class="tnum shrink-0 text-muted-foreground">{fmt(row.count)}</span>
+								</span>
+								<span
+									class="mt-2 block h-1.5 overflow-hidden rounded-full bg-muted"
+									aria-hidden="true"
+								>
+									<span
+										class="block h-full rounded-full bg-brand/70"
+										style:width={barWidth(row.count, actorTypePeak)}
+									></span>
+								</span>
+							</button>
+						{/each}
+					</div>
+				</section>
+
+				<section class="rounded-xl border border-border bg-card/40 p-4">
+					<h2 class="text-sm font-bold text-foreground">{e.chartTopActors}</h2>
+					<div class="mt-4 space-y-2.5">
+						{#each topActorRows as row (row.key)}
+							<a
+								href={row.href}
+								class="block rounded-lg px-2.5 py-2 transition-colors outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring/30"
+							>
+								<span class="flex min-w-0 items-center justify-between gap-3 text-xs">
+									<span class="truncate font-semibold text-foreground">{row.label}</span>
+									<span class="tnum shrink-0 text-muted-foreground">{fmt(row.count)}</span>
+								</span>
+								<span
+									class="mt-2 block h-1.5 overflow-hidden rounded-full bg-muted"
+									aria-hidden="true"
+								>
+									<span
+										class="block h-full rounded-full bg-brand/60"
+										style:width={barWidth(row.count, topActorPeak)}
+									></span>
+								</span>
+							</a>
+						{/each}
+					</div>
+				</section>
+			</div>
 		</div>
 	</section>
 
@@ -413,11 +525,11 @@
 
 							<!-- aliases · technique · incident count -->
 							<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
-								{#each aliasLine(a) as part, i (i)}
+								{#each aliasLine(a, lang) as part, i (i)}
 									{#if i > 0}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
-									<span class="truncate capitalize">{part}</span>
+									<span class="truncate">{part}</span>
 								{/each}
-								{#if aliasLine(a).length}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
+								{#if aliasLine(a, lang).length}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
 								<span class="tnum shrink-0">{e.incidents(a.incident_count)}</span>
 							</div>
 						</a>

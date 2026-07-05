@@ -237,6 +237,15 @@ type Dict = {
 		sortMost: string;
 		sortLatest: string;
 		sortName: string;
+		statsRecords: string;
+		statsActorTypes: string;
+		statsSectors: string;
+		statsIncidentRelationships: string;
+		statsWithAliases: string;
+		chartActorTypes: string;
+		chartTopActors: string;
+		chartSectors: string;
+		chartTopTargets: string;
 		incidents: (n: number) => string;
 		untyped: string;
 		noSector: string;
@@ -525,6 +534,15 @@ const es: Dict = {
 		sortMost: 'Más incidentes',
 		sortLatest: 'Actividad reciente',
 		sortName: 'Nombre A–Z',
+		statsRecords: 'Registros',
+		statsActorTypes: 'Tipos de actor',
+		statsSectors: 'Sectores',
+		statsIncidentRelationships: 'Relaciones con incidentes',
+		statsWithAliases: 'Con alias',
+		chartActorTypes: 'Distribución por tipo',
+		chartTopActors: 'Actores con más incidentes',
+		chartSectors: 'Distribución por sector',
+		chartTopTargets: 'Objetivos con más incidentes',
 		incidents: (n) => `${n} ${n === 1 ? 'incidente' : 'incidentes'}`,
 		untyped: 'Sin tipo',
 		noSector: 'Sin sector',
@@ -564,7 +582,7 @@ const es: Dict = {
 		coversLede:
 			'Bajo «incidente» caben todos estos tipos, sin importar si la víctima es una organización o una persona:',
 		coversNote:
-			'Una base de datos volcada en un foro, un sitio caído por denegación de servicio, datos secuestrados por ransomware o el robo de una cuenta personal son, todos, incidentes.',
+			'Una base de datos volcada en un foro, un sitio caído por denegación de servicio, datos secuestrados mediante extorsión digital o el robo de una cuenta personal son, todos, incidentes.',
 		whyTitle: 'Por qué «incidente» y no «ciberataque»',
 		whyBody:
 			'Buena parte de lo que registramos son filtraciones y exposiciones cuya causa no está confirmada. Llamarlas «ataque» afirmaría una acción hostil y exitosa que la evidencia muchas veces no respalda. «Incidente» es preciso, sobrio y verificable, coherente con un registro que antepone la evidencia y no alarma. Reservamos «ciberataque» para los casos con un actor atribuido y una acción hostil confirmada.',
@@ -830,6 +848,15 @@ const en: Dict = {
 		sortMost: 'Most incidents',
 		sortLatest: 'Latest activity',
 		sortName: 'Name A–Z',
+		statsRecords: 'Records',
+		statsActorTypes: 'Actor types',
+		statsSectors: 'Sectors',
+		statsIncidentRelationships: 'Incident relationships',
+		statsWithAliases: 'With aliases',
+		chartActorTypes: 'Actor type distribution',
+		chartTopActors: 'Most active actors',
+		chartSectors: 'Sector distribution',
+		chartTopTargets: 'Most affected targets',
 		incidents: (n) => `${n} ${n === 1 ? 'incident' : 'incidents'}`,
 		untyped: 'Untyped',
 		noSector: 'No sector',
@@ -935,12 +962,12 @@ const SECTOR_LABELS: Record<Lang, Record<string, string>> = {
 
 const TYPE_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
-		ransomware: 'Ransomware',
+		ransomware: 'Secuestro de datos',
 		data_breach: 'Filtración de datos',
-		defacement: 'Desfiguración',
-		phishing: 'Phishing',
-		ddos: 'DDoS',
-		malware: 'Malware',
+		defacement: 'Desfiguración web',
+		phishing: 'Suplantación',
+		ddos: 'Denegación de servicio distribuida',
+		malware: 'Programa malicioso',
 		credential_leak: 'Filtración de credenciales',
 		account_takeover: 'Robo de cuentas',
 		supply_chain: 'Cadena de suministro',
@@ -985,7 +1012,7 @@ const VERIFICATION_LABELS: Record<Lang, Record<string, string>> = {
 
 const ACTOR_TYPE_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
-		ransomware_group: 'Grupo de ransomware',
+		ransomware_group: 'Grupo de secuestro de datos',
 		hacktivist: 'Hacktivista',
 		state_actor: 'Actor estatal',
 		cybercriminal: 'Cibercriminal',
@@ -1023,6 +1050,81 @@ const ORG_TYPE_LABELS: Record<Lang, Record<string, string>> = {
 	}
 };
 
+const TECHNICAL_DESCRIPTOR_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		'account takeover': 'Secuestro de cuenta',
+		'bank fraud': 'Fraude bancario',
+		'cloud-hosted payload': 'Carga maliciosa alojada en la nube',
+		'credential sale': 'Venta de credenciales',
+		'credential theft': 'Robo de credenciales',
+		'data extortion': 'Extorsión de datos',
+		'database backup sale': 'Venta de respaldo de base de datos',
+		'data leak': 'Filtración de datos',
+		'data leak claim': 'Reclamo de filtración de datos',
+		'data theft': 'Robo de datos',
+		'database sale': 'Venta de base de datos',
+		'dns blocking': 'Bloqueo de DNS',
+		'dns manipulation': 'Manipulación de DNS',
+		'dns spoofing': 'Suplantación de DNS',
+		'double extortion': 'Doble extorsión',
+		'email compromise': 'Compromiso de correo',
+		'email exfiltration': 'Exfiltración de correos',
+		'encryption': 'Cifrado',
+		'exposed applications': 'Aplicaciones expuestas',
+		'exposed services': 'Servicios expuestos',
+		'firewall access sale': 'Venta de acceso a cortafuegos',
+		'fortigate/admin panels': 'Paneles administrativos o FortiGate',
+		'hosting access sale': 'Venta de acceso a alojamiento web',
+		'hacktivist messaging': 'Mensajería hacktivista',
+		'hacktivist propaganda': 'Propaganda hacktivista',
+		'hack-and-leak': 'Intrusión seguida de filtración',
+		'http blocking': 'Bloqueo HTTP',
+		'initial access broker': 'Intermediario de acceso inicial',
+		'initial access brokerage': 'Intermediación de acceso inicial',
+		'isp blocking': 'Bloqueo por proveedor de Internet',
+		'leak site publication': 'Publicación en sitio de filtración',
+		'local file inclusion': 'Inclusión de archivo local',
+		'lockbit 3.0-derived': 'Derivado de LockBit 3.0',
+		'document leak': 'Filtración documental',
+		'malicious email': 'Correo malicioso',
+		'malicious link': 'Enlace malicioso',
+		'malware delivery': 'Entrega de programa malicioso',
+		'payment card data sale': 'Venta de datos de tarjetas de pago',
+		'pdf attachment': 'Adjunto PDF',
+		'pii data sale': 'Venta de datos personales',
+		'ransomware deployment': 'Despliegue de secuestro de datos',
+		'service disruption': 'Interrupción de servicio',
+		'social media takeover': 'Secuestro de redes sociales',
+		'spear phishing': 'Suplantación dirigida',
+		'sql injection': 'Inyección SQL',
+		'stolen credentials': 'Credenciales robadas',
+		'underground forum data sale': 'Venta de datos en foro clandestino',
+		'underground forum sale': 'Venta en foro clandestino',
+		'underground marketplace': 'Mercado clandestino',
+		'valid credentials': 'Credenciales válidas',
+		'vpn without mfa': 'Red privada virtual sin autenticación multifactor',
+		'webmail access sale': 'Venta de acceso a correo web',
+		ransomware: 'Secuestro de datos',
+		malware: 'Programa malicioso',
+		spyware: 'Programa espía',
+		phishing: 'Suplantación',
+		defacement: 'Desfiguración web',
+		ddos: 'Denegación de servicio distribuida',
+		rat: 'Troyano de acceso remoto'
+	},
+	en: {
+		'data extortion': 'Data extortion',
+		'database backup sale': 'Database backup sale',
+		'underground forum sale': 'Underground forum sale',
+		ransomware: 'Ransomware',
+		malware: 'Malware',
+		phishing: 'Phishing',
+		defacement: 'Defacement',
+		ddos: 'DDoS',
+		rat: 'RAT'
+	}
+};
+
 const humanize = (value: string) => value.replaceAll('_', ' ');
 
 const lookup = (
@@ -1044,6 +1146,11 @@ export const actorTypeLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(ACTOR_TYPE_LABELS, lang, value);
 export const orgTypeLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(ORG_TYPE_LABELS, lang, value);
+export const technicalDescriptorLabel = (value: string | null | undefined, lang: Lang) => {
+	if (!value) return '';
+	const normalized = humanize(value).trim();
+	return TECHNICAL_DESCRIPTOR_LABELS[lang][normalized.toLocaleLowerCase()] ?? normalized;
+};
 
 // --- Date formatting -------------------------------------------------------
 
