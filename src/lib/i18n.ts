@@ -290,7 +290,7 @@ type Dict = {
 
 const es: Dict = {
 	nav: {
-		directory: 'Directorio',
+		directory: 'Incidentes',
 		statistics: 'Estadísticas',
 		actors: 'Actores',
 		targets: 'Objetivos',
@@ -460,7 +460,7 @@ const es: Dict = {
 		metaDescription:
 			'Directorio estructurado de incidentes de ciberseguridad que afectan a Venezuela. Filtra por tipo, sector, organización, actor y año.',
 		eyebrow: 'El registro completo',
-		title: 'Directorio',
+		title: 'Registro de incidentes',
 		lede: 'Cada incidente documentado, con sus objetivos, actores y fuentes. Filtra y ordena para llegar a lo que buscas.',
 		searchPlaceholder: 'Buscar por título, organización, sector o actor',
 		addFilter: 'Filtrar',
