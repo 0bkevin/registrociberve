@@ -81,7 +81,6 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 				sql<RecentIncident[]>`
 					SELECT
 						i.id::text AS id,
-						i.id::text AS slug,
 						i.title,
 						i.incident_type,
 						i.verification_status,

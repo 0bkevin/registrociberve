@@ -19,8 +19,7 @@ type AttackerRow = {
 	incident_count: number;
 	first_incident_date: string | null;
 	last_incident_date: string | null;
-	latest_incident_slug: string | null;
-	latest_incident_source_key: string | null;
+	latest_incident_id: string | null;
 	latest_incident_title: string | null;
 	logo_path: string | null;
 };
@@ -59,14 +58,13 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 				count(ia.incident_id)::int AS incident_count,
 				min(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text AS first_incident_date,
 				max(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text AS last_incident_date,
-				latest.source_key AS latest_incident_slug,
-				latest.source_key AS latest_incident_source_key,
+				latest.id AS latest_incident_id,
 				latest.title AS latest_incident_title
 			FROM attackers a
 			LEFT JOIN incident_attackers ia ON ia.attacker_id = a.id
 			LEFT JOIN incident_date_summaries t ON t.incident_id = ia.incident_id
 			LEFT JOIN LATERAL (
-				SELECT i.id::text AS id, i.id::text AS source_key, i.title
+				SELECT i.id::text AS id, i.title
 				FROM incident_attackers ia_latest
 				JOIN incidents i ON i.id = ia_latest.incident_id
 				LEFT JOIN incident_date_summaries t_latest ON t_latest.incident_id = i.id
@@ -74,7 +72,7 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 				ORDER BY COALESCE(t_latest.primary_timeline_date, t_latest.attacker_claimed_at, t_latest.publicly_reported_at) DESC NULLS LAST, i.title ASC
 				LIMIT 1
 			) latest ON true
-			GROUP BY a.id, latest.source_key, latest.title
+			GROUP BY a.id, latest.id, latest.title
 			ORDER BY count(ia.incident_id) DESC, a.name ASC
 		`;
 
@@ -117,7 +115,7 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 				fieldRef(attacker, 'latest_incident_title', {
 					context: 'Latest incident title',
 					recordType: 'incident',
-					recordId: attacker.latest_incident_source_key,
+					recordId: attacker.latest_incident_id,
 					fieldName: 'title'
 				})
 			]),

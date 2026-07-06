@@ -9,7 +9,6 @@
 
 export type RecentIncident = {
 	id: string;
-	slug: string;
 	title: string;
 	incident_type: string | null;
 	verification_status: string | null;
