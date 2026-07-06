@@ -22,7 +22,7 @@
 		"import:db": "bun run scripts/import-json-to-db.ts",
 		"translate:db": "bun run scripts/translate-db.ts",
 		"cf:dev": "sh scripts/with-cloudflare-local-env.sh wrangler dev .svelte-kit/cloudflare/_worker.js",
-		"deploy": "bun run build && wrangler deploy"
+		"deploy": "bun run build && wrangler deploy --keep-vars"
 	},
 	"devDependencies": {
 		"@cloudflare/workers-types": "^5.20260705.1",

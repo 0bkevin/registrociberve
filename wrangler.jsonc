@@ -11,6 +11,13 @@
 	"observability": {
 		"enabled": true
 	},
+	"placement": {
+		"mode": "targeted",
+		"region": "azure:northcentralus"
+	},
+	"secrets": {
+		"required": ["TURNSTILE_SECRET_KEY"]
+	},
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",

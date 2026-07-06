@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { getContext } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
-	import { FilePlus2, Trash2 } from '@lucide/svelte';
+	import { slide } from 'svelte/transition';
+	import { expoOut } from 'svelte/easing';
+	import { ChevronDown, FilePlus2, Plus, Trash2 } from '@lucide/svelte';
 
 	import { Button, type ButtonSize, type ButtonVariant } from '$lib/components/ui/button/index.js';
 	import * as Dialog from '$lib/components/ui/dialog/index.js';
@@ -28,6 +30,7 @@
 		id: string;
 		url: string;
 		description: string;
+		open: boolean;
 	};
 
 	let {
@@ -39,6 +42,8 @@
 
 	const id = $props.id();
 	const isDesktop = new MediaQuery('(min-width: 768px)');
+	const reducedMotion = new MediaQuery('(prefers-reduced-motion: reduce)');
+	const slideIn = $derived({ duration: reducedMotion.current ? 0 : 200, easing: expoOut });
 	const ui = getContext<UIState>(UI_CONTEXT);
 	const lang = $derived(ui.lang);
 
@@ -51,10 +56,13 @@
 					titleLabel: 'Titulo del incidente',
 					titlePlaceholder: 'Ejemplo: Filtracion de datos en...',
 					linksLegend: 'Fuentes',
+					sourceItem: 'Fuente',
 					linkUrl: 'Enlace',
 					linkDescription: 'Que muestra',
 					linkPlaceholder: 'https://...',
 					linkDescriptionPlaceholder: 'Ejemplo: comunicado oficial, hilo del actor, reporte de prensa',
+					addLink: 'Anadir otra',
+					emptySource: 'Sin completar',
 					removeLink: 'Quitar enlace',
 					cancel: 'Cancelar',
 					submit: 'Enviar incidente',
@@ -69,10 +77,13 @@
 					titleLabel: 'Incident title',
 					titlePlaceholder: 'Example: Data leak affecting...',
 					linksLegend: 'Sources',
+					sourceItem: 'Source',
 					linkUrl: 'Link',
 					linkDescription: 'What it shows',
 					linkPlaceholder: 'https://...',
 					linkDescriptionPlaceholder: 'Example: official statement, actor thread, media report',
+					addLink: 'Add another',
+					emptySource: 'Not filled in',
 					removeLink: 'Remove link',
 					cancel: 'Cancel',
 					submit: 'Send incident',
@@ -86,7 +97,8 @@
 	const createLink = (): LinkDraft => ({
 		id: `link-${++nextLinkId}`,
 		url: '',
-		description: ''
+		description: '',
+		open: true
 	});
 
 	let open = $state(false);
@@ -121,15 +133,21 @@
 		open = true;
 	}
 
-	function ensureTrailingLink(index: number) {
-		const link = links[index];
-		if (!link || index !== links.length - 1 || links.length >= 10) return;
-		if (link.url.trim() || link.description.trim()) links.push(createLink());
+	function addLink() {
+		if (links.length >= 10) return;
+		for (const link of links) link.open = false;
+		links.push(createLink());
+	}
+
+	function toggleLink(linkId: string) {
+		const link = links.find((item) => item.id === linkId);
+		if (link) link.open = !link.open;
 	}
 
 	function removeLink(linkId: string) {
 		links = links.filter((link) => link.id !== linkId);
 		if (!links.length) links = [createLink()];
+		if (!links.some((link) => link.open)) links[links.length - 1].open = true;
 	}
 
 	function cleanedLinks() {
@@ -148,6 +166,12 @@
 		};
 	}
 
+	function revealErroredLinks() {
+		links.forEach((link, index) => {
+			if (errors[`links.${index}.url`] || errors[`links.${index}.description`]) link.open = true;
+		});
+	}
+
 	async function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
 		errors = {};
@@ -156,6 +180,7 @@
 		const result = newIncidentSubmissionSchema.safeParse(payload());
 		if (!result.success) {
 			errors = formatSubmissionErrors(result.error);
+			revealErroredLinks();
 			return;
 		}
 
@@ -178,6 +203,7 @@
 
 			if (!response.ok) {
 				errors = responseBody?.errors ?? { form: responseBody?.message ?? copy.formError };
+				revealErroredLinks();
 				resetProtection();
 				return;
 			}
@@ -241,16 +267,41 @@
 
 		<Field.Set>
 			<Field.Legend>{copy.linksLegend}</Field.Legend>
-			<Field.Group>
+			<div class="flex flex-col divide-y divide-border">
 				{#each links as link, index (link.id)}
-					<div class="rounded-lg border border-border bg-card/40 p-3">
-						<div class="mb-3 flex items-center justify-between gap-2">
-							<p class="text-xs font-semibold text-muted-foreground">{copy.linksLegend} {index + 1}</p>
+					<div transition:slide={slideIn}>
+						<div class="flex items-center gap-2">
+							<button
+								type="button"
+								class="flex flex-1 items-center gap-2 rounded-sm py-3 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+								aria-expanded={link.open}
+								aria-controls="{id}-{link.id}-panel"
+								onclick={() => toggleLink(link.id)}
+							>
+								<ChevronDown
+									class="size-4 shrink-0 text-muted-foreground transition-transform duration-200 {link.open
+										? ''
+										: '-rotate-90'}"
+								/>
+								<span class="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+									{copy.sourceItem} {index + 1}
+								</span>
+								{#if !link.open}
+									<span
+										class="min-w-0 flex-1 truncate text-sm {link.url.trim()
+											? 'text-foreground/70'
+											: 'text-muted-foreground/60'}"
+									>
+										{link.url.trim() || copy.emptySource}
+									</span>
+								{/if}
+							</button>
 							{#if links.length > 1}
 								<Button
 									type="button"
 									variant="ghost"
 									size="icon-sm"
+									class="text-muted-foreground hover:text-destructive"
 									aria-label={copy.removeLink}
 									onclick={() => removeLink(link.id)}
 								>
@@ -259,45 +310,55 @@
 							{/if}
 						</div>
 
-						<div class="grid gap-3">
-							<Field.Field>
-								<Field.Label for="{id}-{link.id}-url">{copy.linkUrl}</Field.Label>
-								<Input
-									id="{id}-{link.id}-url"
-									value={link.url}
-									type="url"
-									placeholder={copy.linkPlaceholder}
-									aria-invalid={Boolean(errors[`links.${index}.url`])}
-									oninput={(event) => {
-										link.url = event.currentTarget.value;
-										ensureTrailingLink(index);
-									}}
-								/>
-								{#if errors[`links.${index}.url`]}<Field.Error>{errors[`links.${index}.url`]}</Field.Error>{/if}
-							</Field.Field>
+						{#if link.open}
+							<div
+								id="{id}-{link.id}-panel"
+								class="grid gap-3 pb-5 pl-6"
+								transition:slide={slideIn}
+							>
+								<Field.Field>
+									<Field.Label for="{id}-{link.id}-url">{copy.linkUrl}</Field.Label>
+									<Input
+										id="{id}-{link.id}-url"
+										bind:value={link.url}
+										type="url"
+										placeholder={copy.linkPlaceholder}
+										aria-invalid={Boolean(errors[`links.${index}.url`])}
+									/>
+									{#if errors[`links.${index}.url`]}<Field.Error>{errors[`links.${index}.url`]}</Field.Error>{/if}
+								</Field.Field>
 
-							<Field.Field>
-								<Field.Label for="{id}-{link.id}-description">{copy.linkDescription}</Field.Label>
-								<Textarea
-									id="{id}-{link.id}-description"
-									value={link.description}
-									rows={2}
-									placeholder={copy.linkDescriptionPlaceholder}
-									aria-invalid={Boolean(errors[`links.${index}.description`])}
-									oninput={(event) => {
-										link.description = event.currentTarget.value;
-										ensureTrailingLink(index);
-									}}
-								/>
-								{#if errors[`links.${index}.description`]}
-									<Field.Error>{errors[`links.${index}.description`]}</Field.Error>
-								{/if}
-							</Field.Field>
-						</div>
+								<Field.Field>
+									<Field.Label for="{id}-{link.id}-description">{copy.linkDescription}</Field.Label>
+									<Textarea
+										id="{id}-{link.id}-description"
+										bind:value={link.description}
+										rows={2}
+										placeholder={copy.linkDescriptionPlaceholder}
+										aria-invalid={Boolean(errors[`links.${index}.description`])}
+									/>
+									{#if errors[`links.${index}.description`]}
+										<Field.Error>{errors[`links.${index}.description`]}</Field.Error>
+									{/if}
+								</Field.Field>
+							</div>
+						{/if}
 					</div>
 				{/each}
-				{#if errors.links}<Field.Error>{errors.links}</Field.Error>{/if}
-			</Field.Group>
+			</div>
+			{#if errors.links}<Field.Error class="mt-1">{errors.links}</Field.Error>{/if}
+
+			<Button
+				type="button"
+				variant="outline"
+				size="sm"
+				class="w-fit"
+				onclick={addLink}
+				disabled={links.length >= 10}
+			>
+				<Plus class="size-4" />
+				{copy.addLink}
+			</Button>
 		</Field.Set>
 
 		<input
