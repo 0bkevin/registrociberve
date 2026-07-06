@@ -1,4 +1,5 @@
 import type { RecordShareImageInput } from '$lib/share/recordShareImage';
+import { sanitizeEntityLogoPath } from '$lib/share/entityLogoPath';
 
 export type ShareImageSpec = Omit<RecordShareImageInput, 'url' | 'tokens'>;
 
@@ -21,13 +22,8 @@ type SocialImagePayload = {
 
 const MAX_SOCIAL_IMAGE_PAYLOAD_LENGTH = 6000;
 const BASE64URL_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
-// Only same-origin entity-logo asset paths are ever encoded into the OG payload, so
-// the image route can safely fetch them without a path-traversal / SSRF surface.
-const LOGO_PATH_PATTERN = /^\/entity-logos\/(atacantes|victimas)\/[A-Za-z0-9_-]+\.avif$/;
-
 function sanitizeLogoPath(value: string | null | undefined) {
-	const path = cleanShareText(value);
-	return LOGO_PATH_PATTERN.test(path) ? path : undefined;
+	return sanitizeEntityLogoPath(value);
 }
 
 export function cleanShareText(value: string | number | null | undefined) {

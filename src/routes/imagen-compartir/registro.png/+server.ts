@@ -1,5 +1,7 @@
 import sharp from 'sharp';
 
+import { sanitizeEntityLogoPath } from '$lib/share/entityLogoPath';
+
 import type { RequestHandler } from './$types';
 
 type SocialImagePayload = {
@@ -28,9 +30,6 @@ const MAX_METRICS = 4;
 const MAX_TIMELINE_POINTS = 12;
 const MAX_RANKED_ITEMS = 4;
 const BASE64URL_PATTERN = /^[A-Za-z0-9_-]+$/;
-// Logos are only ever fetched from this exact same-origin asset shape, so an
-// attacker-supplied payload can't turn the render into a path traversal / SSRF.
-const LOGO_PATH_PATTERN = /^\/entity-logos\/(atacantes|victimas)\/[A-Za-z0-9_-]+\.avif$/;
 const LOGO_PX = 132;
 const COLORS = {
 	background: '#fbfaf9',
@@ -134,7 +133,7 @@ function optionalFiniteNumber(value: unknown, field: string) {
 function sanitizeLogoPath(value: unknown) {
 	if (value == null) return undefined;
 	if (typeof value !== 'string') throw new PayloadError(400, 'logo must be a string');
-	return LOGO_PATH_PATTERN.test(value) ? value : undefined;
+	return sanitizeEntityLogoPath(value);
 }
 
 function sanitizeMetric(value: unknown) {

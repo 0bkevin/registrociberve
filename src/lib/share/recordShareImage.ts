@@ -1,3 +1,5 @@
+import { sanitizeEntityLogoPath } from '$lib/share/entityLogoPath';
+
 export type ShareImageTokens = {
 	background: string;
 	foreground: string;
@@ -642,13 +644,19 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 	// Preload every referenced logo up front so the rest of the render stays
 	// synchronous. A logo that fails to load resolves to null and is simply skipped.
 	const logoSources = new Set<string>();
-	if (cleanText(input.logo)) logoSources.add(input.logo!);
-	for (const m of input.metrics) if (cleanText(m.logo)) logoSources.add(m.logo!);
+	const addLogoSource = (src: string | null | undefined) => {
+		const path = sanitizeEntityLogoPath(src);
+		if (path) logoSources.add(path);
+	};
+	addLogoSource(input.logo);
+	for (const metric of input.metrics) addLogoSource(metric.logo);
 	const logos = new Map(
 		await Promise.all([...logoSources].map(async (src) => [src, await loadLogo(src)] as const))
 	);
-	const logoFor = (src: string | null | undefined) =>
-		src && cleanText(src) ? (logos.get(src) ?? null) : null;
+	const logoFor = (src: string | null | undefined) => {
+		const path = sanitizeEntityLogoPath(src);
+		return path ? (logos.get(path) ?? null) : null;
+	};
 
 	// Surface: bordered document with the subliminal ledger field and a thin wine
 	// rule along the top, like institutional letterhead.
