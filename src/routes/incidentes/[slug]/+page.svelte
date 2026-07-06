@@ -237,8 +237,8 @@
 		title: shareTitle,
 		description: record.incident.short_description,
 		metrics: [
-			{ label: shareLabels.target, value: record.victim.name ?? t.recent.unknownTarget, strong: true },
-			{ label: shareLabels.actor, value: record.attacker.name ?? t.recent.unknownActor },
+			{ label: shareLabels.target, value: record.victim.name ?? t.recent.unknownTarget, strong: true, logo: record.victim.logo_path },
+			{ label: shareLabels.actor, value: record.attacker.name ?? t.recent.unknownActor, logo: record.attacker.logo_path },
 			{ label: shareLabels.type, value: typeLabel(record.incident.incident_type, lang) },
 			{ label: shareLabels.sources, value: fmtNum(sourceCount) }
 		],

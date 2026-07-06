@@ -102,7 +102,8 @@
 			brand: token(styles, '--brand', 'oklch(0.4 0.13 16)'),
 			card: token(styles, '--card', 'oklch(0.995 0.004 20)'),
 			primary: token(styles, '--primary', 'oklch(0.4 0.13 16)'),
-			primaryForeground: token(styles, '--primary-foreground', 'oklch(0.99 0.004 20)')
+			primaryForeground: token(styles, '--primary-foreground', 'oklch(0.99 0.004 20)'),
+			logoSurface: token(styles, '--logo-surface', 'oklch(0.98 0.005 20)')
 		};
 	}
 

@@ -187,6 +187,7 @@
 	});
 	const shareImage = $derived.by(() => ({
 		kind: lang === 'es' ? 'Actor de amenaza' : 'Threat actor',
+		logo: attacker.logo_path,
 		eyebrow: [
 			attacker.actor_type ? actorTypeLabel(attacker.actor_type, lang) : null,
 			`${shareLabels.active} ${activeRange}`

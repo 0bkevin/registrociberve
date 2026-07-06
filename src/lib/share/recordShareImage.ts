@@ -9,14 +9,19 @@ export type ShareImageTokens = {
 	 *  primary chips, and the QR foreground. */
 	primary: string;
 	primaryForeground: string;
+	/** Constant near-white substrate that logos are seated on as app-icons, so a
+	 *  favicon authored for a light page stays legible in either theme. */
+	logoSurface: string;
 };
 
 /** One curated key fact, shown in the metadata band. `strong` gives the value the
- *  brand color (used for the single most defining fact, e.g. the target). */
+ *  brand color (used for the single most defining fact, e.g. the target). `logo`
+ *  seats a small entity mark before the value (used for the target / actor facts). */
 export type RecordShareMetric = {
 	label: string;
 	value: string | number | null | undefined;
 	strong?: boolean;
+	logo?: string | null;
 };
 
 /** A per-year activity strip (actor / victim). Rendered as a lollipop timeline that
@@ -45,12 +50,18 @@ export type RecordShareHighlight = {
 	note?: string | null;
 	/** Small context chip, e.g. "1 of 42 data-sale records". */
 	context?: string | null;
+	/** `bold` (default) sets the figure in a wine-tinted panel at full weight; `calm`
+	 *  uses a neutral panel and a lighter figure, reading as a fact, not an alarm. */
+	tone?: 'bold' | 'calm';
 };
 
 export type RecordShareImageInput = {
 	kind: string;
 	eyebrow?: string | null;
 	title: string;
+	/** The record's own entity logo, seated as a hero mark beside the title
+	 *  (actor / target records). Incidents carry logos on their facts instead. */
+	logo?: string | null;
 	description?: string | null;
 	metrics: RecordShareMetric[];
 	timeline?: RecordShareTimeline | null;
@@ -179,6 +190,48 @@ function roundedRect(
 	ctx.roundRect(x, y, w, h, r);
 }
 
+// Loads a same-origin logo for canvas compositing. Resolves to null on any failure
+// (missing file, decode error) so a broken logo silently falls back to no mark
+// rather than rejecting the whole render.
+function loadLogo(src: string): Promise<HTMLImageElement | null> {
+	return new Promise((resolve) => {
+		const img = new Image();
+		img.crossOrigin = 'anonymous';
+		img.decoding = 'async';
+		img.onload = () => resolve(img);
+		img.onerror = () => resolve(null);
+		img.src = src;
+	});
+}
+
+// Seats a logo as an app-icon: a rounded tile filled with the constant light
+// substrate, the image drawn `object-contain` inside a clip. No border or padding,
+// matching EntityMark, so it reads as the logo itself, not a card.
+function drawLogoMark(
+	ctx: CanvasRenderingContext2D,
+	img: HTMLImageElement,
+	x: number,
+	y: number,
+	size: number,
+	tokens: ShareImageTokens
+) {
+	const r = Math.min(10, size * 0.22);
+	ctx.save();
+	roundedRect(ctx, x, y, size, size, r);
+	ctx.fillStyle = tokens.logoSurface;
+	ctx.fill();
+	ctx.clip();
+	const iw = img.naturalWidth || img.width;
+	const ih = img.naturalHeight || img.height;
+	if (iw > 0 && ih > 0) {
+		const scale = Math.min(size / iw, size / ih);
+		const dw = iw * scale;
+		const dh = ih * scale;
+		ctx.drawImage(img, x + (size - dw) / 2, y + (size - dh) / 2, dw, dh);
+	}
+	ctx.restore();
+}
+
 type TrackSetter = (value: string) => void;
 
 // Uppercase metadata label with wide tracking, per the type system. Falls back
@@ -260,8 +313,9 @@ function panel(
 }
 
 // The lollipop activity timeline: a baseline with one stem+dot per year, height by
-// count, the record's own year highlighted in brand. Peak count sits above its dot,
-// year labels below the baseline, so the two never collide.
+// count, the record's own year highlighted in brand. Every count is labelled above
+// its dot and the year below the baseline, so the chart reads as evidence, not a
+// trend line. `showCaption` is dropped when a ranked list already names the entities.
 function drawTimeline(
 	ctx: CanvasRenderingContext2D,
 	timeline: RecordShareTimeline,
@@ -270,7 +324,8 @@ function drawTimeline(
 	w: number,
 	h: number,
 	tokens: ShareImageTokens,
-	setTrack: TrackSetter
+	setTrack: TrackSetter,
+	showCaption = true
 ) {
 	const points = timeline.points
 		.map((p) => ({ year: cleanText(p.year), value: cleanNumber(p.value) ?? 0, highlight: p.highlight }))
@@ -278,7 +333,7 @@ function drawTimeline(
 	if (points.length === 0) return;
 
 	const max = Math.max(...points.map((p) => p.value), 1);
-	const caption = cleanText(timeline.caption);
+	const caption = showCaption ? cleanText(timeline.caption) : '';
 
 	const topPad = 30;
 	const baseY = y + h - (caption ? 46 : 30);
@@ -304,17 +359,9 @@ function drawTimeline(
 	// at a calm mid-height instead.
 	const heightFrac = (value: number) => (n === 1 ? 0.55 : Math.max(0.06, value / max));
 
-	// Connecting line through the dot tops: a faint spark linking the years.
-	ctx.strokeStyle = mix(tokens.brand, tokens.background, 0.28);
-	ctx.lineWidth = 2;
-	ctx.beginPath();
-	points.forEach((p, i) => {
-		const px = x + inset + (n > 1 ? stepX * i : usableW / 2);
-		const py = baseY - heightFrac(p.value) * plotH;
-		if (i === 0) ctx.moveTo(px, py);
-		else ctx.lineTo(px, py);
-	});
-	ctx.stroke();
+	// Show every count above its dot when the series is short enough to stay legible;
+	// dense series fall back to labelling only the ends and the highlighted year.
+	const labelAll = n <= 8;
 
 	points.forEach((p, i) => {
 		const px = x + inset + (n > 1 ? stepX * i : usableW / 2);
@@ -343,12 +390,14 @@ function drawTimeline(
 			ctx.stroke();
 		}
 
-		// Peak value above the highlighted dot.
-		if (on && p.value > 0) {
-			ctx.font = font(700, 13);
-			ctx.fillStyle = tokens.foreground;
+		// Count above the dot: every point when the series is short (so each year is a
+		// recoverable figure), otherwise just the highlighted one. The record's own
+		// year is heavier; the rest are quiet.
+		if (p.value > 0 && (on || labelAll)) {
+			ctx.font = font(on ? 700 : 550, on ? 13 : 12);
+			ctx.fillStyle = on ? tokens.foreground : tokens.muted;
 			ctx.textAlign = 'center';
-			ctx.fillText(formatNumber(p.value), px, py - r - 18);
+			ctx.fillText(formatNumber(p.value), px, py - r - (on ? 18 : 15));
 			ctx.textAlign = 'left';
 		}
 
@@ -478,12 +527,26 @@ function drawHighlight(
 	tokens: ShareImageTokens,
 	setTrack: TrackSetter
 ) {
-	panel(ctx, x, y, w, h, 14, tokens, mix(tokens.brand, tokens.card, 0.06), mix(tokens.brand, tokens.border, 0.4));
+	const variant = hl.variant ?? (cleanText(hl.value) ? 'figure' : 'statement');
+	const note = cleanText(hl.note);
+	const value = cleanText(hl.value);
+	const isFigure = variant === 'figure' && !!value;
+	const calm = hl.tone === 'calm';
+
+	// A figure hugs its content into a compact panel so the card never shows a big
+	// empty box; a statement uses the full height as a paragraph. The compact panel is
+	// centred in the zone so the freed space breathes evenly above and below it.
+	const panelH = isFigure ? Math.min(h, 132) : h;
+	const panelY = y + (h - panelH) / 2;
+	const fill = calm ? tokens.card : mix(tokens.brand, tokens.card, 0.06);
+	const stroke = calm ? tokens.border : mix(tokens.brand, tokens.border, 0.4);
+	panel(ctx, x, panelY, w, panelH, 14, tokens, fill, stroke);
+
 	const padX = 26;
 	const padY = 24;
 	const innerX = x + padX;
-	const innerBottom = y + h - padY;
-	const eyebrowY = y + padY;
+	const innerBottom = panelY + panelH - padY;
+	const eyebrowY = panelY + padY;
 
 	// Header row: label left, context chip pinned right so it never overlaps body.
 	drawEyebrow(ctx, hl.label, innerX, eyebrowY, tokens.brand, setTrack, 11);
@@ -505,34 +568,37 @@ function drawHighlight(
 	}
 	const innerW = x + w - padX - innerX;
 
-	const variant = hl.variant ?? (cleanText(hl.value) ? 'figure' : 'statement');
-	const note = cleanText(hl.note);
-
-	if (variant === 'figure' && cleanText(hl.value)) {
-		const value = cleanText(hl.value);
+	if (isFigure) {
 		const unit = cleanText(hl.unit);
+		const figureSize = calm ? 40 : 46;
 		ctx.textBaseline = 'alphabetic';
-		ctx.font = font(730, 46);
+		ctx.font = font(730, figureSize);
 		ctx.fillStyle = tokens.foreground;
 		setTrack('-0.02em');
-		const valueBaseline = eyebrowY + 60;
+		const valueBaseline = eyebrowY + (calm ? 56 : 62);
 		ctx.fillText(value, innerX, valueBaseline);
-		const valueW = ctx.measureText(value).width;
+		let cursorX = innerX + ctx.measureText(value).width;
 		setTrack('0px');
 		if (unit) {
 			ctx.font = font(560, 18);
 			ctx.fillStyle = tokens.muted;
-			ctx.fillText(unit, innerX + valueW + 12, valueBaseline);
+			ctx.fillText(unit, cursorX + 12, valueBaseline);
+			cursorX += 12 + ctx.measureText(unit).width;
 		}
 		ctx.textBaseline = 'top';
 
+		// Note set to the RIGHT of the figure on the same optical row (OG layout), so
+		// the panel reads as one dense fact rather than a number over dead space.
 		if (note) {
-			const noteTop = valueBaseline + 16;
-			const lineH = 21;
-			const maxLines = Math.max(1, Math.min(2, Math.floor((innerBottom - noteTop) / lineH)));
-			ctx.font = font(450, 15);
+			const noteX = cursorX + 30;
+			const noteW = x + w - padX - noteX;
+			const lineH = 22;
+			ctx.font = font(450, 15.5);
+			const lines = wrapLines(ctx, note, noteW, 2);
+			const figureMid = valueBaseline - figureSize * 0.36;
+			const noteTop = figureMid - (lines.length * lineH) / 2;
 			ctx.fillStyle = tokens.muted;
-			drawWrappedText(ctx, note, innerX, noteTop, innerW, lineH, maxLines);
+			lines.forEach((line, i) => ctx.fillText(line, noteX, noteTop + i * lineH));
 		}
 	} else if (note) {
 		// Statement: the documented-impact text set as a readable paragraph, sized to
@@ -553,7 +619,11 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 	const PAD = 56;
 	const CONTENT_W = W - PAD * 2;
 	const FOOTER_TOP = 548;
-	const T = input.tokens;
+	// Deepen the accent toward the solid wine before use. In light this is a no-op
+	// (brand and primary are the same token); in dark it pulls the UI-lifted salmon
+	// back toward wine so the card stays authoritative, not candy-pink, while keeping
+	// AA contrast on the near-black ground.
+	const T = { ...input.tokens, brand: mix(input.tokens.primary, input.tokens.brand, 0.32) };
 
 	const canvas = document.createElement('canvas');
 	canvas.width = W * S;
@@ -568,6 +638,17 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 	const setTrack: TrackSetter = (value) => {
 		if (canTrack) (ctx as unknown as { letterSpacing: string }).letterSpacing = value;
 	};
+
+	// Preload every referenced logo up front so the rest of the render stays
+	// synchronous. A logo that fails to load resolves to null and is simply skipped.
+	const logoSources = new Set<string>();
+	if (cleanText(input.logo)) logoSources.add(input.logo!);
+	for (const m of input.metrics) if (cleanText(m.logo)) logoSources.add(m.logo!);
+	const logos = new Map(
+		await Promise.all([...logoSources].map(async (src) => [src, await loadLogo(src)] as const))
+	);
+	const logoFor = (src: string | null | undefined) =>
+		src && cleanText(src) ? (logos.get(src) ?? null) : null;
 
 	// Surface: bordered document with the subliminal ledger field and a thin wine
 	// rule along the top, like institutional letterhead.
@@ -610,11 +691,21 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 	}
 	ctx.textBaseline = 'top';
 
+	// Hero mark: the record's own entity logo, seated as an app-icon to the left of
+	// the heading (like the record page hero). The eyebrow/title/description block is
+	// indented past it; the band below returns to full width.
+	const heroLogo = logoFor(input.logo);
+	const heroSize = 66;
+	const heroIndent = heroLogo ? heroSize + 22 : 0;
+	if (heroLogo) drawLogoMark(ctx, heroLogo, PAD, 104, heroSize, T);
+	const textX = PAD + heroIndent;
+	const textW = CONTENT_W - heroIndent;
+
 	// Eyebrow: record type + primary axis (date / active range).
 	let cursor = 104;
 	const eyebrow = cleanText(input.eyebrow);
 	if (eyebrow) {
-		drawEyebrow(ctx, eyebrow, PAD, cursor, T.brand, setTrack, 11.5);
+		drawEyebrow(ctx, eyebrow, textX, cursor, T.brand, setTrack, 11.5);
 		cursor += 26;
 	}
 
@@ -622,7 +713,7 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 	ctx.font = font(770, 37);
 	ctx.fillStyle = T.foreground;
 	setTrack('-0.015em');
-	cursor = drawWrappedText(ctx, cleanText(input.title), PAD, cursor, CONTENT_W, 42, 2);
+	cursor = drawWrappedText(ctx, cleanText(input.title), textX, cursor, textW, 42, 2);
 	setTrack('0px');
 
 	// Description (one line, so a long lede never crowds the data).
@@ -630,12 +721,14 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 	if (description) {
 		ctx.font = font(440, 17.5);
 		ctx.fillStyle = T.muted;
-		cursor = drawWrappedText(ctx, description, PAD, cursor + 10, CONTENT_W, 25, 1);
+		cursor = drawWrappedText(ctx, description, textX, cursor + 10, textW, 25, 1);
 	}
+	// Keep the band clear of a tall hero mark even when the heading is short.
+	if (heroLogo) cursor = Math.max(cursor, 104 + heroSize);
 
 	// Metadata band: curated key facts as a divided stat row (not identical cards).
 	const metrics = input.metrics
-		.map((m) => ({ label: cleanText(m.label), value: cleanText(m.value), strong: m.strong }))
+		.map((m) => ({ label: cleanText(m.label), value: cleanText(m.value), strong: m.strong, logo: logoFor(m.logo) }))
 		.filter((m) => m.label && m.value)
 		.slice(0, 4);
 	const bandTop = cursor + 24;
@@ -654,10 +747,20 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 				ctx.lineTo(cx + 0.5, bandTop + bandH - 16);
 				ctx.stroke();
 			}
-			drawEyebrow(ctx, m.label, cx + 22, bandTop + 18, T.muted, setTrack, 10);
+			// An entity fact (target / actor) leads with its logo as an avatar; the
+			// label + name stack beside it, like an owner row. This reads as identity
+			// rather than a tile wedged mid-value, and never nests a card in the band.
+			const cellX = cx + 22;
+			let textX = cellX;
+			if (m.logo) {
+				const av = 40;
+				drawLogoMark(ctx, m.logo, cellX, bandTop + (bandH - av) / 2, av, T);
+				textX = cellX + av + 13;
+			}
+			drawEyebrow(ctx, m.label, textX, bandTop + 18, T.muted, setTrack, 10);
 			ctx.font = font(680, 21);
 			ctx.fillStyle = m.strong ? T.brand : T.foreground;
-			ctx.fillText(trimToWidth(ctx, m.value, colW - 44), cx + 22, bandTop + 40);
+			ctx.fillText(trimToWidth(ctx, m.value, PAD + colW * i + colW - 18 - textX), textX, bandTop + 40);
 		});
 	}
 
@@ -683,7 +786,9 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 			const gap = 48;
 			const rankedW = 300;
 			const timelineW = CONTENT_W - rankedW - gap;
-			drawTimeline(ctx, input.timeline, PAD, zoneTop, timelineW, zoneH, T, setTrack);
+			// The ranked list already names these entities, so drop the timeline caption
+			// to avoid saying the same thing twice.
+			drawTimeline(ctx, input.timeline, PAD, zoneTop, timelineW, zoneH, T, setTrack, false);
 			// A hairline divider between the two feature columns.
 			const divX = PAD + timelineW + gap / 2;
 			ctx.strokeStyle = T.border;

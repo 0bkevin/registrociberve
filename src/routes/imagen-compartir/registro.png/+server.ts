@@ -6,8 +6,9 @@ type SocialImagePayload = {
 	kind?: string;
 	eyebrow?: string;
 	title?: string;
+	logo?: string;
 	description?: string;
-	metrics?: { label?: string; value?: string; strong?: boolean }[];
+	metrics?: { label?: string; value?: string; strong?: boolean; logo?: string }[];
 	timeline?: {
 		title?: string;
 		points?: { year?: string; value?: number; highlight?: boolean }[];
@@ -27,6 +28,10 @@ const MAX_METRICS = 4;
 const MAX_TIMELINE_POINTS = 12;
 const MAX_RANKED_ITEMS = 4;
 const BASE64URL_PATTERN = /^[A-Za-z0-9_-]+$/;
+// Logos are only ever fetched from this exact same-origin asset shape, so an
+// attacker-supplied payload can't turn the render into a path traversal / SSRF.
+const LOGO_PATH_PATTERN = /^\/entity-logos\/(atacantes|victimas)\/[A-Za-z0-9_-]+\.avif$/;
+const LOGO_PX = 132;
 const COLORS = {
 	background: '#fbfaf9',
 	card: '#fffefe',
@@ -34,7 +39,10 @@ const COLORS = {
 	muted: '#6f6265',
 	border: '#e6dddd',
 	brand: '#8f1d2d',
-	brandSoft: '#f7e9eb'
+	brandSoft: '#f7e9eb',
+	// Constant near-white substrate that favicons are seated on (mirrors the
+	// --logo-surface token), so a logo authored for a light page stays legible.
+	logoSurface: '#f7f3f2'
 };
 
 class PayloadError extends Error {
@@ -123,6 +131,12 @@ function optionalFiniteNumber(value: unknown, field: string) {
 	return number;
 }
 
+function sanitizeLogoPath(value: unknown) {
+	if (value == null) return undefined;
+	if (typeof value !== 'string') throw new PayloadError(400, 'logo must be a string');
+	return LOGO_PATH_PATTERN.test(value) ? value : undefined;
+}
+
 function sanitizeMetric(value: unknown) {
 	const input = asRecord(value, 'metric');
 	const label = optionalString(input.label, 30, 'metric.label');
@@ -132,7 +146,8 @@ function sanitizeMetric(value: unknown) {
 	return {
 		label,
 		value: metricValue,
-		strong: optionalBoolean(input.strong, 'metric.strong')
+		strong: optionalBoolean(input.strong, 'metric.strong'),
+		logo: sanitizeLogoPath(input.logo)
 	};
 }
 
@@ -219,6 +234,7 @@ function sanitizePayload(value: unknown): SocialImagePayload {
 		kind: optionalString(input.kind, 32, 'kind'),
 		eyebrow: optionalString(input.eyebrow, 92, 'eyebrow'),
 		title: optionalString(input.title, 140, 'title'),
+		logo: sanitizeLogoPath(input.logo),
 		description: optionalString(input.description, 230, 'description'),
 		metrics: rawMetrics
 			.slice(0, MAX_METRICS)
@@ -260,11 +276,59 @@ function textLines({
 		.join('');
 }
 
-function metricSvg(metrics: NonNullable<SocialImagePayload['metrics']>, y: number) {
+// Fetches a same-origin logo and normalises it to a padded square PNG data URI.
+// librsvg (sharp's SVG backend) can't decode AVIF inline, so we rasterise to PNG
+// here first. Any failure resolves to null so the card still renders without it.
+async function loadLogoUri(fetch: typeof globalThis.fetch, path: string): Promise<string | null> {
+	try {
+		const response = await fetch(path);
+		if (!response.ok) return null;
+		const input = Buffer.from(await response.arrayBuffer());
+		const png = await sharp(input)
+			.resize(LOGO_PX, LOGO_PX, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+			.png()
+			.toBuffer();
+		return `data:image/png;base64,${png.toString('base64')}`;
+	} catch {
+		return null;
+	}
+}
+
+// Collects every logo path referenced by the payload, deduped, and resolves each to
+// a data URI (or drops it) so the SVG can embed them.
+async function loadLogoUris(fetch: typeof globalThis.fetch, payload: SocialImagePayload) {
+	const paths = new Set<string>();
+	if (payload.logo) paths.add(payload.logo);
+	for (const metric of payload.metrics ?? []) if (metric.logo) paths.add(metric.logo);
+
+	const entries = await Promise.all(
+		[...paths].map(async (path) => [path, await loadLogoUri(fetch, path)] as const)
+	);
+	return new Map(entries.filter((entry): entry is [string, string] => entry[1] !== null));
+}
+
+// A logo seated as an app-icon: a rounded tile of the constant light substrate with
+// the image drawn object-contain inside a clip. No border, matching EntityMark.
+function logoMarkSvg(uri: string, x: number, y: number, size: number, id: string) {
+	const r = Math.min(10, size * 0.22);
+	return `
+		<clipPath id="${id}"><rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${r}" /></clipPath>
+		<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${r}" fill="${COLORS.logoSurface}" />
+		<image x="${x}" y="${y}" width="${size}" height="${size}" href="${uri}" preserveAspectRatio="xMidYMid meet" clip-path="url(#${id})" />
+	`;
+}
+
+function metricSvg(
+	metrics: NonNullable<SocialImagePayload['metrics']>,
+	y: number,
+	logoUris: Map<string, string>
+) {
 	const cleaned = metrics
 		.map((metric) => ({
 			label: clampText(metric.label, 30),
-			value: clampText(metric.value, 24),
+			logo: metric.logo ? logoUris.get(metric.logo) : undefined,
+			// A logo eats horizontal room, so clamp the value tighter when one is present.
+			value: clampText(metric.value, metric.logo && logoUris.has(metric.logo) ? 18 : 24),
 			strong: metric.strong
 		}))
 		.filter((metric) => metric.label && metric.value)
@@ -282,12 +346,18 @@ function metricSvg(metrics: NonNullable<SocialImagePayload['metrics']>, y: numbe
 			return `<line x1="${x}" y1="${y + 18}" x2="${x}" y2="${y + h - 18}" stroke="${COLORS.border}" />`;
 		})
 		.join('');
+	const av = 40;
 	const content = cleaned
 		.map((metric, index) => {
 			const x = PAD + colW * index + 22;
+			// Entity facts (target / actor) lead with their logo as an avatar, label +
+			// name stacked beside it, like an owner row. Never a tile mid-value.
+			const mark = metric.logo ? logoMarkSvg(metric.logo, x, y + (h - av) / 2, av, `metric-${index}`) : '';
+			const textX = metric.logo ? x + av + 13 : x;
 			return `
-				<text x="${x}" y="${y + 28}" fill="${COLORS.muted}" font-size="11" font-weight="760" letter-spacing="1.4">${escapeXml(metric.label.toUpperCase())}</text>
-				<text x="${x}" y="${y + 55}" fill="${metric.strong ? COLORS.brand : COLORS.foreground}" font-size="22" font-weight="760">${escapeXml(metric.value)}</text>
+				${mark}
+				<text x="${textX}" y="${y + 28}" fill="${COLORS.muted}" font-size="11" font-weight="760" letter-spacing="1.4">${escapeXml(metric.label.toUpperCase())}</text>
+				<text x="${textX}" y="${y + 55}" fill="${metric.strong ? COLORS.brand : COLORS.foreground}" font-size="22" font-weight="760">${escapeXml(metric.value)}</text>
 			`;
 		})
 		.join('');
@@ -325,16 +395,17 @@ function timelineSvg(
 	const usableW = Math.max(1, timelineW - inset * 2);
 	const pointX = (index: number) => plotX + inset + (points.length > 1 ? (usableW / (points.length - 1)) * index : usableW / 2);
 	const pointY = (value: number) => baseY - (points.length === 1 ? 0.55 : Math.max(0.06, value / max)) * plotH;
-	const polyline = points.map((point, index) => `${pointX(index)},${pointY(point.value ?? 0)}`).join(' ');
 	const showYear = (point: (typeof points)[number], index: number) =>
 		point.highlight || index === 0 || index === points.length - 1 || points.length <= 6;
+	// Label every count when the series is short enough to stay legible; otherwise
+	// only the highlighted year. Dropping the trend line keeps it discrete-counts.
+	const labelAll = points.length <= 8;
 	const rankedX = x + w - 26 - rankedW;
 
 	return `
 		<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${COLORS.card}" stroke="${COLORS.border}" />
 		<text x="${plotX}" y="${titleY}" fill="${COLORS.muted}" font-size="12" font-weight="780" letter-spacing="1.4">${escapeXml(clean(timeline.title).toUpperCase())}</text>
 		<line x1="${plotX}" y1="${baseY}" x2="${plotX + timelineW}" y2="${baseY}" stroke="${COLORS.border}" />
-		${points.length > 1 ? `<polyline points="${polyline}" fill="none" stroke="#d8a6ae" stroke-width="2" />` : ''}
 		${points
 			.map((point, index) => {
 				const px = pointX(index);
@@ -344,8 +415,8 @@ function timelineSvg(
 					<line x1="${px}" y1="${baseY}" x2="${px}" y2="${py}" stroke="${on ? COLORS.brand : COLORS.border}" stroke-width="${on ? 3 : 2}" />
 					<circle cx="${px}" cy="${py}" r="${on ? 6 : 4.5}" fill="${on ? COLORS.brand : COLORS.muted}" />
 					${
-						on && point.value
-							? `<text x="${px}" y="${py - 14}" text-anchor="middle" fill="${COLORS.foreground}" font-size="12" font-weight="700">${escapeXml(point.value)}</text>`
+						point.value && (on || labelAll)
+							? `<text x="${px}" y="${py - 13}" text-anchor="middle" fill="${on ? COLORS.foreground : COLORS.muted}" font-size="${on ? 12 : 11}" font-weight="${on ? 700 : 560}">${escapeXml(point.value)}</text>`
 							: ''
 					}
 					${
@@ -464,10 +535,20 @@ function parsePayload(url: URL): SocialImagePayload {
 	}
 }
 
-function renderSvg(payload: SocialImagePayload) {
+function renderSvg(payload: SocialImagePayload, logoUris: Map<string, string>) {
+	// Hero mark: the record's own entity logo, seated to the left of the heading; the
+	// eyebrow/title/description block is indented past it. Incidents carry no hero
+	// logo (their facts do), so the heading stays flush left.
+	const heroUri = payload.logo ? logoUris.get(payload.logo) : undefined;
+	const heroSize = 68;
+	const heroX = PAD;
+	const heroY = 96;
+	const textX = heroUri ? heroX + heroSize + 22 : PAD;
+	const wrapWidth = heroUri ? 37 : 45;
+
 	const title = clean(payload.title) || 'RegistroCiberVE';
-	const titleLines = wrapText(title, 45, 2);
-	const descriptionLines = wrapText(payload.description, 96, 2);
+	const titleLines = wrapText(title, wrapWidth, 2);
+	const descriptionLines = wrapText(payload.description, heroUri ? 80 : 96, 2);
 	const eyebrow = clean(payload.eyebrow);
 	const kind = clampText(payload.kind, 30).toUpperCase();
 	const footnote = clean(payload.footnote) || 'Registro publico de incidentes de ciberseguridad en Venezuela.';
@@ -486,8 +567,7 @@ function renderSvg(payload: SocialImagePayload) {
 			</g>
 			<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" fill="none" stroke="${COLORS.border}" />
 
-			<text x="${PAD}" y="66" fill="${COLORS.foreground}" font-size="23" font-weight="790">RegistroCiber</text>
-			<text x="${PAD + 145}" y="66" fill="${COLORS.brand}" font-size="23" font-weight="790">VE</text>
+			<text x="${PAD}" y="66" font-size="23" font-weight="790"><tspan fill="${COLORS.foreground}">RegistroCiber</tspan><tspan fill="${COLORS.brand}">VE</tspan></text>
 			${
 				kind
 					? `<rect x="${W - PAD - 220}" y="43" width="220" height="34" rx="9" fill="${COLORS.brandSoft}" stroke="#e8cdd2" />
@@ -495,14 +575,15 @@ function renderSvg(payload: SocialImagePayload) {
 					: ''
 			}
 
+			${heroUri ? logoMarkSvg(heroUri, heroX, heroY, heroSize, 'hero') : ''}
 			${
 				eyebrow
-					? `<text x="${PAD}" y="120" fill="${COLORS.brand}" font-size="12" font-weight="780" letter-spacing="1.35">${escapeXml(eyebrow.toUpperCase())}</text>`
+					? `<text x="${textX}" y="120" fill="${COLORS.brand}" font-size="12" font-weight="780" letter-spacing="1.35">${escapeXml(eyebrow.toUpperCase())}</text>`
 					: ''
 			}
 			${textLines({
 				lines: titleLines,
-				x: PAD,
+				x: textX,
 				y: titleY,
 				size: 40,
 				lineHeight: 46,
@@ -511,14 +592,14 @@ function renderSvg(payload: SocialImagePayload) {
 			})}
 			${textLines({
 				lines: descriptionLines,
-				x: PAD,
+				x: textX,
 				y: descY,
 				size: 19,
 				lineHeight: 25,
 				weight: 460,
 				color: COLORS.muted
 			})}
-			${metricSvg(payload.metrics ?? [], metricsY)}
+			${metricSvg(payload.metrics ?? [], metricsY, logoUris)}
 			${featureSvg(payload, featureY)}
 
 			<line x1="${PAD}" y1="568" x2="${W - PAD}" y2="568" stroke="${COLORS.border}" />
@@ -535,7 +616,7 @@ function renderSvg(payload: SocialImagePayload) {
 	`;
 }
 
-export const GET: RequestHandler = async ({ url }) => {
+export const GET: RequestHandler = async ({ url, fetch }) => {
 	let payload: SocialImagePayload;
 	try {
 		payload = parsePayload(url);
@@ -547,7 +628,8 @@ export const GET: RequestHandler = async ({ url }) => {
 		throw error;
 	}
 
-	const svg = renderSvg(payload);
+	const logoUris = await loadLogoUris(fetch, payload);
+	const svg = renderSvg(payload, logoUris);
 	const png = await sharp(Buffer.from(svg)).png().toBuffer();
 
 	return new Response(png, {

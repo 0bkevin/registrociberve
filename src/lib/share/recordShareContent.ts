@@ -6,8 +6,9 @@ type SocialImagePayload = {
 	kind?: string;
 	eyebrow?: string;
 	title: string;
+	logo?: string;
 	description?: string;
-	metrics: { label: string; value: string; strong?: boolean }[];
+	metrics: { label: string; value: string; strong?: boolean; logo?: string }[];
 	timeline?: {
 		title: string;
 		points: { year: string; value: number; highlight?: boolean }[];
@@ -20,6 +21,14 @@ type SocialImagePayload = {
 
 const MAX_SOCIAL_IMAGE_PAYLOAD_LENGTH = 6000;
 const BASE64URL_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+// Only same-origin entity-logo asset paths are ever encoded into the OG payload, so
+// the image route can safely fetch them without a path-traversal / SSRF surface.
+const LOGO_PATH_PATTERN = /^\/entity-logos\/(atacantes|victimas)\/[A-Za-z0-9_-]+\.avif$/;
+
+function sanitizeLogoPath(value: string | null | undefined) {
+	const path = cleanShareText(value);
+	return LOGO_PATH_PATTERN.test(path) ? path : undefined;
+}
 
 export function cleanShareText(value: string | number | null | undefined) {
 	return String(value ?? '').replace(/\s+/g, ' ').trim();
@@ -102,7 +111,7 @@ function compactMetric(metric: ShareImageSpec['metrics'][number]) {
 	const label = compactShareText(cleanShareText(metric.label), 32);
 	const value = compactShareText(cleanShareText(metric.value), 54);
 
-	return label && value ? { label, value, strong: metric.strong } : null;
+	return label && value ? { label, value, strong: metric.strong, logo: sanitizeLogoPath(metric.logo) } : null;
 }
 
 function compactHighlight(highlight: ShareImageSpec['highlight']) {
@@ -172,6 +181,7 @@ export function buildRecordSocialImagePath(shareImage: ShareImageSpec) {
 		kind: compactShareText(cleanShareText(shareImage.kind), 32),
 		eyebrow: compactShareText(cleanShareText(shareImage.eyebrow), 92),
 		title: compactShareText(cleanShareText(shareImage.title), 140),
+		logo: sanitizeLogoPath(shareImage.logo),
 		description: compactShareText(cleanShareText(shareImage.description), 230),
 		metrics: shareImage.metrics.map(compactMetric).filter((metric): metric is NonNullable<typeof metric> => !!metric).slice(0, 4),
 		timeline: compactTimeline(shareImage.timeline),
