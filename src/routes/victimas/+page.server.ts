@@ -1,6 +1,5 @@
 import { error } from '@sveltejs/kit';
 
-import { getVictimLogoPath } from '$lib/entity-logos.generated';
 import { createSql } from '$lib/server/db/runtime';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
@@ -39,6 +38,7 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 				v.name,
 				v.website_url,
 				v.domain,
+				v.logo_path,
 				v.entity_sector AS sector,
 				v.industry,
 				v.organization_type,
@@ -84,14 +84,9 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 			FROM victims
 		`;
 
-		const victimsWithLogos = victims.map((victim) => ({
-			...victim,
-			logo_path: getVictimLogoPath(victim.id)
-		}));
-
 		await translateRefs(
 			locals.lang,
-			victimsWithLogos.flatMap((victim) => [
+			victims.flatMap((victim) => [
 				fieldRef(victim, 'industry', {
 					context: 'Affected organization industry',
 					recordType: 'victim',
@@ -108,7 +103,7 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 			platform
 		);
 
-		return { victims: victimsWithLogos, summary };
+		return { victims, summary };
 	} catch (cause) {
 		console.error(cause);
 		error(500, 'Unable to load victims from the database.');

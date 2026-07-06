@@ -1,6 +1,5 @@
 import { error } from '@sveltejs/kit';
 
-import { getAttackerLogoPath, getVictimLogoPath } from '$lib/entity-logos.generated';
 import { createSql } from '$lib/server/db/runtime';
 import type {
 	CountRow,
@@ -87,18 +86,24 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 						i.verification_status,
 						v.victim_id,
 						v.name AS victim_name,
+						v.logo_path AS victim_logo_path,
 						a.attacker_id,
 						a.name AS attacker_name,
+						a.logo_path AS attacker_logo_path,
 						COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)::text AS incident_date,
 						COALESCE(evidence.evidence_count, 0)::int AS evidence_count
 					FROM incidents i
 					LEFT JOIN LATERAL (
-						SELECT victim_id::text, name FROM incident_victims
-						WHERE incident_id = i.id ORDER BY name ASC NULLS LAST LIMIT 1
+						SELECT iv.victim_id::text, iv.name, vv.logo_path
+						FROM incident_victims iv
+						LEFT JOIN victims vv ON vv.id = iv.victim_id
+						WHERE iv.incident_id = i.id ORDER BY iv.name ASC NULLS LAST LIMIT 1
 					) v ON true
 					LEFT JOIN LATERAL (
-						SELECT attacker_id::text, name FROM incident_attackers
-						WHERE incident_id = i.id ORDER BY name ASC NULLS LAST LIMIT 1
+						SELECT ia.attacker_id::text, ia.name, aa.logo_path
+						FROM incident_attackers ia
+						LEFT JOIN attackers aa ON aa.id = ia.attacker_id
+						WHERE ia.incident_id = i.id ORDER BY ia.name ASC NULLS LAST LIMIT 1
 					) a ON true
 					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 					LEFT JOIN LATERAL (
@@ -133,11 +138,6 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 		const byMonth = filled.slice(-MONTHS_WINDOW);
 		let peakMonth: MonthPoint = { year: 0, month: 0, count: 0 };
 		for (const m of byMonth) if (m.count > peakMonth.count) peakMonth = { ...m };
-		const recentWithLogos = recent.map((incident) => ({
-			...incident,
-			victim_logo_path: getVictimLogoPath(incident.victim_id),
-			attacker_logo_path: getAttackerLogoPath(incident.attacker_id)
-		}));
 
 		const data = {
 			summary,
@@ -147,12 +147,12 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 			bySector,
 			byActor,
 			byOrgType,
-			recent: recentWithLogos
+			recent
 		};
 
 		await translateRefs(
 			lang,
-			recentWithLogos.map((incident) =>
+			recent.map((incident) =>
 				fieldRef(incident, 'title', {
 					context: 'Recent incident title',
 					recordType: 'incident',

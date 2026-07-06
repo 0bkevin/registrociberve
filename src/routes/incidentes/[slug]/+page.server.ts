@@ -1,6 +1,5 @@
 import { error } from '@sveltejs/kit';
 
-import { getAttackerLogoPath, getVictimLogoPath } from '$lib/entity-logos.generated';
 import { createSql } from '$lib/server/db/runtime';
 import { arrayRefs, fieldRef, translateRefs } from '$lib/server/translation';
 
@@ -128,11 +127,13 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'country_code', NULL::text,
 					'state', NULL::text,
 					'city', NULL::text,
-					'social_links', COALESCE(vv.social_links, '[]'::jsonb)
+					'social_links', COALESCE(vv.social_links, '[]'::jsonb),
+					'logo_path', vv.logo_path
 				) AS victim,
 				jsonb_build_object(
 					'id', a.attacker_id::text,
 					'name', a.name,
+					'logo_path', aa.logo_path,
 					'aliases', COALESCE(a.aliases, '[]'::jsonb),
 					'actor_type', a.incident_role,
 					'summary', a.observed_summary,
@@ -169,6 +170,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			LEFT JOIN incident_victims v ON v.incident_id = i.id
 			LEFT JOIN victims vv ON vv.id = v.victim_id
 			LEFT JOIN incident_attackers a ON a.incident_id = i.id
+			LEFT JOIN attackers aa ON aa.id = a.attacker_id
 			LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 			LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
 			LEFT JOIN incident_verifications ver ON ver.incident_id = i.id
@@ -305,13 +307,11 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			...record,
 			victim: {
 				...record.victim,
-				social_links: socialLinks,
-				logo_path: getVictimLogoPath(record.victim.id)
+				social_links: socialLinks
 			},
 			attacker: {
 				...record.attacker,
-				aliases: stringArray(record.attacker.aliases),
-				logo_path: getAttackerLogoPath(record.attacker.id)
+				aliases: stringArray(record.attacker.aliases)
 			},
 			impact: {
 				...record.impact,

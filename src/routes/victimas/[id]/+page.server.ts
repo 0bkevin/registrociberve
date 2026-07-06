@@ -1,6 +1,5 @@
 import { error } from '@sveltejs/kit';
 
-import { getVictimLogoPath } from '$lib/entity-logos.generated';
 import { createSql } from '$lib/server/db/runtime';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
@@ -70,7 +69,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'city', NULL::text,
 					'employee_count_min', NULL::int,
 					'employee_count_max', NULL::int,
-					'social_links', COALESCE(v.social_links, '[]'::jsonb)
+					'social_links', COALESCE(v.social_links, '[]'::jsonb),
+					'logo_path', v.logo_path
 				) AS victim,
 				jsonb_build_object(
 					'incident_count', count(i.id)::int,
@@ -148,8 +148,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			...record,
 			victim: {
 				...record.victim,
-				social_links: socialLinks,
-				logo_path: getVictimLogoPath(record.victim.id)
+				social_links: socialLinks
 			}
 		};
 

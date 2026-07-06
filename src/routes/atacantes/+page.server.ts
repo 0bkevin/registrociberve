@@ -1,6 +1,5 @@
 import { error } from '@sveltejs/kit';
 
-import { getAttackerLogoPath } from '$lib/entity-logos.generated';
 import { createSql } from '$lib/server/db/runtime';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
@@ -33,6 +32,7 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 			SELECT
 				a.id::text,
 				a.name,
+				a.logo_path,
 				CASE
 					WHEN jsonb_typeof(a.aliases) = 'array' THEN a.aliases
 					WHEN jsonb_typeof(a.aliases) = 'string' THEN (a.aliases #>> '{}')::jsonb
@@ -100,14 +100,9 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 			FROM attackers
 		`;
 
-		const attackersWithLogos = attackers.map((attacker) => ({
-			...attacker,
-			logo_path: getAttackerLogoPath(attacker.id)
-		}));
-
 		await translateRefs(
 			locals.lang,
-			attackersWithLogos.flatMap((attacker) => [
+			attackers.flatMap((attacker) => [
 				fieldRef(attacker, 'summary', {
 					context: 'Threat actor profile summary',
 					recordType: 'attacker',
@@ -124,7 +119,7 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 			platform
 		);
 
-		return { attackers: attackersWithLogos, summary };
+		return { attackers, summary };
 	} catch (cause) {
 		console.error(cause);
 		error(500, 'Unable to load attackers from the database.');

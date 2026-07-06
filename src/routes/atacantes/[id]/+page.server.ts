@@ -1,6 +1,5 @@
 import { error } from '@sveltejs/kit';
 
-import { getAttackerLogoPath } from '$lib/entity-logos.generated';
 import { createSql } from '$lib/server/db/runtime';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
@@ -57,6 +56,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				jsonb_build_object(
 					'id', a.id::text,
 					'name', a.name,
+					'logo_path', a.logo_path,
 					'aliases', COALESCE(a.aliases, '[]'::jsonb),
 					'actor_type', a.actor_type,
 					'summary', a.profile_summary,
@@ -135,8 +135,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			...record,
 			attacker: {
 				...record.attacker,
-				aliases: stringArray(record.attacker.aliases),
-				logo_path: getAttackerLogoPath(record.attacker.id)
+				aliases: stringArray(record.attacker.aliases)
 			}
 		};
 

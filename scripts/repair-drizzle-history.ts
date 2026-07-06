@@ -16,7 +16,8 @@ type Journal = {
 type ExpectedObject =
 	| { kind: 'relation'; name: string }
 	| { kind: 'type'; name: string }
-	| { kind: 'constraint'; table: string; name: string };
+	| { kind: 'constraint'; table: string; name: string }
+	| { kind: 'column'; table: string; name: string };
 
 type ObjectCheckGroup = {
 	label: string;
@@ -106,6 +107,15 @@ const migrationChecks: Record<string, ObjectCheckGroup[]> = {
 				{ kind: 'relation', name: 'record_translations_source_hash_idx' }
 			]
 		}
+	],
+	'0003_entity_logo_paths': [
+		{
+			label: 'entity logo path migration columns',
+			objects: [
+				{ kind: 'column', table: 'victims', name: 'logo_path' },
+				{ kind: 'column', table: 'attackers', name: 'logo_path' }
+			]
+		}
 	]
 };
 
@@ -191,6 +201,19 @@ async function objectExists(object: ExpectedObject) {
 		return rows[0]?.exists ?? false;
 	}
 
+	if (object.kind === 'column') {
+		const rows = await sql<{ exists: boolean }[]>`
+			select exists (
+				select 1
+				from information_schema.columns
+				where table_schema = 'public'
+					and table_name = ${object.table}
+					and column_name = ${object.name}
+			) as "exists"
+		`;
+		return rows[0]?.exists ?? false;
+	}
+
 	const rows = await sql<{ exists: boolean }[]>`
 		select exists (
 			select 1
@@ -215,6 +238,8 @@ async function missingObjects(objects: ExpectedObject[]) {
 
 		if (object.kind === 'constraint') {
 			missing.push(`${object.table}.${object.name}`);
+		} else if (object.kind === 'column') {
+			missing.push(`${object.table}.${object.name}`);
 		} else {
 			missing.push(object.name);
 		}
@@ -224,7 +249,13 @@ async function missingObjects(objects: ExpectedObject[]) {
 }
 
 async function satisfiedCheckFor(tag: string) {
-	const groups = migrationChecks[tag] ?? [{ label: 'no schema object checks', objects: [] }];
+	const groups = migrationChecks[tag];
+	if (!groups) {
+		throw new Error(
+			`Migration ${tag} has no repair-history schema checks. Add checks before repairing this migration.`
+		);
+	}
+
 	let closest = { label: groups[0].label, missing: [] as string[] };
 
 	for (const group of groups) {
@@ -263,6 +294,13 @@ try {
 			if (existingByCreatedAt.hash !== hash) {
 				throw new Error(
 					`Migration ${entry.tag} is recorded at ${entry.when}, but the stored hash does not match the file.`
+				);
+			}
+
+			const check = await satisfiedCheckFor(entry.tag);
+			if (!check.satisfied) {
+				throw new Error(
+					`Migration ${entry.tag} is recorded, but ${check.label} is missing objects (${check.missing.join(', ')}). Run bun run db:migrate or repair the schema before trusting the migration ledger.`
 				);
 			}
 

@@ -203,6 +203,7 @@ export const victims = pgTable(
 		name: text('name'),
 		websiteUrl: text('website_url'),
 		domain: text('domain'),
+		logoPath: text('logo_path'),
 		entitySector: victimSectorEnum('entity_sector'),
 		industry: text('industry'),
 		organizationType: organizationTypeEnum('organization_type'),
@@ -243,6 +244,7 @@ export const attackers = pgTable(
 	{
 		id: primaryId().primaryKey(),
 		name: text('name'),
+		logoPath: text('logo_path'),
 		aliases: stringArrayJson('aliases'),
 		actorType: actorTypeEnum('actor_type'),
 		profileSummary: text('profile_summary'),
