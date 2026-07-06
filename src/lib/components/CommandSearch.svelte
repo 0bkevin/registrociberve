@@ -36,9 +36,9 @@
 	// navigation walks this single list; each group's render offset is derived
 	// from the lengths above it, so highlight and arrow keys stay in lockstep.
 	const flat = $derived([
-		...results.incidents.map((r) => ({ kind: 'incident' as const, href: `/incidents/${r.id}` })),
-		...results.actors.map((r) => ({ kind: 'actor' as const, href: `/attackers/${r.id}` })),
-		...results.objectives.map((r) => ({ kind: 'objective' as const, href: `/victims/${r.id}` }))
+		...results.incidents.map((r) => ({ kind: 'incident' as const, href: `/incidentes/${r.id}` })),
+		...results.actors.map((r) => ({ kind: 'actor' as const, href: `/atacantes/${r.id}` })),
+		...results.objectives.map((r) => ({ kind: 'objective' as const, href: `/victimas/${r.id}` }))
 	]);
 	const actorBase = $derived(results.incidents.length);
 	const objectiveBase = $derived(results.incidents.length + results.actors.length);
@@ -86,7 +86,7 @@
 		} else if (e.key === 'Enter') {
 			e.preventDefault();
 			if (hasResults) go(flat[activeIndex].href);
-			else if (trimmed) go(`/incidents?search=${encodeURIComponent(trimmed)}`);
+			else if (trimmed) go(`/incidentes?search=${encodeURIComponent(trimmed)}`);
 		}
 	}
 
@@ -209,7 +209,7 @@
 						<p class="text-xs text-muted-foreground">{t.search.noResultsHint}</p>
 						<button
 							type="button"
-							onclick={() => go(`/incidents?search=${encodeURIComponent(trimmed)}`)}
+							onclick={() => go(`/incidentes?search=${encodeURIComponent(trimmed)}`)}
 							class="mt-2 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
 						>
 							{t.search.viewAll}
@@ -229,7 +229,7 @@
 									type="button"
 									data-active={activeIndex === idx}
 									onmousemove={() => (activeIndex = idx)}
-									onclick={() => go(`/incidents/${item.id}`)}
+									onclick={() => go(`/incidentes/${item.id}`)}
 									class={[
 										'flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors',
 										activeIndex === idx ? 'bg-muted' : 'hover:bg-muted/60'
@@ -266,7 +266,7 @@
 									type="button"
 									data-active={activeIndex === idx}
 									onmousemove={() => (activeIndex = idx)}
-									onclick={() => go(`/attackers/${item.id}`)}
+									onclick={() => go(`/atacantes/${item.id}`)}
 									class={[
 										'flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors',
 										activeIndex === idx ? 'bg-muted' : 'hover:bg-muted/60'
@@ -302,7 +302,7 @@
 									type="button"
 									data-active={activeIndex === idx}
 									onmousemove={() => (activeIndex = idx)}
-									onclick={() => go(`/victims/${item.id}`)}
+									onclick={() => go(`/victimas/${item.id}`)}
 									class={[
 										'flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors',
 										activeIndex === idx ? 'bg-muted' : 'hover:bg-muted/60'

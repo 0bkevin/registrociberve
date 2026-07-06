@@ -184,5 +184,5 @@ export function buildRecordSocialImagePath(shareImage: ShareImageSpec) {
 
 	const params = new URLSearchParams({ payload: encodedPayload });
 
-	return `/share-image/record.png?${params.toString()}`;
+	return `/imagen-compartir/registro.png?${params.toString()}`;
 }

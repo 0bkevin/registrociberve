@@ -35,7 +35,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 			html.replace('%ciber.lang%', lang).replace('%ciber.theme%', theme === 'dark' ? 'dark' : '')
 	});
 
-	if (!event.url.pathname.startsWith('/share-image/')) {
+	if (!event.url.pathname.startsWith('/imagen-compartir/')) {
 		response.headers.append('Vary', 'Accept-Language, Cookie');
 	}
 

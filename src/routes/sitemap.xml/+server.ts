@@ -11,11 +11,11 @@ type SitemapEntry = {
 
 const staticEntries: SitemapEntry[] = [
 	{ path: '/', priority: '1.0', changefreq: 'daily' },
-	{ path: '/incidents', priority: '0.9', changefreq: 'daily' },
-	{ path: '/statistics', priority: '0.8', changefreq: 'daily' },
-	{ path: '/victims', priority: '0.8', changefreq: 'weekly' },
-	{ path: '/attackers', priority: '0.8', changefreq: 'weekly' },
-	{ path: '/about', priority: '0.6', changefreq: 'monthly' }
+	{ path: '/incidentes', priority: '0.9', changefreq: 'daily' },
+	{ path: '/estadisticas', priority: '0.8', changefreq: 'daily' },
+	{ path: '/victimas', priority: '0.8', changefreq: 'weekly' },
+	{ path: '/atacantes', priority: '0.8', changefreq: 'weekly' },
+	{ path: '/acerca', priority: '0.6', changefreq: 'monthly' }
 ];
 
 function escapeXml(value: string) {
@@ -65,19 +65,19 @@ async function loadDynamicEntries(platform?: App.Platform | null): Promise<Sitem
 
 		return [
 			...incidents.map((entry) => ({
-				path: `/incidents/${encodeURIComponent(entry.id)}`,
+				path: `/incidentes/${encodeURIComponent(entry.id)}`,
 				lastmod: entry.updated_at,
 				priority: '0.8',
 				changefreq: 'weekly'
 			})),
 			...victims.map((entry) => ({
-				path: `/victims/${encodeURIComponent(entry.id)}`,
+				path: `/victimas/${encodeURIComponent(entry.id)}`,
 				lastmod: entry.updated_at,
 				priority: '0.7',
 				changefreq: 'weekly'
 			})),
 			...attackers.map((entry) => ({
-				path: `/attackers/${encodeURIComponent(entry.id)}`,
+				path: `/atacantes/${encodeURIComponent(entry.id)}`,
 				lastmod: entry.updated_at,
 				priority: '0.7',
 				changefreq: 'weekly'

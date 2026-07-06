@@ -19,7 +19,7 @@ type MonthRow = { year: number | null; month: number | null; count: number };
  * record's scale (summary) and its growth over time (monthly series), then
  * breaks the record down across the dimensions that matter — incident type,
  * affected sector, threat actor, organization type — and closes on what was
- * last added (recent). The breakdowns mirror the dedicated /statistics queries.
+ * last added (recent). The breakdowns mirror the dedicated /estadisticas queries.
  */
 export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform | null): Promise<LandingData> {
 	const sql = createSql(platform);

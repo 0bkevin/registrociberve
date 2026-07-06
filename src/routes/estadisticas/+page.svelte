@@ -886,7 +886,7 @@
 		try {
 			const params = queryParamsFor(from, to);
 			const qs = params.toString();
-			const res = await fetch(qs ? `/statistics/data?${qs}` : '/statistics/data');
+			const res = await fetch(qs ? `/estadisticas/datos?${qs}` : '/estadisticas/datos');
 			if (!res.ok) throw new Error(`statistics data ${res.status}`);
 			const payload = (await res.json()) as StatisticsPageData;
 			if (seq === fetchSeq) modalData = payload;
@@ -907,7 +907,7 @@
 	function shareUrlFor(key: ChartKey, from: string, to: string) {
 		const params = queryParamsFor(from, to);
 		params.set('chart', key);
-		return `${page.url.origin}/statistics?${params}`;
+		return `${page.url.origin}/estadisticas?${params}`;
 	}
 	async function copyLinkFor(key: ChartKey, from: string, to: string) {
 		await navigator.clipboard.writeText(shareUrlFor(key, from, to));
@@ -1152,12 +1152,12 @@
 				: 'Statistics dashboard for incidents, verification, evidence, and impact in the RegistroCiberVE registry.'
 	);
 	const statsSocialPath = $derived(
-		sharedKey ? `${page.url.pathname}${page.url.search}` : '/statistics'
+		sharedKey ? `${page.url.pathname}${page.url.search}` : '/estadisticas'
 	);
 	const statsStructuredData = $derived(
 		createBreadcrumbJsonLd(page.url.origin, [
 			{ name: 'RegistroCiberVE', path: '/' },
-			{ name: t.title, path: '/statistics' }
+			{ name: t.title, path: '/estadisticas' }
 		])
 	);
 
@@ -1166,7 +1166,7 @@
 <SeoHead
 	title={headTitle}
 	description={headDescription}
-	canonicalPath="/statistics"
+	canonicalPath="/estadisticas"
 	socialPath={statsSocialPath}
 	locale={localeFor(lang)}
 	structuredData={statsStructuredData}

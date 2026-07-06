@@ -4,11 +4,11 @@ RegistroCiberVE is a public, evidence-first registry of cybersecurity incidents 
 
 Primary pages:
 - / - registry overview, recent incidents, and aggregate trends
-- /incidents - searchable incident directory
-- /statistics - charts for verification, evidence, impact, actors, targets, and timing
-- /attackers - threat actor directory
-- /victims - affected organization directory
-- /about - registry terminology, scope, and references
+- /incidentes - searchable incident directory
+- /estadisticas - charts for verification, evidence, impact, actors, targets, and timing
+- /atacantes - threat actor directory
+- /victimas - affected organization directory
+- /acerca - registry terminology, scope, and references
 
 Language variants:
 - Add ?lang=es for Spanish content.

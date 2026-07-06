@@ -152,10 +152,10 @@
 
 	// Names link through to the actor's / target's own page when we have the id.
 	const victimHref = $derived(
-		record.victim.id ? `/victims/${encodeURIComponent(record.victim.id)}` : null
+		record.victim.id ? `/victimas/${encodeURIComponent(record.victim.id)}` : null
 	);
 	const attackerHref = $derived(
-		record.attacker.id ? `/attackers/${encodeURIComponent(record.attacker.id)}` : null
+		record.attacker.id ? `/atacantes/${encodeURIComponent(record.attacker.id)}` : null
 	);
 
 	// The header lede already carries the description. The Overview only earns its
@@ -191,7 +191,7 @@
 		)
 	);
 	const canonicalPath = $derived(
-		`/incidents/${encodeURIComponent(record.incident.slug ?? record.incident.source_key)}`
+		`/incidentes/${encodeURIComponent(record.incident.slug ?? record.incident.source_key)}`
 	);
 	const shareUrl = $derived(localizedUrl(canonicalPath, page.url.origin, lang));
 	const shareTitle = $derived(record.incident.title ?? 'Untitled incident');
@@ -264,7 +264,7 @@
 		return [
 			createBreadcrumbJsonLd(page.url.origin, [
 				{ name: 'RegistroCiberVE', path: '/' },
-				{ name: t.directory.metaTitle, path: '/incidents' },
+				{ name: t.directory.metaTitle, path: '/incidentes' },
 				{ name: record.incident.title ?? 'Incident record', path: canonicalPath }
 			]),
 			{
@@ -298,7 +298,7 @@
 	<div class="mx-auto max-w-6xl px-6 py-10">
 		<div class="flex items-center justify-between gap-4">
 			<a
-				href="/incidents"
+				href="/incidentes"
 				class="group inline-flex min-w-0 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:underline"
 			>
 				<ArrowLeft class="size-4 shrink-0 transition-transform group-hover:-translate-x-0.5" />

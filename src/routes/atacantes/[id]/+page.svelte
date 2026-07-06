@@ -79,7 +79,7 @@
 	const descriptorLabel = (value: string | null | undefined, currentLang: typeof lang) =>
 		technicalDescriptorLabel(value, currentLang) || t.incident.unknown;
 	const incidentHref = (incident: Incident) =>
-		`/incidents/${encodeURIComponent(incident.slug ?? incident.source_key)}`;
+		`/incidentes/${encodeURIComponent(incident.slug ?? incident.source_key)}`;
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmtNum = (value: number) => nf.format(value);
 	const yearOf = (date: string | null | undefined) => date?.slice(0, 4) ?? null;
@@ -143,7 +143,7 @@
 			`${attacker.name ?? t.recent.unknownActor} appears in ${summary.incident_count} ${summary.incident_count === 1 ? 'documented incident' : 'documented incidents'} in RegistroCiberVE${attacker.actor_type ? ` as ${actorTypeLabel(attacker.actor_type, lang)}` : ''}.`
 		)
 	);
-	const canonicalPath = $derived(`/attackers/${encodeURIComponent(attacker.id)}`);
+	const canonicalPath = $derived(`/atacantes/${encodeURIComponent(attacker.id)}`);
 	const shareUrl = $derived(localizedUrl(canonicalPath, page.url.origin, lang));
 	const shareTitle = $derived(attacker.name ?? t.recent.unknownActor);
 	const shareLabels = $derived({
@@ -232,7 +232,7 @@
 	const attackerStructuredData = $derived.by<JsonLd[]>(() => [
 		createBreadcrumbJsonLd(page.url.origin, [
 			{ name: 'RegistroCiberVE', path: '/' },
-			{ name: t.nav.actors, path: '/attackers' },
+			{ name: t.nav.actors, path: '/atacantes' },
 			{ name: attacker.name ?? t.recent.unknownActor, path: canonicalPath }
 		]),
 		{
@@ -262,7 +262,7 @@
 	<div class="mx-auto max-w-6xl px-6 py-10">
 		<div class="flex items-center justify-between gap-4">
 			<a
-				href="/attackers"
+				href="/atacantes"
 				class="group inline-flex min-w-0 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:underline"
 			>
 				<ArrowLeft class="size-4 shrink-0 transition-transform group-hover:-translate-x-0.5" />

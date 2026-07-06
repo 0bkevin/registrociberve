@@ -1,6 +1,6 @@
 /**
- * Statistics aggregates, shared by the /statistics page load and the
- * /statistics/data JSON endpoint (which feeds the expanded-chart modal).
+ * Statistics aggregates, shared by the /estadisticas page load and the
+ * /estadisticas/datos JSON endpoint (which feeds the expanded-chart modal).
  *
  * Incident-scoped aggregates accept URL-backed filters. The optional date range
  * is applied to the incident's canonical date: COALESCE(primary_timeline_date,

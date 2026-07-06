@@ -36,8 +36,8 @@ type StoredSources = {
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const outputRoot = join(root, 'static/entity-logos');
-const victimsOutputDir = join(outputRoot, 'victims');
-const attackersOutputDir = join(outputRoot, 'attackers');
+const victimsOutputDir = join(outputRoot, 'victimas');
+const attackersOutputDir = join(outputRoot, 'atacantes');
 const generatedModulePath = join(root, 'src/lib/entity-logos.generated.ts');
 const sourcesPath = join(outputRoot, 'sources.json');
 const maxImageBytes = 2_000_000;
@@ -801,7 +801,7 @@ async function fetchVictimLogo(record: VictimRecord) {
 				domain: record.domain,
 				source_url: candidate.url,
 				page_url: candidate.pageUrl ?? toAbsoluteUrl(record.website_url, record.domain) ?? candidate.url,
-				path: `/entity-logos/victims/${fileName}`,
+				path: `/entity-logos/victimas/${fileName}`,
 				source_kind: candidate.kind
 			} satisfies LogoSource;
 		} catch {
@@ -834,7 +834,7 @@ async function readCuratedAttackerLogos() {
 		return Object.fromEntries(
 			files
 				.filter((file) => file.endsWith('.avif'))
-				.map((file) => [file.replace(/\.avif$/, ''), `/entity-logos/attackers/${file}`])
+				.map((file) => [file.replace(/\.avif$/, ''), `/entity-logos/atacantes/${file}`])
 		);
 	} catch {
 		return {};

@@ -77,13 +77,13 @@
 	const incidentsStructuredData = $derived([
 		createBreadcrumbJsonLd(pageState.url.origin, [
 			{ name: 'RegistroCiberVE', path: '/' },
-			{ name: td.title, path: '/incidents' }
+			{ name: td.title, path: '/incidentes' }
 		]),
 		createItemListJsonLd(
 			pageState.url.origin,
 			data.incidents.slice(0, 30).map((incident) => ({
 				name: incident.title ?? 'Incident record',
-				path: `/incidents/${encodeURIComponent(incident.slug ?? incident.source_key)}`,
+				path: `/incidentes/${encodeURIComponent(incident.slug ?? incident.source_key)}`,
 				description: incident.short_description
 			}))
 		)
@@ -251,7 +251,7 @@
 	// ── Helpers ─────────────────────────────────────────────────────────────
 	const rawDate = (i: Incident) =>
 		i.best_estimated_incident_date ?? i.actor_claim_date ?? i.first_public_report_date ?? null;
-	const incidentHref = (i: Incident) => `/incidents/${encodeURIComponent(i.slug ?? i.source_key)}`;
+	const incidentHref = (i: Incident) => `/incidentes/${encodeURIComponent(i.slug ?? i.source_key)}`;
 
 	// ── Paging ────────────────────────────────────────────────────────────────
 	// "all" = infinite scroll; a numeric size = classic pagination.
@@ -354,7 +354,7 @@
 		const params = queryParams(targetPage);
 		if (isInfinite || targetPage <= 1) params.delete('page');
 		const query = params.toString();
-		history.replaceState(history.state, '', query ? `/incidents?${query}` : '/incidents');
+		history.replaceState(history.state, '', query ? `/incidentes?${query}` : '/incidentes');
 	}
 
 	// Infinite scroll: append the next chunk.
@@ -418,7 +418,7 @@
 <SeoHead
 	title={seoTitle}
 	description={td.metaDescription}
-	canonicalPath="/incidents"
+	canonicalPath="/incidentes"
 	locale={localeFor(lang)}
 	structuredData={incidentsStructuredData}
 />

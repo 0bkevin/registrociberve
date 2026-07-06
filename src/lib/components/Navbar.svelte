@@ -31,14 +31,14 @@
 	const t = $derived(copy(ui.lang));
 
 	const links = $derived<{ href: string; label: string; icon: typeof FileStack }[]>([
-		{ href: '/incidents', label: t.nav.directory, icon: FileStack },
-		{ href: '/statistics', label: t.nav.statistics, icon: ChartColumn },
-		{ href: '/attackers', label: t.nav.actors, icon: Users },
-		{ href: '/victims', label: t.nav.targets, icon: Building2 },
-		{ href: '/about', label: t.nav.about, icon: Info }
+		{ href: '/incidentes', label: t.nav.directory, icon: FileStack },
+		{ href: '/estadisticas', label: t.nav.statistics, icon: ChartColumn },
+		{ href: '/atacantes', label: t.nav.actors, icon: Users },
+		{ href: '/victimas', label: t.nav.targets, icon: Building2 },
+		{ href: '/acerca', label: t.nav.about, icon: Info }
 	]);
 
-	// `/incidents` should stay lit on `/incidents/<slug>`, hence the prefix match.
+	// `/incidentes` should stay lit on `/incidentes/<slug>`, hence the prefix match.
 	const isActive = (href: string) =>
 		page.url.pathname === href || page.url.pathname.startsWith(href + '/');
 	const isPending = (href: string) =>

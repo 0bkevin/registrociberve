@@ -21,7 +21,7 @@
 	const aboutStructuredData = $derived(
 		createBreadcrumbJsonLd(page.url.origin, [
 			{ name: 'RegistroCiberVE', path: '/' },
-			{ name: t.about.metaTitle, path: '/about' }
+			{ name: t.about.metaTitle, path: '/acerca' }
 		])
 	);
 
@@ -87,7 +87,7 @@
 <SeoHead
 	title={seoTitle}
 	description={t.about.metaDescription}
-	canonicalPath="/about"
+	canonicalPath="/acerca"
 	locale={localeFor(ui.lang)}
 	structuredData={aboutStructuredData}
 />

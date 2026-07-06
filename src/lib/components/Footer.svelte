@@ -25,15 +25,15 @@
 		{
 			heading: es ? 'Explorar' : 'Explore',
 			items: [
-				{ href: '/incidents', label: t.nav.directory },
-				{ href: '/statistics', label: t.nav.statistics },
-				{ href: '/attackers', label: t.nav.actors },
-				{ href: '/victims', label: t.nav.targets }
+				{ href: '/incidentes', label: t.nav.directory },
+				{ href: '/estadisticas', label: t.nav.statistics },
+				{ href: '/atacantes', label: t.nav.actors },
+				{ href: '/victimas', label: t.nav.targets }
 			]
 		},
 		{
 			heading: es ? 'Proyecto' : 'Project',
-			items: [{ href: '/about', label: t.nav.about }]
+			items: [{ href: '/acerca', label: t.nav.about }]
 		}
 	]);
 

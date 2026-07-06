@@ -83,7 +83,7 @@
 
 	const humanize = (value: string | null | undefined) => value?.replaceAll('_', ' ') ?? t.incident.unknown;
 	const incidentHref = (incident: Incident) =>
-		`/incidents/${encodeURIComponent(incident.slug ?? incident.source_key)}`;
+		`/incidentes/${encodeURIComponent(incident.slug ?? incident.source_key)}`;
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmtNum = (value: number) => nf.format(value);
 	const yearOf = (date: string | null | undefined) => date?.slice(0, 4) ?? null;
@@ -162,7 +162,7 @@
 			`${victim.name ?? t.recent.unknownTarget} target profile in RegistroCiberVE.`
 		)
 	);
-	const canonicalPath = $derived(`/victims/${encodeURIComponent(victim.id)}`);
+	const canonicalPath = $derived(`/victimas/${encodeURIComponent(victim.id)}`);
 	const shareUrl = $derived(localizedUrl(canonicalPath, page.url.origin, lang));
 	const shareTitle = $derived(victim.name ?? t.recent.unknownTarget);
 	const shareLabels = $derived({
@@ -238,7 +238,7 @@
 		const items: JsonLd[] = [
 			createBreadcrumbJsonLd(page.url.origin, [
 				{ name: 'RegistroCiberVE', path: '/' },
-				{ name: t.nav.targets, path: '/victims' },
+				{ name: t.nav.targets, path: '/victimas' },
 				{ name: victim.name ?? t.recent.unknownTarget, path: canonicalPath }
 			])
 		];
@@ -274,7 +274,7 @@
 	<div class="mx-auto max-w-6xl px-6 py-10">
 		<div class="flex items-center justify-between gap-4">
 			<a
-				href="/victims"
+				href="/victimas"
 				class="group inline-flex min-w-0 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:underline"
 			>
 				<ArrowLeft class="size-4 shrink-0 transition-transform group-hover:-translate-x-0.5" />

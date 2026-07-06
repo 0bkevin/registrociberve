@@ -6,19 +6,18 @@
 	import EntityMark from '$lib/components/EntityMark.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
-	import { actorTypeLabel, copy, formatDate, technicalDescriptorLabel } from '$lib/i18n';
+	import { copy, formatDate, orgTypeLabel, sectorLabel } from '$lib/i18n';
 	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor } from '$lib/seo';
 
-	type Attacker = {
+	type Victim = {
 		id: string;
 		name: string | null;
-		aliases: string[];
-		actor_type: string | null;
-		summary: string | null;
-		malware_type: string | null;
-		malware_family: string | null;
-		variant: string | null;
-		attack_vector: string | null;
+		website_url: string | null;
+		domain: string | null;
+		sector: string | null;
+		industry: string | null;
+		organization_type: string | null;
+		country: string | null;
 		incident_count: number;
 		first_incident_date: string | null;
 		last_incident_date: string | null;
@@ -28,12 +27,12 @@
 		logo_path: string | null;
 	};
 
-	type AttackersPageData = {
-		attackers: Attacker[];
-		summary: { total: number; actor_types: number; linked_incidents: number; with_aliases: number };
+	type VictimsPageData = {
+		victims: Victim[];
+		summary: { total: number; sectors: number; countries: number; linked_incidents: number };
 	};
 
-	let { data }: { data: AttackersPageData } = $props();
+	let { data }: { data: VictimsPageData } = $props();
 
 	const ui = getContext<UIState>(UI_CONTEXT);
 	const lang = $derived(ui.lang);
@@ -41,18 +40,20 @@
 	const e = $derived(t.entity);
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmt = $derived((n: number) => nf.format(n));
-	const seoTitle = $derived(buildSeoTitle(e.actorsMetaTitle));
-	const attackersStructuredData = $derived([
+	const seoTitle = $derived(buildSeoTitle(e.victimsMetaTitle));
+	const victimsStructuredData = $derived([
 		createBreadcrumbJsonLd(pageState.url.origin, [
 			{ name: 'RegistroCiberVE', path: '/' },
-			{ name: t.nav.actors, path: '/attackers' }
+			{ name: t.nav.targets, path: '/victimas' }
 		]),
 		createItemListJsonLd(
 			pageState.url.origin,
-			data.attackers.slice(0, 30).map((attacker) => ({
-				name: attacker.name ?? t.recent.unknownActor,
-				path: `/attackers/${encodeURIComponent(attacker.id)}`,
-				description: attacker.summary ?? actorTypeLabel(attacker.actor_type, lang)
+			data.victims.slice(0, 30).map((victim) => ({
+				name: victim.name ?? t.recent.unknownTarget,
+				path: `/victimas/${encodeURIComponent(victim.id)}`,
+				description: [victim.domain, victim.sector ? sectorLabel(victim.sector, lang) : null]
+					.filter(Boolean)
+					.join(' · ')
 			}))
 		)
 	]);
@@ -60,77 +61,74 @@
 	type Sort = 'incidents_desc' | 'latest_desc' | 'name_asc';
 
 	let search = $state('');
-	let typeFilter = $state('all');
+	let sectorFilter = $state('all');
 	let sortBy = $state<Sort>('incidents_desc');
 
-	const attackerHref = (a: Attacker) => `/attackers/${encodeURIComponent(a.id)}`;
-	const aliasLine = (a: Attacker, currentLang: typeof lang) => {
+	const victimHref = (v: Victim) => `/victimas/${encodeURIComponent(v.id)}`;
+	const metaLine = (v: Victim) => {
 		const parts: string[] = [];
-		if (a.aliases.length)
-			parts.push(a.aliases.slice(0, 2).join(', ') + (a.aliases.length > 2 ? ` +${a.aliases.length - 2}` : ''));
-		const tech = technicalDescriptorLabel(a.malware_family ?? a.attack_vector, currentLang);
-		if (tech) parts.push(tech);
+		if (v.domain) parts.push(v.domain);
+		if (v.organization_type) parts.push(orgTypeLabel(v.organization_type, lang));
 		return parts;
 	};
 	const barWidth = (count: number, peak: number) => `${peak > 0 ? (count / peak) * 100 : 0}%`;
 
 	const summaryMetrics = $derived([
 		{ label: e.statsRecords, value: data.summary.total },
-		{ label: e.statsActorTypes, value: data.summary.actor_types },
-		{ label: e.statsIncidentRelationships, value: data.summary.linked_incidents },
-		{ label: e.statsWithAliases, value: data.summary.with_aliases }
+		{ label: e.statsSectors, value: data.summary.sectors },
+		{ label: e.statsIncidentRelationships, value: data.summary.linked_incidents }
 	]);
 
-	const actorTypeRows = $derived.by(() => {
+	const sectorRows = $derived.by(() => {
 		const counts = new Map<string, number>();
-		for (const attacker of data.attackers) {
-			if (!attacker.actor_type) continue;
-			counts.set(attacker.actor_type, (counts.get(attacker.actor_type) ?? 0) + 1);
+		for (const victim of data.victims) {
+			if (!victim.sector) continue;
+			counts.set(victim.sector, (counts.get(victim.sector) ?? 0) + 1);
 		}
 
 		return [...counts.entries()]
-			.map(([key, count]) => ({ key, label: actorTypeLabel(key, lang), count }))
+			.map(([key, count]) => ({ key, label: sectorLabel(key, lang), count }))
 			.sort((left, right) => right.count - left.count || left.label.localeCompare(right.label))
 			.slice(0, 6);
 	});
-	const actorTypePeak = $derived(Math.max(1, ...actorTypeRows.map((row) => row.count)));
+	const sectorPeak = $derived(Math.max(1, ...sectorRows.map((row) => row.count)));
 
-	const topActorRows = $derived(
-		data.attackers
-			.filter((attacker) => attacker.incident_count > 0)
+	const topTargetRows = $derived(
+		data.victims
 			.slice()
 			.sort(
 				(left, right) =>
 					right.incident_count - left.incident_count || (left.name ?? '').localeCompare(right.name ?? '')
 			)
+			.filter((victim) => victim.incident_count > 0)
 			.slice(0, 6)
-			.map((attacker) => ({
-				key: attacker.id,
-				label: attacker.name ?? t.recent.unknownActor,
-				count: attacker.incident_count,
-				href: attackerHref(attacker),
-				logo_path: attacker.logo_path
+			.map((victim) => ({
+				key: victim.id,
+				label: victim.name ?? t.recent.unknownTarget,
+				count: victim.incident_count,
+				href: victimHref(victim),
+				logo_path: victim.logo_path
 			}))
 	);
-	const topActorPeak = $derived(Math.max(1, ...topActorRows.map((row) => row.count)));
+	const topTargetPeak = $derived(Math.max(1, ...topTargetRows.map((row) => row.count)));
 
-	const typeOptions = $derived(
-		[...new Set(data.attackers.map((a) => a.actor_type).filter((v): v is string => Boolean(v)))].sort()
+	const sectorOptions = $derived(
+		[...new Set(data.victims.map((v) => v.sector).filter((value): value is string => Boolean(value)))].sort()
 	);
 
 	const filtered = $derived.by(() => {
 		const q = search.trim().toLowerCase();
-		return data.attackers
-			.filter((a) => {
+		return data.victims
+			.filter((v) => {
 				const matchesSearch =
 					q.length === 0 ||
-					[a.name, ...a.aliases, a.actor_type, a.summary, a.malware_family, a.attack_vector]
+					[v.name, v.domain, v.sector, v.industry, v.organization_type, v.country]
 						.filter(Boolean)
 						.join(' ')
 						.toLowerCase()
 						.includes(q);
-				const matchesType = typeFilter === 'all' || a.actor_type === typeFilter;
-				return matchesSearch && matchesType;
+				const matchesSector = sectorFilter === 'all' || v.sector === sectorFilter;
+				return matchesSearch && matchesSector;
 			})
 			.sort((l, r) => {
 				if (sortBy === 'name_asc') return (l.name ?? '').localeCompare(r.name ?? '');
@@ -140,13 +138,13 @@
 			});
 	});
 
-	const hasActiveFilters = $derived(search.trim() !== '' || typeFilter !== 'all');
+	const hasActiveFilters = $derived(search.trim() !== '' || sectorFilter !== 'all');
 	function resetFilters() {
 		search = '';
-		typeFilter = 'all';
+		sectorFilter = 'all';
 	}
-	function selectTypeFilter(key: string) {
-		typeFilter = typeFilter === key ? 'all' : key;
+	function selectSectorFilter(key: string) {
+		sectorFilter = sectorFilter === key ? 'all' : key;
 	}
 
 	// ── Pagination: mirrors the incidents directory (Show + pager + infinite) ──
@@ -226,7 +224,7 @@
 	];
 	const sortLabel = $derived(sortKeys.find((s) => s.key === sortBy)?.label() ?? '');
 
-	let typeOpen = $state(false);
+	let sectorOpen = $state(false);
 	let sortOpen = $state(false);
 
 	function clickOutside(node: HTMLElement, onOutside: () => void) {
@@ -244,15 +242,15 @@
 
 <SeoHead
 	title={seoTitle}
-	description={e.actorsMetaDescription}
-	canonicalPath="/attackers"
+	description={e.victimsMetaDescription}
+	canonicalPath="/victimas"
 	locale={localeFor(lang)}
-	structuredData={attackersStructuredData}
+	structuredData={victimsStructuredData}
 />
 
 <svelte:window
 	onkeydown={(ev) =>
-		ev.key === 'Escape' && ((typeOpen = false), (sortOpen = false), (showOpen = false))}
+		ev.key === 'Escape' && ((sectorOpen = false), (sortOpen = false), (showOpen = false))}
 />
 
 <main class="bg-background text-foreground">
@@ -261,18 +259,18 @@
 		<div class="mx-auto max-w-5xl px-6 pt-14 pb-6 sm:pt-20">
 			<div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
 				<h1 class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-					{t.nav.actors}
+					{t.nav.targets}
 				</h1>
 				<span
 					class="tnum inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground"
 				>
 					<span class="size-1.5 rounded-full bg-brand" aria-hidden="true"></span>
-					{e.actorsCount(filtered.length)}
+					{e.victimsCount(filtered.length)}
 				</span>
 			</div>
 
 			<dl
-				class="mt-5 grid overflow-hidden rounded-xl border border-border bg-muted/20 divide-y divide-border sm:grid-cols-4 sm:divide-x sm:divide-y-0"
+				class="mt-5 grid overflow-hidden rounded-xl border border-border bg-muted/20 divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0"
 			>
 				{#each summaryMetrics as metric (metric.label)}
 					<div class="px-4 py-3">
@@ -292,38 +290,38 @@
 						bind:value={search}
 						type="search"
 						class="h-11 w-full rounded-lg border border-transparent bg-muted/50 pr-3.5 pl-10 text-sm text-foreground transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-ring/30"
-						placeholder={e.searchActors}
+						placeholder={e.searchVictims}
 					/>
 				</label>
 
 				<!-- Filter controls -->
 				<div class="flex flex-wrap items-center gap-2 sm:contents">
-					<!-- Type facet -->
-					<div class="relative sm:ml-auto" use:clickOutside={() => (typeOpen = false)}>
+					<!-- Sector facet -->
+					<div class="relative sm:ml-auto" use:clickOutside={() => (sectorOpen = false)}>
 						<button
 							type="button"
 							onclick={() => {
-								typeOpen = !typeOpen;
+								sectorOpen = !sectorOpen;
 								sortOpen = false;
 								showOpen = false;
 							}}
-							aria-expanded={typeOpen}
+							aria-expanded={sectorOpen}
 							aria-haspopup="listbox"
 							class={[
 								'inline-flex h-9 items-center gap-1.5 rounded-lg border bg-transparent px-3 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/30 aria-expanded:bg-muted',
-								typeFilter !== 'all'
+								sectorFilter !== 'all'
 									? 'border-brand/30 text-foreground'
 									: 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
 							]}
 						>
-							<span class="text-muted-foreground">{e.actorTypeFacet}:</span>
-							<span class="font-medium {typeFilter !== 'all' ? 'text-brand' : 'text-foreground'}">
-								{typeFilter === 'all' ? t.directory.anyOption : actorTypeLabel(typeFilter, lang)}
+							<span class="text-muted-foreground">{e.sectorFacet}:</span>
+							<span class="font-medium {sectorFilter !== 'all' ? 'text-brand' : 'text-foreground'}">
+								{sectorFilter === 'all' ? t.directory.anyOption : sectorLabel(sectorFilter, lang)}
 							</span>
 							<ChevronDown class="size-3.5 opacity-60" />
 						</button>
 	
-						{#if typeOpen}
+						{#if sectorOpen}
 							<div
 								role="listbox"
 								tabindex="-1"
@@ -332,32 +330,32 @@
 								<button
 									type="button"
 									role="option"
-									aria-selected={typeFilter === 'all'}
+									aria-selected={sectorFilter === 'all'}
 									onclick={() => {
-										typeFilter = 'all';
-										typeOpen = false;
+										sectorFilter = 'all';
+										sectorOpen = false;
 									}}
 									class={[
 										'flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors outline-none hover:bg-muted focus-visible:bg-muted',
-										typeFilter === 'all' ? 'text-foreground' : 'text-muted-foreground'
+										sectorFilter === 'all' ? 'text-foreground' : 'text-muted-foreground'
 									]}
 								>
 									<span class="flex-1">{t.directory.anyOption}</span>
-									{#if typeFilter === 'all'}<Check class="size-4 text-brand" />{/if}
+									{#if sectorFilter === 'all'}<Check class="size-4 text-brand" />{/if}
 								</button>
-								{#each typeOptions as opt (opt)}
+								{#each sectorOptions as opt (opt)}
 									<button
 										type="button"
 										role="option"
-										aria-selected={typeFilter === opt}
+										aria-selected={sectorFilter === opt}
 										onclick={() => {
-											typeFilter = opt;
-											typeOpen = false;
+											sectorFilter = opt;
+											sectorOpen = false;
 										}}
 										class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
 									>
-										<span class="flex-1 truncate">{actorTypeLabel(opt, lang)}</span>
-										{#if typeFilter === opt}<Check class="size-4 text-brand" />{/if}
+										<span class="flex-1 truncate">{sectorLabel(opt, lang)}</span>
+										{#if sectorFilter === opt}<Check class="size-4 text-brand" />{/if}
 									</button>
 								{/each}
 							</div>
@@ -370,7 +368,7 @@
 							type="button"
 							onclick={() => {
 								showOpen = !showOpen;
-								typeOpen = false;
+								sectorOpen = false;
 								sortOpen = false;
 							}}
 							aria-expanded={showOpen}
@@ -415,7 +413,7 @@
 							type="button"
 							onclick={() => {
 								sortOpen = !sortOpen;
-								typeOpen = false;
+								sectorOpen = false;
 								showOpen = false;
 							}}
 							aria-expanded={sortOpen}
@@ -456,16 +454,16 @@
 
 			<div class="mt-6 grid gap-4 lg:grid-cols-2">
 				<section class="rounded-xl border border-border bg-card/40 p-4">
-					<h2 class="text-sm font-bold text-foreground">{e.chartActorTypes}</h2>
+					<h2 class="text-sm font-bold text-foreground">{e.chartSectors}</h2>
 					<div class="mt-4 space-y-2.5">
-						{#each actorTypeRows as row (row.key)}
+						{#each sectorRows as row (row.key)}
 							<button
 								type="button"
-								onclick={() => selectTypeFilter(row.key)}
-								aria-pressed={typeFilter === row.key}
+								onclick={() => selectSectorFilter(row.key)}
+								aria-pressed={sectorFilter === row.key}
 								class={[
 									'block w-full rounded-lg px-2.5 py-2 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/30',
-									typeFilter === row.key ? 'bg-brand/10 text-brand' : 'hover:bg-muted/60'
+									sectorFilter === row.key ? 'bg-brand/10 text-brand' : 'hover:bg-muted/60'
 								]}
 							>
 								<span class="flex min-w-0 items-center justify-between gap-3 text-xs">
@@ -478,7 +476,7 @@
 								>
 									<span
 										class="block h-full rounded-full bg-brand/70"
-										style:width={barWidth(row.count, actorTypePeak)}
+										style:width={barWidth(row.count, sectorPeak)}
 									></span>
 								</span>
 							</button>
@@ -487,16 +485,16 @@
 				</section>
 
 				<section class="rounded-xl border border-border bg-card/40 p-4">
-					<h2 class="text-sm font-bold text-foreground">{e.chartTopActors}</h2>
+					<h2 class="text-sm font-bold text-foreground">{e.chartTopTargets}</h2>
 					<div class="mt-4 space-y-2.5">
-						{#each topActorRows as row (row.key)}
+						{#each topTargetRows as row (row.key)}
 							<a
 								href={row.href}
 								class="block rounded-lg px-2.5 py-2 transition-colors outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring/30"
 							>
 								<span class="flex min-w-0 items-center justify-between gap-3 text-xs">
 									<span class="flex min-w-0 items-center gap-2">
-										<EntityMark name={row.label} src={row.logo_path} size="xs" tone="brand" />
+										<EntityMark name={row.label} src={row.logo_path} size="xs" />
 										<span class="truncate font-semibold text-foreground">{row.label}</span>
 									</span>
 									<span class="tnum shrink-0 text-muted-foreground">{fmt(row.count)}</span>
@@ -507,7 +505,7 @@
 								>
 									<span
 										class="block h-full rounded-full bg-brand/60"
-										style:width={barWidth(row.count, topActorPeak)}
+										style:width={barWidth(row.count, topTargetPeak)}
 									></span>
 								</span>
 							</a>
@@ -522,21 +520,21 @@
 	<section class="mx-auto max-w-5xl px-6 py-4 sm:py-6">
 		{#if filtered.length > 0}
 			<ul class="space-y-3">
-				{#each visible as a (a.id)}
+				{#each visible as v (v.id)}
 					<li>
 						<a
-							href={attackerHref(a)}
+							href={victimHref(v)}
 							class="group flex gap-4 rounded-xl border border-border p-5 outline-none transition-colors hover:border-brand/30 hover:bg-muted/30 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand"
 						>
-							<EntityMark name={a.name} src={a.logo_path} size="md" tone="brand" />
+							<EntityMark name={v.name} src={v.logo_path} size="md" />
 							<div class="min-w-0 flex-1">
-								<!-- kicker: actor type + last seen -->
+								<!-- kicker: sector + last seen -->
 								<div class="flex items-center justify-between gap-3">
 									<span class="truncate text-[11px] font-bold tracking-wider text-brand uppercase">
-										{a.actor_type ? actorTypeLabel(a.actor_type, lang) : e.untyped}
+										{v.sector ? sectorLabel(v.sector, lang) : e.noSector}
 									</span>
 									<time class="tnum shrink-0 text-xs text-muted-foreground">
-										{formatDate(a.last_incident_date, lang) ?? t.recent.undated}
+										{formatDate(v.last_incident_date, lang) ?? t.recent.undated}
 									</time>
 								</div>
 
@@ -544,17 +542,17 @@
 								<h2
 									class="mt-1.5 line-clamp-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand sm:text-lg"
 								>
-									{a.name ?? t.recent.unknownActor}
+									{v.name ?? t.recent.unknownTarget}
 								</h2>
 
-								<!-- aliases · technique · incident count -->
+								<!-- domain · org type · incident count -->
 								<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
-									{#each aliasLine(a, lang) as part, i (i)}
+									{#each metaLine(v) as part, i (i)}
 										{#if i > 0}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
 										<span class="truncate">{part}</span>
 									{/each}
-									{#if aliasLine(a, lang).length}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
-									<span class="tnum shrink-0">{e.incidents(a.incident_count)}</span>
+									{#if metaLine(v).length}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
+									<span class="tnum shrink-0">{e.incidents(v.incident_count)}</span>
 								</div>
 							</div>
 						</a>
@@ -563,7 +561,7 @@
 			</ul>
 		{:else}
 			<div class="py-24 text-center">
-				<p class="text-base font-semibold text-foreground">{e.emptyActors}</p>
+				<p class="text-base font-semibold text-foreground">{e.emptyVictims}</p>
 				<p class="mt-2 text-sm text-muted-foreground">{e.emptyBody}</p>
 				{#if hasActiveFilters}
 					<button
