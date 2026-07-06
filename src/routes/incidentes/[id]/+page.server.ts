@@ -8,9 +8,7 @@ import type { PageServerLoad } from './$types';
 type IncidentRecord = {
 	incident: {
 		id: string;
-		source_key: string;
 		title: string | null;
-		slug: string | null;
 		short_description: string | null;
 		detailed_description: string | null;
 		incident_type: string | null;
@@ -105,9 +103,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			SELECT
 				jsonb_build_object(
 					'id', i.id::text,
-					'source_key', i.id::text,
 					'title', i.title,
-					'slug', i.id::text,
 					'short_description', i.description,
 					'detailed_description', i.description,
 					'incident_type', i.incident_type,
@@ -287,7 +283,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					)
 				) AS stats
 			) share ON true
-			WHERE i.id::text = ${params.slug} OR i.id::text = ${params.slug}
+			WHERE i.id::text = ${params.id}
 			ORDER BY i.updated_at DESC
 			LIMIT 1
 		`;

@@ -43,8 +43,6 @@
 		record: {
 			incident: {
 				id: string;
-				source_key: string;
-				slug: string | null;
 				title: string | null;
 				short_description: string | null;
 				detailed_description: string | null;
@@ -190,9 +188,7 @@
 			`${record.incident.title ?? 'Incident record'} affecting ${record.victim.name ?? 'a Venezuelan target'}${record.attacker.name ? ` and linked to ${record.attacker.name}` : ''}. Includes timeline, impact, and ${sourceCount} evidence ${sourceCount === 1 ? 'source' : 'sources'}.`
 		)
 	);
-	const canonicalPath = $derived(
-		`/incidentes/${encodeURIComponent(record.incident.slug ?? record.incident.source_key)}`
-	);
+	const canonicalPath = $derived(`/incidentes/${encodeURIComponent(record.incident.id)}`);
 	const shareUrl = $derived(localizedUrl(canonicalPath, page.url.origin, lang));
 	const shareTitle = $derived(record.incident.title ?? 'Untitled incident');
 	const shareLabels = $derived({

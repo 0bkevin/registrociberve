@@ -38,7 +38,7 @@
 		{ href: '/acerca', label: t.nav.about, icon: Info }
 	]);
 
-	// `/incidentes` should stay lit on `/incidentes/<slug>`, hence the prefix match.
+	// `/incidentes` should stay lit on `/incidentes/<id>`, hence the prefix match.
 	const isActive = (href: string) =>
 		page.url.pathname === href || page.url.pathname.startsWith(href + '/');
 	const isPending = (href: string) =>

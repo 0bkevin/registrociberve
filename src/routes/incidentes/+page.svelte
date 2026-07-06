@@ -20,8 +20,6 @@
 
 	type Incident = {
 		id: string;
-		source_key: string;
-		slug: string | null;
 		title: string | null;
 		short_description: string | null;
 		incident_type: string | null;
@@ -83,7 +81,7 @@
 			pageState.url.origin,
 			data.incidents.slice(0, 30).map((incident) => ({
 				name: incident.title ?? 'Incident record',
-				path: `/incidentes/${encodeURIComponent(incident.slug ?? incident.source_key)}`,
+				path: `/incidentes/${encodeURIComponent(incident.id)}`,
 				description: incident.short_description
 			}))
 		)
@@ -251,7 +249,7 @@
 	// ── Helpers ─────────────────────────────────────────────────────────────
 	const rawDate = (i: Incident) =>
 		i.best_estimated_incident_date ?? i.actor_claim_date ?? i.first_public_report_date ?? null;
-	const incidentHref = (i: Incident) => `/incidentes/${encodeURIComponent(i.slug ?? i.source_key)}`;
+	const incidentHref = (i: Incident) => `/incidentes/${encodeURIComponent(i.id)}`;
 
 	// ── Paging ────────────────────────────────────────────────────────────────
 	// "all" = infinite scroll; a numeric size = classic pagination.

@@ -31,9 +31,7 @@ type AttackerRecord = {
 	};
 	incidents: {
 		id: string;
-		source_key: string;
 		title: string | null;
-		slug: string | null;
 		short_description: string | null;
 		incident_type: string | null;
 		impact_level: string | null;
@@ -81,9 +79,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				SELECT jsonb_agg(
 					jsonb_build_object(
 						'id', i_list.id::text,
-						'source_key', i_list.id::text,
 						'title', i_list.title,
-						'slug', i_list.id::text,
 						'short_description', i_list.description,
 						'incident_type', i_list.incident_type,
 						'impact_level', i_list.impact_level,

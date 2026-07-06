@@ -4,9 +4,7 @@ import { fieldRef, translateRefs } from '$lib/server/translation';
 
 export type IncidentRow = {
 	id: string;
-	source_key: string;
 	title: string | null;
-	slug: string | null;
 	short_description: string | null;
 	incident_type: string | null;
 	incident_status: string | null;
@@ -334,9 +332,7 @@ export async function loadIncidentPage(
 			)
 			SELECT
 				i.id::text AS id,
-				i.id::text AS source_key,
 				i.title,
-				i.id::text AS slug,
 				i.description AS short_description,
 				i.incident_type,
 				i.incident_status,

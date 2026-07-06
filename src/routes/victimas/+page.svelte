@@ -21,8 +21,7 @@
 		incident_count: number;
 		first_incident_date: string | null;
 		last_incident_date: string | null;
-		latest_incident_slug: string | null;
-		latest_incident_source_key: string | null;
+		latest_incident_id: string | null;
 		latest_incident_title: string | null;
 		logo_path: string | null;
 	};

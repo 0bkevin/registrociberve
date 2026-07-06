@@ -24,9 +24,7 @@
 
 	type Incident = {
 		id: string;
-		source_key: string;
 		title: string | null;
-		slug: string | null;
 		short_description: string | null;
 		incident_type: string | null;
 		impact_level: string | null;
@@ -78,8 +76,7 @@
 
 	const descriptorLabel = (value: string | null | undefined, currentLang: typeof lang) =>
 		technicalDescriptorLabel(value, currentLang) || t.incident.unknown;
-	const incidentHref = (incident: Incident) =>
-		`/incidentes/${encodeURIComponent(incident.slug ?? incident.source_key)}`;
+	const incidentHref = (incident: Incident) => `/incidentes/${encodeURIComponent(incident.id)}`;
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmtNum = (value: number) => nf.format(value);
 	const yearOf = (date: string | null | undefined) => date?.slice(0, 4) ?? null;
@@ -346,7 +343,7 @@
 								>
 									<div class="flex flex-wrap items-start justify-between gap-3">
 										<h3 class="text-lg leading-snug font-bold text-foreground transition-colors group-hover:text-brand">
-											{incident.title ?? incident.source_key}
+											{incident.title ?? incident.id}
 										</h3>
 										<span class="tnum shrink-0 rounded-md border border-border bg-muted px-2.5 py-1 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
 											{formatDate(incident.incident_date, lang) ?? t.recent.undated}
