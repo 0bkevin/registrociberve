@@ -14,12 +14,12 @@
 		"db:down": "docker compose down",
 		"db:logs": "docker compose logs -f postgres",
 		"db:psql": "docker compose exec postgres psql -U registrociberve -d registrociberve",
+		"db:allow-current-ip": "sh scripts/azure-postgres-allow-current-ip.sh",
 		"db:generate": "drizzle-kit generate",
 		"db:migrate": "drizzle-kit migrate",
 		"db:repair-history": "bun run scripts/repair-drizzle-history.ts",
 		"db:studio": "drizzle-kit studio",
 		"db:push": "drizzle-kit push",
-		"import:db": "bun run scripts/import-json-to-db.ts",
 		"translate:db": "bun run scripts/translate-db.ts",
 		"cf:dev": "sh scripts/with-cloudflare-local-env.sh wrangler dev .svelte-kit/cloudflare/_worker.js",
 		"deploy": "bun run build && wrangler deploy --keep-vars"

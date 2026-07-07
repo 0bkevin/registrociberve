@@ -72,6 +72,13 @@ DATABASE_URL='postgres://<admin_user>:<strong_admin_password>@pg-registrociberve
 	bun run db:migrate
 ```
 
+If the Azure firewall blocks your current network, create `.env.azure-postgres`
+locally and run:
+
+```sh
+bun run db:allow-current-ip
+```
+
 Use the app URL for Hyperdrive:
 
 ```text

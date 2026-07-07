@@ -10,6 +10,7 @@ import {
 	numeric,
 	pgEnum,
 	pgTable,
+	pgView,
 	primaryKey,
 	text,
 	timestamp,
@@ -643,10 +644,23 @@ export const recordTranslations = pgTable(
 	]
 );
 
+export const incidentPrimaryClassifications = pgView('incident_primary_classifications', {
+	incidentId: text('incident_id'),
+	taxonomy: text('taxonomy'),
+	taxonomyVersion: text('taxonomy_version'),
+	category: incidentClassificationCategoryEnum('category'),
+	subcategory: text('subcategory'),
+	confidenceLevel: confidenceLevelEnum('confidence_level'),
+	rationale: text('rationale')
+}).existing();
 
-
-
-
+export const incidentPrimaryVectors = pgView('incident_primary_vectors', {
+	incidentId: text('incident_id'),
+	vector: incidentVectorEnum('vector'),
+	vectorDetail: text('vector_detail'),
+	confidenceLevel: confidenceLevelEnum('confidence_level'),
+	sourceId: text('source_id')
+}).existing();
 
 export const incidentsRelations = relations(incidents, ({ one, many }) => ({
 	classifications: many(incidentClassifications),

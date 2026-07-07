@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 
-import { createSql } from '$lib/server/db/runtime';
+import { createDb, dbSql as sql } from '$lib/server/db';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
 import type { PageServerLoad } from './$types';
@@ -50,10 +50,10 @@ type VictimRecord = {
 };
 
 export const load: PageServerLoad = async ({ locals, params, platform }) => {
-	const sql = createSql(platform);
+	const connection = createDb(platform);
 
 	try {
-		const [record] = await sql<VictimRecord[]>`
+		const [record] = await connection.db.execute<VictimRecord>(sql`
 			SELECT
 				jsonb_build_object(
 					'id', v.id::text,
@@ -134,7 +134,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			WHERE v.id = ${params.id}
 			GROUP BY v.id, incidents.items, share.stats
 			LIMIT 1
-		`;
+		`);
 
 		if (!record) {
 			error(404, 'Victim not found.');
@@ -191,6 +191,6 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 		console.error(cause);
 		error(500, 'Unable to load victim from the database.');
 	} finally {
-		await sql.end({ timeout: 1 });
+		await connection.sql.end({ timeout: 1 });
 	}
 };

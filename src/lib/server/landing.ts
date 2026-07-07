@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 
-import { createSql } from '$lib/server/db/runtime';
+import { createDb, dbSql as sql } from '$lib/server/db';
 import type {
 	CountRow,
 	LandingData,
@@ -21,20 +21,20 @@ type MonthRow = { year: number | null; month: number | null; count: number };
  * last added (recent). The breakdowns mirror the dedicated /estadisticas queries.
  */
 export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform | null): Promise<LandingData> {
-	const sql = createSql(platform);
+	const connection = createDb(platform);
 
 	try {
 		const [[summary], monthlyRows, byType, bySector, byActor, byOrgType, recent] =
 			await Promise.all([
-				sql<SummaryRow[]>`
+				connection.db.execute<SummaryRow>(sql`
 					SELECT
 						count(*)::int AS incidents,
 						(SELECT count(*)::int FROM victims) AS organizations,
 						(SELECT count(*)::int FROM attackers) AS actors,
 						(SELECT count(*)::int FROM incident_evidence_sources) AS sources
 					FROM incidents
-				`,
-				sql<MonthRow[]>`
+				`),
+				connection.db.execute<MonthRow>(sql`
 					SELECT
 						EXTRACT(YEAR FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS year,
 						EXTRACT(MONTH FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS month,
@@ -44,22 +44,22 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) IS NOT NULL
 					GROUP BY year, month
 					ORDER BY year ASC, month ASC
-				`,
-				sql<CountRow[]>`
+				`),
+				connection.db.execute<CountRow>(sql`
 					SELECT COALESCE(c.subcategory, 'undetermined') AS label, count(*)::int AS count
 					FROM incidents i
 					LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
 					GROUP BY label
 					ORDER BY count DESC, label ASC
-				`,
-				sql<CountRow[]>`
+				`),
+				connection.db.execute<CountRow>(sql`
 					SELECT COALESCE(v.sector::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
 					FROM incidents i
 					LEFT JOIN incident_victims v ON v.incident_id = i.id
 					GROUP BY label
 					ORDER BY count DESC, label ASC
-				`,
-				sql<CountRow[]>`
+				`),
+				connection.db.execute<CountRow>(sql`
 					SELECT a.name AS label, count(DISTINCT i.id)::int AS count
 					FROM incidents i
 					JOIN incident_attackers a ON a.incident_id = i.id
@@ -67,15 +67,15 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					GROUP BY a.name
 					ORDER BY count DESC, a.name ASC
 					LIMIT 8
-				`,
-				sql<CountRow[]>`
+				`),
+				connection.db.execute<CountRow>(sql`
 					SELECT COALESCE(v.organization_type::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
 					FROM incidents i
 					LEFT JOIN incident_victims v ON v.incident_id = i.id
 					GROUP BY label
 					ORDER BY count DESC, label ASC
-				`,
-				sql<RecentIncident[]>`
+				`),
+				connection.db.execute<RecentIncident>(sql`
 					SELECT
 						i.id::text AS id,
 						i.title,
@@ -111,7 +111,7 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 						COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) DESC NULLS LAST,
 						i.title ASC
 					LIMIT 12
-				`
+				`)
 			]);
 
 		// Gap-fill the monthly series, then keep the trailing active window. The
@@ -165,6 +165,6 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 		console.error(cause);
 		error(500, 'Unable to load data from the database.');
 	} finally {
-		await sql.end({ timeout: 1 });
+		await connection.sql.end({ timeout: 1 });
 	}
 }

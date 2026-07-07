@@ -31,10 +31,6 @@ export function setTheme(ui: UIState, theme: Theme) {
 	persist('theme', theme);
 }
 
-export function toggleTheme(ui: UIState) {
-	setTheme(ui, ui.theme === 'dark' ? 'light' : 'dark');
-}
-
 export function setLang(ui: UIState, lang: Lang) {
 	ui.lang = lang;
 	persist('lang', lang);
@@ -44,8 +40,4 @@ export function setLang(ui: UIState, lang: Lang) {
 		url.searchParams.set('lang', lang);
 		window.location.assign(url.toString());
 	}
-}
-
-export function toggleLang(ui: UIState) {
-	setLang(ui, ui.lang === 'es' ? 'en' : 'es');
 }

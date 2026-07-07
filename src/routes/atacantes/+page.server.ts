@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 
-import { createSql } from '$lib/server/db/runtime';
+import { createDb, dbSql as sql } from '$lib/server/db';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
 import type { PageServerLoad } from './$types';
@@ -26,10 +26,10 @@ type AttackerRow = {
 };
 
 export const load: PageServerLoad = async ({ locals, platform }) => {
-	const sql = createSql(platform);
+	const connection = createDb(platform);
 
 	try {
-		const attackers = await sql<AttackerRow[]>`
+		const attackers = await connection.db.execute<AttackerRow>(sql`
 			SELECT
 				a.id::text,
 				a.name,
@@ -78,14 +78,14 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 			) latest ON true
 			GROUP BY a.id, latest.id, latest.title
 			ORDER BY count(ia.incident_id) DESC, a.name ASC
-		`;
+		`);
 
-		const [summary] = await sql<{
+		const [summary] = await connection.db.execute<{
 			total: number;
 			actor_types: number;
 			linked_incidents: number;
 			with_aliases: number;
-		}[]>`
+		}>(sql`
 			SELECT
 				count(*)::int AS total,
 				count(DISTINCT actor_type)::int AS actor_types,
@@ -100,7 +100,7 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 					) > 0
 				)::int AS with_aliases
 			FROM attackers
-		`;
+		`);
 
 		await translateRefs(
 			locals.lang,
@@ -126,6 +126,6 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 		console.error(cause);
 		error(500, 'Unable to load attackers from the database.');
 	} finally {
-		await sql.end({ timeout: 1 });
+		await connection.sql.end({ timeout: 1 });
 	}
 };

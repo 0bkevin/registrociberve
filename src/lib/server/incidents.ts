@@ -1,4 +1,4 @@
-import { createSql, type Sql } from '$lib/server/db/runtime';
+import { createDb, dbSql as sql, type DbSql } from '$lib/server/db';
 import type { Lang } from '$lib/ui';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
@@ -75,7 +75,10 @@ const normalizeSort = (value: string | null | undefined) => {
 	return 'date_desc';
 };
 
-const orderByFor = (sql: Sql, sort: string) => {
+const valueList = (values: readonly (number | string)[]) =>
+	sql.join(values.map((value) => sql`${value}`), sql.raw(', '));
+
+const orderByFor = (sort: string): DbSql => {
 	if (sort === 'title_asc') {
 		return sql`title_sort ASC NULLS LAST, id ASC`;
 	}
@@ -108,7 +111,7 @@ const toList = (value: FacetParam): string[] => {
 	return raw.map((v) => String(v).trim()).filter((v) => v !== '' && v !== 'all');
 };
 
-const incidentWhere = (sql: Sql, filters: IncidentListFilters) => {
+const incidentWhere = (filters: IncidentListFilters): DbSql => {
 	const search = normalizeText(filters.search);
 	const types = toList(filters.type);
 	const sectors = toList(filters.sector);
@@ -174,7 +177,7 @@ const incidentWhere = (sql: Sql, filters: IncidentListFilters) => {
 				types.length
 					? sql`AND EXISTS (
 						SELECT 1 FROM incident_primary_classifications fc
-						WHERE fc.incident_id = i.id AND fc.subcategory IN ${sql(types)}
+						WHERE fc.incident_id = i.id AND fc.subcategory IN (${valueList(types)})
 					)`
 					: sql``
 			}
@@ -182,7 +185,7 @@ const incidentWhere = (sql: Sql, filters: IncidentListFilters) => {
 				sectors.length
 					? sql`AND EXISTS (
 						SELECT 1 FROM incident_victims fv
-						WHERE fv.incident_id = i.id AND fv.sector::text IN ${sql(sectors)}
+						WHERE fv.incident_id = i.id AND fv.sector::text IN (${valueList(sectors)})
 					)`
 					: sql``
 			}
@@ -190,7 +193,7 @@ const incidentWhere = (sql: Sql, filters: IncidentListFilters) => {
 				orgTypes.length
 					? sql`AND EXISTS (
 						SELECT 1 FROM incident_victims fo
-						WHERE fo.incident_id = i.id AND fo.organization_type::text IN ${sql(orgTypes)}
+						WHERE fo.incident_id = i.id AND fo.organization_type::text IN (${valueList(orgTypes)})
 					)`
 					: sql``
 			}
@@ -198,7 +201,7 @@ const incidentWhere = (sql: Sql, filters: IncidentListFilters) => {
 				actors.length
 					? sql`AND EXISTS (
 						SELECT 1 FROM incident_attackers fa
-						WHERE fa.incident_id = i.id AND fa.name IN ${sql(actors)}
+						WHERE fa.incident_id = i.id AND fa.name IN (${valueList(actors)})
 					)`
 					: sql``
 			}
@@ -208,7 +211,7 @@ const incidentWhere = (sql: Sql, filters: IncidentListFilters) => {
 						SELECT COALESCE(ds.primary_timeline_date, ds.attacker_claimed_at, ds.publicly_reported_at)
 						FROM incident_date_summaries ds
 						WHERE ds.incident_id = i.id
-					))::int IN ${sql(years)}`
+					))::int IN (${valueList(years)})`
 					: sql``
 			}
 			AND (
@@ -221,46 +224,46 @@ const incidentWhere = (sql: Sql, filters: IncidentListFilters) => {
 };
 
 export async function loadIncidentOptions(platform?: App.Platform | null) {
-	const sql = createSql(platform);
+	const connection = createDb(platform);
 
 	try {
 		const [types, sectors, orgTypes, actors, years] = await Promise.all([
-			sql<{ value: string }[]>`
+			connection.db.execute<{ value: string }>(sql`
 				SELECT DISTINCT subcategory AS value
 				FROM incident_primary_classifications
 				WHERE subcategory IS NOT NULL
 				ORDER BY subcategory ASC
-			`,
-			sql<{ value: string }[]>`
+			`),
+			connection.db.execute<{ value: string }>(sql`
 				SELECT DISTINCT sector AS value
 				FROM incident_victims
 				WHERE sector IS NOT NULL
 				ORDER BY sector ASC
-			`,
-			sql<{ value: string }[]>`
+			`),
+			connection.db.execute<{ value: string }>(sql`
 				SELECT DISTINCT organization_type AS value
 				FROM incident_victims
 				WHERE organization_type IS NOT NULL
 				ORDER BY organization_type ASC
-			`,
+			`),
 			// Actors ranked by how many incidents they appear in: the menu surfaces
 			// the most active first, capped so a long tail never floods the list.
-			sql<{ value: string }[]>`
+			connection.db.execute<{ value: string }>(sql`
 				SELECT name AS value
 				FROM incident_attackers
 				WHERE name IS NOT NULL AND name <> ''
 				GROUP BY name
 				ORDER BY count(DISTINCT incident_id) DESC, name ASC
 				LIMIT 80
-			`,
-			sql<{ value: number }[]>`
+			`),
+			connection.db.execute<{ value: number }>(sql`
 				SELECT DISTINCT EXTRACT(YEAR FROM COALESCE(
 					primary_timeline_date, attacker_claimed_at, publicly_reported_at
 				))::int AS value
 				FROM incident_date_summaries
 				WHERE COALESCE(primary_timeline_date, attacker_claimed_at, publicly_reported_at) IS NOT NULL
 				ORDER BY value DESC
-			`
+			`)
 		]);
 
 		return {
@@ -271,24 +274,24 @@ export async function loadIncidentOptions(platform?: App.Platform | null) {
 			yearOptions: years.map((row) => row.value)
 		};
 	} finally {
-		await sql.end({ timeout: 1 });
+		await connection.sql.end({ timeout: 1 });
 	}
 }
 
 export async function loadIncidentSummary(platform?: App.Platform | null) {
-	const sql = createSql(platform);
+	const connection = createDb(platform);
 
 	try {
-		const [summary] = await sql<IncidentSummary[]>`
+		const [summary] = await connection.db.execute<IncidentSummary>(sql`
 			SELECT
 				count(*)::int AS total,
 				(SELECT count(*)::int FROM incident_evidence_sources) AS evidence_count
 			FROM incidents
-		`;
+		`);
 
 		return summary;
 	} finally {
-		await sql.end({ timeout: 1 });
+		await connection.sql.end({ timeout: 1 });
 	}
 }
 
@@ -297,22 +300,22 @@ export async function loadIncidentPage(
 	lang: Lang = 'es',
 	platform?: App.Platform | null
 ): Promise<IncidentListResult> {
-	const sql = createSql(platform);
+	const connection = createDb(platform);
 	const sort = normalizeSort(filters.sort);
 	const page = normalizePage(filters.page);
 	const pageSize = normalizePageSize(filters.pageSize);
 	const offset = (page - 1) * pageSize;
-	const orderBy = orderByFor(sql, sort);
-	const where = incidentWhere(sql, filters);
+	const orderBy = orderByFor(sort);
+	const where = incidentWhere(filters);
 
 	try {
-		const [totalRow] = await sql<{ total: number }[]>`
+		const [totalRow] = await connection.db.execute<{ total: number }>(sql`
 			SELECT count(DISTINCT i.id)::int AS total
 			FROM incidents i
 			WHERE ${where}
-		`;
+		`);
 
-		const incidents = await sql<IncidentRow[]>`
+		const incidents = await connection.db.execute<IncidentRow>(sql`
 			WITH filtered_incidents AS (
 				SELECT
 					i.id,
@@ -405,7 +408,7 @@ export async function loadIncidentPage(
 				WHERE es.incident_id = i.id
 			) evidence ON true
 			ORDER BY page.row_order
-		`;
+		`);
 
 		const total = totalRow?.total ?? 0;
 
@@ -448,6 +451,6 @@ export async function loadIncidentPage(
 			hasMore: offset + incidents.length < total
 		};
 	} finally {
-		await sql.end({ timeout: 1 });
+		await connection.sql.end({ timeout: 1 });
 	}
 }

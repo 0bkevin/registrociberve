@@ -1,4 +1,5 @@
-import { createSql, hasDatabaseConnection } from '$lib/server/db/runtime';
+import { createDb, dbSql as sql } from '$lib/server/db';
+import { hasDatabaseConnection } from '$lib/server/db/runtime';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 import type { Lang } from '$lib/ui';
 
@@ -51,11 +52,11 @@ export async function searchAll(
 	if (!q || !hasDatabaseConnection(platform)) return empty();
 
 	const pat = `%${q}%`;
-	const sql = createSql(platform);
+	const connection = createDb(platform);
 
 	try {
 		const [incidents, actors, objectives] = await Promise.all([
-			sql<SearchIncident[]>`
+			connection.db.execute<SearchIncident>(sql`
 				SELECT
 					i.id::text AS id,
 					i.title,
@@ -93,8 +94,8 @@ export async function searchAll(
 					)
 				ORDER BY COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) DESC NULLS LAST, i.title ASC
 				LIMIT ${GROUP_LIMIT}
-			`,
-			sql<SearchActor[]>`
+			`),
+			connection.db.execute<SearchActor>(sql`
 				SELECT
 					a.id::text AS id,
 					a.name,
@@ -106,8 +107,8 @@ export async function searchAll(
 				GROUP BY a.id
 				ORDER BY count(ia.incident_id) DESC, a.name ASC
 				LIMIT ${GROUP_LIMIT}
-			`,
-			sql<SearchObjective[]>`
+			`),
+			connection.db.execute<SearchObjective>(sql`
 				SELECT
 					v.id::text AS id,
 					v.name,
@@ -119,7 +120,7 @@ export async function searchAll(
 				GROUP BY v.id
 				ORDER BY count(iv.incident_id) DESC, v.name ASC
 				LIMIT ${GROUP_LIMIT}
-			`
+			`)
 		]);
 
 		await translateRefs(
@@ -137,6 +138,6 @@ export async function searchAll(
 
 		return { incidents, actors, objectives };
 	} finally {
-		await sql.end({ timeout: 1 });
+		await connection.sql.end({ timeout: 1 });
 	}
 }

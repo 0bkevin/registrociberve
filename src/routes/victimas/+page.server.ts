@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 
-import { createSql } from '$lib/server/db/runtime';
+import { createDb, dbSql as sql } from '$lib/server/db';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
 import type { PageServerLoad } from './$types';
@@ -31,10 +31,10 @@ type VictimRow = {
 };
 
 export const load: PageServerLoad = async ({ locals, platform }) => {
-	const sql = createSql(platform);
+	const connection = createDb(platform);
 
 	try {
-		const victims = await sql<VictimRow[]>`
+		const victims = await connection.db.execute<VictimRow>(sql`
 			SELECT
 				v.id::text AS id,
 				v.name,
@@ -72,21 +72,21 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 			) latest ON true
 			GROUP BY v.id, latest.id, latest.title
 			ORDER BY count(iv.incident_id) DESC, v.name ASC
-		`;
+		`);
 
-		const [summary] = await sql<{
+		const [summary] = await connection.db.execute<{
 			total: number;
 			sectors: number;
 			countries: number;
 			linked_incidents: number;
-		}[]>`
+		}>(sql`
 			SELECT
 				count(*)::int AS total,
 				count(DISTINCT entity_sector)::int AS sectors,
 				0::int AS countries,
 				(SELECT count(*)::int FROM incident_victims WHERE victim_id IS NOT NULL) AS linked_incidents
 			FROM victims
-		`;
+		`);
 
 		await translateRefs(
 			locals.lang,
@@ -112,6 +112,6 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 		console.error(cause);
 		error(500, 'Unable to load victims from the database.');
 	} finally {
-		await sql.end({ timeout: 1 });
+		await connection.sql.end({ timeout: 1 });
 	}
 };

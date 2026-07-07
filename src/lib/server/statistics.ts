@@ -11,7 +11,7 @@
  */
 import { error } from '@sveltejs/kit';
 
-import { createSql, type Sql } from '$lib/server/db/runtime';
+import { createDb, dbSql as sql } from '$lib/server/db';
 import { fieldRef, hashSource, translateRefs } from '$lib/server/translation';
 import type { Lang } from '$lib/ui';
 
@@ -266,6 +266,17 @@ type ExposedDeltaRow = { exposed: number };
 type KpiTrend = { series: number[]; labels: { year: number; month: number }[]; delta: number };
 export type StatisticsData = Awaited<ReturnType<typeof loadStatistics>>;
 
+type DbConnection = ReturnType<typeof createDb>;
+type QueryTag = <TRows extends Record<string, unknown>[]>(
+	strings: TemplateStringsArray,
+	...params: unknown[]
+) => Promise<TRows>;
+
+const createQuery =
+	(db: DbConnection['db']): QueryTag =>
+	<TRows extends Record<string, unknown>[]>(strings: TemplateStringsArray, ...params: unknown[]) =>
+		db.execute<TRows[number]>(sql(strings, ...params)) as unknown as Promise<TRows>;
+
 const MONTHS_WINDOW = 24;
 const KPI_SPARK_MONTHS = 12;
 
@@ -388,7 +399,7 @@ const hasStatsFilters = (filters: StatsFilters) =>
 			filters.must.length
 	);
 
-async function loadStatsFilterOptions(sql: Sql): Promise<StatsFilterOptions> {
+async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptions> {
 	const [
 		incidentStatuses,
 		types,
@@ -405,35 +416,35 @@ async function loadStatsFilterOptions(sql: Sql): Promise<StatsFilterOptions> {
 		affectedScopes,
 		sourceCategories
 	] = await Promise.all([
-		sql<{ value: string }[]>`
+		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(incident_status::text, 'unknown') AS value
 			FROM incidents
 			ORDER BY value ASC
 		`,
-		sql<{ value: string }[]>`
+		query<{ value: string }[]>`
 			SELECT DISTINCT subcategory AS value
 			FROM incident_primary_classifications
 			WHERE subcategory IS NOT NULL
 			ORDER BY value ASC
 		`,
-		sql<{ value: string }[]>`
+		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(vector::text, 'unknown') AS value
 			FROM incident_primary_vectors
 			ORDER BY value ASC
 		`,
-		sql<{ value: string }[]>`
+		query<{ value: string }[]>`
 			SELECT DISTINCT sector::text AS value
 			FROM incident_victims
 			WHERE sector IS NOT NULL
 			ORDER BY value ASC
 		`,
-		sql<{ value: string }[]>`
+		query<{ value: string }[]>`
 			SELECT DISTINCT organization_type::text AS value
 			FROM incident_victims
 			WHERE organization_type IS NOT NULL
 			ORDER BY value ASC
 		`,
-		sql<{ value: string }[]>`
+		query<{ value: string }[]>`
 			SELECT name AS value
 			FROM incident_victims
 			WHERE name IS NOT NULL AND name <> ''
@@ -441,12 +452,12 @@ async function loadStatsFilterOptions(sql: Sql): Promise<StatsFilterOptions> {
 			ORDER BY count(DISTINCT incident_id) DESC, name ASC
 			LIMIT 80
 		`,
-		sql<{ value: string }[]>`
+		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(criticality::text, 'unknown') AS value
 			FROM incident_victims
 			ORDER BY value ASC
 		`,
-		sql<{ value: string }[]>`
+		query<{ value: string }[]>`
 			SELECT name AS value
 			FROM incident_attackers
 			WHERE name IS NOT NULL
@@ -456,29 +467,29 @@ async function loadStatsFilterOptions(sql: Sql): Promise<StatsFilterOptions> {
 			ORDER BY count(DISTINCT incident_id) DESC, name ASC
 			LIMIT 80
 		`,
-		sql<{ value: string }[]>`
+		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(a.actor_type::text, 'unknown') AS value
 			FROM incident_attackers ia
 			LEFT JOIN attackers a ON a.id = ia.attacker_id
 			ORDER BY value ASC
 		`,
-		sql<{ value: string }[]>`
+		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(a.motivation::text, 'unknown') AS value
 			FROM incident_attackers ia
 			LEFT JOIN attackers a ON a.id = ia.attacker_id
 			ORDER BY value ASC
 		`,
-		sql<{ value: string }[]>`
+		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(attribution_confidence::text, 'unknown') AS value
 			FROM incident_attackers
 			ORDER BY value ASC
 		`,
-		sql<{ value: string }[]>`
+		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(severity_level::text, 'unknown') AS value
 			FROM incident_severity_assessments
 			ORDER BY value ASC
 		`,
-		sql<{ value: string }[]>`
+		query<{ value: string }[]>`
 			SELECT value
 			FROM (
 				SELECT
@@ -499,7 +510,7 @@ async function loadStatsFilterOptions(sql: Sql): Promise<StatsFilterOptions> {
 			) affected_scope_options
 			ORDER BY sort_key ASC, value ASC
 		`,
-		sql<{ value: string }[]>`
+		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(source_category::text, 'unknown') AS value
 			FROM incident_evidence_sources
 			ORDER BY value ASC
@@ -529,7 +540,8 @@ export async function loadStatistics(
 	lang: Lang = 'es',
 	platform?: App.Platform | null
 ) {
-	const sql = createSql(platform);
+	const connection = createDb(platform);
+	const query = createQuery(connection.db);
 	const range = filters.range;
 	const scoped = hasStatsFilters(filters);
 	const pgTextArrayLiteral = (values: string[]) =>
@@ -537,19 +549,19 @@ export async function loadStatistics(
 	const textArray = (values: string[]) => sql`${pgTextArrayLiteral(values)}::text[]`;
 
 	// Scope a query to incidents whose canonical date falls inside the range.
-	// `idExpr` is a code-controlled column path (never user input), so unsafe()
+	// `idExpr` is a code-controlled column path (never user input), so raw()
 	// only splices the identifier; the range bounds stay parameterized.
 	const dateScope = (idExpr: string) =>
 		range
 			? sql`AND EXISTS (
 					SELECT 1 FROM incident_date_summaries rng
-					WHERE rng.incident_id = ${sql.unsafe(idExpr)}
+					WHERE rng.incident_id = ${sql.raw(idExpr)}
 						AND COALESCE(rng.primary_timeline_date, rng.attacker_claimed_at, rng.publicly_reported_at)
 							BETWEEN ${range.from}::date AND ${range.to}::date
 				)`
 			: sql``;
 	const facetScope = (idExpr: string) => {
-		const id = sql.unsafe(idExpr);
+		const id = sql.raw(idExpr);
 		return sql`
 			${
 				filters.status.length
@@ -986,7 +998,7 @@ export async function loadStatistics(
 			// ledger); under a range they count entities involved in the scoped
 			// incidents, so the KPI cards follow the filter.
 			scoped
-				? sql<SummaryRow[]>`
+				? query<SummaryRow[]>`
 					SELECT
 						(SELECT count(*)::int FROM incidents i WHERE true ${scope('i.id')}) AS total_incidents,
 						(SELECT count(DISTINCT v.name)::int FROM incident_victims v WHERE true ${scope('v.incident_id')}) AS total_victims,
@@ -995,7 +1007,7 @@ export async function loadStatistics(
 						(SELECT count(*)::int FROM incident_evidence_sources s WHERE true ${scope('s.incident_id')}) AS total_sources,
 						(SELECT count(*)::int FROM incident_chronology_events e WHERE true ${scope('e.incident_id')}) AS total_events
 				`
-				: sql<SummaryRow[]>`
+				: query<SummaryRow[]>`
 					SELECT
 						(SELECT count(*)::int FROM incidents) AS total_incidents,
 						(SELECT count(*)::int FROM victims) AS total_victims,
@@ -1003,7 +1015,7 @@ export async function loadStatistics(
 						(SELECT count(*)::int FROM incident_evidence_sources) AS total_sources,
 						(SELECT count(*)::int FROM incident_chronology_events) AS total_events
 				`,
-			sql<MonthRow[]>`
+			query<MonthRow[]>`
 				SELECT
 					EXTRACT(YEAR FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS year,
 					EXTRACT(MONTH FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS month,
@@ -1015,7 +1027,7 @@ export async function loadStatistics(
 				GROUP BY year, month
 				ORDER BY year ASC, month ASC
 			`,
-			sql<TrendWindowRow[]>`
+			query<TrendWindowRow[]>`
 				WITH windows(label, days) AS (
 					VALUES ('30_days'::text, 30), ('90_days'::text, 90), ('365_days'::text, 365)
 				)
@@ -1028,14 +1040,14 @@ export async function loadStatistics(
 				GROUP BY w.label, w.days
 				ORDER BY w.days ASC
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				SELECT COALESCE(i.incident_status::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
 				FROM incidents i
 				WHERE true ${scope('i.id')}
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				SELECT COALESCE(v.sector::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
 				FROM incidents i
 				LEFT JOIN incident_victims v ON v.incident_id = i.id
@@ -1043,7 +1055,7 @@ export async function loadStatistics(
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				SELECT COALESCE(c.subcategory, 'undetermined') AS label, count(DISTINCT i.id)::int AS count
 				FROM incidents i
 				LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
@@ -1051,7 +1063,7 @@ export async function loadStatistics(
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				SELECT COALESCE(v.vector::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
 				FROM incidents i
 				LEFT JOIN incident_primary_vectors v ON v.incident_id = i.id
@@ -1059,7 +1071,7 @@ export async function loadStatistics(
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				SELECT COALESCE(severity.severity_level::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
 				FROM incidents i
 				LEFT JOIN incident_severity_assessments severity ON severity.incident_id = i.id
@@ -1067,7 +1079,7 @@ export async function loadStatistics(
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				SELECT
 					COALESCE(severity.affected_scope::text, 'unknown') AS label,
 					count(DISTINCT i.id)::int AS count,
@@ -1088,7 +1100,7 @@ export async function loadStatistics(
 				GROUP BY label, sort_key
 				ORDER BY sort_key ASC
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				SELECT COALESCE(v.criticality::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
 				FROM incidents i
 				LEFT JOIN incident_victims v ON v.incident_id = i.id
@@ -1096,7 +1108,7 @@ export async function loadStatistics(
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
-			sql<PublicServiceExposureRow[]>`
+			query<PublicServiceExposureRow[]>`
 				WITH per_incident AS (
 					SELECT i.id, COALESCE(bool_or(v.public_service IS TRUE), false) AS has_public_service
 					FROM incidents i
@@ -1110,7 +1122,7 @@ export async function loadStatistics(
 					count(*)::int AS total_incidents
 				FROM per_incident
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				SELECT v.name AS label, count(DISTINCT v.incident_id)::int AS count
 				FROM incident_victims v
 				WHERE v.name IS NOT NULL
@@ -1120,7 +1132,7 @@ export async function loadStatistics(
 				ORDER BY count DESC, v.name ASC
 				LIMIT 12
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				SELECT a.name AS label, count(DISTINCT a.incident_id)::int AS count
 				FROM incident_attackers a
 				WHERE a.name IS NOT NULL
@@ -1131,7 +1143,7 @@ export async function loadStatistics(
 				ORDER BY count DESC, a.name ASC
 				LIMIT 12
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				SELECT COALESCE(at.motivation::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
 				FROM incidents i
 				JOIN incident_attackers ia ON ia.incident_id = i.id
@@ -1140,7 +1152,7 @@ export async function loadStatistics(
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				SELECT COALESCE(ia.attribution_confidence::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
 				FROM incidents i
 				JOIN incident_attackers ia ON ia.incident_id = i.id
@@ -1148,7 +1160,7 @@ export async function loadStatistics(
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				SELECT COALESCE(ia.attribution_basis::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
 				FROM incidents i
 				JOIN incident_attackers ia ON ia.incident_id = i.id
@@ -1156,14 +1168,14 @@ export async function loadStatistics(
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				SELECT COALESCE(source_category::text, 'unknown') AS label, count(*)::int AS count
 				FROM incident_evidence_sources
 				WHERE true ${scope('incident_evidence_sources.incident_id')}
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				WITH normalized AS (
 					SELECT
 						lower(regexp_replace(COALESCE(NULLIF(publisher_name, ''), 'unknown'), '^www\\.', '')) AS key,
@@ -1177,7 +1189,7 @@ export async function loadStatistics(
 				ORDER BY count DESC, label ASC
 				LIMIT 15
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				WITH counts AS (
 					SELECT i.id, count(es.id)::int AS source_count
 					FROM incidents i
@@ -1208,7 +1220,7 @@ export async function loadStatistics(
 				GROUP BY label, sort_key
 				ORDER BY sort_key ASC
 			`,
-			sql<EvidencePerIncidentRow[]>`
+			query<EvidencePerIncidentRow[]>`
 				WITH counts AS (
 					SELECT i.id, count(es.id)::int AS evidence_count
 					FROM incidents i
@@ -1226,7 +1238,7 @@ export async function loadStatistics(
 					count(*) FILTER (WHERE evidence_count >= 4)::int AS four_plus
 				FROM counts
 			`,
-			sql<TimelineLagRow[]>`
+			query<TimelineLagRow[]>`
 				SELECT
 					count(*) FILTER (WHERE attacker_claimed_at IS NOT NULL AND publicly_reported_at IS NOT NULL)::int AS comparable,
 					round(avg(publicly_reported_at - attacker_claimed_at)::numeric, 1)::text AS avg_days,
@@ -1237,7 +1249,7 @@ export async function loadStatistics(
 				WHERE attacker_claimed_at IS NOT NULL AND publicly_reported_at IS NOT NULL
 					${scope('incident_date_summaries.incident_id')}
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				WITH lags AS (
 					SELECT publicly_reported_at - attacker_claimed_at AS days
 					FROM incident_date_summaries
@@ -1267,7 +1279,7 @@ export async function loadStatistics(
 				GROUP BY label, sort_key
 				ORDER BY sort_key ASC
 			`,
-			sql<SourceCoverageRow[]>`
+			query<SourceCoverageRow[]>`
 				SELECT
 					count(*)::int AS total_sources,
 					count(*) FILTER (WHERE archived_url IS NOT NULL AND archived_url <> '')::int AS archived,
@@ -1280,7 +1292,7 @@ export async function loadStatistics(
 				FROM incident_evidence_sources
 				WHERE true ${scope('incident_evidence_sources.incident_id')}
 			`,
-			sql<EvidenceStrengthRow[]>`
+			query<EvidenceStrengthRow[]>`
 				WITH per_incident AS (
 					SELECT i.id,
 						count(e.id)::int AS source_count,
@@ -1299,7 +1311,7 @@ export async function loadStatistics(
 					count(*) FILTER (WHERE source_count >= 4 AND high_sources >= 2)::int AS strong_evidence_bundle
 				FROM per_incident
 			`,
-			sql<ImpactSummaryRow[]>`
+			query<ImpactSummaryRow[]>`
 				SELECT
 					count(*) FILTER (WHERE exfiltration_claimed IS TRUE)::int AS exfiltration_claimed,
 					count(*) FILTER (WHERE exfiltration_confirmed IS TRUE)::int AS exfiltration_confirmed,
@@ -1313,7 +1325,7 @@ export async function loadStatistics(
 				FROM incident_impacts
 				WHERE true ${scope('incident_impacts.incident_id')}
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				WITH scoped_impacts AS (
 					SELECT *
 					FROM incident_impacts
@@ -1339,7 +1351,7 @@ export async function loadStatistics(
 				) dims
 				ORDER BY sort_key ASC
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				WITH buckets AS (
 					SELECT
 						CASE
@@ -1363,7 +1375,7 @@ export async function loadStatistics(
 				GROUP BY label, sort_key
 				ORDER BY sort_key ASC
 			`,
-			sql<CountRow[]>`
+			query<CountRow[]>`
 				SELECT value AS label, count(*)::int AS count
 				FROM incident_impacts, jsonb_array_elements_text(CASE WHEN jsonb_typeof(exposed_data_types) = 'array' THEN exposed_data_types ELSE '[]'::jsonb END) AS value
 				WHERE true ${scope('incident_impacts.incident_id')}
@@ -1371,7 +1383,7 @@ export async function loadStatistics(
 				ORDER BY count DESC, value ASC
 				LIMIT 15
 			`,
-			sql<SectorTypeRow[]>`
+			query<SectorTypeRow[]>`
 				SELECT COALESCE(v.sector::text, 'unknown') AS sector, COALESCE(c.subcategory, 'undetermined') AS incident_type, count(DISTINCT i.id)::int AS count
 				FROM incidents i
 				LEFT JOIN incident_victims v ON v.incident_id = i.id
@@ -1380,7 +1392,7 @@ export async function loadStatistics(
 				GROUP BY sector, incident_type
 				ORDER BY count DESC, sector ASC, incident_type ASC
 			`,
-			sql<ActorSectorRow[]>`
+			query<ActorSectorRow[]>`
 				SELECT COALESCE(a.name, 'unknown') AS actor, COALESCE(v.sector::text, 'unknown') AS sector, count(DISTINCT i.id)::int AS count
 				FROM incidents i
 				JOIN incident_attackers a ON a.incident_id = i.id
@@ -1393,7 +1405,7 @@ export async function loadStatistics(
 				ORDER BY count DESC, actor ASC, sector ASC
 				LIMIT 40
 			`,
-			sql<TypeMonthRow[]>`
+			query<TypeMonthRow[]>`
 				SELECT
 					EXTRACT(YEAR FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS year,
 					EXTRACT(MONTH FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS month,
@@ -1407,7 +1419,7 @@ export async function loadStatistics(
 				GROUP BY year, month, type
 				ORDER BY year ASC, month ASC
 			`,
-			sql<SankeyTripleRow[]>`
+			query<SankeyTripleRow[]>`
 				SELECT
 					COALESCE(at.actor_type::text, 'unknown') AS actor_type,
 					COALESCE(v.sector::text, 'unknown') AS sector,
@@ -1422,7 +1434,7 @@ export async function loadStatistics(
 				GROUP BY actor_type, sector, incident_type
 				ORDER BY count DESC
 			`,
-			sql<OrgTypeRow[]>`
+			query<OrgTypeRow[]>`
 				SELECT COALESCE(v.organization_type::text, 'unknown') AS org_type, COALESCE(c.subcategory, 'undetermined') AS incident_type, count(DISTINCT i.id)::int AS count
 				FROM incidents i
 				LEFT JOIN incident_victims v ON v.incident_id = i.id
@@ -1431,7 +1443,7 @@ export async function loadStatistics(
 				GROUP BY org_type, incident_type
 				ORDER BY count DESC, org_type ASC, incident_type ASC
 			`,
-			sql<DelayByTypeRow[]>`
+			query<DelayByTypeRow[]>`
 				SELECT
 					COALESCE(c.subcategory, 'undetermined') AS type,
 					(d.publicly_reported_at - d.primary_timeline_date)::int AS days
@@ -1443,7 +1455,7 @@ export async function loadStatistics(
 					AND d.publicly_reported_at - d.primary_timeline_date >= 0
 					${scope('i.id')}
 			`,
-			sql<OfficialResponseRow[]>`
+			query<OfficialResponseRow[]>`
 				SELECT
 					count(*) FILTER (WHERE has_official_statement IS TRUE)::int AS responded,
 					count(*) FILTER (WHERE has_official_statement IS FALSE)::int AS no_response,
@@ -1451,7 +1463,7 @@ export async function loadStatistics(
 				FROM incident_verifications
 				WHERE true ${scope('incident_verifications.incident_id')}
 			`,
-			sql<ResponseDelayRow[]>`
+			query<ResponseDelayRow[]>`
 				WITH official AS (
 					SELECT incident_id, min(published_at) AS responded_at
 					FROM incident_evidence_sources
@@ -1465,7 +1477,7 @@ export async function loadStatistics(
 					AND o.responded_at - COALESCE(d.publicly_reported_at, d.primary_timeline_date) >= 0
 					${scope('o.incident_id')}
 			`,
-			sql<KpiMonthlyRow[]>`
+			query<KpiMonthlyRow[]>`
 				WITH base AS (
 					SELECT
 						i.id AS incident_id,
@@ -1486,7 +1498,7 @@ export async function loadStatistics(
 				GROUP BY b.bucket
 				ORDER BY b.bucket ASC
 			`,
-			sql<KpiDeltaRow[]>`
+			query<KpiDeltaRow[]>`
 				WITH base AS (
 					SELECT i.id AS incident_id
 					FROM incidents i
@@ -1501,7 +1513,7 @@ export async function loadStatistics(
 				LEFT JOIN incident_victims v ON v.incident_id = b.incident_id
 				LEFT JOIN incident_attackers a ON a.incident_id = b.incident_id AND a.name IS NOT NULL AND a.name <> ''
 			`,
-			sql<ExposedMonthlyRow[]>`
+			query<ExposedMonthlyRow[]>`
 				WITH base AS (
 					SELECT
 						date_trunc('month', COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)) AS bucket,
@@ -1519,14 +1531,14 @@ export async function loadStatistics(
 				GROUP BY b.bucket
 				ORDER BY b.bucket ASC
 			`,
-			sql<ExposedDeltaRow[]>`
+			query<ExposedDeltaRow[]>`
 				SELECT COALESCE(sum(imp.exposed_record_count), 0)::float8 AS exposed
 				FROM incidents i
 				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 				LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
 				WHERE ${kpiDeltaWindow()} ${facetScope('i.id')}
 			`,
-			loadStatsFilterOptions(sql)
+			loadStatsFilterOptions(query)
 		]);
 
 		await translateRefs(
@@ -1590,6 +1602,6 @@ export async function loadStatistics(
 		console.error(cause);
 		error(500, 'Unable to load statistics from the database.');
 	} finally {
-		await sql.end({ timeout: 1 });
+		await connection.sql.end({ timeout: 1 });
 	}
 }

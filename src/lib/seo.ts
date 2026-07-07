@@ -6,9 +6,9 @@ export const DEFAULT_SOCIAL_IMAGE_ALT =
 	'RegistroCiberVE, registro publico de incidentes de ciberseguridad en Venezuela';
 export const DEFAULT_SOCIAL_IMAGE_WIDTH = 1200;
 export const DEFAULT_SOCIAL_IMAGE_HEIGHT = 630;
-export const DEFAULT_LOGO_IMAGE = '/brand/apple-touch-icon.png';
-export const DEFAULT_LOGO_IMAGE_WIDTH = 180;
-export const DEFAULT_LOGO_IMAGE_HEIGHT = 180;
+const DEFAULT_LOGO_IMAGE = '/brand/apple-touch-icon.png';
+const DEFAULT_LOGO_IMAGE_WIDTH = 180;
+const DEFAULT_LOGO_IMAGE_HEIGHT = 180;
 export const DEFAULT_ROBOTS =
 	'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 

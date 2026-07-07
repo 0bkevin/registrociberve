@@ -18,7 +18,7 @@ export type ShareCardInput = {
 };
 
 /** Resolve any CSS color (incl. oklch tokens) to #rrggbb via a 1×1 canvas. */
-export function cssToHex(raw: string): string {
+function cssToHex(raw: string): string {
 	const ctx = document.createElement('canvas').getContext('2d');
 	if (!ctx) return '#000000';
 	ctx.fillStyle = '#000';

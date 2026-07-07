@@ -10,14 +10,14 @@ const DEFAULT_SQL_OPTIONS: SqlOptions = {
 	prepare: true
 };
 
-export class MissingDatabaseConnectionError extends Error {
+class MissingDatabaseConnectionError extends Error {
 	constructor() {
 		super('DATABASE_URL or HYPERDRIVE binding is not configured.');
 		this.name = 'MissingDatabaseConnectionError';
 	}
 }
 
-export function databaseConnectionString(platform?: App.Platform | null) {
+function databaseConnectionString(platform?: App.Platform | null) {
 	return (
 		platform?.env?.HYPERDRIVE?.connectionString?.trim() ||
 		platform?.env?.DATABASE_URL?.trim() ||

@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 
-import { createSql } from '$lib/server/db/runtime';
+import { createDb, dbSql as sql } from '$lib/server/db';
 import { arrayRefs, fieldRef, translateRefs } from '$lib/server/translation';
 
 import type { PageServerLoad } from './$types';
@@ -143,10 +143,10 @@ type IncidentRecord = {
 const stringArray = (value: unknown) => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []);
 
 export const load: PageServerLoad = async ({ locals, params, platform }) => {
-	const sql = createSql(platform);
+	const connection = createDb(platform);
 
 	try {
-		const [record] = await sql<IncidentRecord[]>`
+		const [record] = await connection.db.execute<IncidentRecord>(sql`
 			SELECT
 				jsonb_build_object(
 					'id', i.id::text,
@@ -443,7 +443,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			WHERE i.id::text = ${params.id}
 			ORDER BY i.updated_at DESC
 			LIMIT 1
-		`;
+		`);
 
 		if (!record) {
 			error(404, 'Incident not found.');
@@ -613,6 +613,6 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 		console.error(cause);
 		error(500, 'Unable to load incident from the database.');
 	} finally {
-		await sql.end({ timeout: 1 });
+		await connection.sql.end({ timeout: 1 });
 	}
 };

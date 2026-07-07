@@ -78,7 +78,7 @@ export type RecordShareImageInput = {
 // stay scannable, so it stays constant across light and dark themes.
 const QR_LIGHT = 'oklch(0.99 0.004 20)';
 
-export function cssToHex(raw: string): string {
+function cssToHex(raw: string): string {
 	const ctx = document.createElement('canvas').getContext('2d');
 	if (!ctx) return '#000000';
 	ctx.fillStyle = '#000000';

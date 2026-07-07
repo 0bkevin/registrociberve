@@ -1,5 +1,6 @@
 import { localizedPath, type SeoLang } from '$lib/seo';
-import { createSql, hasDatabaseConnection } from '$lib/server/db/runtime';
+import { createDb, dbSql as sql } from '$lib/server/db';
+import { hasDatabaseConnection } from '$lib/server/db/runtime';
 import type { RequestHandler } from './$types';
 
 type SitemapEntry = {
@@ -42,25 +43,25 @@ function renderAlternateLinks(origin: string, path: string) {
 async function loadDynamicEntries(platform?: App.Platform | null): Promise<SitemapEntry[]> {
 	if (!hasDatabaseConnection(platform)) return [];
 
-	const sql = createSql(platform);
+	const connection = createDb(platform);
 
 	try {
 		const [incidents, victims, attackers] = await Promise.all([
-			sql<{ id: string; updated_at: string | null }[]>`
+			connection.db.execute<{ id: string; updated_at: string | null }>(sql`
 				SELECT id::text, updated_at::text
 				FROM incidents
 				ORDER BY updated_at DESC NULLS LAST
-			`,
-			sql<{ id: string; updated_at: string | null }[]>`
+			`),
+			connection.db.execute<{ id: string; updated_at: string | null }>(sql`
 				SELECT id::text, updated_at::text
 				FROM victims
 				ORDER BY updated_at DESC NULLS LAST
-			`,
-			sql<{ id: string; updated_at: string | null }[]>`
+			`),
+			connection.db.execute<{ id: string; updated_at: string | null }>(sql`
 				SELECT id::text, updated_at::text
 				FROM attackers
 				ORDER BY updated_at DESC NULLS LAST
-			`
+			`)
 		]);
 
 		return [
@@ -87,7 +88,7 @@ async function loadDynamicEntries(platform?: App.Platform | null): Promise<Sitem
 		console.error('Unable to build dynamic sitemap entries.', cause);
 		return [];
 	} finally {
-		await sql.end({ timeout: 1 });
+		await connection.sql.end({ timeout: 1 });
 	}
 }
 

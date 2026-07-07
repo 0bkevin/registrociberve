@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 
-import { createSql } from '$lib/server/db/runtime';
+import { createDb, dbSql as sql } from '$lib/server/db';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
 import type { PageServerLoad } from './$types';
@@ -51,10 +51,10 @@ type AttackerRecord = {
 const stringArray = (value: unknown) => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []);
 
 export const load: PageServerLoad = async ({ locals, params, platform }) => {
-	const sql = createSql(platform);
+	const connection = createDb(platform);
 
 	try {
-		const [record] = await sql<AttackerRecord[]>`
+		const [record] = await connection.db.execute<AttackerRecord>(sql`
 			SELECT
 				jsonb_build_object(
 					'id', a.id::text,
@@ -134,7 +134,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			WHERE a.id = ${params.id}
 			GROUP BY a.id, incidents.items, share.stats
 			LIMIT 1
-		`;
+		`);
 
 		if (!record) {
 			error(404, 'Attacker not found.');
@@ -188,6 +188,6 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 		console.error(cause);
 		error(500, 'Unable to load attacker from the database.');
 	} finally {
-		await sql.end({ timeout: 1 });
+		await connection.sql.end({ timeout: 1 });
 	}
 };

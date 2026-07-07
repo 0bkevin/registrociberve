@@ -32,7 +32,7 @@ const optionalDate = z.preprocess(
 		.optional()
 );
 
-export const recordReportTypes = ['incident', 'attacker', 'objective'] as const;
+const recordReportTypes = ['incident', 'attacker', 'objective'] as const;
 
 export const correctionReportSchema = z.object({
 	recordType: z.enum(recordReportTypes),
@@ -45,7 +45,7 @@ export const correctionReportSchema = z.object({
 	contactEmail: optionalEmail
 });
 
-export const incidentSubmissionLinkSchema = z.object({
+const incidentSubmissionLinkSchema = z.object({
 	url: z.string().trim().url('Enter a valid URL.').max(2048, 'URL is too long.'),
 	description: optionalText(500)
 });

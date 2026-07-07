@@ -13,8 +13,6 @@ type Dict = {
 		targets: string;
 		about: string;
 		menu: string;
-		toggleTheme: string;
-		toggleLang: string;
 		langName: string;
 		otherLangName: string;
 		searchPlaceholder: string;
@@ -306,8 +304,6 @@ const es: Dict = {
 		targets: 'Objetivos',
 		about: 'Acerca de',
 		menu: 'Menú',
-		toggleTheme: 'Cambiar tema',
-		toggleLang: 'Cambiar idioma',
 		langName: 'ES',
 		otherLangName: 'English',
 		searchPlaceholder: 'Buscar...',
@@ -687,8 +683,6 @@ const en: Dict = {
 		targets: 'Targets',
 		about: 'About',
 		menu: 'Menu',
-		toggleTheme: 'Toggle theme',
-		toggleLang: 'Switch language',
 		langName: 'EN',
 		otherLangName: 'Español',
 		searchPlaceholder: 'Search incidents...',
@@ -1690,11 +1684,6 @@ const MONTH_FORMATTERS: Record<Lang, Intl.DateTimeFormat> = {
 	en: new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' })
 };
 
-const RELATIVE_FORMATTERS: Record<Lang, Intl.RelativeTimeFormat> = {
-	es: new Intl.RelativeTimeFormat('es', { numeric: 'auto' }),
-	en: new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
-};
-
 /** Format a 'YYYY-MM-DD' date string without timezone drift. Returns null for empty input. */
 export function formatDate(value: string | null | undefined, lang: Lang): string | null {
 	if (!value) return null;
@@ -1706,24 +1695,4 @@ export function formatDate(value: string | null | undefined, lang: Lang): string
 /** Short month + year label for the timeline, e.g. "Oct 2025". */
 export function monthLabel(year: number, month: number, lang: Lang): string {
 	return MONTH_FORMATTERS[lang].format(new Date(year, month - 1, 1));
-}
-
-/**
- * Human relative time ("2 days ago" / "hace 2 días") for the live-edge marker.
- * Computed against the local calendar day, so it never drifts by timezone.
- */
-export function relativeTime(value: string | null | undefined, lang: Lang): string | null {
-	if (!value) return null;
-	const [y, m, d] = value.slice(0, 10).split('-').map(Number);
-	if (!y || !m || !d) return null;
-	const then = new Date(y, m - 1, d).getTime();
-	const now = new Date();
-	const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-	const days = Math.round((then - today) / 86_400_000);
-	const abs = Math.abs(days);
-	if (abs < 1) return RELATIVE_FORMATTERS[lang].format(0, 'day');
-	if (abs < 31) return RELATIVE_FORMATTERS[lang].format(days, 'day');
-	const months = Math.round(days / 30);
-	if (Math.abs(months) < 12) return RELATIVE_FORMATTERS[lang].format(months, 'month');
-	return RELATIVE_FORMATTERS[lang].format(Math.round(days / 365), 'year');
 }

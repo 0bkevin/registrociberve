@@ -4,7 +4,7 @@ import { env } from '$env/dynamic/private';
 import { GT } from 'generaltranslation';
 import { nanoid } from 'nanoid';
 
-import { createSql as createRuntimeSql } from '$lib/server/db/runtime';
+import { createDb, dbSql as sql, schema } from '$lib/server/db';
 import type { Lang } from '$lib/ui';
 
 type TranslationMetadata = {
@@ -49,6 +49,8 @@ type StoredTranslationRow = {
 	source_hash: string;
 	translated_text: string;
 };
+
+type DbConnection = ReturnType<typeof createDb>;
 
 const DEFAULT_SOURCE_LOCALE = 'es';
 const DEFAULT_TARGET_LOCALES = 'en';
@@ -153,9 +155,9 @@ const translatedText = (result: unknown) => {
 	return result.translation;
 };
 
-const createSql = (platform?: App.Platform | null) => {
+const createConnection = (platform?: App.Platform | null): DbConnection | null => {
 	try {
-		return createRuntimeSql(platform);
+		return createDb(platform);
 	} catch {
 		return null;
 	}
@@ -253,8 +255,8 @@ async function applyStoredTranslations(
 	items: PreparedTranslation[],
 	platform?: App.Platform | null
 ) {
-	const sql = createSql(platform);
-	if (!sql || items.length === 0) return items;
+	const connection = createConnection(platform);
+	if (!connection || items.length === 0) return items;
 
 	try {
 		const requested = JSON.stringify(
@@ -265,7 +267,7 @@ async function applyStoredTranslations(
 				source_hash: item.sourceHash
 			}))
 		);
-		const rows = await sql<StoredTranslationRow[]>`
+		const rows = await connection.db.execute<StoredTranslationRow>(sql`
 			WITH requested AS (
 				SELECT *
 				FROM jsonb_to_recordset(${requested}::jsonb) AS r(
@@ -289,7 +291,7 @@ async function applyStoredTranslations(
 				AND rt.source_hash = r.source_hash
 			WHERE rt.source_locale = ${sourceLocale()}
 				AND rt.target_locale = ${targetLocale}
-		`;
+		`);
 		const stored = new Map(rows.map((row) => [recordKey({
 			recordType: row.record_type,
 			recordId: row.record_id,
@@ -317,7 +319,7 @@ async function applyStoredTranslations(
 		}
 		return items;
 	} finally {
-		await sql.end({ timeout: 1 });
+		await connection.sql.end({ timeout: 1 });
 	}
 }
 
@@ -346,42 +348,51 @@ async function upsertStoredTranslations(
 	translated: string[],
 	platform?: App.Platform | null
 ) {
-	const sql = createSql(platform);
-	if (!sql || items.length === 0) return;
+	const connection = createConnection(platform);
+	if (!connection || items.length === 0) return;
 
 	const now = new Date();
 	const rows = items.map((item, index) => ({
 		id: nanoid(21),
-		record_type: item.recordType,
-		record_id: item.recordId,
-		field_name: item.fieldName,
-		source_locale: sourceLocale(),
-		target_locale: targetLocale,
-		source_hash: item.sourceHash,
-		source_text: item.source,
-		translated_text: translated[index],
+		recordType: item.recordType,
+		recordId: item.recordId,
+		fieldName: item.fieldName,
+		sourceLocale: sourceLocale(),
+		targetLocale,
+		sourceHash: item.sourceHash,
+		sourceText: item.source,
+		translatedText: translated[index],
 		provider: 'generaltranslation',
-		created_at: now,
-		updated_at: now
+		createdAt: now,
+		updatedAt: now
 	}));
 
 	try {
-		await sql`
-			INSERT INTO record_translations ${sql(rows)}
-			ON CONFLICT (record_type, record_id, field_name, source_locale, target_locale)
-			DO UPDATE SET
-				source_hash = EXCLUDED.source_hash,
-				source_text = EXCLUDED.source_text,
-				translated_text = EXCLUDED.translated_text,
-				provider = EXCLUDED.provider,
-				updated_at = now()
-			WHERE record_translations.source_hash IS DISTINCT FROM EXCLUDED.source_hash
-				OR record_translations.translated_text IS DISTINCT FROM EXCLUDED.translated_text
-		`;
+		await connection.db
+			.insert(schema.recordTranslations)
+			.values(rows)
+			.onConflictDoUpdate({
+				target: [
+					schema.recordTranslations.recordType,
+					schema.recordTranslations.recordId,
+					schema.recordTranslations.fieldName,
+					schema.recordTranslations.sourceLocale,
+					schema.recordTranslations.targetLocale
+				],
+				set: {
+					sourceHash: sql.raw('excluded.source_hash'),
+					sourceText: sql.raw('excluded.source_text'),
+					translatedText: sql.raw('excluded.translated_text'),
+					provider: sql.raw('excluded.provider'),
+					updatedAt: sql`now()`
+				},
+				setWhere: sql`${schema.recordTranslations.sourceHash} IS DISTINCT FROM ${sql.raw('excluded.source_hash')}
+					OR ${schema.recordTranslations.translatedText} IS DISTINCT FROM ${sql.raw('excluded.translated_text')}`
+			});
 	} catch (cause) {
 		console.warn('Unable to store runtime translations.', cause);
 	} finally {
-		await sql.end({ timeout: 1 });
+		await connection.sql.end({ timeout: 1 });
 	}
 }
 

@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { sql as dbSql } from 'drizzle-orm';
+import { drizzle } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
 
 type JournalEntry = {
@@ -25,6 +27,11 @@ type ObjectCheckGroup = {
 	label: string;
 	objects: ExpectedObject[];
 };
+
+type QueryTag = <TRows extends Record<string, unknown>[]>(
+	strings: TemplateStringsArray,
+	...params: unknown[]
+) => Promise<TRows>;
 
 const legacyInitialSchema: ExpectedObject[] = [
 	{ kind: 'relation', name: 'attackers' },
@@ -270,10 +277,16 @@ if (!process.env.DATABASE_URL) {
 	throw new Error('DATABASE_URL is required.');
 }
 
-const sql = postgres(process.env.DATABASE_URL, {
+const client = postgres(process.env.DATABASE_URL, {
 	max: 1,
 	onnotice: () => undefined
 });
+const db = drizzle(client);
+const query: QueryTag = <TRows extends Record<string, unknown>[]>(
+	strings: TemplateStringsArray,
+	...params: unknown[]
+) => db.execute<TRows[number]>(dbSql(strings, ...params)) as unknown as Promise<TRows>;
+const execute = (strings: TemplateStringsArray, ...params: unknown[]) => db.execute(dbSql(strings, ...params));
 
 const root = process.cwd();
 const journalPath = path.join(root, 'drizzle', 'meta', '_journal.json');
@@ -290,15 +303,15 @@ async function migrationHash(tag: string) {
 }
 
 async function migrationTableExists() {
-	const rows = await sql<{ exists: boolean }[]>`
+	const rows = await query<{ exists: boolean }[]>`
 		select to_regclass('drizzle.__drizzle_migrations') is not null as "exists"
 	`;
 	return rows[0]?.exists ?? false;
 }
 
 async function ensureMigrationTable() {
-	await sql`create schema if not exists "drizzle"`;
-	await sql`
+	await execute`create schema if not exists "drizzle"`;
+	await execute`
 		create table if not exists "drizzle"."__drizzle_migrations" (
 			id serial primary key,
 			hash text not null,
@@ -312,7 +325,7 @@ async function existingMigrations() {
 		return [];
 	}
 
-	return sql<{ id: number; hash: string; createdAt: string | null }[]>`
+	return query<{ id: number; hash: string; createdAt: string | null }[]>`
 		select id, hash, created_at::text as "createdAt"
 		from "drizzle"."__drizzle_migrations"
 		order by created_at asc nulls first, id asc
@@ -321,28 +334,28 @@ async function existingMigrations() {
 
 async function objectExists(object: ExpectedObject) {
 	if (object.kind === 'relation') {
-		const rows = await sql<{ exists: boolean }[]>`
+		const rows = await query<{ exists: boolean }[]>`
 			select to_regclass(${`public.${object.name}`}) is not null as "exists"
 		`;
 		return rows[0]?.exists ?? false;
 	}
 
 	if (object.kind === 'type') {
-		const rows = await sql<{ exists: boolean }[]>`
+		const rows = await query<{ exists: boolean }[]>`
 			select to_regtype(${`public.${object.name}`}) is not null as "exists"
 		`;
 		return rows[0]?.exists ?? false;
 	}
 
 	if (object.kind === 'absentType') {
-		const rows = await sql<{ exists: boolean }[]>`
+		const rows = await query<{ exists: boolean }[]>`
 			select to_regtype(${`public.${object.name}`}) is not null as "exists"
 		`;
 		return !(rows[0]?.exists ?? false);
 	}
 
 	if (object.kind === 'column') {
-		const rows = await sql<{ exists: boolean }[]>`
+		const rows = await query<{ exists: boolean }[]>`
 			select exists (
 				select 1
 				from information_schema.columns
@@ -355,7 +368,7 @@ async function objectExists(object: ExpectedObject) {
 	}
 
 	if (object.kind === 'absentColumn') {
-		const rows = await sql<{ exists: boolean }[]>`
+		const rows = await query<{ exists: boolean }[]>`
 			select exists (
 				select 1
 				from information_schema.columns
@@ -367,7 +380,7 @@ async function objectExists(object: ExpectedObject) {
 		return !(rows[0]?.exists ?? false);
 	}
 
-	const rows = await sql<{ exists: boolean }[]>`
+	const rows = await query<{ exists: boolean }[]>`
 		select exists (
 			select 1
 			from pg_constraint constraint_item
@@ -479,7 +492,7 @@ try {
 		if (dryRun) {
 			inserted.push(`${entry.tag} would be recorded (${check.label})`);
 		} else {
-			await sql`
+			await execute`
 				insert into "drizzle"."__drizzle_migrations" (hash, created_at)
 				values (${hash}, ${entry.when})
 			`;
@@ -501,5 +514,5 @@ try {
 		console.log('No migration history rows needed repair.');
 	}
 } finally {
-	await sql.end();
+	await client.end();
 }
