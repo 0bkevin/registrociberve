@@ -73,8 +73,7 @@ export async function searchAll(
 				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 				LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
 				WHERE
-					i.title ILIKE ${pat}
-					OR i.description ILIKE ${pat}
+					(COALESCE(i.title, '') || ' ' || COALESCE(i.description, '')) ILIKE ${pat}
 					OR concat_ws(' ', c.category, c.subcategory) ILIKE ${pat}
 					OR EXISTS (
 						SELECT 1 FROM incident_primary_vectors vec
@@ -84,13 +83,33 @@ export async function searchAll(
 					OR EXISTS (
 						SELECT 1 FROM incident_victims iv
 						WHERE iv.incident_id = i.id
-						AND concat_ws(' ', iv.name, iv.sector, iv.industry, iv.organization_type, iv.victim_kind, iv.criticality) ILIKE ${pat}
+						AND (
+							(COALESCE(iv.name, '') || ' ' || COALESCE(iv.industry, '')) ILIKE ${pat}
+							OR (
+								COALESCE(iv.sector::text, '') || ' ' ||
+								COALESCE(iv.organization_type::text, '') || ' ' ||
+								COALESCE(iv.victim_kind::text, '') || ' ' ||
+								COALESCE(iv.criticality::text, '')
+							) ILIKE ${pat}
+						)
 					)
 					OR EXISTS (
 						SELECT 1 FROM incident_attackers ia
 						LEFT JOIN attackers at ON at.id = ia.attacker_id
 						WHERE ia.incident_id = i.id
-							AND concat_ws(' ', ia.name, ia.incident_role, ia.attribution_basis, ia.observed_summary, at.actor_type, at.actor_form, at.motivation) ILIKE ${pat}
+							AND (
+								(
+									COALESCE(ia.name, '') || ' ' ||
+									COALESCE(ia.observed_summary, '')
+								) ILIKE ${pat}
+								OR (
+									COALESCE(ia.incident_role::text, '') || ' ' ||
+									COALESCE(ia.attribution_basis::text, '') || ' ' ||
+									COALESCE(at.actor_type::text, '') || ' ' ||
+									COALESCE(at.actor_form::text, '') || ' ' ||
+									COALESCE(at.motivation::text, '')
+								) ILIKE ${pat}
+							)
 					)
 				ORDER BY COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) DESC NULLS LAST, i.title ASC
 				LIMIT ${GROUP_LIMIT}
@@ -103,7 +122,16 @@ export async function searchAll(
 					count(ia.incident_id)::int AS incident_count
 				FROM attackers a
 				LEFT JOIN incident_attackers ia ON ia.attacker_id = a.id
-				WHERE concat_ws(' ', a.name, a.aliases::text, a.actor_type, a.actor_form, a.motivation, a.profile_summary) ILIKE ${pat}
+				WHERE (
+					COALESCE(a.name, '') || ' ' ||
+					COALESCE(a.profile_summary, '')
+				) ILIKE ${pat}
+					OR (
+					COALESCE(a.aliases::text, '') || ' ' ||
+					COALESCE(a.actor_type::text, '') || ' ' ||
+					COALESCE(a.actor_form::text, '') || ' ' ||
+					COALESCE(a.motivation::text, '')
+				) ILIKE ${pat}
 				GROUP BY a.id
 				ORDER BY count(ia.incident_id) DESC, a.name ASC
 				LIMIT ${GROUP_LIMIT}
@@ -116,7 +144,17 @@ export async function searchAll(
 					count(iv.incident_id)::int AS incident_count
 				FROM victims v
 				LEFT JOIN incident_victims iv ON iv.victim_id = v.id
-				WHERE concat_ws(' ', v.name, v.domain, v.entity_sector, v.industry, v.organization_type, v.victim_kind, v.criticality) ILIKE ${pat}
+				WHERE (
+					COALESCE(v.name, '') || ' ' ||
+					COALESCE(v.domain, '') || ' ' ||
+					COALESCE(v.industry, '')
+				) ILIKE ${pat}
+					OR (
+					COALESCE(v.entity_sector::text, '') || ' ' ||
+					COALESCE(v.organization_type::text, '') || ' ' ||
+					COALESCE(v.victim_kind::text, '') || ' ' ||
+					COALESCE(v.criticality::text, '')
+				) ILIKE ${pat}
 				GROUP BY v.id
 				ORDER BY count(iv.incident_id) DESC, v.name ASC
 				LIMIT ${GROUP_LIMIT}

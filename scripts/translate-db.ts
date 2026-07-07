@@ -64,6 +64,9 @@ const hashSource = (value: string) => createHash('sha256').update(value).digest(
 
 const currentFieldKey = (item: Pick<TranslationSource, 'record_type' | 'record_id' | 'field_name'>) =>
 	`${item.record_type}\u0000${item.record_id}\u0000${item.field_name}`;
+const currentFieldHashKey = (
+	item: Pick<TranslationSource, 'record_type' | 'record_id' | 'field_name' | 'source_text'>
+) => `${currentFieldKey(item)}\u0000${hashSource(item.source_text)}`;
 
 const isTranslatableText = (value: string) => {
 	const trimmed = value.trim();
@@ -126,7 +129,7 @@ async function loadSources(query: QueryTag) {
 		query<TranslationSource[]>`
 			SELECT 'incident_victim' AS record_type, (incident_id::text || ':' || victim_id::text) AS record_id, 'industry' AS field_name, industry AS source_text, 'Affected organization industry' AS context
 			FROM incident_victims
-			WHERE industry IS NOT NULL AND industry <> ''
+			WHERE victim_id IS NOT NULL AND industry IS NOT NULL AND industry <> ''
 		`,
 		query<TranslationSource[]>`
 			SELECT 'attacker' AS record_type, id::text AS record_id, 'profile_summary' AS field_name, profile_summary AS source_text, 'Threat actor profile summary' AS context
@@ -141,7 +144,7 @@ async function loadSources(query: QueryTag) {
 		query<TranslationSource[]>`
 			SELECT 'incident_attacker' AS record_type, (incident_id::text || ':' || attacker_id::text) AS record_id, 'observed_summary' AS field_name, observed_summary AS source_text, 'Threat actor incident summary' AS context
 			FROM incident_attackers
-			WHERE observed_summary IS NOT NULL AND observed_summary <> ''
+			WHERE attacker_id IS NOT NULL AND observed_summary IS NOT NULL AND observed_summary <> ''
 		`,
 		query<TranslationSource[]>`
 			SELECT 'incident_chronology_event' AS record_type, id::text AS record_id, 'description' AS field_name, description AS source_text, 'Incident timeline event description' AS context
@@ -229,7 +232,7 @@ async function loadExisting(query: QueryTag, targetLocale: string) {
 		WHERE source_locale = ${sourceLocale}
 			AND target_locale = ${targetLocale}
 	`;
-	return new Map(rows.map((row) => [currentFieldKey(row), row.source_hash]));
+	return new Set(rows.map((row) => `${currentFieldKey(row)}\u0000${row.source_hash}`));
 }
 
 async function upsertTranslations(
@@ -258,22 +261,23 @@ async function upsertTranslations(
 		.insert(schema.recordTranslations)
 		.values(rows)
 		.onConflictDoUpdate({
-			target: [
-				schema.recordTranslations.recordType,
-				schema.recordTranslations.recordId,
-				schema.recordTranslations.fieldName,
-				schema.recordTranslations.sourceLocale,
-				schema.recordTranslations.targetLocale
-			],
-			set: {
-				sourceHash: sql.raw('excluded.source_hash'),
-				sourceText: sql.raw('excluded.source_text'),
-				translatedText: sql.raw('excluded.translated_text'),
-				provider: sql.raw('excluded.provider'),
-				updatedAt: sql`now()`
-			},
-			setWhere: sql`${schema.recordTranslations.sourceHash} IS DISTINCT FROM ${sql.raw('excluded.source_hash')}
-				OR ${schema.recordTranslations.translatedText} IS DISTINCT FROM ${sql.raw('excluded.translated_text')}`
+				target: [
+					schema.recordTranslations.recordType,
+					schema.recordTranslations.recordId,
+					schema.recordTranslations.fieldName,
+					schema.recordTranslations.sourceLocale,
+					schema.recordTranslations.targetLocale,
+					schema.recordTranslations.sourceHash
+				],
+				set: {
+					sourceText: sql.raw('excluded.source_text'),
+					translatedText: sql.raw('excluded.translated_text'),
+					provider: sql.raw('excluded.provider'),
+					updatedAt: sql`now()`
+				},
+				setWhere: sql`${schema.recordTranslations.sourceText} IS DISTINCT FROM ${sql.raw('excluded.source_text')}
+				OR ${schema.recordTranslations.translatedText} IS DISTINCT FROM ${sql.raw('excluded.translated_text')}
+				OR ${schema.recordTranslations.provider} IS DISTINCT FROM ${sql.raw('excluded.provider')}`
 		});
 }
 
@@ -379,7 +383,7 @@ async function main() {
 			const existing = await loadExisting(query, targetLocale);
 			const missing = force
 				? sources
-				: sources.filter((source) => existing.get(currentFieldKey(source)) !== hashSource(source.source_text));
+				: sources.filter((source) => !existing.has(currentFieldHashKey(source)));
 			const uniqueMissing = new Set(missing.map((source) => `${source.context}\u0000${source.source_text}`));
 
 			console.log(

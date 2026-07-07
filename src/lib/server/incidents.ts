@@ -28,6 +28,10 @@ export type IncidentRow = {
 /** A facet value can arrive as a single value or a comma-joined / array multi-select. */
 type FacetParam = string | string[] | null | undefined;
 
+type IncidentPageSqlRow = IncidentRow & {
+	total_count: number;
+};
+
 export type IncidentListFilters = {
 	search?: string | null;
 	type?: FacetParam;
@@ -58,10 +62,14 @@ export const INCIDENT_PAGE_SIZE = 15;
 /** Chunk size used while progressively loading the "show all" (infinite-scroll) mode. */
 export const INCIDENT_ALL_CHUNK = 48;
 const MAX_PAGE_SIZE = 100;
+const MAX_PAGE = 10_000;
 
-const normalizePage = (value: number | null | undefined) => Math.max(1, Math.floor(value ?? 1));
+const finiteNumber = (value: number | null | undefined, fallback: number) =>
+	Number.isFinite(value) ? (value as number) : fallback;
+const normalizePage = (value: number | null | undefined) =>
+	Math.min(MAX_PAGE, Math.max(1, Math.floor(finiteNumber(value, 1))));
 const normalizePageSize = (value: number | null | undefined) =>
-	Math.min(MAX_PAGE_SIZE, Math.max(1, Math.floor(value ?? INCIDENT_PAGE_SIZE)));
+	Math.min(MAX_PAGE_SIZE, Math.max(1, Math.floor(finiteNumber(value, INCIDENT_PAGE_SIZE))));
 
 const normalizeText = (value: string | null | undefined) => value?.trim() ?? '';
 const normalizeSort = (value: string | null | undefined) => {
@@ -98,6 +106,28 @@ const orderByFor = (sort: string): DbSql => {
 	return sql`timeline_sort DESC NULLS LAST, title_sort ASC NULLS LAST, id ASC`;
 };
 
+const sortColumnsFor = (sort: string): DbSql => {
+	if (sort === 'victim_asc') {
+		return sql`,
+			(
+				SELECT min(v_sort.name)
+				FROM incident_victims v_sort
+				WHERE v_sort.incident_id = i.id
+			) AS victim_sort`;
+	}
+
+	if (sort === 'evidence_desc') {
+		return sql`,
+			(
+				SELECT count(*)
+				FROM incident_evidence_sources es_sort
+				WHERE es_sort.incident_id = i.id
+			) AS evidence_sort`;
+	}
+
+	return sql``;
+};
+
 /**
  * The shared filter predicate, reused verbatim by both the count and the page
  * queries so the two can never drift. Every facet is expressed against `i.id`
@@ -125,7 +155,7 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 	return sql`
 			(
 				${search} = ''
-				OR concat_ws(' ', i.title, i.description) ILIKE ${`%${search}%`}
+				OR (COALESCE(i.title, '') || ' ' || COALESCE(i.description, '')) ILIKE ${`%${search}%`}
 				OR EXISTS (
 					SELECT 1
 					FROM incident_primary_classifications c_search
@@ -145,15 +175,15 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 					FROM incident_victims v_search
 					WHERE
 						v_search.incident_id = i.id
-						AND concat_ws(
-							' ',
-							v_search.name,
-							v_search.sector,
-							v_search.industry,
-							v_search.organization_type,
-							v_search.victim_kind,
-							v_search.criticality
-						) ILIKE ${`%${search}%`}
+						AND (
+							(COALESCE(v_search.name, '') || ' ' || COALESCE(v_search.industry, '')) ILIKE ${`%${search}%`}
+							OR (
+								COALESCE(v_search.sector::text, '') || ' ' ||
+								COALESCE(v_search.organization_type::text, '') || ' ' ||
+								COALESCE(v_search.victim_kind::text, '') || ' ' ||
+								COALESCE(v_search.criticality::text, '')
+							) ILIKE ${`%${search}%`}
+						)
 				)
 				OR EXISTS (
 					SELECT 1
@@ -161,16 +191,19 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 					LEFT JOIN attackers at_search ON at_search.id = a_search.attacker_id
 					WHERE
 						a_search.incident_id = i.id
-						AND concat_ws(
-							' ',
-							a_search.name,
-							a_search.incident_role,
-							a_search.attribution_basis,
-							a_search.observed_summary,
-							at_search.actor_type,
-							at_search.actor_form,
-							at_search.motivation
-						) ILIKE ${`%${search}%`}
+						AND (
+							(
+								COALESCE(a_search.name, '') || ' ' ||
+								COALESCE(a_search.observed_summary, '')
+							) ILIKE ${`%${search}%`}
+							OR (
+								COALESCE(a_search.incident_role::text, '') || ' ' ||
+								COALESCE(a_search.attribution_basis::text, '') || ' ' ||
+								COALESCE(at_search.actor_type::text, '') || ' ' ||
+								COALESCE(at_search.actor_form::text, '') || ' ' ||
+								COALESCE(at_search.motivation::text, '')
+							) ILIKE ${`%${search}%`}
+						)
 				)
 			)
 			${
@@ -306,34 +339,24 @@ export async function loadIncidentPage(
 	const pageSize = normalizePageSize(filters.pageSize);
 	const offset = (page - 1) * pageSize;
 	const orderBy = orderByFor(sort);
+	const sortColumns = sortColumnsFor(sort);
 	const where = incidentWhere(filters);
 
 	try {
-		const [totalRow] = await connection.db.execute<{ total: number }>(sql`
-			SELECT count(DISTINCT i.id)::int AS total
-			FROM incidents i
-			WHERE ${where}
-		`);
-
-		const incidents = await connection.db.execute<IncidentRow>(sql`
-			WITH filtered_incidents AS (
+		const rows = await connection.db.execute<IncidentPageSqlRow>(sql`
+			WITH filtered_incidents AS MATERIALIZED (
 				SELECT
 					i.id,
 					i.title AS title_sort,
-					(
-						SELECT min(v_sort.name)
-						FROM incident_victims v_sort
-						WHERE v_sort.incident_id = i.id
-					) AS victim_sort,
-					COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) AS timeline_sort,
-					(
-						SELECT count(*)
-						FROM incident_evidence_sources es_sort
-						WHERE es_sort.incident_id = i.id
-					) AS evidence_sort
+					COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) AS timeline_sort
+					${sortColumns}
 				FROM incidents i
 				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 				WHERE ${where}
+			),
+			total AS (
+				SELECT count(*)::int AS total_count
+				FROM filtered_incidents
 			),
 			paged_incidents AS (
 				SELECT row_number() OVER () AS row_order, ordered.*
@@ -346,6 +369,7 @@ export async function loadIncidentPage(
 				) ordered
 			)
 			SELECT
+				total.total_count,
 				i.id::text AS id,
 				i.title,
 				i.description AS short_description,
@@ -366,8 +390,9 @@ export async function loadIncidentPage(
 				imp.impact_description AS impact_summary,
 				COALESCE(evidence.evidence_count, 0)::int AS evidence_count,
 				evidence.primary_evidence_url
-			FROM paged_incidents page
-			JOIN incidents i ON i.id = page.id
+			FROM total
+			LEFT JOIN paged_incidents page ON true
+			LEFT JOIN incidents i ON i.id = page.id
 			LEFT JOIN LATERAL (
 				SELECT
 					v_item.name,
@@ -407,10 +432,13 @@ export async function loadIncidentPage(
 				FROM incident_evidence_sources es
 				WHERE es.incident_id = i.id
 			) evidence ON true
-			ORDER BY page.row_order
+			ORDER BY page.row_order NULLS LAST
 		`);
 
-		const total = totalRow?.total ?? 0;
+		const total = rows[0]?.total_count ?? 0;
+		const incidents = rows
+			.filter((row) => row.id)
+			.map(({ total_count: _totalCount, ...incident }) => incident);
 
 		await translateRefs(
 			lang,

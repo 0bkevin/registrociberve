@@ -172,6 +172,15 @@ const migrationChecks: Record<string, ObjectCheckGroup[]> = {
 	],
 	'0002_record_translations': [
 		{
+			label: 'record translation objects after source-hash versioning',
+			objects: [
+				{ kind: 'relation', name: 'record_translations' },
+				{ kind: 'constraint', table: 'record_translations', name: 'record_translations_source_key' },
+				{ kind: 'relation', name: 'record_translations_lookup_idx' },
+				{ kind: 'relation', name: 'record_translations_source_hash_idx' }
+			]
+		},
+		{
 			label: 'record translation migration objects',
 			objects: [
 				{ kind: 'relation', name: 'record_translations' },
@@ -187,6 +196,45 @@ const migrationChecks: Record<string, ObjectCheckGroup[]> = {
 			objects: [
 				{ kind: 'column', table: 'victims', name: 'logo_path' },
 				{ kind: 'column', table: 'attackers', name: 'logo_path' }
+			]
+		}
+	],
+	'0004_legacy_baseline_compatibility': [
+		{
+			label: 'legacy baseline compatibility objects',
+			objects: [
+				{ kind: 'relation', name: 'incident_date_summaries' },
+				{ kind: 'relation', name: 'incident_chronology_events' },
+				{ kind: 'relation', name: 'incident_date_summaries_primary_date_idx' },
+				{ kind: 'column', table: 'incident_date_summaries', name: 'publicly_reported_at' },
+				{ kind: 'column', table: 'incident_date_summaries', name: 'attacker_claimed_at' },
+				{ kind: 'column', table: 'incident_date_summaries', name: 'primary_timeline_date' },
+				{ kind: 'column', table: 'incident_chronology_events', name: 'sequence' },
+				{ kind: 'column', table: 'incident_chronology_events', name: 'occurred_at' },
+				{ kind: 'column', table: 'incident_evidence_sources', name: 'display_order' },
+				{ kind: 'column', table: 'incident_evidence_sources', name: 'publisher_name' },
+				{ kind: 'column', table: 'incident_evidence_sources', name: 'source_category' },
+				{ kind: 'column', table: 'incident_evidence_sources', name: 'evidence_purpose' },
+				{ kind: 'column', table: 'incident_evidence_sources', name: 'confidence_level' },
+				{ kind: 'column', table: 'incident_evidence_sources', name: 'supported_claims' },
+				{ kind: 'constraint', table: 'incident_evidence_sources', name: 'incident_evidence_sources_incident_id_display_order_key' },
+				{ kind: 'column', table: 'incident_impacts', name: 'exfiltration_claimed' },
+				{ kind: 'column', table: 'incident_impacts', name: 'exfiltration_confirmed' },
+				{ kind: 'column', table: 'incident_impacts', name: 'affected_system_types' },
+				{ kind: 'column', table: 'incident_impacts', name: 'exposed_data_types' },
+				{ kind: 'column', table: 'incident_impacts', name: 'exposed_file_types' },
+				{ kind: 'column', table: 'incident_impacts', name: 'exposed_record_count' },
+				{ kind: 'column', table: 'incident_impacts', name: 'affected_person_count' },
+				{ kind: 'column', table: 'incident_impacts', name: 'impact_description' },
+				{ kind: 'column', table: 'victims', name: 'entity_sector' },
+				{ kind: 'column', table: 'victims', name: 'social_links' },
+				{ kind: 'column', table: 'incident_verifications', name: 'has_official_statement' },
+				{ kind: 'column', table: 'incident_verifications', name: 'strongest_source_url' },
+				{ kind: 'column', table: 'incident_verifications', name: 'missing_evidence_items' },
+				{ kind: 'column', table: 'incident_verifications', name: 'conflicting_evidence_items' },
+				{ kind: 'column', table: 'incident_verifications', name: 'analyst_notes' },
+				{ kind: 'constraint', table: 'incident_victims', name: 'incident_victims_incident_id_victim_id_pk' },
+				{ kind: 'constraint', table: 'incident_attackers', name: 'incident_attackers_incident_id_attacker_id_pk' }
 			]
 		}
 	],
@@ -254,6 +302,28 @@ const migrationChecks: Record<string, ObjectCheckGroup[]> = {
 			objects: [
 				{ kind: 'absentColumn', table: 'incidents', name: 'verification_status' },
 				{ kind: 'absentType', name: 'verification_status' }
+			]
+		}
+	],
+	'0006_query_performance_and_translation_versions': [
+		{
+			label: 'query performance and translation-version objects',
+			objects: [
+				{ kind: 'constraint', table: 'record_translations', name: 'record_translations_source_key' },
+				{ kind: 'relation', name: 'incident_classifications_one_primary_idx' },
+				{ kind: 'relation', name: 'incident_vectors_one_primary_idx' },
+				{ kind: 'relation', name: 'incident_classifications_source_idx' },
+				{ kind: 'relation', name: 'incident_vectors_source_idx' },
+				{ kind: 'relation', name: 'incident_victims_victim_idx' },
+				{ kind: 'relation', name: 'incident_attackers_attacker_idx' },
+				{ kind: 'relation', name: 'incident_attackers_name_idx' },
+				{ kind: 'relation', name: 'incident_attackers_claim_source_idx' },
+				{ kind: 'relation', name: 'incident_date_summaries_canonical_date_idx' },
+				{ kind: 'relation', name: 'incidents_search_trgm_idx' },
+				{ kind: 'relation', name: 'victims_search_trgm_idx' },
+				{ kind: 'relation', name: 'incident_victims_search_trgm_idx' },
+				{ kind: 'relation', name: 'attackers_search_trgm_idx' },
+				{ kind: 'relation', name: 'incident_attackers_search_trgm_idx' }
 			]
 		}
 	]
@@ -446,6 +516,7 @@ try {
 	const byHash = new Map(rows.map((row) => [row.hash, row]));
 	const inserted: string[] = [];
 	const skipped: string[] = [];
+	let stopped = false;
 
 	if (!dryRun) {
 		await ensureMigrationTable();
@@ -486,6 +557,7 @@ try {
 				`Stopped before ${entry.tag}: ${check.label} is missing objects (${check.missing.join(', ')}).`
 			);
 			console.log('Run bun run db:migrate to apply pending schema changes.');
+			stopped = true;
 			break;
 		}
 
@@ -510,7 +582,7 @@ try {
 		console.log(message);
 	}
 
-	if (inserted.length === 0) {
+	if (inserted.length === 0 && !stopped) {
 		console.log('No migration history rows needed repair.');
 	}
 } finally {

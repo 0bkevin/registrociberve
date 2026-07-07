@@ -1,4 +1,4 @@
-import { relations } from 'drizzle-orm';
+import { relations, sql } from 'drizzle-orm';
 import { nanoid } from 'nanoid';
 import {
 	boolean,
@@ -14,7 +14,8 @@ import {
 	primaryKey,
 	text,
 	timestamp,
-	unique
+	unique,
+	uniqueIndex
 } from 'drizzle-orm/pg-core';
 
 const createId = () => nanoid(21);
@@ -300,7 +301,13 @@ export const incidents = pgTable(
 		incidentStatus: incidentStatusEnum('incident_status'),
 		...timestamps
 	},
-	(table) => [index('incidents_status_idx').on(table.incidentStatus)]
+	(table) => [
+		index('incidents_status_idx').on(table.incidentStatus),
+		index('incidents_search_trgm_idx').using(
+			'gin',
+			sql`(COALESCE(${table.title}, '') || ' ' || COALESCE(${table.description}, '')) gin_trgm_ops`
+		)
+	]
 );
 
 export const incidentEvidenceSources = pgTable(
@@ -351,10 +358,14 @@ export const incidentClassifications = pgTable(
 			columns: [table.sourceId],
 			foreignColumns: [incidentEvidenceSources.id],
 			name: 'incident_classifications_source_fk'
-		}).onDelete('set null'),
-		index('incident_classifications_incident_idx').on(table.incidentId),
-		index('incident_classifications_category_idx').on(table.category, table.subcategory)
-	]
+			}).onDelete('set null'),
+			index('incident_classifications_incident_idx').on(table.incidentId),
+			index('incident_classifications_category_idx').on(table.category, table.subcategory),
+			index('incident_classifications_source_idx').on(table.sourceId),
+			uniqueIndex('incident_classifications_one_primary_idx')
+				.on(table.incidentId)
+				.where(sql`${table.isPrimary} IS TRUE`)
+		]
 );
 
 export const incidentVectors = pgTable(
@@ -376,9 +387,13 @@ export const incidentVectors = pgTable(
 			columns: [table.sourceId],
 			foreignColumns: [incidentEvidenceSources.id],
 			name: 'incident_vectors_source_fk'
-		}).onDelete('set null'),
-		index('incident_vectors_incident_idx').on(table.incidentId),
-		index('incident_vectors_vector_idx').on(table.vector)
+			}).onDelete('set null'),
+			index('incident_vectors_incident_idx').on(table.incidentId),
+			index('incident_vectors_vector_idx').on(table.vector),
+			index('incident_vectors_source_idx').on(table.sourceId),
+			uniqueIndex('incident_vectors_one_primary_idx')
+				.on(table.incidentId)
+				.where(sql`${table.isPrimary} IS TRUE`)
 	]
 );
 
@@ -401,7 +416,15 @@ export const victims = pgTable(
 	},
 	(table) => [
 		index('victims_name_idx').on(table.name),
-		index('victims_domain_idx').on(table.domain)
+		index('victims_domain_idx').on(table.domain),
+		index('victims_search_trgm_idx').using(
+			'gin',
+			sql`(
+				COALESCE(${table.name}, '') || ' ' ||
+				COALESCE(${table.domain}, '') || ' ' ||
+				COALESCE(${table.industry}, '')
+			) gin_trgm_ops`
+		)
 	]
 );
 export const incidentVictims = pgTable(
@@ -427,7 +450,15 @@ export const incidentVictims = pgTable(
 	},
 	(table) => [
 		primaryKey({ columns: [table.incidentId, table.victimId] }),
-		index('incident_victims_name_idx').on(table.victimName)
+		index('incident_victims_victim_idx').on(table.victimId, table.incidentId),
+		index('incident_victims_name_idx').on(table.victimName),
+		index('incident_victims_search_trgm_idx').using(
+			'gin',
+			sql`(
+				COALESCE(${table.victimName}, '') || ' ' ||
+				COALESCE(${table.industry}, '')
+			) gin_trgm_ops`
+		)
 	]
 );
 
@@ -449,7 +480,16 @@ export const attackers = pgTable(
 		knownAttackVectors: stringArrayJson('known_attack_vectors'),
 		...timestamps
 	},
-	(table) => [index('attackers_name_idx').on(table.name)]
+	(table) => [
+		index('attackers_name_idx').on(table.name),
+		index('attackers_search_trgm_idx').using(
+			'gin',
+			sql`(
+				COALESCE(${table.name}, '') || ' ' ||
+				COALESCE(${table.profileSummary}, '')
+			) gin_trgm_ops`
+		)
+	]
 );
 
 export const incidentAttackers = pgTable(
@@ -475,6 +515,16 @@ export const incidentAttackers = pgTable(
 	},
 	(table) => [
 		primaryKey({ columns: [table.incidentId, table.attackerId] }),
+		index('incident_attackers_attacker_idx').on(table.attackerId, table.incidentId),
+		index('incident_attackers_name_idx').on(table.name),
+		index('incident_attackers_claim_source_idx').on(table.claimSourceId),
+		index('incident_attackers_search_trgm_idx').using(
+			'gin',
+			sql`(
+				COALESCE(${table.name}, '') || ' ' ||
+				COALESCE(${table.observedSummary}, '')
+			) gin_trgm_ops`
+		),
 		foreignKey({
 			columns: [table.claimSourceId],
 			foreignColumns: [incidentEvidenceSources.id],
@@ -494,7 +544,12 @@ export const incidentDateSummaries = pgTable(
 		primaryTimelineDate: date('primary_timeline_date'),
 		...timestamps
 	},
-	(table) => [index('incident_date_summaries_primary_date_idx').on(table.primaryTimelineDate)]
+	(table) => [
+		index('incident_date_summaries_primary_date_idx').on(table.primaryTimelineDate),
+		index('incident_date_summaries_canonical_date_idx').on(
+			sql`(COALESCE(${table.primaryTimelineDate}, ${table.attackerClaimedAt}, ${table.publiclyReportedAt}))`
+		)
+	]
 );
 
 export const incidentChronologyEvents = pgTable(
@@ -628,12 +683,13 @@ export const recordTranslations = pgTable(
 		...timestamps
 	},
 	(table) => [
-		unique('record_translations_current_key').on(
+		unique('record_translations_source_key').on(
 			table.recordType,
 			table.recordId,
 			table.fieldName,
 			table.sourceLocale,
-			table.targetLocale
+			table.targetLocale,
+			table.sourceHash
 		),
 		index('record_translations_lookup_idx').on(
 			table.recordType,

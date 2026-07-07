@@ -107,7 +107,21 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				LEFT JOIN incident_primary_classifications c_list ON c_list.incident_id = i_list.id
 				LEFT JOIN incident_severity_assessments severity_list ON severity_list.incident_id = i_list.id
 				LEFT JOIN incident_date_summaries t_list ON t_list.incident_id = i_list.id
-				LEFT JOIN incident_attackers ia ON ia.incident_id = i_list.id
+				LEFT JOIN LATERAL (
+					SELECT ia_item.name, ia_item.incident_role
+					FROM incident_attackers ia_item
+					WHERE ia_item.incident_id = i_list.id
+					ORDER BY
+						CASE ia_item.incident_role
+							WHEN 'claimed_actor' THEN 0
+							WHEN 'attributed_actor' THEN 1
+							WHEN 'suspected_actor' THEN 2
+							ELSE 3
+						END,
+						ia_item.name ASC NULLS LAST,
+						ia_item.attacker_id ASC
+					LIMIT 1
+				) ia ON true
 				WHERE iv_list.victim_id = v.id
 			) incidents ON true
 			LEFT JOIN LATERAL (

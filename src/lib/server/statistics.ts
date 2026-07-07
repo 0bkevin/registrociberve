@@ -739,16 +739,15 @@ export async function loadStatistics(
 			}
 			${
 				filters.response.length
-					? sql`AND EXISTS (
-						SELECT 1
+					? sql`AND COALESCE((
+						SELECT CASE
+							WHEN fresp.has_official_statement IS TRUE THEN 'responded'
+							WHEN fresp.has_official_statement IS FALSE THEN 'no_response'
+							ELSE 'unknown'
+						END
 						FROM incident_verifications fresp
 						WHERE fresp.incident_id = ${id}
-							AND CASE
-								WHEN fresp.has_official_statement IS TRUE THEN 'responded'
-								WHEN fresp.has_official_statement IS FALSE THEN 'no_response'
-								ELSE 'unknown'
-							END = ANY(${textArray(filters.response)})
-					)`
+					), 'unknown') = ANY(${textArray(filters.response)})`
 					: sql``
 			}
 			${
@@ -1456,11 +1455,12 @@ export async function loadStatistics(
 			`,
 			query<OfficialResponseRow[]>`
 				SELECT
-					count(*) FILTER (WHERE has_official_statement IS TRUE)::int AS responded,
-					count(*) FILTER (WHERE has_official_statement IS FALSE)::int AS no_response,
-					count(*) FILTER (WHERE has_official_statement IS NULL)::int AS unknown
-				FROM incident_verifications
-				WHERE true ${scope('incident_verifications.incident_id')}
+					count(*) FILTER (WHERE ver.has_official_statement IS TRUE)::int AS responded,
+					count(*) FILTER (WHERE ver.has_official_statement IS FALSE)::int AS no_response,
+					count(*) FILTER (WHERE ver.incident_id IS NULL OR ver.has_official_statement IS NULL)::int AS unknown
+				FROM incidents i
+				LEFT JOIN incident_verifications ver ON ver.incident_id = i.id
+				WHERE true ${scope('i.id')}
 			`,
 			query<ResponseDelayRow[]>`
 				WITH official AS (

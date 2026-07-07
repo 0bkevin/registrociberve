@@ -294,6 +294,19 @@ type Dict = {
 		dark: string;
 		madeBy: string;
 	};
+	error: {
+		stampLabel: string;
+		notFoundTitle: string;
+		notFoundBody: string;
+		genericTitle: string;
+		genericBody: string;
+		requestedPath: string;
+		home: string;
+		search: string;
+		directory: string;
+		retry: string;
+		detailLabel: string;
+	};
 };
 
 const es: Dict = {
@@ -672,6 +685,21 @@ const es: Dict = {
 		light: 'Claro',
 		dark: 'Oscuro',
 		madeBy: 'Hecho por'
+	},
+	error: {
+		stampLabel: 'Sin registro',
+		notFoundTitle: 'Esta página no está en el registro',
+		notFoundBody:
+			'La dirección que buscas no existe o cambió de lugar. Puedes buscar en el registro o volver al inicio.',
+		genericTitle: 'Algo falló de nuestro lado',
+		genericBody:
+			'Tuvimos un problema al procesar tu solicitud. No es por algo que hayas hecho. Intenta de nuevo en un momento.',
+		requestedPath: 'Ruta solicitada',
+		home: 'Volver al inicio',
+		search: 'Buscar en el registro',
+		directory: 'Ver el directorio',
+		retry: 'Reintentar',
+		detailLabel: 'Detalle técnico'
 	}
 };
 
@@ -1050,6 +1078,21 @@ const en: Dict = {
 		light: 'Light',
 		dark: 'Dark',
 		madeBy: 'Made by'
+	},
+	error: {
+		stampLabel: 'No record',
+		notFoundTitle: 'This page isn’t in the registry',
+		notFoundBody:
+			'The address you’re looking for doesn’t exist or has moved. You can search the registry or head back home.',
+		genericTitle: 'Something broke on our side',
+		genericBody:
+			'We hit a problem handling your request. It isn’t anything you did. Please try again in a moment.',
+		requestedPath: 'Requested path',
+		home: 'Back to home',
+		search: 'Search the registry',
+		directory: 'Browse the directory',
+		retry: 'Try again',
+		detailLabel: 'Technical detail'
 	}
 };
 

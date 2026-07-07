@@ -374,17 +374,18 @@ async function upsertStoredTranslations(
 					schema.recordTranslations.recordId,
 					schema.recordTranslations.fieldName,
 					schema.recordTranslations.sourceLocale,
-					schema.recordTranslations.targetLocale
+					schema.recordTranslations.targetLocale,
+					schema.recordTranslations.sourceHash
 				],
 				set: {
-					sourceHash: sql.raw('excluded.source_hash'),
 					sourceText: sql.raw('excluded.source_text'),
 					translatedText: sql.raw('excluded.translated_text'),
 					provider: sql.raw('excluded.provider'),
 					updatedAt: sql`now()`
 				},
-				setWhere: sql`${schema.recordTranslations.sourceHash} IS DISTINCT FROM ${sql.raw('excluded.source_hash')}
-					OR ${schema.recordTranslations.translatedText} IS DISTINCT FROM ${sql.raw('excluded.translated_text')}`
+				setWhere: sql`${schema.recordTranslations.sourceText} IS DISTINCT FROM ${sql.raw('excluded.source_text')}
+					OR ${schema.recordTranslations.translatedText} IS DISTINCT FROM ${sql.raw('excluded.translated_text')}
+					OR ${schema.recordTranslations.provider} IS DISTINCT FROM ${sql.raw('excluded.provider')}`
 			});
 	} catch (cause) {
 		console.warn('Unable to store runtime translations.', cause);

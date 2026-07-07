@@ -33,15 +33,29 @@
     {
       "idx": 4,
       "version": "7",
-      "when": 1783382400000,
-      "tag": "0004_incident_taxonomy_and_severity",
+      "when": 1783382399999,
+      "tag": "0004_legacy_baseline_compatibility",
       "breakpoints": true
     },
     {
       "idx": 5,
       "version": "7",
+      "when": 1783382400000,
+      "tag": "0004_incident_taxonomy_and_severity",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
       "when": 1783382400001,
       "tag": "0005_drop_incident_verification_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1783382400002,
+      "tag": "0006_query_performance_and_translation_versions",
       "breakpoints": true
     }
   ]
