@@ -20,6 +20,7 @@
 		"db:psql": "docker compose exec postgres psql -U registrociberve -d registrociberve",
 		"db:generate": "drizzle-kit generate",
 		"db:migrate": "drizzle-kit migrate",
+		"db:dump:data": "sh scripts/dump-data-only.sh",
 		"db:studio": "drizzle-kit studio",
 		"db:push": "drizzle-kit push",
 		"translate:db": "bun run scripts/translate-db.ts",

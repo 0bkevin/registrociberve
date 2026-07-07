@@ -3,10 +3,27 @@
 	"name": "registrociberve",
 	"main": ".svelte-kit/cloudflare/_worker.js",
 	"compatibility_date": "2026-07-05",
-	"compatibility_flags": ["nodejs_compat"],
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"workers_dev": true,
+	"routes": [
+		{
+			"pattern": "registrociberve.com/*",
+			"zone_name": "registrociberve.com"
+		},
+		{
+			"pattern": "www.registrociberve.com/*",
+			"zone_name": "registrociberve.com"
+		}
+	],
 	"assets": {
 		"directory": ".svelte-kit/cloudflare",
 		"binding": "ASSETS"
+	},
+	"vars": {
+		"PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAADwE1XaN_yR0V-08",
+		"TURNSTILE_ALLOWED_HOSTNAMES": "registrociberve.com,www.registrociberve.com"
 	},
 	"observability": {
 		"enabled": true
@@ -16,12 +33,14 @@
 		"region": "azure:northcentralus"
 	},
 	"secrets": {
-		"required": ["TURNSTILE_SECRET_KEY"]
+		"required": [
+			"TURNSTILE_SECRET_KEY"
+		]
 	},
 	"hyperdrive": [
 		{
 			"binding": "HYPERDRIVE",
-			"id": "REPLACE_WITH_CLOUDFLARE_HYPERDRIVE_ID"
+			"id": "d3d6ab96ae834902a2c4dfced5a3ad5f"
 		}
 	]
 }
