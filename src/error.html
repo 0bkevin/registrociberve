@@ -1,0 +1,112 @@
+<!doctype html>
+<!--
+	Catastrophic fallback: rendered only when SvelteKit cannot boot the app shell
+	itself (a failure in the root layout or during SSR), so it can rely on nothing
+	from the app. Fully static, self-contained, and theme-aware via
+	prefers-color-scheme, using the DESIGN.md tokens inline. The in-app +error.svelte
+	handles every normal 404/500.
+-->
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, nofollow" />
+		<title>%sveltekit.status% · RegistroCiberVE</title>
+		<style>
+			:root {
+				--bg: #fdfcfc;
+				--fg: #231d1f;
+				--muted: #8a7a7e;
+				--brand: #7a1228;
+			}
+			@media (prefers-color-scheme: dark) {
+				:root {
+					--bg: #0c0a0b;
+					--fg: #f8f7f7;
+					--muted: #a99ea1;
+					--brand: #c66076;
+				}
+			}
+			* {
+				box-sizing: border-box;
+			}
+			html,
+			body {
+				margin: 0;
+				height: 100%;
+			}
+			body {
+				display: flex;
+				align-items: center;
+				padding: 2rem 1.5rem;
+				background: var(--bg);
+				color: var(--fg);
+				font-family:
+					'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+				-webkit-font-smoothing: antialiased;
+				line-height: 1.5;
+			}
+			main {
+				width: 100%;
+				max-width: 34rem;
+				margin: 0 auto;
+			}
+			.eyebrow {
+				margin: 0;
+				font-size: 0.75rem;
+				font-weight: 600;
+				letter-spacing: 0.22em;
+				text-transform: uppercase;
+				color: var(--brand);
+			}
+			h1 {
+				margin: 1.25rem 0 0;
+				font-size: clamp(2rem, 6vw, 3rem);
+				font-weight: 700;
+				letter-spacing: -0.02em;
+				text-wrap: balance;
+			}
+			p {
+				margin: 1.25rem 0 0;
+				max-width: 46ch;
+				color: var(--muted);
+				font-size: 1.0625rem;
+			}
+			p .en {
+				display: block;
+				margin-top: 0.4rem;
+			}
+			a.home {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.4rem;
+				margin-top: 2rem;
+				color: var(--brand);
+				font-size: 0.9375rem;
+				font-weight: 600;
+				text-decoration: none;
+			}
+			a.home:hover {
+				text-decoration: underline;
+			}
+			a.home svg {
+				width: 1rem;
+				height: 1rem;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<p class="eyebrow">%sveltekit.status% · Error</p>
+			<h1>Algo falló de nuestro lado</h1>
+			<p>
+				Tuvimos un problema al cargar el registro. Intenta de nuevo en un momento.
+				<span class="en">We hit a problem loading the registry. Please try again in a moment.</span>
+			</p>
+			<a class="home" href="/">
+				Volver al inicio · Back to home
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+			</a>
+		</main>
+	</body>
+</html>
