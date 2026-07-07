@@ -15,16 +15,9 @@
 	const ui: UIState = $state(untrack(() => ({ theme: data.theme, lang: data.lang })));
 	setContext(UI_CONTEXT, ui);
 
-	// The landing (`/`) and admin render bare: the landing carries its own bespoke
-	// brand-forward shell (nav + footer floating over the wine hero), and admin has
-	// its own chrome. Every other surface uses the shared Navbar + Footer below.
-	const bareShell = $derived(
-		page.url.pathname === '/' || page.url.pathname.startsWith('/admin')
-	);
-
-	// Admin runs its own chrome; everywhere else (landing included) gets the
-	// global command palette and its ⌘K / "/" shortcuts.
-	const isAdmin = $derived(page.url.pathname.startsWith('/admin'));
+	// The landing (`/`) renders bare because it carries its own bespoke
+	// brand-forward shell. Every other surface uses the shared Navbar + Footer below.
+	const bareShell = $derived(page.url.pathname === '/');
 
 	// When no theme cookie is set, app.html resolves the theme from the OS
 	// preference before paint, so the applied <html> class can differ from the
@@ -77,6 +70,4 @@
 	</div>
 {/if}
 
-{#if !isAdmin}
-	<CommandSearch />
-{/if}
+<CommandSearch />

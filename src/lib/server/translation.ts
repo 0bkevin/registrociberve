@@ -96,9 +96,6 @@ const cacheKey = (sourceHash: string, targetLocale: string, context = '') =>
 const recordKey = (item: Pick<PreparedTranslation, 'recordType' | 'recordId' | 'fieldName' | 'sourceHash'>) =>
 	`${item.recordType}\u0000${item.recordId}\u0000${item.fieldName}\u0000${item.sourceHash}`;
 
-const currentFieldKey = (item: Pick<PreparedTranslation, 'recordType' | 'recordId' | 'fieldName'>) =>
-	`${item.recordType}\u0000${item.recordId}\u0000${item.fieldName}`;
-
 const remember = (key: string, value: string) => {
 	const max = parsePositiveInt(env.GT_TRANSLATION_CACHE_SIZE, DEFAULT_CACHE_SIZE);
 	if (cache.size >= max) {

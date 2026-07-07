@@ -1,8 +1,7 @@
 import { env } from '$env/dynamic/private';
 import postgres from 'postgres';
 
-export type Sql = ReturnType<typeof postgres>;
-export type SqlOptions = NonNullable<Parameters<typeof postgres>[1]>;
+type SqlOptions = NonNullable<Parameters<typeof postgres>[1]>;
 
 const DEFAULT_SQL_OPTIONS: SqlOptions = {
 	max: 1,

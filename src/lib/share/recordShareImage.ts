@@ -430,7 +430,6 @@ function drawRanked(
 	x: number,
 	y: number,
 	w: number,
-	h: number,
 	tokens: ShareImageTokens,
 	setTrack: TrackSetter
 ) {
@@ -805,12 +804,12 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 			ctx.moveTo(divX + 0.5, zoneTop + 6);
 			ctx.lineTo(divX + 0.5, zoneTop + zoneH - 6);
 			ctx.stroke();
-			drawRanked(ctx, input.ranked, PAD + timelineW + gap, zoneTop, rankedW, zoneH, T, setTrack);
+			drawRanked(ctx, input.ranked, PAD + timelineW + gap, zoneTop, rankedW, T, setTrack);
 		} else {
 			drawTimeline(ctx, input.timeline, PAD, zoneTop, CONTENT_W, zoneH, T, setTrack);
 		}
 	} else if (input.ranked && rankedItems.length > 0) {
-		drawRanked(ctx, input.ranked, PAD, zoneTop, CONTENT_W, zoneH, T, setTrack);
+		drawRanked(ctx, input.ranked, PAD, zoneTop, CONTENT_W, T, setTrack);
 	}
 
 	// Footer: divider, sourcing note + canonical URL on the left, QR on the right.

@@ -4,7 +4,6 @@ export const GET: RequestHandler = ({ url }) =>
 	new Response(
 		`User-agent: *
 Allow: /
-Disallow: /admin/
 Disallow: /api/
 
 Sitemap: ${url.origin}/sitemap.xml

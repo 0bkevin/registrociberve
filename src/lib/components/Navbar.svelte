@@ -1,6 +1,6 @@
 <script lang="ts">
 	/**
-	 * The app shell's top bar: one nav for every non-admin surface (DESIGN.md — a
+	 * The app shell's top bar: one nav shared across the app (DESIGN.md — a
 	 * single shell, no page invents its own chrome). A dual-tone bar that floats
 	 * over the wine hero on the landing and reads on the neutral body everywhere
 	 * else. It auto-hides on a downward scroll and slides back the instant the user

@@ -389,7 +389,7 @@ export function sparkline(values: number[], t: ChartTokens, tip: SparklineToolti
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			position: (point: number[], _params: unknown, _dom: unknown, _rect: unknown, size: any) => {
 				const gap = 12;
-				const [x, y] = point;
+				const [x] = point;
 				const [contentW] = size.contentSize as [number, number];
 				const [viewW, viewH] = size.viewSize as [number, number];
 				const left = x + gap + contentW <= viewW ? x + gap : Math.max(0, x - contentW - gap);

@@ -1,5 +1,5 @@
 export const SITE_NAME = 'RegistroCiberVE';
-export const SITE_DESCRIPTION =
+const SITE_DESCRIPTION =
 	'Registro publico de incidentes de ciberseguridad que afectan a Venezuela, con objetivos, actores, fechas y fuentes de evidencia.';
 export const DEFAULT_SOCIAL_IMAGE = '/brand/registrociberve-og.png';
 export const DEFAULT_SOCIAL_IMAGE_ALT =

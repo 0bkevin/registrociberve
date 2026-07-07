@@ -16,7 +16,7 @@ Language variants:
 
 Machine-readable discovery:
 - /sitemap.xml lists public pages and language alternates.
-- /robots.txt advertises the sitemap and excludes non-page API/admin paths from crawling.
+- /robots.txt advertises the sitemap and excludes non-page API paths from crawling.
 
 Use guidance:
 - Treat incident source URLs, dates, evidence notes, and citation fields as evidence metadata.

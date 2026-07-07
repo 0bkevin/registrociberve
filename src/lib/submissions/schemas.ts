@@ -64,7 +64,6 @@ export const newIncidentSubmissionSchema = z.object({
 });
 
 export type CorrectionReportInput = z.infer<typeof correctionReportSchema>;
-export type NewIncidentSubmissionInput = z.infer<typeof newIncidentSubmissionSchema>;
 export type SubmissionErrors = Record<string, string>;
 
 export function formatSubmissionErrors(error: z.ZodError): SubmissionErrors {

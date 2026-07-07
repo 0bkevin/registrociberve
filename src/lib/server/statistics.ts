@@ -108,7 +108,7 @@ const IMPACT_DIMENSIONS = new Set([
 ]);
 
 /** Parse ?from=YYYY-MM-DD&to=YYYY-MM-DD; open ends are widened, reversed ends swapped. */
-export function parseRange(params: URLSearchParams): StatsRange | null {
+function parseRange(params: URLSearchParams): StatsRange | null {
 	const rawFrom = params.get('from') ?? '';
 	const rawTo = params.get('to') ?? '';
 	const from = DATE_RE.test(rawFrom) ? rawFrom : null;
@@ -264,7 +264,6 @@ type KpiDeltaRow = Record<KpiCountMetric, number>;
 type ExposedMonthlyRow = { year: number | null; month: number | null; exposed: number };
 type ExposedDeltaRow = { exposed: number };
 type KpiTrend = { series: number[]; labels: { year: number; month: number }[]; delta: number };
-export type StatisticsData = Awaited<ReturnType<typeof loadStatistics>>;
 
 type DbConnection = ReturnType<typeof createDb>;
 type QueryTag = <TRows extends Record<string, unknown>[]>(
