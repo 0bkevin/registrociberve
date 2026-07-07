@@ -98,7 +98,7 @@ type Dict = {
 	};
 	evidence: {
 		heading: string;
-		statement: (verified: string, total: string, sources: string) => string;
+		statement: (total: string, sources: string) => string;
 	};
 	recent: {
 		heading: string;
@@ -354,7 +354,7 @@ const es: Dict = {
 		documented: 'documentados de fuentes públicas',
 		methodTitle: 'Cómo se compila',
 		methodBody:
-			'Cada entrada se recopila de fuentes públicas y se marca según su estado de verificación: verificada, parcial o sin verificar. Nada consta sin evidencia.',
+			'Cada entrada se recopila de fuentes públicas y conserva sus fuentes, fechas y notas de evidencia. Nada consta sin respaldo.',
 		cite: 'Un registro abierto: cada entrada cita sus fuentes y puede consultarse y citarse.'
 	},
 	overview: {
@@ -381,9 +381,9 @@ const es: Dict = {
 		orgTypes: 'Tipo de organización afectada'
 	},
 	evidence: {
-		heading: 'Verificación y evidencia',
-		statement: (verified, total, sources) =>
-			`${verified} de ${total} incidentes verificados de forma independiente, citando ${sources} fuentes públicas.`
+		heading: 'Evidencia y fuentes',
+		statement: (total, sources) =>
+			`${total} incidentes documentados citan ${sources} fuentes públicas.`
 	},
 	recent: {
 		heading: 'Incidentes recientes',
@@ -592,7 +592,7 @@ const es: Dict = {
 	footer: {
 		tagline: 'Incidentes de ciberseguridad en Venezuela, con evidencia verificable.',
 		disclaimer:
-			'Información recopilada de fuentes públicas. El estado de verificación se indica en cada incidente.',
+			'Información recopilada de fuentes públicas. Cada registro cita su evidencia.',
 		rights: 'Todos los registros citan sus fuentes.',
 		appearance: 'Apariencia',
 		language: 'Idioma',
@@ -668,7 +668,7 @@ const en: Dict = {
 		documented: 'documented from public sources',
 		methodTitle: 'How it is compiled',
 		methodBody:
-			'Every entry is compiled from public sources and marked by its verification state: verified, partial, or unverified. Nothing is recorded without evidence.',
+			'Every entry is compiled from public sources and keeps its sources, dates, and evidence notes. Nothing is recorded without support.',
 		cite: 'An open record: every entry cites its sources, and can be consulted and cited.'
 	},
 	overview: {
@@ -695,9 +695,9 @@ const en: Dict = {
 		orgTypes: 'Targeted organization types'
 	},
 	evidence: {
-		heading: 'Verification and evidence',
-		statement: (verified, total, sources) =>
-			`${verified} of ${total} incidents independently verified, citing ${sources} public sources.`
+		heading: 'Evidence and sources',
+		statement: (total, sources) =>
+			`${total} documented incidents cite ${sources} public sources.`
 	},
 	recent: {
 		heading: 'Recent incidents',
@@ -905,7 +905,7 @@ const en: Dict = {
 	},
 	footer: {
 		tagline: 'Cybersecurity incidents in Venezuela, with verifiable evidence.',
-		disclaimer: 'Compiled from public sources. Verification status is shown on each incident.',
+		disclaimer: 'Compiled from public sources. Every record cites its evidence.',
 		rights: 'Every record cites its sources.',
 		appearance: 'Appearance',
 		language: 'Language',
@@ -960,10 +960,20 @@ const SECTOR_LABELS: Record<Lang, Record<string, string>> = {
 
 const TYPE_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
+		leak_of_confidential_information: 'Filtración de información confidencial',
+		unauthorised_modification_of_information: 'Modificación no autorizada de información',
+		phishing: 'Suplantación',
+		distributed_denial_of_service: 'Denegación de servicio distribuida',
+		infected_system: 'Sistema infectado',
+		unprivileged_account_compromise: 'Compromiso de cuenta no privilegiada',
+		system_compromise: 'Compromiso de sistema',
+		exploitation_of_known_vulnerabilities: 'Explotación de vulnerabilidades conocidas',
+		outage: 'Interrupción de servicio',
+		uncategorised: 'Sin categorizar',
+		undetermined: 'Indeterminado',
 		ransomware: 'Secuestro de datos',
 		data_breach: 'Filtración de datos',
 		defacement: 'Desfiguración web',
-		phishing: 'Suplantación',
 		ddos: 'Denegación de servicio distribuida',
 		malware: 'Programa malicioso',
 		credential_leak: 'Filtración de credenciales',
@@ -975,10 +985,20 @@ const TYPE_LABELS: Record<Lang, Record<string, string>> = {
 		unknown: 'Desconocido'
 	},
 	en: {
+		leak_of_confidential_information: 'Leak of confidential information',
+		unauthorised_modification_of_information: 'Unauthorised modification of information',
+		phishing: 'Phishing',
+		distributed_denial_of_service: 'Distributed denial of service',
+		infected_system: 'Infected system',
+		unprivileged_account_compromise: 'Unprivileged account compromise',
+		system_compromise: 'System compromise',
+		exploitation_of_known_vulnerabilities: 'Exploitation of known vulnerabilities',
+		outage: 'Service outage',
+		uncategorised: 'Uncategorised',
+		undetermined: 'Undetermined',
 		ransomware: 'Ransomware',
 		data_breach: 'Data breach',
 		defacement: 'Defacement',
-		phishing: 'Phishing',
 		ddos: 'DDoS',
 		malware: 'Malware',
 		credential_leak: 'Credential leak',
@@ -991,40 +1011,170 @@ const TYPE_LABELS: Record<Lang, Record<string, string>> = {
 	}
 };
 
-const VERIFICATION_LABELS: Record<Lang, Record<string, string>> = {
-	es: {
-		unverified: 'Sin verificar',
-		partially_verified: 'Parcialmente verificado',
-		verified: 'Verificado',
-		disputed: 'En disputa',
-		retracted: 'Retractado'
-	},
-	en: {
-		unverified: 'Unverified',
-		partially_verified: 'Partially verified',
-		verified: 'Verified',
-		disputed: 'Disputed',
-		retracted: 'Retracted'
-	}
-};
-
 const ACTOR_TYPE_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
-		ransomware_group: 'Grupo de secuestro de datos',
+		criminal: 'Criminal',
 		hacktivist: 'Hacktivista',
-		state_actor: 'Actor estatal',
+		state_linked: 'Vinculado a Estado',
 		cybercriminal: 'Cibercriminal',
+		ransomware_group: 'Grupo de secuestro de datos',
+		state_actor: 'Actor estatal',
 		insider: 'Interno',
 		other: 'Otro',
 		unknown: 'Desconocido'
 	},
 	en: {
-		ransomware_group: 'Ransomware group',
+		criminal: 'Criminal',
 		hacktivist: 'Hacktivist',
-		state_actor: 'State actor',
+		state_linked: 'State-linked',
 		cybercriminal: 'Cybercriminal',
+		ransomware_group: 'Ransomware group',
+		state_actor: 'State actor',
 		insider: 'Insider',
 		other: 'Other',
+		unknown: 'Unknown'
+	}
+};
+
+const ACTOR_FORM_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		group: 'Grupo',
+		alias: 'Alias',
+		coalition: 'Coalición',
+		forum_user: 'Usuario de foro',
+		leak_site_operator: 'Operador de sitio de filtración',
+		automated_source: 'Fuente automatizada',
+		unknown: 'Desconocida'
+	},
+	en: {
+		group: 'Group',
+		alias: 'Alias',
+		coalition: 'Coalition',
+		forum_user: 'Forum user',
+		leak_site_operator: 'Leak-site operator',
+		automated_source: 'Automated source',
+		unknown: 'Unknown'
+	}
+};
+
+const MOTIVATION_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		financial: 'Financiera',
+		political: 'Política',
+		espionage: 'Espionaje',
+		disruption: 'Disrupción',
+		unknown: 'Desconocida'
+	},
+	en: {
+		financial: 'Financial',
+		political: 'Political',
+		espionage: 'Espionage',
+		disruption: 'Disruption',
+		unknown: 'Unknown'
+	}
+};
+
+const INCIDENT_VECTOR_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		attrition: 'Atrición',
+		web: 'Web',
+		email_phishing: 'Correo / phishing',
+		external_removable_media: 'Medio removible',
+		impersonation_spoofing: 'Suplantación',
+		improper_usage: 'Uso indebido',
+		loss_theft_equipment: 'Pérdida o robo de equipo',
+		other: 'Otro',
+		unknown: 'Desconocido'
+	},
+	en: {
+		attrition: 'Attrition',
+		web: 'Web',
+		email_phishing: 'Email / phishing',
+		external_removable_media: 'Removable media',
+		impersonation_spoofing: 'Impersonation / spoofing',
+		improper_usage: 'Improper usage',
+		loss_theft_equipment: 'Loss or theft of equipment',
+		other: 'Other',
+		unknown: 'Unknown'
+	}
+};
+
+const ATTRIBUTION_BASIS_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		actor_claim: 'Reclamo del actor',
+		victim_statement: 'Declaración de la víctima',
+		researcher_assessment: 'Evaluación de investigador',
+		technical_evidence: 'Evidencia técnica',
+		media_report: 'Reporte de prensa',
+		unknown: 'Desconocida'
+	},
+	en: {
+		actor_claim: 'Actor claim',
+		victim_statement: 'Victim statement',
+		researcher_assessment: 'Researcher assessment',
+		technical_evidence: 'Technical evidence',
+		media_report: 'Media report',
+		unknown: 'Unknown'
+	}
+};
+
+const SEVERITY_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		baseline_negligible: 'Base negligible',
+		baseline_minor: 'Base menor',
+		low: 'Baja',
+		medium: 'Media',
+		high: 'Alta',
+		severe: 'Severa',
+		emergency: 'Emergencia',
+		unknown: 'Desconocida'
+	},
+	en: {
+		baseline_negligible: 'Baseline negligible',
+		baseline_minor: 'Baseline minor',
+		low: 'Low',
+		medium: 'Medium',
+		high: 'High',
+		severe: 'Severe',
+		emergency: 'Emergency',
+		unknown: 'Unknown'
+	}
+};
+
+const VICTIM_KIND_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		organization: 'Organización',
+		person: 'Persona',
+		system: 'Sistema',
+		service: 'Servicio',
+		dataset: 'Conjunto de datos',
+		platform: 'Plataforma',
+		unknown: 'Desconocido'
+	},
+	en: {
+		organization: 'Organization',
+		person: 'Person',
+		system: 'System',
+		service: 'Service',
+		dataset: 'Dataset',
+		platform: 'Platform',
+		unknown: 'Unknown'
+	}
+};
+
+const CRITICALITY_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		ordinary: 'Ordinaria',
+		important: 'Importante',
+		essential: 'Esencial',
+		critical: 'Crítica',
+		unknown: 'Desconocida'
+	},
+	en: {
+		ordinary: 'Ordinary',
+		important: 'Important',
+		essential: 'Essential',
+		critical: 'Critical',
 		unknown: 'Unknown'
 	}
 };
@@ -1138,12 +1288,24 @@ export const sectorLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(SECTOR_LABELS, lang, value);
 export const typeLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(TYPE_LABELS, lang, value);
-export const verificationLabel = (value: string | null | undefined, lang: Lang) =>
-	lookup(VERIFICATION_LABELS, lang, value);
 export const actorTypeLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(ACTOR_TYPE_LABELS, lang, value);
+export const actorFormLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(ACTOR_FORM_LABELS, lang, value);
+export const motivationLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(MOTIVATION_LABELS, lang, value);
+export const incidentVectorLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(INCIDENT_VECTOR_LABELS, lang, value);
+export const attributionBasisLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(ATTRIBUTION_BASIS_LABELS, lang, value);
 export const orgTypeLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(ORG_TYPE_LABELS, lang, value);
+export const severityLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(SEVERITY_LABELS, lang, value);
+export const victimKindLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(VICTIM_KIND_LABELS, lang, value);
+export const criticalityLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(CRITICALITY_LABELS, lang, value);
 export const technicalDescriptorLabel = (value: string | null | undefined, lang: Lang) => {
 	if (!value) return '';
 	const normalized = humanize(value).trim();

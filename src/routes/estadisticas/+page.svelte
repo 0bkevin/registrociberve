@@ -7,7 +7,16 @@
 	import { ChevronDown, ListFilter, Maximize2, X } from '@lucide/svelte';
 	import type { ECharts, EChartsOption } from 'echarts';
 
-	import { actorTypeLabel, monthLabel, orgTypeLabel, sectorLabel, typeLabel, verificationLabel } from '$lib/i18n';
+	import {
+		actorTypeLabel,
+		criticalityLabel,
+		incidentVectorLabel,
+		monthLabel,
+		motivationLabel,
+		orgTypeLabel,
+		sectorLabel,
+		typeLabel
+	} from '$lib/i18n';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import * as Dialog from '$lib/components/ui/dialog/index.js';
 	import * as Drawer from '$lib/components/ui/drawer/index.js';
@@ -49,13 +58,20 @@
 		| 'exposed_records';
 	type FacetOption = { value: string; label: string };
 	type FacetParam =
-		| 'verification'
+		| 'status'
 		| 'type'
+		| 'vector'
 		| 'severity'
+		| 'scope'
 		| 'sector'
 		| 'org'
+		| 'victim'
+		| 'criticality'
+		| 'public_service'
 		| 'actor'
 		| 'actor_type'
+		| 'motivation'
+		| 'attribution_confidence'
 		| 'source'
 		| 'source_count'
 		| 'lag'
@@ -65,6 +81,7 @@
 		| 'evidence'
 		| 'exposed'
 		| 'data_type'
+		| 'impact_dim'
 		| 'must';
 	type FilterChip = { id: string; param: FacetParam; group: string; label: string; value: string };
 	type EChartClickEvent = { data?: unknown };
@@ -75,17 +92,25 @@
 			total_victims: number;
 			total_attackers: number;
 			total_sources: number;
-			verified_incidents: number;
-			partially_verified_incidents: number;
-			unverified_incidents: number;
-			disputed_incidents: number;
 		};
 		byMonth: MonthPoint[];
 		recentWindows: TrendWindow[];
+		byIncidentStatus: CountRow[];
 		bySector: CountRow[];
 		byAttackType: CountRow[];
+		byVector: CountRow[];
 		bySeverity: CountRow[];
+		byAffectedScope: CountRow[];
+		byVictimCriticality: CountRow[];
+		publicServiceExposure: {
+			public_service_incidents: number;
+			other_incidents: number;
+			total_incidents: number;
+		};
+		byVictim: CountRow[];
 		byAttacker: CountRow[];
+		byActorMotivation: CountRow[];
+		byAttributionConfidence: CountRow[];
 		topPublishers: CountRow[];
 		byEvidenceBucket: CountRow[];
 		evidencePerIncident: { avg: string; max: number };
@@ -105,6 +130,7 @@
 			has_exposed_records: number;
 			total_exposed_records: string;
 		};
+		impactDimensions: CountRow[];
 		exposedRecordBuckets: CountRow[];
 		exposedDataTypes: CountRow[];
 		sectorTypeMatrix: MatrixRow[];
@@ -117,18 +143,39 @@
 		responseDelays: number[];
 		kpiTrends: Record<KpiMetric, { series: number[]; labels?: { year: number; month: number }[]; delta: number }>;
 		filterOptions: {
+			incidentStatuses: string[];
 			types: string[];
+			vectors: string[];
 			sectors: string[];
 			orgTypes: string[];
+			victims: string[];
+			criticalities: string[];
 			actors: string[];
 			actorTypes: string[];
-			verificationStatuses: string[];
+			motivations: string[];
+			attributionConfidences: string[];
 			severityLevels: string[];
+			affectedScopes: string[];
 			sourceCategories: string[];
 		};
 	};
 
-	type LabelKind = 'bucket' | 'generic' | 'impact' | 'lag' | 'org' | 'sector' | 'type';
+	type LabelKind =
+		| 'bucket'
+		| 'confidence'
+		| 'criticality'
+		| 'generic'
+		| 'impact'
+		| 'impact_dim'
+		| 'lag'
+		| 'motivation'
+		| 'org'
+		| 'public_service'
+		| 'scope'
+		| 'sector'
+		| 'status'
+		| 'type'
+		| 'vector';
 
 	let { data }: { data: StatisticsPageData } = $props();
 	const ui = getContext<UIState>(UI_CONTEXT);
@@ -150,6 +197,63 @@
 	// ── Enum → human label (bilingual) ───────────────────────────────────────
 	function humanize(value: string | null | undefined) {
 		return value?.replaceAll('_', ' ') ?? (es ? 'Desconocido' : 'Unknown');
+	}
+	function incidentStatusLabel(value: string | null | undefined) {
+		const raw = value ?? 'unknown';
+		const labels: Record<string, string> = {
+			suspected: es ? 'Sospechado' : 'Suspected',
+			active: es ? 'Activo' : 'Active',
+			contained: es ? 'Contenido' : 'Contained',
+			resolved: es ? 'Resuelto' : 'Resolved',
+			disputed: es ? 'En disputa' : 'Disputed',
+			unknown: es ? 'Desconocido' : 'Unknown'
+		};
+		return labels[raw] ?? humanize(raw);
+	}
+	function confidenceLabel(value: string | null | undefined) {
+		const raw = value ?? 'unknown';
+		const labels: Record<string, string> = {
+			high: es ? 'Alta' : 'High',
+			medium: es ? 'Media' : 'Medium',
+			low: es ? 'Baja' : 'Low',
+			unknown: es ? 'Desconocida' : 'Unknown'
+		};
+		return labels[raw] ?? humanize(raw);
+	}
+	function publicServiceLabel(value: string | null | undefined) {
+		if (value === 'yes') return es ? 'Servicio público' : 'Public service';
+		if (value === 'no') return es ? 'Otros objetivos' : 'Other targets';
+		return humanize(value);
+	}
+	function impactDimensionLabel(value: string | null | undefined) {
+		const raw = value ?? 'unknown';
+		const labels: Record<string, string> = {
+			confidentiality: es ? 'Confidencialidad' : 'Confidentiality',
+			integrity: es ? 'Integridad' : 'Integrity',
+			availability: es ? 'Disponibilidad' : 'Availability',
+			data: es ? 'Datos' : 'Data',
+			people: es ? 'Personas' : 'People',
+			systems: es ? 'Sistemas' : 'Systems',
+			money: es ? 'Dinero' : 'Money',
+			service_availability: es ? 'Servicio disponible' : 'Service availability',
+			unknown: es ? 'Desconocido' : 'Unknown'
+		};
+		return labels[raw] ?? humanize(raw);
+	}
+	function affectedScopeLabel(value: string | null | undefined) {
+		const raw = value ?? 'unknown';
+		const labels: Record<string, string> = {
+			single_user: es ? 'Un usuario' : 'Single user',
+			multiple_users: es ? 'Varios usuarios' : 'Multiple users',
+			single_system: es ? 'Un sistema' : 'Single system',
+			multiple_systems: es ? 'Varios sistemas' : 'Multiple systems',
+			organization: es ? 'Organización' : 'Organization',
+			sector: es ? 'Sector' : 'Sector',
+			cross_sector: es ? 'Varios sectores' : 'Cross-sector',
+			national: es ? 'Nacional' : 'National',
+			unknown: es ? 'Desconocido' : 'Unknown'
+		};
+		return labels[raw] ?? humanize(raw);
 	}
 	function labelFor(value: string | null | undefined, kind: LabelKind = 'generic') {
 		const maps: Record<string, Record<string, string>> = {
@@ -183,6 +287,14 @@
 		if (kind === 'sector') return sectorLabel(raw, lang);
 		if (kind === 'type') return typeLabel(raw, lang);
 		if (kind === 'org') return orgTypeLabel(raw, lang);
+		if (kind === 'status') return incidentStatusLabel(raw);
+		if (kind === 'vector') return incidentVectorLabel(raw, lang);
+		if (kind === 'criticality') return criticalityLabel(raw, lang);
+		if (kind === 'motivation') return motivationLabel(raw, lang);
+		if (kind === 'confidence') return confidenceLabel(raw);
+		if (kind === 'public_service') return publicServiceLabel(raw);
+		if (kind === 'impact_dim') return impactDimensionLabel(raw);
+		if (kind === 'scope') return affectedScopeLabel(raw);
 		if (maps[kind]) return maps[kind][raw] ?? humanize(raw);
 		return humanize(raw);
 	}
@@ -603,19 +715,41 @@
 			{ label: es ? 'Con conteo de registros' : 'With record count', value: d.impactSummary.has_exposed_records, filter: filterFor('must', 'exposed_records') }
 		];
 	}
+	function publicServiceRowsOf(d: StatisticsPageData): Row[] {
+		return [
+			{
+				label: publicServiceLabel('yes'),
+				value: d.publicServiceExposure.public_service_incidents,
+				filter: filterFor('public_service', 'yes')
+			},
+			{
+				label: publicServiceLabel('no'),
+				value: d.publicServiceExposure.other_incidents,
+				filter: filterFor('public_service', 'no')
+			}
+		];
+	}
 
 	// ── Chart registry: every expandable chart, keyed, buildable from any
 	//    payload (the page's or the modal's range-filtered fetch) ─────────────
 	type EchartKey =
 		| 'activity'
+		| 'status'
 		| 'typesRiver'
 		| 'sankey'
 		| 'reportingBox'
 		| 'response'
 		| 'responseDelay'
 		| 'types'
+		| 'vectors'
+		| 'affectedScope'
 		| 'sectors'
+		| 'criticality'
+		| 'publicService'
+		| 'victims'
 		| 'actors'
+		| 'motivation'
+		| 'attribution'
 		| 'sourcesPer'
 		| 'strength'
 		| 'publishers'
@@ -623,6 +757,7 @@
 		| 'severity'
 		| 'exposed'
 		| 'dataTypes'
+		| 'impactDimensions'
 		| 'impact';
 	type MatrixKey = 'sectorType' | 'actorSector' | 'orgType';
 	type ChartKey = EchartKey | MatrixKey;
@@ -644,9 +779,18 @@
 		},
 		response: (d) => donut(responseRowsOf(d), tokens, fmt),
 		responseDelay: (d) => horizontalBar(responseDelayOf(d).rows, tokens, fmt),
+		status: (d) => donut(toFilterRows(d.byIncidentStatus, 'status', 'status', 6), tokens, fmt),
 		types: (d) => horizontalBar(toFilterRows(d.byAttackType, 'type', 'type', 8), tokens, fmt),
+		vectors: (d) => horizontalBar(toFilterRows(d.byVector, 'vector', 'vector', 8), tokens, fmt),
+		affectedScope: (d) => horizontalBar(toFilterRows(d.byAffectedScope, 'scope', 'scope', 9), tokens, fmt),
 		sectors: (d) => horizontalBar(toFilterRows(d.bySector, 'sector', 'sector', 8), tokens, fmt),
+		criticality: (d) => donut(toFilterRows(d.byVictimCriticality, 'criticality', 'criticality', 5), tokens, fmt),
+		publicService: (d) => donut(publicServiceRowsOf(d), tokens, fmt),
+		victims: (d) => horizontalBar(toFilterRows(d.byVictim, 'generic', 'victim', 10), tokens, fmt),
 		actors: (d) => horizontalBar(toFilterRows(d.byAttacker, 'generic', 'actor', 10), tokens, fmt),
+		motivation: (d) => horizontalBar(toFilterRows(d.byActorMotivation, 'motivation', 'motivation', 6), tokens, fmt),
+		attribution: (d) =>
+			donut(toFilterRows(d.byAttributionConfidence, 'confidence', 'attribution_confidence', 4), tokens, fmt),
 		sourcesPer: (d) => horizontalBar(toFilterRows(d.byEvidenceBucket, 'bucket', 'source_count', 6), tokens, fmt),
 		strength: (d) => horizontalBar(evidenceStrengthRowsOf(d), tokens, fmt),
 		publishers: (d) =>
@@ -659,6 +803,7 @@
 		severity: (d) => donut(toFilterRows(d.bySeverity, 'impact', 'severity', 6), tokens, fmt),
 		exposed: (d) => horizontalBar(toFilterRows(d.exposedRecordBuckets, 'bucket', 'exposed', 5), tokens, fmt),
 		dataTypes: (d) => horizontalBar(toFilterRows(d.exposedDataTypes, 'generic', 'data_type', 8), tokens, fmt),
+		impactDimensions: (d) => horizontalBar(toFilterRows(d.impactDimensions, 'impact_dim', 'impact_dim', 8), tokens, fmt),
 		impact: (d) => horizontalBar(impactRowsOf(d), tokens, fmt)
 	};
 	const chartOption = (key: EchartKey, d: StatisticsPageData) => chartBuilders[key](d);
@@ -681,13 +826,20 @@
 	const pageFrom = $derived(page.url.searchParams.get('from') ?? '');
 	const pageTo = $derived(page.url.searchParams.get('to') ?? '');
 	const facetParams: readonly FacetParam[] = [
-		'verification',
+		'status',
 		'type',
+		'vector',
 		'severity',
+		'scope',
 		'sector',
 		'org',
+		'victim',
+		'criticality',
+		'public_service',
 		'actor',
 		'actor_type',
+		'motivation',
+		'attribution_confidence',
 		'source',
 		'source_count',
 		'lag',
@@ -697,6 +849,7 @@
 		'evidence',
 		'exposed',
 		'data_type',
+		'impact_dim',
 		'must'
 	];
 	function listParam(name: FacetParam) {
@@ -705,13 +858,20 @@
 			.map((value) => value.trim())
 			.filter((value) => value && value !== 'all');
 	}
-	const pageVerification = $derived(listParam('verification'));
+	const pageStatus = $derived(listParam('status'));
 	const pageTypes = $derived(listParam('type'));
+	const pageVectors = $derived(listParam('vector'));
 	const pageSeverity = $derived(listParam('severity'));
+	const pageScope = $derived(listParam('scope'));
 	const pageSectors = $derived(listParam('sector'));
 	const pageOrgTypes = $derived(listParam('org'));
+	const pageVictims = $derived(listParam('victim'));
+	const pageCriticality = $derived(listParam('criticality'));
+	const pagePublicService = $derived(listParam('public_service'));
 	const pageActors = $derived(listParam('actor'));
 	const pageActorTypes = $derived(listParam('actor_type'));
+	const pageMotivation = $derived(listParam('motivation'));
+	const pageAttributionConfidence = $derived(listParam('attribution_confidence'));
 	const pageSources = $derived(listParam('source'));
 	const pageSourceCounts = $derived(listParam('source_count'));
 	const pageLags = $derived(listParam('lag'));
@@ -721,15 +881,23 @@
 	const pageEvidence = $derived(listParam('evidence'));
 	const pageExposed = $derived(listParam('exposed'));
 	const pageDataTypes = $derived(listParam('data_type'));
+	const pageImpactDim = $derived(listParam('impact_dim'));
 	const pageMust = $derived(listParam('must'));
 	const activeFacetCount = $derived(
-		pageVerification.length +
+		pageStatus.length +
 			pageTypes.length +
+			pageVectors.length +
 			pageSeverity.length +
+			pageScope.length +
 			pageSectors.length +
 			pageOrgTypes.length +
+			pageVictims.length +
+			pageCriticality.length +
+			pagePublicService.length +
 			pageActors.length +
 			pageActorTypes.length +
+			pageMotivation.length +
+			pageAttributionConfidence.length +
 			pageSources.length +
 			pageSourceCounts.length +
 			pageLags.length +
@@ -739,19 +907,27 @@
 			pageEvidence.length +
 			pageExposed.length +
 			pageDataTypes.length +
+			pageImpactDim.length +
 			pageMust.length
 	);
 	const activeFilterCount = $derived(activeFacetCount + (pageFrom || pageTo ? 1 : 0));
 	const hasActiveFilters = $derived(activeFilterCount > 0);
 	let filtersOpen = $state(false);
 	const filterOptions = $derived({
-		verification: asOptions(data.filterOptions.verificationStatuses, (value) => verificationLabel(value, lang)),
+		status: asOptions(data.filterOptions.incidentStatuses, incidentStatusLabel),
 		type: asOptions(data.filterOptions.types, (value) => typeLabel(value, lang)),
+		vector: asOptions(data.filterOptions.vectors, (value) => incidentVectorLabel(value, lang)),
 		severity: asOptions(data.filterOptions.severityLevels, (value) => labelFor(value, 'impact')),
+		scope: asOptions(data.filterOptions.affectedScopes, affectedScopeLabel),
 		sector: asOptions(data.filterOptions.sectors, (value) => sectorLabel(value, lang)),
 		org: asOptions(data.filterOptions.orgTypes, (value) => orgTypeLabel(value, lang)),
+		victim: asOptions(data.filterOptions.victims, (value) => value),
+		criticality: asOptions(data.filterOptions.criticalities, (value) => criticalityLabel(value, lang)),
+		publicService: asOptions(['yes', 'no'], publicServiceLabel),
 		actor: asOptions(data.filterOptions.actors, (value) => value),
 		actorType: asOptions(data.filterOptions.actorTypes, (value) => actorTypeLabel(value, lang)),
+		motivation: asOptions(data.filterOptions.motivations, (value) => motivationLabel(value, lang)),
+		attributionConfidence: asOptions(data.filterOptions.attributionConfidences, confidenceLabel),
 		source: asOptions(data.filterOptions.sourceCategories, sourceCategoryLabel),
 		sourceCount: asOptions(['0', '1', '2_3', '4_5', '6_plus'], (value) => labelFor(value, 'bucket')),
 		lag: asOptions(['before_claim', 'same_day', '1_7_days', '8_30_days', '31_plus_days'], (value) => labelFor(value, 'lag')),
@@ -762,6 +938,10 @@
 			evidenceFilterLabel
 		),
 		exposed: asOptions(['under_100k', '100k_1m', '1m_10m', '10m_plus'], (value) => labelFor(value, 'bucket')),
+		impactDim: asOptions(
+			['confidentiality', 'integrity', 'availability', 'data', 'people', 'systems', 'money', 'service_availability'],
+			impactDimensionLabel
+		),
 		must: asOptions(
 			[
 				'official_response',
@@ -792,6 +972,7 @@
 	function queryParamsFor(from: string, to: string) {
 		const params = new URLSearchParams(page.url.searchParams);
 		params.delete('chart');
+		params.delete('verification');
 		if (from) params.set('from', from);
 		else params.delete('from');
 		if (to) params.set('to', to);
@@ -819,6 +1000,7 @@
 		params.delete('from');
 		params.delete('to');
 		params.delete('chart');
+		params.delete('verification');
 		for (const name of facetParams) params.delete(name);
 		navigateWith(params);
 	}
@@ -922,8 +1104,8 @@
 			title,
 			rangeLabel,
 			footnote: es
-				? `${title} — incidentes cibernéticos documentados en Venezuela (${rangeLabel.toLowerCase()}). RegistroCiberVE es un registro público y verificado; escanea el código para explorar este gráfico con sus filtros.`
-				: `${title} — documented cyber incidents in Venezuela (${rangeLabel.toLowerCase()}). RegistroCiberVE is a public, verified registry; scan the code to explore this chart with its filters.`,
+				? `${title} — incidentes cibernéticos documentados en Venezuela (${rangeLabel.toLowerCase()}). RegistroCiberVE es un registro público basado en evidencia; escanea el código para explorar este gráfico con sus filtros.`
+				: `${title} — documented cyber incidents in Venezuela (${rangeLabel.toLowerCase()}). RegistroCiberVE is a public, evidence-first registry; scan the code to explore this chart with its filters.`,
 			url,
 			tokens: {
 				background: getComputedStyle(document.documentElement).getPropertyValue('--background').trim(),
@@ -997,6 +1179,11 @@
 			? Math.round((data.sourceCoverage.archived / data.sourceCoverage.total_sources) * 100)
 			: 0
 	);
+	const publicServicePct = $derived(
+		data.publicServiceExposure.total_incidents
+			? Math.round((data.publicServiceExposure.public_service_incidents / data.publicServiceExposure.total_incidents) * 100)
+			: 0
+	);
 
 	const t = $derived({
 		title: es ? 'Estadísticas del registro' : 'Registry statistics',
@@ -1011,13 +1198,20 @@
 		groupIncident: es ? 'Incidente' : 'Incident',
 		groupTarget: es ? 'Objetivo y actor' : 'Target and actor',
 		groupEvidence: es ? 'Evidencia e impacto' : 'Evidence and impact',
-		filterVerification: es ? 'Verificación' : 'Verification',
+		filterStatus: es ? 'Estado' : 'Status',
 		filterType: es ? 'Tipo' : 'Type',
+		filterVector: es ? 'Vector' : 'Vector',
 		filterSeverity: es ? 'Impacto' : 'Impact',
+		filterScope: es ? 'Alcance' : 'Scope',
 		filterSector: es ? 'Sector' : 'Sector',
 		filterOrg: es ? 'Organización' : 'Organization',
+		filterVictim: es ? 'Objetivo' : 'Target',
+		filterCriticality: es ? 'Criticidad' : 'Criticality',
+		filterPublicService: es ? 'Servicio público' : 'Public service',
 		filterActor: es ? 'Actor' : 'Actor',
 		filterActorType: es ? 'Tipo de actor' : 'Actor type',
+		filterMotivation: es ? 'Motivación' : 'Motivation',
+		filterAttributionConfidence: es ? 'Confianza atribución' : 'Attribution confidence',
 		filterSource: es ? 'Tiene fuente' : 'Has source',
 		filterSourceCount: es ? 'Fuentes' : 'Sources',
 		filterLag: es ? 'Demora' : 'Delay',
@@ -1027,6 +1221,7 @@
 		filterEvidence: es ? 'Evidencia' : 'Evidence',
 		filterExposed: es ? 'Registros' : 'Records',
 		filterDataType: es ? 'Dato expuesto' : 'Exposed data',
+		filterImpactDim: es ? 'Dimensión de impacto' : 'Impact dimension',
 		filterMust: es ? 'Debe incluir' : 'Must include',
 		m1: es ? 'Actividad' : 'Activity',
 		m2: es ? 'Quién y a quién' : 'Who and whom',
@@ -1037,14 +1232,23 @@
 		windows: { d30: es ? '30 días' : '30 days', d90: es ? '90 días' : '90 days', y1: es ? '12 meses' : '12 months' },
 		expand: es ? 'Expandir gráfico' : 'Expand chart',
 		activityChart: es ? 'Actividad mensual' : 'Monthly activity',
+		status: es ? 'Estado del incidente' : 'Incident status',
 		typesTrend: es ? 'Tipos de incidente en el tiempo' : 'Incident types over time',
 		flow: es ? 'Del actor al incidente' : 'From actor to incident',
 		flowNote: es
 			? 'Flujo de tipo de actor a sector afectado y tipo de incidente.'
 			: 'Flow from actor type to affected sector and incident type.',
 		types: es ? 'Tipos de incidente' : 'Incident types',
+		vectors: es ? 'Vectores principales' : 'Primary vectors',
+		affectedScope: es ? 'Alcance afectado' : 'Affected scope',
 		sectors: es ? 'Sectores afectados' : 'Affected sectors',
+		criticality: es ? 'Criticidad del objetivo' : 'Target criticality',
+		publicService: es ? 'Exposición de servicios públicos' : 'Public-service exposure',
+		publicServiceNote: es ? 'incidentes involucran servicios públicos' : 'incidents involve public services',
+		victims: es ? 'Organizaciones más afectadas' : 'Most targeted organizations',
 		actors: es ? 'Actores más activos' : 'Most active actors',
+		motivation: es ? 'Motivación del actor' : 'Actor motivation',
+		attribution: es ? 'Confianza de atribución' : 'Attribution confidence',
 		sectorType: es ? 'Sector × tipo de incidente' : 'Sector × incident type',
 		actorSector: es ? 'Actor × sector' : 'Actor × sector',
 		orgType: es ? 'Tipo de organización × incidente' : 'Organization type × incident',
@@ -1074,18 +1278,31 @@
 		lagDays: es ? 'días' : 'days',
 		lagNote: es ? 'incidentes comparables' : 'comparable incidents',
 		impactInd: es ? 'Indicadores de impacto' : 'Impact indicators',
+		impactDimensions: es ? 'Dimensiones afectadas' : 'Affected dimensions',
 		severity: es ? 'Nivel de impacto' : 'Impact level',
 		exposed: es ? 'Registros expuestos' : 'Exposed records',
 		totalExposed: es ? 'Total reportado' : 'Total reported',
 		dataTypes: es ? 'Tipos de datos expuestos' : 'Exposed data types'
 	});
 	const selectedFilterChips = $derived.by<FilterChip[]>(() => [
-		...chipsFor('verification', t.filterVerification, pageVerification, filterOptions.verification),
+		...chipsFor('status', t.filterStatus, pageStatus, filterOptions.status),
 		...chipsFor('type', t.filterType, pageTypes, filterOptions.type),
+		...chipsFor('vector', t.filterVector, pageVectors, filterOptions.vector),
 		...chipsFor('severity', t.filterSeverity, pageSeverity, filterOptions.severity),
+		...chipsFor('scope', t.filterScope, pageScope, filterOptions.scope),
 		...chipsFor('sector', t.filterSector, pageSectors, filterOptions.sector),
 		...chipsFor('org', t.filterOrg, pageOrgTypes, filterOptions.org),
+		...chipsFor('victim', t.filterVictim, pageVictims, filterOptions.victim),
+		...chipsFor('criticality', t.filterCriticality, pageCriticality, filterOptions.criticality),
+		...chipsFor('public_service', t.filterPublicService, pagePublicService, filterOptions.publicService),
 		...chipsFor('actor_type', t.filterActorType, pageActorTypes, filterOptions.actorType),
+		...chipsFor('motivation', t.filterMotivation, pageMotivation, filterOptions.motivation),
+		...chipsFor(
+			'attribution_confidence',
+			t.filterAttributionConfidence,
+			pageAttributionConfidence,
+			filterOptions.attributionConfidence
+		),
 		...chipsFor('actor', t.filterActor, pageActors, filterOptions.actor),
 		...chipsFor('source', t.filterSource, pageSources, filterOptions.source),
 		...chipsFor('source_count', t.filterSourceCount, pageSourceCounts, filterOptions.sourceCount),
@@ -1096,19 +1313,28 @@
 		...chipsFor('evidence', t.filterEvidence, pageEvidence, filterOptions.evidence),
 		...chipsFor('exposed', t.filterExposed, pageExposed, filterOptions.exposed),
 		...chipsFor('data_type', t.filterDataType, pageDataTypes, asOptions(pageDataTypes, humanize)),
+		...chipsFor('impact_dim', t.filterImpactDim, pageImpactDim, filterOptions.impactDim),
 		...chipsFor('must', t.filterMust, pageMust, filterOptions.must)
 	]);
 
 	const chartTitles = $derived<Record<ChartKey, string>>({
 		activity: t.activityChart,
+		status: t.status,
 		typesRiver: t.typesTrend,
 		sankey: t.flow,
 		reportingBox: t.reportingDelay,
 		response: t.response,
 		responseDelay: t.responseDelayTitle,
 		types: t.types,
+		vectors: t.vectors,
+		affectedScope: t.affectedScope,
 		sectors: t.sectors,
+		criticality: t.criticality,
+		publicService: t.publicService,
+		victims: t.victims,
 		actors: t.actors,
+		motivation: t.motivation,
+		attribution: t.attribution,
 		sourcesPer: t.sourcesPer,
 		strength: t.strength,
 		publishers: t.publishers,
@@ -1116,6 +1342,7 @@
 		severity: t.severity,
 		exposed: t.exposed,
 		dataTypes: t.dataTypes,
+		impactDimensions: t.impactDimensions,
 		impact: t.impactInd,
 		sectorType: t.sectorType,
 		actorSector: t.actorSector,
@@ -1148,8 +1375,8 @@
 				? `${chartTitles[sharedKey]} — ${rangeLabelOf(pageFrom, pageTo)}. Panel estadístico del registro público de incidentes cibernéticos de Venezuela.`
 				: `${chartTitles[sharedKey]} — ${rangeLabelOf(pageFrom, pageTo)}. Statistics from Venezuela's public cyber-incident registry.`
 			: es
-				? 'Panel estadístico de incidentes, verificación, evidencia e impacto del registro RegistroCiberVE.'
-				: 'Statistics dashboard for incidents, verification, evidence, and impact in the RegistroCiberVE registry.'
+				? 'Panel estadístico de incidentes, evidencia e impacto del registro RegistroCiberVE.'
+				: 'Statistics dashboard for incidents, evidence, and impact in the RegistroCiberVE registry.'
 	);
 	const statsSocialPath = $derived(
 		sharedKey ? `${page.url.pathname}${page.url.search}` : '/estadisticas'
@@ -1341,14 +1568,14 @@
 							</p>
 							<div class="flex flex-col gap-2">
 								<FacetFilter
-									label={t.filterVerification}
-									options={filterOptions.verification}
-									selected={pageVerification}
+									label={t.filterStatus}
+									options={filterOptions.status}
+									selected={pageStatus}
 									clearLabel={t.clearFilters}
 									searchPlaceholder={t.filterSearch}
 									emptyLabel={t.filterEmpty}
 									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('verification', values)}
+									onchange={(values) => setPageList('status', values)}
 								/>
 								<FacetFilter
 									label={t.filterType}
@@ -1361,6 +1588,16 @@
 									onchange={(values) => setPageList('type', values)}
 								/>
 								<FacetFilter
+									label={t.filterVector}
+									options={filterOptions.vector}
+									selected={pageVectors}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('vector', values)}
+								/>
+								<FacetFilter
 									label={t.filterSeverity}
 									options={filterOptions.severity}
 									selected={pageSeverity}
@@ -1369,6 +1606,16 @@
 									emptyLabel={t.filterEmpty}
 									class="w-full justify-between bg-background"
 									onchange={(values) => setPageList('severity', values)}
+								/>
+								<FacetFilter
+									label={t.filterScope}
+									options={filterOptions.scope}
+									selected={pageScope}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('scope', values)}
 								/>
 							</div>
 						</div>
@@ -1399,6 +1646,37 @@
 									onchange={(values) => setPageList('org', values)}
 								/>
 								<FacetFilter
+									label={t.filterVictim}
+									options={filterOptions.victim}
+									selected={pageVictims}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									searchable
+									onchange={(values) => setPageList('victim', values)}
+								/>
+								<FacetFilter
+									label={t.filterCriticality}
+									options={filterOptions.criticality}
+									selected={pageCriticality}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('criticality', values)}
+								/>
+								<FacetFilter
+									label={t.filterPublicService}
+									options={filterOptions.publicService}
+									selected={pagePublicService}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('public_service', values)}
+								/>
+								<FacetFilter
 									label={t.filterActorType}
 									options={filterOptions.actorType}
 									selected={pageActorTypes}
@@ -1407,6 +1685,26 @@
 									emptyLabel={t.filterEmpty}
 									class="w-full justify-between bg-background"
 									onchange={(values) => setPageList('actor_type', values)}
+								/>
+								<FacetFilter
+									label={t.filterMotivation}
+									options={filterOptions.motivation}
+									selected={pageMotivation}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('motivation', values)}
+								/>
+								<FacetFilter
+									label={t.filterAttributionConfidence}
+									options={filterOptions.attributionConfidence}
+									selected={pageAttributionConfidence}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('attribution_confidence', values)}
 								/>
 								<FacetFilter
 									label={t.filterActor}
@@ -1436,6 +1734,16 @@
 									emptyLabel={t.filterEmpty}
 									class="w-full justify-between bg-background"
 									onchange={(values) => setPageList('source', values)}
+								/>
+								<FacetFilter
+									label={t.filterImpactDim}
+									options={filterOptions.impactDim}
+									selected={pageImpactDim}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('impact_dim', values)}
 								/>
 								<FacetFilter
 									label={t.filterMust}
@@ -1494,20 +1802,35 @@
 					{/each}
 				</dl>
 			</div>
-			<div class="mt-12">
+			<div class="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
 				{@render chart('typesRiver', t.typesTrend, 'h-72')}
+				{@render chart('status', t.status, 'h-72')}
 			</div>
 		</section>
 
 		<!-- 02 · Who and whom -->
 		<section class="mt-16">
 			{@render marker('02', t.m2)}
-			<div class="grid gap-x-12 gap-y-10 sm:grid-cols-2">
+			<div class="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
 				{@render chart('types', t.types, 'h-64')}
+				{@render chart('vectors', t.vectors, 'h-64')}
 				{@render chart('sectors', t.sectors, 'h-64')}
 			</div>
-			<div class="mt-10">
+			<div class="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-2">
+				{@render chart('victims', t.victims, 'h-72')}
 				{@render chart('actors', t.actors, 'h-72')}
+			</div>
+			<div class="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+				{@render chart('criticality', t.criticality, 'h-64')}
+				<div class="min-w-0">
+					{@render chart('publicService', t.publicService, 'h-64')}
+					<p class="mt-3 text-xs text-muted-foreground">
+						<span class="tnum font-semibold text-foreground">{publicServicePct}%</span> {t.publicServiceNote}
+						({fmt(data.publicServiceExposure.public_service_incidents)} / {fmt(data.publicServiceExposure.total_incidents)}).
+					</p>
+				</div>
+				{@render chart('motivation', t.motivation, 'h-64')}
+				{@render chart('attribution', t.attribution, 'h-64')}
 			</div>
 			<div class="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-2">
 				{@render heatGrid('sectorType', t.sectorType)}
@@ -1566,12 +1889,14 @@
 					<EChart option={chartOption('lag', data)} class="h-44" bind:chart={pageCharts.lag} onpointclick={applyChartClick} />
 				</figure>
 				{@render chart('severity', t.severity, 'h-64')}
+				{@render chart('affectedScope', t.affectedScope, 'h-56')}
 				<div class="min-w-0">
 					{@render chart('exposed', t.exposed, 'h-52')}
 					<p class="mt-3 text-xs text-muted-foreground">
 						{t.totalExposed}: <span class="tnum font-semibold text-foreground">{fmt(totalExposed)}</span> ({fmtCompact(totalExposed)}).
 					</p>
 				</div>
+				{@render chart('impactDimensions', t.impactDimensions, 'h-56')}
 				{@render chart('impact', t.impactInd, 'h-56')}
 			</div>
 			<div class="mt-10">

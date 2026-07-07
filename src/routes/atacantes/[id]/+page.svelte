@@ -11,7 +11,7 @@
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
-	import { actorTypeLabel, copy, formatDate, technicalDescriptorLabel, typeLabel } from '$lib/i18n';
+	import { actorFormLabel, actorTypeLabel, copy, formatDate, motivationLabel, technicalDescriptorLabel, typeLabel } from '$lib/i18n';
 	import {
 		buildSeoTitle,
 		compactText,
@@ -25,11 +25,10 @@
 	type Incident = {
 		id: string;
 		title: string | null;
-		short_description: string | null;
-		incident_type: string | null;
-		impact_level: string | null;
-		verification_status: string | null;
-		incident_date: string | null;
+	short_description: string | null;
+	incident_type: string | null;
+	impact_level: string | null;
+	incident_date: string | null;
 		victim_name: string | null;
 		victim_sector: string | null;
 		victim_country: string | null;
@@ -41,6 +40,8 @@
 			name: string | null;
 			aliases: string[];
 			actor_type: string | null;
+			actor_form: string | null;
+			motivation: string | null;
 			summary: string | null;
 			malware_type: string | null;
 			malware_family: string | null;
@@ -148,6 +149,8 @@
 		highImpact: t.incident.highImpact,
 		rank: lang === 'es' ? 'Rango' : 'Rank',
 		malware: 'Malware',
+		actorForm: lang === 'es' ? 'Forma del actor' : 'Actor form',
+		motivation: lang === 'es' ? 'Motivación' : 'Motivation',
 		firstSeen: lang === 'es' ? 'Primer registro' : 'First seen',
 		active: lang === 'es' ? 'Activo' : 'Active',
 		yearly: lang === 'es' ? 'Incidentes por año' : 'Incidents by year',
@@ -390,6 +393,18 @@
 							<dt class="font-medium text-muted-foreground">{t.incident.actorType}</dt>
 							<dd class="text-base font-bold text-foreground">{actorTypeLabel(attacker.actor_type, lang)}</dd>
 						</div>
+						{#if attacker.actor_form}
+							<div class="flex flex-col gap-1 border-b border-border pb-3">
+								<dt class="font-medium text-muted-foreground">{shareLabels.actorForm}</dt>
+								<dd class="text-base font-bold text-foreground">{actorFormLabel(attacker.actor_form, lang)}</dd>
+							</div>
+						{/if}
+						{#if attacker.motivation}
+							<div class="flex flex-col gap-1 border-b border-border pb-3">
+								<dt class="font-medium text-muted-foreground">{shareLabels.motivation}</dt>
+								<dd class="text-base font-bold text-foreground">{motivationLabel(attacker.motivation, lang)}</dd>
+							</div>
+						{/if}
 						{#if malware}
 							<div class="flex flex-col gap-1 border-b border-border pb-3">
 								<dt class="font-medium text-muted-foreground">{t.incident.malwareFamily}</dt>

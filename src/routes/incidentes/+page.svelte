@@ -46,7 +46,6 @@
 		yearOptions: number[];
 		filters: {
 			search: string;
-			status: string;
 			type: string;
 			sector: string;
 			org: string;

@@ -9,9 +9,9 @@ same single design system carries every surface; no page invents its own look.
 
 ## Color Strategy
 **Restrained, single-accent.** Vinotinto (deep Venezuelan wine-red) is the only
-brand/interactive color, on tinted black/white neutrals. Muted green and amber
-appear *only* as functional verification signals, never decoration. No third
-palette, no neon, no hardcoded hex in components: everything is a token.
+brand/interactive color, on tinted black/white neutrals. Feedback colors appear
+only for functional states, never decoration. No third palette, no neon, no
+hardcoded hex in components: everything is a token.
 
 ### Palette (seed values, OKLCH with hex notes; recapture exact tokens later via `document`)
 Neutrals are faintly tinted toward the vinotinto hue (chroma ~0.006), never pure #000/#fff.
@@ -24,10 +24,8 @@ Neutrals are faintly tinted toward the vinotinto hue (chroma ~0.006), never pure
 - Light bg `oklch(0.99 0.004 20)` ~ `#FDFCFC` · fg `oklch(0.21 0.012 20)` ~ `#231D1F` · muted-fg `oklch(0.50 0.012 20)` · border `oklch(0.90 0.006 20)`
 - Dark bg `oklch(0.155 0.006 20)` ~ `#0C0A0B` · fg `oklch(0.97 0.004 20)` ~ `#F8F7F7` · muted-fg `oklch(0.70 0.01 20)` · border `white / 12%`
 
-**Status (functional only)**
-- Verified (green): light `oklch(0.50 0.09 150)` ~ `#3E7A57` · dark `oklch(0.72 0.10 150)` ~ `#74C394`
-- Partial (amber): light `oklch(0.60 0.10 78)` ~ `#997A30` · dark `oklch(0.80 0.10 82)` ~ `#D9BB62`
-- Unverified: neutral gray (muted-fg) + icon. No hue.
+**Feedback (functional only)**
+- Success: light `oklch(0.50 0.09 150)` ~ `#3E7A57` · dark `oklch(0.72 0.10 150)` ~ `#74C394`
 
 ## Typography
 - **Inter Variable**, one family for headings, UI, labels, body, and data.
@@ -39,11 +37,11 @@ Neutrals are faintly tinted toward the vinotinto hue (chroma ~0.006), never pure
 - **One app shell**: a single sticky top nav + footer, mounted in the layout; mobile collapses to a sheet. Persisted, SSR-safe theme toggle (no flash) on every surface, statistics included.
 - **Radius**: softly rounded, ~6–10px (base ~`0.5rem`). One scale (sm/md/lg + full for pills); no mixing md/lg/xl/full ad hoc.
 - **Elevation**: borders-first (1px tinted borders). Shadows only for true overlays (menus, sheets, sticky-on-scroll). No decorative card/timeline shadows.
-- **Status chips**: icon + label + (green / amber / neutral), color-independent.
+- **Feedback messages**: icon + label, color-independent and scoped to the action.
 - **Buttons**: vinotinto primary (filled, white text); neutral secondary (outline); ghost. Same vocabulary everywhere.
 - **Tables / rows**: dense, bordered, hover-tint; the directory list is the canonical pattern.
 - **Records**: content + sticky-rail grid (incident detail pattern).
-- **Charts (statistics)**: monochrome vinotinto + neutral ramp; green/amber only when encoding verification. No multi-hue categorical grab-bag.
+- **Charts (statistics)**: monochrome vinotinto + neutral ramp. No multi-hue categorical grab-bag.
 - **Mobile-first**: every layout designed small-screen-first, then scaled.
 
 ## Motion

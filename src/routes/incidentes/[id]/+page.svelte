@@ -22,12 +22,19 @@
 	import * as Tooltip from '$lib/components/ui/tooltip';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import {
+		actorFormLabel,
 		actorTypeLabel,
+		attributionBasisLabel,
 		copy,
+		criticalityLabel,
 		formatDate,
+		incidentVectorLabel,
+		motivationLabel,
 		orgTypeLabel,
 		sectorLabel,
-		typeLabel
+		severityLabel,
+		typeLabel,
+		victimKindLabel
 	} from '$lib/i18n';
 	import {
 		buildSeoTitle,
@@ -48,7 +55,6 @@
 				detailed_description: string | null;
 				incident_type: string | null;
 				impact_level: string | null;
-				verification_status: string | null;
 			};
 			victim: {
 				id: string | null;
@@ -58,6 +64,10 @@
 				sector: string | null;
 				industry: string | null;
 				organization_type: string | null;
+				victim_kind: string | null;
+				criticality: string | null;
+				public_service: boolean | null;
+				incident_victim_role: string | null;
 				country: string | null;
 				social_links: { platform: string; url: string; handle?: string }[];
 				logo_path: string | null;
@@ -67,6 +77,10 @@
 				name: string | null;
 				aliases: string[];
 				actor_type: string | null;
+				actor_form: string | null;
+				motivation: string | null;
+				attribution_confidence: string | null;
+				attribution_basis: string | null;
 				summary: string | null;
 				attack_vector: string | null;
 				malware_family: string | null;
@@ -199,6 +213,15 @@
 		recordsExposed: lang === 'es' ? 'Registros expuestos' : 'Records exposed',
 		peopleAffected: lang === 'es' ? 'Personas afectadas' : 'People affected',
 		documentedImpact: lang === 'es' ? 'Impacto documentado' : 'Documented impact'
+	});
+	const detailLabels = $derived({
+		targetKind: lang === 'es' ? 'Tipo de objetivo' : 'Target kind',
+		criticality: lang === 'es' ? 'Criticidad' : 'Criticality',
+		publicService: lang === 'es' ? 'Servicio publico' : 'Public service',
+		actorForm: lang === 'es' ? 'Forma del actor' : 'Actor form',
+		motivation: lang === 'es' ? 'Motivación' : 'Motivation',
+		attributionBasis: lang === 'es' ? 'Base de atribución' : 'Attribution basis',
+		attributionConfidence: lang === 'es' ? 'Confianza de atribución' : 'Attribution confidence'
 	});
 	// The single documented figure that defines this incident: leaked records, then
 	// affected people, then the claim itself. Not registry-wide stats, this record.
@@ -405,9 +428,9 @@
 						<Activity class="size-3.5 shrink-0" />
 						{t.incident.knownImpact}
 					</dt>
-					<dd class="mt-2 text-lg font-bold text-foreground capitalize">{humanize(record.impact.victim_risk_level)}</dd>
+					<dd class="mt-2 text-lg font-bold text-foreground">{severityLabel(record.impact.victim_risk_level, lang)}</dd>
 					{#if record.incident.impact_level}
-						<p class="mt-0.5 text-xs text-muted-foreground capitalize">{humanize(record.incident.impact_level)}</p>
+						<p class="mt-0.5 text-xs text-muted-foreground">{severityLabel(record.incident.impact_level, lang)}</p>
 					{/if}
 				</div>
 			</dl>
@@ -653,6 +676,18 @@
 							<dt class="font-medium text-muted-foreground">{t.incident.orgType}</dt>
 							<dd class="text-base font-bold text-foreground">{orgTypeLabel(record.victim.organization_type, lang)}</dd>
 						</div>
+						<div class="flex flex-col gap-1 border-b border-border pb-3">
+							<dt class="font-medium text-muted-foreground">{detailLabels.targetKind}</dt>
+							<dd class="text-base font-bold text-foreground">{victimKindLabel(record.victim.victim_kind, lang)}</dd>
+						</div>
+						<div class="flex flex-col gap-1 border-b border-border pb-3">
+							<dt class="font-medium text-muted-foreground">{detailLabels.criticality}</dt>
+							<dd class="text-base font-bold text-foreground">{criticalityLabel(record.victim.criticality, lang)}</dd>
+						</div>
+						<div class="flex flex-col gap-1 border-b border-border pb-3">
+							<dt class="font-medium text-muted-foreground">{detailLabels.publicService}</dt>
+							<dd class="text-base font-bold text-foreground">{record.victim.public_service ? (lang === 'es' ? 'Si' : 'Yes') : 'No'}</dd>
+						</div>
 					</dl>
 				</section>
 
@@ -678,12 +713,36 @@
 						<p class="mb-6 text-base leading-relaxed text-muted-foreground">{record.attacker.summary}</p>
 					{/if}
 
-					{#if record.attacker.attack_vector || record.attacker.malware_family}
+					{#if record.attacker.actor_form || record.attacker.motivation || record.attacker.attribution_basis || record.attacker.attribution_confidence || record.attacker.attack_vector || record.attacker.malware_family}
 						<dl class="mb-6 space-y-4 text-sm">
+							{#if record.attacker.actor_form}
+								<div class="flex flex-col gap-1 border-b border-border pb-3">
+									<dt class="font-medium text-muted-foreground">{detailLabels.actorForm}</dt>
+									<dd class="text-base font-bold text-foreground">{actorFormLabel(record.attacker.actor_form, lang)}</dd>
+								</div>
+							{/if}
+							{#if record.attacker.motivation}
+								<div class="flex flex-col gap-1 border-b border-border pb-3">
+									<dt class="font-medium text-muted-foreground">{detailLabels.motivation}</dt>
+									<dd class="text-base font-bold text-foreground">{motivationLabel(record.attacker.motivation, lang)}</dd>
+								</div>
+							{/if}
+							{#if record.attacker.attribution_basis}
+								<div class="flex flex-col gap-1 border-b border-border pb-3">
+									<dt class="font-medium text-muted-foreground">{detailLabels.attributionBasis}</dt>
+									<dd class="text-base font-bold text-foreground">{attributionBasisLabel(record.attacker.attribution_basis, lang)}</dd>
+								</div>
+							{/if}
+							{#if record.attacker.attribution_confidence}
+								<div class="flex flex-col gap-1 border-b border-border pb-3">
+									<dt class="font-medium text-muted-foreground">{detailLabels.attributionConfidence}</dt>
+									<dd class="text-base font-bold text-foreground capitalize">{humanize(record.attacker.attribution_confidence)}</dd>
+								</div>
+							{/if}
 							{#if record.attacker.attack_vector}
 								<div class="flex flex-col gap-1 border-b border-border pb-3">
 									<dt class="font-medium text-muted-foreground">{t.incident.attackVector}</dt>
-									<dd class="text-base font-bold text-foreground capitalize">{humanize(record.attacker.attack_vector)}</dd>
+									<dd class="text-base font-bold text-foreground">{incidentVectorLabel(record.attacker.attack_vector, lang)}</dd>
 								</div>
 							{/if}
 							{#if record.attacker.malware_family}

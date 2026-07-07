@@ -19,7 +19,6 @@ const parsePageSize = (show: string | null) => {
 export const GET: RequestHandler = async ({ locals, platform, url }) => {
 	const page = await loadIncidentPage({
 		search: url.searchParams.get('search'),
-		status: url.searchParams.get('status'),
 		type: url.searchParams.get('type'),
 		sector: url.searchParams.get('sector'),
 		orgType: url.searchParams.get('org'),

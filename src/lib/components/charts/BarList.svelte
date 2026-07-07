@@ -4,7 +4,7 @@
 	 * Each row is a label, its count, and a wine bar scaled to the largest value
 	 * in the set. Pure HTML/CSS so it reads CSS tokens directly (theme-aware for
 	 * free), renders identically on the server, and shifts no layout — no canvas,
-	 * no second palette. An optional per-row `tone` carries verification colours.
+	 * no second palette. An optional per-row `tone` can override the bar color.
 	 */
 	type Row = { label: string; count: number; tone?: string };
 

@@ -14,6 +14,9 @@ type VictimRecord = {
 		sector: string | null;
 		industry: string | null;
 		organization_type: string | null;
+		victim_kind: string | null;
+		criticality: string | null;
+		public_service: boolean | null;
 		country: string | null;
 		country_code: string | null;
 		state: string | null;
@@ -40,7 +43,6 @@ type VictimRecord = {
 		short_description: string | null;
 		incident_type: string | null;
 		impact_level: string | null;
-		verification_status: string | null;
 		incident_date: string | null;
 		attacker_name: string | null;
 		attacker_type: string | null;
@@ -61,6 +63,9 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'sector', v.entity_sector,
 					'industry', v.industry,
 					'organization_type', v.organization_type,
+					'victim_kind', v.victim_kind,
+					'criticality', v.criticality,
+					'public_service', v.public_service,
 					'country', NULL::text,
 					'country_code', NULL::text,
 					'state', NULL::text,
@@ -74,13 +79,14 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'incident_count', count(i.id)::int,
 					'first_incident_date', min(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text,
 					'last_incident_date', max(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text,
-					'high_impact_count', count(*) FILTER (WHERE i.impact_level IN ('high', 'critical'))::int
+					'high_impact_count', count(*) FILTER (WHERE severity.severity_level IN ('high', 'severe', 'emergency'))::int
 				) AS summary,
 				share.stats AS share_stats,
 				COALESCE(incidents.items, '[]'::jsonb) AS incidents
 			FROM victims v
 			LEFT JOIN incident_victims iv ON iv.victim_id = v.id
 			LEFT JOIN incidents i ON i.id = iv.incident_id
+			LEFT JOIN incident_severity_assessments severity ON severity.incident_id = i.id
 			LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 			LEFT JOIN LATERAL (
 				SELECT jsonb_agg(
@@ -88,9 +94,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						'id', i_list.id::text,
 						'title', i_list.title,
 						'short_description', i_list.description,
-						'incident_type', i_list.incident_type,
-						'impact_level', i_list.impact_level,
-						'verification_status', i_list.verification_status,
+						'incident_type', c_list.subcategory,
+						'impact_level', severity_list.severity_level,
 						'incident_date', COALESCE(t_list.primary_timeline_date, t_list.attacker_claimed_at, t_list.publicly_reported_at)::text,
 						'attacker_name', ia.name,
 						'attacker_type', ia.incident_role
@@ -99,6 +104,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				) AS items
 				FROM incident_victims iv_list
 				JOIN incidents i_list ON i_list.id = iv_list.incident_id
+				LEFT JOIN incident_primary_classifications c_list ON c_list.incident_id = i_list.id
+				LEFT JOIN incident_severity_assessments severity_list ON severity_list.incident_id = i_list.id
 				LEFT JOIN incident_date_summaries t_list ON t_list.incident_id = i_list.id
 				LEFT JOIN incident_attackers ia ON ia.incident_id = i_list.id
 				WHERE iv_list.victim_id = v.id

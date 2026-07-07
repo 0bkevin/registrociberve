@@ -15,7 +15,6 @@ const PER_PAGE = new Set(['15', '30', '60', 'all']);
 export const load: PageServerLoad = async ({ locals, platform, url }) => {
 	try {
 		const search = url.searchParams.get('search');
-		const status = url.searchParams.get('status');
 		const type = url.searchParams.get('type');
 		const sector = url.searchParams.get('sector');
 		const orgType = url.searchParams.get('org');
@@ -37,7 +36,6 @@ export const load: PageServerLoad = async ({ locals, platform, url }) => {
 			loadIncidentOptions(platform),
 			loadIncidentPage({
 				search,
-				status,
 				type,
 				sector,
 				orgType,
@@ -56,7 +54,6 @@ export const load: PageServerLoad = async ({ locals, platform, url }) => {
 			...options,
 			filters: {
 				search: search ?? '',
-				status: status ?? 'all',
 				type: type ?? '',
 				sector: sector ?? '',
 				org: orgType ?? '',

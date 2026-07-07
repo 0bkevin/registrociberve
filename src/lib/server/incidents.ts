@@ -8,7 +8,6 @@ export type IncidentRow = {
 	short_description: string | null;
 	incident_type: string | null;
 	incident_status: string | null;
-	verification_status: string | null;
 	impact_level: string | null;
 	victim_id: string | null;
 	victim_name: string | null;
@@ -31,7 +30,6 @@ type FacetParam = string | string[] | null | undefined;
 
 export type IncidentListFilters = {
 	search?: string | null;
-	status?: string | null;
 	type?: FacetParam;
 	sector?: FacetParam;
 	orgType?: FacetParam;
@@ -45,9 +43,6 @@ export type IncidentListFilters = {
 
 export type IncidentSummary = {
 	total: number;
-	verified: number;
-	partial: number;
-	unverified: number;
 	evidence_count: number;
 };
 
@@ -69,11 +64,6 @@ const normalizePageSize = (value: number | null | undefined) =>
 	Math.min(MAX_PAGE_SIZE, Math.max(1, Math.floor(value ?? INCIDENT_PAGE_SIZE)));
 
 const normalizeText = (value: string | null | undefined) => value?.trim() ?? '';
-const normalizeOption = (value: string | null | undefined) => {
-	const normalized = value?.trim();
-	return normalized && normalized !== 'all' ? normalized : '';
-};
-
 const normalizeSort = (value: string | null | undefined) => {
 	if (
 		value === 'title_asc' ||
@@ -108,9 +98,8 @@ const orderByFor = (sql: Sql, sort: string) => {
 /**
  * The shared filter predicate, reused verbatim by both the count and the page
  * queries so the two can never drift. Every facet is expressed against `i.id`
- * (free-text, type, sector, org type, actor, year, has-sources, and the legacy
- * verification status), so the fragment drops into any `FROM incidents i` scope
- * without extra joins.
+ * (free-text, classification, sector, org type, actor, year, and has-sources),
+ * so the fragment drops into any `FROM incidents i` scope without extra joins.
  */
 // Multi-select facets arrive as comma-joined strings (or arrays); split, trim,
 // and drop the "all" sentinel. An empty list means the facet isn't constraining.
@@ -121,7 +110,6 @@ const toList = (value: FacetParam): string[] => {
 
 const incidentWhere = (sql: Sql, filters: IncidentListFilters) => {
 	const search = normalizeText(filters.search);
-	const status = normalizeOption(filters.status) || null;
 	const types = toList(filters.type);
 	const sectors = toList(filters.sector);
 	const orgTypes = toList(filters.orgType);
@@ -134,26 +122,60 @@ const incidentWhere = (sql: Sql, filters: IncidentListFilters) => {
 	return sql`
 			(
 				${search} = ''
-				OR concat_ws(' ', i.title, i.incident_type, i.description) ILIKE ${`%${search}%`}
+				OR concat_ws(' ', i.title, i.description) ILIKE ${`%${search}%`}
+				OR EXISTS (
+					SELECT 1
+					FROM incident_primary_classifications c_search
+					WHERE
+						c_search.incident_id = i.id
+						AND concat_ws(' ', c_search.category, c_search.subcategory) ILIKE ${`%${search}%`}
+				)
+				OR EXISTS (
+					SELECT 1
+					FROM incident_primary_vectors vec_search
+					WHERE
+						vec_search.incident_id = i.id
+						AND concat_ws(' ', vec_search.vector, vec_search.vector_detail) ILIKE ${`%${search}%`}
+				)
 				OR EXISTS (
 					SELECT 1
 					FROM incident_victims v_search
 					WHERE
 						v_search.incident_id = i.id
-						AND concat_ws(' ', v_search.name, v_search.sector, v_search.industry, v_search.organization_type) ILIKE ${`%${search}%`}
+						AND concat_ws(
+							' ',
+							v_search.name,
+							v_search.sector,
+							v_search.industry,
+							v_search.organization_type,
+							v_search.victim_kind,
+							v_search.criticality
+						) ILIKE ${`%${search}%`}
 				)
 				OR EXISTS (
 					SELECT 1
 					FROM incident_attackers a_search
+					LEFT JOIN attackers at_search ON at_search.id = a_search.attacker_id
 					WHERE
 						a_search.incident_id = i.id
-						AND concat_ws(' ', a_search.name, a_search.incident_role, a_search.observed_summary) ILIKE ${`%${search}%`}
+						AND concat_ws(
+							' ',
+							a_search.name,
+							a_search.incident_role,
+							a_search.attribution_basis,
+							a_search.observed_summary,
+							at_search.actor_type,
+							at_search.actor_form,
+							at_search.motivation
+						) ILIKE ${`%${search}%`}
 				)
 			)
-			AND (${status}::text IS NULL OR i.verification_status::text = ${status})
 			${
 				types.length
-					? sql`AND i.incident_type::text IN ${sql(types)}`
+					? sql`AND EXISTS (
+						SELECT 1 FROM incident_primary_classifications fc
+						WHERE fc.incident_id = i.id AND fc.subcategory IN ${sql(types)}
+					)`
 					: sql``
 			}
 			${
@@ -202,18 +224,12 @@ export async function loadIncidentOptions(platform?: App.Platform | null) {
 	const sql = createSql(platform);
 
 	try {
-		const [types, statuses, sectors, orgTypes, actors, years] = await Promise.all([
+		const [types, sectors, orgTypes, actors, years] = await Promise.all([
 			sql<{ value: string }[]>`
-				SELECT DISTINCT incident_type AS value
-				FROM incidents
-				WHERE incident_type IS NOT NULL
-				ORDER BY incident_type ASC
-			`,
-			sql<{ value: string }[]>`
-				SELECT DISTINCT verification_status AS value
-				FROM incidents
-				WHERE verification_status IS NOT NULL
-				ORDER BY verification_status ASC
+				SELECT DISTINCT subcategory AS value
+				FROM incident_primary_classifications
+				WHERE subcategory IS NOT NULL
+				ORDER BY subcategory ASC
 			`,
 			sql<{ value: string }[]>`
 				SELECT DISTINCT sector AS value
@@ -249,7 +265,6 @@ export async function loadIncidentOptions(platform?: App.Platform | null) {
 
 		return {
 			typeOptions: types.map((row) => row.value),
-			statusOptions: statuses.map((row) => row.value),
 			sectorOptions: sectors.map((row) => row.value),
 			orgTypeOptions: orgTypes.map((row) => row.value),
 			actorOptions: actors.map((row) => row.value),
@@ -267,9 +282,6 @@ export async function loadIncidentSummary(platform?: App.Platform | null) {
 		const [summary] = await sql<IncidentSummary[]>`
 			SELECT
 				count(*)::int AS total,
-				count(*) FILTER (WHERE verification_status = 'verified')::int AS verified,
-				count(*) FILTER (WHERE verification_status = 'partially_verified')::int AS partial,
-				count(*) FILTER (WHERE verification_status = 'unverified')::int AS unverified,
 				(SELECT count(*)::int FROM incident_evidence_sources) AS evidence_count
 			FROM incidents
 		`;
@@ -334,10 +346,9 @@ export async function loadIncidentPage(
 				i.id::text AS id,
 				i.title,
 				i.description AS short_description,
-				i.incident_type,
+				c.subcategory AS incident_type,
 				i.incident_status,
-				i.verification_status,
-				i.impact_level,
+				severity.severity_level AS impact_level,
 				v.victim_id,
 				v.name AS victim_name,
 				v.sector,
@@ -348,7 +359,7 @@ export async function loadIncidentPage(
 				t.primary_timeline_date::text AS best_estimated_incident_date,
 				t.attacker_claimed_at::text AS actor_claim_date,
 				t.publicly_reported_at::text AS first_public_report_date,
-				imp.victim_risk_rating AS victim_risk_level,
+				v.criticality AS victim_risk_level,
 				imp.impact_description AS impact_summary,
 				COALESCE(evidence.evidence_count, 0)::int AS evidence_count,
 				evidence.primary_evidence_url
@@ -360,7 +371,8 @@ export async function loadIncidentPage(
 					v_item.victim_id::text,
 					v_item.sector,
 					v_item.industry,
-					v_item.organization_type
+					v_item.organization_type,
+					v_item.criticality
 				FROM incident_victims v_item
 				WHERE v_item.incident_id = i.id
 				ORDER BY v_item.name ASC NULLS LAST, v_item.victim_id ASC
@@ -373,6 +385,8 @@ export async function loadIncidentPage(
 				ORDER BY a_item.name ASC NULLS LAST, a_item.attacker_id ASC
 				LIMIT 1
 			) a ON true
+			LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
+			LEFT JOIN incident_severity_assessments severity ON severity.incident_id = i.id
 			LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 			LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
 			LEFT JOIN LATERAL (

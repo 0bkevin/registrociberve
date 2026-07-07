@@ -14,7 +14,7 @@ Often consumed on a phone; in Spanish or English.
 ## Product Purpose
 An authoritative, structured registry of cybersecurity incidents affecting
 Venezuelan organizations. Users browse, verify, and cite incidents and track
-the actors, victims, and campaigns involved. Success is twofold: it is trusted
+the actors, victims. Success is twofold: it is trusted
 as *the* credible reference for these events, and it stays genuinely usable by
 non-experts, not just specialists. The core is a product (tool); the home and
 landing surfaces may be more expressive and brand-forward.

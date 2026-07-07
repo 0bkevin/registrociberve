@@ -1,0 +1,10 @@
+3sqsQ-94sXGTy_n3wg0Vh	2026-01-20	malconguerra2 reclama ataque contra el Cuerpo de Investigaciones Científicas, Penales y Criminalísticas (CICPC)	1	1	1	information_content_security	leak_of_confidential_information	high	medium
+Sn0Bjgf3qBb0yHMdJUQSi	2026-01-16	malconguerra2 reclama ataque contra el Instituto Nacional de Transporte Terrestre (INTT) (500 GB)	2	1	1	information_content_security	leak_of_confidential_information	high	medium
+6OU7kNt2-w73Di7TIs9li	2026-01-11	Nova (RALord) reclama ataque de ransomware contra la Organización Cisneros	1	1	1	information_content_security	unauthorised_modification_of_information	medium	medium
+NhPBnh7eLqkha_YNxgh1j	2026-01-05	Robo de fondos en Kontigo: sustraen más de 340.000 USDC de cuentas de usuarios	4	1	1	fraud	unauthorised_financial_transaction	high	high
+I6lWDrc43DlisHCs75Nvd	2026-01-05	ShinchanReal reclama venta de 270K registros de tarjetas de crédito e información personal de Venezuela	1	1	1	information_content_security	leak_of_confidential_information	unknown	medium
+esZJ-HeGTrF-4CoKzRqjS	2026-01-03	Ataque al Sistema Eléctrico Nacional de Venezuela (Corpoelec) durante la operación estadounidense del 3 de enero de 2026	4	1	1	availability	outage	high	medium
+Dk8gkWRnjcpCqNnuRGQ7d	2026-01-02	Fuga de ruta BGP de CANTV (AS8048) desvía tráfico venezolano a través del tránsito italiano Sparkle (enero 2026)	5	1	0	availability	outage	medium	high
+jfLw0wzIKIkOI8K-75zz4	2025-12-27	malconguerra2 reclama publicación de 31,7 GB de datos de la Policía de Chacao	2	1	1	information_content_security	leak_of_confidential_information	unknown	low
+5mbobIucocoJPCmJpQyus	2025-12-26	LockBit 5.0 reclama ataque contra Comercializadora Construtodo	3	1	1	information_content_security	unauthorised_modification_of_information	unknown	medium
+Tuq7B_DKqCAhKiVneMBFd	2025-12-24	LockBit 5.0 reclama ataque contra TEALCA Transferencias y Encomiendas Angulo Lopez C.A.	2	1	1	information_content_security	unauthorised_modification_of_information	unknown	medium

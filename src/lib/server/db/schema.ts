@@ -3,6 +3,7 @@ import { nanoid } from 'nanoid';
 import {
 	boolean,
 	date,
+	foreignKey,
 	index,
 	integer,
 	jsonb,
@@ -29,23 +30,31 @@ const timestamps = {
 const stringArrayJson = <TName extends string>(name: TName) =>
 	jsonb(name).$type<string[]>().notNull().default([]);
 
-export const incidentTypeEnum = pgEnum('incident_type', [
-	'ransomware',
-	'data_breach',
-	'defacement',
-	'phishing',
-	'ddos',
-	'malware',
-	'credential_leak',
-	'account_takeover',
-	'supply_chain',
-	'vulnerability_exploitation',
-	'service_disruption',
+export const incidentClassificationCategoryEnum = pgEnum('incident_classification_category', [
+	'abusive_content',
+	'malicious_code',
+	'information_gathering',
+	'intrusion_attempts',
+	'intrusions',
+	'availability',
+	'information_content_security',
+	'fraud',
+	'vulnerable',
 	'other',
-	'unknown'
+	'undetermined'
 ]);
 
-export const impactLevelEnum = pgEnum('impact_level', ['low', 'medium', 'high', 'critical', 'unknown']);
+export const incidentVectorEnum = pgEnum('incident_vector', [
+	'unknown',
+	'attrition',
+	'web',
+	'email_phishing',
+	'external_removable_media',
+	'impersonation_spoofing',
+	'improper_usage',
+	'loss_theft_equipment',
+	'other'
+]);
 
 export const incidentStatusEnum = pgEnum('incident_status', [
 	'suspected',
@@ -56,21 +65,23 @@ export const incidentStatusEnum = pgEnum('incident_status', [
 	'unknown'
 ]);
 
-export const verificationStatusEnum = pgEnum('verification_status', [
-	'unverified',
-	'partially_verified',
-	'verified',
-	'disputed',
-	'retracted'
+export const actorTypeEnum = pgEnum('actor_type', ['criminal', 'hacktivist', 'state_linked', 'insider', 'unknown']);
+
+export const actorFormEnum = pgEnum('actor_form', [
+	'group',
+	'alias',
+	'coalition',
+	'forum_user',
+	'leak_site_operator',
+	'automated_source',
+	'unknown'
 ]);
 
-export const actorTypeEnum = pgEnum('actor_type', [
-	'ransomware_group',
-	'hacktivist',
-	'state_actor',
-	'cybercriminal',
-	'insider',
-	'other',
+export const motivationEnum = pgEnum('motivation', [
+	'financial',
+	'political',
+	'espionage',
+	'disruption',
 	'unknown'
 ]);
 
@@ -122,12 +133,110 @@ export const evidencePurposeEnum = pgEnum('evidence_purpose', [
 
 export const confidenceLevelEnum = pgEnum('confidence_level', ['low', 'medium', 'high', 'unknown']);
 
-export const victimRiskRatingEnum = pgEnum('victim_risk_rating', [
+export const attributionBasisEnum = pgEnum('attribution_basis', [
+	'actor_claim',
+	'victim_statement',
+	'researcher_assessment',
+	'technical_evidence',
+	'media_report'
+]);
+
+export const incidentSeverityLevelEnum = pgEnum('incident_severity_level', [
+	'baseline_negligible',
+	'baseline_minor',
 	'low',
 	'medium',
 	'high',
+	'severe',
+	'emergency',
+	'unknown'
+]);
+
+export const functionalImpactEnum = pgEnum('functional_impact', [
+	'none',
+	'minimal',
+	'degraded_non_critical',
+	'degraded_critical',
+	'denial_non_critical',
+	'denial_critical',
+	'unknown'
+]);
+
+export const informationImpactEnum = pgEnum('information_impact', [
+	'none',
+	'suspected',
+	'credentials',
+	'personal_data',
+	'sensitive_personal_data',
+	'proprietary_data',
+	'government_sensitive',
+	'integrity_loss',
+	'destructive_loss',
+	'unknown'
+]);
+
+export const recoverabilityEnum = pgEnum('recoverability', [
+	'regular',
+	'supplemented',
+	'extended',
+	'not_recoverable',
+	'unknown'
+]);
+
+export const affectedScopeEnum = pgEnum('affected_scope', [
+	'single_user',
+	'multiple_users',
+	'single_system',
+	'multiple_systems',
+	'organization',
+	'sector',
+	'cross_sector',
+	'national',
+	'unknown'
+]);
+
+export const criticalServiceImpactEnum = pgEnum('critical_service_impact', [
+	'none',
+	'potential',
+	'degraded',
+	'disrupted',
+	'loss_of_control',
+	'unknown'
+]);
+
+export const publicConfidenceImpactEnum = pgEnum('public_confidence_impact', [
+	'none',
+	'limited',
+	'moderate',
+	'significant',
+	'severe',
+	'unknown'
+]);
+
+export const victimKindEnum = pgEnum('victim_kind', [
+	'organization',
+	'person',
+	'system',
+	'service',
+	'dataset',
+	'platform',
+	'unknown'
+]);
+
+export const victimCriticalityEnum = pgEnum('victim_criticality', [
+	'ordinary',
+	'important',
+	'essential',
 	'critical',
 	'unknown'
+]);
+
+export const incidentVictimRoleEnum = pgEnum('incident_victim_role', [
+	'direct_victim',
+	'indirect_victim',
+	'data_subject_group',
+	'affected_users',
+	'infrastructure_provider'
 ]);
 
 export const victimSectorEnum = pgEnum('victim_sector', [
@@ -187,13 +296,89 @@ export const incidents = pgTable(
 		id: primaryId().primaryKey(),
 		title: text('title').notNull(),
 		description: text('description'),
-		incidentType: incidentTypeEnum('incident_type').notNull(),
-		impactLevel: impactLevelEnum('impact_level'),
 		incidentStatus: incidentStatusEnum('incident_status'),
-		verificationStatus: verificationStatusEnum('verification_status'),
 		...timestamps
 	},
-	(table) => [index('incidents_type_idx').on(table.incidentType)]
+	(table) => [index('incidents_status_idx').on(table.incidentStatus)]
+);
+
+export const incidentEvidenceSources = pgTable(
+	'incident_evidence_sources',
+	{
+		id: primaryId().primaryKey(),
+		incidentId: text('incident_id')
+			.notNull()
+			.references(() => incidents.id, { onDelete: 'cascade' }),
+		displayOrder: integer('display_order').notNull(),
+		url: text('url'),
+		archivedUrl: text('archived_url'),
+		title: text('title'),
+		publisherName: text('publisher_name'),
+		publishedAt: date('published_at'),
+		accessedAt: timestamp('accessed_at', { withTimezone: true }),
+		sourceCategory: sourceCategoryEnum('source_category'),
+		evidencePurpose: evidencePurposeEnum('evidence_purpose'),
+		confidenceLevel: confidenceLevelEnum('confidence_level'),
+		supportedClaims: stringArrayJson('supported_claims'),
+		language: text('language'),
+		uncertaintyExplanation: text('uncertainty_explanation'),
+		relevanceExplanation: text('relevance_explanation'),
+		...timestamps
+	},
+	(table) => [unique('incident_evidence_sources_incident_id_display_order_key').on(table.incidentId, table.displayOrder)]
+);
+
+export const incidentClassifications = pgTable(
+	'incident_classifications',
+	{
+		id: primaryId().primaryKey(),
+		incidentId: text('incident_id')
+			.notNull()
+			.references(() => incidents.id, { onDelete: 'cascade' }),
+		taxonomy: text('taxonomy').notNull().default('ENISA_RSIT'),
+		taxonomyVersion: text('taxonomy_version'),
+		category: incidentClassificationCategoryEnum('category').notNull(),
+		subcategory: text('subcategory').notNull(),
+		isPrimary: boolean('is_primary').notNull().default(false),
+		confidenceLevel: confidenceLevelEnum('confidence_level'),
+		rationale: text('rationale'),
+		sourceId: text('source_id'),
+		...timestamps
+	},
+	(table) => [
+		foreignKey({
+			columns: [table.sourceId],
+			foreignColumns: [incidentEvidenceSources.id],
+			name: 'incident_classifications_source_fk'
+		}).onDelete('set null'),
+		index('incident_classifications_incident_idx').on(table.incidentId),
+		index('incident_classifications_category_idx').on(table.category, table.subcategory)
+	]
+);
+
+export const incidentVectors = pgTable(
+	'incident_vectors',
+	{
+		id: primaryId().primaryKey(),
+		incidentId: text('incident_id')
+			.notNull()
+			.references(() => incidents.id, { onDelete: 'cascade' }),
+		vector: incidentVectorEnum('vector').notNull(),
+		vectorDetail: text('vector_detail'),
+		isPrimary: boolean('is_primary').notNull().default(false),
+		confidenceLevel: confidenceLevelEnum('confidence_level'),
+		sourceId: text('source_id'),
+		...timestamps
+	},
+	(table) => [
+		foreignKey({
+			columns: [table.sourceId],
+			foreignColumns: [incidentEvidenceSources.id],
+			name: 'incident_vectors_source_fk'
+		}).onDelete('set null'),
+		index('incident_vectors_incident_idx').on(table.incidentId),
+		index('incident_vectors_vector_idx').on(table.vector)
+	]
 );
 
 export const victims = pgTable(
@@ -207,6 +392,9 @@ export const victims = pgTable(
 		entitySector: victimSectorEnum('entity_sector'),
 		industry: text('industry'),
 		organizationType: organizationTypeEnum('organization_type'),
+		victimKind: victimKindEnum('victim_kind').notNull().default('organization'),
+		criticality: victimCriticalityEnum('criticality').notNull().default('unknown'),
+		publicService: boolean('public_service').notNull().default(false),
 		socialLinks: jsonb('social_links').$type<SocialLink[]>().notNull().default([]),
 		...timestamps
 	},
@@ -230,6 +418,10 @@ export const incidentVictims = pgTable(
 		sector: victimSectorEnum('sector'),
 		industry: text('industry'),
 		organizationType: organizationTypeEnum('organization_type'),
+		victimKind: victimKindEnum('victim_kind').notNull().default('organization'),
+		criticality: victimCriticalityEnum('criticality').notNull().default('unknown'),
+		publicService: boolean('public_service').notNull().default(false),
+		incidentVictimRole: incidentVictimRoleEnum('incident_victim_role').notNull().default('direct_victim'),
 		...timestamps
 	},
 	(table) => [
@@ -247,6 +439,8 @@ export const attackers = pgTable(
 		logoPath: text('logo_path'),
 		aliases: stringArrayJson('aliases'),
 		actorType: actorTypeEnum('actor_type'),
+		actorForm: actorFormEnum('actor_form'),
+		motivation: motivationEnum('motivation'),
 		profileSummary: text('profile_summary'),
 		knownMalwareTypes: stringArrayJson('known_malware_types'),
 		knownMalwareFamilies: stringArrayJson('known_malware_families'),
@@ -269,14 +463,23 @@ export const incidentAttackers = pgTable(
 		name: text('name'),
 		aliases: stringArrayJson('aliases'),
 		incidentRole: incidentRoleEnum('incident_role'),
+		attributionConfidence: confidenceLevelEnum('attribution_confidence'),
+		attributionBasis: attributionBasisEnum('attribution_basis'),
+		claimSourceId: text('claim_source_id'),
 		observedSummary: text('observed_summary'),
 		observedMalwareType: text('observed_malware_type'),
 		observedMalwareFamily: text('observed_malware_family'),
 		observedVariant: text('observed_variant'),
-		observedAttackVector: text('observed_attack_vector'),
 		...timestamps
 	},
-	(table) => [primaryKey({ columns: [table.incidentId, table.attackerId] })]
+	(table) => [
+		primaryKey({ columns: [table.incidentId, table.attackerId] }),
+		foreignKey({
+			columns: [table.claimSourceId],
+			foreignColumns: [incidentEvidenceSources.id],
+			name: 'incident_attackers_claim_source_fk'
+		}).onDelete('set null')
+	]
 );
 
 export const incidentDateSummaries = pgTable(
@@ -325,36 +528,33 @@ export const incidentImpacts = pgTable('incident_impacts', {
 	cveIds: stringArrayJson('cve_ids'),
 	exposedRecordCount: integer('exposed_record_count'),
 	affectedPersonCount: integer('affected_person_count'),
-	victimRiskRating: victimRiskRatingEnum('victim_risk_rating'),
+	confidentialityImpacted: boolean('confidentiality_impacted'),
+	integrityImpacted: boolean('integrity_impacted'),
+	availabilityImpacted: boolean('availability_impacted'),
+	dataImpacted: boolean('data_impacted'),
+	peopleImpacted: boolean('people_impacted'),
+	systemsImpacted: boolean('systems_impacted'),
+	moneyImpacted: boolean('money_impacted'),
+	serviceAvailabilityImpacted: boolean('service_availability_impacted'),
 	impactDescription: text('impact_description'),
 	...timestamps
 });
 
-export const incidentEvidenceSources = pgTable(
-	'incident_evidence_sources',
-	{
-		id: primaryId().primaryKey(),
-		incidentId: text('incident_id')
-			.notNull()
-			.references(() => incidents.id, { onDelete: 'cascade' }),
-		displayOrder: integer('display_order').notNull(),
-		url: text('url'),
-		archivedUrl: text('archived_url'),
-		title: text('title'),
-		publisherName: text('publisher_name'),
-		publishedAt: date('published_at'),
-		accessedAt: timestamp('accessed_at', { withTimezone: true }),
-		sourceCategory: sourceCategoryEnum('source_category'),
-		evidencePurpose: evidencePurposeEnum('evidence_purpose'),
-		confidenceLevel: confidenceLevelEnum('confidence_level'),
-		supportedClaims: stringArrayJson('supported_claims'),
-		language: text('language'),
-		uncertaintyExplanation: text('uncertainty_explanation'),
-		relevanceExplanation: text('relevance_explanation'),
-		...timestamps
-	},
-	(table) => [unique('incident_evidence_sources_incident_id_display_order_key').on(table.incidentId, table.displayOrder)]
-);
+export const incidentSeverityAssessments = pgTable('incident_severity_assessments', {
+	incidentId: text('incident_id')
+		.primaryKey()
+		.references(() => incidents.id, { onDelete: 'cascade' }),
+	severityLevel: incidentSeverityLevelEnum('severity_level').notNull().default('unknown'),
+	functionalImpact: functionalImpactEnum('functional_impact').notNull().default('unknown'),
+	informationImpact: informationImpactEnum('information_impact').notNull().default('unknown'),
+	recoverability: recoverabilityEnum('recoverability').notNull().default('unknown'),
+	affectedScope: affectedScopeEnum('affected_scope').notNull().default('unknown'),
+	criticalServiceImpact: criticalServiceImpactEnum('critical_service_impact').notNull().default('unknown'),
+	publicConfidenceImpact: publicConfidenceImpactEnum('public_confidence_impact').notNull().default('unknown'),
+	rationale: text('rationale'),
+	confidenceLevel: confidenceLevelEnum('confidence_level').notNull().default('unknown'),
+	...timestamps
+});
 
 export const incidentVerifications = pgTable('incident_verifications', {
 	incidentId: text('incident_id')
@@ -449,6 +649,8 @@ export const recordTranslations = pgTable(
 
 
 export const incidentsRelations = relations(incidents, ({ one, many }) => ({
+	classifications: many(incidentClassifications),
+	vectors: many(incidentVectors),
 	victims: many(incidentVictims),
 	attackers: many(incidentAttackers),
 	dateSummary: one(incidentDateSummaries, {
@@ -464,6 +666,24 @@ export const incidentsRelations = relations(incidents, ({ one, many }) => ({
 	verification: one(incidentVerifications, {
 		fields: [incidents.id],
 		references: [incidentVerifications.incidentId]
+	}),
+	severityAssessment: one(incidentSeverityAssessments, {
+		fields: [incidents.id],
+		references: [incidentSeverityAssessments.incidentId]
+	})
+}));
+
+export const incidentClassificationsRelations = relations(incidentClassifications, ({ one }) => ({
+	incident: one(incidents, {
+		fields: [incidentClassifications.incidentId],
+		references: [incidents.id]
+	})
+}));
+
+export const incidentVectorsRelations = relations(incidentVectors, ({ one }) => ({
+	incident: one(incidents, {
+		fields: [incidentVectors.incidentId],
+		references: [incidents.id]
 	})
 }));
 
@@ -518,6 +738,13 @@ export const incidentImpactsRelations = relations(incidentImpacts, ({ one }) => 
 	})
 }));
 
+export const incidentSeverityAssessmentsRelations = relations(incidentSeverityAssessments, ({ one }) => ({
+	incident: one(incidents, {
+		fields: [incidentSeverityAssessments.incidentId],
+		references: [incidents.id]
+	})
+}));
+
 export const incidentEvidenceSourcesRelations = relations(incidentEvidenceSources, ({ one }) => ({
 	incident: one(incidents, {
 		fields: [incidentEvidenceSources.incidentId],
@@ -534,10 +761,16 @@ export const incidentVerificationsRelations = relations(incidentVerifications, (
 
 export type Incident = typeof incidents.$inferSelect;
 export type NewIncident = typeof incidents.$inferInsert;
+export type IncidentClassification = typeof incidentClassifications.$inferSelect;
+export type NewIncidentClassification = typeof incidentClassifications.$inferInsert;
+export type IncidentVector = typeof incidentVectors.$inferSelect;
+export type NewIncidentVector = typeof incidentVectors.$inferInsert;
 export type Victim = typeof victims.$inferSelect;
 export type NewVictim = typeof victims.$inferInsert;
 export type Attacker = typeof attackers.$inferSelect;
 export type NewAttacker = typeof attackers.$inferInsert;
+export type IncidentSeverityAssessment = typeof incidentSeverityAssessments.$inferSelect;
+export type NewIncidentSeverityAssessment = typeof incidentSeverityAssessments.$inferInsert;
 export type RecordCorrectionReport = typeof recordCorrectionReports.$inferSelect;
 export type NewRecordCorrectionReport = typeof recordCorrectionReports.$inferInsert;
 export type IncidentSubmission = typeof incidentSubmissions.$inferSelect;

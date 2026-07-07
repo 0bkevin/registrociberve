@@ -1,0 +1,10 @@
+UtEfx9noKIrz-w9RUZGW9	2022-06-27	TeamHDP filtra más de 5.000 archivos confidenciales de la Junta Permanente de Evaluación de la Armada Bolivariana	4	1	1	information_content_security	leak_of_confidential_information	high	medium
+m4gbJkgk3rEA1rMW9tuzW	2022-06-04	Hackean la cuenta de Twitter de El Universal para promover una estafa de NFT 'Goblintown'	3	1	1	intrusions	unprivileged_account_compromise	medium	high
+vk4PihG4SEcsLET7wuBhN	2021-12-30	Bl@Ckt0r reclama ataque contra la Universidad Nacional Experimental de la Gran Caracas (UNEXCA)	3	1	1	information_content_security	leak_of_confidential_information	unknown	medium
+k8NVJo5ewtmkOzNO8yEh-	2021-10-08	LockBit reclama ataque contra Destilerías Unidas, S.A.	1	1	1	information_content_security	unauthorised_modification_of_information	unknown	medium
+f2FjqgqffnxCQajaprD-f	2021-09-15	Ciberataque masivo contra el Banco de Venezuela, S.A. (septiembre de 2021)	6	1	1	availability	outage	high	high
+5xd-GbXZCXHIOY7XjyAU0	2021-09-14	TeamHDP/System Failure filtra registros de la DGCIM; SEBIN queda como mencion secundaria	7	1	1	information_content_security	leak_of_confidential_information	high	medium
+iyhuKwhkyYDNo5Zo7Yz1j	2021-09-10	LockBit reclama ataque contra Cencozotti S.A.	2	1	1	information_content_security	unauthorised_modification_of_information	unknown	medium
+IxmdRxD8qwJv7I4PAbB34	2021-08-16	TeamHDP vulnera el sistema de mensajería interna del Tribunal Supremo de Justicia (TSJ) de Venezuela	3	1	1	information_content_security	leak_of_confidential_information	medium	medium
+vnNnWMyZEUs-2cdl6WPkO	2021-07-07	ESET descubre la campaña de espionaje 'Bandidos' con el RAT Bandook contra redes corporativas en Venezuela	3	1	1	malicious_code	infected_system	medium	high
+kntYvGJCHQ9uzqYrbLQaB	2021-07-06	TeamHDP altera las pantallas de información de vuelos de los aeropuertos de Maiquetía y Porlamar con mensajes contra Maduro	4	1	1	information_content_security	unauthorised_modification_of_information	medium	high

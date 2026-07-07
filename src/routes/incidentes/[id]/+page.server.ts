@@ -14,7 +14,6 @@ type IncidentRecord = {
 		incident_type: string | null;
 		impact_level: string | null;
 		incident_status: string | null;
-		verification_status: string | null;
 	};
 	victim: {
 		id: string | null;
@@ -24,6 +23,10 @@ type IncidentRecord = {
 		sector: string | null;
 		industry: string | null;
 		organization_type: string | null;
+		victim_kind: string | null;
+		criticality: string | null;
+		public_service: boolean | null;
+		incident_victim_role: string | null;
 		country: string | null;
 		country_code: string | null;
 		state: string | null;
@@ -36,6 +39,10 @@ type IncidentRecord = {
 		name: string | null;
 		aliases: string[];
 		actor_type: string | null;
+		actor_form: string | null;
+		motivation: string | null;
+		attribution_confidence: string | null;
+		attribution_basis: string | null;
 		summary: string | null;
 		attack_vector: string | null;
 		malware_family: string | null;
@@ -106,10 +113,9 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'title', i.title,
 					'short_description', i.description,
 					'detailed_description', i.description,
-					'incident_type', i.incident_type,
-					'impact_level', i.impact_level,
-					'incident_status', i.incident_status,
-					'verification_status', i.verification_status
+					'incident_type', c.subcategory,
+					'impact_level', severity.severity_level,
+					'incident_status', i.incident_status
 				) AS incident,
 				jsonb_build_object(
 					'id', v.victim_id::text,
@@ -119,6 +125,10 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'sector', v.sector,
 					'industry', v.industry,
 					'organization_type', v.organization_type,
+					'victim_kind', v.victim_kind,
+					'criticality', v.criticality,
+					'public_service', v.public_service,
+					'incident_victim_role', v.incident_victim_role,
 					'country', NULL::text,
 					'country_code', NULL::text,
 					'state', NULL::text,
@@ -131,9 +141,13 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'name', a.name,
 					'logo_path', aa.logo_path,
 					'aliases', COALESCE(a.aliases, '[]'::jsonb),
-					'actor_type', a.incident_role,
+					'actor_type', aa.actor_type,
+					'actor_form', aa.actor_form,
+					'motivation', aa.motivation,
+					'attribution_confidence', a.attribution_confidence,
+					'attribution_basis', a.attribution_basis,
 					'summary', a.observed_summary,
-					'attack_vector', a.observed_attack_vector,
+					'attack_vector', vec.vector,
 					'malware_family', a.observed_malware_family
 				) AS attacker,
 				jsonb_build_object(
@@ -144,7 +158,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'events', COALESCE(events.items, '[]'::jsonb)
 				) AS timeline,
 				jsonb_build_object(
-					'victim_risk_level', imp.victim_risk_rating,
+					'victim_risk_level', severity.severity_level,
 					'impact_summary', imp.impact_description,
 					'affected_systems', COALESCE(imp.affected_system_types, '[]'::jsonb),
 					'compromised_information', COALESCE(imp.exposed_data_types, '[]'::jsonb),
@@ -167,6 +181,9 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			LEFT JOIN victims vv ON vv.id = v.victim_id
 			LEFT JOIN incident_attackers a ON a.incident_id = i.id
 			LEFT JOIN attackers aa ON aa.id = a.attacker_id
+			LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
+			LEFT JOIN incident_primary_vectors vec ON vec.incident_id = i.id
+			LEFT JOIN incident_severity_assessments severity ON severity.incident_id = i.id
 			LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 			LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
 			LEFT JOIN incident_verifications ver ON ver.incident_id = i.id
@@ -220,8 +237,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'registry_total', (SELECT count(*)::int FROM incidents),
 					'same_type_count', (
 						SELECT count(*)::int
-						FROM incidents same_type
-						WHERE same_type.incident_type = i.incident_type
+						FROM incident_primary_classifications same_type
+						WHERE same_type.subcategory = c.subcategory
 					),
 					'same_year_count', (
 						SELECT count(*)::int
@@ -244,9 +261,9 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						ELSE (
 							SELECT count(DISTINCT actor_link.incident_id)::int
 							FROM incident_attackers actor_link
-							JOIN incidents actor_incident ON actor_incident.id = actor_link.incident_id
+							JOIN incident_severity_assessments actor_severity ON actor_severity.incident_id = actor_link.incident_id
 							WHERE actor_link.attacker_id = a.attacker_id
-								AND actor_incident.impact_level IN ('high', 'critical')
+								AND actor_severity.severity_level IN ('high', 'severe', 'emergency')
 						)
 					END,
 					'victim_incident_count', CASE
@@ -262,9 +279,9 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						ELSE (
 							SELECT count(DISTINCT victim_link.incident_id)::int
 							FROM incident_victims victim_link
-							JOIN incidents victim_incident ON victim_incident.id = victim_link.incident_id
+							JOIN incident_severity_assessments victim_severity ON victim_severity.incident_id = victim_link.incident_id
 							WHERE victim_link.victim_id = v.victim_id
-								AND victim_incident.impact_level IN ('high', 'critical')
+								AND victim_severity.severity_level IN ('high', 'severe', 'emergency')
 						)
 					END,
 					'yearly_counts', (

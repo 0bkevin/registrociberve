@@ -250,7 +250,7 @@
 		{/if}
 
 		{#if isSuccess}
-			<p class="rounded-md border border-verified/25 bg-verified/10 px-3 py-2 text-sm font-medium text-verified">
+			<p class="rounded-md border border-success/25 bg-success/10 px-3 py-2 text-sm font-medium text-success">
 				{copy.success}
 			</p>
 		{/if}

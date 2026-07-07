@@ -11,7 +11,6 @@ export type RecentIncident = {
 	id: string;
 	title: string;
 	incident_type: string | null;
-	verification_status: string | null;
 	victim_id: string | null;
 	victim_name: string | null;
 	attacker_id: string | null;
@@ -28,9 +27,6 @@ export type MonthPoint = { year: number; month: number; count: number };
 
 export type SummaryRow = {
 	incidents: number;
-	verified: number;
-	partial: number;
-	unverified: number;
 	organizations: number;
 	actors: number;
 	sources: number;

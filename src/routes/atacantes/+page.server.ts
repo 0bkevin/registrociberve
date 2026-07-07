@@ -10,6 +10,8 @@ type AttackerRow = {
 	name: string | null;
 	aliases: string[];
 	actor_type: string | null;
+	actor_form: string | null;
+	motivation: string | null;
 	summary: string | null;
 	malware_type: string | null;
 	malware_family: string | null;
@@ -38,6 +40,8 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 					ELSE '[]'::jsonb
 				END AS aliases,
 				a.actor_type,
+				a.actor_form,
+				a.motivation,
 				a.profile_summary AS summary,
 				CASE
 					WHEN jsonb_typeof(a.known_malware_types) = 'array' THEN a.known_malware_types->>0

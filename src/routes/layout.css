@@ -9,8 +9,8 @@
  * RegistroCiberVE design tokens (see DESIGN.md).
  * Restrained, single-accent: vinotinto (deep Venezuelan wine-red) is the only
  * brand/interactive color, over neutrals faintly tinted toward the wine hue.
- * Green/amber are functional verification signals only. No second palette,
- * no hardcoded hex in components: everything resolves to a token.
+ * Feedback colors stay functional only. No second palette, no hardcoded hex in
+ * components: everything resolves to a token.
  */
 :root {
 	--background: oklch(0.99 0.004 20);
@@ -38,11 +38,9 @@
 	--input: oklch(0.9 0.006 20);
 	--ring: oklch(0.4 0.13 16);
 
-	/* Functional verification status (never decorative) */
-	--verified: oklch(0.5 0.09 150);
-	--verified-foreground: oklch(0.99 0.004 20);
-	--partial: oklch(0.58 0.1 78);
-	--partial-foreground: oklch(0.21 0.012 20);
+	/* Functional success feedback (never decorative) */
+	--success: oklch(0.5 0.09 150);
+	--success-foreground: oklch(0.99 0.004 20);
 
 	/* Charts: monochrome vinotinto + neutral ramp */
 	--chart-1: oklch(0.4 0.13 16);
@@ -65,10 +63,6 @@
 	--hero-line: oklch(1 0 0 / 0.14);
 	--hero-bar: oklch(1 0 0 / 0.26);
 	--hero-bar-peak: oklch(0.88 0.07 34);
-	/* Verification tints tuned for legibility on the constant wine field (status
-	   is still carried by icon + label, so these stay color-independent). */
-	--hero-verified: oklch(0.82 0.11 150);
-	--hero-partial: oklch(0.86 0.1 85);
 	/* Bold-hero extras: a brighter wine accent for the live data stream, and a
 	   panel tint for inset elements floated on the drenched field. */
 	--hero-accent: oklch(0.74 0.13 22);
@@ -121,10 +115,8 @@
 	--input: oklch(1 0 0 / 15%);
 	--ring: oklch(0.66 0.12 14);
 
-	--verified: oklch(0.72 0.1 150);
-	--verified-foreground: oklch(0.18 0.02 150);
-	--partial: oklch(0.8 0.1 82);
-	--partial-foreground: oklch(0.2 0.03 78);
+	--success: oklch(0.72 0.1 150);
+	--success-foreground: oklch(0.18 0.02 150);
 
 	--chart-1: oklch(0.66 0.12 14);
 	--chart-2: oklch(0.56 0.11 16);
@@ -155,12 +147,8 @@
 	--color-hero-accent: var(--hero-accent);
 	--color-hero-panel: var(--hero-panel);
 	--color-logo-surface: var(--logo-surface);
-	--color-hero-verified: var(--hero-verified);
-	--color-hero-partial: var(--hero-partial);
-	--color-verified: var(--verified);
-	--color-verified-foreground: var(--verified-foreground);
-	--color-partial: var(--partial);
-	--color-partial-foreground: var(--partial-foreground);
+	--color-success: var(--success);
+	--color-success-foreground: var(--success-foreground);
 	--color-sidebar-ring: var(--sidebar-ring);
 	--color-sidebar-border: var(--sidebar-border);
 	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);

@@ -12,7 +12,7 @@
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
-	import { copy, formatDate, orgTypeLabel, sectorLabel, typeLabel } from '$lib/i18n';
+	import { copy, criticalityLabel, formatDate, orgTypeLabel, sectorLabel, typeLabel, victimKindLabel } from '$lib/i18n';
 	import {
 		buildSeoTitle,
 		compactText,
@@ -26,11 +26,10 @@
 	type Incident = {
 		id: string;
 		title: string | null;
-		short_description: string | null;
-		incident_type: string | null;
-		impact_level: string | null;
-		verification_status: string | null;
-		incident_date: string | null;
+	short_description: string | null;
+	incident_type: string | null;
+	impact_level: string | null;
+	incident_date: string | null;
 		attacker_name: string | null;
 		attacker_type: string | null;
 	};
@@ -44,6 +43,9 @@
 			sector: string | null;
 			industry: string | null;
 			organization_type: string | null;
+			victim_kind: string | null;
+			criticality: string | null;
+			public_service: boolean | null;
 			country: string | null;
 			country_code: string | null;
 			state: string | null;
@@ -166,6 +168,9 @@
 		incidents: t.incident.statIncidents,
 		highImpact: t.incident.highImpact,
 		rank: lang === 'es' ? 'Rango' : 'Rank',
+		targetKind: lang === 'es' ? 'Tipo de objetivo' : 'Target kind',
+		criticality: lang === 'es' ? 'Criticidad' : 'Criticality',
+		publicService: lang === 'es' ? 'Servicio publico' : 'Public service',
 		active: lang === 'es' ? 'Activo' : 'Active',
 		employees: lang === 'es' ? 'Empleados' : 'Employees',
 		yearly: lang === 'es' ? 'Incidentes por año' : 'Incidents by year',
@@ -448,6 +453,18 @@
 						<div class="flex flex-col gap-1 border-b border-border pb-3">
 							<dt class="font-medium text-muted-foreground">{t.incident.orgType}</dt>
 							<dd class="text-base font-bold text-foreground">{orgTypeLabel(victim.organization_type, lang)}</dd>
+						</div>
+						<div class="flex flex-col gap-1 border-b border-border pb-3">
+							<dt class="font-medium text-muted-foreground">{shareLabels.targetKind}</dt>
+							<dd class="text-base font-bold text-foreground">{victimKindLabel(victim.victim_kind, lang)}</dd>
+						</div>
+						<div class="flex flex-col gap-1 border-b border-border pb-3">
+							<dt class="font-medium text-muted-foreground">{shareLabels.criticality}</dt>
+							<dd class="text-base font-bold text-foreground">{criticalityLabel(victim.criticality, lang)}</dd>
+						</div>
+						<div class="flex flex-col gap-1 border-b border-border pb-3">
+							<dt class="font-medium text-muted-foreground">{shareLabels.publicService}</dt>
+							<dd class="text-base font-bold text-foreground">{victim.public_service ? (lang === 'es' ? 'Si' : 'Yes') : 'No'}</dd>
 						</div>
 						{#if employeeRange}
 							<div class="flex flex-col gap-1 border-b border-border pb-3">

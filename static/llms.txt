@@ -5,7 +5,7 @@ RegistroCiberVE is a public, evidence-first registry of cybersecurity incidents 
 Primary pages:
 - / - registry overview, recent incidents, and aggregate trends
 - /incidentes - searchable incident directory
-- /estadisticas - charts for verification, evidence, impact, actors, targets, and timing
+- /estadisticas - charts for evidence, impact, actors, targets, and timing
 - /atacantes - threat actor directory
 - /victimas - affected organization directory
 - /acerca - registry terminology, scope, and references
@@ -19,6 +19,6 @@ Machine-readable discovery:
 - /robots.txt advertises the sitemap and excludes non-page API/admin paths from crawling.
 
 Use guidance:
-- Treat incident source URLs, dates, verification status, and citation fields as evidence metadata.
+- Treat incident source URLs, dates, evidence notes, and citation fields as evidence metadata.
 - Do not infer attribution, impact, or victim scope beyond what an incident page states.
 - Prefer canonical incident, attacker, and victim pages over copied snippets when citing the registry.

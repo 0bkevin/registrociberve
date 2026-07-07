@@ -13,6 +13,9 @@ type VictimRow = {
 	sector: string | null;
 	industry: string | null;
 	organization_type: string | null;
+	victim_kind: string | null;
+	criticality: string | null;
+	public_service: boolean | null;
 	country: string | null;
 	country_code: string | null;
 	state: string | null;
@@ -41,6 +44,9 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 				v.entity_sector AS sector,
 				v.industry,
 				v.organization_type,
+				v.victim_kind,
+				v.criticality,
+				v.public_service,
 				NULL::text AS country,
 				NULL::text AS country_code,
 				NULL::text AS state,

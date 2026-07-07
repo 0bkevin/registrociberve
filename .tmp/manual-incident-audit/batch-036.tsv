@@ -1,0 +1,10 @@
+-fswzO0QKCpF_Z6Y2QZK0	2016-12-02	Ataque DDoS contra enlaces de CANTV/PDVSA y colapso del sistema de pagos CrediCard en Venezuela (diciembre 2016)	8	1	1	availability	distributed_denial_of_service	high	high
+q7O1j6KMokMLjwB3XxfFi	2016-06-30	Secuestro de la cuenta de Twitter del portal de noticias venezolano Analítica.com	3	1	1	intrusions	unprivileged_account_compromise	medium	high
+XIIVYe8-bv87Iia6cIQgo	2016-06-08	Compromiso de la cuenta oficial de Twitter del IVSS para difundir mensajes falsos sobre la salud del presidente	2	1	1	intrusions	unprivileged_account_compromise	low	high
+EPrs1TEjQlRHlshc5LlRw	2016-05-06	Toma de la cuenta de Twitter del periodista Nelson Bocaranda mediante SIM swap	5	1	1	intrusions	unprivileged_account_compromise	medium	high
+go4OXc2UOWw2XMqkFSBAZ	2016-04-26	Hackeo de la cuenta de Facebook del defensor de DDHH Humberto Prado en una campaña de difamación	5	1	1	intrusions	unprivileged_account_compromise	low	high
+lBwyzh4PJw43goq0TcTXq	2016-02-11	Hackeo de la cuenta de Twitter del locutor Luis Chataing	5	1	1	intrusions	unprivileged_account_compromise	low	high
+_Sv247H41DZLCE3n6F8l6	2015-12-09	Campaña de ciberespionaje 'Packrat' con troyanos de acceso remoto contra periodistas, activistas y políticos de Venezuela y otros países de América Latina	6	1	1	malicious_code	infected_system	high	high
+VbBnnVqDdj0gSjelvD4dy	2014-06-22	Anonymous Venezuela defacea el sitio web de CANTV (www.cantv.com.ve)	2	1	1	information_content_security	unauthorised_modification_of_information	medium	high
+lulzsecperu-psuv-twitter-takeover-2014-02-14	2014-02-14	LulzSecPeru toma la cuenta de Twitter del PSUV durante #OpVenezuela	3	1	1	intrusions	unprivileged_account_compromise	medium	high
+tAywzFCALYrs94_kFuqHZ	2014-02-14	OpVenezuela 2014: Anonymous y aliados reclaman ataques contra sitios oficiales venezolanos	6	1	1	information_content_security	unauthorised_modification_of_information	medium	high

@@ -16,8 +16,8 @@ type MonthRow = { year: number | null; month: number | null; count: number };
 /**
  * The landing payload for the home page (`/`). Leads with the
  * record's scale (summary) and its growth over time (monthly series), then
- * breaks the record down across the dimensions that matter — incident type,
- * affected sector, threat actor, organization type — and closes on what was
+ * breaks the record down across the dimensions that matter — incident
+ * classification, affected sector, threat actor, organization type — and closes on what was
  * last added (recent). The breakdowns mirror the dedicated /estadisticas queries.
  */
 export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform | null): Promise<LandingData> {
@@ -29,9 +29,6 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 				sql<SummaryRow[]>`
 					SELECT
 						count(*)::int AS incidents,
-						count(*) FILTER (WHERE verification_status = 'verified')::int AS verified,
-						count(*) FILTER (WHERE verification_status = 'partially_verified')::int AS partial,
-						count(*) FILTER (WHERE verification_status = 'unverified')::int AS unverified,
 						(SELECT count(*)::int FROM victims) AS organizations,
 						(SELECT count(*)::int FROM attackers) AS actors,
 						(SELECT count(*)::int FROM incident_evidence_sources) AS sources
@@ -49,8 +46,9 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					ORDER BY year ASC, month ASC
 				`,
 				sql<CountRow[]>`
-					SELECT COALESCE(i.incident_type::text, 'unknown') AS label, count(*)::int AS count
+					SELECT COALESCE(c.subcategory, 'undetermined') AS label, count(*)::int AS count
 					FROM incidents i
+					LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
 					GROUP BY label
 					ORDER BY count DESC, label ASC
 				`,
@@ -81,8 +79,7 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					SELECT
 						i.id::text AS id,
 						i.title,
-						i.incident_type,
-						i.verification_status,
+						c.subcategory AS incident_type,
 						v.victim_id,
 						v.name AS victim_name,
 						v.logo_path AS victim_logo_path,
@@ -109,6 +106,7 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 						SELECT count(id)::int AS evidence_count
 						FROM incident_evidence_sources WHERE incident_id = i.id
 					) evidence ON true
+					LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
 					ORDER BY
 						COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) DESC NULLS LAST,
 						i.title ASC

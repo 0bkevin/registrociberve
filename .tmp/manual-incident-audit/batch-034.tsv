@@ -1,0 +1,10 @@
+tbguardians-ciara-2017-08-07	2017-08-07	The Binary Guardians lista el dominio CIARA entre los portales afectados por la campana del 7 de agosto de 2017	1	1	1	information_content_security	unauthorised_modification_of_information	low	medium
+mud-unidadvenezuela-defacement-2017-08-06	2017-08-06	La página de la MUD/Unidad Venezuela es defaceada por segunda vez en agosto de 2017	3	1	0	information_content_security	unauthorised_modification_of_information	low	high
+4HlvGdU617QavQC3F1knn	2017-07-31	The Binary Guardians defacea el sitio web del CNE y toma su cuenta de Twitter tras la elección de la Constituyente venezolana (julio 2017)	13	1	1	information_content_security	unauthorised_modification_of_information	medium	high
+tbguardians-vtv-2017-07-31	2017-07-31	The Binary Guardians deja fuera de servicio el portal de VTV tras la elección Constituyente venezolana	5	1	1	availability	outage	low	high
+tbguardians-antv-2017-07-31	2017-07-31	The Binary Guardians reporta ANTV entre los portales gubernamentales afectados tras la elección Constituyente	3	1	1	availability	outage	low	medium
+tbguardians-mppeuct-2017-07-31	2017-07-31	The Binary Guardians vulnera el portal del MPPEUCT tras la elección Constituyente	3	1	1	availability	outage	low	medium
+mud-unidadvenezuela-defacement-2017-07-29	2017-07-29	La página de la MUD/Unidad Venezuela es defaceada antes de la elección Constituyente	5	1	0	information_content_security	unauthorised_modification_of_information	low	high
+2eCgRljE7emYUP6n_Jzim	2017-05-06	TeamHDP (#LaListaJustin) vulnera el sistema del Carnet de la Patria, anula afiliaciones y divulga datos de funcionarios y usuarios	3	1	1	information_content_security	leak_of_confidential_information	high	high
+Fa_h1SB76ewehMBM1payZ	2017-03-20	Ciberataques contra el sitio web de la ONG de derechos humanos COFAVIC (diciembre 2016 y marzo 2017)	4	1	1	availability	outage	low	high
+correo-caroni-webattack-2017-03-10	2017-03-10	Correo del Caroni saca su portal de linea tras ataque cibernetico	2	1	1	availability	outage	medium	high

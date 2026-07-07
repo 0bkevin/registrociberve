@@ -11,13 +11,15 @@ type AttackerRecord = {
 		name: string | null;
 		aliases: string[];
 		actor_type: string | null;
+		actor_form: string | null;
+		motivation: string | null;
 		summary: string | null;
 		malware_type: string | null;
-			malware_family: string | null;
-			variant: string | null;
-			attack_vector: string | null;
-			logo_path: string | null;
-		};
+		malware_family: string | null;
+		variant: string | null;
+		attack_vector: string | null;
+		logo_path: string | null;
+	};
 	summary: {
 		incident_count: number;
 		first_incident_date: string | null;
@@ -35,7 +37,6 @@ type AttackerRecord = {
 		short_description: string | null;
 		incident_type: string | null;
 		impact_level: string | null;
-		verification_status: string | null;
 		incident_date: string | null;
 		victim_name: string | null;
 		victim_sector: string | null;
@@ -57,6 +58,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'logo_path', a.logo_path,
 					'aliases', COALESCE(a.aliases, '[]'::jsonb),
 					'actor_type', a.actor_type,
+					'actor_form', a.actor_form,
+					'motivation', a.motivation,
 					'summary', a.profile_summary,
 					'malware_type', a.known_malware_types->>0,
 					'malware_family', a.known_malware_families->>0,
@@ -67,13 +70,14 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'incident_count', count(i.id)::int,
 					'first_incident_date', min(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text,
 					'last_incident_date', max(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text,
-					'high_impact_count', count(*) FILTER (WHERE i.impact_level IN ('high', 'critical'))::int
+					'high_impact_count', count(*) FILTER (WHERE severity.severity_level IN ('high', 'severe', 'emergency'))::int
 				) AS summary,
 				share.stats AS share_stats,
 				COALESCE(incidents.items, '[]'::jsonb) AS incidents
 			FROM attackers a
 			LEFT JOIN incident_attackers ia ON ia.attacker_id = a.id
 			LEFT JOIN incidents i ON i.id = ia.incident_id
+			LEFT JOIN incident_severity_assessments severity ON severity.incident_id = i.id
 			LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 			LEFT JOIN LATERAL (
 				SELECT jsonb_agg(
@@ -81,9 +85,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						'id', i_list.id::text,
 						'title', i_list.title,
 						'short_description', i_list.description,
-						'incident_type', i_list.incident_type,
-						'impact_level', i_list.impact_level,
-						'verification_status', i_list.verification_status,
+						'incident_type', c_list.subcategory,
+						'impact_level', severity_list.severity_level,
 						'incident_date', COALESCE(t_list.primary_timeline_date, t_list.attacker_claimed_at, t_list.publicly_reported_at)::text,
 						'victim_name', iv.name,
 						'victim_sector', iv.sector,
@@ -93,6 +96,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				) AS items
 				FROM incident_attackers ia_list
 				JOIN incidents i_list ON i_list.id = ia_list.incident_id
+				LEFT JOIN incident_primary_classifications c_list ON c_list.incident_id = i_list.id
+				LEFT JOIN incident_severity_assessments severity_list ON severity_list.incident_id = i_list.id
 				LEFT JOIN incident_date_summaries t_list ON t_list.incident_id = i_list.id
 				LEFT JOIN incident_victims iv ON iv.incident_id = i_list.id
 				WHERE ia_list.attacker_id = a.id

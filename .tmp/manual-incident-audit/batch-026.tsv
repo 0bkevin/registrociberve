@@ -1,0 +1,10 @@
+aporrea-ddos-2023-05-07	2023-05-07	Aporrea.org reporta ataque DDoS contra su portal en mayo de 2023	2	1	1	availability	distributed_denial_of_service	medium	high
+Hfe-CbghBy43rhmmfR1mw	2023-05-05	Grupo 'Sistem Fail' reivindica filtración de datos de 90.000 cuentas del Sistema Patria	4	1	1	information_content_security	leak_of_confidential_information	high	high
+gA28R8GIKXbbXHuY5xZIl	2023-05-04	Defacement de la web del Ministerio Público de Venezuela y presunta brecha de cuentas del Sistema Patria por 'Sistem Fail' / TeamHDP	5	1	1	information_content_security	unauthorised_modification_of_information	medium	high
+diario-panorama-domain-impersonation-2023-05-03	2023-05-03	Diario Panorama denuncia suplantacion de identidad en su dominio web	2	1	1	fraud	phishing	medium	high
+GJsVEnOBA9CbIpL6nTfIK	2023-04-21	BlackCat reclama ataque contra C.A. de Seguros La Occidental	5	1	1	information_content_security	unauthorised_modification_of_information	unknown	medium
+alertas24-whatsapp-impersonation-2023-04-20	2023-04-20	Suplantan a Alertas 24 para difundir una cadena falsa por WhatsApp	1	1	1	fraud	phishing	low	high
+H7-w_sd3CWLwpIxDYXrnv	2023-04-19	LockBit 3.0 reclama ataque contra Banco de Venezuela, S.A.	4	1	1	information_content_security	unauthorised_modification_of_information	high	high
+okXI2zOvXk-o1qPBtdR6l	2023-04-11	Defacement del portal en español de teleSUR (telesurtv.net) por TeamHDP	2	1	1	information_content_security	unauthorised_modification_of_information	low	high
+1FsLg8H5Atweongg5j7wV	2023-03-10	Royal reclama ataque contra Ferretería EPA C.A.	3	1	1	information_content_security	unauthorised_modification_of_information	unknown	medium
+el-nacional-false-copyright-restriction-2023-03-06	2023-03-06	El Nacional queda limitado por falsa denuncia enviada con identidad de Roberto Deniz	1	1	1	fraud	phishing	medium	high

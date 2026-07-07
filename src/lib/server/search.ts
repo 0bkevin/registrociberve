@@ -59,7 +59,7 @@ export async function searchAll(
 				SELECT
 					i.id::text AS id,
 					i.title,
-					i.incident_type::text AS incident_type,
+					c.subcategory AS incident_type,
 					COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)::text AS date,
 					(
 						SELECT iv.name
@@ -70,17 +70,26 @@ export async function searchAll(
 					) AS victim_name
 				FROM incidents i
 				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
+				LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
 				WHERE
 					i.title ILIKE ${pat}
 					OR i.description ILIKE ${pat}
+					OR concat_ws(' ', c.category, c.subcategory) ILIKE ${pat}
+					OR EXISTS (
+						SELECT 1 FROM incident_primary_vectors vec
+						WHERE vec.incident_id = i.id
+							AND concat_ws(' ', vec.vector, vec.vector_detail) ILIKE ${pat}
+					)
 					OR EXISTS (
 						SELECT 1 FROM incident_victims iv
 						WHERE iv.incident_id = i.id
-						AND (iv.name ILIKE ${pat} OR iv.sector::text ILIKE ${pat})
+						AND concat_ws(' ', iv.name, iv.sector, iv.industry, iv.organization_type, iv.victim_kind, iv.criticality) ILIKE ${pat}
 					)
 					OR EXISTS (
 						SELECT 1 FROM incident_attackers ia
-						WHERE ia.incident_id = i.id AND ia.name ILIKE ${pat}
+						LEFT JOIN attackers at ON at.id = ia.attacker_id
+						WHERE ia.incident_id = i.id
+							AND concat_ws(' ', ia.name, ia.incident_role, ia.attribution_basis, ia.observed_summary, at.actor_type, at.actor_form, at.motivation) ILIKE ${pat}
 					)
 				ORDER BY COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) DESC NULLS LAST, i.title ASC
 				LIMIT ${GROUP_LIMIT}
@@ -93,7 +102,7 @@ export async function searchAll(
 					count(ia.incident_id)::int AS incident_count
 				FROM attackers a
 				LEFT JOIN incident_attackers ia ON ia.attacker_id = a.id
-				WHERE a.name ILIKE ${pat} OR (a.aliases)::text ILIKE ${pat}
+				WHERE concat_ws(' ', a.name, a.aliases::text, a.actor_type, a.actor_form, a.motivation, a.profile_summary) ILIKE ${pat}
 				GROUP BY a.id
 				ORDER BY count(ia.incident_id) DESC, a.name ASC
 				LIMIT ${GROUP_LIMIT}
@@ -106,7 +115,7 @@ export async function searchAll(
 					count(iv.incident_id)::int AS incident_count
 				FROM victims v
 				LEFT JOIN incident_victims iv ON iv.victim_id = v.id
-				WHERE v.name ILIKE ${pat} OR v.domain ILIKE ${pat} OR v.entity_sector::text ILIKE ${pat}
+				WHERE concat_ws(' ', v.name, v.domain, v.entity_sector, v.industry, v.organization_type, v.victim_kind, v.criticality) ILIKE ${pat}
 				GROUP BY v.id
 				ORDER BY count(iv.incident_id) DESC, v.name ASC
 				LIMIT ${GROUP_LIMIT}
