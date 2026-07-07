@@ -41,7 +41,7 @@ Neutrals are faintly tinted toward the vinotinto hue (chroma ~0.006), never pure
 - **Buttons**: vinotinto primary (filled, white text); neutral secondary (outline); ghost. Same vocabulary everywhere.
 - **Tables / rows**: dense, bordered, hover-tint; the directory list is the canonical pattern.
 - **Records**: content + sticky-rail grid (incident detail pattern).
-- **Charts (statistics)**: monochrome vinotinto + neutral ramp. No multi-hue categorical grab-bag.
+- **Charts (statistics)**: a wine-family categorical ramp, `--chart-1..6` (vinotinto, rose, brick, plum, amber, mauve), stepped per theme and CVD-validated (adjacent-pair ΔE and ≥3:1 surface contrast). Single-series marks stay plain vinotinto (`--brand`); the ramp exists only for multi-category charts. Still no rainbow grab-bag, and no colors outside the tokens.
 - **Mobile-first**: every layout designed small-screen-first, then scaled.
 
 ## Motion

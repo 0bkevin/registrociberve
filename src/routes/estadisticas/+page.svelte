@@ -111,6 +111,8 @@
 		byAttacker: CountRow[];
 		byActorMotivation: CountRow[];
 		byAttributionConfidence: CountRow[];
+		byAttributionBasis: CountRow[];
+		bySourceCategory: CountRow[];
 		topPublishers: CountRow[];
 		byEvidenceBucket: CountRow[];
 		evidencePerIncident: { avg: string; max: number };
@@ -276,10 +278,14 @@
 				'31_plus_days': es ? '31+ días' : '31+ days'
 			},
 			impact: {
+				emergency: es ? 'Emergencia' : 'Emergency',
+				severe: es ? 'Severo' : 'Severe',
 				critical: es ? 'Crítico' : 'Critical',
 				high: es ? 'Alto' : 'High',
 				medium: es ? 'Medio' : 'Medium',
 				low: es ? 'Bajo' : 'Low',
+				baseline_minor: es ? 'Base: menor' : 'Baseline: minor',
+				baseline_negligible: es ? 'Base: insignificante' : 'Baseline: negligible',
 				unknown: es ? 'Desconocido' : 'Unknown'
 			}
 		};
@@ -326,6 +332,18 @@
 			exposed_records: es ? 'Registros expuestos' : 'Exposed records'
 		};
 		return labels[value as StatsRequirement] ?? humanize(value);
+	}
+	function attributionBasisLabel(value: string | null | undefined) {
+		const raw = value ?? 'unknown';
+		const labels: Record<string, string> = {
+			actor_claim: es ? 'Reclamo del actor' : 'Actor claim',
+			victim_statement: es ? 'Declaración de la víctima' : 'Victim statement',
+			researcher_assessment: es ? 'Evaluación de investigadores' : 'Researcher assessment',
+			technical_evidence: es ? 'Evidencia técnica' : 'Technical evidence',
+			media_report: es ? 'Reporte de medios' : 'Media report',
+			unknown: es ? 'Desconocida' : 'Unknown'
+		};
+		return labels[raw] ?? humanize(raw);
 	}
 	const asOptions = (values: string[], labeler: (value: string) => string): FacetOption[] =>
 		values.map((value) => ({ value, label: labeler(value) }));
@@ -378,6 +396,18 @@
 			filter: filterFor(param, r.label)
 		}));
 
+	// Ordinal scales (severity, criticality, confidence) keep their intrinsic
+	// order, most severe first — never a count-ranked donut.
+	const SEVERITY_ORDER = ['emergency', 'severe', 'high', 'medium', 'low', 'baseline_minor', 'baseline_negligible', 'unknown'];
+	const CRITICALITY_ORDER = ['critical', 'essential', 'important', 'ordinary', 'unknown'];
+	const CONFIDENCE_ORDER = ['high', 'medium', 'low', 'unknown'];
+	const inOrder = (rows: CountRow[], order: string[]): CountRow[] =>
+		[...rows].sort((a, b) => {
+			const ia = order.indexOf(a.label);
+			const ib = order.indexOf(b.label);
+			return (ia === -1 ? order.length : ia) - (ib === -1 ? order.length : ib);
+		});
+
 	// ── Token resolution: follow the live theme ──────────────────────────────
 	const FALLBACK: ChartTokens = {
 		brand: 'oklch(0.4 0.13 16)',
@@ -389,11 +419,12 @@
 		popover: 'oklch(1 0.003 20)',
 		popoverFg: 'oklch(0.21 0.012 20)',
 		ramp: [
-			'oklch(0.4 0.13 16)',
-			'oklch(0.52 0.105 18)',
-			'oklch(0.64 0.075 20)',
-			'oklch(0.55 0.012 20)',
-			'oklch(0.76 0.008 20)'
+			'oklch(0.44 0.14 16)',
+			'oklch(0.66 0.13 8)',
+			'oklch(0.55 0.13 42)',
+			'oklch(0.43 0.11 340)',
+			'oklch(0.66 0.12 72)',
+			'oklch(0.57 0.11 355)'
 		],
 		font: "'Inter Variable', sans-serif"
 	};
@@ -430,7 +461,8 @@
 				v('--chart-2', FALLBACK.ramp[1]),
 				v('--chart-3', FALLBACK.ramp[2]),
 				v('--chart-4', FALLBACK.ramp[3]),
-				v('--chart-5', FALLBACK.ramp[4])
+				v('--chart-5', FALLBACK.ramp[4]),
+				v('--chart-6', FALLBACK.ramp[5])
 			],
 			font: FALLBACK.font
 		};
@@ -694,6 +726,9 @@
 			name,
 			displayName: nodeLabels.get(name) ?? name,
 			itemStyle: { color: colorFor(name) },
+			// Last-stage labels sit to the node's left, inside the canvas —
+			// on the right they clip off the edge on narrow viewports.
+			...(name.startsWith('type:') ? { label: { position: 'left' as const } } : {}),
 			filter: nodeFilters.get(name)
 		}));
 		return { nodes, links };
@@ -750,6 +785,8 @@
 		| 'actors'
 		| 'motivation'
 		| 'attribution'
+		| 'attributionBasis'
+		| 'sourceMix'
 		| 'sourcesPer'
 		| 'strength'
 		| 'publishers'
@@ -784,13 +821,34 @@
 		vectors: (d) => horizontalBar(toFilterRows(d.byVector, 'vector', 'vector', 8), tokens, fmt),
 		affectedScope: (d) => horizontalBar(toFilterRows(d.byAffectedScope, 'scope', 'scope', 9), tokens, fmt),
 		sectors: (d) => horizontalBar(toFilterRows(d.bySector, 'sector', 'sector', 8), tokens, fmt),
-		criticality: (d) => donut(toFilterRows(d.byVictimCriticality, 'criticality', 'criticality', 5), tokens, fmt),
+		criticality: (d) =>
+			horizontalBar(toFilterRows(inOrder(d.byVictimCriticality, CRITICALITY_ORDER), 'criticality', 'criticality', 5), tokens, fmt),
 		publicService: (d) => donut(publicServiceRowsOf(d), tokens, fmt),
 		victims: (d) => horizontalBar(toFilterRows(d.byVictim, 'generic', 'victim', 10), tokens, fmt),
 		actors: (d) => horizontalBar(toFilterRows(d.byAttacker, 'generic', 'actor', 10), tokens, fmt),
 		motivation: (d) => horizontalBar(toFilterRows(d.byActorMotivation, 'motivation', 'motivation', 6), tokens, fmt),
 		attribution: (d) =>
-			donut(toFilterRows(d.byAttributionConfidence, 'confidence', 'attribution_confidence', 4), tokens, fmt),
+			horizontalBar(
+				toFilterRows(inOrder(d.byAttributionConfidence, CONFIDENCE_ORDER), 'confidence', 'attribution_confidence', 4),
+				tokens,
+				fmt
+			),
+		attributionBasis: (d) =>
+			horizontalBar(
+				d.byAttributionBasis.slice(0, 6).map((r) => ({ label: attributionBasisLabel(r.label), value: r.count })),
+				tokens,
+				fmt
+			),
+		sourceMix: (d) =>
+			horizontalBar(
+				d.bySourceCategory.slice(0, 8).map((r) => ({
+					label: sourceCategoryLabel(r.label),
+					value: r.count,
+					filter: filterFor('source', r.label)
+				})),
+				tokens,
+				fmt
+			),
 		sourcesPer: (d) => horizontalBar(toFilterRows(d.byEvidenceBucket, 'bucket', 'source_count', 6), tokens, fmt),
 		strength: (d) => horizontalBar(evidenceStrengthRowsOf(d), tokens, fmt),
 		publishers: (d) =>
@@ -800,7 +858,8 @@
 				fmt
 			),
 		lag: (d) => horizontalBar(toFilterRows(d.byTimelineLagBucket, 'lag', 'lag', 5), tokens, fmt),
-		severity: (d) => donut(toFilterRows(d.bySeverity, 'impact', 'severity', 6), tokens, fmt),
+		severity: (d) =>
+			horizontalBar(toFilterRows(inOrder(d.bySeverity, SEVERITY_ORDER), 'impact', 'severity', 8), tokens, fmt),
 		exposed: (d) => horizontalBar(toFilterRows(d.exposedRecordBuckets, 'bucket', 'exposed', 5), tokens, fmt),
 		dataTypes: (d) => horizontalBar(toFilterRows(d.exposedDataTypes, 'generic', 'data_type', 8), tokens, fmt),
 		impactDimensions: (d) => horizontalBar(toFilterRows(d.impactDimensions, 'impact_dim', 'impact_dim', 8), tokens, fmt),
@@ -1249,6 +1308,14 @@
 		actors: es ? 'Actores más activos' : 'Most active actors',
 		motivation: es ? 'Motivación del actor' : 'Actor motivation',
 		attribution: es ? 'Confianza de atribución' : 'Attribution confidence',
+		attributionBasis: es ? 'Base de la atribución' : 'Attribution basis',
+		attributionBasisNote: es
+			? 'En qué se apoya la atribución de cada incidente a su actor.'
+			: 'What grounds each incident’s attribution to its actor.',
+		sourceMix: es ? 'Categorías de fuentes' : 'Source categories',
+		sourceMixNote: es
+			? 'Composición de la evidencia: comunicados, medios, reclamos de actores.'
+			: 'What the evidence is made of: statements, media, actor claims.',
 		sectorType: es ? 'Sector × tipo de incidente' : 'Sector × incident type',
 		actorSector: es ? 'Actor × sector' : 'Actor × sector',
 		orgType: es ? 'Tipo de organización × incidente' : 'Organization type × incident',
@@ -1335,6 +1402,8 @@
 		actors: t.actors,
 		motivation: t.motivation,
 		attribution: t.attribution,
+		attributionBasis: t.attributionBasis,
+		sourceMix: t.sourceMix,
 		sourcesPer: t.sourcesPer,
 		strength: t.strength,
 		publishers: t.publishers,
@@ -1781,7 +1850,8 @@
 			{@render marker('01', t.m1)}
 			<div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-start">
 				<div class="min-w-0">
-					<div class="mb-1 flex justify-end">
+					<div class="mb-3 flex items-center justify-between gap-2">
+						<span class="text-sm font-semibold text-foreground">{t.activityChart}</span>
 						{@render chartActions('activity')}
 					</div>
 					<EChart option={chartOption('activity', data)} class="h-72 sm:h-80" bind:chart={pageCharts.activity} onpointclick={applyChartClick} />
@@ -1864,6 +1934,16 @@
 					<p class="mt-3 text-xs text-muted-foreground">
 						{t.archived}: <span class="tnum font-semibold text-foreground">{archivedPct}%</span> ({fmt(data.sourceCoverage.archived)} / {fmt(data.sourceCoverage.total_sources)}). {t.strengthNote}
 					</p>
+				</div>
+			</div>
+			<div class="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+				<div class="min-w-0">
+					{@render chart('sourceMix', t.sourceMix, 'h-56')}
+					<p class="mt-3 text-xs text-muted-foreground">{t.sourceMixNote}</p>
+				</div>
+				<div class="min-w-0">
+					{@render chart('attributionBasis', t.attributionBasis, 'h-56')}
+					<p class="mt-3 text-xs text-muted-foreground">{t.attributionBasisNote}</p>
 				</div>
 			</div>
 			<div class="mt-10">

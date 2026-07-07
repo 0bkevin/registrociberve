@@ -233,11 +233,17 @@ export function themeRiver(
 		},
 		legend: {
 			data: categories,
+			// Scroll instead of wrapping: a wrapped second legend row collides
+			// with the time-axis labels on narrow viewports.
+			type: 'scroll',
 			bottom: 0,
 			icon: 'circle',
 			itemWidth: 8,
 			itemHeight: 8,
-			textStyle: { color: t.muted, fontFamily: t.font, fontSize: 12 }
+			textStyle: { color: t.muted, fontFamily: t.font, fontSize: 12 },
+			pageIconColor: t.foreground,
+			pageIconInactiveColor: t.border,
+			pageTextStyle: { color: t.muted, fontFamily: t.font, fontSize: 11 }
 		},
 		singleAxis: {
 			type: 'time',
@@ -295,7 +301,7 @@ export function sankey(
 				top: 6,
 				bottom: 6,
 				left: 4,
-				right: '12%',
+				right: 10,
 				nodeWidth: 10,
 				nodeGap: 10,
 				cursor: 'pointer',
@@ -305,6 +311,10 @@ export function sankey(
 					color: t.foreground,
 					fontFamily: t.font,
 					fontSize: 11,
+					// Labels sit on top of flow ribbons; a card-tone outline keeps
+					// them legible whatever tint runs underneath.
+					textBorderColor: t.card,
+					textBorderWidth: 2,
 					// eslint-disable-next-line @typescript-eslint/no-explicit-any
 					formatter: (p: any) => p.data.displayName ?? p.name
 				},

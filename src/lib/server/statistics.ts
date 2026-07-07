@@ -339,6 +339,25 @@ function fillMonthlySeries(rows: MonthRow[], window: number): MonthPoint[] {
 	return Number.isFinite(window) ? filled.slice(-window) : filled;
 }
 
+/** Trim per-type monthly rows to the trailing `window` distinct months, matching fillMonthlySeries. */
+function windowTypesByMonth<T extends { year: number | null; month: number | null }>(
+	rows: T[],
+	window: number
+): T[] {
+	const keys = [
+		...new Set(
+			rows
+				.filter((r) => r.year != null && r.month != null)
+				.map((r) => (r.year as number) * 12 + ((r.month as number) - 1))
+		)
+	].sort((a, b) => a - b);
+	if (keys.length <= window) return rows;
+	const cutoff = keys[keys.length - window];
+	return rows.filter(
+		(r) => r.year != null && r.month != null && r.year * 12 + (r.month - 1) >= cutoff
+	);
+}
+
 const hasStatsFilters = (filters: StatsFilters) =>
 	Boolean(
 		filters.range ||
@@ -936,6 +955,8 @@ export async function loadStatistics(
 			byAttacker,
 			byActorMotivation,
 			byAttributionConfidence,
+			byAttributionBasis,
+			bySourceCategory,
 			topPublishers,
 			byEvidenceBucket,
 			[evidencePerIncident],
@@ -1124,6 +1145,21 @@ export async function loadStatistics(
 				FROM incidents i
 				JOIN incident_attackers ia ON ia.incident_id = i.id
 				WHERE true ${scope('i.id')}
+				GROUP BY label
+				ORDER BY count DESC, label ASC
+			`,
+			sql<CountRow[]>`
+				SELECT COALESCE(ia.attribution_basis::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
+				FROM incidents i
+				JOIN incident_attackers ia ON ia.incident_id = i.id
+				WHERE true ${scope('i.id')}
+				GROUP BY label
+				ORDER BY count DESC, label ASC
+			`,
+			sql<CountRow[]>`
+				SELECT COALESCE(source_category::text, 'unknown') AS label, count(*)::int AS count
+				FROM incident_evidence_sources
+				WHERE true ${scope('incident_evidence_sources.incident_id')}
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
@@ -1524,6 +1560,8 @@ export async function loadStatistics(
 			byAttacker,
 			byActorMotivation,
 			byAttributionConfidence,
+			byAttributionBasis,
+			bySourceCategory,
 			topPublishers,
 			byEvidenceBucket,
 			evidencePerIncident,
@@ -1537,7 +1575,9 @@ export async function loadStatistics(
 			exposedDataTypes,
 			sectorTypeMatrix,
 			actorSectorMatrix,
-			typesByMonth,
+			// The stream follows the same default window as the activity chart; a
+			// custom range keeps its full span (the query is already scoped).
+			typesByMonth: range ? typesByMonth : windowTypesByMonth(typesByMonth, MONTHS_WINDOW),
 			sankeyTriples,
 			orgTypeMatrix,
 			reportingDelays,

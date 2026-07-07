@@ -8,7 +8,7 @@
 	 */
 	import { getContext } from 'svelte';
 	import { page } from '$app/state';
-	import { Info, Library } from '@lucide/svelte';
+	import { ArrowUpRight, Info, Library, ShieldCheck } from '@lucide/svelte';
 
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
@@ -41,12 +41,28 @@
 		'service_disruption'
 	];
 
+	const standardSourceUrls = [
+		'https://www.first.org/standards/frameworks/csirts/csirt_services_framework_v2.1',
+		'https://csrc.nist.gov/pubs/sp/800/61/r3/final',
+		'https://github.com/enisaeu/Reference-Security-Incident-Taxonomy-Task-Force',
+		'https://www.cisa.gov/news-events/news/cisa-national-cyber-incident-scoring-system-nciss',
+		'https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20',
+		'https://www.iso.org/standard/78973.html'
+	];
+
 	// event ⊃ incident ⊃ cyberattack — the middle term is the one we document.
 	const ladder = $derived([
 		{ ...t.about.event, current: false },
 		{ ...t.about.incident, current: true },
 		{ ...t.about.attack, current: false }
 	]);
+
+	const standardRows = $derived(
+		t.about.standardsItems.map((item, index) => ({
+			...item,
+			url: standardSourceUrls[index] ?? '#'
+		}))
+	);
 
 	// Reference list (APA, 7th ed.), alphabetical by author as APA requires.
 	// Author / year / title / source are never translated; only the retrieval
@@ -58,8 +74,23 @@
 			url: 'https://doi.org/10.1093/cybsec/tyy006'
 		},
 		{
+			text: 'Cybersecurity and Infrastructure Security Agency. (n.d.-a). CISA National Cyber Incident Scoring System (NCISS).',
+			url: 'https://www.cisa.gov/news-events/news/cisa-national-cyber-incident-scoring-system-nciss',
+			retrieved: true
+		},
+		{
+			text: 'Cybersecurity and Infrastructure Security Agency. (n.d.-b). Federal Incident Notification Guidelines.',
+			url: 'https://www.cisa.gov/federal-incident-notification-guidelines',
+			retrieved: true
+		},
+		{
 			text: 'European Union Agency for Cybersecurity. (n.d.). Reference Security Incident Taxonomy. GitHub.',
 			url: 'https://github.com/enisaeu/Reference-Security-Incident-Taxonomy-Task-Force',
+			retrieved: true
+		},
+		{
+			text: 'Forum of Incident Response and Security Teams. (n.d.). Computer Security Incident Response Team (CSIRT) Services Framework, version 2.1.',
+			url: 'https://www.first.org/standards/frameworks/csirts/csirt_services_framework_v2.1',
 			retrieved: true
 		},
 		{
@@ -70,6 +101,18 @@
 		{
 			text: 'Instituto Nacional de Ciberseguridad. (2021). Glosario de términos de ciberseguridad: Una guía de aproximación para el empresario.',
 			url: 'https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_glosario_ciberseguridad_2021.pdf'
+		},
+		{
+			text: 'International Organization for Standardization & International Electrotechnical Commission. (2023). ISO/IEC 27035-1:2023 Information technology, Information security incident management, Part 1: Principles and process.',
+			url: 'https://www.iso.org/standard/78973.html'
+		},
+		{
+			text: 'National Institute of Standards and Technology. (2024). The NIST Cybersecurity Framework (CSF) 2.0. NIST Cybersecurity White Paper 29.',
+			url: 'https://doi.org/10.6028/NIST.CSWP.29'
+		},
+		{
+			text: 'National Institute of Standards and Technology. (2025). Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile. NIST Special Publication 800-61 Revision 3.',
+			url: 'https://doi.org/10.6028/NIST.SP.800-61r3'
 		},
 		{
 			text: 'National Institute of Standards and Technology. (n.d.-a). Cyber incident. In Computer Security Resource Center glossary.',
@@ -182,6 +225,76 @@
 			<p class="mt-6 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
 				{t.about.coversNote}
 			</p>
+		</div>
+	</section>
+
+	<!-- Standards and data model -->
+	<section class="border-b border-border">
+		<div class="mx-auto max-w-5xl px-6 py-14">
+			<div class="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12">
+				<div>
+					<div class="flex items-center gap-2">
+						<ShieldCheck class="size-5 text-brand" />
+						<h2 class="text-xl font-semibold tracking-tight">{t.about.standardsTitle}</h2>
+					</div>
+					<p class="mt-4 max-w-[64ch] text-base leading-relaxed text-muted-foreground">
+						{t.about.standardsLede}
+					</p>
+					<div class="mt-6 rounded-lg border border-border bg-muted/40 p-5">
+						<p class="text-sm font-semibold text-foreground">{t.about.standardsNoteTitle}</p>
+						<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+							{t.about.standardsNoteBody}
+						</p>
+					</div>
+				</div>
+
+				<div class="overflow-hidden rounded-xl border border-border bg-card">
+					{#each standardRows as standard (standard.name)}
+						<article class="grid gap-4 border-b border-border p-5 last:border-b-0 sm:grid-cols-[13rem_1fr]">
+							<a
+								href={standard.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="group inline-flex max-w-max items-start gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-brand"
+							>
+								<span>{standard.name}</span>
+								<ArrowUpRight
+									class="mt-0.5 size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-brand"
+								/>
+							</a>
+							<div class="grid gap-3">
+								<div>
+									<p class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+										{t.about.standardsUseLabel}
+									</p>
+									<p class="mt-1 text-sm leading-relaxed text-foreground/90">{standard.use}</p>
+								</div>
+								<div>
+									<p class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+										{t.about.standardsAppliedLabel}
+									</p>
+									<p class="mt-1 text-sm leading-relaxed text-muted-foreground">{standard.applied}</p>
+								</div>
+							</div>
+						</article>
+					{/each}
+				</div>
+			</div>
+
+			<div class="mt-12 border-t border-border pt-8">
+				<h3 class="text-lg font-semibold tracking-tight">{t.about.standardsDataTitle}</h3>
+				<p class="mt-3 max-w-[68ch] text-base leading-relaxed text-muted-foreground">
+					{t.about.standardsDataLede}
+				</p>
+				<dl class="mt-7 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+					{#each t.about.standardsDataItems as item (item.label)}
+						<div>
+							<dt class="text-sm font-semibold text-foreground">{item.label}</dt>
+							<dd class="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</dd>
+						</div>
+					{/each}
+				</dl>
+			</div>
 		</div>
 	</section>
 

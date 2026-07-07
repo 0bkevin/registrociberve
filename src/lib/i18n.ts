@@ -269,6 +269,16 @@ type Dict = {
 		coversTitle: string;
 		coversLede: string;
 		coversNote: string;
+		standardsTitle: string;
+		standardsLede: string;
+		standardsUseLabel: string;
+		standardsAppliedLabel: string;
+		standardsNoteTitle: string;
+		standardsNoteBody: string;
+		standardsItems: { name: string; use: string; applied: string }[];
+		standardsDataTitle: string;
+		standardsDataLede: string;
+		standardsDataItems: { label: string; body: string }[];
 		whyTitle: string;
 		whyBody: string;
 		referencesTitle: string;
@@ -581,6 +591,73 @@ const es: Dict = {
 			'Bajo «incidente» caben todos estos tipos, sin importar si la víctima es una organización o una persona:',
 		coversNote:
 			'Una base de datos volcada en un foro, un sitio caído por denegación de servicio, datos secuestrados mediante extorsión digital o el robo de una cuenta personal son, todos, incidentes.',
+		standardsTitle: 'Cómo usamos los estándares',
+		standardsLede:
+			'El registro combina marcos complementarios. Ninguno se usa como plantilla única; cada uno aporta una parte del modelo de datos.',
+		standardsUseLabel: 'Para qué lo usamos',
+		standardsAppliedLabel: 'Cómo aparece en el registro',
+		standardsNoteTitle: 'Alcance',
+		standardsNoteBody:
+			'Estos marcos guían la clasificación. No convierten el registro en una certificación, un canal oficial de reporte ni una atribución estatal.',
+		standardsItems: [
+			{
+				name: 'FIRST CSIRT Services Framework',
+				use: 'Recepción, triage, coordinación y separación entre servicios, funciones y evidencia.',
+				applied:
+					'Ordena el flujo editorial: qué se recibe, qué se valida, qué se coordina y qué queda pendiente.'
+			},
+			{
+				name: 'NIST SP 800-61 Rev. 3',
+				use: 'Manejo de incidentes dentro de la gestión de riesgo: preparación, detección, respuesta, recuperación y aprendizaje.',
+				applied:
+					'Sostiene el estado, la cronología, las notas de verificación y los criterios de severidad.'
+			},
+			{
+				name: 'ENISA / TF-CSIRT RSIT',
+				use: 'Taxonomía común para clasificar incidentes por categoría y subcategoría.',
+				applied:
+					'Alimenta las clasificaciones con categorías como disponibilidad, intrusiones, fraude o seguridad del contenido.'
+			},
+			{
+				name: 'CISA NCISS y Federal Incident Notification Guidelines',
+				use: 'Vectores de ataque e impacto funcional, informacional y de recuperabilidad.',
+				applied:
+					'Informa vectores y severidad sin convertir el caso en un puntaje nacional.'
+			},
+			{
+				name: 'NIST CSF 2.0',
+				use: 'Lenguaje común para conectar incidentes con resultados de identificar, proteger, detectar, responder y recuperar.',
+				applied:
+					'Ayuda a separar impacto operativo, servicio crítico, alcance afectado y confianza pública.'
+			},
+			{
+				name: 'ISO/IEC 27035',
+				use: 'Proceso de gestión de incidentes: preparar, detectar, reportar, evaluar, responder y aprender.',
+				applied:
+					'Refuerza la trazabilidad de fuentes, fechas, evidencia, incertidumbre y lecciones documentables.'
+			}
+		],
+		standardsDataTitle: 'Qué ordena cada bloque de datos',
+		standardsDataLede:
+			'La estructura evita mezclar hechos distintos en un solo campo. Así se puede consultar, corregir y auditar cada dimensión por separado.',
+		standardsDataItems: [
+			{
+				label: 'Incidentes',
+				body: 'Separamos clasificación, vector, impacto y severidad. Un DDoS, una filtración y un secuestro de cuenta pueden compararse sin perder sus diferencias.'
+			},
+			{
+				label: 'Víctimas',
+				body: 'Registramos si la víctima es una organización, persona, sistema, servicio, dataset o plataforma, y si su rol fue directo, indirecto o como grupo afectado.'
+			},
+			{
+				label: 'Actores',
+				body: 'Un actor no es solo un nombre. Guardamos tipo, forma, motivación, confianza de atribución, base de atribución y fuente del reclamo cuando existe.'
+			},
+			{
+				label: 'Evidencia',
+				body: 'Cada fuente conserva categoría, propósito, nivel de confianza y los claims que respalda. Si una fuente solo da contexto, no se trata como prueba principal.'
+			}
+		],
 		whyTitle: 'Por qué «incidente» y no «ciberataque»',
 		whyBody:
 			'Buena parte de lo que registramos son filtraciones y exposiciones cuya causa no está confirmada. Llamarlas «ataque» afirmaría una acción hostil y exitosa que la evidencia muchas veces no respalda. «Incidente» es preciso, sobrio y verificable, coherente con un registro que antepone la evidencia y no alarma. Reservamos «ciberataque» para los casos con un actor atribuido y una acción hostil confirmada.',
@@ -895,6 +972,73 @@ const en: Dict = {
 			'All of these types fall under “incident,” whether the victim is an organization or an individual:',
 		coversNote:
 			'A database dumped on a forum, a site knocked offline by denial of service, data held hostage by ransomware, or a hijacked personal account are all incidents.',
+		standardsTitle: 'How we use the standards',
+		standardsLede:
+			'The registry combines complementary frameworks. None is used as a single template; each one contributes one part of the data model.',
+		standardsUseLabel: 'Why we use it',
+		standardsAppliedLabel: 'How it appears in the registry',
+		standardsNoteTitle: 'Scope',
+		standardsNoteBody:
+			'These frameworks guide classification. They do not turn the registry into a certification, an official reporting channel, or a state attribution.',
+		standardsItems: [
+			{
+				name: 'FIRST CSIRT Services Framework',
+				use: 'Intake, triage, coordination, and separation between services, functions, and evidence.',
+				applied:
+					'It structures the editorial workflow: what is received, what is validated, what is coordinated, and what remains pending.'
+			},
+			{
+				name: 'NIST SP 800-61 Rev. 3',
+				use: 'Incident handling within risk management: preparation, detection, response, recovery, and learning.',
+				applied:
+					'It supports status, chronology, verification notes, and severity criteria.'
+			},
+			{
+				name: 'ENISA / TF-CSIRT RSIT',
+				use: 'A common taxonomy for classifying incidents by category and subcategory.',
+				applied:
+					'It feeds classifications with categories such as availability, intrusions, fraud, or information content security.'
+			},
+			{
+				name: 'CISA NCISS and Federal Incident Notification Guidelines',
+				use: 'Attack vectors and functional, informational, and recoverability impact.',
+				applied:
+					'It informs vectors and severity without converting the case into a national score.'
+			},
+			{
+				name: 'NIST CSF 2.0',
+				use: 'A common language for connecting incidents with identify, protect, detect, respond, and recover outcomes.',
+				applied:
+					'It helps separate operational impact, critical service impact, affected scope, and public confidence.'
+			},
+			{
+				name: 'ISO/IEC 27035',
+				use: 'Incident management process: prepare, detect, report, assess, respond, and learn.',
+				applied:
+					'It reinforces traceability for sources, dates, evidence, uncertainty, and documentable lessons.'
+			}
+		],
+		standardsDataTitle: 'What each data block organizes',
+		standardsDataLede:
+			'The structure avoids mixing different facts into one field. Each dimension can be searched, corrected, and audited separately.',
+		standardsDataItems: [
+			{
+				label: 'Incidents',
+				body: 'Classification, vector, impact, and severity are kept separate. A DDoS, a leak, and an account takeover can be compared without flattening their differences.'
+			},
+			{
+				label: 'Victims',
+				body: 'We record whether the victim is an organization, person, system, service, dataset, or platform, and whether its role was direct, indirect, or as an affected group.'
+			},
+			{
+				label: 'Actors',
+				body: 'An actor is not just a name. We keep actor type, form, motivation, attribution confidence, attribution basis, and claim source when one exists.'
+			},
+			{
+				label: 'Evidence',
+				body: 'Each source keeps its category, purpose, confidence level, and supported claims. If a source only provides context, it is not treated as primary evidence.'
+			}
+		],
 		whyTitle: 'Why “incident” and not “cyberattack”',
 		whyBody:
 			'Much of what we record are leaks and exposures whose cause is unconfirmed. Calling them an “attack” would assert a hostile, successful action that the evidence often does not support. “Incident” is precise, sober, and verifiable — in keeping with a registry that puts evidence first and avoids alarm. We reserve “cyberattack” for cases with an attributed actor and a confirmed hostile action.',
