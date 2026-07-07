@@ -84,6 +84,21 @@ async function loadSources(sql: ReturnType<typeof postgres>) {
 			WHERE description IS NOT NULL AND description <> ''
 		`,
 		sql<TranslationSource[]>`
+			SELECT 'incident_classification' AS record_type, id::text AS record_id, 'rationale' AS field_name, rationale AS source_text, 'Incident classification rationale' AS context
+			FROM incident_classifications
+			WHERE rationale IS NOT NULL AND rationale <> ''
+		`,
+		sql<TranslationSource[]>`
+			SELECT 'incident_vector' AS record_type, id::text AS record_id, 'vector_detail' AS field_name, vector_detail AS source_text, 'Incident initial access vector detail' AS context
+			FROM incident_vectors
+			WHERE vector_detail IS NOT NULL AND vector_detail <> ''
+		`,
+		sql<TranslationSource[]>`
+			SELECT 'incident_severity_assessment' AS record_type, incident_id::text AS record_id, 'rationale' AS field_name, rationale AS source_text, 'Incident severity assessment rationale' AS context
+			FROM incident_severity_assessments
+			WHERE rationale IS NOT NULL AND rationale <> ''
+		`,
+		sql<TranslationSource[]>`
 			SELECT 'victim' AS record_type, id::text AS record_id, 'industry' AS field_name, industry AS source_text, 'Affected organization industry' AS context
 			FROM victims
 			WHERE industry IS NOT NULL AND industry <> ''
@@ -107,11 +122,6 @@ async function loadSources(sql: ReturnType<typeof postgres>) {
 			SELECT 'incident_attacker' AS record_type, (incident_id::text || ':' || attacker_id::text) AS record_id, 'observed_summary' AS field_name, observed_summary AS source_text, 'Threat actor incident summary' AS context
 			FROM incident_attackers
 			WHERE observed_summary IS NOT NULL AND observed_summary <> ''
-		`,
-		sql<TranslationSource[]>`
-			SELECT 'incident_attacker' AS record_type, (incident_id::text || ':' || attacker_id::text) AS record_id, 'observed_attack_vector' AS field_name, observed_attack_vector AS source_text, 'Observed attack vector' AS context
-			FROM incident_attackers
-			WHERE observed_attack_vector IS NOT NULL AND observed_attack_vector <> ''
 		`,
 		sql<TranslationSource[]>`
 			SELECT 'incident_chronology_event' AS record_type, id::text AS record_id, 'description' AS field_name, description AS source_text, 'Incident timeline event description' AS context

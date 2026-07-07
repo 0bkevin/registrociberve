@@ -16,8 +16,10 @@ type Journal = {
 type ExpectedObject =
 	| { kind: 'relation'; name: string }
 	| { kind: 'type'; name: string }
+	| { kind: 'absentType'; name: string }
 	| { kind: 'constraint'; table: string; name: string }
-	| { kind: 'column'; table: string; name: string };
+	| { kind: 'column'; table: string; name: string }
+	| { kind: 'absentColumn'; table: string; name: string };
 
 type ObjectCheckGroup = {
 	label: string;
@@ -44,6 +46,65 @@ const legacyInitialSchema: ExpectedObject[] = [
 ];
 
 const currentInitialSchema: ExpectedObject[] = [
+	{ kind: 'type', name: 'incident_status' },
+	{ kind: 'type', name: 'verification_status' },
+	{ kind: 'type', name: 'actor_type' },
+	{ kind: 'type', name: 'actor_form' },
+	{ kind: 'type', name: 'motivation' },
+	{ kind: 'type', name: 'attribution_basis' },
+	{ kind: 'type', name: 'incident_role' },
+	{ kind: 'type', name: 'event_type' },
+	{ kind: 'type', name: 'source_category' },
+	{ kind: 'type', name: 'evidence_purpose' },
+	{ kind: 'type', name: 'confidence_level' },
+	{ kind: 'type', name: 'incident_classification_category' },
+	{ kind: 'type', name: 'incident_vector' },
+	{ kind: 'type', name: 'incident_severity_level' },
+	{ kind: 'type', name: 'functional_impact' },
+	{ kind: 'type', name: 'information_impact' },
+	{ kind: 'type', name: 'recoverability' },
+	{ kind: 'type', name: 'affected_scope' },
+	{ kind: 'type', name: 'critical_service_impact' },
+	{ kind: 'type', name: 'public_confidence_impact' },
+	{ kind: 'type', name: 'victim_sector' },
+	{ kind: 'type', name: 'organization_type' },
+	{ kind: 'type', name: 'victim_kind' },
+	{ kind: 'type', name: 'victim_criticality' },
+	{ kind: 'type', name: 'incident_victim_role' },
+	{ kind: 'relation', name: 'attackers' },
+	{ kind: 'relation', name: 'incident_attackers' },
+	{ kind: 'relation', name: 'incident_classifications' },
+	{ kind: 'relation', name: 'incident_chronology_events' },
+	{ kind: 'relation', name: 'incident_date_summaries' },
+	{ kind: 'relation', name: 'incident_evidence_sources' },
+	{ kind: 'relation', name: 'incident_impacts' },
+	{ kind: 'relation', name: 'incident_primary_classifications' },
+	{ kind: 'relation', name: 'incident_primary_vectors' },
+	{ kind: 'relation', name: 'incident_severity_assessments' },
+	{ kind: 'relation', name: 'incident_verifications' },
+	{ kind: 'relation', name: 'incident_victims' },
+	{ kind: 'relation', name: 'incident_vectors' },
+	{ kind: 'relation', name: 'incidents' },
+	{ kind: 'relation', name: 'victims' },
+	{ kind: 'relation', name: 'attackers_name_idx' },
+	{ kind: 'relation', name: 'incident_classifications_category_idx' },
+	{ kind: 'relation', name: 'incident_classifications_incident_idx' },
+	{ kind: 'relation', name: 'incident_chronology_events_incident_id_sequence_key' },
+	{ kind: 'relation', name: 'incident_date_summaries_primary_date_idx' },
+	{ kind: 'relation', name: 'incident_evidence_sources_incident_id_display_order_key' },
+	{ kind: 'relation', name: 'incident_victims_name_idx' },
+	{ kind: 'relation', name: 'incident_vectors_incident_idx' },
+	{ kind: 'relation', name: 'incident_vectors_vector_idx' },
+	{ kind: 'relation', name: 'incidents_status_idx' },
+	{ kind: 'relation', name: 'victims_name_idx' },
+	{ kind: 'relation', name: 'victims_domain_idx' }
+];
+
+const currentInitialSchemaWithoutVerificationStatus = currentInitialSchema.filter(
+	(object) => !(object.kind === 'type' && object.name === 'verification_status')
+);
+
+const preTaxonomyInitialSchema: ExpectedObject[] = [
 	{ kind: 'type', name: 'incident_type' },
 	{ kind: 'type', name: 'impact_level' },
 	{ kind: 'type', name: 'incident_status' },
@@ -79,7 +140,12 @@ const currentInitialSchema: ExpectedObject[] = [
 
 const migrationChecks: Record<string, ObjectCheckGroup[]> = {
 	'0000_hesitant_kulan_gath': [
+		{
+			label: 'current Drizzle schema baseline after verification status removal',
+			objects: currentInitialSchemaWithoutVerificationStatus
+		},
 		{ label: 'current Drizzle schema baseline', objects: currentInitialSchema },
+		{ label: 'pre-taxonomy Drizzle schema baseline', objects: preTaxonomyInitialSchema },
 		{ label: 'legacy 0000 migration objects', objects: legacyInitialSchema }
 	],
 	'0001_user_submissions': [
@@ -114,6 +180,73 @@ const migrationChecks: Record<string, ObjectCheckGroup[]> = {
 			objects: [
 				{ kind: 'column', table: 'victims', name: 'logo_path' },
 				{ kind: 'column', table: 'attackers', name: 'logo_path' }
+			]
+		}
+	],
+	'0004_incident_taxonomy_and_severity': [
+		{
+			label: 'incident taxonomy and severity migration objects',
+			objects: [
+				{ kind: 'type', name: 'incident_classification_category' },
+				{ kind: 'type', name: 'incident_vector' },
+				{ kind: 'type', name: 'actor_form' },
+				{ kind: 'type', name: 'motivation' },
+				{ kind: 'type', name: 'attribution_basis' },
+				{ kind: 'type', name: 'incident_severity_level' },
+				{ kind: 'type', name: 'functional_impact' },
+				{ kind: 'type', name: 'information_impact' },
+				{ kind: 'type', name: 'recoverability' },
+				{ kind: 'type', name: 'affected_scope' },
+				{ kind: 'type', name: 'critical_service_impact' },
+				{ kind: 'type', name: 'public_confidence_impact' },
+				{ kind: 'type', name: 'victim_kind' },
+				{ kind: 'type', name: 'victim_criticality' },
+				{ kind: 'type', name: 'incident_victim_role' },
+				{ kind: 'relation', name: 'incident_classifications' },
+				{ kind: 'relation', name: 'incident_vectors' },
+				{ kind: 'relation', name: 'incident_severity_assessments' },
+				{ kind: 'relation', name: 'incident_primary_classifications' },
+				{ kind: 'relation', name: 'incident_primary_vectors' },
+				{ kind: 'relation', name: 'incident_classifications_incident_idx' },
+				{ kind: 'relation', name: 'incident_classifications_category_idx' },
+				{ kind: 'relation', name: 'incident_vectors_incident_idx' },
+				{ kind: 'relation', name: 'incident_vectors_vector_idx' },
+				{ kind: 'relation', name: 'incidents_status_idx' },
+				{ kind: 'constraint', table: 'incident_classifications', name: 'incident_classifications_incident_id_incidents_id_fk' },
+				{ kind: 'constraint', table: 'incident_classifications', name: 'incident_classifications_source_fk' },
+				{ kind: 'constraint', table: 'incident_vectors', name: 'incident_vectors_incident_id_incidents_id_fk' },
+				{ kind: 'constraint', table: 'incident_vectors', name: 'incident_vectors_source_fk' },
+				{ kind: 'constraint', table: 'incident_severity_assessments', name: 'incident_severity_assessments_incident_id_incidents_id_fk' },
+				{ kind: 'constraint', table: 'incident_attackers', name: 'incident_attackers_claim_source_fk' },
+				{ kind: 'column', table: 'victims', name: 'victim_kind' },
+				{ kind: 'column', table: 'victims', name: 'criticality' },
+				{ kind: 'column', table: 'victims', name: 'public_service' },
+				{ kind: 'column', table: 'incident_victims', name: 'victim_kind' },
+				{ kind: 'column', table: 'incident_victims', name: 'criticality' },
+				{ kind: 'column', table: 'incident_victims', name: 'public_service' },
+				{ kind: 'column', table: 'incident_victims', name: 'incident_victim_role' },
+				{ kind: 'column', table: 'attackers', name: 'actor_form' },
+				{ kind: 'column', table: 'attackers', name: 'motivation' },
+				{ kind: 'column', table: 'incident_attackers', name: 'attribution_confidence' },
+				{ kind: 'column', table: 'incident_attackers', name: 'attribution_basis' },
+				{ kind: 'column', table: 'incident_attackers', name: 'claim_source_id' },
+				{ kind: 'column', table: 'incident_impacts', name: 'confidentiality_impacted' },
+				{ kind: 'column', table: 'incident_impacts', name: 'integrity_impacted' },
+				{ kind: 'column', table: 'incident_impacts', name: 'availability_impacted' },
+				{ kind: 'column', table: 'incident_impacts', name: 'data_impacted' },
+				{ kind: 'column', table: 'incident_impacts', name: 'people_impacted' },
+				{ kind: 'column', table: 'incident_impacts', name: 'systems_impacted' },
+				{ kind: 'column', table: 'incident_impacts', name: 'money_impacted' },
+				{ kind: 'column', table: 'incident_impacts', name: 'service_availability_impacted' }
+			]
+		}
+	],
+	'0005_drop_incident_verification_status': [
+		{
+			label: 'incident verification status removal',
+			objects: [
+				{ kind: 'absentColumn', table: 'incidents', name: 'verification_status' },
+				{ kind: 'absentType', name: 'verification_status' }
 			]
 		}
 	]
@@ -201,6 +334,13 @@ async function objectExists(object: ExpectedObject) {
 		return rows[0]?.exists ?? false;
 	}
 
+	if (object.kind === 'absentType') {
+		const rows = await sql<{ exists: boolean }[]>`
+			select to_regtype(${`public.${object.name}`}) is not null as "exists"
+		`;
+		return !(rows[0]?.exists ?? false);
+	}
+
 	if (object.kind === 'column') {
 		const rows = await sql<{ exists: boolean }[]>`
 			select exists (
@@ -212,6 +352,19 @@ async function objectExists(object: ExpectedObject) {
 			) as "exists"
 		`;
 		return rows[0]?.exists ?? false;
+	}
+
+	if (object.kind === 'absentColumn') {
+		const rows = await sql<{ exists: boolean }[]>`
+			select exists (
+				select 1
+				from information_schema.columns
+				where table_schema = 'public'
+					and table_name = ${object.table}
+					and column_name = ${object.name}
+			) as "exists"
+		`;
+		return !(rows[0]?.exists ?? false);
 	}
 
 	const rows = await sql<{ exists: boolean }[]>`
@@ -238,7 +391,7 @@ async function missingObjects(objects: ExpectedObject[]) {
 
 		if (object.kind === 'constraint') {
 			missing.push(`${object.table}.${object.name}`);
-		} else if (object.kind === 'column') {
+		} else if (object.kind === 'column' || object.kind === 'absentColumn') {
 			missing.push(`${object.table}.${object.name}`);
 		} else {
 			missing.push(object.name);
