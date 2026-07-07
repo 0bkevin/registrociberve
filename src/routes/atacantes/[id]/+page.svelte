@@ -47,6 +47,10 @@
 			malware_family: string | null;
 			variant: string | null;
 			attack_vector: string | null;
+			malware_types: string[];
+			malware_families: string[];
+			variants: string[];
+			attack_vectors: string[];
 			logo_path: string | null;
 		};
 	summary: {
@@ -102,6 +106,27 @@
 		attacker.summary ?? (attacker.actor_type ? actorTypeLabel(attacker.actor_type, lang) : null)
 	);
 	const malware = $derived(attacker.malware_family ?? attacker.malware_type);
+
+	// The full known-TTP arrays, not just the first element: dedupe case-insensitively
+	// and render every recorded value as a chip so nothing is hidden behind [0].
+	const dedupeList = (values: string[]) => {
+		const out = new Map<string, string>();
+		for (const value of values) {
+			const trimmed = value?.trim();
+			if (!trimmed) continue;
+			const key = trimmed.toLocaleLowerCase();
+			if (!out.has(key)) out.set(key, trimmed);
+		}
+		return [...out.values()];
+	};
+	const malwareChips = $derived(dedupeList([...attacker.malware_families, ...attacker.malware_types]));
+	const vectorChips = $derived(dedupeList(attacker.attack_vectors));
+	const variantChips = $derived(dedupeList(attacker.variants));
+	const profileLabels = $derived({
+		malware: lang === 'es' ? 'Malware conocido' : 'Known malware',
+		vectors: lang === 'es' ? 'Vectores conocidos' : 'Known attack vectors',
+		variants: lang === 'es' ? 'Variantes conocidas' : 'Known variants'
+	});
 	const activeRange = $derived.by(() => {
 		const first = yearOf(summary.first_incident_date);
 		const last = yearOf(summary.last_incident_date);
@@ -405,25 +430,40 @@
 								<dd class="text-base font-bold text-foreground">{motivationLabel(attacker.motivation, lang)}</dd>
 							</div>
 						{/if}
-						{#if malware}
-							<div class="flex flex-col gap-1 border-b border-border pb-3">
-								<dt class="font-medium text-muted-foreground">{t.incident.malwareFamily}</dt>
-								<dd class="text-base font-bold text-foreground">{descriptorLabel(malware, lang)}</dd>
-							</div>
-						{/if}
-						{#if attacker.variant}
-							<div class="flex flex-col gap-1 border-b border-border pb-3">
-								<dt class="font-medium text-muted-foreground">{t.incident.variant}</dt>
-								<dd class="text-base font-bold text-foreground">{descriptorLabel(attacker.variant, lang)}</dd>
-							</div>
-						{/if}
-						{#if attacker.attack_vector}
-							<div class="flex flex-col gap-1 border-b border-border pb-3">
-								<dt class="font-medium text-muted-foreground">{t.incident.attackVector}</dt>
-								<dd class="text-base font-bold text-foreground">{descriptorLabel(attacker.attack_vector, lang)}</dd>
-							</div>
-						{/if}
 					</dl>
+
+					<!-- Known TTPs as chip groups: every recorded malware family/type,
+					     attack vector, and variant — not just the first of each array. -->
+					{#if malwareChips.length > 0}
+						<div class="mt-6">
+							<span class="mb-3 block text-xs font-bold tracking-widest text-muted-foreground uppercase">{profileLabels.malware}</span>
+							<div class="flex flex-wrap gap-2">
+								{#each malwareChips as item (item)}
+									<span class="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80">{descriptorLabel(item, lang)}</span>
+								{/each}
+							</div>
+						</div>
+					{/if}
+					{#if vectorChips.length > 0}
+						<div class="mt-6">
+							<span class="mb-3 block text-xs font-bold tracking-widest text-muted-foreground uppercase">{profileLabels.vectors}</span>
+							<div class="flex flex-wrap gap-2">
+								{#each vectorChips as item (item)}
+									<span class="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80">{descriptorLabel(item, lang)}</span>
+								{/each}
+							</div>
+						</div>
+					{/if}
+					{#if variantChips.length > 0}
+						<div class="mt-6">
+							<span class="mb-3 block text-xs font-bold tracking-widest text-muted-foreground uppercase">{profileLabels.variants}</span>
+							<div class="flex flex-wrap gap-2">
+								{#each variantChips as item (item)}
+									<span class="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80">{descriptorLabel(item, lang)}</span>
+								{/each}
+							</div>
+						</div>
+					{/if}
 				</section>
 
 				<section>

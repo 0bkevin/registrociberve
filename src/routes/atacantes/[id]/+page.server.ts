@@ -18,6 +18,10 @@ type AttackerRecord = {
 		malware_family: string | null;
 		variant: string | null;
 		attack_vector: string | null;
+		malware_types: string[];
+		malware_families: string[];
+		variants: string[];
+		attack_vectors: string[];
 		logo_path: string | null;
 	};
 	summary: {
@@ -64,7 +68,11 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'malware_type', a.known_malware_types->>0,
 					'malware_family', a.known_malware_families->>0,
 					'variant', a.known_variants->>0,
-					'attack_vector', a.known_attack_vectors->>0
+					'attack_vector', a.known_attack_vectors->>0,
+					'malware_types', COALESCE(a.known_malware_types, '[]'::jsonb),
+					'malware_families', COALESCE(a.known_malware_families, '[]'::jsonb),
+					'variants', COALESCE(a.known_variants, '[]'::jsonb),
+					'attack_vectors', COALESCE(a.known_attack_vectors, '[]'::jsonb)
 				) AS attacker,
 				jsonb_build_object(
 					'incident_count', count(i.id)::int,
@@ -136,7 +144,11 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			...record,
 			attacker: {
 				...record.attacker,
-				aliases: stringArray(record.attacker.aliases)
+				aliases: stringArray(record.attacker.aliases),
+				malware_types: stringArray(record.attacker.malware_types),
+				malware_families: stringArray(record.attacker.malware_families),
+				variants: stringArray(record.attacker.variants),
+				attack_vectors: stringArray(record.attacker.attack_vectors)
 			}
 		};
 

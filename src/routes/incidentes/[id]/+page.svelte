@@ -24,13 +24,23 @@
 	import {
 		actorFormLabel,
 		actorTypeLabel,
+		affectedScopeLabel,
 		attributionBasisLabel,
+		confidenceLabel,
 		copy,
 		criticalityLabel,
+		criticalServiceImpactLabel,
 		formatDate,
+		functionalImpactLabel,
+		incidentCategoryLabel,
+		incidentRoleLabel,
+		incidentStatusLabel,
 		incidentVectorLabel,
+		informationImpactLabel,
 		motivationLabel,
 		orgTypeLabel,
+		publicConfidenceImpactLabel,
+		recoverabilityLabel,
 		sectorLabel,
 		severityLabel,
 		typeLabel,
@@ -54,7 +64,11 @@
 				short_description: string | null;
 				detailed_description: string | null;
 				incident_type: string | null;
+				incident_category: string | null;
+				classification_rationale: string | null;
+				classification_confidence: string | null;
 				impact_level: string | null;
+				incident_status: string | null;
 			};
 			victim: {
 				id: string | null;
@@ -68,10 +82,17 @@
 				criticality: string | null;
 				public_service: boolean | null;
 				incident_victim_role: string | null;
-				country: string | null;
 				social_links: { platform: string; url: string; handle?: string }[];
 				logo_path: string | null;
 			};
+			additional_victims: {
+				id: string | null;
+				name: string | null;
+				sector: string | null;
+				criticality: string | null;
+				incident_victim_role: string | null;
+				logo_path: string | null;
+			}[];
 			attacker: {
 				id: string | null;
 				name: string | null;
@@ -79,12 +100,31 @@
 				actor_type: string | null;
 				actor_form: string | null;
 				motivation: string | null;
+				incident_role: string | null;
 				attribution_confidence: string | null;
 				attribution_basis: string | null;
 				summary: string | null;
 				attack_vector: string | null;
+				attack_vector_detail: string | null;
 				malware_family: string | null;
 				logo_path: string | null;
+			};
+			additional_attackers: {
+				id: string | null;
+				name: string | null;
+				incident_role: string | null;
+				logo_path: string | null;
+			}[];
+			severity: {
+				severity_level: string | null;
+				functional_impact: string | null;
+				information_impact: string | null;
+				recoverability: string | null;
+				affected_scope: string | null;
+				critical_service_impact: string | null;
+				public_confidence_impact: string | null;
+				confidence_level: string | null;
+				rationale: string | null;
 			};
 			timeline: {
 				best_estimated_incident_date: string | null;
@@ -103,8 +143,18 @@
 				affected_systems: string[];
 				compromised_information: string[];
 				data_formats: string[];
+				cve_ids: string[];
 				leaked_record_count: number | null;
 				affected_people_count: number | null;
+				exfiltration_claimed: boolean | null;
+				exfiltration_confirmed: boolean | null;
+				service_disrupted: boolean | null;
+				estimated_downtime_hours: number | null;
+				financial_impact: string | null;
+				financial_impact_currency: string | null;
+				confidentiality_impacted: boolean | null;
+				integrity_impacted: boolean | null;
+				availability_impacted: boolean | null;
 			};
 			sources: {
 				url: string | null;
@@ -194,6 +244,87 @@
 			record.impact.leaked_record_count != null ||
 			record.impact.affected_people_count != null
 	);
+	const yesNo = (value: boolean | null | undefined) =>
+		value == null ? t.incident.unknown : value ? (lang === 'es' ? 'Sí' : 'Yes') : 'No';
+
+	// Section labels for the classification & severity block, kept inline in the
+	// same es/en pattern the page already uses for detail and share labels.
+	const analysisLabels = $derived({
+		classification: lang === 'es' ? 'Clasificación y severidad' : 'Classification & severity',
+		category: lang === 'es' ? 'Categoría' : 'Category',
+		subtype: lang === 'es' ? 'Subtipo' : 'Subtype',
+		confidence: lang === 'es' ? 'Confianza' : 'Confidence',
+		severity: lang === 'es' ? 'Evaluación de severidad' : 'Severity assessment',
+		functionalImpact: lang === 'es' ? 'Impacto funcional' : 'Functional impact',
+		informationImpact: lang === 'es' ? 'Impacto en la información' : 'Information impact',
+		recoverability: lang === 'es' ? 'Recuperabilidad' : 'Recoverability',
+		affectedScope: lang === 'es' ? 'Alcance afectado' : 'Affected scope',
+		criticalService: lang === 'es' ? 'Servicio crítico' : 'Critical service',
+		publicConfidence: lang === 'es' ? 'Confianza pública' : 'Public confidence',
+		alsoAffected: lang === 'es' ? 'También afectados' : 'Also affected',
+		alsoLinked: lang === 'es' ? 'Otros actores vinculados' : 'Other linked actors',
+		exfiltration: lang === 'es' ? 'Exfiltración de datos' : 'Data exfiltration',
+		exfilConfirmed: lang === 'es' ? 'Confirmada' : 'Confirmed',
+		exfilClaimed: lang === 'es' ? 'Reclamada' : 'Claimed',
+		serviceDisrupted: lang === 'es' ? 'Servicio interrumpido' : 'Service disrupted',
+		confidentiality: lang === 'es' ? 'Confidencialidad' : 'Confidentiality',
+		integrity: lang === 'es' ? 'Integridad' : 'Integrity',
+		availability: lang === 'es' ? 'Disponibilidad' : 'Availability',
+		hours: 'h'
+	});
+
+	// The severity dimensions that carry a real assessment (drop 'unknown'/null so
+	// the panel shows only what analysts actually recorded).
+	const severityRows = $derived(
+		[
+			{ label: analysisLabels.functionalImpact, value: record.severity.functional_impact, fn: functionalImpactLabel },
+			{ label: analysisLabels.informationImpact, value: record.severity.information_impact, fn: informationImpactLabel },
+			{ label: analysisLabels.affectedScope, value: record.severity.affected_scope, fn: affectedScopeLabel },
+			{ label: analysisLabels.criticalService, value: record.severity.critical_service_impact, fn: criticalServiceImpactLabel },
+			{ label: analysisLabels.publicConfidence, value: record.severity.public_confidence_impact, fn: publicConfidenceImpactLabel },
+			{ label: analysisLabels.recoverability, value: record.severity.recoverability, fn: recoverabilityLabel }
+		]
+			.filter((row) => row.value && row.value !== 'unknown')
+			.map((row) => ({ label: row.label, text: row.fn(row.value, lang) }))
+	);
+
+	// CIA triad + exfiltration/service flags recorded as true — shown as evidence
+	// chips. Only the properties actually marked compromised appear.
+	const compromisedProps = $derived(
+		[
+			{ label: analysisLabels.confidentiality, on: record.impact.confidentiality_impacted },
+			{ label: analysisLabels.integrity, on: record.impact.integrity_impacted },
+			{ label: analysisLabels.availability, on: record.impact.availability_impacted }
+		].filter((prop) => prop.on)
+	);
+	const exfiltrationState = $derived(
+		record.impact.exfiltration_confirmed
+			? analysisLabels.exfilConfirmed
+			: record.impact.exfiltration_claimed
+				? analysisLabels.exfilClaimed
+				: null
+	);
+
+	const hasSeverityDetail = $derived(
+		severityRows.length > 0 ||
+			!!record.severity.rationale ||
+			(!!record.severity.severity_level && record.severity.severity_level !== 'unknown')
+	);
+	const hasClassification = $derived(
+		!!record.incident.incident_category || !!record.incident.classification_rationale
+	);
+	const hasAnalysis = $derived(
+		hasClassification ||
+			hasSeverityDetail ||
+			compromisedProps.length > 0 ||
+			!!exfiltrationState ||
+			record.impact.service_disrupted === true ||
+			record.impact.cve_ids.length > 0
+	);
+
+	const additionalVictims = $derived(record.additional_victims ?? []);
+	const additionalAttackers = $derived(record.additional_attackers ?? []);
+
 	const sourceCount = $derived(record.sources.filter((source) => source.url).length);
 	const seoTitle = $derived(buildSeoTitle(compactText(record.incident.title, 'Incident record', 78)));
 	const seoDescription = $derived(
@@ -221,7 +352,8 @@
 		actorForm: lang === 'es' ? 'Forma del actor' : 'Actor form',
 		motivation: lang === 'es' ? 'Motivación' : 'Motivation',
 		attributionBasis: lang === 'es' ? 'Base de atribución' : 'Attribution basis',
-		attributionConfidence: lang === 'es' ? 'Confianza de atribución' : 'Attribution confidence'
+		attributionConfidence: lang === 'es' ? 'Confianza de atribución' : 'Attribution confidence',
+		incidentRole: lang === 'es' ? 'Rol en el incidente' : 'Incident role'
 	});
 	// The single documented figure that defines this incident: leaked records, then
 	// affected people, then the claim itself. Not registry-wide stats, this record.
@@ -341,6 +473,14 @@
 					<Clock class="size-3.5" />
 					<time class="tnum">{incidentDateLabel}</time>
 				</span>
+				{#if record.incident.incident_status && record.incident.incident_status !== 'unknown'}
+					<span
+						class="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase"
+					>
+						<Activity class="size-3.5" />
+						{incidentStatusLabel(record.incident.incident_status, lang)}
+					</span>
+				{/if}
 			</div>
 
 			<h1 class="mt-4 text-balance text-3xl leading-[1.08] font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
@@ -429,7 +569,7 @@
 						{t.incident.knownImpact}
 					</dt>
 					<dd class="mt-2 text-lg font-bold text-foreground">{severityLabel(record.impact.victim_risk_level, lang)}</dd>
-					{#if record.incident.impact_level}
+					{#if record.incident.impact_level && severityLabel(record.incident.impact_level, lang) !== severityLabel(record.impact.victim_risk_level, lang)}
 						<p class="mt-0.5 text-xs text-muted-foreground">{severityLabel(record.incident.impact_level, lang)}</p>
 					{/if}
 				</div>
@@ -499,6 +639,91 @@
 									<span class="rounded-md border border-border bg-muted/50 px-3 py-1.5 text-sm font-medium text-muted-foreground capitalize">
 										{humanize(detail)}
 									</span>
+								{/each}
+							</div>
+						{/if}
+					</section>
+				{/if}
+
+				{#if hasAnalysis}
+					<section>
+						<h2 class="mb-5 text-2xl font-bold text-foreground">{analysisLabels.classification}</h2>
+
+						<!-- Classification: the taxonomy verdict (category → subtype) with its
+						     confidence, then the analyst rationale when recorded. -->
+						{#if hasClassification}
+							<dl class="flex flex-wrap gap-x-10 gap-y-4">
+								{#if record.incident.incident_category}
+									<div class="min-w-0">
+										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{analysisLabels.category}</dt>
+										<dd class="mt-1 text-base font-bold text-foreground">{incidentCategoryLabel(record.incident.incident_category, lang)}</dd>
+									</div>
+								{/if}
+								{#if record.incident.incident_type}
+									<div class="min-w-0">
+										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{analysisLabels.subtype}</dt>
+										<dd class="mt-1 text-base font-bold text-foreground">{typeLabel(record.incident.incident_type, lang)}</dd>
+									</div>
+								{/if}
+								{#if record.incident.classification_confidence && record.incident.classification_confidence !== 'unknown'}
+									<div class="min-w-0">
+										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{analysisLabels.confidence}</dt>
+										<dd class="mt-1 text-base font-bold text-foreground">{confidenceLabel(record.incident.classification_confidence, lang)}</dd>
+									</div>
+								{/if}
+							</dl>
+							{#if record.incident.classification_rationale}
+								<p class="mt-4 max-w-prose text-base leading-relaxed text-foreground/75">{record.incident.classification_rationale}</p>
+							{/if}
+						{/if}
+
+						<!-- Severity assessment: the CISA/NIST dimensions the registry records,
+						     shown only where an analyst gave a value beyond "unknown". -->
+						{#if hasSeverityDetail}
+							<div class="{hasClassification ? 'mt-8' : ''} rounded-xl border border-border bg-card p-5 shadow-sm">
+								<div class="flex flex-wrap items-baseline justify-between gap-2">
+									<h3 class="text-sm font-bold tracking-wide text-foreground uppercase">{analysisLabels.severity}</h3>
+									{#if record.severity.severity_level && record.severity.severity_level !== 'unknown'}
+										<span class="rounded-md bg-primary px-2.5 py-1 text-xs font-bold tracking-wide text-primary-foreground uppercase">
+											{severityLabel(record.severity.severity_level, lang)}
+										</span>
+									{/if}
+								</div>
+								{#if severityRows.length > 0}
+									<dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
+										{#each severityRows as row (row.label)}
+											<div class="min-w-0">
+												<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{row.label}</dt>
+												<dd class="mt-1 text-sm font-semibold text-foreground">{row.text}</dd>
+											</div>
+										{/each}
+									</dl>
+								{/if}
+								{#if record.severity.rationale}
+									<p class="mt-4 border-t border-border pt-4 text-sm leading-relaxed text-foreground/75">{record.severity.rationale}</p>
+								{/if}
+							</div>
+						{/if}
+
+						<!-- Impact evidence flags: exfiltration state, service disruption, the
+						     CIA properties compromised, and any linked CVEs. -->
+						{#if !!exfiltrationState || record.impact.service_disrupted === true || compromisedProps.length > 0 || record.impact.cve_ids.length > 0}
+							<div class="mt-6 flex flex-wrap gap-2">
+								{#if exfiltrationState}
+									<span class="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/50 px-3 py-1.5 text-sm font-medium text-foreground/80">
+										{analysisLabels.exfiltration}<span class="text-muted-foreground">· {exfiltrationState}</span>
+									</span>
+								{/if}
+								{#if record.impact.service_disrupted === true}
+									<span class="rounded-md border border-border bg-muted/50 px-3 py-1.5 text-sm font-medium text-foreground/80">
+										{analysisLabels.serviceDisrupted}{#if record.impact.estimated_downtime_hours != null}<span class="text-muted-foreground"> · {fmtNum(record.impact.estimated_downtime_hours)}{analysisLabels.hours}</span>{/if}
+									</span>
+								{/if}
+								{#each compromisedProps as prop (prop.label)}
+									<span class="rounded-md border border-border bg-muted/50 px-3 py-1.5 text-sm font-medium text-foreground/80">{prop.label}</span>
+								{/each}
+								{#each record.impact.cve_ids as cve (cve)}
+									<span class="tnum rounded-md border border-border px-3 py-1.5 text-sm font-medium text-brand">{cve}</span>
 								{/each}
 							</div>
 						{/if}
@@ -659,10 +884,6 @@
 
 					<dl class="mt-6 space-y-4 text-sm">
 						<div class="flex flex-col gap-1 border-b border-border pb-3">
-							<dt class="font-medium text-muted-foreground">{t.incident.location}</dt>
-							<dd class="text-base font-bold text-foreground">{record.victim.country ?? t.incident.unknown}</dd>
-						</div>
-						<div class="flex flex-col gap-1 border-b border-border pb-3">
 							<dt class="font-medium text-muted-foreground">{t.incident.sector}</dt>
 							<dd class="text-base font-bold text-foreground">{sectorLabel(record.victim.sector, lang)}</dd>
 						</div>
@@ -689,6 +910,35 @@
 							<dd class="text-base font-bold text-foreground">{record.victim.public_service ? (lang === 'es' ? 'Si' : 'Yes') : 'No'}</dd>
 						</div>
 					</dl>
+
+					{#if additionalVictims.length > 0}
+						<!-- Other organizations affected by this same incident, so a
+						     multi-victim case never hides the rest behind the primary. -->
+						<div class="mt-6">
+							<span class="mb-3 block text-xs font-bold tracking-widest text-muted-foreground uppercase">{analysisLabels.alsoAffected}</span>
+							<div class="space-y-2">
+								{#each additionalVictims as extra (extra.id ?? extra.name)}
+									{#if extra.id}
+										<a href={`/victimas/${encodeURIComponent(extra.id)}`} class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5 transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring">
+											<EntityMark name={extra.name} src={extra.logo_path} size="sm" />
+											<span class="min-w-0 flex-1">
+												<span class="block truncate text-sm font-semibold text-foreground">{extra.name ?? t.recent.unknownTarget}</span>
+												<span class="block truncate text-xs text-muted-foreground">{sectorLabel(extra.sector, lang)}</span>
+											</span>
+										</a>
+									{:else}
+										<div class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5">
+											<EntityMark name={extra.name} src={extra.logo_path} size="sm" />
+											<span class="min-w-0 flex-1">
+												<span class="block truncate text-sm font-semibold text-foreground">{extra.name ?? t.recent.unknownTarget}</span>
+												<span class="block truncate text-xs text-muted-foreground">{sectorLabel(extra.sector, lang)}</span>
+											</span>
+										</div>
+									{/if}
+								{/each}
+							</div>
+						</div>
+					{/if}
 				</section>
 
 				<section>
@@ -713,8 +963,14 @@
 						<p class="mb-6 text-base leading-relaxed text-muted-foreground">{record.attacker.summary}</p>
 					{/if}
 
-					{#if record.attacker.actor_form || record.attacker.motivation || record.attacker.attribution_basis || record.attacker.attribution_confidence || record.attacker.attack_vector || record.attacker.malware_family}
+					{#if record.attacker.incident_role || record.attacker.actor_form || record.attacker.motivation || record.attacker.attribution_basis || record.attacker.attribution_confidence || record.attacker.attack_vector || record.attacker.malware_family}
 						<dl class="mb-6 space-y-4 text-sm">
+							{#if record.attacker.incident_role && record.attacker.incident_role !== 'unknown'}
+								<div class="flex flex-col gap-1 border-b border-border pb-3">
+									<dt class="font-medium text-muted-foreground">{detailLabels.incidentRole}</dt>
+									<dd class="text-base font-bold text-foreground">{incidentRoleLabel(record.attacker.incident_role, lang)}</dd>
+								</div>
+							{/if}
 							{#if record.attacker.actor_form}
 								<div class="flex flex-col gap-1 border-b border-border pb-3">
 									<dt class="font-medium text-muted-foreground">{detailLabels.actorForm}</dt>
@@ -743,6 +999,9 @@
 								<div class="flex flex-col gap-1 border-b border-border pb-3">
 									<dt class="font-medium text-muted-foreground">{t.incident.attackVector}</dt>
 									<dd class="text-base font-bold text-foreground">{incidentVectorLabel(record.attacker.attack_vector, lang)}</dd>
+									{#if record.attacker.attack_vector_detail}
+										<dd class="text-sm text-muted-foreground">{record.attacker.attack_vector_detail}</dd>
+									{/if}
 								</div>
 							{/if}
 							{#if record.attacker.malware_family}
@@ -764,6 +1023,39 @@
 									<span class="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80">
 										{alias}
 									</span>
+								{/each}
+							</div>
+						</div>
+					{/if}
+
+					{#if additionalAttackers.length > 0}
+						<!-- Additional actors linked to the same incident (co-claimants,
+						     facilitators) so multi-actor cases surface every party. -->
+						<div class="mt-6">
+							<span class="mb-3 block text-xs font-bold tracking-widest text-muted-foreground uppercase">{analysisLabels.alsoLinked}</span>
+							<div class="space-y-2">
+								{#each additionalAttackers as extra (extra.id ?? extra.name)}
+									{#if extra.id}
+										<a href={`/atacantes/${encodeURIComponent(extra.id)}`} class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5 transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring">
+											<EntityMark name={extra.name} src={extra.logo_path} size="sm" tone="brand" />
+											<span class="min-w-0 flex-1">
+												<span class="block truncate text-sm font-semibold text-brand">{extra.name ?? t.recent.unknownActor}</span>
+												{#if extra.incident_role && extra.incident_role !== 'unknown'}
+													<span class="block truncate text-xs text-muted-foreground">{incidentRoleLabel(extra.incident_role, lang)}</span>
+												{/if}
+											</span>
+										</a>
+									{:else}
+										<div class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5">
+											<EntityMark name={extra.name} src={extra.logo_path} size="sm" tone="brand" />
+											<span class="min-w-0 flex-1">
+												<span class="block truncate text-sm font-semibold text-brand">{extra.name ?? t.recent.unknownActor}</span>
+												{#if extra.incident_role && extra.incident_role !== 'unknown'}
+													<span class="block truncate text-xs text-muted-foreground">{incidentRoleLabel(extra.incident_role, lang)}</span>
+												{/if}
+											</span>
+										</div>
+									{/if}
 								{/each}
 							</div>
 						</div>

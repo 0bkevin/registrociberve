@@ -5,6 +5,22 @@ import { arrayRefs, fieldRef, translateRefs } from '$lib/server/translation';
 
 import type { PageServerLoad } from './$types';
 
+type AdditionalVictim = {
+	id: string | null;
+	name: string | null;
+	sector: string | null;
+	criticality: string | null;
+	incident_victim_role: string | null;
+	logo_path: string | null;
+};
+
+type AdditionalAttacker = {
+	id: string | null;
+	name: string | null;
+	incident_role: string | null;
+	logo_path: string | null;
+};
+
 type IncidentRecord = {
 	incident: {
 		id: string;
@@ -12,6 +28,9 @@ type IncidentRecord = {
 		short_description: string | null;
 		detailed_description: string | null;
 		incident_type: string | null;
+		incident_category: string | null;
+		classification_rationale: string | null;
+		classification_confidence: string | null;
 		impact_level: string | null;
 		incident_status: string | null;
 	};
@@ -27,13 +46,10 @@ type IncidentRecord = {
 		criticality: string | null;
 		public_service: boolean | null;
 		incident_victim_role: string | null;
-		country: string | null;
-		country_code: string | null;
-		state: string | null;
-		city: string | null;
 		social_links: { platform: string; url: string; handle?: string }[];
 		logo_path: string | null;
 	};
+	additional_victims: AdditionalVictim[];
 	attacker: {
 		id: string | null;
 		name: string | null;
@@ -41,12 +57,26 @@ type IncidentRecord = {
 		actor_type: string | null;
 		actor_form: string | null;
 		motivation: string | null;
+		incident_role: string | null;
 		attribution_confidence: string | null;
 		attribution_basis: string | null;
 		summary: string | null;
 		attack_vector: string | null;
+		attack_vector_detail: string | null;
 		malware_family: string | null;
 		logo_path: string | null;
+	};
+	additional_attackers: AdditionalAttacker[];
+	severity: {
+		severity_level: string | null;
+		functional_impact: string | null;
+		information_impact: string | null;
+		recoverability: string | null;
+		affected_scope: string | null;
+		critical_service_impact: string | null;
+		public_confidence_impact: string | null;
+		confidence_level: string | null;
+		rationale: string | null;
 	};
 	timeline: {
 		best_estimated_incident_date: string | null;
@@ -66,8 +96,18 @@ type IncidentRecord = {
 		affected_systems: string[];
 		compromised_information: string[];
 		data_formats: string[];
+		cve_ids: string[];
 		leaked_record_count: number | null;
 		affected_people_count: number | null;
+		exfiltration_claimed: boolean | null;
+		exfiltration_confirmed: boolean | null;
+		service_disrupted: boolean | null;
+		estimated_downtime_hours: number | null;
+		financial_impact: string | null;
+		financial_impact_currency: string | null;
+		confidentiality_impacted: boolean | null;
+		integrity_impacted: boolean | null;
+		availability_impacted: boolean | null;
 	};
 	sources: {
 		id: string;
@@ -114,6 +154,9 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'short_description', i.description,
 					'detailed_description', i.description,
 					'incident_type', c.subcategory,
+					'incident_category', c.category,
+					'classification_rationale', c.rationale,
+					'classification_confidence', c.confidence_level,
 					'impact_level', severity.severity_level,
 					'incident_status', i.incident_status
 				) AS incident,
@@ -129,13 +172,10 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'criticality', v.criticality,
 					'public_service', v.public_service,
 					'incident_victim_role', v.incident_victim_role,
-					'country', NULL::text,
-					'country_code', NULL::text,
-					'state', NULL::text,
-					'city', NULL::text,
 					'social_links', COALESCE(vv.social_links, '[]'::jsonb),
 					'logo_path', vv.logo_path
 				) AS victim,
+				COALESCE(extra_victims.items, '[]'::jsonb) AS additional_victims,
 				jsonb_build_object(
 					'id', a.attacker_id::text,
 					'name', a.name,
@@ -144,12 +184,26 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'actor_type', aa.actor_type,
 					'actor_form', aa.actor_form,
 					'motivation', aa.motivation,
+					'incident_role', a.incident_role,
 					'attribution_confidence', a.attribution_confidence,
 					'attribution_basis', a.attribution_basis,
 					'summary', a.observed_summary,
 					'attack_vector', vec.vector,
+					'attack_vector_detail', vec.vector_detail,
 					'malware_family', a.observed_malware_family
 				) AS attacker,
+				COALESCE(extra_attackers.items, '[]'::jsonb) AS additional_attackers,
+				jsonb_build_object(
+					'severity_level', severity.severity_level,
+					'functional_impact', severity.functional_impact,
+					'information_impact', severity.information_impact,
+					'recoverability', severity.recoverability,
+					'affected_scope', severity.affected_scope,
+					'critical_service_impact', severity.critical_service_impact,
+					'public_confidence_impact', severity.public_confidence_impact,
+					'confidence_level', severity.confidence_level,
+					'rationale', severity.rationale
+				) AS severity,
 				jsonb_build_object(
 					'best_estimated_incident_date', t.primary_timeline_date::text,
 					'best_estimated_incident_date_confidence', null,
@@ -163,8 +217,18 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'affected_systems', COALESCE(imp.affected_system_types, '[]'::jsonb),
 					'compromised_information', COALESCE(imp.exposed_data_types, '[]'::jsonb),
 					'data_formats', COALESCE(imp.exposed_file_types, '[]'::jsonb),
+					'cve_ids', COALESCE(imp.cve_ids, '[]'::jsonb),
 					'leaked_record_count', imp.exposed_record_count,
-					'affected_people_count', imp.affected_person_count
+					'affected_people_count', imp.affected_person_count,
+					'exfiltration_claimed', imp.exfiltration_claimed,
+					'exfiltration_confirmed', imp.exfiltration_confirmed,
+					'service_disrupted', imp.service_disrupted,
+					'estimated_downtime_hours', imp.estimated_downtime_hours,
+					'financial_impact', imp.financial_impact::text,
+					'financial_impact_currency', imp.financial_impact_currency,
+					'confidentiality_impacted', imp.confidentiality_impacted,
+					'integrity_impacted', imp.integrity_impacted,
+					'availability_impacted', imp.availability_impacted
 				) AS impact,
 				COALESCE(sources.items, '[]'::jsonb) AS sources,
 				jsonb_build_object(
@@ -177,11 +241,87 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				) AS verification,
 				share.stats AS share_stats
 			FROM incidents i
-			LEFT JOIN incident_victims v ON v.incident_id = i.id
+			LEFT JOIN LATERAL (
+					SELECT iv.*
+					FROM incident_victims iv
+					WHERE iv.incident_id = i.id
+					ORDER BY
+						CASE iv.incident_victim_role WHEN 'direct_victim' THEN 0 ELSE 1 END,
+						iv.name ASC NULLS LAST,
+						iv.victim_id ASC
+					LIMIT 1
+				) v ON true
+				LEFT JOIN LATERAL (
+					SELECT jsonb_agg(
+						jsonb_build_object(
+							'id', ranked.victim_id::text,
+							'name', ranked.name,
+							'sector', ranked.sector,
+							'criticality', ranked.criticality,
+							'incident_victim_role', ranked.incident_victim_role,
+							'logo_path', rv.logo_path
+						)
+						ORDER BY ranked.ord
+					) AS items
+					FROM (
+						SELECT iv.*, row_number() OVER (
+							ORDER BY
+								CASE iv.incident_victim_role WHEN 'direct_victim' THEN 0 ELSE 1 END,
+								iv.name ASC NULLS LAST,
+								iv.victim_id ASC
+						) AS ord
+						FROM incident_victims iv
+						WHERE iv.incident_id = i.id
+					) ranked
+					LEFT JOIN victims rv ON rv.id = ranked.victim_id
+					WHERE ranked.ord > 1
+				) extra_victims ON true
 			LEFT JOIN victims vv ON vv.id = v.victim_id
-			LEFT JOIN incident_attackers a ON a.incident_id = i.id
+			LEFT JOIN LATERAL (
+					SELECT ia.*
+					FROM incident_attackers ia
+					WHERE ia.incident_id = i.id
+					ORDER BY
+						CASE ia.incident_role
+							WHEN 'claimed_actor' THEN 0
+							WHEN 'attributed_actor' THEN 1
+							WHEN 'suspected_actor' THEN 2
+							ELSE 3
+						END,
+						ia.name ASC NULLS LAST,
+						ia.attacker_id ASC
+					LIMIT 1
+				) a ON true
 			LEFT JOIN attackers aa ON aa.id = a.attacker_id
-			LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
+			LEFT JOIN LATERAL (
+					SELECT jsonb_agg(
+						jsonb_build_object(
+							'id', ranked.attacker_id::text,
+							'name', ranked.name,
+							'incident_role', ranked.incident_role,
+							'logo_path', ra.logo_path
+						)
+						ORDER BY ranked.ord
+					) AS items
+					FROM (
+						SELECT ia.*, row_number() OVER (
+							ORDER BY
+								CASE ia.incident_role
+									WHEN 'claimed_actor' THEN 0
+									WHEN 'attributed_actor' THEN 1
+									WHEN 'suspected_actor' THEN 2
+									ELSE 3
+								END,
+								ia.name ASC NULLS LAST,
+								ia.attacker_id ASC
+						) AS ord
+						FROM incident_attackers ia
+						WHERE ia.incident_id = i.id
+					) ranked
+					LEFT JOIN attackers ra ON ra.id = ranked.attacker_id
+					WHERE ranked.ord > 1
+				) extra_attackers ON true
+				LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
 			LEFT JOIN incident_primary_vectors vec ON vec.incident_id = i.id
 			LEFT JOIN incident_severity_assessments severity ON severity.incident_id = i.id
 			LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
@@ -330,7 +470,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				...record.impact,
 				affected_systems: stringArray(record.impact.affected_systems),
 				compromised_information: stringArray(record.impact.compromised_information),
-				data_formats: stringArray(record.impact.data_formats)
+				data_formats: stringArray(record.impact.data_formats),
+				cve_ids: stringArray(record.impact.cve_ids)
 			},
 			verification: {
 				...record.verification,
@@ -382,6 +523,24 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					recordType: 'incident_impact',
 					recordId: translatedRecord.incident.id,
 					fieldName: 'impact_description'
+				}),
+				fieldRef(translatedRecord.incident, 'classification_rationale', {
+					context: 'Incident classification rationale',
+					recordType: 'incident_classification',
+					recordId: translatedRecord.incident.id,
+					fieldName: 'rationale'
+				}),
+				fieldRef(translatedRecord.severity, 'rationale', {
+					context: 'Incident severity assessment rationale',
+					recordType: 'incident_severity_assessment',
+					recordId: translatedRecord.incident.id,
+					fieldName: 'rationale'
+				}),
+				fieldRef(translatedRecord.attacker, 'attack_vector_detail', {
+					context: 'Incident attack vector detail',
+					recordType: 'incident_vector',
+					recordId: translatedRecord.incident.id,
+					fieldName: 'vector_detail'
 				}),
 				fieldRef(translatedRecord.verification, 'review_recommendation', {
 					context: 'Incident review recommendation',

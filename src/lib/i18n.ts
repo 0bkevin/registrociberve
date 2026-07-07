@@ -1417,6 +1417,208 @@ const TECHNICAL_DESCRIPTOR_LABELS: Record<Lang, Record<string, string>> = {
 	}
 };
 
+const INCIDENT_STATUS_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		suspected: 'Presunto',
+		active: 'Activo',
+		contained: 'Contenido',
+		resolved: 'Resuelto',
+		disputed: 'En disputa',
+		unknown: 'Desconocido'
+	},
+	en: {
+		suspected: 'Suspected',
+		active: 'Active',
+		contained: 'Contained',
+		resolved: 'Resolved',
+		disputed: 'Disputed',
+		unknown: 'Unknown'
+	}
+};
+
+const INCIDENT_CATEGORY_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		abusive_content: 'Contenido abusivo',
+		malicious_code: 'Código malicioso',
+		information_gathering: 'Recolección de información',
+		intrusion_attempts: 'Intentos de intrusión',
+		intrusions: 'Intrusiones',
+		availability: 'Disponibilidad',
+		information_content_security: 'Seguridad del contenido de información',
+		fraud: 'Fraude',
+		vulnerable: 'Vulnerabilidad',
+		other: 'Otro',
+		undetermined: 'Indeterminado',
+		unknown: 'Desconocido'
+	},
+	en: {
+		abusive_content: 'Abusive content',
+		malicious_code: 'Malicious code',
+		information_gathering: 'Information gathering',
+		intrusion_attempts: 'Intrusion attempts',
+		intrusions: 'Intrusions',
+		availability: 'Availability',
+		information_content_security: 'Information content security',
+		fraud: 'Fraud',
+		vulnerable: 'Vulnerable',
+		other: 'Other',
+		undetermined: 'Undetermined',
+		unknown: 'Unknown'
+	}
+};
+
+const CONFIDENCE_LABELS: Record<Lang, Record<string, string>> = {
+	es: { low: 'Baja', medium: 'Media', high: 'Alta', unknown: 'Desconocida' },
+	en: { low: 'Low', medium: 'Medium', high: 'High', unknown: 'Unknown' }
+};
+
+const INCIDENT_ROLE_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		claimed_actor: 'Actor que se atribuye el hecho',
+		attributed_actor: 'Actor atribuido',
+		suspected_actor: 'Actor presunto',
+		facilitator: 'Facilitador',
+		other: 'Otro',
+		unknown: 'Desconocido'
+	},
+	en: {
+		claimed_actor: 'Self-claimed actor',
+		attributed_actor: 'Attributed actor',
+		suspected_actor: 'Suspected actor',
+		facilitator: 'Facilitator',
+		other: 'Other',
+		unknown: 'Unknown'
+	}
+};
+
+const FUNCTIONAL_IMPACT_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		none: 'Ninguno',
+		minimal: 'Mínimo',
+		degraded_non_critical: 'Degradación no crítica',
+		degraded_critical: 'Degradación crítica',
+		denial_non_critical: 'Denegación no crítica',
+		denial_critical: 'Denegación crítica',
+		unknown: 'Desconocido'
+	},
+	en: {
+		none: 'None',
+		minimal: 'Minimal',
+		degraded_non_critical: 'Degraded (non-critical)',
+		degraded_critical: 'Degraded (critical)',
+		denial_non_critical: 'Denial (non-critical)',
+		denial_critical: 'Denial (critical)',
+		unknown: 'Unknown'
+	}
+};
+
+const INFORMATION_IMPACT_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		none: 'Ninguno',
+		suspected: 'Presunto',
+		credentials: 'Credenciales',
+		personal_data: 'Datos personales',
+		sensitive_personal_data: 'Datos personales sensibles',
+		proprietary_data: 'Datos propietarios',
+		government_sensitive: 'Información sensible del Estado',
+		integrity_loss: 'Pérdida de integridad',
+		destructive_loss: 'Pérdida destructiva',
+		unknown: 'Desconocido'
+	},
+	en: {
+		none: 'None',
+		suspected: 'Suspected',
+		credentials: 'Credentials',
+		personal_data: 'Personal data',
+		sensitive_personal_data: 'Sensitive personal data',
+		proprietary_data: 'Proprietary data',
+		government_sensitive: 'Government-sensitive',
+		integrity_loss: 'Integrity loss',
+		destructive_loss: 'Destructive loss',
+		unknown: 'Unknown'
+	}
+};
+
+const RECOVERABILITY_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		regular: 'Regular',
+		supplemented: 'Con recursos adicionales',
+		extended: 'Prolongada',
+		not_recoverable: 'No recuperable',
+		unknown: 'Desconocida'
+	},
+	en: {
+		regular: 'Regular',
+		supplemented: 'Supplemented',
+		extended: 'Extended',
+		not_recoverable: 'Not recoverable',
+		unknown: 'Unknown'
+	}
+};
+
+const AFFECTED_SCOPE_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		single_user: 'Un usuario',
+		multiple_users: 'Varios usuarios',
+		single_system: 'Un sistema',
+		multiple_systems: 'Varios sistemas',
+		organization: 'Toda la organización',
+		sector: 'Sector',
+		cross_sector: 'Varios sectores',
+		national: 'Nacional',
+		unknown: 'Desconocido'
+	},
+	en: {
+		single_user: 'Single user',
+		multiple_users: 'Multiple users',
+		single_system: 'Single system',
+		multiple_systems: 'Multiple systems',
+		organization: 'Organization-wide',
+		sector: 'Sector',
+		cross_sector: 'Cross-sector',
+		national: 'National',
+		unknown: 'Unknown'
+	}
+};
+
+const CRITICAL_SERVICE_IMPACT_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		none: 'Ninguno',
+		potential: 'Potencial',
+		degraded: 'Degradado',
+		disrupted: 'Interrumpido',
+		loss_of_control: 'Pérdida de control',
+		unknown: 'Desconocido'
+	},
+	en: {
+		none: 'None',
+		potential: 'Potential',
+		degraded: 'Degraded',
+		disrupted: 'Disrupted',
+		loss_of_control: 'Loss of control',
+		unknown: 'Unknown'
+	}
+};
+
+const PUBLIC_CONFIDENCE_IMPACT_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		none: 'Ninguno',
+		limited: 'Limitado',
+		moderate: 'Moderado',
+		significant: 'Significativo',
+		severe: 'Severo',
+		unknown: 'Desconocido'
+	},
+	en: {
+		none: 'None',
+		limited: 'Limited',
+		moderate: 'Moderate',
+		significant: 'Significant',
+		severe: 'Severe',
+		unknown: 'Unknown'
+	}
+};
+
 const humanize = (value: string) => value.replaceAll('_', ' ');
 
 const lookup = (
@@ -1450,6 +1652,26 @@ export const victimKindLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(VICTIM_KIND_LABELS, lang, value);
 export const criticalityLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(CRITICALITY_LABELS, lang, value);
+export const incidentStatusLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(INCIDENT_STATUS_LABELS, lang, value);
+export const incidentCategoryLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(INCIDENT_CATEGORY_LABELS, lang, value);
+export const confidenceLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(CONFIDENCE_LABELS, lang, value);
+export const incidentRoleLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(INCIDENT_ROLE_LABELS, lang, value);
+export const functionalImpactLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(FUNCTIONAL_IMPACT_LABELS, lang, value);
+export const informationImpactLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(INFORMATION_IMPACT_LABELS, lang, value);
+export const recoverabilityLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(RECOVERABILITY_LABELS, lang, value);
+export const affectedScopeLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(AFFECTED_SCOPE_LABELS, lang, value);
+export const criticalServiceImpactLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(CRITICAL_SERVICE_IMPACT_LABELS, lang, value);
+export const publicConfidenceImpactLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(PUBLIC_CONFIDENCE_IMPACT_LABELS, lang, value);
 export const technicalDescriptorLabel = (value: string | null | undefined, lang: Lang) => {
 	if (!value) return '';
 	const normalized = humanize(value).trim();
