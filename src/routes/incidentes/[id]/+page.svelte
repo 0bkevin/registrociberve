@@ -20,6 +20,7 @@
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
 	import * as Tooltip from '$lib/components/ui/tooltip';
+	import { safeExternalUrl } from '$lib/security/url';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import {
 		actorFormLabel,
@@ -324,8 +325,15 @@
 
 	const additionalVictims = $derived(record.additional_victims ?? []);
 	const additionalAttackers = $derived(record.additional_attackers ?? []);
+	const sourceHref = (value: string | null | undefined) => safeExternalUrl(value, { allowHttp: true });
+	const victimWebsiteHref = $derived(safeExternalUrl(record.victim.website_url));
+	const victimSocialLinks = $derived(
+		record.victim.social_links
+			.map((link) => ({ ...link, href: safeExternalUrl(link.url) }))
+			.filter((link): link is typeof link & { href: string } => !!link.href)
+	);
 
-	const sourceCount = $derived(record.sources.filter((source) => source.url).length);
+	const sourceCount = $derived(record.sources.filter((source) => sourceHref(source.url)).length);
 	const seoTitle = $derived(buildSeoTitle(compactText(record.incident.title, 'Incident record', 78)));
 	const seoDescription = $derived(
 		compactText(
@@ -428,7 +436,7 @@
 				datePublished: incidentDate ?? undefined,
 				publisher: { '@id': `${page.url.origin}/#organization` },
 				about,
-				citation: record.sources.map((source) => source.url).filter(Boolean)
+				citation: record.sources.map((source) => sourceHref(source.url)).filter(Boolean)
 			}
 		];
 	});
@@ -778,16 +786,17 @@
 					{#if record.sources.length > 0}
 						<div class="space-y-4">
 							{#each record.sources as source, index (source.url ?? `${source.title}-${index}`)}
+								{@const href = sourceHref(source.url)}
 								<a
-									href={source.url ?? '#'}
-									target={source.url ? '_blank' : undefined}
-									rel="noreferrer"
+									href={href ?? '#'}
+									target={href ? '_blank' : undefined}
+									rel="noopener noreferrer"
 									class="group flex flex-col justify-between gap-4 rounded-xl border border-border bg-card p-5 shadow-sm transition outline-none hover:border-brand/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-brand sm:flex-row sm:items-center"
 								>
 									<div class="min-w-0 flex-1">
 										<h3 class="mb-2 flex items-center gap-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand">
-											{source.title ?? source.url ?? 'Untitled source'}
-											{#if source.url}
+											{source.title ?? href ?? 'Untitled source'}
+											{#if href}
 												<ExternalLink class="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand" />
 											{/if}
 										</h3>
@@ -851,15 +860,15 @@
 						</div>
 					</div>
 
-					{#if record.victim.website_url || record.victim.social_links.length > 0}
+					{#if victimWebsiteHref || victimSocialLinks.length > 0}
 						<!-- The target's web presence: an icon-only website link beside the
 						     organization's social accounts, when recorded. -->
 						<div class="mt-4 flex flex-wrap gap-2">
-							{#if record.victim.website_url}
+							{#if victimWebsiteHref}
 								<a
-									href={record.victim.website_url}
+									href={victimWebsiteHref}
 									target="_blank"
-									rel="noreferrer"
+									rel="noopener noreferrer"
 									aria-label={t.incident.website}
 									title={t.incident.website}
 									class="inline-flex size-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors outline-none hover:border-brand/40 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
@@ -867,11 +876,11 @@
 									<Globe class="size-4" />
 								</a>
 							{/if}
-							{#each record.victim.social_links as link (link.url)}
+							{#each victimSocialLinks as link (link.href)}
 								<a
-									href={link.url}
+									href={link.href}
 									target="_blank"
-									rel="noreferrer"
+									rel="noopener noreferrer"
 									aria-label={link.handle ?? link.platform}
 									title={link.handle ?? link.platform}
 									class="inline-flex size-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors outline-none hover:border-brand/40 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"

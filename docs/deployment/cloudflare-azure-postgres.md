@@ -11,7 +11,7 @@ Database for PostgreSQL through Cloudflare Hyperdrive.
 - Tier/SKU: Burstable `Standard_B2s`
 - Compute: 2 vCores, 4 GiB RAM
 - Storage: 32 GiB
-- Backup retention: 7 days
+- Backup retention: 14 days
 - Backup redundancy: Locally redundant
 - High availability: Off
 - Estimated database cost: about USD 53/month in East US
@@ -36,9 +36,9 @@ az postgres flexible-server create \
 	--tier Burstable \
 	--sku-name Standard_B2s \
 	--storage-size 32 \
-	--backup-retention 7 \
+	--backup-retention 14 \
 	--high-availability Disabled \
-	--public-access 0.0.0.0 \
+	--public-access Disabled \
 	--database-name registrociberve \
 	--admin-user <admin_user> \
 	--admin-password '<strong_admin_password>'
@@ -47,6 +47,11 @@ az postgres flexible-server create \
 If East US does not expose PostgreSQL 18 in the Azure portal or CLI, choose the
 latest available PostgreSQL version and run the full migration/build check
 before production cutover.
+
+Prefer private access for production. If Hyperdrive cannot reach the database
+through a private path, enable public access only with firewall rules restricted
+to the Cloudflare Hyperdrive IP ranges, and remove temporary setup IP rules after
+migrations complete.
 
 ## Least-Privilege App User
 
@@ -107,6 +112,10 @@ bun run build
 bun run cf:dev
 ```
 
+When public database networking is unavoidable, keep the Azure firewall scoped to
+the published Hyperdrive IP ranges. Do not leave `0.0.0.0/0` or temporary admin
+IP rules in production.
+
 ## Cloudflare Secrets And Public Build Vars
 
 Turnstile has one public site key and one private secret:
@@ -116,6 +125,11 @@ wrangler secret put TURNSTILE_SECRET_KEY
 ```
 
 Set `PUBLIC_TURNSTILE_SITE_KEY` in the build environment before `bun run build`.
+If the same deployment can be reached through multiple hostnames, set
+`TURNSTILE_ALLOWED_HOSTNAMES` to a comma-separated list of the extra allowed
+hostnames. The runtime always allows the current request hostname and rejects
+Turnstile responses with a blank or unexpected hostname.
+
 For a local deploy:
 
 ```sh
@@ -143,10 +157,21 @@ Configure these in the Cloudflare dashboard after the domain is proxied:
 - Enable Cloudflare proxy on the site DNS record.
 - Enable the Cloudflare Free Managed Ruleset.
 - Keep Browser Integrity Check enabled.
+- Enable HSTS at Cloudflare after HTTPS is confirmed for the production host.
 - Add one rate limiting rule for API endpoints:
   - Match: `http.request.uri.path wildcard "/api/*"` or equivalent
   - Limit: start at 60 requests per 10 seconds per IP
   - Action: Managed Challenge
+- Add stricter rate limiting rules for expensive or write-heavy paths:
+  - Match: `http.request.uri.path wildcard "/api/reports/*"`
+  - Limit: start at 5 requests per 10 minutes per IP
+  - Action: Managed Challenge or Block after confidence from logs
+  - Match: `http.request.uri.path eq "/imagen-compartir/registro.svg"`
+  - Limit: start at 20 requests per minute per IP
+  - Action: Managed Challenge
+- Treat the in-app limiter as a local safety net only. Workers isolates and
+  colos do not share its memory, so the Cloudflare rules above are the
+  production enforcement point.
 - Add WAF custom rules for scanner noise:
   - `/.env`
   - `/wp-login.php`

@@ -7,11 +7,12 @@
 	type TurnstileApi = {
 		render: (
 			container: HTMLElement,
-			options: {
-				sitekey: string;
-				callback: (token: string) => void;
-				'expired-callback': () => void;
-				'error-callback': () => void;
+				options: {
+					sitekey: string;
+					action?: string;
+					callback: (token: string) => void;
+					'expired-callback': () => void;
+					'error-callback': () => void;
 			}
 		) => string;
 		reset: (widgetId?: string) => void;
@@ -23,6 +24,7 @@
 		token?: string;
 		error?: string;
 		resetKey?: number;
+		action?: string;
 	};
 
 	type TurnstileWindow = Window &
@@ -32,7 +34,7 @@
 		};
 
 	const generatedId = $props.id();
-	let { id: providedId, token = $bindable(''), error = '', resetKey = 0 }: Props = $props();
+	let { id: providedId, token = $bindable(''), error = '', resetKey = 0, action }: Props = $props();
 	const id = $derived(providedId ?? generatedId);
 
 	const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -82,6 +84,7 @@
 
 				widgetId = win.turnstile.render(container, {
 					sitekey: siteKey,
+					action,
 					callback: (value: string) => (token = value),
 					'expired-callback': () => (token = ''),
 					'error-callback': () => (token = '')

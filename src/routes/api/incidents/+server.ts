@@ -1,6 +1,7 @@
 import { json } from '@sveltejs/kit';
 
 import { INCIDENT_ALL_CHUNK, INCIDENT_PAGE_SIZE, loadIncidentPage } from '$lib/server/incidents';
+import { checkRateLimit } from '$lib/server/request-protection';
 
 import type { RequestHandler } from './$types';
 
@@ -16,7 +17,15 @@ const parsePageSize = (show: string | null) => {
 	return n === 15 || n === 30 || n === 60 ? n : INCIDENT_PAGE_SIZE;
 };
 
-export const GET: RequestHandler = async ({ locals, platform, url }) => {
+export const GET: RequestHandler = async (event) => {
+	const { locals, platform, url } = event;
+	const rateLimit = checkRateLimit(event, {
+		namespace: 'api-incidents',
+		limit: 60,
+		windowMs: 10 * 1000
+	});
+	if (!rateLimit.ok) return rateLimit.response;
+
 	const page = await loadIncidentPage({
 		search: url.searchParams.get('search'),
 		type: url.searchParams.get('type'),

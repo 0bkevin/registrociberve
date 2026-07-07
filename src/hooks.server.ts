@@ -3,6 +3,27 @@ import type { Handle } from '@sveltejs/kit';
 import { isLang, isTheme, type Lang, type Theme } from '$lib/ui';
 
 const DEFAULT_THEME: Theme = 'light';
+const SECURITY_HEADERS = {
+	'cross-origin-opener-policy': 'same-origin',
+	'permissions-policy': [
+		'accelerometer=()',
+		'autoplay=()',
+		'camera=()',
+		'display-capture=()',
+		'encrypted-media=()',
+		'geolocation=()',
+		'gyroscope=()',
+		'magnetometer=()',
+		'microphone=()',
+		'midi=()',
+		'payment=()',
+		'usb=()'
+	].join(', '),
+	'referrer-policy': 'strict-origin-when-cross-origin',
+	'strict-transport-security': 'max-age=31536000',
+	'x-content-type-options': 'nosniff',
+	'x-frame-options': 'DENY'
+};
 
 /** Pick the landing's default language from the browser's Accept-Language header. */
 function preferredLang(header: string | null): Lang {
@@ -37,6 +58,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	if (!event.url.pathname.startsWith('/imagen-compartir/')) {
 		response.headers.append('Vary', 'Accept-Language, Cookie');
+	}
+
+	for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+		response.headers.set(name, value);
 	}
 
 	return response;

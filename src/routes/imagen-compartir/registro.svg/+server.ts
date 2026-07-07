@@ -1,5 +1,4 @@
-import sharp from 'sharp';
-
+import { checkRateLimit } from '$lib/server/request-protection';
 import { sanitizeEntityLogoPath } from '$lib/share/entityLogoPath';
 
 import type { RequestHandler } from './$types';
@@ -30,7 +29,6 @@ const MAX_METRICS = 4;
 const MAX_TIMELINE_POINTS = 12;
 const MAX_RANKED_ITEMS = 4;
 const BASE64URL_PATTERN = /^[A-Za-z0-9_-]+$/;
-const LOGO_PX = 132;
 const COLORS = {
 	background: '#fbfaf9',
 	card: '#fffefe',
@@ -275,59 +273,24 @@ function textLines({
 		.join('');
 }
 
-// Fetches a same-origin logo and normalises it to a padded square PNG data URI.
-// librsvg (sharp's SVG backend) can't decode AVIF inline, so we rasterise to PNG
-// here first. Any failure resolves to null so the card still renders without it.
-async function loadLogoUri(fetch: typeof globalThis.fetch, path: string): Promise<string | null> {
-	try {
-		const response = await fetch(path);
-		if (!response.ok) return null;
-		const input = Buffer.from(await response.arrayBuffer());
-		const png = await sharp(input)
-			.resize(LOGO_PX, LOGO_PX, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-			.png()
-			.toBuffer();
-		return `data:image/png;base64,${png.toString('base64')}`;
-	} catch {
-		return null;
-	}
-}
-
-// Collects every logo path referenced by the payload, deduped, and resolves each to
-// a data URI (or drops it) so the SVG can embed them.
-async function loadLogoUris(fetch: typeof globalThis.fetch, payload: SocialImagePayload) {
-	const paths = new Set<string>();
-	if (payload.logo) paths.add(payload.logo);
-	for (const metric of payload.metrics ?? []) if (metric.logo) paths.add(metric.logo);
-
-	const entries = await Promise.all(
-		[...paths].map(async (path) => [path, await loadLogoUri(fetch, path)] as const)
-	);
-	return new Map(entries.filter((entry): entry is [string, string] => entry[1] !== null));
-}
-
 // A logo seated as an app-icon: a rounded tile of the constant light substrate with
 // the image drawn object-contain inside a clip. No border, matching EntityMark.
-function logoMarkSvg(uri: string, x: number, y: number, size: number, id: string) {
+function logoMarkSvg(path: string, x: number, y: number, size: number, id: string) {
 	const r = Math.min(10, size * 0.22);
 	return `
 		<clipPath id="${id}"><rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${r}" /></clipPath>
 		<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${r}" fill="${COLORS.logoSurface}" />
-		<image x="${x}" y="${y}" width="${size}" height="${size}" href="${uri}" preserveAspectRatio="xMidYMid meet" clip-path="url(#${id})" />
+		<image x="${x}" y="${y}" width="${size}" height="${size}" href="${path}" preserveAspectRatio="xMidYMid meet" clip-path="url(#${id})" />
 	`;
 }
 
-function metricSvg(
-	metrics: NonNullable<SocialImagePayload['metrics']>,
-	y: number,
-	logoUris: Map<string, string>
-) {
+function metricSvg(metrics: NonNullable<SocialImagePayload['metrics']>, y: number) {
 	const cleaned = metrics
 		.map((metric) => ({
 			label: clampText(metric.label, 30),
-			logo: metric.logo ? logoUris.get(metric.logo) : undefined,
+			logo: metric.logo,
 			// A logo eats horizontal room, so clamp the value tighter when one is present.
-			value: clampText(metric.value, metric.logo && logoUris.has(metric.logo) ? 18 : 24),
+			value: clampText(metric.value, metric.logo ? 18 : 24),
 			strong: metric.strong
 		}))
 		.filter((metric) => metric.label && metric.value)
@@ -534,11 +497,11 @@ function parsePayload(url: URL): SocialImagePayload {
 	}
 }
 
-function renderSvg(payload: SocialImagePayload, logoUris: Map<string, string>) {
+function renderSvg(payload: SocialImagePayload) {
 	// Hero mark: the record's own entity logo, seated to the left of the heading; the
 	// eyebrow/title/description block is indented past it. Incidents carry no hero
 	// logo (their facts do), so the heading stays flush left.
-	const heroUri = payload.logo ? logoUris.get(payload.logo) : undefined;
+	const heroUri = payload.logo;
 	const heroSize = 68;
 	const heroX = PAD;
 	const heroY = 96;
@@ -598,7 +561,7 @@ function renderSvg(payload: SocialImagePayload, logoUris: Map<string, string>) {
 				weight: 460,
 				color: COLORS.muted
 			})}
-			${metricSvg(payload.metrics ?? [], metricsY, logoUris)}
+			${metricSvg(payload.metrics ?? [], metricsY)}
 			${featureSvg(payload, featureY)}
 
 			<line x1="${PAD}" y1="568" x2="${W - PAD}" y2="568" stroke="${COLORS.border}" />
@@ -615,7 +578,15 @@ function renderSvg(payload: SocialImagePayload, logoUris: Map<string, string>) {
 	`;
 }
 
-export const GET: RequestHandler = async ({ url, fetch }) => {
+export const GET: RequestHandler = async (event) => {
+	const { url } = event;
+	const rateLimit = checkRateLimit(event, {
+		namespace: 'share-image',
+		limit: 20,
+		windowMs: 60 * 1000
+	});
+	if (!rateLimit.ok) return rateLimit.response;
+
 	let payload: SocialImagePayload;
 	try {
 		payload = parsePayload(url);
@@ -627,13 +598,11 @@ export const GET: RequestHandler = async ({ url, fetch }) => {
 		throw error;
 	}
 
-	const logoUris = await loadLogoUris(fetch, payload);
-	const svg = renderSvg(payload, logoUris);
-	const png = await sharp(Buffer.from(svg)).png().toBuffer();
+	const svg = renderSvg(payload);
 
-	return new Response(png, {
+	return new Response(svg, {
 		headers: {
-			'content-type': 'image/png',
+			'content-type': 'image/svg+xml; charset=utf-8',
 			'cache-control': 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400'
 		}
 	});

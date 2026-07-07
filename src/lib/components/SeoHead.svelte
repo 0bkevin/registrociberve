@@ -57,6 +57,7 @@
 	const alternateEnHref = $derived(localizedUrl(canonicalBasePath, origin, 'en'));
 	const alternateDefaultHref = $derived(toAbsoluteUrl(canonicalBasePath, origin));
 	const imageHref = $derived(toAbsoluteUrl(image, origin));
+	const imageType = $derived(imageHref.split('?')[0]?.endsWith('.svg') ? 'image/svg+xml' : 'image/png');
 	const schemaLanguage = $derived(schemaLanguageFor(contentLang));
 	const structuredItems = $derived(Array.isArray(structuredData) ? structuredData : [structuredData]);
 	const jsonLd = $derived(
@@ -117,7 +118,7 @@
 	<meta property="og:locale:alternate" content={locale === 'en_US' ? 'es_VE' : 'en_US'} />
 	<meta property="og:image" content={imageHref} />
 	<meta property="og:image:secure_url" content={imageHref} />
-	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:type" content={imageType} />
 	<meta property="og:image:width" content={imageWidth.toString()} />
 	<meta property="og:image:height" content={imageHeight.toString()} />
 	<meta property="og:image:alt" content={imageAlt} />

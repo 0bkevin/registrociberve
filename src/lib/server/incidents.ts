@@ -62,7 +62,9 @@ export const INCIDENT_PAGE_SIZE = 15;
 /** Chunk size used while progressively loading the "show all" (infinite-scroll) mode. */
 export const INCIDENT_ALL_CHUNK = 48;
 const MAX_PAGE_SIZE = 100;
-const MAX_PAGE = 10_000;
+const MAX_PAGE = 500;
+const MAX_SEARCH_LENGTH = 160;
+const MAX_FACET_VALUES = 40;
 
 const finiteNumber = (value: number | null | undefined, fallback: number) =>
 	Number.isFinite(value) ? (value as number) : fallback;
@@ -71,7 +73,8 @@ const normalizePage = (value: number | null | undefined) =>
 const normalizePageSize = (value: number | null | undefined) =>
 	Math.min(MAX_PAGE_SIZE, Math.max(1, Math.floor(finiteNumber(value, INCIDENT_PAGE_SIZE))));
 
-const normalizeText = (value: string | null | undefined) => value?.trim() ?? '';
+const normalizeText = (value: string | null | undefined, maxLength = MAX_SEARCH_LENGTH) =>
+	(value?.trim() ?? '').slice(0, maxLength);
 const normalizeSort = (value: string | null | undefined) => {
 	if (
 		value === 'title_asc' ||
@@ -138,7 +141,10 @@ const sortColumnsFor = (sort: string): DbSql => {
 // and drop the "all" sentinel. An empty list means the facet isn't constraining.
 const toList = (value: FacetParam): string[] => {
 	const raw = Array.isArray(value) ? value : (value ?? '').split(',');
-	return raw.map((v) => String(v).trim()).filter((v) => v !== '' && v !== 'all');
+	return raw
+		.map((v) => String(v).trim())
+		.filter((v) => v !== '' && v !== 'all')
+		.slice(0, MAX_FACET_VALUES);
 };
 
 const incidentWhere = (filters: IncidentListFilters): DbSql => {

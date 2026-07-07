@@ -11,6 +11,7 @@
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
+	import { safeExternalUrl } from '$lib/security/url';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, criticalityLabel, formatDate, orgTypeLabel, sectorLabel, typeLabel, victimKindLabel } from '$lib/i18n';
 	import {
@@ -80,6 +81,12 @@
 	const summary = $derived(record.summary);
 	const incidents = $derived(record.incidents);
 	const uniqueIncidents = $derived.by(() => Array.from(new Map(incidents.map((incident) => [incident.id, incident])).values()));
+	const victimWebsiteHref = $derived(safeExternalUrl(victim.website_url));
+	const victimSocialLinks = $derived(
+		victim.social_links
+			.map((link) => ({ ...link, href: safeExternalUrl(link.url) }))
+			.filter((link): link is typeof link & { href: string } => !!link.href)
+	);
 
 	const humanize = (value: string | null | undefined) => value?.replaceAll('_', ' ') ?? t.incident.unknown;
 	const incidentHref = (incident: Incident) => `/incidentes/${encodeURIComponent(incident.id)}`;
@@ -251,8 +258,8 @@
 				'@type': 'Organization',
 				'@id': `${localizedUrl(canonicalPath, page.url.origin, lang)}#entity`,
 				name: victim.name,
-				url: victim.website_url ?? undefined,
-				sameAs: victim.social_links.map((link) => link.url).filter(Boolean),
+				url: victimWebsiteHref,
+				sameAs: victimSocialLinks.map((link) => link.href),
 				identifier: victim.domain ?? undefined,
 				inLanguage: schemaLanguageFor(lang)
 			});
@@ -406,13 +413,13 @@
 						<h3 class="text-xs font-bold tracking-widest uppercase">{t.incident.targetProfile}</h3>
 					</div>
 
-					{#if victim.website_url || victim.social_links.length > 0}
+					{#if victimWebsiteHref || victimSocialLinks.length > 0}
 						<div class="mb-6 flex flex-wrap gap-2">
-							{#if victim.website_url}
+							{#if victimWebsiteHref}
 								<a
-									href={victim.website_url}
+									href={victimWebsiteHref}
 									target="_blank"
-									rel="noreferrer"
+									rel="noopener noreferrer"
 									aria-label={t.incident.website}
 									title={t.incident.website}
 									class="inline-flex size-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors outline-none hover:border-brand/40 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
@@ -420,11 +427,11 @@
 									<Globe class="size-4" />
 								</a>
 							{/if}
-							{#each victim.social_links as link (link.url)}
+							{#each victimSocialLinks as link (link.href)}
 								<a
-									href={link.url}
+									href={link.href}
 									target="_blank"
-									rel="noreferrer"
+									rel="noopener noreferrer"
 									aria-label={link.handle ?? link.platform}
 									title={link.handle ?? link.platform}
 									class="inline-flex size-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors outline-none hover:border-brand/40 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"

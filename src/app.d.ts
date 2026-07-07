@@ -24,6 +24,7 @@ declare global {
 					connectionString: string;
 				};
 				TURNSTILE_SECRET_KEY?: string;
+				TURNSTILE_ALLOWED_HOSTNAMES?: string;
 			};
 		}
 	}

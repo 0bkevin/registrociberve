@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { cn } from '$lib/utils';
+	import { sanitizeEntityLogoPath } from '$lib/share/entityLogoPath';
 
 	type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 	type Tone = 'neutral' | 'brand';
@@ -24,7 +25,7 @@
 
 	let failed = $state(false);
 
-	const imageSrc = $derived(src && !failed ? src : null);
+	const imageSrc = $derived(src && !failed ? sanitizeEntityLogoPath(src) : null);
 	const initials = $derived.by(() => {
 		const clean = name?.replace(/\([^)]*\)/g, ' ').replace(/[^\p{L}\p{N}\s]/gu, ' ').trim();
 		if (!clean) return '?';

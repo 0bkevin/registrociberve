@@ -3,6 +3,8 @@ import { env } from '$env/dynamic/private';
 
 import type { RequestEvent } from '@sveltejs/kit';
 
+import { clientAddress } from '$lib/server/request-protection';
+
 type ProtectionResult =
 	| { ok: true }
 	| {
@@ -14,6 +16,12 @@ type ProtectionResult =
 type TurnstileResponse = {
 	success?: boolean;
 	'error-codes'?: string[];
+	action?: string;
+	hostname?: string;
+};
+
+type SubmissionProtectionOptions = {
+	action: string;
 };
 
 const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
@@ -35,17 +43,20 @@ const numberField = (body: unknown, key: string) => {
 const turnstileSecret = (platform?: App.Platform | null) =>
 	platform?.env?.TURNSTILE_SECRET_KEY?.trim() || env.TURNSTILE_SECRET_KEY?.trim() || '';
 
-function clientAddress(event: RequestEvent) {
-	try {
-		return event.request.headers.get('cf-connecting-ip') ?? event.getClientAddress();
-	} catch {
-		return event.request.headers.get('cf-connecting-ip') ?? undefined;
-	}
-}
+const configuredTurnstileHostnames = (platform?: App.Platform | null) =>
+	[
+		platform?.env?.TURNSTILE_ALLOWED_HOSTNAMES,
+		env.TURNSTILE_ALLOWED_HOSTNAMES
+	]
+		.filter(Boolean)
+		.flatMap((value) => String(value).split(','))
+		.map((value) => value.trim().toLowerCase())
+		.filter(Boolean);
 
 export async function verifySubmissionProtection(
 	event: RequestEvent,
-	body: unknown
+	body: unknown,
+	options: SubmissionProtectionOptions
 ): Promise<ProtectionResult> {
 	if (stringField(body, 'botTrap').trim()) {
 		return { ok: false, status: 400, errors: { form: 'Unable to verify this submission.' } };
@@ -93,6 +104,23 @@ export async function verifySubmissionProtection(
 
 	if (!result.success) {
 		console.warn('Turnstile rejected a submission.', result['error-codes']);
+		return { ok: false, status: 400, errors: { form: 'Complete the verification and try again.' } };
+	}
+
+	if (result.action !== options.action) {
+		console.warn('Turnstile action mismatch.', result.action);
+		return { ok: false, status: 400, errors: { form: 'Complete the verification and try again.' } };
+	}
+
+	const hostname = result.hostname?.trim().toLowerCase();
+	if (!hostname) {
+		console.warn('Turnstile response did not include a hostname.');
+		return { ok: false, status: 400, errors: { form: 'Complete the verification and try again.' } };
+	}
+
+	const allowedHostnames = new Set([event.url.hostname.toLowerCase(), ...configuredTurnstileHostnames(event.platform)]);
+	if (!allowedHostnames.has(hostname)) {
+		console.warn('Turnstile hostname mismatch.', result.hostname);
 		return { ok: false, status: 400, errors: { form: 'Complete the verification and try again.' } };
 	}
 

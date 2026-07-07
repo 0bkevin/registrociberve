@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { isSafeExternalUrl } from '$lib/security/url';
+
 const emptyToUndefined = (value: unknown) =>
 	typeof value === 'string' && value.trim() === '' ? undefined : value;
 
@@ -15,7 +17,13 @@ const optionalText = (max: number) =>
 
 const optionalUrl = z.preprocess(
 	emptyToUndefined,
-	z.string().trim().url('Enter a valid URL.').max(2048, 'URL is too long.').optional()
+	z
+		.string()
+		.trim()
+		.url('Enter a valid URL.')
+		.max(2048, 'URL is too long.')
+		.refine((value) => isSafeExternalUrl(value, { allowHttp: true }), 'Enter an http(s) URL.')
+		.optional()
 );
 
 const optionalEmail = z.preprocess(
@@ -46,7 +54,12 @@ export const correctionReportSchema = z.object({
 });
 
 const incidentSubmissionLinkSchema = z.object({
-	url: z.string().trim().url('Enter a valid URL.').max(2048, 'URL is too long.'),
+	url: z
+		.string()
+		.trim()
+		.url('Enter a valid URL.')
+		.max(2048, 'URL is too long.')
+		.refine((value) => isSafeExternalUrl(value, { allowHttp: true }), 'Enter an http(s) URL.'),
 	description: optionalText(500)
 });
 

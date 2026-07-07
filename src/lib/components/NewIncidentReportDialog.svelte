@@ -371,7 +371,7 @@
 			class="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
 		/>
 
-		<TurnstileField bind:token={turnstileToken} resetKey={protectionResetKey} />
+		<TurnstileField bind:token={turnstileToken} resetKey={protectionResetKey} action="report-incident" />
 
 		{#if errors.form}
 			<p class="rounded-md border border-destructive/20 bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">

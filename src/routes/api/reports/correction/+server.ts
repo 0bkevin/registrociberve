@@ -1,22 +1,32 @@
 import { json } from '@sveltejs/kit';
 
 import { createDb, schema } from '$lib/server/db';
+import { checkRateLimit, readJsonPayload, verifySameOrigin } from '$lib/server/request-protection';
 import { verifySubmissionProtection } from '$lib/server/submission-protection';
 import { correctionReportSchema, formatSubmissionErrors } from '$lib/submissions/schemas';
 
 import type { RequestHandler } from './$types';
 
+const MAX_BODY_BYTES = 48 * 1024;
+
 export const POST: RequestHandler = async (event) => {
 	const { request } = event;
-	let body: unknown;
 
-	try {
-		body = await request.json();
-	} catch {
-		return json({ message: 'Invalid JSON payload.', errors: { form: 'Invalid JSON payload.' } }, { status: 400 });
-	}
+	const origin = verifySameOrigin(event);
+	if (!origin.ok) return origin.response;
 
-	const protection = await verifySubmissionProtection(event, body);
+	const rateLimit = checkRateLimit(event, {
+		namespace: 'report-correction',
+		limit: 5,
+		windowMs: 10 * 60 * 1000
+	});
+	if (!rateLimit.ok) return rateLimit.response;
+
+	const payload = await readJsonPayload(request, MAX_BODY_BYTES);
+	if (!payload.ok) return payload.response;
+	const body = payload.body;
+
+	const protection = await verifySubmissionProtection(event, body, { action: 'report-correction' });
 	if (!protection.ok) {
 		return json(
 			{ message: protection.errors.form, errors: protection.errors },

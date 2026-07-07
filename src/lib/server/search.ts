@@ -40,6 +40,7 @@ export type SearchResults = {
 };
 
 const GROUP_LIMIT = 6;
+const MAX_QUERY_LENGTH = 120;
 
 const empty = (): SearchResults => ({ incidents: [], actors: [], objectives: [] });
 
@@ -49,7 +50,7 @@ export async function searchAll(
 	platform?: App.Platform | null
 ): Promise<SearchResults> {
 	const q = query?.trim() ?? '';
-	if (!q || !hasDatabaseConnection(platform)) return empty();
+	if (!q || q.length > MAX_QUERY_LENGTH || !hasDatabaseConnection(platform)) return empty();
 
 	const pat = `%${q}%`;
 	const connection = createDb(platform);
