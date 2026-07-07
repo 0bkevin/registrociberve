@@ -116,12 +116,7 @@
 
 {#if siteKey}
 	<Field.Field>
-		<div
-			class="min-h-[4.375rem] overflow-hidden rounded-md border bg-muted/20 p-1 {error
-				? 'border-destructive/50'
-				: 'border-border'}"
-			aria-invalid={Boolean(error)}
-		>
+		<div class="flex min-h-[4.375rem] justify-center" aria-invalid={Boolean(error)}>
 			<div id={id} bind:this={container}></div>
 		</div>
 		{#if error}<Field.Error>{error}</Field.Error>{/if}
