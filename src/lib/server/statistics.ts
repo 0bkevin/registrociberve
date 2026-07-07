@@ -999,9 +999,12 @@ export async function loadStatistics(
 				? query<SummaryRow[]>`
 					SELECT
 						(SELECT count(*)::int FROM incidents i WHERE true ${scope('i.id')}) AS total_incidents,
-						(SELECT count(DISTINCT v.name)::int FROM incident_victims v WHERE true ${scope('v.incident_id')}) AS total_victims,
-						(SELECT count(DISTINCT a.name)::int FROM incident_attackers a
-							WHERE a.name IS NOT NULL AND a.name <> '' ${scope('a.incident_id')}) AS total_attackers,
+						(SELECT count(DISTINCT v.victim_id)::int FROM incident_victims v WHERE true ${scope('v.incident_id')}) AS total_victims,
+						(SELECT count(DISTINCT a.attacker_id)::int FROM incident_attackers a
+							WHERE a.name IS NOT NULL
+								AND a.name <> ''
+								AND lower(a.name) NOT IN ('unknown', 'unknown threat actor')
+								${scope('a.incident_id')}) AS total_attackers,
 						(SELECT count(*)::int FROM incident_evidence_sources s WHERE true ${scope('s.incident_id')}) AS total_sources,
 						(SELECT count(*)::int FROM incident_chronology_events e WHERE true ${scope('e.incident_id')}) AS total_events
 				`
@@ -1489,11 +1492,14 @@ export async function loadStatistics(
 					EXTRACT(YEAR FROM b.bucket)::int AS year,
 					EXTRACT(MONTH FROM b.bucket)::int AS month,
 					count(DISTINCT b.incident_id)::int AS incidents,
-					count(DISTINCT v.name)::int AS organizations,
-					count(DISTINCT a.name)::int AS actors
+					count(DISTINCT v.victim_id)::int AS organizations,
+					count(DISTINCT a.attacker_id)::int AS actors
 				FROM base b
 				LEFT JOIN incident_victims v ON v.incident_id = b.incident_id
-				LEFT JOIN incident_attackers a ON a.incident_id = b.incident_id AND a.name IS NOT NULL AND a.name <> ''
+				LEFT JOIN incident_attackers a ON a.incident_id = b.incident_id
+					AND a.name IS NOT NULL
+					AND a.name <> ''
+					AND lower(a.name) NOT IN ('unknown', 'unknown threat actor')
 				GROUP BY b.bucket
 				ORDER BY b.bucket ASC
 			`,
@@ -1506,11 +1512,14 @@ export async function loadStatistics(
 				)
 				SELECT
 					count(DISTINCT b.incident_id)::int AS incidents,
-					count(DISTINCT v.name)::int AS organizations,
-					count(DISTINCT a.name)::int AS actors
+					count(DISTINCT v.victim_id)::int AS organizations,
+					count(DISTINCT a.attacker_id)::int AS actors
 				FROM base b
 				LEFT JOIN incident_victims v ON v.incident_id = b.incident_id
-				LEFT JOIN incident_attackers a ON a.incident_id = b.incident_id AND a.name IS NOT NULL AND a.name <> ''
+				LEFT JOIN incident_attackers a ON a.incident_id = b.incident_id
+					AND a.name IS NOT NULL
+					AND a.name <> ''
+					AND lower(a.name) NOT IN ('unknown', 'unknown threat actor')
 			`,
 			query<ExposedMonthlyRow[]>`
 				WITH base AS (

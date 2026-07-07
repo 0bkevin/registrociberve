@@ -24,6 +24,7 @@ type AdditionalAttacker = {
 type IncidentRecord = {
 	incident: {
 		id: string;
+		classification_id: string | null;
 		title: string | null;
 		short_description: string | null;
 		detailed_description: string | null;
@@ -61,6 +62,7 @@ type IncidentRecord = {
 		attribution_confidence: string | null;
 		attribution_basis: string | null;
 		summary: string | null;
+		attack_vector_id: string | null;
 		attack_vector: string | null;
 		attack_vector_detail: string | null;
 		malware_family: string | null;
@@ -150,6 +152,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			SELECT
 				jsonb_build_object(
 					'id', i.id::text,
+					'classification_id', c.id::text,
 					'title', i.title,
 					'short_description', i.description,
 					'detailed_description', i.description,
@@ -188,6 +191,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'attribution_confidence', a.attribution_confidence,
 					'attribution_basis', a.attribution_basis,
 					'summary', a.observed_summary,
+					'attack_vector_id', vec.id::text,
 					'attack_vector', vec.vector,
 					'attack_vector_detail', vec.vector_detail,
 					'malware_family', a.observed_malware_family
@@ -321,8 +325,20 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					LEFT JOIN attackers ra ON ra.id = ranked.attacker_id
 					WHERE ranked.ord > 1
 				) extra_attackers ON true
-				LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
-			LEFT JOIN incident_primary_vectors vec ON vec.incident_id = i.id
+				LEFT JOIN LATERAL (
+					SELECT classification.*
+					FROM incident_classifications classification
+					WHERE classification.incident_id = i.id
+					ORDER BY classification.is_primary DESC, classification.created_at ASC, classification.id ASC
+					LIMIT 1
+				) c ON true
+				LEFT JOIN LATERAL (
+					SELECT vector.*
+					FROM incident_vectors vector
+					WHERE vector.incident_id = i.id
+					ORDER BY vector.is_primary DESC, vector.created_at ASC, vector.id ASC
+					LIMIT 1
+				) vec ON true
 			LEFT JOIN incident_severity_assessments severity ON severity.incident_id = i.id
 			LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 			LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
@@ -527,7 +543,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				fieldRef(translatedRecord.incident, 'classification_rationale', {
 					context: 'Incident classification rationale',
 					recordType: 'incident_classification',
-					recordId: translatedRecord.incident.id,
+					recordId: translatedRecord.incident.classification_id,
 					fieldName: 'rationale'
 				}),
 				fieldRef(translatedRecord.severity, 'rationale', {
@@ -539,7 +555,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				fieldRef(translatedRecord.attacker, 'attack_vector_detail', {
 					context: 'Incident attack vector detail',
 					recordType: 'incident_vector',
-					recordId: translatedRecord.incident.id,
+					recordId: translatedRecord.attacker.attack_vector_id,
 					fieldName: 'vector_detail'
 				}),
 				fieldRef(translatedRecord.verification, 'review_recommendation', {

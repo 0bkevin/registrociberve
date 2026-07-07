@@ -57,6 +57,13 @@
       "when": 1783382400002,
       "tag": "0006_query_performance_and_translation_versions",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1783382400003,
+      "tag": "0007_migration_safety_hardening",
+      "breakpoints": true
     }
   ]
 }

@@ -61,6 +61,7 @@ const DEFAULT_CACHE_SIZE = 2000;
 const cache = new Map<string, string>();
 const clients = new Map<string, GT>();
 const warnedMissingKeys = new Set<string>();
+const inFlightRuntimeFills = new Map<string, Promise<void>>();
 
 export const hashSource = (value: string) => createHash('sha256').update(value).digest('hex');
 
@@ -88,7 +89,8 @@ const sameLanguage = (a: string, b: string) =>
 const hasCredentials = () =>
 	!!env.GT_PROJECT_ID?.trim() && !!(env.GT_API_KEY?.trim() || env.GT_DEV_API_KEY?.trim());
 
-const runtimeFallbackEnabled = () => !['0', 'false', 'off'].includes((env.GT_RUNTIME_FALLBACK ?? '').toLowerCase());
+const runtimeFallbackEnabled = () =>
+	['1', 'true', 'on', 'background'].includes((env.GT_RUNTIME_FALLBACK ?? '').toLowerCase());
 
 const cacheKey = (sourceHash: string, targetLocale: string, context = '') =>
 	`${sourceLocale()}\u0000${targetLocale}\u0000${context}\u0000${sourceHash}`;
@@ -368,7 +370,7 @@ async function upsertStoredTranslations(
 		await connection.db
 			.insert(schema.recordTranslations)
 			.values(rows)
-			.onConflictDoUpdate({
+			.onConflictDoNothing({
 				target: [
 					schema.recordTranslations.recordType,
 					schema.recordTranslations.recordId,
@@ -376,16 +378,7 @@ async function upsertStoredTranslations(
 					schema.recordTranslations.sourceLocale,
 					schema.recordTranslations.targetLocale,
 					schema.recordTranslations.sourceHash
-				],
-				set: {
-					sourceText: sql.raw('excluded.source_text'),
-					translatedText: sql.raw('excluded.translated_text'),
-					provider: sql.raw('excluded.provider'),
-					updatedAt: sql`now()`
-				},
-				setWhere: sql`${schema.recordTranslations.sourceText} IS DISTINCT FROM ${sql.raw('excluded.source_text')}
-					OR ${schema.recordTranslations.translatedText} IS DISTINCT FROM ${sql.raw('excluded.translated_text')}
-					OR ${schema.recordTranslations.provider} IS DISTINCT FROM ${sql.raw('excluded.provider')}`
+				]
 			});
 	} catch (cause) {
 		console.warn('Unable to store runtime translations.', cause);
@@ -435,6 +428,31 @@ async function fillMissingTranslations(
 	}
 }
 
+async function fillMissingTranslationsDeduped(
+	targetLocale: string,
+	items: PreparedTranslation[],
+	platform?: App.Platform | null
+) {
+	const fillItems: PreparedTranslation[] = [];
+	const fillKeys: string[] = [];
+
+	for (const item of items) {
+		const key = `${targetLocale}\u0000${recordKey(item)}`;
+		if (inFlightRuntimeFills.has(key)) continue;
+		fillItems.push(item);
+		fillKeys.push(key);
+	}
+
+	if (fillItems.length === 0) return;
+
+	const task = fillMissingTranslations(targetLocale, fillItems, platform).finally(() => {
+		for (const key of fillKeys) inFlightRuntimeFills.delete(key);
+	});
+
+	for (const key of fillKeys) inFlightRuntimeFills.set(key, task);
+	await task;
+}
+
 export async function translateRefs(lang: Lang, refs: TranslationRef[], platform?: App.Platform | null) {
 	const targetLocale = targetLocaleFor(lang);
 	if (!shouldTranslate(lang, targetLocale)) return;
@@ -447,8 +465,13 @@ export async function translateRefs(lang: Lang, refs: TranslationRef[], platform
 	warnMissingTranslations(targetLocale, missing);
 
 	if (runtimeFallbackEnabled()) {
-		void fillMissingTranslations(targetLocale, missing, platform).catch((cause) => {
+		const fill = fillMissingTranslationsDeduped(targetLocale, missing, platform).catch((cause) => {
 			console.warn('General Translation background fill failed; using source text for now.', cause);
 		});
+		if (platform?.ctx) {
+			platform.ctx.waitUntil(fill);
+		} else {
+			platform?.context?.waitUntil(fill);
+		}
 	}
 }

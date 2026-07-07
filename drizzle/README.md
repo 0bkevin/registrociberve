@@ -8,9 +8,9 @@ When adding a manual migration:
 
 - Add the SQL file under `drizzle/`.
 - Add the matching entry to `drizzle/meta/_journal.json`.
-- Add schema-object checks to `scripts/repair-drizzle-history.ts` so
-  `bun run db:repair-history` cannot mark the migration as applied unless the
-  expected database objects already exist.
+- Validate it against both a fresh database and the current migrated database.
+- Treat committed migration files and journal timestamps as append-only; fix
+  already-published schema changes with a new forward migration.
 
 Do not rely on `drizzle-kit generate` for follow-up diffs until the migration
 metadata strategy is normalized with current snapshots.

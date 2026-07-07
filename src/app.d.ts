@@ -12,6 +12,12 @@ declare global {
 		// interface PageData {}
 		// interface PageState {}
 		interface Platform {
+			ctx?: {
+				waitUntil(promise: Promise<unknown>): void;
+			};
+			context?: {
+				waitUntil(promise: Promise<unknown>): void;
+			};
 			env?: {
 				DATABASE_URL?: string;
 				HYPERDRIVE?: {
