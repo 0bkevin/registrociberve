@@ -238,7 +238,7 @@
 								>
 									<div class="min-w-0 flex-1">
 										<div class="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.1em] uppercase">
-											<time class="tnum text-hero-muted">
+											<time class="tnum shrink-0 whitespace-nowrap text-hero-muted">
 												{formatDate(it.incident_date, lang) ?? t.recent.undated}
 											</time>
 											<span class="text-hero-muted/40" aria-hidden="true">·</span>
