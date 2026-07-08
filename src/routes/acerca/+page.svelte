@@ -1,18 +1,10 @@
 <script lang="ts">
-	/**
-	 * About / "Acerca de" — explains what the registry counts as an *incidente* and
-	 * why we chose that umbrella term over "ciberataque", with the reference
-	 * bibliography in APA (7th ed.). Token-only and bilingual, built on the shared
-	 * shell conventions (see DESIGN.md): borders-first, single wine accent, Inter,
-	 * no hardcoded hex, no colored side-stripes.
-	 */
 	import { getContext } from 'svelte';
 	import { page } from '$app/state';
-	import { ArrowUpRight, Info, Library, ShieldCheck } from '@lucide/svelte';
 
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
-	import { copy, typeLabel } from '$lib/i18n';
+	import { copy } from '$lib/i18n';
 	import { buildSeoTitle, createBreadcrumbJsonLd, localeFor } from '$lib/seo';
 
 	const ui = getContext<UIState>(UI_CONTEXT);
@@ -25,101 +17,73 @@
 		])
 	);
 
-	// The incident-type vocabulary the registry uses, shown as the umbrella's reach.
-	// Ordered most-common-first, mirroring the record (data breaches lead, then DDoS).
-	const incidentTypes = [
-		'data_breach',
-		'ddos',
-		'ransomware',
-		'defacement',
-		'account_takeover',
-		'phishing',
-		'credential_leak',
-		'malware',
-		'vulnerability_exploitation',
-		'supply_chain',
-		'service_disruption'
-	];
+	const sectionNumber = (index: number) => String(index + 1).padStart(2, '0');
+	const primarySection = $derived(t.about.sections[0]);
+	const remainingSections = $derived(t.about.sections.slice(1));
 
-	const standardSourceUrls = [
-		'https://www.first.org/standards/frameworks/csirts/csirt_services_framework_v2.1',
-		'https://csrc.nist.gov/pubs/sp/800/61/r3/final',
-		'https://github.com/enisaeu/Reference-Security-Incident-Taxonomy-Task-Force',
-		'https://www.cisa.gov/news-events/news/cisa-national-cyber-incident-scoring-system-nciss',
-		'https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20',
-		'https://www.iso.org/standard/78973.html'
-	];
-
-	// event ⊃ incident ⊃ cyberattack — the middle term is the one we document.
-	const ladder = $derived([
-		{ ...t.about.event, current: false },
-		{ ...t.about.incident, current: true },
-		{ ...t.about.attack, current: false }
+	const outline = $derived([
+		...(primarySection ? [{ id: primarySection.id, title: primarySection.title }] : []),
+		{ id: 'summary', title: t.about.summaryTitle },
+		...remainingSections.map((section) => ({ id: section.id, title: section.title })),
+		{ id: 'model', title: t.about.methodologyTitle },
+		{ id: 'categories', title: t.about.categoryGuideTitle },
+		{ id: 'limits', title: t.about.limitationsTitle },
+		{ id: 'references', title: t.about.referencesTitle },
+		{ id: 'author', title: t.about.authorTitle }
 	]);
 
-	const standardRows = $derived(
-		t.about.standardsItems.map((item, index) => ({
-			...item,
-			url: standardSourceUrls[index] ?? '#'
-		}))
-	);
-
-	// Reference list (APA, 7th ed.), alphabetical by author as APA requires.
-	// Author / year / title / source are never translated; only the retrieval
-	// connector is localized (t.about.retrieved*). `retrieved: true` flags undated
-	// online sources that may change and therefore carry an access date.
 	const references = [
 		{
+			id: 'agrafiotis-2018',
 			text: 'Agrafiotis, I., Nurse, J. R. C., Goldsmith, M., Creese, S., & Upton, D. (2018). A taxonomy of cyber-harms: Defining the impacts of cyber-attacks and understanding how they propagate. Journal of Cybersecurity, 4(1), tyy006.',
 			url: 'https://doi.org/10.1093/cybsec/tyy006'
 		},
 		{
-			text: 'Cybersecurity and Infrastructure Security Agency. (n.d.-a). CISA National Cyber Incident Scoring System (NCISS).',
+			id: 'cisa-nciss',
+			text: 'Cybersecurity and Infrastructure Security Agency. (n.d.). CISA National Cyber Incident Scoring System (NCISS).',
 			url: 'https://www.cisa.gov/news-events/news/cisa-national-cyber-incident-scoring-system-nciss',
 			retrieved: true
 		},
 		{
-			text: 'Cybersecurity and Infrastructure Security Agency. (n.d.-b). Federal Incident Notification Guidelines.',
-			url: 'https://www.cisa.gov/federal-incident-notification-guidelines',
-			retrieved: true
+			id: 'cisa-notification',
+			text: 'Cybersecurity and Infrastructure Security Agency. (2017). Federal Incident Notification Guidelines.',
+			url: 'https://www.cisa.gov/federal-incident-notification-guidelines'
 		},
 		{
+			id: 'enisa-rsit',
 			text: 'European Union Agency for Cybersecurity. (n.d.). Reference Security Incident Taxonomy. GitHub.',
 			url: 'https://github.com/enisaeu/Reference-Security-Incident-Taxonomy-Task-Force',
 			retrieved: true
 		},
 		{
+			id: 'first-csirt',
 			text: 'Forum of Incident Response and Security Teams. (n.d.). Computer Security Incident Response Team (CSIRT) Services Framework, version 2.1.',
 			url: 'https://www.first.org/standards/frameworks/csirts/csirt_services_framework_v2.1',
 			retrieved: true
 		},
 		{
-			text: 'Instituto Nacional de Ciberseguridad. (n.d.). Taxonomía. INCIBE-CERT.',
-			url: 'https://www.incibe.es/incibe-cert/incidentes/taxonomia',
-			retrieved: true
-		},
-		{
-			text: 'Instituto Nacional de Ciberseguridad. (2021). Glosario de términos de ciberseguridad: Una guía de aproximación para el empresario.',
-			url: 'https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_glosario_ciberseguridad_2021.pdf'
-		},
-		{
+			id: 'iso-27035',
 			text: 'International Organization for Standardization & International Electrotechnical Commission. (2023). ISO/IEC 27035-1:2023 Information technology, Information security incident management, Part 1: Principles and process.',
 			url: 'https://www.iso.org/standard/78973.html'
 		},
 		{
-			text: 'National Institute of Standards and Technology. (2024). The NIST Cybersecurity Framework (CSF) 2.0. NIST Cybersecurity White Paper 29.',
+			id: 'nist-csf',
+			text: 'Pascoe, C., Quinn, S., & Scarfone, K. (2024). The NIST Cybersecurity Framework (CSF) 2.0. National Institute of Standards and Technology.',
 			url: 'https://doi.org/10.6028/NIST.CSWP.29'
 		},
 		{
-			text: 'National Institute of Standards and Technology. (2025). Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile. NIST Special Publication 800-61 Revision 3.',
+			id: 'nist-800-61',
+			text: 'Nelson, A., Rekhi, S., Souppaya, M., & Scarfone, K. (2025). Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile. National Institute of Standards and Technology.',
 			url: 'https://doi.org/10.6028/NIST.SP.800-61r3'
 		},
 		{
+			id: 'nist-cyber-incident',
 			text: 'National Institute of Standards and Technology. (n.d.-a). Cyber incident. In Computer Security Resource Center glossary.',
 			url: 'https://csrc.nist.gov/glossary/term/cyber_incident',
 			retrieved: true
 		},
 		{
+			id: 'nist-incident',
 			text: 'National Institute of Standards and Technology. (n.d.-b). Incident. In Computer Security Resource Center glossary.',
 			url: 'https://csrc.nist.gov/glossary/term/incident',
 			retrieved: true
@@ -136,200 +100,203 @@
 />
 
 <main class="bg-background text-foreground">
-	<!-- Header -->
 	<section class="border-b border-border">
-		<div class="mx-auto max-w-3xl px-6 py-14 lg:py-20">
-			<div
-				class="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1 text-[11px] font-semibold tracking-[0.16em] text-muted-foreground uppercase"
-			>
-				<Info class="size-3.5 text-brand" />
-				{t.about.eyebrow}
+		<div class="mx-auto grid max-w-6xl gap-8 px-6 py-12 lg:grid-cols-[12rem_minmax(0,48rem)] lg:gap-14 lg:py-16">
+			<div class="text-xs leading-relaxed text-muted-foreground">
+				<p>
+					<span>{t.about.updatedLabel}</span>
+					<span aria-hidden="true"> · </span>
+					<span>{t.about.updatedDate}</span>
+				</p>
 			</div>
-			<h1 class="mt-5 text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-				{t.about.heading}
-			</h1>
-			<p class="mt-5 max-w-[68ch] text-lg leading-relaxed text-muted-foreground">{t.about.lede}</p>
+			<header class="min-w-0">
+				<h1 class="text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
+					{t.about.heading}
+				</h1>
+				<p class="mt-6 max-w-[68ch] text-lg leading-relaxed text-muted-foreground">{t.about.lede}</p>
+			</header>
 		</div>
 	</section>
 
-	<!-- Definition -->
-	<section class="border-b border-border">
-		<div class="mx-auto max-w-3xl px-6 py-14">
-			<h2 class="text-xl font-semibold tracking-tight">{t.about.definitionTitle}</h2>
-			<p class="mt-4 max-w-[68ch] text-base leading-relaxed text-foreground/90">
-				{t.about.definitionBody}
-			</p>
-			<div
-				class="mt-6 max-w-[68ch] rounded-lg border border-border bg-muted/40 p-5 text-base leading-relaxed text-muted-foreground"
-			>
-				{t.about.definitionNote}
-			</div>
-		</div>
-	</section>
-
-	<!-- Nested terms: event ⊃ incident ⊃ cyberattack -->
-	<section class="border-b border-border">
-		<div class="mx-auto max-w-5xl px-6 py-14">
-			<h2 class="text-xl font-semibold tracking-tight">{t.about.ladderTitle}</h2>
-			<p class="mt-3 max-w-[68ch] text-base leading-relaxed text-muted-foreground">
-				{t.about.ladderLede}
-			</p>
-			<div class="mt-8 grid gap-4 sm:grid-cols-3">
-				{#each ladder as step (step.term)}
-					<div
-						class={[
-							'rounded-xl border p-5',
-							step.current ? 'border-brand bg-accent/40' : 'border-border bg-card'
-						]}
-					>
-						<div class="flex flex-wrap items-center gap-2">
-							<span
-								class={[
-									'text-sm font-bold tracking-tight',
-									step.current ? 'text-brand' : 'text-foreground'
-								]}
-							>
-								{step.term}
-							</span>
-							{#if step.current}
-								<span
-									class="rounded-full bg-brand/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-brand uppercase"
-								>
-									{t.about.recordBadge}
-								</span>
-							{/if}
-						</div>
-						<p class="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
-					</div>
-				{/each}
-			</div>
-		</div>
-	</section>
-
-	<!-- What the registry covers -->
-	<section class="border-b border-border">
-		<div class="mx-auto max-w-3xl px-6 py-14">
-			<h2 class="text-xl font-semibold tracking-tight">{t.about.coversTitle}</h2>
-			<p class="mt-3 max-w-[68ch] text-base leading-relaxed text-muted-foreground">
-				{t.about.coversLede}
-			</p>
-			<ul class="mt-6 flex flex-wrap gap-2">
-				{#each incidentTypes as type (type)}
-					<li
-						class="rounded-full border border-border bg-muted/40 px-3 py-1.5 text-sm font-medium text-foreground/90"
-					>
-						{typeLabel(type, ui.lang)}
-					</li>
-				{/each}
-			</ul>
-			<p class="mt-6 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
-				{t.about.coversNote}
-			</p>
-		</div>
-	</section>
-
-	<!-- Standards and data model -->
-	<section class="border-b border-border">
-		<div class="mx-auto max-w-5xl px-6 py-14">
-			<div class="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12">
-				<div>
-					<div class="flex items-center gap-2">
-						<ShieldCheck class="size-5 text-brand" />
-						<h2 class="text-xl font-semibold tracking-tight">{t.about.standardsTitle}</h2>
-					</div>
-					<p class="mt-4 max-w-[64ch] text-base leading-relaxed text-muted-foreground">
-						{t.about.standardsLede}
-					</p>
-					<div class="mt-6 rounded-lg border border-border bg-muted/40 p-5">
-						<p class="text-sm font-semibold text-foreground">{t.about.standardsNoteTitle}</p>
-						<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-							{t.about.standardsNoteBody}
-						</p>
-					</div>
-				</div>
-
-				<div class="overflow-hidden rounded-xl border border-border bg-card">
-					{#each standardRows as standard (standard.name)}
-						<article class="grid gap-4 border-b border-border p-5 last:border-b-0 sm:grid-cols-[13rem_1fr]">
+	<div class="mx-auto grid min-w-0 max-w-6xl gap-8 px-6 lg:grid-cols-[12rem_minmax(0,48rem)] lg:gap-14">
+		<nav class="hidden py-12 lg:block" aria-label={t.about.tocTitle}>
+			<div class="sticky top-24">
+				<p class="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.about.tocTitle}</p>
+				<ol class="mt-5 space-y-3">
+					{#each outline as item, index (item.id)}
+						<li>
 							<a
-								href={standard.url}
+								href={`#${item.id}`}
+								class="group flex gap-3 text-sm leading-snug text-muted-foreground transition-colors hover:text-foreground"
+							>
+								<span class="font-mono text-xs text-muted-foreground/70">{sectionNumber(index)}</span>
+								<span>{item.title}</span>
+							</a>
+						</li>
+					{/each}
+				</ol>
+			</div>
+		</nav>
+
+		<article class="min-w-0 py-12">
+			{#if primarySection}
+				<section id={primarySection.id} class="scroll-mt-24 border-b border-border pb-10">
+					<p class="font-mono text-xs text-brand">{sectionNumber(0)}</p>
+					<h2 class="mt-2 text-2xl font-semibold tracking-tight">{primarySection.title}</h2>
+					<div class="mt-5 space-y-4">
+						{#each primarySection.paragraphs as paragraph}
+							<p class="text-base leading-relaxed text-foreground/90">{paragraph}</p>
+						{/each}
+					</div>
+				</section>
+			{/if}
+
+			<section id="summary" class="scroll-mt-24 border-b border-border pb-10">
+				<p class="font-mono text-xs text-brand">{sectionNumber(primarySection ? 1 : 0)}</p>
+				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.summaryTitle}</h2>
+				<div class="mt-5 space-y-4">
+					{#each t.about.summaryParagraphs as paragraph}
+						<p class="text-base leading-relaxed text-foreground/90">{paragraph}</p>
+					{/each}
+				</div>
+			</section>
+
+			{#each remainingSections as reportSection, index (reportSection.id)}
+				<section id={reportSection.id} class="scroll-mt-24 border-b border-border py-10">
+					<p class="font-mono text-xs text-brand">{sectionNumber(index + (primarySection ? 2 : 1))}</p>
+					<h2 class="mt-2 text-2xl font-semibold tracking-tight">{reportSection.title}</h2>
+					<div class="mt-5 space-y-4">
+						{#each reportSection.paragraphs as paragraph}
+							<p class="text-base leading-relaxed text-foreground/90">{paragraph}</p>
+						{/each}
+					</div>
+				</section>
+			{/each}
+
+			<section id="model" class="scroll-mt-24 border-b border-border py-10">
+				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 1)}</p>
+				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.methodologyTitle}</h2>
+				<p class="mt-5 text-base leading-relaxed text-muted-foreground">{t.about.methodologyLede}</p>
+
+				<div class="mt-7 max-w-full overflow-x-auto border-y border-border">
+					<table class="w-full min-w-[42rem] border-collapse text-sm">
+						<thead>
+							<tr class="border-b border-border text-left">
+								<th class="w-36 py-3 pr-5 font-semibold text-foreground">
+									{t.about.methodologyColumns.dimension}
+								</th>
+								<th class="py-3 pr-5 font-semibold text-foreground">
+									{t.about.methodologyColumns.criterion}
+								</th>
+								<th class="w-52 py-3 font-semibold text-foreground">
+									{t.about.methodologyColumns.references}
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each t.about.methodologyRows as row (row.dimension)}
+								<tr class="border-b border-border last:border-b-0">
+									<td class="py-4 pr-5 font-medium align-top text-foreground">{row.dimension}</td>
+									<td class="py-4 pr-5 leading-relaxed align-top text-muted-foreground">{row.criterion}</td>
+									<td class="py-4 leading-relaxed align-top text-muted-foreground">{row.references}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<section id="categories" class="scroll-mt-24 border-b border-border py-10">
+				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 2)}</p>
+				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.categoryGuideTitle}</h2>
+				<p class="mt-5 text-base leading-relaxed text-muted-foreground">{t.about.categoryGuideLede}</p>
+
+				<div class="mt-7 max-w-full overflow-x-auto border-y border-border">
+					<table class="w-full min-w-[40rem] border-collapse text-sm">
+						<thead>
+							<tr class="border-b border-border text-left">
+								<th class="w-52 py-3 pr-5 font-semibold text-foreground">
+									{ui.lang === 'es' ? 'Categoría' : 'Category'}
+								</th>
+								<th class="py-3 font-semibold text-foreground">
+									{ui.lang === 'es' ? 'Qué significa' : 'Meaning'}
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each t.about.categoryGuideRows as row (row.category)}
+								<tr class="border-b border-border last:border-b-0">
+									<td class="py-4 pr-5 font-medium align-top text-foreground">{row.category}</td>
+									<td class="py-4 leading-relaxed align-top text-muted-foreground">{row.meaning}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<section id="limits" class="scroll-mt-24 border-b border-border py-10">
+				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 3)}</p>
+				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.limitationsTitle}</h2>
+				<ul class="mt-5 space-y-3">
+					{#each t.about.limitations as limitation}
+						<li class="flex gap-3 text-base leading-relaxed text-foreground/90">
+							<span class="mt-3 h-px w-5 shrink-0 bg-border" aria-hidden="true"></span>
+							<span>{limitation}</span>
+						</li>
+					{/each}
+				</ul>
+			</section>
+
+			<section id="references" class="scroll-mt-24 pt-10">
+				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 4)}</p>
+				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.referencesTitle}</h2>
+				<p class="mt-5 text-sm leading-relaxed text-muted-foreground">{t.about.referencesLede}</p>
+				<ol class="mt-7 space-y-4">
+					{#each references as ref (ref.id)}
+						<li id={`ref-${ref.id}`} class="pl-7 text-sm leading-relaxed text-foreground/90 [text-indent:-1.75rem]">
+							{ref.text}{' '}{#if ref.retrieved}{t.about.retrievedPrefix},{' '}{t.about.retrievedFrom}{' '}{/if}<a
+								href={ref.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="group inline-flex max-w-max items-start gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-brand"
+								class="break-words text-brand underline decoration-border underline-offset-2 transition-colors hover:decoration-brand"
 							>
-								<span>{standard.name}</span>
-								<ArrowUpRight
-									class="mt-0.5 size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-brand"
-								/>
+								{ref.url}
 							</a>
-							<div class="grid gap-3">
-								<div>
-									<p class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-										{t.about.standardsUseLabel}
-									</p>
-									<p class="mt-1 text-sm leading-relaxed text-foreground/90">{standard.use}</p>
-								</div>
-								<div>
-									<p class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-										{t.about.standardsAppliedLabel}
-									</p>
-									<p class="mt-1 text-sm leading-relaxed text-muted-foreground">{standard.applied}</p>
-								</div>
-							</div>
-						</article>
+						</li>
 					{/each}
+				</ol>
+			</section>
+
+			<section id="author" class="mt-10 scroll-mt-24 border-t border-border pt-10">
+				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 5)}</p>
+				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.authorTitle}</h2>
+				<div class="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center">
+					<img
+						src="/author/kevin-bravo.avif"
+						alt={t.about.authorImageAlt}
+						width="96"
+						height="96"
+						loading="lazy"
+						decoding="async"
+						class="size-24 rounded-full border border-border object-cover"
+					/>
+					<div>
+						<p class="text-base font-semibold text-foreground">
+							<span>{t.about.authorCredit} </span>
+							<a
+								href={t.about.authorWebsiteUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="text-brand underline decoration-border underline-offset-2 transition-colors hover:decoration-brand"
+							>
+								{t.about.authorName}
+							</a>
+						</p>
+						<p class="mt-2 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">{t.about.authorBio}</p>
+					</div>
 				</div>
-			</div>
-
-			<div class="mt-12 border-t border-border pt-8">
-				<h3 class="text-lg font-semibold tracking-tight">{t.about.standardsDataTitle}</h3>
-				<p class="mt-3 max-w-[68ch] text-base leading-relaxed text-muted-foreground">
-					{t.about.standardsDataLede}
-				</p>
-				<dl class="mt-7 grid gap-x-10 gap-y-6 sm:grid-cols-2">
-					{#each t.about.standardsDataItems as item (item.label)}
-						<div>
-							<dt class="text-sm font-semibold text-foreground">{item.label}</dt>
-							<dd class="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</dd>
-						</div>
-					{/each}
-				</dl>
-			</div>
-		</div>
-	</section>
-
-	<!-- Why "incident" and not "cyberattack" -->
-	<section class="border-b border-border">
-		<div class="mx-auto max-w-3xl px-6 py-14">
-			<h2 class="text-xl font-semibold tracking-tight">{t.about.whyTitle}</h2>
-			<p class="mt-4 max-w-[68ch] text-base leading-relaxed text-foreground/90">{t.about.whyBody}</p>
-		</div>
-	</section>
-
-	<!-- References (APA 7) -->
-	<section>
-		<div class="mx-auto max-w-3xl px-6 py-14 lg:py-16">
-			<div class="flex items-center gap-2">
-				<Library class="size-5 text-brand" />
-				<h2 class="text-xl font-semibold tracking-tight">{t.about.referencesTitle}</h2>
-			</div>
-			<p class="mt-3 max-w-[68ch] text-sm leading-relaxed text-muted-foreground">
-				{t.about.referencesLede}
-			</p>
-			<ul class="mt-7 space-y-4">
-				{#each references as ref (ref.url)}
-					<li class="max-w-[74ch] pl-7 text-sm leading-relaxed text-foreground/90 [text-indent:-1.75rem]">
-						{ref.text}{' '}{#if ref.retrieved}{t.about.retrievedPrefix},{' '}{t.about.retrievedFrom}{' '}{/if}<a
-							href={ref.url}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="break-words text-brand underline decoration-border underline-offset-2 transition-colors hover:decoration-brand"
-						>
-							{ref.url}
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</div>
-	</section>
+			</section>
+		</article>
+	</div>
 </main>

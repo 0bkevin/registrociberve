@@ -252,37 +252,33 @@ type Dict = {
 	about: {
 		metaTitle: string;
 		metaDescription: string;
-		eyebrow: string;
 		heading: string;
 		lede: string;
-		definitionTitle: string;
-		definitionBody: string;
-		definitionNote: string;
-		ladderTitle: string;
-		ladderLede: string;
-		recordBadge: string;
-		event: { term: string; body: string };
-		incident: { term: string; body: string };
-		attack: { term: string; body: string };
-		coversTitle: string;
-		coversLede: string;
-		coversNote: string;
-		standardsTitle: string;
-		standardsLede: string;
-		standardsUseLabel: string;
-		standardsAppliedLabel: string;
-		standardsNoteTitle: string;
-		standardsNoteBody: string;
-		standardsItems: { name: string; use: string; applied: string }[];
-		standardsDataTitle: string;
-		standardsDataLede: string;
-		standardsDataItems: { label: string; body: string }[];
-		whyTitle: string;
-		whyBody: string;
+		updatedLabel: string;
+		updatedDate: string;
+		tocTitle: string;
+		summaryTitle: string;
+		summaryParagraphs: string[];
+		sections: { id: string; title: string; paragraphs: string[] }[];
+		methodologyTitle: string;
+		methodologyLede: string;
+		methodologyColumns: { dimension: string; criterion: string; references: string };
+		methodologyRows: { dimension: string; criterion: string; references: string }[];
+		categoryGuideTitle: string;
+		categoryGuideLede: string;
+		categoryGuideRows: { category: string; meaning: string }[];
+		limitationsTitle: string;
+		limitations: string[];
 		referencesTitle: string;
 		referencesLede: string;
 		retrievedPrefix: string;
 		retrievedFrom: string;
+		authorTitle: string;
+		authorCredit: string;
+		authorName: string;
+		authorBio: string;
+		authorImageAlt: string;
+		authorWebsiteUrl: string;
 	};
 	footer: {
 		tagline: string;
@@ -568,112 +564,215 @@ const es: Dict = {
 		emptyBody: 'Prueba a ampliar la búsqueda o quitar el filtro.'
 	},
 	about: {
-		metaTitle: 'Acerca de',
+		metaTitle: 'Metodología',
 		metaDescription:
-			'Qué consideramos un incidente de ciberseguridad en RegistroCiberVE, cómo se define y la bibliografía de referencia.',
-		eyebrow: 'Acerca del registro',
-		heading: 'Qué consideramos un incidente',
-		lede: 'RegistroCiberVE documenta incidentes de ciberseguridad que afectan a Venezuela. Aquí explicamos qué entra bajo ese término, por qué lo elegimos y en qué fuentes nos apoyamos.',
-		definitionTitle: 'La definición',
-		definitionBody:
-			'Llamamos incidente de ciberseguridad a todo suceso que compromete —de forma real o potencial— la confidencialidad, la integridad o la disponibilidad de un sistema de información o de los datos que almacena, procesa o transmite, o que vulnera las políticas de seguridad. Es el término técnico de referencia y deja constancia del hecho sin presumir su causa.',
-		definitionNote:
-			'Clave: «incidente» nombra el suceso, no a la víctima. Por eso abarca por igual a una empresa, a un organismo del Estado o a la cuenta personal de alguien; el registro no se limita a las organizaciones.',
-		ladderTitle: 'Un incidente no es lo mismo que un ataque',
-		ladderLede:
-			'Los marcos de referencia (NIST) ordenan estos términos como conjuntos anidados: evento ⊃ incidente ⊃ ciberataque.',
-		recordBadge: 'Lo que registramos',
-		event: {
-			term: 'Evento',
-			body: 'Cualquier suceso observable en un sistema. Es el conjunto más amplio e incluye cambios sin relevancia de seguridad. Demasiado vago para un registro.'
-		},
-		incident: {
-			term: 'Incidente',
-			body: 'Un evento que compromete o amenaza la seguridad. Es lo que documentamos: neutral respecto a la intención y al tipo de víctima.'
-		},
-		attack: {
-			term: 'Ciberataque',
-			body: 'Una acción intencional y maliciosa. Es un subconjunto del incidente: afirma intención y autoría, algo que muchas filtraciones o exposiciones no permiten sostener.'
-		},
-		coversTitle: 'Qué entra en el registro',
-		coversLede:
-			'Bajo «incidente» caben todos estos tipos, sin importar si la víctima es una organización o una persona:',
-		coversNote:
-			'Una base de datos volcada en un foro, un sitio caído por denegación de servicio, datos secuestrados mediante extorsión digital o el robo de una cuenta personal son, todos, incidentes.',
-		standardsTitle: 'Cómo usamos los estándares',
-		standardsLede:
-			'El registro combina marcos complementarios. Ninguno se usa como plantilla única; cada uno aporta una parte del modelo de datos.',
-		standardsUseLabel: 'Para qué lo usamos',
-		standardsAppliedLabel: 'Cómo aparece en el registro',
-		standardsNoteTitle: 'Alcance',
-		standardsNoteBody:
-			'Estos marcos guían la clasificación. No convierten el registro en una certificación, un canal oficial de reporte ni una atribución estatal.',
-		standardsItems: [
+			'Informe metodológico de RegistroCiberVE. Define qué se registra, qué estándares se usan y cómo se clasifican incidentes, víctimas, actores, impactos y fuentes.',
+		heading: 'Criterios de clasificación del registro',
+		lede:
+			'Este informe explica cómo RegistroCiberVE define, clasifica y documenta incidentes de ciberseguridad que afectan a Venezuela. El criterio central es separar hechos verificables, inferencias y reclamos de terceros.',
+		updatedLabel: 'Actualizado',
+		updatedDate: '8 de julio de 2026',
+		tocTitle: 'Contenido',
+		summaryTitle: 'Resumen',
+		summaryParagraphs: [
+			'RegistroCiberVE usa el término incidente de ciberseguridad para nombrar sucesos que comprometen o amenazan la confidencialidad, integridad o disponibilidad de sistemas o datos, o que vulneran políticas de seguridad. Esta definición sigue la terminología del National Institute of Standards and Technology (NIST) y permite registrar hechos sin presumir intención ni autoría (National Institute of Standards and Technology, n.d.-a, n.d.-b).',
+			'La función de RegistroCiberVE es documental. Queda fuera del rol de un Computer Security Incident Response Team (CSIRT), de una autoridad nacional o de un canal oficial de reporte. Recoge fuentes públicas, separa hechos de inferencias y conserva el nivel de confianza asociado a cada dato.'
+		],
+		sections: [
 			{
-				name: 'FIRST CSIRT Services Framework',
-				use: 'Recepción, triage, coordinación y separación entre servicios, funciones y evidencia.',
-				applied:
-					'Ordena el flujo editorial: qué se recibe, qué se valida, qué se coordina y qué queda pendiente.'
+				id: 'registro',
+				title: 'Qué es RegistroCiberVE',
+				paragraphs: [
+					'RegistroCiberVE es un registro público y bilingüe de incidentes de ciberseguridad que afectan a organizaciones, servicios, plataformas, sistemas, datos y personas vinculadas con Venezuela. Reúne información dispersa en una estructura consultable, con fuentes, fechas, víctimas, actores, impactos y niveles de confianza.',
+					'El proyecto prioriza trazabilidad y corrección. Cada registro debe poder revisarse, citarse y corregirse cuando aparezca mejor evidencia.'
+				]
 			},
 			{
-				name: 'NIST SP 800-61 Rev. 3',
-				use: 'Manejo de incidentes dentro de la gestión de riesgo: preparación, detección, respuesta, recuperación y aprendizaje.',
-				applied:
-					'Sostiene el estado, la cronología, las notas de verificación y los criterios de severidad.'
+				id: 'unidad',
+				title: 'Unidad de registro',
+				paragraphs: [
+					'La unidad principal es el incidente. Un ciberataque se registra cuando la evidencia permite sostener una acción hostil. También se registran filtraciones, exposiciones, compromisos de cuenta, interrupciones de servicio y publicaciones de datos cuando afectan sistemas, datos, personas u organizaciones vinculadas con Venezuela.',
+					'Usar incidente evita afirmar intención, éxito técnico o autoría cuando la evidencia pública no lo permite. La atribución se registra por separado en la relación entre incidente y actor. Esa relación guarda el rol del actor, el nivel de confianza, la base de atribución y la fuente del reclamo, cuando existe.'
+				]
 			},
 			{
-				name: 'ENISA / TF-CSIRT RSIT',
-				use: 'Taxonomía común para clasificar incidentes por categoría y subcategoría.',
-				applied:
-					'Alimenta las clasificaciones con categorías como disponibilidad, intrusiones, fraude o seguridad del contenido.'
+				id: 'taxonomia',
+				title: 'Taxonomía y vector',
+				paragraphs: [
+					'La clasificación principal usa una estructura de categoría y subcategoría inspirada en la European Union Agency for Cybersecurity (ENISA), la comunidad Task Force Computer Security Incident Response Teams (TF-CSIRT) y la Reference Security Incident Taxonomy (RSIT). Ese marco permite ordenar los casos por familias de incidente y no solo por nombre común del ataque (European Union Agency for Cybersecurity, n.d.).',
+					'El vector describe cómo empezó o se observó el incidente. Este campo usa categorías compatibles con la Cybersecurity and Infrastructure Security Agency (CISA) y NIST, como web, correo o phishing, attrition o fuerza bruta, medios removibles, uso indebido, suplantación o desconocido. Si la fuente no permite inferir el punto de entrada, el vector queda como desconocido (Cybersecurity and Infrastructure Security Agency, n.d., 2017; Nelson et al., 2025).'
+				]
 			},
 			{
-				name: 'CISA NCISS y Federal Incident Notification Guidelines',
-				use: 'Vectores de ataque e impacto funcional, informacional y de recuperabilidad.',
-				applied:
-					'Informa vectores y severidad sin convertir el caso en un puntaje nacional.'
+				id: 'impacto',
+				title: 'Impacto y severidad',
+				paragraphs: [
+					'El impacto se registra por dimensión. El esquema distingue confidencialidad, integridad, disponibilidad, datos, personas, sistemas, dinero y disponibilidad del servicio. También conserva conteos, tipos de datos expuestos, tipos de archivos, sistemas afectados, identificadores Common Vulnerabilities and Exposures (CVE) y una descripción de impacto cuando la fuente lo permite. Esta separación evita que una etiqueta general oculte el efecto real del incidente (Agrafiotis et al., 2018).',
+					'La severidad se registra como una evaluación compuesta. Considera impacto funcional, impacto de información, recuperabilidad, alcance afectado, impacto en servicios críticos y confianza pública. El modelo toma criterios de CISA, del National Cyber Incident Scoring System (NCISS) y de NIST Special Publication (SP) 800-61, pero no emite un puntaje oficial de riesgo nacional (Cybersecurity and Infrastructure Security Agency, n.d., 2017; Nelson et al., 2025).'
+				]
 			},
 			{
-				name: 'NIST CSF 2.0',
-				use: 'Lenguaje común para conectar incidentes con resultados de identificar, proteger, detectar, responder y recuperar.',
-				applied:
-					'Ayuda a separar impacto operativo, servicio crítico, alcance afectado y confianza pública.'
+				id: 'sujetos',
+				title: 'Víctimas y actores',
+				paragraphs: [
+					'La víctima se clasifica por tipo de víctima, criticidad, servicio público y rol dentro del incidente. Esto permite distinguir una organización afectada directamente, un grupo de personas cuyos datos fueron expuestos, una plataforma usada como infraestructura o usuarios impactados de forma indirecta.',
+					'El Cybersecurity Framework (CSF) 2.0 de NIST se usa como lenguaje de apoyo para conectar la clasificación con resultados de gestión de riesgo, recuperación, comunicación e impacto en servicios. En este registro, ayuda a separar impacto operativo, alcance y confianza pública; la definición de la víctima queda en los campos del modelo (Pascoe et al., 2024).',
+					'El actor se trata como una hipótesis documentada. Por eso se separan tipo de actor, forma, motivación, confianza de atribución, base de atribución y fuente del reclamo. Un reclamo de actor queda registrado como reclamo. Una evaluación técnica, una declaración de la víctima y una nota de prensa conservan pesos probatorios distintos.'
+				]
 			},
 			{
-				name: 'ISO/IEC 27035',
-				use: 'Proceso de gestión de incidentes: preparar, detectar, reportar, evaluar, responder y aprender.',
-				applied:
-					'Refuerza la trazabilidad de fuentes, fechas, evidencia, incertidumbre y lecciones documentables.'
+				id: 'evidencia',
+				title: 'Evidencia y trazabilidad',
+				paragraphs: [
+					'Cada fuente conserva categoría, propósito, nivel de confianza y afirmaciones respaldadas. Una fuente puede ser primaria, corroborante, contextual, de atribución, de impacto, de cronología o de contradicción. Esta distinción evita usar una fuente contextual como prueba principal y permite registrar incertidumbre, relevancia y conflictos de evidencia.',
+					'El Forum of Incident Response and Security Teams (FIRST) y la International Organization for Standardization/International Electrotechnical Commission (ISO/IEC) 27035 se usan como guías de proceso. FIRST ayuda a ordenar recepción, triaje, coordinación y servicios relacionados. ISO/IEC 27035 aporta el ciclo de preparar, detectar, reportar, evaluar, responder y aprender de los incidentes (Forum of Incident Response and Security Teams, n.d.; International Organization for Standardization & International Electrotechnical Commission, 2023).'
+				]
+			},
+			{
+				id: 'correcciones',
+				title: 'Correcciones y reportes',
+				paragraphs: [
+					'Si una persona encuentra un error sobre un incidente, una víctima o un atacante, puede usar el formulario Reportar error en la página del registro correspondiente. El formulario permite explicar qué debe revisarse y agregar una fuente que respalde la corrección.',
+					'Los reportes se revisan antes de modificar la base de datos. Este flujo conserva la trazabilidad del cambio y evita reemplazar un dato por una afirmación sin evidencia.'
+				]
 			}
 		],
-		standardsDataTitle: 'Qué ordena cada bloque de datos',
-		standardsDataLede:
-			'La estructura evita mezclar hechos distintos en un solo campo. Así se puede consultar, corregir y auditar cada dimensión por separado.',
-		standardsDataItems: [
+		methodologyTitle: 'Aplicación al modelo de datos',
+		methodologyLede:
+			'La tabla resume cómo se traduce la metodología en campos consultables. El esquema actual complementa el incidente con tablas separadas para clasificaciones, vectores, impactos, severidad, fuentes, verificación, víctimas y actores. Esta separación permite corregir una dimensión sin alterar las demás.',
+		methodologyColumns: {
+			dimension: 'Dimensión',
+			criterion: 'Criterio aplicado',
+			references: 'Referencias'
+		},
+		methodologyRows: [
 			{
-				label: 'Incidentes',
-				body: 'Separamos clasificación, vector, impacto y severidad. Un DDoS, una filtración y un secuestro de cuenta pueden compararse sin perder sus diferencias.'
+				dimension: 'Identificación',
+				criterion:
+					'El título, la descripción y el estado del incidente indican qué ocurrió y si el caso está sospechado, activo, contenido, resuelto, disputado o desconocido.',
+				references: 'NIST SP 800-61'
 			},
 			{
-				label: 'Víctimas',
-				body: 'Registramos si la víctima es una organización, persona, sistema, servicio, dataset o plataforma, y si su rol fue directo, indirecto o como grupo afectado.'
+				dimension: 'Fechas y cronología',
+				criterion:
+					'La fecha pública, la fecha reclamada por el actor, la fecha primaria de cronología y los eventos ordenados separan descubrimiento, compromiso, exfiltración, publicación, reclamo, divulgación, remediación y actualizaciones.',
+				references: 'ISO/IEC 27035; NIST SP 800-61'
 			},
 			{
-				label: 'Actores',
-				body: 'Un actor no es solo un nombre. Guardamos tipo, forma, motivación, confianza de atribución, base de atribución y fuente del reclamo cuando existe.'
+				dimension: 'Clasificación',
+				criterion:
+					'Categoría, subcategoría, taxonomía, versión, fuente y justificación se registran en una tabla propia. Solo una clasificación queda marcada como primaria.',
+				references: 'ENISA/TF-CSIRT RSIT'
 			},
 			{
-				label: 'Evidencia',
-				body: 'Cada fuente conserva categoría, propósito, nivel de confianza y los claims que respalda. Si una fuente solo da contexto, no se trata como prueba principal.'
+				dimension: 'Vector',
+				criterion:
+					'El vector indica el punto de inicio observado o inferido. Se guarda con detalle, confianza y fuente para no confundir método de entrada con impacto.',
+				references: 'CISA NCISS; NIST SP 800-61'
+			},
+			{
+				dimension: 'Impacto y severidad',
+				criterion:
+					'Impactos por dimensión, datos expuestos, sistemas afectados, identificadores CVE, alcance, recuperabilidad y confianza pública se registran como campos separados.',
+				references: 'CISA NCISS; NIST SP 800-61; Agrafiotis et al.'
+			},
+			{
+				dimension: 'Víctima',
+				criterion:
+					'Tipo de víctima, criticidad, servicio público y rol se registran por separado para distinguir sujeto afectado, infraestructura y grupo de titulares de datos.',
+				references: 'NIST CSF 2.0; CISA NCISS'
+			},
+			{
+				dimension: 'Actor',
+				criterion:
+					'Tipo de actor, forma, motivación, confianza, base de atribución y fuente del reclamo se registran como campos distintos.',
+				references: 'CISA NCISS; NIST SP 800-61'
+			},
+			{
+				dimension: 'Evidencia',
+				criterion:
+					'Cada fuente conserva propósito, categoría, nivel de confianza y afirmaciones que respalda.',
+				references: 'ISO/IEC 27035; FIRST CSIRT Services Framework'
+			},
+			{
+				dimension: 'Verificación',
+				criterion:
+					'Las notas de verificación registran si existe declaración oficial, la fuente más fuerte, evidencia faltante, evidencia contradictoria y notas del analista.',
+				references: 'ISO/IEC 27035; FIRST CSIRT Services Framework'
 			}
 		],
-		whyTitle: 'Por qué «incidente» y no «ciberataque»',
-		whyBody:
-			'Buena parte de lo que registramos son filtraciones y exposiciones cuya causa no está confirmada. Llamarlas «ataque» afirmaría una acción hostil y exitosa que la evidencia muchas veces no respalda. «Incidente» es preciso, sobrio y verificable, coherente con un registro que antepone la evidencia y no alarma. Reservamos «ciberataque» para los casos con un actor atribuido y una acción hostil confirmada.',
+		categoryGuideTitle: 'Guía de categorías',
+		categoryGuideLede:
+			'Estas categorías corresponden al campo de clasificación primaria. Describen la familia del incidente. La subcategoría, el vector, el impacto y la severidad se registran aparte para separar causa, técnica y consecuencia.',
+		categoryGuideRows: [
+			{
+				category: 'Contenido abusivo',
+				meaning:
+					'Casos donde el daño principal está en el contenido publicado o distribuido, como spam, acoso, extorsión pública o material dañino.'
+			},
+			{
+				category: 'Código malicioso',
+				meaning:
+					'Incidentes donde malware, ransomware, troyanos, scripts maliciosos u otro código dañino son el mecanismo central.'
+			},
+			{
+				category: 'Recolección de información',
+				meaning:
+					'Actividad de reconocimiento, enumeración, escaneo o recopilación previa de datos cuando está documentada como parte del incidente.'
+			},
+			{
+				category: 'Intentos de intrusión',
+				meaning:
+					'Acciones para acceder sin autorización cuando la intrusión no está confirmada o solo se observan intentos.'
+			},
+			{
+				category: 'Intrusiones',
+				meaning:
+					'Acceso no autorizado confirmado, compromiso de cuenta, explotación exitosa o presencia dentro de un sistema.'
+			},
+			{
+				category: 'Disponibilidad',
+				meaning:
+					'Interrupciones o degradaciones de servicio, incluyendo denegación de servicio, caídas de sitio o afectación operativa.'
+			},
+			{
+				category: 'Seguridad del contenido de información',
+				meaning:
+					'Exposición, filtración, modificación, eliminación o publicación no autorizada de información.'
+			},
+			{
+				category: 'Fraude',
+				meaning:
+					'Suplantación, engaño, abuso de identidad, estafa o uso fraudulento de sistemas y cuentas.'
+			},
+			{
+				category: 'Vulnerable',
+				meaning:
+					'Sistemas expuestos o vulnerabilidades relevantes cuando el registro documenta el riesgo o la exposición, no necesariamente una explotación confirmada.'
+			},
+			{
+				category: 'Otro o indeterminado',
+				meaning:
+					'Casos verificables que no encajan en las categorías anteriores o donde la evidencia no permite una clasificación más precisa.'
+			}
+		],
+		limitationsTitle: 'Alcance y límites',
+		limitations: [
+			'El registro usa fuentes públicas. Cuando la evidencia es insuficiente, el campo queda como desconocido o con baja confianza.',
+			'La severidad expresa una evaluación documental del registro, distinta de una declaración oficial de emergencia o riesgo nacional.',
+			'La atribución se mantiene separada del incidente. Un reclamo del actor, una declaración de la víctima y una evaluación técnica conservan pesos probatorios distintos.'
+		],
 		referencesTitle: 'Referencias',
-		referencesLede: 'Marcos y literatura en los que se apoya esta definición (APA, 7.ª edición).',
-		retrievedPrefix: 'Recuperado el 19 de junio de 2026',
-		retrievedFrom: 'de'
+		referencesLede: 'Fuentes usadas para la definición y la estructura metodológica (APA, 7.ª edición).',
+		retrievedPrefix: 'Recuperado el 8 de julio de 2026',
+		retrievedFrom: 'de',
+		authorTitle: 'Autoría',
+		authorCredit: 'Elaborado por',
+		authorName: 'Kevin Bravo',
+		authorBio:
+			'Product engineer con 5 años de experiencia y estudiante de la Maestría en Gerencia Pública del Instituto de Estudios Superiores de Administración (IESA).',
+		authorImageAlt: 'Foto de Kevin Bravo',
+		authorWebsiteUrl: 'https://kevinbravo.com'
 	},
 	footer: {
 		tagline: 'Incidentes de ciberseguridad en Venezuela, con evidencia verificable.',
@@ -962,112 +1061,215 @@ const en: Dict = {
 		emptyBody: 'Try widening your search or clearing the filter.'
 	},
 	about: {
-		metaTitle: 'About',
+		metaTitle: 'Methodology',
 		metaDescription:
-			'What we consider a cybersecurity incident at RegistroCiberVE, how it is defined, and the reference bibliography.',
-		eyebrow: 'About the registry',
-		heading: 'What we consider an incident',
-		lede: 'RegistroCiberVE documents cybersecurity incidents affecting Venezuela. Here is what falls under that term, why we chose it, and the sources behind it.',
-		definitionTitle: 'The definition',
-		definitionBody:
-			'We call a cybersecurity incident any occurrence that actually or potentially jeopardizes the confidentiality, integrity, or availability of an information system or the data it stores, processes, or transmits, or that violates security policies. It is the standard technical term, and it records the event without presuming its cause.',
-		definitionNote:
-			'Key point: “incident” names the event, not the victim. That is why it covers a company, a government body, or a person’s personal account alike; the registry is not limited to organizations.',
-		ladderTitle: 'An incident is not the same as an attack',
-		ladderLede:
-			'The reference frameworks (NIST) order these terms as nested sets: event ⊃ incident ⊃ cyberattack.',
-		recordBadge: 'What we record',
-		event: {
-			term: 'Event',
-			body: 'Any observable occurrence in a system. The broadest set, including changes with no security relevance. Too vague for a registry.'
-		},
-		incident: {
-			term: 'Incident',
-			body: 'An event that jeopardizes or threatens security. This is what we document: neutral as to intent and to the type of victim.'
-		},
-		attack: {
-			term: 'Cyberattack',
-			body: 'An intentional, malicious action. A subset of incident: it asserts intent and authorship, which many leaks or exposures cannot support.'
-		},
-		coversTitle: 'What the registry includes',
-		coversLede:
-			'All of these types fall under “incident,” whether the victim is an organization or an individual:',
-		coversNote:
-			'A database dumped on a forum, a site knocked offline by denial of service, data held hostage by ransomware, or a hijacked personal account are all incidents.',
-		standardsTitle: 'How we use the standards',
-		standardsLede:
-			'The registry combines complementary frameworks. None is used as a single template; each one contributes one part of the data model.',
-		standardsUseLabel: 'Why we use it',
-		standardsAppliedLabel: 'How it appears in the registry',
-		standardsNoteTitle: 'Scope',
-		standardsNoteBody:
-			'These frameworks guide classification. They do not turn the registry into a certification, an official reporting channel, or a state attribution.',
-		standardsItems: [
+			'Methodology report for RegistroCiberVE. Defines what is recorded, which standards are used, and how incidents, victims, actors, impacts, and sources are classified.',
+		heading: 'Classification criteria for the registry',
+		lede:
+			'This report explains how RegistroCiberVE defines, classifies, and documents cybersecurity incidents affecting Venezuela. The central criterion is to keep verifiable facts, inferences, and third-party claims separate.',
+		updatedLabel: 'Updated',
+		updatedDate: 'July 8, 2026',
+		tocTitle: 'Contents',
+		summaryTitle: 'Summary',
+		summaryParagraphs: [
+			'RegistroCiberVE uses the term cybersecurity incident for occurrences that compromise or threaten the confidentiality, integrity, or availability of systems or data, or that violate security policies. This definition follows National Institute of Standards and Technology (NIST) terminology and lets the registry document facts without presuming intent or authorship (National Institute of Standards and Technology, n.d.-a, n.d.-b).',
+			'RegistroCiberVE has a documentary function. It is outside the role of a Computer Security Incident Response Team (CSIRT), national authority, or official reporting channel. It collects public sources, separates facts from inferences, and preserves the confidence level attached to each data point.'
+		],
+		sections: [
 			{
-				name: 'FIRST CSIRT Services Framework',
-				use: 'Intake, triage, coordination, and separation between services, functions, and evidence.',
-				applied:
-					'It structures the editorial workflow: what is received, what is validated, what is coordinated, and what remains pending.'
+				id: 'registry',
+				title: 'What RegistroCiberVE is',
+				paragraphs: [
+					'RegistroCiberVE is a public, bilingual registry of cybersecurity incidents affecting organizations, services, platforms, systems, data, and people linked to Venezuela. It brings dispersed information into a searchable structure with sources, dates, victims, actors, impacts, and confidence levels.',
+					'The project prioritizes traceability and correction. Each record should be reviewable, citable, and correctable when stronger evidence appears.'
+				]
 			},
 			{
-				name: 'NIST SP 800-61 Rev. 3',
-				use: 'Incident handling within risk management: preparation, detection, response, recovery, and learning.',
-				applied:
-					'It supports status, chronology, verification notes, and severity criteria.'
+				id: 'unit',
+				title: 'Record unit',
+				paragraphs: [
+					'The primary unit is the incident. A cyberattack is recorded when the evidence supports a hostile action. Leaks, exposures, account compromises, service interruptions, and data publications are also recorded when they affect systems, data, people, or organizations linked to Venezuela.',
+					'Using incident avoids asserting intent, technical success, or authorship when public evidence does not support it. Attribution is stored separately in the incident-actor relationship. That relationship keeps the actor role, confidence level, attribution basis, and claim source when one exists.'
+				]
 			},
 			{
-				name: 'ENISA / TF-CSIRT RSIT',
-				use: 'A common taxonomy for classifying incidents by category and subcategory.',
-				applied:
-					'It feeds classifications with categories such as availability, intrusions, fraud, or information content security.'
+				id: 'taxonomy',
+				title: 'Taxonomy and vector',
+				paragraphs: [
+					'The primary classification uses a category and subcategory structure inspired by the European Union Agency for Cybersecurity (ENISA), the Task Force Computer Security Incident Response Teams (TF-CSIRT) community, and the Reference Security Incident Taxonomy (RSIT). That framework helps organize cases by incident family, not only by common attack name (European Union Agency for Cybersecurity, n.d.).',
+					'The vector describes how the incident began or was observed. This field uses categories compatible with the Cybersecurity and Infrastructure Security Agency (CISA) and NIST, such as web, email or phishing, attrition or brute force, removable media, improper usage, impersonation, or unknown. When the source does not support an entry point, the vector remains unknown (Cybersecurity and Infrastructure Security Agency, n.d., 2017; Nelson et al., 2025).'
+				]
 			},
 			{
-				name: 'CISA NCISS and Federal Incident Notification Guidelines',
-				use: 'Attack vectors and functional, informational, and recoverability impact.',
-				applied:
-					'It informs vectors and severity without converting the case into a national score.'
+				id: 'impact',
+				title: 'Impact and severity',
+				paragraphs: [
+					'Impact is recorded by dimension. The schema distinguishes confidentiality, integrity, availability, data, people, systems, money, and service availability. It also keeps counts, exposed data types, file types, affected systems, Common Vulnerabilities and Exposures (CVE) identifiers, and an impact description when the source supports one. This separation prevents a general label from hiding the actual effect of the incident (Agrafiotis et al., 2018).',
+					'Severity is recorded as a composite assessment. It considers functional impact, information impact, recoverability, affected scope, critical service impact, and public confidence. The model borrows criteria from CISA, the National Cyber Incident Scoring System (NCISS), and NIST Special Publication (SP) 800-61, but it does not issue an official national risk score (Cybersecurity and Infrastructure Security Agency, n.d., 2017; Nelson et al., 2025).'
+				]
 			},
 			{
-				name: 'NIST CSF 2.0',
-				use: 'A common language for connecting incidents with identify, protect, detect, respond, and recover outcomes.',
-				applied:
-					'It helps separate operational impact, critical service impact, affected scope, and public confidence.'
+				id: 'subjects',
+				title: 'Victims and actors',
+				paragraphs: [
+					'The victim is classified by kind, criticality, public service status, and role in the incident. This makes it possible to distinguish a directly affected organization, a data subject group, a platform used as infrastructure, or users affected indirectly.',
+					'NIST Cybersecurity Framework (CSF) 2.0 is used as supporting language to connect classification with risk management, recovery, communication, and service-impact outcomes. In this registry, it helps separate operational impact, scope, and public confidence; the victim definition remains in the model fields (Pascoe et al., 2024).',
+					'The actor is treated as a documented hypothesis. Actor type, form, motivation, attribution confidence, attribution basis, and claim source are stored separately. An actor claim remains a claim. A technical assessment, a victim statement, and a media report keep different evidentiary weight.'
+				]
 			},
 			{
-				name: 'ISO/IEC 27035',
-				use: 'Incident management process: prepare, detect, report, assess, respond, and learn.',
-				applied:
-					'It reinforces traceability for sources, dates, evidence, uncertainty, and documentable lessons.'
+				id: 'evidence',
+				title: 'Evidence and traceability',
+				paragraphs: [
+					'Each source keeps its category, purpose, confidence level, and supported claims. A source may be primary, corroborating, contextual, attribution-related, impact-related, timeline-related, or contradictory. This prevents contextual material from being treated as primary proof and allows uncertainty, relevance, and conflicting evidence to be recorded.',
+					'The Forum of Incident Response and Security Teams (FIRST) and International Organization for Standardization/International Electrotechnical Commission (ISO/IEC) 27035 are used as process guides. FIRST helps structure intake, triage, coordination, and related services. ISO/IEC 27035 contributes the cycle of preparing, detecting, reporting, assessing, responding, and learning from incidents (Forum of Incident Response and Security Teams, n.d.; International Organization for Standardization & International Electrotechnical Commission, 2023).'
+				]
+			},
+			{
+				id: 'corrections',
+				title: 'Corrections and reports',
+				paragraphs: [
+					'If someone finds an error about an incident, a victim, or an attacker, they can use the Report issue form on the corresponding record page. The form lets them explain what should be reviewed and add a source supporting the correction.',
+					'Reports are reviewed before the database is changed. This keeps the change traceable and avoids replacing one data point with an unsupported claim.'
+				]
 			}
 		],
-		standardsDataTitle: 'What each data block organizes',
-		standardsDataLede:
-			'The structure avoids mixing different facts into one field. Each dimension can be searched, corrected, and audited separately.',
-		standardsDataItems: [
+		methodologyTitle: 'Application to the data model',
+		methodologyLede:
+			'The table summarizes how the methodology is translated into searchable fields. The current schema complements the incident with separate tables for classifications, vectors, impacts, severity, sources, verification, victims, and actors. This separation lets one dimension be corrected without changing the others.',
+		methodologyColumns: {
+			dimension: 'Dimension',
+			criterion: 'Applied criterion',
+			references: 'References'
+		},
+		methodologyRows: [
 			{
-				label: 'Incidents',
-				body: 'Classification, vector, impact, and severity are kept separate. A DDoS, a leak, and an account takeover can be compared without flattening their differences.'
+				dimension: 'Identification',
+				criterion:
+					'Title, description, and incident status state what happened and whether the case is suspected, active, contained, resolved, disputed, or unknown.',
+				references: 'NIST SP 800-61'
 			},
 			{
-				label: 'Victims',
-				body: 'We record whether the victim is an organization, person, system, service, dataset, or platform, and whether its role was direct, indirect, or as an affected group.'
+				dimension: 'Dates and chronology',
+				criterion:
+					'Public report date, actor claim date, primary chronology date, and ordered events separate discovery, compromise, exfiltration, publication, claim, disclosure, remediation, and updates.',
+				references: 'ISO/IEC 27035; NIST SP 800-61'
 			},
 			{
-				label: 'Actors',
-				body: 'An actor is not just a name. We keep actor type, form, motivation, attribution confidence, attribution basis, and claim source when one exists.'
+				dimension: 'Classification',
+				criterion:
+					'Category, subcategory, taxonomy, version, source, and rationale live in their own table. Only one classification is marked primary.',
+				references: 'ENISA/TF-CSIRT RSIT'
 			},
 			{
-				label: 'Evidence',
-				body: 'Each source keeps its category, purpose, confidence level, and supported claims. If a source only provides context, it is not treated as primary evidence.'
+				dimension: 'Vector',
+				criterion:
+					'The vector records the observed or inferred entry point. Detail, confidence, and source are stored to avoid confusing entry method with impact.',
+				references: 'CISA NCISS; NIST SP 800-61'
+			},
+			{
+				dimension: 'Impact and severity',
+				criterion:
+					'Impact dimensions, exposed data, affected systems, CVE identifiers, scope, recoverability, and public confidence are recorded as separate fields.',
+				references: 'CISA NCISS; NIST SP 800-61; Agrafiotis et al.'
+			},
+			{
+				dimension: 'Victim',
+				criterion:
+					'Victim kind, criticality, public service status, and role are stored separately to distinguish the affected subject, infrastructure, and data subject group.',
+				references: 'NIST CSF 2.0; CISA NCISS'
+			},
+			{
+				dimension: 'Actor',
+				criterion:
+					'Actor type, form, motivation, confidence, attribution basis, and claim source are stored as distinct fields.',
+				references: 'CISA NCISS; NIST SP 800-61'
+			},
+			{
+				dimension: 'Evidence',
+				criterion:
+					'Each source keeps purpose, category, confidence level, and the claims it supports.',
+				references: 'ISO/IEC 27035; FIRST CSIRT Services Framework'
+			},
+			{
+				dimension: 'Verification',
+				criterion:
+					'Verification notes record whether an official statement exists, the strongest source, missing evidence, conflicting evidence, and analyst notes.',
+				references: 'ISO/IEC 27035; FIRST CSIRT Services Framework'
 			}
 		],
-		whyTitle: 'Why “incident” and not “cyberattack”',
-		whyBody:
-			'Much of what we record are leaks and exposures whose cause is unconfirmed. Calling them an “attack” would assert a hostile, successful action that the evidence often does not support. “Incident” is precise, sober, and verifiable — in keeping with a registry that puts evidence first and avoids alarm. We reserve “cyberattack” for cases with an attributed actor and a confirmed hostile action.',
+		categoryGuideTitle: 'Category guide',
+		categoryGuideLede:
+			'These categories correspond to the primary classification field. They describe the incident family. Subcategory, vector, impact, and severity are recorded separately to distinguish cause, technique, and consequence.',
+		categoryGuideRows: [
+			{
+				category: 'Abusive content',
+				meaning:
+					'Cases where the main harm lies in content that was published or distributed, such as spam, harassment, public extortion, or harmful material.'
+			},
+			{
+				category: 'Malicious code',
+				meaning:
+					'Incidents where malware, ransomware, trojans, malicious scripts, or other harmful code are the central mechanism.'
+			},
+			{
+				category: 'Information gathering',
+				meaning:
+					'Reconnaissance, enumeration, scanning, or prior data collection when documented as part of the incident.'
+			},
+			{
+				category: 'Intrusion attempts',
+				meaning:
+					'Actions intended to gain unauthorized access when intrusion is not confirmed or only attempted activity is observed.'
+			},
+			{
+				category: 'Intrusions',
+				meaning:
+					'Confirmed unauthorized access, account compromise, successful exploitation, or presence inside a system.'
+			},
+			{
+				category: 'Availability',
+				meaning:
+					'Service interruptions or degradation, including denial of service, website outages, or operational disruption.'
+			},
+			{
+				category: 'Information content security',
+				meaning:
+					'Unauthorized exposure, leakage, modification, deletion, or publication of information.'
+			},
+			{
+				category: 'Fraud',
+				meaning:
+					'Impersonation, deception, identity abuse, scams, or fraudulent use of systems and accounts.'
+			},
+			{
+				category: 'Vulnerable',
+				meaning:
+					'Exposed systems or relevant vulnerabilities when the record documents risk or exposure, not necessarily confirmed exploitation.'
+			},
+			{
+				category: 'Other or undetermined',
+				meaning:
+					'Verifiable cases that do not fit the previous categories or where evidence does not support a more precise classification.'
+			}
+		],
+		limitationsTitle: 'Scope and limits',
+		limitations: [
+			'The registry uses public sources. When evidence is insufficient, the field remains unknown or low confidence.',
+			'Severity expresses a documentary assessment by the registry, distinct from an official emergency declaration or national risk rating.',
+			'Attribution remains separate from the incident. An actor claim, a victim statement, and a technical assessment carry different evidentiary weight.'
+		],
 		referencesTitle: 'References',
-		referencesLede: 'Frameworks and literature this definition draws on (APA, 7th edition).',
-		retrievedPrefix: 'Retrieved June 19, 2026',
-		retrievedFrom: 'from'
+		referencesLede: 'Sources used for the definition and methodological structure (APA, 7th edition).',
+		retrievedPrefix: 'Retrieved July 8, 2026',
+		retrievedFrom: 'from',
+		authorTitle: 'Authorship',
+		authorCredit: 'Prepared by',
+		authorName: 'Kevin Bravo',
+		authorBio:
+			'Product engineer with 5 years of experience and student in the Master in Public Management at Instituto de Estudios Superiores de Administración (IESA).',
+		authorImageAlt: 'Photo of Kevin Bravo',
+		authorWebsiteUrl: 'https://kevinbravo.com'
 	},
 	footer: {
 		tagline: 'Cybersecurity incidents in Venezuela, with verifiable evidence.',
