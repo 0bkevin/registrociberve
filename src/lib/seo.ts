@@ -1,11 +1,23 @@
 export const SITE_NAME = 'RegistroCiberVE';
 const SITE_DESCRIPTION =
-	'Registro publico de incidentes de ciberseguridad que afectan a Venezuela, con objetivos, actores, fechas y fuentes de evidencia.';
+	'Registro de incidentes de ciberseguridad en Venezuela, con fechas, actores, objetivos y fuentes.';
 export const DEFAULT_SOCIAL_IMAGE = '/brand/registrociberve-og.png';
 export const DEFAULT_SOCIAL_IMAGE_ALT =
-	'RegistroCiberVE, registro publico de incidentes de ciberseguridad en Venezuela';
+	'RegistroCiberVE, incidentes de ciberseguridad en Venezuela';
+export const DEFAULT_SOCIAL_IMAGE_EN = '/brand/registrociberve-og-en.png';
+export const DEFAULT_SOCIAL_IMAGE_ALT_EN =
+	'RegistroCiberVE, cybersecurity incidents in Venezuela';
 export const DEFAULT_SOCIAL_IMAGE_WIDTH = 1200;
 export const DEFAULT_SOCIAL_IMAGE_HEIGHT = 630;
+
+/** The language-matched default OG card for pages that don't supply their own. */
+export function defaultSocialImageFor(lang: string | null | undefined) {
+	return lang === 'en' ? DEFAULT_SOCIAL_IMAGE_EN : DEFAULT_SOCIAL_IMAGE;
+}
+
+export function defaultSocialImageAltFor(lang: string | null | undefined) {
+	return lang === 'en' ? DEFAULT_SOCIAL_IMAGE_ALT_EN : DEFAULT_SOCIAL_IMAGE_ALT;
+}
 const DEFAULT_LOGO_IMAGE = '/brand/apple-touch-icon.png';
 const DEFAULT_LOGO_IMAGE_WIDTH = 180;
 const DEFAULT_LOGO_IMAGE_HEIGHT = 180;

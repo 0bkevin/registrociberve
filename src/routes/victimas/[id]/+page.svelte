@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { getContext } from 'svelte';
-	import { ArrowLeft, ChevronRight, Globe } from '@lucide/svelte';
+	import { getContext, untrack } from 'svelte';
+	import { ArrowLeft, Check, ChevronDown, ChevronRight, Globe, Search } from '@lucide/svelte';
 
 	import AreaTrend from '$lib/components/charts/AreaTrend.svelte';
 	import BarList from '$lib/components/charts/BarList.svelte';
@@ -13,7 +13,7 @@
 	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
 	import { safeExternalUrl } from '$lib/security/url';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
-	import { copy, criticalityLabel, formatDate, orgTypeLabel, sectorLabel, typeLabel, victimKindLabel } from '$lib/i18n';
+	import { copy, criticalityLabel, formatDate, orgTypeLabel, sectorLabel, severityLabel, typeLabel, victimKindLabel } from '$lib/i18n';
 	import {
 		buildSeoTitle,
 		compactText,
@@ -90,6 +90,102 @@
 
 	const humanize = (value: string | null | undefined) => value?.replaceAll('_', ' ') ?? t.incident.unknown;
 	const incidentHref = (incident: Incident) => `/incidentes/${encodeURIComponent(incident.id)}`;
+
+	// ── Linked-incident search / filter / sort ──────────────────────────────
+	// Mirrors the directory's controls so a heavily-linked target stays browsable.
+	type IncidentSort = 'date_desc' | 'date_asc' | 'title_asc' | 'actor_asc';
+	const INCIDENT_SORTS: IncidentSort[] = ['date_desc', 'date_asc', 'title_asc', 'actor_asc'];
+	// Only surface the controls once a record has enough linked incidents to warrant them.
+	const INCIDENT_CONTROLS_THRESHOLD = 5;
+
+	// Seed the controls from the URL so a filtered/sorted view is shareable and
+	// survives reload; changes are mirrored back with history.replaceState below,
+	// the same shallow-URL convention the incidents directory uses.
+	const initialParams = untrack(() => page.url.searchParams);
+	const initialSort = initialParams.get('sort');
+	let incidentSearch = $state(initialParams.get('search') ?? '');
+	let incidentTypeFilter = $state(initialParams.get('type') ?? 'all');
+	let incidentImpactFilter = $state(initialParams.get('impact') ?? 'all');
+	let incidentSort = $state<IncidentSort>(
+		INCIDENT_SORTS.includes(initialSort as IncidentSort) ? (initialSort as IncidentSort) : 'date_desc'
+	);
+
+	const incidentTypeOptions = $derived(
+		[...new Set(incidents.map((i) => i.incident_type).filter((v): v is string => Boolean(v)))].sort()
+	);
+	const incidentImpactOptions = $derived(
+		[...new Set(incidents.map((i) => i.impact_level).filter((v): v is string => Boolean(v)))].sort()
+	);
+
+	const filteredIncidents = $derived.by(() => {
+		const q = incidentSearch.trim().toLowerCase();
+		return incidents
+			.filter((incident) => {
+				const matchesSearch =
+					q.length === 0 ||
+					[incident.title, incident.short_description, incident.attacker_name, typeLabel(incident.incident_type, lang)]
+						.filter(Boolean)
+						.join(' ')
+						.toLowerCase()
+						.includes(q);
+				const matchesType = incidentTypeFilter === 'all' || incident.incident_type === incidentTypeFilter;
+				const matchesImpact = incidentImpactFilter === 'all' || incident.impact_level === incidentImpactFilter;
+				return matchesSearch && matchesType && matchesImpact;
+			})
+			.sort((l, r) => {
+				if (incidentSort === 'date_asc') return (l.incident_date ?? '').localeCompare(r.incident_date ?? '');
+				if (incidentSort === 'title_asc') return (l.title ?? l.id).localeCompare(r.title ?? r.id);
+				if (incidentSort === 'actor_asc') return (l.attacker_name ?? '').localeCompare(r.attacker_name ?? '');
+				return (r.incident_date ?? '').localeCompare(l.incident_date ?? '');
+			});
+	});
+
+	const hasIncidentFilters = $derived(
+		incidentSearch.trim() !== '' || incidentTypeFilter !== 'all' || incidentImpactFilter !== 'all'
+	);
+	function resetIncidentFilters() {
+		incidentSearch = '';
+		incidentTypeFilter = 'all';
+		incidentImpactFilter = 'all';
+	}
+	const showIncidentControls = $derived(incidents.length > INCIDENT_CONTROLS_THRESHOLD);
+
+	// Reflect the active filters in the URL without a navigation (no load re-run,
+	// no scroll jump), mirroring the directory's history.replaceState approach.
+	$effect(() => {
+		const params = new URLSearchParams();
+		if (incidentSearch.trim()) params.set('search', incidentSearch.trim());
+		if (incidentTypeFilter !== 'all') params.set('type', incidentTypeFilter);
+		if (incidentImpactFilter !== 'all') params.set('impact', incidentImpactFilter);
+		if (incidentSort !== 'date_desc') params.set('sort', incidentSort);
+		const query = params.toString();
+		history.replaceState(history.state, '', query ? `${page.url.pathname}?${query}` : page.url.pathname);
+	});
+
+	const incidentSortKeys: { key: IncidentSort; label: () => string }[] = [
+		{ key: 'date_desc', label: () => t.directory.sortOptions.date_desc },
+		{ key: 'date_asc', label: () => t.directory.sortOptions.date_asc },
+		{ key: 'title_asc', label: () => t.directory.sortOptions.title_asc },
+		{ key: 'actor_asc', label: () => t.incident.sortActorAsc }
+	];
+	const incidentSortLabel = $derived(incidentSortKeys.find((s) => s.key === incidentSort)?.label() ?? '');
+
+	let incidentTypeOpen = $state(false);
+	let incidentImpactOpen = $state(false);
+	let incidentSortOpen = $state(false);
+
+	function clickOutside(node: HTMLElement, onOutside: () => void) {
+		const handler = (ev: MouseEvent) => {
+			if (!node.contains(ev.target as Node)) onOutside();
+		};
+		document.addEventListener('mousedown', handler, true);
+		return {
+			destroy() {
+				document.removeEventListener('mousedown', handler, true);
+			}
+		};
+	}
+
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmtNum = (value: number) => nf.format(value);
 	const yearOf = (date: string | null | undefined) => date?.slice(0, 4) ?? null;
@@ -161,11 +257,25 @@
 	});
 	const showYearTrend = $derived(yearSeries.length >= 2);
 	const topActorRows = $derived(topActorItems.map((item) => ({ label: item.label, count: item.value })));
+	const seoIncidentCount = $derived.by(() => {
+		if (lang === 'es') {
+			return summary.incident_count === 1
+				? '1 incidente documentado'
+				: `${fmtNum(summary.incident_count)} incidentes documentados`;
+		}
+		return summary.incident_count === 1
+			? '1 documented incident'
+			: `${fmtNum(summary.incident_count)} documented incidents`;
+	});
 	const seoTitle = $derived(buildSeoTitle(compactText(victim.name, t.recent.unknownTarget, 78)));
 	const seoDescription = $derived(
 		compactText(
-			`${victim.name ?? t.recent.unknownTarget} appears in ${summary.incident_count} ${summary.incident_count === 1 ? 'documented incident' : 'documented incidents'} in RegistroCiberVE${descriptors ? ` (${descriptors})` : ''}${victim.domain ? `, domain ${victim.domain}` : ''}.`,
-			`${victim.name ?? t.recent.unknownTarget} target profile in RegistroCiberVE.`
+			lang === 'es'
+				? `${victim.name ?? t.recent.unknownTarget} aparece en RegistroCiberVE con ${seoIncidentCount}${descriptors ? ` (${descriptors})` : ''}${victim.domain ? `, dominio ${victim.domain}` : ''}.`
+				: `${victim.name ?? t.recent.unknownTarget} appears in RegistroCiberVE with ${seoIncidentCount}${descriptors ? ` (${descriptors})` : ''}${victim.domain ? `, domain ${victim.domain}` : ''}.`,
+			lang === 'es'
+				? `${victim.name ?? t.recent.unknownTarget} en RegistroCiberVE.`
+				: `${victim.name ?? t.recent.unknownTarget} in RegistroCiberVE.`
 		)
 	);
 	const canonicalPath = $derived(`/victimas/${encodeURIComponent(victim.id)}`);
@@ -280,6 +390,12 @@
 	structuredData={victimStructuredData}
 />
 
+<svelte:window
+	onkeydown={(ev) =>
+		ev.key === 'Escape' &&
+		((incidentTypeOpen = false), (incidentImpactOpen = false), (incidentSortOpen = false))}
+/>
+
 <main class="bg-background text-foreground">
 	<div class="mx-auto max-w-6xl px-6 py-10">
 		<div class="flex items-center justify-between gap-4">
@@ -318,20 +434,20 @@
 
 		<!-- Key figures: the target's recorded activity at a glance, in the registry's
 		     ledger voice (border-first, no decorative elevation). -->
-		<dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-			<div class="rounded-lg border border-border bg-card p-4">
+		<dl class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:mt-8 sm:grid-cols-4">
+			<div class="bg-card p-4 sm:p-5">
 				<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.incident.statIncidents}</dt>
 				<dd class="figure-num mt-2 text-3xl font-semibold text-foreground">{fmtNum(summary.incident_count)}</dd>
 			</div>
-			<div class="rounded-lg border border-border bg-card p-4">
+			<div class="bg-card p-4 sm:p-5">
 				<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.incident.highImpact}</dt>
 				<dd class="figure-num mt-2 text-3xl font-semibold text-foreground">{fmtNum(summary.high_impact_count)}</dd>
 			</div>
-			<div class="rounded-lg border border-border bg-card p-4">
+			<div class="bg-card p-4 sm:p-5">
 				<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.incident.firstSeen}</dt>
 				<dd class="tnum mt-2 text-base font-semibold text-foreground">{formatDate(summary.first_incident_date, lang) ?? t.recent.undated}</dd>
 			</div>
-			<div class="rounded-lg border border-border bg-card p-4">
+			<div class="bg-card p-4 sm:p-5">
 				<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.incident.latestSeen}</dt>
 				<dd class="tnum mt-2 text-base font-semibold text-foreground">{formatDate(summary.last_incident_date, lang) ?? t.recent.undated}</dd>
 			</div>
@@ -341,7 +457,9 @@
 		     left-to-right as a timeline, gap-filled) beside a ranked bar list of the
 		     actors most linked to this target. Both are pure-token marks: wine. -->
 		{#if showYearTrend || topActorRows.length > 0}
-			<div class="mt-3 grid gap-3 sm:mt-4 sm:grid-cols-2 sm:gap-4">
+			<!-- Activity picture is supplementary context: hidden on phones to cut
+			     clutter, shown from the small breakpoint up. -->
+			<div class="mt-3 hidden gap-3 sm:mt-4 sm:grid sm:grid-cols-2 sm:gap-4">
 				{#if showYearTrend}
 					<div class="rounded-lg border border-border bg-card p-4">
 						<h2 class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{shareLabels.yearly}</h2>
@@ -357,14 +475,233 @@
 			</div>
 		{/if}
 
-		<div class="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
+		<div class="mt-10 grid grid-cols-1 items-start gap-10 sm:mt-14 lg:grid-cols-[1fr_320px] lg:gap-16">
 			<div class="space-y-14">
 				<section>
-					<h2 class="mb-5 text-xl font-bold text-foreground sm:mb-7 sm:text-2xl">{t.incident.linkedIncidents}</h2>
+					<div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:mb-7">
+						<h2 class="text-xl font-bold text-foreground sm:text-2xl">{t.incident.linkedIncidents}</h2>
+						{#if showIncidentControls}
+							<div class="flex items-baseline gap-3">
+								<span class="tnum text-sm text-muted-foreground">
+									{t.directory.resultCount(filteredIncidents.length, incidents.length)}
+								</span>
+								{#if hasIncidentFilters}
+									<button
+										type="button"
+										onclick={resetIncidentFilters}
+										class="text-sm font-medium text-brand underline-offset-4 transition-colors outline-none hover:underline focus-visible:underline"
+									>
+										{t.directory.clearFilters}
+									</button>
+								{/if}
+							</div>
+						{/if}
+					</div>
 
-					{#if incidents.length > 0}
+					{#if showIncidentControls}
+						<div class="mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+							<!-- Search -->
+							<label class="relative w-full sm:min-w-[13rem] sm:flex-1">
+								<Search
+									class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+								/>
+								<input
+									bind:value={incidentSearch}
+									type="search"
+									aria-label={t.incident.filterSearchActors}
+									class="h-11 w-full rounded-lg border border-transparent bg-muted/50 pr-3.5 pl-10 text-sm text-foreground transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-ring/30"
+									placeholder={t.incident.filterSearchActors}
+								/>
+							</label>
+
+							<div class="grid grid-cols-2 gap-2 sm:contents">
+								<!-- Type facet -->
+								{#if incidentTypeOptions.length > 1}
+									<div class="relative sm:ml-auto" use:clickOutside={() => (incidentTypeOpen = false)}>
+										<button
+											type="button"
+											onclick={() => {
+												incidentTypeOpen = !incidentTypeOpen;
+												incidentImpactOpen = false;
+												incidentSortOpen = false;
+											}}
+											aria-expanded={incidentTypeOpen}
+											aria-haspopup="listbox"
+											class={[
+												'inline-flex h-9 items-center gap-1.5 rounded-lg border bg-transparent px-3 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/30 aria-expanded:bg-muted max-sm:w-full max-sm:justify-center',
+												incidentTypeFilter !== 'all'
+													? 'border-brand/30 text-foreground'
+													: 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
+											]}
+										>
+											<span class="shrink-0 text-muted-foreground">{t.directory.facets.type}:</span>
+											<span class="min-w-0 flex-1 truncate font-medium {incidentTypeFilter !== 'all' ? 'text-brand' : 'text-foreground'}">
+												{incidentTypeFilter === 'all' ? t.directory.anyOption : typeLabel(incidentTypeFilter, lang)}
+											</span>
+											<ChevronDown class="size-3.5 shrink-0 opacity-60" />
+										</button>
+
+										{#if incidentTypeOpen}
+											<div
+												role="listbox"
+												tabindex="-1"
+												class="absolute right-0 z-40 mt-2 max-h-72 w-56 max-w-[calc(100vw-2.5rem)] origin-top-right overflow-y-auto rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg max-sm:right-auto max-sm:left-0"
+											>
+												<button
+													type="button"
+													role="option"
+													aria-selected={incidentTypeFilter === 'all'}
+													onclick={() => {
+														incidentTypeFilter = 'all';
+														incidentTypeOpen = false;
+													}}
+													class={[
+														'flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors outline-none hover:bg-muted focus-visible:bg-muted',
+														incidentTypeFilter === 'all' ? 'text-foreground' : 'text-muted-foreground'
+													]}
+												>
+													<span class="flex-1">{t.directory.anyOption}</span>
+													{#if incidentTypeFilter === 'all'}<Check class="size-4 text-brand" />{/if}
+												</button>
+												{#each incidentTypeOptions as opt (opt)}
+													<button
+														type="button"
+														role="option"
+														aria-selected={incidentTypeFilter === opt}
+														onclick={() => {
+															incidentTypeFilter = opt;
+															incidentTypeOpen = false;
+														}}
+														class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
+													>
+														<span class="flex-1 truncate">{typeLabel(opt, lang)}</span>
+														{#if incidentTypeFilter === opt}<Check class="size-4 text-brand" />{/if}
+													</button>
+												{/each}
+											</div>
+										{/if}
+									</div>
+								{/if}
+
+								<!-- Impact facet -->
+								{#if incidentImpactOptions.length > 1}
+									<div class="relative" use:clickOutside={() => (incidentImpactOpen = false)}>
+										<button
+											type="button"
+											onclick={() => {
+												incidentImpactOpen = !incidentImpactOpen;
+												incidentTypeOpen = false;
+												incidentSortOpen = false;
+											}}
+											aria-expanded={incidentImpactOpen}
+											aria-haspopup="listbox"
+											class={[
+												'inline-flex h-9 items-center gap-1.5 rounded-lg border bg-transparent px-3 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/30 aria-expanded:bg-muted max-sm:w-full max-sm:justify-center',
+												incidentImpactFilter !== 'all'
+													? 'border-brand/30 text-foreground'
+													: 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
+											]}
+										>
+											<span class="shrink-0 text-muted-foreground">{t.incident.filterImpact}:</span>
+											<span class="min-w-0 flex-1 truncate font-medium {incidentImpactFilter !== 'all' ? 'text-brand' : 'text-foreground'}">
+												{incidentImpactFilter === 'all' ? t.directory.anyOption : severityLabel(incidentImpactFilter, lang)}
+											</span>
+											<ChevronDown class="size-3.5 shrink-0 opacity-60" />
+										</button>
+
+										{#if incidentImpactOpen}
+											<div
+												role="listbox"
+												tabindex="-1"
+												class="absolute right-0 z-40 mt-2 max-h-72 w-52 max-w-[calc(100vw-2.5rem)] origin-top-right overflow-y-auto rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg"
+											>
+												<button
+													type="button"
+													role="option"
+													aria-selected={incidentImpactFilter === 'all'}
+													onclick={() => {
+														incidentImpactFilter = 'all';
+														incidentImpactOpen = false;
+													}}
+													class={[
+														'flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors outline-none hover:bg-muted focus-visible:bg-muted',
+														incidentImpactFilter === 'all' ? 'text-foreground' : 'text-muted-foreground'
+													]}
+												>
+													<span class="flex-1">{t.directory.anyOption}</span>
+													{#if incidentImpactFilter === 'all'}<Check class="size-4 text-brand" />{/if}
+												</button>
+												{#each incidentImpactOptions as opt (opt)}
+													<button
+														type="button"
+														role="option"
+														aria-selected={incidentImpactFilter === opt}
+														onclick={() => {
+															incidentImpactFilter = opt;
+															incidentImpactOpen = false;
+														}}
+														class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
+													>
+														<span class="flex-1 truncate">{severityLabel(opt, lang)}</span>
+														{#if incidentImpactFilter === opt}<Check class="size-4 text-brand" />{/if}
+													</button>
+												{/each}
+											</div>
+										{/if}
+									</div>
+								{/if}
+
+								<!-- Sort -->
+								<div class="relative max-sm:col-span-2" use:clickOutside={() => (incidentSortOpen = false)}>
+									<button
+										type="button"
+										onclick={() => {
+											incidentSortOpen = !incidentSortOpen;
+											incidentTypeOpen = false;
+											incidentImpactOpen = false;
+										}}
+										aria-expanded={incidentSortOpen}
+										aria-haspopup="listbox"
+										class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-transparent px-3 text-sm text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 aria-expanded:bg-muted aria-expanded:text-foreground max-sm:w-full max-sm:justify-center"
+									>
+										<span class="text-muted-foreground">{t.directory.sort}:</span>
+										<span class="font-medium text-foreground">{incidentSortLabel}</span>
+										<ChevronDown class="size-3.5 shrink-0 opacity-60" />
+									</button>
+
+									{#if incidentSortOpen}
+										<div
+											role="listbox"
+											tabindex="-1"
+											class="absolute right-0 z-40 mt-2 w-48 origin-top-right rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg"
+										>
+											{#each incidentSortKeys as s (s.key)}
+												<button
+													type="button"
+													role="option"
+													aria-selected={incidentSort === s.key}
+													onclick={() => {
+														incidentSort = s.key;
+														incidentSortOpen = false;
+													}}
+													class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
+												>
+													<span class="flex-1">{s.label()}</span>
+													{#if incidentSort === s.key}<Check class="size-4 text-brand" />{/if}
+												</button>
+											{/each}
+										</div>
+									{/if}
+								</div>
+							</div>
+						</div>
+					{/if}
+
+					{#if incidents.length === 0}
+						<p class="text-muted-foreground">{t.incident.noIncidents}</p>
+					{:else if filteredIncidents.length > 0}
 						<div class="space-y-3 sm:space-y-4">
-							{#each incidents as incident (incident.id)}
+							{#each filteredIncidents as incident (incident.id)}
 								<a
 									href={incidentHref(incident)}
 									class="group flex items-center gap-4 rounded-xl border border-border bg-card px-4 py-3.5 outline-none transition duration-200 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:border-brand/40 hover:shadow-[0_10px_28px_-12px] hover:shadow-brand/35 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand sm:px-5 sm:py-4"
@@ -406,19 +743,24 @@
 							{/each}
 						</div>
 					{:else}
-						<p class="text-muted-foreground">{t.incident.noIncidents}</p>
+						<div class="py-20 text-center sm:py-24">
+							<p class="text-base font-semibold text-foreground">{t.incident.filterNoMatches}</p>
+							<p class="mt-2 text-sm text-muted-foreground">{t.entity.emptyBody}</p>
+							{#if hasIncidentFilters}
+								<button
+									type="button"
+									onclick={resetIncidentFilters}
+									class="mt-6 inline-flex h-10 items-center rounded-lg border border-border bg-transparent px-4 text-sm font-semibold text-foreground transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/30"
+								>
+									{t.directory.clearFilters}
+								</button>
+							{/if}
+						</div>
 					{/if}
 				</section>
 			</div>
 
 			<aside class="space-y-10 lg:sticky lg:top-24">
-				<RecordCorrectionDialog
-					recordType="objective"
-					recordId={victim.id}
-					recordTitle={victim.name}
-					class="w-full justify-center"
-				/>
-
 				<section>
 					<div class="mb-4 flex items-center gap-2 text-muted-foreground">
 						<Globe class="size-4 shrink-0" />
@@ -493,6 +835,13 @@
 						{/if}
 					</dl>
 				</section>
+
+				<RecordCorrectionDialog
+					recordType="objective"
+					recordId={victim.id}
+					recordTitle={victim.name}
+					class="w-full justify-center"
+				/>
 			</aside>
 		</div>
 	</div>

@@ -103,14 +103,14 @@
 	const seoTitle = $derived(
 		buildSeoTitle(
 			lang === 'es'
-				? 'Registro de incidentes de ciberseguridad en Venezuela'
-				: 'Cybersecurity incident registry for Venezuela'
+				? 'RegistroCiberVE | Incidentes de ciberseguridad en Venezuela'
+				: 'RegistroCiberVE | Cybersecurity incidents in Venezuela'
 		)
 	);
 	const seoDescription = $derived(
 		lang === 'es'
-			? 'RegistroCiberVE documenta incidentes de ciberseguridad que afectan a Venezuela, con objetivos, actores, fechas y fuentes de evidencia.'
-			: 'RegistroCiberVE documents cybersecurity incidents affecting Venezuela, with targets, actors, dates, and evidence sources.'
+			? 'Consulta incidentes de ciberseguridad que afectan a Venezuela, con fechas, actores, objetivos y fuentes para revisar cada caso.'
+			: 'Explore cybersecurity incidents affecting Venezuela, with dates, actors, targets, and sources for each case.'
 	);
 	const homeStructuredData = $derived([
 		createOrganizationJsonLd(page.url.origin),

@@ -334,16 +334,24 @@
 	);
 
 	const sourceCount = $derived(record.sources.filter((source) => sourceHref(source.url)).length);
-	const seoTitle = $derived(buildSeoTitle(compactText(record.incident.title, 'Incident record', 78)));
+	const incidentFallbackTitle = $derived(lang === 'es' ? 'Incidente registrado' : 'Incident record');
+	const victimFallbackName = $derived(lang === 'es' ? 'un objetivo en Venezuela' : 'a Venezuelan target');
+	const seoSourceCount = $derived.by(() => {
+		if (lang === 'es') return sourceCount === 1 ? '1 fuente' : `${fmtNum(sourceCount)} fuentes`;
+		return sourceCount === 1 ? '1 source' : `${fmtNum(sourceCount)} sources`;
+	});
+	const seoTitle = $derived(buildSeoTitle(compactText(record.incident.title, incidentFallbackTitle, 78)));
 	const seoDescription = $derived(
 		compactText(
 			record.incident.short_description,
-			`${record.incident.title ?? 'Incident record'} affecting ${record.victim.name ?? 'a Venezuelan target'}${record.attacker.name ? ` and linked to ${record.attacker.name}` : ''}. Includes timeline, impact, and ${sourceCount} evidence ${sourceCount === 1 ? 'source' : 'sources'}.`
+			lang === 'es'
+				? `${record.incident.title ?? incidentFallbackTitle} afecta a ${record.victim.name ?? victimFallbackName}${record.attacker.name ? ` y se vincula con ${record.attacker.name}` : ''}. Incluye cronología, impacto y ${seoSourceCount}.`
+				: `${record.incident.title ?? incidentFallbackTitle} affecting ${record.victim.name ?? victimFallbackName}${record.attacker.name ? ` and linked to ${record.attacker.name}` : ''}. Includes timeline, impact, and ${seoSourceCount}.`
 		)
 	);
 	const canonicalPath = $derived(`/incidentes/${encodeURIComponent(record.incident.id)}`);
 	const shareUrl = $derived(localizedUrl(canonicalPath, page.url.origin, lang));
-	const shareTitle = $derived(record.incident.title ?? 'Untitled incident');
+	const shareTitle = $derived(record.incident.title ?? (lang === 'es' ? 'Incidente sin título' : 'Untitled incident'));
 	const shareLabels = $derived({
 		target: t.incident.target,
 		actor: t.incident.threatActor,
@@ -424,12 +432,12 @@
 			createBreadcrumbJsonLd(page.url.origin, [
 				{ name: 'RegistroCiberVE', path: '/' },
 				{ name: t.directory.metaTitle, path: '/incidentes' },
-				{ name: record.incident.title ?? 'Incident record', path: canonicalPath }
+				{ name: record.incident.title ?? incidentFallbackTitle, path: canonicalPath }
 			]),
 			{
 				'@type': 'Article',
 				mainEntityOfPage: { '@id': `${localizedUrl(canonicalPath, page.url.origin, lang)}#webpage` },
-				headline: record.incident.title ?? 'Incident record',
+				headline: record.incident.title ?? incidentFallbackTitle,
 				description: seoDescription,
 				url: localizedUrl(canonicalPath, page.url.origin, lang),
 				inLanguage: schemaLanguageFor(lang),
@@ -504,8 +512,8 @@
 		     target and actor names link through to their own pages and reveal the
 		     full name in a tooltip when truncated. -->
 		<Tooltip.Provider delayDuration={150}>
-			<dl class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
-				<div class="min-w-0 rounded-xl border border-border bg-card p-5 shadow-sm">
+			<dl class="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:mt-8 sm:grid-cols-3">
+				<div class="min-w-0 bg-card p-4 sm:p-5">
 					<dt class="flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
 						<Globe class="size-3.5 shrink-0" />
 						{t.incident.target}
@@ -538,7 +546,7 @@
 					<p class="mt-0.5 truncate text-xs text-muted-foreground">{sectorLabel(record.victim.sector, lang)}</p>
 				</div>
 
-				<div class="min-w-0 rounded-xl border border-border bg-card p-5 shadow-sm">
+				<div class="min-w-0 bg-card p-4 sm:p-5">
 					<dt class="flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
 						<User class="size-3.5 shrink-0" />
 						{t.incident.threatActor}
@@ -571,7 +579,7 @@
 					<p class="mt-0.5 truncate text-xs text-muted-foreground">{actorTypeLabel(record.attacker.actor_type, lang)}</p>
 				</div>
 
-				<div class="min-w-0 rounded-xl border border-border bg-card p-5 shadow-sm">
+				<div class="min-w-0 bg-card p-4 sm:p-5">
 					<dt class="flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
 						<Activity class="size-3.5 shrink-0" />
 						{t.incident.knownImpact}
@@ -584,11 +592,11 @@
 			</dl>
 		</Tooltip.Provider>
 
-		<div class="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
-			<div class="space-y-14">
+		<div class="mt-10 grid grid-cols-1 items-start gap-10 sm:mt-14 lg:grid-cols-[1fr_320px] lg:gap-16">
+			<div class="space-y-12 sm:space-y-14">
 				{#if hasOverview}
 					<section>
-						<h2 class="mb-5 text-2xl font-bold text-foreground">{t.incident.overview}</h2>
+						<h2 class="mb-5 text-xl font-bold text-foreground sm:text-2xl">{t.incident.overview}</h2>
 
 						{#if detailedDescription}
 							<p class="max-w-prose text-lg leading-relaxed text-foreground/85">{detailedDescription}</p>
@@ -613,7 +621,7 @@
 
 				{#if hasImpact}
 					<section>
-						<h2 class="mb-5 text-2xl font-bold text-foreground">{t.incident.impactDetails}</h2>
+						<h2 class="mb-5 text-xl font-bold text-foreground sm:text-2xl">{t.incident.impactDetails}</h2>
 
 						{#if record.impact.leaked_record_count != null || record.impact.affected_people_count != null}
 							<!-- Headline figures as inline editorial facts: the number leads, the
@@ -655,7 +663,7 @@
 
 				{#if hasAnalysis}
 					<section>
-						<h2 class="mb-5 text-2xl font-bold text-foreground">{analysisLabels.classification}</h2>
+						<h2 class="mb-5 text-xl font-bold text-foreground sm:text-2xl">{analysisLabels.classification}</h2>
 
 						<!-- Classification: the taxonomy verdict (category → subtype) with its
 						     confidence, then the analyst rationale when recorded. -->
@@ -688,7 +696,7 @@
 						<!-- Severity assessment: the CISA/NIST dimensions the registry records,
 						     shown only where an analyst gave a value beyond "unknown". -->
 						{#if hasSeverityDetail}
-							<div class="{hasClassification ? 'mt-8' : ''} rounded-xl border border-border bg-card p-5 shadow-sm">
+							<div class="{hasClassification ? 'mt-8' : ''} rounded-xl border border-border bg-card p-4 sm:p-5">
 								<div class="flex flex-wrap items-baseline justify-between gap-2">
 									<h3 class="text-sm font-bold tracking-wide text-foreground uppercase">{analysisLabels.severity}</h3>
 									{#if record.severity.severity_level && record.severity.severity_level !== 'unknown'}
@@ -739,7 +747,7 @@
 				{/if}
 
 				<section>
-					<h2 class="mb-7 text-2xl font-bold text-foreground">{t.incident.timeline}</h2>
+					<h2 class="mb-7 text-xl font-bold text-foreground sm:text-2xl">{t.incident.timeline}</h2>
 
 					{#if record.timeline.events.length > 0}
 						<div class="relative space-y-6 pl-8">
@@ -754,7 +762,7 @@
 										aria-hidden="true"
 									></span>
 
-									<div class="rounded-xl border border-border bg-card p-5 shadow-sm transition hover:border-brand/40 hover:shadow-md">
+									<div class="rounded-xl border border-border bg-card p-4 transition hover:border-brand/40 sm:p-5">
 										<div class="mb-3 flex flex-wrap items-center gap-3">
 											<time class="tnum text-base font-bold text-foreground">
 												{formatDate(event.date, lang) ?? event.date ?? t.recent.undated}
@@ -777,7 +785,7 @@
 
 				<section>
 					<div class="mb-7 flex items-center justify-between gap-4">
-						<h2 class="text-2xl font-bold text-foreground">{t.incident.evidence}</h2>
+						<h2 class="text-xl font-bold text-foreground sm:text-2xl">{t.incident.evidence}</h2>
 						<span class="tnum shrink-0 text-sm font-semibold text-muted-foreground">
 							{t.recent.sourceCount(record.sources.length)}
 						</span>
@@ -791,7 +799,7 @@
 									href={href ?? '#'}
 									target={href ? '_blank' : undefined}
 									rel="noopener noreferrer"
-									class="group flex flex-col justify-between gap-4 rounded-xl border border-border bg-card p-5 shadow-sm transition outline-none hover:border-brand/40 hover:shadow-md focus-visible:ring-2 focus-visible:ring-brand sm:flex-row sm:items-center"
+									class="group flex flex-col justify-between gap-4 rounded-xl border border-border bg-card p-4 transition outline-none hover:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand sm:flex-row sm:items-center sm:p-5"
 								>
 									<div class="min-w-0 flex-1">
 										<h3 class="mb-2 flex items-center gap-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand">
@@ -833,13 +841,6 @@
 			</div>
 
 			<aside class="space-y-10 lg:sticky lg:top-24">
-				<RecordCorrectionDialog
-					recordType="incident"
-					recordId={record.incident.id}
-					recordTitle={record.incident.title}
-					class="w-full justify-center"
-				/>
-
 				<section>
 					<div class="mb-4 flex items-center gap-2 text-muted-foreground">
 						<Globe class="size-4 shrink-0" />
@@ -1070,6 +1071,13 @@
 						</div>
 					{/if}
 				</section>
+
+				<RecordCorrectionDialog
+					recordType="incident"
+					recordId={record.incident.id}
+					recordTitle={record.incident.title}
+					class="w-full justify-center"
+				/>
 			</aside>
 		</div>
 	</div>

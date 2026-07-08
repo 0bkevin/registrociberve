@@ -158,6 +158,12 @@ type Dict = {
 		variant: string;
 		employees: string;
 		noIncidents: string;
+		filterSearchTargets: string;
+		filterSearchActors: string;
+		filterImpact: string;
+		filterNoMatches: string;
+		sortTargetAsc: string;
+		sortActorAsc: string;
 		noAliases: string;
 		viewEvidence: string;
 		inspectSite: string;
@@ -453,6 +459,12 @@ const es: Dict = {
 		variant: 'Variante',
 		employees: 'Empleados',
 		noIncidents: 'No hay incidentes vinculados.',
+		filterSearchTargets: 'Buscar por título, objetivo o descripción',
+		filterSearchActors: 'Buscar por título, actor o descripción',
+		filterImpact: 'Impacto',
+		filterNoMatches: 'Ningún incidente coincide',
+		sortTargetAsc: 'Objetivo A–Z',
+		sortActorAsc: 'Actor A–Z',
 		noAliases: 'Sin alias registrados.',
 		viewEvidence: 'Ver evidencia principal',
 		inspectSite: 'Inspeccionar sitio del objetivo',
@@ -470,9 +482,9 @@ const es: Dict = {
 		statistics: 'Ver estadísticas'
 	},
 	directory: {
-		metaTitle: 'Directorio',
+		metaTitle: 'Incidentes de ciberseguridad',
 		metaDescription:
-			'Directorio estructurado de incidentes de ciberseguridad que afectan a Venezuela. Filtra por tipo, sector, organización, actor y año.',
+			'Busca por tipo, sector, organización, actor o año. Cada ficha conserva fechas y fuentes para revisar el caso.',
 		eyebrow: 'El registro completo',
 		title: 'Registro de incidentes',
 		lede: 'Cada incidente documentado, con sus objetivos, actores y fuentes. Filtra y ordena para llegar a lo que buscas.',
@@ -531,12 +543,12 @@ const es: Dict = {
 		retry: 'Reintentar'
 	},
 	entity: {
-		actorsMetaTitle: 'Actores',
+		actorsMetaTitle: 'Actores de amenaza',
 		actorsMetaDescription:
-			'Directorio de actores de amenaza vinculados a incidentes de ciberseguridad en Venezuela.',
-		victimsMetaTitle: 'Objetivos',
+			'Consulta actores vinculados a incidentes de ciberseguridad en Venezuela y los casos donde aparecen.',
+		victimsMetaTitle: 'Objetivos afectados',
 		victimsMetaDescription:
-			'Directorio de organizaciones afectadas por incidentes de ciberseguridad en Venezuela.',
+			'Consulta organizaciones y servicios afectados y los incidentes vinculados en el registro.',
 		actorsCount: (n) => `${n} ${n === 1 ? 'actor' : 'actores'}`,
 		victimsCount: (n) => `${n} ${n === 1 ? 'objetivo' : 'objetivos'}`,
 		searchActors: 'Buscar por nombre, alias, familia o vector',
@@ -562,9 +574,9 @@ const es: Dict = {
 		emptyBody: 'Prueba a ampliar la búsqueda o quitar el filtro.'
 	},
 	about: {
-		metaTitle: 'Metodología',
+		metaTitle: 'Metodología del registro',
 		metaDescription:
-			'Informe metodológico de RegistroCiberVE. Define qué se registra, qué estándares se usan y cómo se clasifican incidentes, víctimas, actores, impactos y fuentes.',
+			'Consulta los criterios usados para definir, clasificar y documentar incidentes, actores, objetivos, impactos y fuentes.',
 		heading: 'Criterios de clasificación del registro',
 		lede:
 			'Este informe explica cómo RegistroCiberVE define, clasifica y documenta incidentes de ciberseguridad que afectan a Venezuela. El criterio central es separar hechos verificables, inferencias y reclamos de terceros.',
@@ -949,6 +961,12 @@ const en: Dict = {
 		variant: 'Variant',
 		employees: 'Employees',
 		noIncidents: 'No linked incidents recorded.',
+		filterSearchTargets: 'Search by title, target, or description',
+		filterSearchActors: 'Search by title, actor, or description',
+		filterImpact: 'Impact',
+		filterNoMatches: 'No incidents match',
+		sortTargetAsc: 'Target A–Z',
+		sortActorAsc: 'Actor A–Z',
 		noAliases: 'No aliases recorded.',
 		viewEvidence: 'View primary evidence',
 		inspectSite: 'Inspect target website',
@@ -966,9 +984,9 @@ const en: Dict = {
 		statistics: 'View statistics'
 	},
 	directory: {
-		metaTitle: 'Directory',
+		metaTitle: 'Cybersecurity incidents',
 		metaDescription:
-			'A structured directory of cybersecurity incidents affecting Venezuela. Filter by type, sector, organization, actor, and year.',
+			'Search by type, sector, organization, actor, or year. Each record keeps dates and sources for review.',
 		eyebrow: 'The full record',
 		title: 'Directory',
 		lede: 'Every documented incident, with its targets, actors, and sources. Filter and sort to reach exactly what you need.',
@@ -1029,10 +1047,10 @@ const en: Dict = {
 	entity: {
 		actorsMetaTitle: 'Threat actors',
 		actorsMetaDescription:
-			'Directory of threat actors linked to cybersecurity incidents in Venezuela.',
-		victimsMetaTitle: 'Targets',
+			'Browse actors linked to cybersecurity incidents in Venezuela and the records where they appear.',
+		victimsMetaTitle: 'Affected targets',
 		victimsMetaDescription:
-			'Directory of organizations affected by cybersecurity incidents in Venezuela.',
+			'Browse affected organizations and services and their linked incident records.',
 		actorsCount: (n) => `${n} ${n === 1 ? 'actor' : 'actors'}`,
 		victimsCount: (n) => `${n} ${n === 1 ? 'target' : 'targets'}`,
 		searchActors: 'Search by name, alias, family, or vector',
@@ -1058,9 +1076,9 @@ const en: Dict = {
 		emptyBody: 'Try widening your search or clearing the filter.'
 	},
 	about: {
-		metaTitle: 'Methodology',
+		metaTitle: 'Registry methodology',
 		metaDescription:
-			'Methodology report for RegistroCiberVE. Defines what is recorded, which standards are used, and how incidents, victims, actors, impacts, and sources are classified.',
+			'Read the criteria used to define, classify, and document incidents, actors, targets, impacts, and sources.',
 		heading: 'Classification criteria for the registry',
 		lede:
 			'This report explains how RegistroCiberVE defines, classifies, and documents cybersecurity incidents affecting Venezuela. The central criterion is to keep verifiable facts, inferences, and third-party claims separate.',

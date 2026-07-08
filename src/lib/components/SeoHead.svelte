@@ -3,13 +3,13 @@
 
 	import {
 		DEFAULT_ROBOTS,
-		DEFAULT_SOCIAL_IMAGE,
-		DEFAULT_SOCIAL_IMAGE_ALT,
 		DEFAULT_SOCIAL_IMAGE_HEIGHT,
 		DEFAULT_SOCIAL_IMAGE_WIDTH,
 		SITE_NAME,
 		type JsonLd,
 		type SeoLang,
+		defaultSocialImageAltFor,
+		defaultSocialImageFor,
 		localizedUrl,
 		schemaLanguageFor,
 		toAbsoluteUrl
@@ -37,8 +37,8 @@
 		canonicalPath,
 		socialPath,
 		type = 'website',
-		image = DEFAULT_SOCIAL_IMAGE,
-		imageAlt = DEFAULT_SOCIAL_IMAGE_ALT,
+		image,
+		imageAlt,
 		imageWidth = DEFAULT_SOCIAL_IMAGE_WIDTH,
 		imageHeight = DEFAULT_SOCIAL_IMAGE_HEIGHT,
 		locale = 'es_VE',
@@ -56,7 +56,10 @@
 	const alternateEsHref = $derived(localizedUrl(canonicalBasePath, origin, 'es'));
 	const alternateEnHref = $derived(localizedUrl(canonicalBasePath, origin, 'en'));
 	const alternateDefaultHref = $derived(toAbsoluteUrl(canonicalBasePath, origin));
-	const imageHref = $derived(toAbsoluteUrl(image, origin));
+	// Fall back to the language-matched default OG card when a page supplies no image.
+	const resolvedImage = $derived(image ?? defaultSocialImageFor(contentLang));
+	const resolvedImageAlt = $derived(imageAlt ?? defaultSocialImageAltFor(contentLang));
+	const imageHref = $derived(toAbsoluteUrl(resolvedImage, origin));
 	const imageType = $derived(imageHref.split('?')[0]?.endsWith('.svg') ? 'image/svg+xml' : 'image/png');
 	const schemaLanguage = $derived(schemaLanguageFor(contentLang));
 	const structuredItems = $derived(Array.isArray(structuredData) ? structuredData : [structuredData]);
@@ -121,14 +124,14 @@
 	<meta property="og:image:type" content={imageType} />
 	<meta property="og:image:width" content={imageWidth.toString()} />
 	<meta property="og:image:height" content={imageHeight.toString()} />
-	<meta property="og:image:alt" content={imageAlt} />
+	<meta property="og:image:alt" content={resolvedImageAlt} />
 
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />
 	<meta name="twitter:url" content={socialHref} />
 	<meta name="twitter:image" content={imageHref} />
-	<meta name="twitter:image:alt" content={imageAlt} />
+	<meta name="twitter:image:alt" content={resolvedImageAlt} />
 
 	{@html jsonLdTag}
 </svelte:head>

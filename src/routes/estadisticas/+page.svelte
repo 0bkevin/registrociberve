@@ -1163,8 +1163,8 @@
 			title,
 			rangeLabel,
 			footnote: es
-				? `${title} — incidentes cibernéticos documentados en Venezuela (${rangeLabel.toLowerCase()}). RegistroCiberVE es un registro público basado en evidencia; escanea el código para explorar este gráfico con sus filtros.`
-				: `${title} — documented cyber incidents in Venezuela (${rangeLabel.toLowerCase()}). RegistroCiberVE is a public, evidence-first registry; scan the code to explore this chart with its filters.`,
+				? `${title}. Incidentes de ciberseguridad en Venezuela (${rangeLabel.toLowerCase()}). Escanea el código para abrir este gráfico con sus filtros.`
+				: `${title}. Cybersecurity incidents in Venezuela (${rangeLabel.toLowerCase()}). Scan the code to open this chart with its filters.`,
 			url,
 			tokens: {
 				background: getComputedStyle(document.documentElement).getPropertyValue('--background').trim(),
@@ -1441,11 +1441,11 @@
 	const headDescription = $derived(
 		sharedKey
 			? es
-				? `${chartTitles[sharedKey]} — ${rangeLabelOf(pageFrom, pageTo)}. Panel estadístico del registro público de incidentes cibernéticos de Venezuela.`
-				: `${chartTitles[sharedKey]} — ${rangeLabelOf(pageFrom, pageTo)}. Statistics from Venezuela's public cyber-incident registry.`
+				? `${chartTitles[sharedKey]}. ${rangeLabelOf(pageFrom, pageTo)}. Datos del registro de incidentes de ciberseguridad en Venezuela.`
+				: `${chartTitles[sharedKey]}. ${rangeLabelOf(pageFrom, pageTo)}. Data from RegistroCiberVE's cybersecurity incident registry.`
 			: es
-				? 'Panel estadístico de incidentes, evidencia e impacto del registro RegistroCiberVE.'
-				: 'Statistics dashboard for incidents, evidence, and impact in the RegistroCiberVE registry.'
+				? 'Estadísticas sobre incidentes, fuentes e impacto en RegistroCiberVE.'
+				: 'Statistics on incidents, sources, and impact in RegistroCiberVE.'
 	);
 	const statsSocialPath = $derived(
 		sharedKey ? `${page.url.pathname}${page.url.search}` : '/estadisticas'
