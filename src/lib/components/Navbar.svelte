@@ -18,7 +18,7 @@
 	import { expoOut } from 'svelte/easing';
 	import { navigating, page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
-	import { Menu, Search, X, FileStack, ChartColumn, Users, Building2, Info, ChevronRight, ArrowUpRight } from '@lucide/svelte';
+	import { Menu, Search, X, FileStack, ChartColumn, Users, Building2, Info } from '@lucide/svelte';
 
 	import Brandmark from './Brandmark.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
@@ -53,11 +53,6 @@
 	// Hero tones only apply while floating untouched over the wine; once scrolled,
 	// or on any page without a hero, the bar reads in solid neutral tones.
 	const solid = $derived(scrolled || !overHero);
-
-	function openPalette() {
-		menuOpen = false;
-		openSearch();
-	}
 
 	// The bar floats transparent, then solidifies once scrolled past the fold. It
 	// auto-hides on a downward scroll and slides back the instant the user scrolls
@@ -217,43 +212,28 @@
 		transition:fade={{ duration: 180 }}
 	></div>
 	<div
-		class="fixed top-0 right-0 z-50 flex h-screen w-80 max-w-[85vw] flex-col overflow-y-auto border-l border-border bg-background px-6 pt-5 pb-8 shadow-2xl md:hidden"
-		transition:fly={{ x: 320, duration: 280, easing: expoOut }}
+		class="fixed top-0 right-0 z-50 flex h-dvh w-80 max-w-[86vw] flex-col overflow-y-auto border-l border-border bg-background shadow-2xl md:hidden"
+		transition:fly={{ x: 320, duration: 320, easing: expoOut }}
 	>
-		<div class="mb-9 flex items-center justify-between">
-			<a href="/" class="group inline-flex items-center gap-2.5" onclick={() => (menuOpen = false)}>
-				<Brandmark class="size-5 text-brand" />
-				<span class="text-[15px] font-bold tracking-tight">
+		<div class="flex h-14 shrink-0 items-center justify-between pr-2 pl-6">
+			<a href="/" class="inline-flex items-center gap-2" onclick={() => (menuOpen = false)}>
+				<Brandmark class="size-[18px] text-brand" />
+				<span class="text-sm font-bold tracking-tight">
 					RegistroCiber<span class="text-brand">VE</span>
 				</span>
 			</a>
 			<button
 				type="button"
 				onclick={() => (menuOpen = false)}
-				class="-mr-2 inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground"
+				class="-mr-1 inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
 				aria-label="Close menu"
 			>
-				<X class="size-5" />
+				<X class="size-[18px]" />
 			</button>
 		</div>
 
-		<!-- Mobile search trigger -->
-		<button
-			type="button"
-			onclick={openPalette}
-			class="mb-8 flex w-full items-center gap-3 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-left text-muted-foreground transition-colors hover:text-foreground"
-		>
-			<Search class="size-4 shrink-0" />
-			<span class="flex-1 truncate text-sm">{t.search.trigger}</span>
-			<kbd
-				class="shrink-0 rounded border border-border px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted-foreground"
-			>
-				{shortcut}
-			</kbd>
-		</button>
-
-		<nav class="flex flex-col" aria-label={t.nav.menu}>
-			{#each links as l (l.href)}
+		<nav class="flex flex-1 flex-col gap-0.5 px-3 pt-1" aria-label={t.nav.menu}>
+			{#each links as l, i (l.href)}
 				{@const Icon = l.icon}
 				{@const active = isActive(l.href)}
 				{@const pending = isPending(l.href)}
@@ -262,14 +242,15 @@
 					aria-current={active ? 'page' : undefined}
 					aria-busy={pending ? 'true' : undefined}
 					onclick={() => (menuOpen = false)}
+					in:fly|global={{ y: 8, duration: 300, delay: 70 + i * 45, easing: expoOut }}
 					class={[
-						'flex items-center gap-4 py-3.5 text-[15px] tracking-tight transition-colors',
+						'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm tracking-tight transition-colors',
 						active || pending
-							? 'font-semibold text-brand'
-							: 'font-medium text-muted-foreground hover:text-foreground'
+							? 'bg-brand/10 font-semibold text-brand'
+							: 'font-medium text-muted-foreground hover:bg-muted hover:text-foreground'
 					]}
 				>
-					<Icon class="size-[18px] shrink-0" />
+					<Icon class="size-4 shrink-0" />
 					{l.label}
 				</a>
 			{/each}
