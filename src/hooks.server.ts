@@ -3,6 +3,31 @@ import type { Handle } from '@sveltejs/kit';
 import { isLang, isTheme, type Lang, type Theme } from '$lib/ui';
 
 const DEFAULT_THEME: Theme = 'light';
+const COUNTRY_DISPLAY_NAMES = new Intl.DisplayNames(['en'], { type: 'region' });
+const SPANISH_SPEAKING_COUNTRY_CODES = new Set([
+	'AR',
+	'BO',
+	'CL',
+	'CO',
+	'CR',
+	'CU',
+	'DO',
+	'EC',
+	'ES',
+	'GQ',
+	'GT',
+	'HN',
+	'MX',
+	'NI',
+	'PA',
+	'PE',
+	'PR',
+	'PY',
+	'SV',
+	'UY',
+	'VE'
+]);
+const UNRECOGNIZED_COUNTRY_CODES = new Set(['A1', 'A2', 'EU', 'O1', 'T1', 'UN', 'XX', 'ZZ']);
 const SECURITY_HEADERS = {
 	'cross-origin-opener-policy': 'same-origin',
 	'permissions-policy': [
@@ -25,15 +50,25 @@ const SECURITY_HEADERS = {
 	'x-frame-options': 'DENY'
 };
 
-/** Pick the landing's default language from the browser's Accept-Language header. */
-function preferredLang(header: string | null): Lang {
-	if (!header) return 'es';
-	for (const part of header.toLowerCase().split(',')) {
-		const tag = part.split(';')[0]?.trim();
-		if (tag?.startsWith('es')) return 'es';
-		if (tag?.startsWith('en')) return 'en';
+function countryCode(event: Parameters<Handle>[0]['event']) {
+	return (event.platform?.cf?.country ?? event.request.headers.get('cf-ipcountry') ?? '')
+		.trim()
+		.toUpperCase();
+}
+
+function isRecognizedCountryCode(country: string) {
+	if (!/^[A-Z]{2}$/.test(country) || UNRECOGNIZED_COUNTRY_CODES.has(country)) return false;
+
+	try {
+		return COUNTRY_DISPLAY_NAMES.of(country) !== country;
+	} catch {
+		return false;
 	}
-	return 'es';
+}
+
+function defaultLangForCountry(country: string): Lang {
+	if (!isRecognizedCountryCode(country)) return 'es';
+	return SPANISH_SPEAKING_COUNTRY_CODES.has(country) ? 'es' : 'en';
 }
 
 export const handle: Handle = async ({ event, resolve }) => {
@@ -46,7 +81,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		? queryLang
 		: isLang(cookieLang)
 			? cookieLang
-			: preferredLang(event.request.headers.get('accept-language'));
+			: defaultLangForCountry(countryCode(event));
 
 	event.locals.theme = theme;
 	event.locals.lang = lang;
@@ -57,7 +92,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	});
 
 	if (!event.url.pathname.startsWith('/imagen-compartir/')) {
-		response.headers.append('Vary', 'Accept-Language, Cookie');
+		response.headers.append('Vary', 'CF-IPCountry, Cookie');
 	}
 
 	for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
