@@ -133,6 +133,7 @@ type Dict = {
 		timeline: string;
 		evidence: string;
 		verificationNote: string;
+		missingEvidence: string;
 		targetProfile: string;
 		attackerProfile: string;
 		aliases: string;
@@ -170,6 +171,8 @@ type Dict = {
 		noDomain: string;
 		noDescription: string;
 		noShortDescription: string;
+		showMore: string;
+		showLess: string;
 		noTimeline: string;
 		noSources: string;
 		unknown: string;
@@ -434,6 +437,7 @@ const es: Dict = {
 		timeline: 'Cronología',
 		evidence: 'Evidencia y fuentes',
 		verificationNote: 'Nota de verificación',
+		missingEvidence: 'Evidencia faltante',
 		targetProfile: 'Perfil del objetivo',
 		attackerProfile: 'Perfil del atacante',
 		aliases: 'Alias conocidos',
@@ -471,6 +475,8 @@ const es: Dict = {
 		noDomain: 'Sin dominio registrado',
 		noDescription: 'No hay una descripción detallada de este incidente.',
 		noShortDescription: 'No hay una descripción breve de este incidente.',
+		showMore: 'Ver más',
+		showLess: 'Ver menos',
 		noTimeline: 'No hay eventos de cronología estructurados para este incidente.',
 		noSources: 'No hay fuentes de evidencia asociadas a este incidente.',
 		unknown: 'Desconocido'
@@ -936,6 +942,7 @@ const en: Dict = {
 		timeline: 'Timeline',
 		evidence: 'Evidence & sources',
 		verificationNote: 'Verification note',
+		missingEvidence: 'Missing evidence',
 		targetProfile: 'Target profile',
 		attackerProfile: 'Attacker profile',
 		aliases: 'Known aliases',
@@ -973,6 +980,8 @@ const en: Dict = {
 		noDomain: 'No domain recorded',
 		noDescription: 'No detailed description is available for this incident.',
 		noShortDescription: 'No short description is available for this incident.',
+		showMore: 'Show more',
+		showLess: 'Show less',
 		noTimeline: 'No structured timeline events are available for this incident.',
 		noSources: 'No evidence sources are currently attached to this incident.',
 		unknown: 'Unknown'
@@ -1873,6 +1882,83 @@ const PUBLIC_CONFIDENCE_IMPACT_LABELS: Record<Lang, Record<string, string>> = {
 	}
 };
 
+const EVENT_TYPE_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		discovery: 'Descubrimiento',
+		compromise: 'Compromiso',
+		exfiltration: 'Exfiltración',
+		publication: 'Publicación',
+		claim: 'Reivindicación',
+		disclosure: 'Divulgación',
+		remediation: 'Remediación',
+		update: 'Actualización',
+		other: 'Otro',
+		unknown: 'Desconocido'
+	},
+	en: {
+		discovery: 'Discovery',
+		compromise: 'Compromise',
+		exfiltration: 'Exfiltration',
+		publication: 'Publication',
+		claim: 'Claim',
+		disclosure: 'Disclosure',
+		remediation: 'Remediation',
+		update: 'Update',
+		other: 'Other',
+		unknown: 'Unknown'
+	}
+};
+
+const SOURCE_CATEGORY_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		official_statement: 'Comunicado oficial',
+		media_report: 'Reporte de medios',
+		threat_actor_claim: 'Reivindicación del actor',
+		security_research: 'Investigación de seguridad',
+		public_record: 'Registro público',
+		social_media: 'Redes sociales',
+		archive: 'Archivo',
+		other: 'Otro',
+		unknown: 'Desconocido'
+	},
+	en: {
+		official_statement: 'Official statement',
+		media_report: 'Media report',
+		threat_actor_claim: 'Threat actor claim',
+		security_research: 'Security research',
+		public_record: 'Public record',
+		social_media: 'Social media',
+		archive: 'Archive',
+		other: 'Other',
+		unknown: 'Unknown'
+	}
+};
+
+const EVIDENCE_PURPOSE_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		primary: 'Primaria',
+		corroborating: 'Corroborante',
+		context: 'Contexto',
+		contradiction: 'Contradicción',
+		attribution: 'Atribución',
+		impact: 'Impacto',
+		timeline: 'Cronología',
+		other: 'Otra',
+		unknown: 'Desconocida'
+	},
+	en: {
+		primary: 'Primary',
+		corroborating: 'Corroborating',
+		context: 'Context',
+		contradiction: 'Contradiction',
+		attribution: 'Attribution',
+		impact: 'Impact',
+		timeline: 'Timeline',
+		other: 'Other',
+		unknown: 'Unknown'
+	}
+};
+
 const humanize = (value: string) => value.replaceAll('_', ' ');
 
 const lookup = (
@@ -1926,6 +2012,12 @@ export const criticalServiceImpactLabel = (value: string | null | undefined, lan
 	lookup(CRITICAL_SERVICE_IMPACT_LABELS, lang, value);
 export const publicConfidenceImpactLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(PUBLIC_CONFIDENCE_IMPACT_LABELS, lang, value);
+export const eventTypeLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(EVENT_TYPE_LABELS, lang, value);
+export const sourceTypeLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(SOURCE_CATEGORY_LABELS, lang, value);
+export const evidenceRoleLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(EVIDENCE_PURPOSE_LABELS, lang, value);
 export const technicalDescriptorLabel = (value: string | null | undefined, lang: Lang) => {
 	if (!value) return '';
 	const normalized = humanize(value).trim();

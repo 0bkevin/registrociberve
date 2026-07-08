@@ -5,7 +5,10 @@
 
 	import AreaTrend from '$lib/components/charts/AreaTrend.svelte';
 	import BarList from '$lib/components/charts/BarList.svelte';
+	import ChipList from '$lib/components/ChipList.svelte';
 	import EntityMark from '$lib/components/EntityMark.svelte';
+	import ExpandableText from '$lib/components/ExpandableText.svelte';
+	import ProfileList from '$lib/components/ProfileList.svelte';
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
 	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
@@ -399,7 +402,7 @@
 />
 
 <main class="bg-background text-foreground">
-	<div class="mx-auto max-w-6xl px-6 py-10">
+	<div class="mx-auto max-w-6xl px-6 py-6 sm:py-10">
 		<div class="flex items-center justify-between gap-4">
 			<a
 				href="/atacantes"
@@ -411,22 +414,28 @@
 			<RecordShareMenu lang={lang} title={shareTitle} text={seoDescription} url={shareUrl} image={shareImage} />
 		</div>
 
-		<header class="mt-6">
+		<header class="mt-5 sm:mt-6">
 			<span
 				class="inline-flex items-center gap-1.5 rounded-md bg-primary px-2.5 py-1 text-xs font-semibold tracking-wide text-primary-foreground uppercase"
 			>
 				{t.incident.threatActor}
 			</span>
 
-			<div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-				<EntityMark name={attacker.name} src={attacker.logo_path} size="2xl" tone="brand" loading="eager" class="shrink-0" />
-				<h1 class="text-balance text-3xl leading-[1.08] font-bold tracking-tight text-foreground sm:min-w-0 sm:flex-1 sm:text-4xl md:text-5xl">
+			<div class="mt-4 flex items-center gap-3 sm:gap-5">
+				<EntityMark name={attacker.name} src={attacker.logo_path} size="xl" tone="brand" loading="eager" class="shrink-0" />
+				<h1 class="text-balance text-[1.6rem] leading-[1.15] font-bold tracking-tight text-foreground sm:min-w-0 sm:flex-1 sm:text-4xl sm:leading-[1.08] md:text-5xl">
 					{attacker.name ?? t.recent.unknownActor}
 				</h1>
 			</div>
 
 			{#if lede}
-				<p class="mt-5 max-w-prose text-lg leading-relaxed text-muted-foreground">{lede}</p>
+				<ExpandableText
+					text={lede}
+					lines={6}
+					moreLabel={t.incident.showMore}
+					lessLabel={t.incident.showLess}
+					class="mt-4 max-w-prose text-base leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg"
+				/>
 			{/if}
 		</header>
 
@@ -765,55 +774,57 @@
 						<h3 class="text-xs font-bold tracking-widest uppercase">{t.incident.actorProfile}</h3>
 					</div>
 
-					<dl class="space-y-4 text-sm">
-						<div class="flex flex-col gap-1 border-b border-border pb-3">
-							<dt class="font-medium text-muted-foreground">{t.incident.actorType}</dt>
-							<dd class="text-base font-bold text-foreground">{actorTypeLabel(attacker.actor_type, lang)}</dd>
-						</div>
-						{#if attacker.actor_form}
-							<div class="flex flex-col gap-1 border-b border-border pb-3">
-								<dt class="font-medium text-muted-foreground">{shareLabels.actorForm}</dt>
-								<dd class="text-base font-bold text-foreground">{actorFormLabel(attacker.actor_form, lang)}</dd>
-							</div>
-						{/if}
-						{#if attacker.motivation}
-							<div class="flex flex-col gap-1 border-b border-border pb-3">
-								<dt class="font-medium text-muted-foreground">{shareLabels.motivation}</dt>
-								<dd class="text-base font-bold text-foreground">{motivationLabel(attacker.motivation, lang)}</dd>
-							</div>
-						{/if}
-					</dl>
+					<ProfileList
+						max={4}
+						moreLabel={t.incident.showMore}
+						lessLabel={t.incident.showLess}
+						rows={[
+							{ label: t.incident.actorType, value: actorTypeLabel(attacker.actor_type, lang) },
+							...(attacker.actor_form
+								? [{ label: shareLabels.actorForm, value: actorFormLabel(attacker.actor_form, lang) }]
+								: []),
+							...(attacker.motivation
+								? [{ label: shareLabels.motivation, value: motivationLabel(attacker.motivation, lang) }]
+								: [])
+						]}
+					/>
 
 					<!-- Known TTPs as chip groups: every recorded malware family/type,
 					     attack vector, and variant — not just the first of each array. -->
 					{#if malwareChips.length > 0}
 						<div class="mt-6">
 							<span class="mb-3 block text-xs font-bold tracking-widest text-muted-foreground uppercase">{profileLabels.malware}</span>
-							<div class="flex flex-wrap gap-2">
-								{#each malwareChips as item (item)}
-									<span class="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80">{descriptorLabel(item, lang)}</span>
-								{/each}
-							</div>
+							<ChipList
+								items={malwareChips.map((item) => descriptorLabel(item, lang))}
+								max={5}
+								chipClass="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80"
+								moreLabel={t.incident.showMore}
+								lessLabel={t.incident.showLess}
+							/>
 						</div>
 					{/if}
 					{#if vectorChips.length > 0}
 						<div class="mt-6">
 							<span class="mb-3 block text-xs font-bold tracking-widest text-muted-foreground uppercase">{profileLabels.vectors}</span>
-							<div class="flex flex-wrap gap-2">
-								{#each vectorChips as item (item)}
-									<span class="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80">{descriptorLabel(item, lang)}</span>
-								{/each}
-							</div>
+							<ChipList
+								items={vectorChips.map((item) => descriptorLabel(item, lang))}
+								max={5}
+								chipClass="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80"
+								moreLabel={t.incident.showMore}
+								lessLabel={t.incident.showLess}
+							/>
 						</div>
 					{/if}
 					{#if variantChips.length > 0}
 						<div class="mt-6">
 							<span class="mb-3 block text-xs font-bold tracking-widest text-muted-foreground uppercase">{profileLabels.variants}</span>
-							<div class="flex flex-wrap gap-2">
-								{#each variantChips as item (item)}
-									<span class="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80">{descriptorLabel(item, lang)}</span>
-								{/each}
-							</div>
+							<ChipList
+								items={variantChips.map((item) => descriptorLabel(item, lang))}
+								max={5}
+								chipClass="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80"
+								moreLabel={t.incident.showMore}
+								lessLabel={t.incident.showLess}
+							/>
 						</div>
 					{/if}
 				</section>
@@ -821,11 +832,13 @@
 				<section>
 					<h3 class="mb-3 text-xs font-bold tracking-widest text-muted-foreground uppercase">{t.incident.aliases}</h3>
 					{#if attacker.aliases.length > 0}
-						<div class="flex flex-wrap gap-2">
-							{#each attacker.aliases as alias (alias)}
-								<span class="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80">{alias}</span>
-							{/each}
-						</div>
+						<ChipList
+							items={attacker.aliases}
+							max={5}
+							chipClass="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80"
+							moreLabel={t.incident.showMore}
+							lessLabel={t.incident.showLess}
+						/>
 					{:else}
 						<p class="text-sm text-muted-foreground">{t.incident.noAliases}</p>
 					{/if}

@@ -6,6 +6,7 @@
 	import AreaTrend from '$lib/components/charts/AreaTrend.svelte';
 	import BarList from '$lib/components/charts/BarList.svelte';
 	import EntityMark from '$lib/components/EntityMark.svelte';
+	import ProfileList from '$lib/components/ProfileList.svelte';
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
 	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
@@ -397,7 +398,7 @@
 />
 
 <main class="bg-background text-foreground">
-	<div class="mx-auto max-w-6xl px-6 py-10">
+	<div class="mx-auto max-w-6xl px-6 py-6 sm:py-10">
 		<div class="flex items-center justify-between gap-4">
 			<a
 				href="/victimas"
@@ -409,22 +410,22 @@
 			<RecordShareMenu lang={lang} title={shareTitle} text={seoDescription} url={shareUrl} image={shareImage} />
 		</div>
 
-		<header class="mt-6">
+		<header class="mt-5 sm:mt-6">
 			<span
 				class="inline-flex items-center gap-1.5 rounded-md bg-primary px-2.5 py-1 text-xs font-semibold tracking-wide text-primary-foreground uppercase"
 			>
 				{t.incident.target}
 			</span>
 
-			<div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-				<EntityMark name={victim.name} src={victim.logo_path} size="2xl" loading="eager" class="shrink-0" />
-				<h1 class="text-balance text-3xl leading-[1.08] font-bold tracking-tight text-foreground sm:min-w-0 sm:flex-1 sm:text-4xl md:text-5xl">
+			<div class="mt-4 flex items-center gap-3 sm:gap-5">
+				<EntityMark name={victim.name} src={victim.logo_path} size="xl" loading="eager" class="shrink-0" />
+				<h1 class="text-balance text-[1.6rem] leading-[1.15] font-bold tracking-tight text-foreground sm:min-w-0 sm:flex-1 sm:text-4xl sm:leading-[1.08] md:text-5xl">
 					{victim.name ?? t.recent.unknownTarget}
 				</h1>
 			</div>
 
 			{#if descriptors || victim.domain}
-				<p class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-lg text-muted-foreground">
+				<p class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-muted-foreground sm:mt-5 sm:text-lg">
 					{#if descriptors}<span>{descriptors}</span>{/if}
 					{#if descriptors && victim.domain}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
 					{#if victim.domain}<span class="font-mono text-base">{victim.domain}</span>{/if}
@@ -796,44 +797,23 @@
 						</div>
 					{/if}
 
-					<dl class="space-y-4 text-sm">
-						<div class="flex flex-col gap-1 border-b border-border pb-3">
-							<dt class="font-medium text-muted-foreground">{t.incident.domain}</dt>
-							<dd class="font-mono text-base font-bold text-foreground">{victim.domain ?? t.incident.noDomain}</dd>
-						</div>
-						<div class="flex flex-col gap-1 border-b border-border pb-3">
-							<dt class="font-medium text-muted-foreground">{t.incident.sector}</dt>
-							<dd class="text-base font-bold text-foreground">{sectorLabel(victim.sector, lang)}</dd>
-						</div>
-						{#if victim.industry}
-							<div class="flex flex-col gap-1 border-b border-border pb-3">
-								<dt class="font-medium text-muted-foreground">{t.incident.industry}</dt>
-								<dd class="text-base font-bold text-foreground capitalize">{humanize(victim.industry)}</dd>
-							</div>
-						{/if}
-						<div class="flex flex-col gap-1 border-b border-border pb-3">
-							<dt class="font-medium text-muted-foreground">{t.incident.orgType}</dt>
-							<dd class="text-base font-bold text-foreground">{orgTypeLabel(victim.organization_type, lang)}</dd>
-						</div>
-						<div class="flex flex-col gap-1 border-b border-border pb-3">
-							<dt class="font-medium text-muted-foreground">{shareLabels.targetKind}</dt>
-							<dd class="text-base font-bold text-foreground">{victimKindLabel(victim.victim_kind, lang)}</dd>
-						</div>
-						<div class="flex flex-col gap-1 border-b border-border pb-3">
-							<dt class="font-medium text-muted-foreground">{shareLabels.criticality}</dt>
-							<dd class="text-base font-bold text-foreground">{criticalityLabel(victim.criticality, lang)}</dd>
-						</div>
-						<div class="flex flex-col gap-1 border-b border-border pb-3">
-							<dt class="font-medium text-muted-foreground">{shareLabels.publicService}</dt>
-							<dd class="text-base font-bold text-foreground">{victim.public_service ? (lang === 'es' ? 'Si' : 'Yes') : 'No'}</dd>
-						</div>
-						{#if employeeRange}
-							<div class="flex flex-col gap-1 border-b border-border pb-3">
-								<dt class="font-medium text-muted-foreground">{t.incident.employees}</dt>
-								<dd class="tnum text-base font-bold text-foreground">{employeeRange}</dd>
-							</div>
-						{/if}
-					</dl>
+					<ProfileList
+						max={4}
+						moreLabel={t.incident.showMore}
+						lessLabel={t.incident.showLess}
+						rows={[
+							{ label: t.incident.domain, value: victim.domain ?? t.incident.noDomain, mono: true },
+							{ label: t.incident.sector, value: sectorLabel(victim.sector, lang) },
+							...(victim.industry
+								? [{ label: t.incident.industry, value: humanize(victim.industry), capitalize: true }]
+								: []),
+							{ label: t.incident.orgType, value: orgTypeLabel(victim.organization_type, lang) },
+							{ label: shareLabels.targetKind, value: victimKindLabel(victim.victim_kind, lang) },
+							{ label: shareLabels.criticality, value: criticalityLabel(victim.criticality, lang) },
+							{ label: shareLabels.publicService, value: victim.public_service ? (lang === 'es' ? 'Si' : 'Yes') : 'No' },
+							...(employeeRange ? [{ label: t.incident.employees, value: employeeRange, num: true }] : [])
+						]}
+					/>
 				</section>
 
 				<RecordCorrectionDialog
