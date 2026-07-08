@@ -29,7 +29,7 @@
 
 	type AttackersPageData = {
 		attackers: Attacker[];
-		summary: { total: number; actor_types: number; linked_incidents: number; with_aliases: number };
+		summary: { total: number; actor_types: number; linked_incidents: number };
 	};
 
 	let { data }: { data: AttackersPageData } = $props();
@@ -75,8 +75,7 @@
 	const summaryMetrics = $derived([
 		{ label: e.statsRecords, value: data.summary.total },
 		{ label: e.statsActorTypes, value: data.summary.actor_types },
-		{ label: e.statsIncidentRelationships, value: data.summary.linked_incidents },
-		{ label: e.statsWithAliases, value: data.summary.with_aliases }
+		{ label: e.statsIncidentRelationships, value: data.summary.linked_incidents }
 	]);
 
 	const typeOptions = $derived(
@@ -233,16 +232,14 @@
 				</span>
 			</div>
 
-			<dl
-				class="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4"
-			>
-				{#each summaryMetrics as metric (metric.label)}
-					<div class="bg-background px-3.5 py-2.5 sm:px-4 sm:py-3">
-						<dt class="text-xs font-medium text-muted-foreground">{metric.label}</dt>
-						<dd class="tnum mt-0.5 text-lg font-bold text-foreground sm:mt-1">{fmt(metric.value)}</dd>
-					</div>
-				{/each}
-			</dl>
+		<dl class="mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2.5">
+			{#each summaryMetrics as metric (metric.label)}
+				<div class="flex items-baseline gap-1.5">
+					<dt class="order-2 text-sm text-muted-foreground">{metric.label}</dt>
+					<dd class="tnum order-1 text-lg font-semibold text-foreground">{fmt(metric.value)}</dd>
+				</div>
+			{/each}
+		</dl>
 
 			<div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
 				<!-- Search -->
@@ -426,12 +423,12 @@
 					<li>
 						<a
 							href={attackerHref(a)}
-							class="group flex gap-4 rounded-xl border border-border p-5 outline-none transition-colors hover:border-brand/30 hover:bg-muted/30 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand"
+							class="group relative flex items-center gap-4 rounded-xl border border-border bg-card px-5 py-4 outline-none transition duration-200 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:border-brand/40 hover:shadow-[0_10px_28px_-12px] hover:shadow-brand/35 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand"
 						>
-							<EntityMark name={a.name} src={a.logo_path} size="md" tone="brand" />
+							<EntityMark name={a.name} src={a.logo_path} size="lg" tone="brand" />
 							<div class="min-w-0 flex-1">
 								<!-- kicker: actor type + last seen -->
-								<div class="flex items-center justify-between gap-3">
+								<div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
 									<span class="truncate text-[11px] font-bold tracking-wider text-brand uppercase">
 										{a.actor_type ? actorTypeLabel(a.actor_type, lang) : e.untyped}
 									</span>
@@ -447,15 +444,30 @@
 									{a.name ?? t.recent.unknownActor}
 								</h2>
 
-								<!-- aliases · technique · incident count -->
-								<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
-									{#each aliasLine(a, lang) as part, i (i)}
-										{#if i > 0}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
-										<span class="truncate">{part}</span>
-									{/each}
-									{#if aliasLine(a, lang).length}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
-									<span class="tnum shrink-0">{e.incidents(a.incident_count)}</span>
+								{#if aliasLine(a, lang).length}
+									<!-- aliases · technique -->
+									<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
+										{#each aliasLine(a, lang) as part, i (i)}
+											{#if i > 0}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
+											<span class="truncate">{part}</span>
+										{/each}
+									</div>
+								{/if}
+							</div>
+
+							<!-- incident anchor + open affordance -->
+							<div class="flex shrink-0 items-center gap-3.5 self-stretch pl-1">
+								<div class="flex flex-col items-end justify-center">
+									<span class="tnum text-lg leading-none font-semibold text-foreground">
+										{a.incident_count}
+									</span>
+									<span class="mt-1 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
+										{t.stats.incidents}
+									</span>
 								</div>
+								<ChevronRight
+									class="hidden size-4 shrink-0 text-muted-foreground/35 transition-all duration-200 ease-out group-hover:translate-x-0.5 group-hover:text-brand sm:block"
+								/>
 							</div>
 						</a>
 					</li>

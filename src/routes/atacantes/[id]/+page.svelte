@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { getContext } from 'svelte';
-	import { ArrowLeft, User } from '@lucide/svelte';
+	import { ArrowLeft, ChevronRight, User } from '@lucide/svelte';
 
 	import AreaTrend from '$lib/components/charts/AreaTrend.svelte';
 	import BarList from '$lib/components/charts/BarList.svelte';
@@ -360,36 +360,48 @@
 		<div class="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_320px] lg:gap-16">
 			<div class="space-y-14">
 				<section>
-					<h2 class="mb-7 text-2xl font-bold text-foreground">{t.incident.linkedIncidents}</h2>
+					<h2 class="mb-5 text-xl font-bold text-foreground sm:mb-7 sm:text-2xl">{t.incident.linkedIncidents}</h2>
 
 					{#if incidents.length > 0}
-						<div class="space-y-4">
+						<div class="space-y-3 sm:space-y-4">
 							{#each incidents as incident (incident.id)}
 								<a
 									href={incidentHref(incident)}
-									class="group block rounded-xl border border-border bg-card p-5 transition-colors outline-none hover:border-brand/40 hover:bg-muted/30 focus-visible:ring-2 focus-visible:ring-brand"
+									class="group flex items-center gap-4 rounded-xl border border-border bg-card px-4 py-3.5 outline-none transition duration-200 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:border-brand/40 hover:shadow-[0_10px_28px_-12px] hover:shadow-brand/35 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand sm:px-5 sm:py-4"
 								>
-									<div class="flex flex-wrap items-start justify-between gap-3">
-										<h3 class="text-lg leading-snug font-bold text-foreground transition-colors group-hover:text-brand">
+									<div class="min-w-0 flex-1">
+										<!-- kicker: type + date -->
+										<div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+											<span class="truncate text-[11px] font-bold tracking-wider text-brand uppercase">
+												{typeLabel(incident.incident_type, lang)}
+											</span>
+											<time class="tnum shrink-0 text-xs text-muted-foreground">
+												{formatDate(incident.incident_date, lang) ?? t.recent.undated}
+											</time>
+										</div>
+
+										<!-- title: the hero of the card -->
+										<h3
+											class="mt-1.5 line-clamp-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand sm:text-lg"
+										>
 											{incident.title ?? incident.id}
 										</h3>
-										<span class="tnum shrink-0 rounded-md border border-border bg-muted px-2.5 py-1 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
-											{formatDate(incident.incident_date, lang) ?? t.recent.undated}
-										</span>
+
+										{#if incident.short_description}
+											<p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground max-sm:hidden">
+												{incident.short_description}
+											</p>
+										{/if}
+
+										<!-- cross-reference: victim -->
+										<div class="mt-2 min-w-0 text-sm">
+											<span class="block truncate font-medium text-foreground">{incident.victim_name ?? t.recent.unknownTarget}</span>
+										</div>
 									</div>
 
-									{#if incident.short_description}
-										<p class="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{incident.short_description}</p>
-									{/if}
-
-									<div class="mt-4 flex flex-wrap gap-2 border-t border-border pt-3">
-										<span class="rounded-md bg-muted px-2.5 py-1 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
-											{typeLabel(incident.incident_type, lang)}
-										</span>
-										<span class="rounded-md border border-border px-2.5 py-1 text-[10px] font-bold tracking-wider text-foreground uppercase">
-											{incident.victim_name ?? t.recent.unknownTarget}
-										</span>
-									</div>
+									<ChevronRight
+										class="hidden size-4 shrink-0 self-center text-muted-foreground/35 transition-all duration-200 ease-out group-hover:translate-x-0.5 group-hover:text-brand sm:block"
+									/>
 								</a>
 							{/each}
 						</div>

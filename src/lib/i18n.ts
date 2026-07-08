@@ -237,7 +237,6 @@ type Dict = {
 		statsActorTypes: string;
 		statsSectors: string;
 		statsIncidentRelationships: string;
-		statsWithAliases: string;
 		chartActorTypes: string;
 		chartTopActors: string;
 		chartSectors: string;
@@ -551,7 +550,6 @@ const es: Dict = {
 		statsActorTypes: 'Tipos de actor',
 		statsSectors: 'Sectores',
 		statsIncidentRelationships: 'Relaciones con incidentes',
-		statsWithAliases: 'Con alias',
 		chartActorTypes: 'Distribución por tipo',
 		chartTopActors: 'Actores con más incidentes',
 		chartSectors: 'Distribución por sector',
@@ -1048,7 +1046,6 @@ const en: Dict = {
 		statsActorTypes: 'Actor types',
 		statsSectors: 'Sectors',
 		statsIncidentRelationships: 'Incident relationships',
-		statsWithAliases: 'With aliases',
 		chartActorTypes: 'Actor type distribution',
 		chartTopActors: 'Most active actors',
 		chartSectors: 'Sector distribution',

@@ -231,13 +231,11 @@
 				</span>
 			</div>
 
-			<dl
-				class="mt-5 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border"
-			>
+			<dl class="mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2.5">
 				{#each summaryMetrics as metric (metric.label)}
-					<div class="bg-background px-3.5 py-2.5 sm:px-4 sm:py-3">
-						<dt class="text-xs font-medium text-muted-foreground">{metric.label}</dt>
-						<dd class="tnum mt-0.5 text-lg font-bold text-foreground sm:mt-1">{fmt(metric.value)}</dd>
+					<div class="flex items-baseline gap-1.5">
+						<dt class="order-2 text-sm text-muted-foreground">{metric.label}</dt>
+						<dd class="tnum order-1 text-lg font-semibold text-foreground">{fmt(metric.value)}</dd>
 					</div>
 				{/each}
 			</dl>
@@ -424,12 +422,12 @@
 					<li>
 						<a
 							href={victimHref(v)}
-							class="group flex gap-4 rounded-xl border border-border p-5 outline-none transition-colors hover:border-brand/30 hover:bg-muted/30 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand"
+							class="group relative flex items-center gap-4 rounded-xl border border-border bg-card px-5 py-4 outline-none transition duration-200 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:border-brand/40 hover:shadow-[0_10px_28px_-12px] hover:shadow-brand/35 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand"
 						>
-							<EntityMark name={v.name} src={v.logo_path} size="md" />
+							<EntityMark name={v.name} src={v.logo_path} size="lg" />
 							<div class="min-w-0 flex-1">
 								<!-- kicker: sector + last seen -->
-								<div class="flex items-center justify-between gap-3">
+								<div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
 									<span class="truncate text-[11px] font-bold tracking-wider text-brand uppercase">
 										{v.sector ? sectorLabel(v.sector, lang) : e.noSector}
 									</span>
@@ -445,15 +443,30 @@
 									{v.name ?? t.recent.unknownTarget}
 								</h2>
 
-								<!-- domain · org type · incident count -->
-								<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
-									{#each metaLine(v) as part, i (i)}
-										{#if i > 0}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
-										<span class="truncate">{part}</span>
-									{/each}
-									{#if metaLine(v).length}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
-									<span class="tnum shrink-0">{e.incidents(v.incident_count)}</span>
+								{#if metaLine(v).length}
+									<!-- domain · org type -->
+									<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-muted-foreground">
+										{#each metaLine(v) as part, i (i)}
+											{#if i > 0}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
+											<span class="truncate">{part}</span>
+										{/each}
+									</div>
+								{/if}
+							</div>
+
+							<!-- incident anchor + open affordance -->
+							<div class="flex shrink-0 items-center gap-3.5 self-stretch pl-1">
+								<div class="flex flex-col items-end justify-center">
+									<span class="tnum text-lg leading-none font-semibold text-foreground">
+										{v.incident_count}
+									</span>
+									<span class="mt-1 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
+										{t.stats.incidents}
+									</span>
 								</div>
+								<ChevronRight
+									class="hidden size-4 shrink-0 text-muted-foreground/35 transition-all duration-200 ease-out group-hover:translate-x-0.5 group-hover:text-brand sm:block"
+								/>
 							</div>
 						</a>
 					</li>

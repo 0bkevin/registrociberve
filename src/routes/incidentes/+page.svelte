@@ -726,38 +726,51 @@
 					<li>
 						<a
 							href={incidentHref(incident)}
-							class="group block rounded-xl border border-border p-5 outline-none transition-colors hover:border-brand/30 hover:bg-muted/30 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand"
+							class="group relative flex items-center gap-4 rounded-xl border border-border bg-card px-5 py-4 outline-none transition duration-200 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:border-brand/40 hover:shadow-[0_10px_28px_-12px] hover:shadow-brand/35 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand"
 						>
-							<!-- kicker: type label + date -->
-							<div class="flex items-center justify-between gap-3">
-								<span class="text-[11px] font-bold tracking-wider text-brand uppercase">
-									{typeLabel(incident.incident_type, lang)}
-								</span>
-								<time class="tnum shrink-0 text-xs text-muted-foreground">
-									{formatDate(rawDate(incident), lang) ?? t.recent.undated}
-								</time>
+							<div class="min-w-0 flex-1">
+								<!-- kicker: type label + date -->
+								<div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+									<span class="truncate text-[11px] font-bold tracking-wider text-brand uppercase">
+										{typeLabel(incident.incident_type, lang)}
+									</span>
+									<time class="tnum shrink-0 text-xs text-muted-foreground">
+										{formatDate(rawDate(incident), lang) ?? t.recent.undated}
+									</time>
+								</div>
+
+								<!-- title: the hero of the card -->
+								<h2
+									class="mt-1.5 line-clamp-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand sm:text-lg"
+								>
+									{incident.title ?? '—'}
+								</h2>
+
+								<!-- victim · actor -->
+								<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
+									<span class="truncate font-medium text-foreground">
+										{incident.victim_name ?? t.recent.unknownTarget}
+									</span>
+									<span class="text-muted-foreground/40" aria-hidden="true">·</span>
+									<span class="truncate font-medium text-brand">
+										{incident.attacker_name ?? t.recent.unknownActor}
+									</span>
+								</div>
 							</div>
 
-							<!-- title: the hero of the card -->
-							<h2
-								class="mt-1.5 line-clamp-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand sm:text-lg"
-							>
-								{incident.title ?? '—'}
-							</h2>
-
-							<!-- victim · actor · sources -->
-							<div class="mt-2 flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
-								<span class="truncate font-medium text-foreground">
-									{incident.victim_name ?? t.recent.unknownTarget}
-								</span>
-								<span class="text-muted-foreground/40" aria-hidden="true">·</span>
-								<span class="truncate font-medium text-brand">
-									{incident.attacker_name ?? t.recent.unknownActor}
-								</span>
-								<span class="text-muted-foreground/40" aria-hidden="true">·</span>
-								<span class="tnum shrink-0 text-muted-foreground">
-									{t.recent.sourceCount(incident.evidence_count)}
-								</span>
+							<!-- evidence anchor + open affordance -->
+							<div class="flex shrink-0 items-center gap-3.5 self-stretch pl-1">
+								<div class="flex flex-col items-end justify-center">
+									<span class="tnum text-lg leading-none font-semibold text-foreground">
+										{incident.evidence_count}
+									</span>
+									<span class="mt-1 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
+										{t.recent.sources}
+									</span>
+								</div>
+								<ChevronRight
+									class="hidden size-4 shrink-0 text-muted-foreground/35 transition-all duration-200 ease-out group-hover:translate-x-0.5 group-hover:text-brand sm:block"
+								/>
 							</div>
 						</a>
 					</li>
@@ -767,13 +780,19 @@
 			<!-- Skeleton cards: structure first, never a spinner in the content well. -->
 			<ul class="space-y-3">
 				{#each Array(8) as _, i (i)}
-					<li class="animate-pulse rounded-xl border border-border p-5">
-						<div class="flex items-center justify-between">
-							<div class="h-2.5 w-20 rounded bg-muted"></div>
-							<div class="h-2.5 w-14 rounded bg-muted"></div>
+					<li class="flex animate-pulse items-center gap-4 rounded-xl border border-border bg-card px-5 py-4">
+						<div class="min-w-0 flex-1">
+							<div class="flex items-center justify-between gap-3">
+								<div class="h-2.5 w-24 rounded bg-muted"></div>
+								<div class="h-2.5 w-16 rounded bg-muted"></div>
+							</div>
+							<div class="mt-2.5 h-5 w-2/3 rounded bg-muted"></div>
+							<div class="mt-2.5 h-3 w-2/5 rounded bg-muted"></div>
 						</div>
-						<div class="mt-2 h-5 w-2/3 rounded bg-muted"></div>
-						<div class="mt-2.5 h-3 w-2/5 rounded bg-muted"></div>
+						<div class="flex shrink-0 flex-col items-end gap-1.5">
+							<div class="h-5 w-6 rounded bg-muted"></div>
+							<div class="h-2 w-12 rounded bg-muted"></div>
+						</div>
 					</li>
 				{/each}
 			</ul>

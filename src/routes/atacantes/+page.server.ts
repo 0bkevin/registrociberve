@@ -84,21 +84,11 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 			total: number;
 			actor_types: number;
 			linked_incidents: number;
-			with_aliases: number;
 		}>(sql`
 			SELECT
 				count(*)::int AS total,
 				count(DISTINCT actor_type)::int AS actor_types,
-				(SELECT count(*)::int FROM incident_attackers WHERE attacker_id IS NOT NULL) AS linked_incidents,
-				count(*) FILTER (
-					WHERE jsonb_array_length(
-						CASE
-							WHEN jsonb_typeof(aliases) = 'array' THEN aliases
-							WHEN jsonb_typeof(aliases) = 'string' THEN (aliases #>> '{}')::jsonb
-							ELSE '[]'::jsonb
-						END
-					) > 0
-				)::int AS with_aliases
+				(SELECT count(*)::int FROM incident_attackers WHERE attacker_id IS NOT NULL) AS linked_incidents
 			FROM attackers
 		`);
 
