@@ -104,7 +104,7 @@
 			: 'border-b border-transparent'
 	]}
 >
-	<div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
+	<div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-6 md:h-16">
 		<a
 			href="/"
 			class={[

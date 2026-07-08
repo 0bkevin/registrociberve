@@ -183,12 +183,12 @@
 
 	<!-- The poster: an asymmetric grid. Statement copy left, the latest incidents
 	     beside it. The registry's totals run along a hairline ribbon at the foot. -->
-	<div class="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 pt-24 pb-8 sm:pb-10">
-		<div class="grid flex-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+	<div class="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 pt-20 pb-8 sm:pt-24 sm:pb-10">
+		<div class="grid min-w-0 flex-1 items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
 			<!-- LEFT: the statement — a tighter headline over two calls to action. -->
-			<div>
+			<div class="min-w-0">
 				<h1
-					class="max-w-[18ch] text-[clamp(2.7rem,6vw,5rem)] leading-[1.02] font-bold tracking-[-0.035em] text-balance text-hero-foreground"
+					class="max-w-[18ch] text-[clamp(2.35rem,6.5vw,5rem)] leading-[1.03] font-bold tracking-[-0.035em] text-balance text-hero-foreground"
 				>
 					{t.hero.headline}
 				</h1>
@@ -214,14 +214,14 @@
 			     statement by a single hairline rule rather than a boxed card. Larger
 			     editorial titles, a date·type overline, and an arrow that resolves on
 			     hover give it presence without a container. -->
-			<div class="border-t border-hero-line pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+			<div class="min-w-0 border-t border-hero-line pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
 				<div class="flex items-center justify-between gap-3">
-					<p class="text-[11px] font-semibold tracking-[0.18em] text-hero-muted uppercase">
+					<p class="min-w-0 truncate text-[11px] font-semibold tracking-[0.18em] text-hero-muted uppercase">
 						{lang === 'es' ? 'Últimos incidentes' : 'Latest incidents'}
 					</p>
 					<a
 						href="/incidentes"
-						class="group inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-hero-muted transition-colors outline-none hover:text-hero-foreground focus-visible:underline"
+						class="group hidden shrink-0 items-center gap-1 text-[12px] font-semibold text-hero-muted transition-colors outline-none hover:text-hero-foreground focus-visible:underline sm:inline-flex"
 					>
 						{t.recent.viewAll}
 						<ArrowRight class="size-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -234,7 +234,7 @@
 							<li class={i > 0 ? 'border-t border-hero-line' : ''}>
 								<a
 									href={`/incidentes/${it.id}`}
-									class="group flex items-start gap-4 rounded-lg py-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-hero-foreground focus-visible:ring-inset"
+									class="group flex items-start gap-4 rounded-lg py-4 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-hero-foreground focus-visible:ring-inset sm:py-5"
 								>
 									<div class="min-w-0 flex-1">
 										<div class="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.1em] uppercase">

@@ -70,46 +70,12 @@
 		if (v.organization_type) parts.push(orgTypeLabel(v.organization_type, lang));
 		return parts;
 	};
-	const barWidth = (count: number, peak: number) => `${peak > 0 ? (count / peak) * 100 : 0}%`;
 
 	const summaryMetrics = $derived([
 		{ label: e.statsRecords, value: data.summary.total },
 		{ label: e.statsSectors, value: data.summary.sectors },
 		{ label: e.statsIncidentRelationships, value: data.summary.linked_incidents }
 	]);
-
-	const sectorRows = $derived.by(() => {
-		const counts = new Map<string, number>();
-		for (const victim of data.victims) {
-			if (!victim.sector) continue;
-			counts.set(victim.sector, (counts.get(victim.sector) ?? 0) + 1);
-		}
-
-		return [...counts.entries()]
-			.map(([key, count]) => ({ key, label: sectorLabel(key, lang), count }))
-			.sort((left, right) => right.count - left.count || left.label.localeCompare(right.label))
-			.slice(0, 6);
-	});
-	const sectorPeak = $derived(Math.max(1, ...sectorRows.map((row) => row.count)));
-
-	const topTargetRows = $derived(
-		data.victims
-			.slice()
-			.sort(
-				(left, right) =>
-					right.incident_count - left.incident_count || (left.name ?? '').localeCompare(right.name ?? '')
-			)
-			.filter((victim) => victim.incident_count > 0)
-			.slice(0, 6)
-			.map((victim) => ({
-				key: victim.id,
-				label: victim.name ?? t.recent.unknownTarget,
-				count: victim.incident_count,
-				href: victimHref(victim),
-				logo_path: victim.logo_path
-			}))
-	);
-	const topTargetPeak = $derived(Math.max(1, ...topTargetRows.map((row) => row.count)));
 
 	const sectorOptions = $derived(
 		[...new Set(data.victims.map((v) => v.sector).filter((value): value is string => Boolean(value)))].sort()
@@ -141,9 +107,6 @@
 	function resetFilters() {
 		search = '';
 		sectorFilter = 'all';
-	}
-	function selectSectorFilter(key: string) {
-		sectorFilter = sectorFilter === key ? 'all' : key;
 	}
 
 	// ── Pagination: mirrors the incidents directory (Show + pager + infinite) ──
@@ -449,68 +412,6 @@
 						{/if}
 					</div>
 				</div>
-			</div>
-
-			<div class="mt-6 grid gap-4 lg:grid-cols-2">
-				<section class="rounded-xl border border-border bg-card/40 p-4">
-					<h2 class="text-sm font-bold text-foreground">{e.chartSectors}</h2>
-					<div class="mt-4 space-y-2.5">
-						{#each sectorRows as row (row.key)}
-							<button
-								type="button"
-								onclick={() => selectSectorFilter(row.key)}
-								aria-pressed={sectorFilter === row.key}
-								class={[
-									'block w-full rounded-lg px-2.5 py-2 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/30',
-									sectorFilter === row.key ? 'bg-brand/10 text-brand' : 'hover:bg-muted/60'
-								]}
-							>
-								<span class="flex min-w-0 items-center justify-between gap-3 text-xs">
-									<span class="truncate font-semibold text-foreground">{row.label}</span>
-									<span class="tnum shrink-0 text-muted-foreground">{fmt(row.count)}</span>
-								</span>
-								<span
-									class="mt-2 block h-1.5 overflow-hidden rounded-full bg-muted"
-									aria-hidden="true"
-								>
-									<span
-										class="block h-full rounded-full bg-brand/70"
-										style:width={barWidth(row.count, sectorPeak)}
-									></span>
-								</span>
-							</button>
-						{/each}
-					</div>
-				</section>
-
-				<section class="rounded-xl border border-border bg-card/40 p-4">
-					<h2 class="text-sm font-bold text-foreground">{e.chartTopTargets}</h2>
-					<div class="mt-4 space-y-2.5">
-						{#each topTargetRows as row (row.key)}
-							<a
-								href={row.href}
-								class="block rounded-lg px-2.5 py-2 transition-colors outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring/30"
-							>
-								<span class="flex min-w-0 items-center justify-between gap-3 text-xs">
-									<span class="flex min-w-0 items-center gap-2">
-										<EntityMark name={row.label} src={row.logo_path} size="xs" />
-										<span class="truncate font-semibold text-foreground">{row.label}</span>
-									</span>
-									<span class="tnum shrink-0 text-muted-foreground">{fmt(row.count)}</span>
-								</span>
-								<span
-									class="mt-2 block h-1.5 overflow-hidden rounded-full bg-muted"
-									aria-hidden="true"
-								>
-									<span
-										class="block h-full rounded-full bg-brand/60"
-										style:width={barWidth(row.count, topTargetPeak)}
-									></span>
-								</span>
-							</a>
-						{/each}
-					</div>
-				</section>
 			</div>
 		</div>
 	</section>
