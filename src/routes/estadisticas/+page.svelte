@@ -58,7 +58,6 @@
 		| 'exposed_records';
 	type FacetOption = { value: string; label: string };
 	type FacetParam =
-		| 'status'
 		| 'type'
 		| 'vector'
 		| 'severity'
@@ -95,7 +94,6 @@
 		};
 		byMonth: MonthPoint[];
 		recentWindows: TrendWindow[];
-		byIncidentStatus: CountRow[];
 		bySector: CountRow[];
 		byAttackType: CountRow[];
 		byVector: CountRow[];
@@ -145,7 +143,6 @@
 		responseDelays: number[];
 		kpiTrends: Record<KpiMetric, { series: number[]; labels?: { year: number; month: number }[]; delta: number }>;
 		filterOptions: {
-			incidentStatuses: string[];
 			types: string[];
 			vectors: string[];
 			sectors: string[];
@@ -175,7 +172,6 @@
 		| 'public_service'
 		| 'scope'
 		| 'sector'
-		| 'status'
 		| 'type'
 		| 'vector';
 
@@ -199,18 +195,6 @@
 	// ── Enum → human label (bilingual) ───────────────────────────────────────
 	function humanize(value: string | null | undefined) {
 		return value?.replaceAll('_', ' ') ?? (es ? 'Desconocido' : 'Unknown');
-	}
-	function incidentStatusLabel(value: string | null | undefined) {
-		const raw = value ?? 'unknown';
-		const labels: Record<string, string> = {
-			suspected: es ? 'Sospechado' : 'Suspected',
-			active: es ? 'Activo' : 'Active',
-			contained: es ? 'Contenido' : 'Contained',
-			resolved: es ? 'Resuelto' : 'Resolved',
-			disputed: es ? 'En disputa' : 'Disputed',
-			unknown: es ? 'Desconocido' : 'Unknown'
-		};
-		return labels[raw] ?? humanize(raw);
 	}
 	function confidenceLabel(value: string | null | undefined) {
 		const raw = value ?? 'unknown';
@@ -293,7 +277,6 @@
 		if (kind === 'sector') return sectorLabel(raw, lang);
 		if (kind === 'type') return typeLabel(raw, lang);
 		if (kind === 'org') return orgTypeLabel(raw, lang);
-		if (kind === 'status') return incidentStatusLabel(raw);
 		if (kind === 'vector') return incidentVectorLabel(raw, lang);
 		if (kind === 'criticality') return criticalityLabel(raw, lang);
 		if (kind === 'motivation') return motivationLabel(raw, lang);
@@ -769,7 +752,6 @@
 	//    payload (the page's or the modal's range-filtered fetch) ─────────────
 	type EchartKey =
 		| 'activity'
-		| 'status'
 		| 'typesRiver'
 		| 'sankey'
 		| 'reportingBox'
@@ -816,7 +798,6 @@
 		},
 		response: (d) => donut(responseRowsOf(d), tokens, fmt),
 		responseDelay: (d) => horizontalBar(responseDelayOf(d).rows, tokens, fmt),
-		status: (d) => donut(toFilterRows(d.byIncidentStatus, 'status', 'status', 6), tokens, fmt),
 		types: (d) => horizontalBar(toFilterRows(d.byAttackType, 'type', 'type', 8), tokens, fmt),
 		vectors: (d) => horizontalBar(toFilterRows(d.byVector, 'vector', 'vector', 8), tokens, fmt),
 		affectedScope: (d) => horizontalBar(toFilterRows(d.byAffectedScope, 'scope', 'scope', 9), tokens, fmt),
@@ -885,7 +866,6 @@
 	const pageFrom = $derived(page.url.searchParams.get('from') ?? '');
 	const pageTo = $derived(page.url.searchParams.get('to') ?? '');
 	const facetParams: readonly FacetParam[] = [
-		'status',
 		'type',
 		'vector',
 		'severity',
@@ -917,7 +897,6 @@
 			.map((value) => value.trim())
 			.filter((value) => value && value !== 'all');
 	}
-	const pageStatus = $derived(listParam('status'));
 	const pageTypes = $derived(listParam('type'));
 	const pageVectors = $derived(listParam('vector'));
 	const pageSeverity = $derived(listParam('severity'));
@@ -943,8 +922,7 @@
 	const pageImpactDim = $derived(listParam('impact_dim'));
 	const pageMust = $derived(listParam('must'));
 	const activeFacetCount = $derived(
-		pageStatus.length +
-			pageTypes.length +
+		pageTypes.length +
 			pageVectors.length +
 			pageSeverity.length +
 			pageScope.length +
@@ -973,7 +951,6 @@
 	const hasActiveFilters = $derived(activeFilterCount > 0);
 	let filtersOpen = $state(false);
 	const filterOptions = $derived({
-		status: asOptions(data.filterOptions.incidentStatuses, incidentStatusLabel),
 		type: asOptions(data.filterOptions.types, (value) => typeLabel(value, lang)),
 		vector: asOptions(data.filterOptions.vectors, (value) => incidentVectorLabel(value, lang)),
 		severity: asOptions(data.filterOptions.severityLevels, (value) => labelFor(value, 'impact')),
@@ -1257,7 +1234,6 @@
 		groupIncident: es ? 'Incidente' : 'Incident',
 		groupTarget: es ? 'Objetivo y actor' : 'Target and actor',
 		groupEvidence: es ? 'Evidencia e impacto' : 'Evidence and impact',
-		filterStatus: es ? 'Estado' : 'Status',
 		filterType: es ? 'Tipo' : 'Type',
 		filterVector: es ? 'Vector' : 'Vector',
 		filterSeverity: es ? 'Impacto' : 'Impact',
@@ -1291,7 +1267,6 @@
 		windows: { d30: es ? '30 días' : '30 days', d90: es ? '90 días' : '90 days', y1: es ? '12 meses' : '12 months' },
 		expand: es ? 'Expandir gráfico' : 'Expand chart',
 		activityChart: es ? 'Actividad mensual' : 'Monthly activity',
-		status: es ? 'Estado del incidente' : 'Incident status',
 		typesTrend: es ? 'Tipos de incidente en el tiempo' : 'Incident types over time',
 		flow: es ? 'Del actor al incidente' : 'From actor to incident',
 		flowNote: es
@@ -1352,7 +1327,6 @@
 		dataTypes: es ? 'Tipos de datos expuestos' : 'Exposed data types'
 	});
 	const selectedFilterChips = $derived.by<FilterChip[]>(() => [
-		...chipsFor('status', t.filterStatus, pageStatus, filterOptions.status),
 		...chipsFor('type', t.filterType, pageTypes, filterOptions.type),
 		...chipsFor('vector', t.filterVector, pageVectors, filterOptions.vector),
 		...chipsFor('severity', t.filterSeverity, pageSeverity, filterOptions.severity),
@@ -1386,7 +1360,6 @@
 
 	const chartTitles = $derived<Record<ChartKey, string>>({
 		activity: t.activityChart,
-		status: t.status,
 		typesRiver: t.typesTrend,
 		sankey: t.flow,
 		reportingBox: t.reportingDelay,
@@ -1637,16 +1610,6 @@
 							</p>
 							<div class="flex flex-col gap-2">
 								<FacetFilter
-									label={t.filterStatus}
-									options={filterOptions.status}
-									selected={pageStatus}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('status', values)}
-								/>
-								<FacetFilter
 									label={t.filterType}
 									options={filterOptions.type}
 									selected={pageTypes}
@@ -1872,9 +1835,8 @@
 					{/each}
 				</dl>
 			</div>
-			<div class="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+			<div class="mt-12">
 				{@render chart('typesRiver', t.typesTrend, 'h-72')}
-				{@render chart('status', t.status, 'h-72')}
 			</div>
 		</section>
 

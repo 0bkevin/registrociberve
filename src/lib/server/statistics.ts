@@ -29,7 +29,6 @@ export type StatsRequirement =
 
 export type StatsFilters = {
 	range: StatsRange | null;
-	status: string[];
 	type: string[];
 	vector: string[];
 	sector: string[];
@@ -57,7 +56,6 @@ export type StatsFilters = {
 };
 
 export type StatsFilterOptions = {
-	incidentStatuses: string[];
 	types: string[];
 	vectors: string[];
 	sectors: string[];
@@ -143,7 +141,6 @@ export function parseStatisticsFilters(params: URLSearchParams): StatsFilters {
 
 	return {
 		range: parseRange(params),
-		status: toList(params.get('status')),
 		type: toList(params.get('type')),
 		vector: toList(params.get('vector')),
 		sector: toList(params.get('sector')),
@@ -371,7 +368,6 @@ function windowTypesByMonth<T extends { year: number | null; month: number | nul
 const hasStatsFilters = (filters: StatsFilters) =>
 	Boolean(
 		filters.range ||
-			filters.status.length ||
 			filters.type.length ||
 			filters.vector.length ||
 			filters.sector.length ||
@@ -400,7 +396,6 @@ const hasStatsFilters = (filters: StatsFilters) =>
 
 async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptions> {
 	const [
-		incidentStatuses,
 		types,
 		vectors,
 		sectors,
@@ -415,11 +410,6 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 		affectedScopes,
 		sourceCategories
 	] = await Promise.all([
-		query<{ value: string }[]>`
-			SELECT DISTINCT COALESCE(incident_status::text, 'unknown') AS value
-			FROM incidents
-			ORDER BY value ASC
-		`,
 		query<{ value: string }[]>`
 			SELECT DISTINCT subcategory AS value
 			FROM incident_primary_classifications
@@ -517,7 +507,6 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 	]);
 
 	return {
-		incidentStatuses: incidentStatuses.map((row) => row.value),
 		types: types.map((row) => row.value),
 		vectors: vectors.map((row) => row.value),
 		sectors: sectors.map((row) => row.value),
@@ -562,15 +551,6 @@ export async function loadStatistics(
 	const facetScope = (idExpr: string) => {
 		const id = sql.raw(idExpr);
 		return sql`
-			${
-				filters.status.length
-					? sql`AND EXISTS (
-						SELECT 1 FROM incidents fstatus
-						WHERE fstatus.id = ${id}
-							AND COALESCE(fstatus.incident_status::text, 'unknown') = ANY(${textArray(filters.status)})
-					)`
-					: sql``
-			}
 			${
 				filters.type.length
 					? sql`AND EXISTS (
@@ -953,7 +933,6 @@ export async function loadStatistics(
 			[summary],
 			monthlyRows,
 			recentWindows,
-			byIncidentStatus,
 			bySector,
 			byAttackType,
 			byVector,
@@ -1040,13 +1019,6 @@ export async function loadStatistics(
 				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 				GROUP BY w.label, w.days
 				ORDER BY w.days ASC
-			`,
-			query<CountRow[]>`
-				SELECT COALESCE(i.incident_status::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				WHERE true ${scope('i.id')}
-				GROUP BY label
-				ORDER BY count DESC, label ASC
 			`,
 			query<CountRow[]>`
 				SELECT COALESCE(v.sector::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
@@ -1568,7 +1540,6 @@ export async function loadStatistics(
 			// last-24-months window so the stream stays readable.
 			byMonth: fillMonthlySeries(monthlyRows, range ? Infinity : MONTHS_WINDOW),
 			recentWindows,
-			byIncidentStatus,
 			bySector,
 			byAttackType,
 			byVector,

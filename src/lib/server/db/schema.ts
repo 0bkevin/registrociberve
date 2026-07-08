@@ -58,15 +58,6 @@ export const incidentVectorEnum = pgEnum('incident_vector', [
 	'other'
 ]);
 
-export const incidentStatusEnum = pgEnum('incident_status', [
-	'suspected',
-	'active',
-	'contained',
-	'resolved',
-	'disputed',
-	'unknown'
-]);
-
 export const actorTypeEnum = pgEnum('actor_type', ['criminal', 'hacktivist', 'state_linked', 'insider', 'unknown']);
 
 export const actorFormEnum = pgEnum('actor_form', [
@@ -298,11 +289,9 @@ export const incidents = pgTable(
 		id: primaryId().primaryKey(),
 		title: text('title').notNull(),
 		description: text('description'),
-		incidentStatus: incidentStatusEnum('incident_status'),
 		...timestamps
 	},
 	(table) => [
-		index('incidents_status_idx').on(table.incidentStatus),
 		index('incidents_search_trgm_idx').using(
 			'gin',
 			sql`(COALESCE(${table.title}, '') || ' ' || COALESCE(${table.description}, '')) gin_trgm_ops`

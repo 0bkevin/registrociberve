@@ -2,7 +2,6 @@
 	import { page } from '$app/state';
 	import { getContext } from 'svelte';
 	import {
-		Activity,
 		ArrowLeft,
 		CalendarDays,
 		Clock,
@@ -38,7 +37,6 @@
 		functionalImpactLabel,
 		incidentCategoryLabel,
 		incidentRoleLabel,
-		incidentStatusLabel,
 		incidentVectorLabel,
 		informationImpactLabel,
 		motivationLabel,
@@ -73,7 +71,6 @@
 				classification_rationale: string | null;
 				classification_confidence: string | null;
 				impact_level: string | null;
-				incident_status: string | null;
 			};
 			victim: {
 				id: string | null;
@@ -498,14 +495,6 @@
 					<Clock class="size-3.5" />
 					<time class="tnum">{incidentDateLabel}</time>
 				</span>
-				{#if record.incident.incident_status && record.incident.incident_status !== 'unknown'}
-					<span
-						class="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase"
-					>
-						<Activity class="size-3.5" />
-						{incidentStatusLabel(record.incident.incident_status, lang)}
-					</span>
-				{/if}
 			</div>
 
 			<h1 class="mt-3 text-balance text-[1.6rem] leading-[1.15] font-bold tracking-tight text-foreground sm:mt-4 sm:text-4xl sm:leading-[1.08] md:text-5xl">

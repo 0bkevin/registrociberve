@@ -7,7 +7,6 @@ export type IncidentRow = {
 	title: string | null;
 	short_description: string | null;
 	incident_type: string | null;
-	incident_status: string | null;
 	impact_level: string | null;
 	victim_id: string | null;
 	victim_name: string | null;
@@ -380,7 +379,6 @@ export async function loadIncidentPage(
 				i.title,
 				i.description AS short_description,
 				c.subcategory AS incident_type,
-				i.incident_status,
 				severity.severity_level AS impact_level,
 				v.victim_id,
 				v.name AS victim_name,

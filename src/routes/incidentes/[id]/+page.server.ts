@@ -33,7 +33,6 @@ type IncidentRecord = {
 		classification_rationale: string | null;
 		classification_confidence: string | null;
 		impact_level: string | null;
-		incident_status: string | null;
 	};
 	victim: {
 		id: string | null;
@@ -160,8 +159,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'incident_category', c.category,
 					'classification_rationale', c.rationale,
 					'classification_confidence', c.confidence_level,
-					'impact_level', severity.severity_level,
-					'incident_status', i.incident_status
+					'impact_level', severity.severity_level
 				) AS incident,
 				jsonb_build_object(
 					'id', v.victim_id::text,

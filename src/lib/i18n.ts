@@ -126,7 +126,6 @@ type Dict = {
 		back: string;
 		target: string;
 		threatActor: string;
-		status: string;
 		knownImpact: string;
 		overview: string;
 		impactDetails: string;
@@ -430,7 +429,6 @@ const es: Dict = {
 		back: 'Todos los incidentes',
 		target: 'Objetivo',
 		threatActor: 'Actor de amenaza',
-		status: 'Estado',
 		knownImpact: 'Impacto conocido',
 		overview: 'Resumen',
 		impactDetails: 'Detalles del impacto',
@@ -665,7 +663,7 @@ const es: Dict = {
 			{
 				dimension: 'Identificación',
 				criterion:
-					'El título, la descripción y el estado del incidente indican qué ocurrió y si el caso está sospechado, activo, contenido, resuelto, disputado o desconocido.',
+					'El título y la descripción identifican qué ocurrió. La categoría, subcategoría, vector e impacto se documentan en dimensiones separadas para no mezclar hechos observables con evaluación analítica.',
 				references: 'NIST SP 800-61'
 			},
 			{
@@ -935,7 +933,6 @@ const en: Dict = {
 		back: 'All incidents',
 		target: 'Target',
 		threatActor: 'Threat actor',
-		status: 'Status',
 		knownImpact: 'Known impact',
 		overview: 'Overview',
 		impactDetails: 'Impact details',
@@ -1170,7 +1167,7 @@ const en: Dict = {
 			{
 				dimension: 'Identification',
 				criterion:
-					'Title, description, and incident status state what happened and whether the case is suspected, active, contained, resolved, disputed, or unknown.',
+					'Title and description identify what happened. Category, subcategory, vector, and impact are documented as separate dimensions so observable facts are not mixed with analytical assessment.',
 				references: 'NIST SP 800-61'
 			},
 			{
@@ -1680,25 +1677,6 @@ const TECHNICAL_DESCRIPTOR_LABELS: Record<Lang, Record<string, string>> = {
 	}
 };
 
-const INCIDENT_STATUS_LABELS: Record<Lang, Record<string, string>> = {
-	es: {
-		suspected: 'Presunto',
-		active: 'Activo',
-		contained: 'Contenido',
-		resolved: 'Resuelto',
-		disputed: 'En disputa',
-		unknown: 'Desconocido'
-	},
-	en: {
-		suspected: 'Suspected',
-		active: 'Active',
-		contained: 'Contained',
-		resolved: 'Resolved',
-		disputed: 'Disputed',
-		unknown: 'Unknown'
-	}
-};
-
 const INCIDENT_CATEGORY_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
 		abusive_content: 'Contenido abusivo',
@@ -1992,8 +1970,6 @@ export const victimKindLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(VICTIM_KIND_LABELS, lang, value);
 export const criticalityLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(CRITICALITY_LABELS, lang, value);
-export const incidentStatusLabel = (value: string | null | undefined, lang: Lang) =>
-	lookup(INCIDENT_STATUS_LABELS, lang, value);
 export const incidentCategoryLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(INCIDENT_CATEGORY_LABELS, lang, value);
 export const confidenceLabel = (value: string | null | undefined, lang: Lang) =>
