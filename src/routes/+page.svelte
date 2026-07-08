@@ -183,7 +183,7 @@
 
 	<!-- The poster: an asymmetric grid. Statement copy left, the latest incidents
 	     beside it. The registry's totals run along a hairline ribbon at the foot. -->
-	<div class="mx-auto flex w-full max-w-6xl flex-1 flex-col px-6 pt-20 pb-8 sm:pt-24 sm:pb-10">
+	<div class="mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 pt-20 pb-8 sm:px-6 sm:pt-24 sm:pb-10">
 		<div class="grid min-w-0 flex-1 items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
 			<!-- LEFT: the statement — a tighter headline over two calls to action. -->
 			<div class="min-w-0">

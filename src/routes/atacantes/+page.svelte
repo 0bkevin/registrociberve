@@ -220,7 +220,7 @@
 <main class="bg-background text-foreground">
 	<!-- ── Header + controls ───────────────────────────────────────────────── -->
 	<section>
-		<div class="mx-auto max-w-5xl px-6 pt-14 pb-6 sm:pt-20">
+		<div class="mx-auto max-w-5xl px-5 pt-12 pb-6 sm:px-6 sm:pt-20">
 			<div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
 				<h1 class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
 					{t.nav.actors}
@@ -234,12 +234,12 @@
 			</div>
 
 			<dl
-				class="mt-5 grid overflow-hidden rounded-xl border border-border bg-muted/20 divide-y divide-border sm:grid-cols-4 sm:divide-x sm:divide-y-0"
+				class="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4"
 			>
 				{#each summaryMetrics as metric (metric.label)}
-					<div class="px-4 py-3">
+					<div class="bg-background px-3.5 py-2.5 sm:px-4 sm:py-3">
 						<dt class="text-xs font-medium text-muted-foreground">{metric.label}</dt>
-						<dd class="tnum mt-1 text-lg font-bold text-foreground">{fmt(metric.value)}</dd>
+						<dd class="tnum mt-0.5 text-lg font-bold text-foreground sm:mt-1">{fmt(metric.value)}</dd>
 					</div>
 				{/each}
 			</dl>
@@ -419,7 +419,7 @@
 	</section>
 
 	<!-- ── Results ─────────────────────────────────────────────────────────── -->
-	<section class="mx-auto max-w-5xl px-6 py-4 sm:py-6">
+	<section class="mx-auto max-w-5xl px-5 py-4 sm:px-6 sm:py-6">
 		{#if filtered.length > 0}
 			<ul class="space-y-3">
 				{#each visible as a (a.id)}

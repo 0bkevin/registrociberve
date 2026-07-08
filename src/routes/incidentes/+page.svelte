@@ -425,7 +425,7 @@
 <main class="bg-background text-foreground">
 	<!-- ── Header + controls: a compact masthead, in normal flow (not sticky) ─ -->
 	<section>
-		<div class="mx-auto max-w-5xl px-6 pt-14 pb-6 sm:pt-20">
+		<div class="mx-auto max-w-5xl px-5 pt-12 pb-6 sm:px-6 sm:pt-20">
 			<!-- Title row: name left, a live-count pill (brand dot) right on the baseline -->
 			<div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
 				<h1 class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">{td.title}</h1>
@@ -719,7 +719,7 @@
 		</section>
 
 	<!-- ── Results: a quiet stack of cards ─────────────────────────────────── -->
-	<section class="mx-auto max-w-5xl px-6 py-4 sm:py-6">
+	<section class="mx-auto max-w-5xl px-5 py-4 sm:px-6 sm:py-6">
 		{#if incidents.length > 0}
 			<ul class="space-y-3">
 				{#each incidents as incident (incident.id)}
