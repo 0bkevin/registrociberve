@@ -198,10 +198,8 @@
 			<!-- Results -->
 			<div bind:this={listEl} class="max-h-[min(60vh,28rem)] overflow-y-auto overscroll-contain">
 				{#if !trimmed}
-					<div class="flex flex-col items-center gap-1.5 px-6 py-12 text-center">
-						<Search class="mb-1 size-5 text-muted-foreground/60" />
-						<p class="text-sm font-medium text-foreground">{t.search.prompt}</p>
-						<p class="text-xs text-muted-foreground">{t.search.promptHint}</p>
+					<div class="px-6 py-10 text-center">
+						<p class="text-[13px] text-muted-foreground">{t.search.promptHint}</p>
 					</div>
 				{:else if !hasResults && !loading}
 					<div class="flex flex-col items-center gap-1.5 px-6 py-12 text-center">
@@ -327,8 +325,8 @@
 				{/if}
 			</div>
 
-			<!-- Footer hints -->
-			<div class="flex items-center gap-4 border-t border-border bg-muted/30 px-4 py-2 text-[11px] text-muted-foreground">
+			<!-- Footer hints: keyboard affordances, desktop only (no keys on touch) -->
+			<div class="hidden items-center gap-4 border-t border-border bg-muted/30 px-4 py-2 text-[11px] text-muted-foreground sm:flex">
 				<span class="flex items-center gap-1.5">
 					<kbd class="rounded border border-border bg-background px-1 py-0.5 font-sans text-[10px]">↑</kbd>
 					<kbd class="rounded border border-border bg-background px-1 py-0.5 font-sans text-[10px]">↓</kbd>
