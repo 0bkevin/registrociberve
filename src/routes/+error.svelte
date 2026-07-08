@@ -44,7 +44,7 @@
 </svelte:head>
 
 <main class="bg-background text-foreground">
-	<section class="mx-auto flex min-h-[72vh] max-w-2xl flex-col justify-center px-6 py-24">
+	<section class="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6 py-24">
 		<p class="text-xs font-semibold tracking-[0.22em] text-brand uppercase">{label}</p>
 
 		<p
