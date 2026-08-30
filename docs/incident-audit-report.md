@@ -40,6 +40,7 @@ After every applied transaction, the dangling-source query from `docs/incident-a
 | Currency verification | All 360 remain pending; no incident assigned during verification | 0 | None | 0 | Match | Existing checkpoint hash matches; clean-restored | Pre-batch currency checkpoint |
 | 1 | `FxsgaGcmW9GkdNHNtYNLa`; `n33-berenice-gomez-twitter-2011-09`; `n33-ibeyise-pacheco-twitter-2011-09` | 3 | 3 retain-with-corrections transactions composed as one atomic batch; 4 evidence rows added; 91 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`7655087d1f73d6bf098b734163dbe9884c9550e028dc21b8276af54dec0bfa07`); clean-restored | Batch 1 checkpoint |
 | 2 | `n33-leonardo-padron-twitter-2011-09`; `n33-luis-carlos-diaz-twitter-2011-09`; `n33-nelson-bocaranda-twitter-2011-09` | 3 | 3 retain-with-corrections adjudications in one transaction; 3 evidence rows added; 62 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`a3564195070c8e8ae5a5e0b4fe8e1999e150c9892aeb8b80aa1ce19967bdf186`); clean-restored | Batch 2 checkpoint |
+| 3 | `n33-rocio-san-miguel-twitter-2011-09`; `tCJ7XuydwX_ysN_I_Eg8c` | 2 | 2 retain-with-corrections adjudications in one transaction; 3 evidence rows added; 81 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`d00604b510ecdbcae62464fd587287995e9819e18d1b314ecfa1a8e21f53bd0b`); clean-restored | Batch 3 checkpoint |
 
 ## Batch 1 adjudication and source-level results
 
@@ -140,6 +141,47 @@ No historical X URL is stored. The current `@nelsonbocaranda` profile was visibl
 - The restore returned matching counts and zero dangling references. All 16 public tables matched exactly by canonical row count and order-independent content hash between the working database and clean restore.
 - The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 3 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owners were `inc_007_rocio` and `inc_008_n33_campaign`. The root independently inspected every existing attached page and the proposed local corroborators before applying [`batch-003.sql`](incident-audit-sql/batch-003.sql). Both records were retained with corrections; no campaign allegation was promoted to forensic/state attribution.
+
+### `n33-rocio-san-miguel-twitter-2011-09`
+
+Verdict: **retain with corrections**. AP directly reports that Rocío San Miguel's Twitter account was taken and that personal photographs/documents, insults, and threats against her appeared in the N33 feed. Espacio Público's annual table dates her case to 6 September 2011. The exact vector, recovery, origin of the documents, operator identity, and state attribution remain unknown.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `audit-src-n33-rocio-san-miguel-twitter-2011-09-1` — [CBS/AP](https://www.cbsnews.com/news/chavez-critics-find-themselves-under-hack-attack/) | Live; article/byline/date/victim paragraphs visibly inspected in T3 | Supports target-specific account takeover, direct victim testimony, and personal photos/documents plus threats in the N33 feed. Phishing is only a campaign hypothesis; no recovery, document provenance, or forensic actor. | CBS News republication of Associated Press by Fabiola Sánchez; 27 September 2011 | High-quality contemporaneous wire report with direct testimony | No stored archive. Other AP republications are duplicates, not independent corroboration. | Retain as primary and strongest source; original English metadata and accurate limitations recorded. |
+| `audit-src-n33-rocio-san-miguel-twitter-2011-09-2` — [Espacio Público annual registry](https://espaciopublico.ong/situacion-de-la-libertad-de-expresion-en-venezuela-2011/) | Live report/table visibly inspected | Table names Rocío San Miguel and dates the case to 6 September. Its affected-account cell is malformed/repeats the date, so it does not independently establish the Twitter surface. | Espacio Público; report published 7 May 2012; underlying case 6 September 2011 | High-quality Venezuelan monitoring for victim/date; limited row data | AP independently establishes the Twitter takeover; no stored archive | Added only as timeline evidence with the malformed field explicitly documented. |
+
+There is no stored X status URL. `@Cain_Supremo` visibly displays as suspended now and historical search is login-gated; those present-day states were not used as proof. Root accepted a personal-data leak/publication but kept `exfiltration_confirmed=NULL` because AP does not establish where the documents came from. The vector is unknown and N33 remains a medium-confidence claimed actor. The aggregate record is a parent/campaign relation, not a duplicate. No deletion is proposed.
+
+### `tCJ7XuydwX_ysN_I_Eg8c`
+
+Verdict: **retain the campaign aggregate with corrections**. Multiple local and independent sources establish a multi-victim account-takeover campaign and N33's public claim. Published counts describe documented scope, not necessarily a deduplicated victim total. SEBIN/state involvement and the Juan Almeida Morgado identity remain allegations.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `ZTvPA4nxIakv-Eg7nagso` — [CPJ special report](https://cpj.org/reports/2012/08/pro-government-hackers-hound-venezuelan-journalist/) | Live official page inspected | Supports 2 September communiqué, N33 denial of government links, named victims, roughly 30 Espacio Público cases in 2011/14 in 2012, and reports of alleged SEBIN links. No forensic/judicial attribution. | CPJ, John Otis; actual date 29 August 2012, not 1 August | High-quality investigative secondary source with interviews | Official CPJ variants; AP and Espacio Público independently corroborate core campaign | Retain as strongest scope/attribution-limits source; date and claims corrected. |
+| `QVayenqWByB35V3fh7egp` — [Global Voices](https://globalvoices.org/2011/12/06/venezuela-government-opponents-twitter-accounts-hacked/) | Live page/body inspected | Describes the months-long wave, N33 statement/denial, affected groups, and pro-revolution posts. No technical validation. | Global Voices, Laura Vidal; 6 December 2011 | Medium-quality contemporaneous citizen-media synthesis | Historical links/screenshots; CPJ/AP/Espacio Público corroborate broader occurrence | Retain as medium corroboration with claim-aware wording. |
+| `_IR265Gc8uf2wk6MoFz_K` — [Americas Quarterly](https://www.americasquarterly.org/blog/venezuelan-journalists-threatened-by-pro-government-hackers/) | Live page/body inspected | Repeats victims/counts/threats and unconfirmed CANTV/SEBIN allegations, and explicitly says it was drawn from the CPJ special report. | Americas Quarterly, John Otis; actual date 29 August 2012, not 1 January | Derivative secondary context; not independent | Same author/report as CPJ | Retain only as context; date, purpose, confidence, and dependence corrected. |
+| `jI6xHvT-XWO4XUyabFu6g` — [CBS/AP](https://www.cbsnews.com/news/chavez-critics-find-themselves-under-hack-attack/) | Live and visibly inspected in T3 | Supports at least nine critics, Padrón/San Miguel testimony, N33's 2 September claim/denial, account/email impacts, and phishing/keylogging only as probable/expert-suggested methods. No state attribution. | Associated Press via CBS; actual date 27 September 2011, not 1 September | High-quality contemporaneous independent reporting | NBC is the same AP wire, not another independent source | Retain; date and method certainty corrected. |
+| `mMpF3H-mvnEVM_MY5JyGX` — [NBC/AP](https://www.nbcnews.com/id/wbna44689342) | Live page, metadata, and body inspected | Substantially the same AP account, victims, impacts, and probable methods as CBS. | NBC News / Associated Press, Fabiola Sánchez; actual date 27 September 2011 | Medium corroboration, zero independence from CBS/AP | Duplicate wire copy improves availability only | Retain as duplicate-wire corroboration; date/title/dependence corrected. |
+| `5Zr-Olt85G6N8gwn3LDnr` — [La Patilla 2023 attribution report](https://www.lapatilla.com/2023/04/06/sebin-habria-detenido-a-juan-almeida-alias-n33-presunto-hacker-del-chavismo-y-cercano-a-el-aissami/) | Worker initially met access restrictions; root loaded the canonical live page and inspected text/embedded claims | Reports extraofficial/social-media allegations that Juan Almeida Morgado was alias N33 and linked to El Aissami/chavismo/SEBIN. No official, court, or forensic confirmation. | La Patilla; 6 April 2023 | Low-quality attribution context based on secondary/social claims | No usable archive; later allegation only | Retain only as low-confidence alleged attribution; definitive identity/state claims removed. |
+| `audit-src-n33-campaign-2011-2012-7` — [Espacio Público, 5 September](https://espaciopublico.ong/irregularidades-provocan-zozobra-entre-usuarios-venezolanos-de-la-red-social-twitter/) | Live and visibly inspected in T3 | Names six initial victims, reports their account loss, N33's claim and denial of official links, and the Padrón/Gómez CICPC complaint. No vector/operator proof. | Espacio Público; 5 September 2011 | Strong contemporaneous Venezuelan civil-society reporting | Consistent with AP, IPYS, annual registry, and CPJ | Added as primary early campaign source and claim source. |
+| `audit-src-n33-campaign-2011-2012-8` — [Espacio Público annual registry](https://espaciopublico.ong/situacion-de-la-libertad-de-expresion-en-venezuela-2011/) | Live report, methodology, and 30-case table visibly inspected | Provides dates, victims, and heterogeneous Twitter/email/blog surfaces for 30 documented 2011 cases. Count may include overlapping cases/surfaces and is not a forensic deduplicated total. | Espacio Público; 7 May 2012 | Strong Venezuelan monitoring/public record | CPJ cites the count; IPYS/AP support parts of the campaign | Added as high-confidence scope/timeline evidence with count limitations. |
+
+No attached URL is an X/Twitter post, so exact-post verification is not applicable. The campaign now starts on 31 August, uses the 2 September communiqué as its timeline anchor, and orders chronology correctly. Aggregate phishing is medium-confidence probable, while victim-specific vectors remain separate. Personal-data publication is confirmed in at least one case, but uniform campaign-wide exfiltration is not. The aggregate remains the parent context for six individually reviewed records and other documented victims; the 2016 Bocaranda case is separate. No deletion is proposed.
+
+### Batch 3 transaction and restore checks
+
+- One transaction corrected seven pre-existing evidence rows and both incident graphs, added three individually inspected Espacio Público rows, and invalidated 81 stale translations.
+- Post-transaction counts: 360 incidents, 1,079 evidence rows, 260 victims, 360 verification rows, and 12,050 translations.
+- Dangling classification/vector/attacker evidence references: zero before commit and after commit.
+- The reviewed database was exported as PostgreSQL custom archive SHA-256 `d00604b510ecdbcae62464fd587287995e9819e18d1b314ecfa1a8e21f53bd0b` and clean-restored into `incident_audit_batch003_verify`.
+- The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
+- The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -157,14 +199,14 @@ The portable authority for continuing elsewhere is the committed `local-dumps/pr
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `a3564195070c8e8ae5a5e0b4fe8e1999e150c9892aeb8b80aa1ce19967bdf186`
+- Reviewed archive SHA-256: `d00604b510ecdbcae62464fd587287995e9819e18d1b314ecfa1a8e21f53bd0b`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch002_verify`
-- Clean-restore counts: 360 incidents, 1,076 evidence sources, 260 victims, 360 verification rows, 12,131 translations
+- Clean verification database: `incident_audit_batch003_verify`
+- Clean-restore counts: 360 incidents, 1,079 evidence sources, 260 victims, 360 verification rows, 12,050 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch002_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch003_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 

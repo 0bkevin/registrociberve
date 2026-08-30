@@ -70,7 +70,7 @@ No audit DML had been applied at this checkpoint. A clean restore matched the so
 
 Resume from the earliest `Pending` ledger row. Do not replay Batch 1 SQL against this reviewed archive; its effects are already present.
 
-### Latest applied checkpoint: Batch 2
+### Prior applied checkpoint: Batch 2
 
 - Durable batch commit: `aa0c0fbe03d3576d6cd6f5acd590ce028c70d397` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–6. Batch 2 covers `n33-leonardo-padron-twitter-2011-09`, `n33-luis-carlos-diaz-twitter-2011-09`, and `n33-nelson-bocaranda-twitter-2011-09`.
@@ -82,6 +82,18 @@ Resume from the earliest `Pending` ledger row. Do not replay Batch 1 SQL against
 - The immutable source still has SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from the earliest `Pending` ledger row. Do not replay Batch 1 or Batch 2 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 3
+
+- Completed ledger rows: 1–8. Batch 3 covers `n33-rocio-san-miguel-twitter-2011-09` and campaign aggregate `tCJ7XuydwX_ysN_I_Eg8c`.
+- Completion state: 8 reviewed and 352 pending. Worker proposals that are not yet root-adjudicated, exported, clean-restored, committed, and pushed remain pending.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `d00604b510ecdbcae62464fd587287995e9819e18d1b314ecfa1a8e21f53bd0b`.
+- Current reviewed counts: 360 incidents, 1,079 evidence sources, 260 victims, 360 verification rows, and 12,050 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-003.sql`; three evidence rows added, 81 stale translations invalidated, and no incident deleted.
+- Clean restore: `incident_audit_batch003_verify`, with matching counts, zero dangling references, and exact canonical count/content-hash matches across all 16 public tables against `incident_audit_reviewed`.
+- The immutable source still has SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from the earliest `Pending` ledger row. Do not replay Batch 1, Batch 2, or Batch 3 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
