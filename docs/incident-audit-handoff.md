@@ -72,6 +72,7 @@ Resume from the earliest `Pending` ledger row. Do not replay Batch 1 SQL against
 
 ### Latest applied checkpoint: Batch 2
 
+- Durable batch commit: `aa0c0fbe03d3576d6cd6f5acd590ce028c70d397` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–6. Batch 2 covers `n33-leonardo-padron-twitter-2011-09`, `n33-luis-carlos-diaz-twitter-2011-09`, and `n33-nelson-bocaranda-twitter-2011-09`.
 - Completion state: 6 reviewed and 354 pending. Worker proposals that are not yet root-adjudicated, exported, clean-restored, committed, and pushed remain pending.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `a3564195070c8e8ae5a5e0b4fe8e1999e150c9892aeb8b80aa1ce19967bdf186`.
