@@ -111,7 +111,7 @@ Resume from the earliest `Pending` ledger row. Do not replay Batch 1, Batch 2, B
 
 ### Latest applied checkpoint: Batch 5
 
-- Durable batch commit: pending content commit on `t3code/review-incident-registries`; replace this line immediately after push.
+- Durable batch commit: `129785f0e28fe589096a90c51893fa8200492a6b` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–11. Batch 5 covers `anonvz-policia-vargas-op15o-defacement-2013-10-16` and `lulzsecperu-psuv-twitter-takeover-2014-02-14`; row 12 remains pending until its owner proposal is root-adjudicated and checkpointed.
 - Completion state: 11 reviewed and 349 pending. Worker proposals that are not yet root-adjudicated, exported, clean-restored, committed, and pushed remain pending.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `62bfc8eff2b7600718b04f7f2c48d78db106dee35ead504e73dac955db4e5872`.
