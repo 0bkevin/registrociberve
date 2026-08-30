@@ -59,6 +59,7 @@ No audit DML had been applied at this checkpoint. A clean restore matched the so
 
 ### Latest applied checkpoint: Batch 1
 
+- Durable batch commit: `7b9dee461bdae5f5d9f6dd0da3ed10ca5b5dea85` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–3 (`FxsgaGcmW9GkdNHNtYNLa`, `n33-berenice-gomez-twitter-2011-09`, and `n33-ibeyise-pacheco-twitter-2011-09`).
 - Completion state: 3 reviewed and 357 pending. Any later worker proposal that has not yet been root-adjudicated, exported, clean-restored, committed, and pushed remains pending.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `7655087d1f73d6bf098b734163dbe9884c9550e028dc21b8276af54dec0bfa07`.
