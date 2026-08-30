@@ -44,6 +44,7 @@ After every applied transaction, the dangling-source query from `docs/incident-a
 | 4 | `anonvz-atmb-op15o-defacement-2013-10-16` | 1 | Retain-with-corrections adjudication; 2 mirror rows added; 28 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`101244b23d941980d95c2a79830148e6cb1f35e2218c1ca247d4fb9a4d3a4f2e`); clean-restored | `366870e42035ef974752079c4a5d2dbcafcf02b1` |
 | 5 | `anonvz-policia-vargas-op15o-defacement-2013-10-16`; `lulzsecperu-psuv-twitter-takeover-2014-02-14` | 2 | 2 retain-with-corrections adjudications; 4 evidence rows and 1 chronology row added; 51 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`62bfc8eff2b7600718b04f7f2c48d78db106dee35ead504e73dac955db4e5872`); clean-restored | `129785f0e28fe589096a90c51893fa8200492a6b` |
 | 6 | `tAywzFCALYrs94_kFuqHZ` | 1 | Aggregate retain-with-corrections; 5 evidence rows added, 1 mis-scoped chronology row removed, 42 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`72aebb1d75b5ff92b4a4af6e4f67c7549543540876966f17fbd93dc1f25dcf59`); clean-restored | `edef829b66d63a2d9958c615bf4700cc607a1c43` |
+| 7 | `_Sv247H41DZLCE3n6F8l6` | 1 | Regional-campaign retain-with-corrections; no evidence rows added/removed; 63 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`e8ec3c9396ea1ded4a591f7d2729ddbf8755309eb38b3f2895ec4fc5972fcf3a`); clean-restored | Batch 7 checkpoint |
 
 ## Batch 1 adjudication and source-level results
 
@@ -284,6 +285,35 @@ The exact X posts were inspected as specific statuses; each is treated as a publ
 - The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
 - The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 7 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_014_packrat`, assigned only `_Sv247H41DZLCE3n6F8l6`. Root independently inspected the canonical Citizen Lab report and explicit Venezuela limitations, all five secondary URLs, the full graph, and all 63 linked translation rows before applying [`batch-007.sql`](incident-audit-sql/batch-007.sql).
+
+### `_Sv247H41DZLCE3n6F8l6`
+
+Verdict: **retain the regional campaign with corrections**. Citizen Lab technically establishes a persistent Latin American RAT/phishing/disinformation campaign, with samples and infrastructure traceable to at least 2008. Venezuela is relevant because the report links Venezuelan-facing fake organizations/sites and possible disinformation operations to Packrat. However, it names no concrete Venezuelan victim and explicitly found no evidence that PanCaliente, Venezuela365, or Chavistas24 delivered malware or phishing. The record therefore must not imply confirmed Venezuelan infection, exfiltration, or government attribution.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `yzLi03SSWRluuFt-SbZZF` — [Citizen Lab canonical report](https://citizenlab.ca/research/packrat-report/) | Live canonical report, detailed sections, metadata, PDF/indicator links inspected | Documents regional RAT families, phishing, infrastructure, fake organizations, activity since at least 2008, and probabilistic state sponsorship. Explicitly finds no PanCaliente/Venezuela365/Chavistas24 malware/phishing and no named Venezuelan victim. | Citizen Lab, University of Toronto; Scott-Railton, Marquis-Boire, Guarnieri, Marschalek; actual date 8 December 2015 | Primary, high-quality technical research | Canonical report, report PDF, indicators repository; all other attached rows substantially derive from it | Retain as primary/strongest; URL/date, claims, traceability, and Venezuela limits corrected. |
+| `-A30tluOawjZJlIuOu4lW` — [SecurityWeek](https://www.securityweek.com/packrat-threat-group-targets-latin-america/) | Live and inspected | Summarizes regional activity, RATs and possible state sponsorship and usefully distinguishes false-information activity in Venezuela from clearer Ecuador phishing. It repeats problematic Nisman-phone shorthand. | Eduard Kovacs, SecurityWeek; 9 December 2015 | Reputable secondary technical press, derivative | Links/depends on Citizen Lab; no independent Venezuelan victim | Retain as medium corroborating context; Citizen Lab's Windows-vs-Android Nisman limitation controls. |
+| `vt_4mTEsmWuRSC9oEMdxt` — [The Register](https://www.theregister.com/2015/12/10/packrat_spying_latin_america/) | Live redirect to canonical article inspected | Summarizes regional targets, malware/phishing, fake sites, and probable state sponsorship. No independent Venezuelan artifact; its 2007 shorthand conflicts with Citizen Lab's evidence-backed “at least 2008.” | John Leyden, The Register; 10 December 2015 | Strong secondary technical journalism, derivative | Links Citizen Lab | Retain at medium confidence; use 2008 and probabilistic attribution. |
+| `BQtaLDNLIqBcaL5_SHO-2` — [PCWorld/IDG](https://www.pcworld.com/article/418708/cyberspy-group-targets-south-american-political-figures-journalists.html) | Live and inspected | Summarizes regional targets, phishing/RATs, Venezuelan fake political organizations, and insufficient evidence for a specific government. No independent victim/infection. | Lucian Constantin, PCWorld/IDG; 9 December 2015 | Reputable derivative secondary press | Computerworld copy is the same IDG story; Citizen Lab is underlying source | Retain as medium corroboration with dependence explicit. |
+| `v94Ot1XoKqYqZbirirL9m` — [Securelist/Kaspersky LATAM](https://securelist.lat/se-descubre-una-operacion-de-ciberespionaje-de-7-anos-en-latinoamerica/82335/) | Stored domain failed to resolve/render in web and T3; indexed article text and Wayback CDX capture listings checked, no archived body rendered | A derivative synopsis of regional Packrat/RAT/phishing/state-sponsorship claims. Its broad wording that opposition sites distributed malware conflicts with Citizen Lab's explicit Venezuela limitation. | Securelist/Kaspersky, generic byline; 14 December 2015 | Low usable quality here because inaccessible and derivative | Historical captures listed but not successfully rendered; cites secondary coverage | Retain only as low-confidence context with direct inaccessibility disclosed. |
+| `SYZPVtN0mmCxKxvlwxCH3` — [CBC/AP](https://www.cbc.ca/news/science/citizen-lab-packrat-1.3357099) | Exact live article visibly rendered and body inspected in T3 | Reports regional campaign, data-collection capabilities, Ecuador cases, and PanCaliente as Venezuelan fake-news property. It identifies no Venezuelan infection and repeats Nisman-phone framing that needs the primary limitation. | Associated Press via CBC; 9 December 2015 12:29 AST | Strong contemporaneous reporting but technically dependent | Other AP copies are same-wire availability only; Citizen Lab controls technical conclusions | Retain as medium corroboration; expand claims and document dependence/limitations. |
+
+No attached URL is an X/Twitter post, so exact-post verification is not applicable. The title/description now describe regional operations directed at Venezuelan audiences without asserting a local compromise. The primary date is a year-precision `2008-01-01` marker backed by a sample compiled 24 December 2008; public disclosure is corrected to 8 December 2015. Impact remains regional, while Venezuela-specific infection/exposure is explicitly unconfirmed. Severity is medium, and state sponsorship remains a low-confidence researcher assessment with no government named. No duplicate or deletion candidate exists.
+
+### Batch 7 transaction and restore checks
+
+- One transaction corrected all six evidence rows and the full incident, victim, attacker, dates, classification, vector, impact, severity, chronology, and verification graph; no evidence row was added or removed.
+- Root identified and invalidated 63 linked translations; the worker proposal had undercounted them as 62 by omitting one relation.
+- Post-transaction counts: 360 incidents, 1,090 evidence rows, 608 chronology rows, 260 victims, 360 verification rows, and 11,866 translations.
+- Dangling classification/vector/attacker evidence references: zero inside the transaction and after clean restore.
+- The reviewed database was exported as PostgreSQL custom archive SHA-256 `e8ec3c9396ea1ded4a591f7d2729ddbf8755309eb38b3f2895ec4fc5972fcf3a` and clean-restored into `incident_audit_batch007_verify`.
+- The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
+- The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -301,14 +331,14 @@ The portable authority for continuing elsewhere is the committed `local-dumps/pr
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `72aebb1d75b5ff92b4a4af6e4f67c7549543540876966f17fbd93dc1f25dcf59`
+- Reviewed archive SHA-256: `e8ec3c9396ea1ded4a591f7d2729ddbf8755309eb38b3f2895ec4fc5972fcf3a`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch006_verify`
-- Clean-restore counts: 360 incidents, 1,090 evidence sources, 608 chronology rows, 260 victims, 360 verification rows, 11,929 translations
+- Clean verification database: `incident_audit_batch007_verify`
+- Clean-restore counts: 360 incidents, 1,090 evidence sources, 608 chronology rows, 260 victims, 360 verification rows, 11,866 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch006_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch007_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
