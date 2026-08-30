@@ -42,6 +42,7 @@ After every applied transaction, the dangling-source query from `docs/incident-a
 | 2 | `n33-leonardo-padron-twitter-2011-09`; `n33-luis-carlos-diaz-twitter-2011-09`; `n33-nelson-bocaranda-twitter-2011-09` | 3 | 3 retain-with-corrections adjudications in one transaction; 3 evidence rows added; 62 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`a3564195070c8e8ae5a5e0b4fe8e1999e150c9892aeb8b80aa1ce19967bdf186`); clean-restored | Batch 2 checkpoint |
 | 3 | `n33-rocio-san-miguel-twitter-2011-09`; `tCJ7XuydwX_ysN_I_Eg8c` | 2 | 2 retain-with-corrections adjudications in one transaction; 3 evidence rows added; 81 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`d00604b510ecdbcae62464fd587287995e9819e18d1b314ecfa1a8e21f53bd0b`); clean-restored | Batch 3 checkpoint |
 | 4 | `anonvz-atmb-op15o-defacement-2013-10-16` | 1 | Retain-with-corrections adjudication; 2 mirror rows added; 28 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`101244b23d941980d95c2a79830148e6cb1f35e2218c1ca247d4fb9a4d3a4f2e`); clean-restored | `366870e42035ef974752079c4a5d2dbcafcf02b1` |
+| 5 | `anonvz-policia-vargas-op15o-defacement-2013-10-16`; `lulzsecperu-psuv-twitter-takeover-2014-02-14` | 2 | 2 retain-with-corrections adjudications; 4 evidence rows and 1 chronology row added; 51 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`62bfc8eff2b7600718b04f7f2c48d78db106dee35ead504e73dac955db4e5872`); clean-restored | Batch 5 checkpoint |
 
 ## Batch 1 adjudication and source-level results
 
@@ -209,6 +210,46 @@ No evidence row is an X/Twitter URL. Identifiers embedded in the defacement page
 - The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
 - The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 5 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owners were `inc_010_policia_vargas` and `inc_011_psuv_twitter`, each assigned exactly one incident. Root independently inspected all seven stored URLs, the two proposed exact X responses, both unavailable historical PSUV status IDs, publication metadata, and relational graphs before applying [`batch-005.sql`](incident-audit-sql/batch-005.sql).
+
+### `anonvz-policia-vargas-op15o-defacement-2013-10-16`
+
+Verdict: **retain with corrections at medium confidence**. Several contemporaneous articles identify `policiamunicipalvargas.gob.ve` and say it displayed a defacement page during `#Op15O`, but no target-specific mirror, technical record, official confirmation, or verified actor post was recovered. The event therefore remains a carefully scoped reported public-site defacement. It does not establish data theft, internal police-system access, or public-safety disruption.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `audit-src-anonvz-policia-vargas-op15o-defacement-2013-10-16-1` — [HackRead report](https://hackread.com/anonymous-defaces-venezuela-army-sites/) | Current page Cloudflare-blocked; archived article inspected | Explicitly lists the police domain, identifies the victim, reports that it showed a defacement page at publication, and attributes the campaign publicly to Anonymous Venezuela. Its Zone-H links cover military domains, not this police target. | HackRead, Waqas; 16 October 2013 | Medium-quality contemporaneous secondary report | [19 October 2013 Wayback copy](https://web.archive.org/web/20131019035344id_/http://hackread.com/anonymous-defaces-venezuela-army-sites/); other reports repeat the target | Retain as strongest available target-specific report, with claim-aware language and medium confidence. |
+| `audit-src-anonvz-policia-vargas-op15o-defacement-2013-10-16-2` — [stored elhacker.net URL](https://www.elhacker.net/trucos_google15.html) | Visibly displays `Error 404 - Página no encontrada`; no exact Wayback capture found | Contains no incident content and supports none of its former metadata or claims. | elhacker.net; no verifiable publication/account/date at this URL | Unusable as evidence | The intended live forum post is attached separately rather than silently replacing provenance | Preserve as an audited broken-link trace only; supported claims emptied and confidence lowered. |
+| `audit-src-anonvz-policia-vargas-op15o-defacement-2013-10-16-3` — [exact elhacker.net forum post](https://foro.elhacker.net/noticias/sitios_web_del_ejercito_y_el_gobierno_de_venezuela_fueron_hackeados_por-t400773.0.html) | Live and visibly inspected | Lists the police domain and other campaign targets and says sites remained altered, but is a repost of an unavailable Softpedia España article without technical proof. | `wolfbcn`, Foro elhacker.net; 16 October 2013 13:36 | Low-quality derivative corroboration | Live; dependency explicitly recorded | Add as the intended context/corroboration, separate from the broken row. |
+| `audit-src-anonvz-policia-vargas-op15o-defacement-2013-10-16-4` — [TechWorm report](https://www.techworm.net/2013/10/military-ploice-and-other-government.html) | Live body and JSON-LD inspected | Lists the police domain, says affected sites displayed a defacement page and most remained altered, and attributes the campaign to Anonymous Venezuela. The image is generic, not a target-specific mirror. | TechWorm, Abhishek Kumar Jha; JSON-LD published 16 October 2013, visibly modified 13 September 2018 | Medium secondary target-list corroboration, technical independence limited | Live; datePublished/dateModified separated | Add as corroborating report; never treat its generic image as direct domain evidence. |
+
+No evidence row is an X/Twitter post; generic references to actor social accounts were not treated as post verification. The date is a medium-confidence report/claim date rather than a proved compromise start. The accented victim name, source metadata, medium-confidence classification/web surface, integrity-only reported impact, low severity, claimed actor, chronology, and missing evidence were corrected. The ATMB record is a distinct same-campaign victim. No deletion is proposed.
+
+### `lulzsecperu-psuv-twitter-takeover-2014-02-14`
+
+Verdict: **retain with corrections**. Exact official response posts and three contemporaneous articles establish that the PSUV account was taken over and used for unauthorized political content on the Venezuelan evening of 14 February. LulzSecPeru was named in the PSUV communiqué and media coverage, but no exact actor post, access method, or forensic attribution survives.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `audit-src-lulzsecperu-psuv-twitter-takeover-2014-02-14-1` — [La Voz](https://diariolavoz.net/2014/02/14/hackean-cuenta-en-twitter-del-partido-psuv/) | Live body/metadata rendered and archived copy checked | Reports the official account hack and reproduces a PSUV communiqué dated 14 February that names `@LulzSecPeru`. It does not report recovery or prove the operator/method. | Redacción La Voz; 14 February 2014, metadata 23:25:40Z | Strong contemporaneous Venezuelan media carrying an institutional statement | 2019 Wayback copy checked; official X responses independently corroborate takeover | Retain as primary institutional/attribution report; unsupported recovery claim removed. |
+| `audit-src-lulzsecperu-psuv-twitter-takeover-2014-02-14-2` — [Diario Correo](https://diariocorreo.pe/mundo/hackers-peruanos-capturan-twitter-del-partid-50419/) | Live and visibly inspected in T3 | Reports `@LulzSecPeru` control, a video posted at 20:42 local, hashtags, mobilization calls, and hostile political text. No method, recovery, or forensic attribution. | Redacción Correo; visible 14 February 2014 22:42, UTC metadata 15 February 03:42:10Z | High-support independent contemporaneous secondary account | Official responses and the two other reports align on takeover/date | Retain; replace fragmentary claims with descriptive, timezone-aware findings. |
+| `audit-src-lulzsecperu-psuv-twitter-takeover-2014-02-14-3` — [SocialGeek](https://socialgeek.co/noticias/hackean-twitter-del-partido-partido-socialista-unido-venezuela-psuv/) | Live article inspected; linked status IDs `434512997172527104` and `434517661012078595` each visibly load `Post Not Found` in X | Reports account/profile changes and preserves text attributed to two unauthorized posts, including hashtags and an alleged Cabello-email link. The alleged archive was not validated and the posts are not directly recoverable. | Luis C. C. Rodríguez; 14 February 2014, metadata `-05:00`, modified 16 February | Medium secondary preservation of now-unavailable posts | Exact X unavailability documented; other media/official posts corroborate takeover, not alleged email authenticity | Retain with explicit X and archive limitations. |
+| `audit-src-lulzsecperu-psuv-twitter-takeover-2014-02-14-4` — [Tareck El Aissami X response](https://x.com/TareckPSUV/status/434508192350240770) | Exact status visibly loaded in T3 with account, text, and time | Says `@PartidoPSUV` was hacked and all information being disseminated through it was false. Does not identify LulzSecPeru or the method/recovery. | Tareck El Aissami, `@TareckPSUV`; visible 21:33 on 14 February Venezuela, snowflake 15 February 02:03:20.485Z | Primary official contemporary response; high confidence | Live exact post; consistent with Héctor Rodríguez and PSUV communiqué | Add as strongest source and exact browser-verified X evidence. |
+| `audit-src-lulzsecperu-psuv-twitter-takeover-2014-02-14-5` — [Héctor Rodríguez X response](https://x.com/HectoRodriguez/status/434510829531451392) | Exact status visibly loaded in T3 with account, text, and time | Says the account was hacked and frames it politically as a war against the Revolution. The political explanation is an allegation, not actor proof. | Héctor Rodríguez C., `@HectoRodriguez`; visible 21:43 on 14 February Venezuela, snowflake 15 February 02:13:49.238Z | Primary official corroboration; high confidence for takeover statement | Live exact post; independent official response | Add as corroboration; do not promote its political framing to attribution. |
+
+The local date is 14 February; UTC representations cross midnight. The two live official X responses were inspected as specific posts, while the two unavailable PSUV IDs were recorded separately and not treated as live proof. The current `@LulzSecPeru` profile was identity context only. The incident now has an unknown vector, account-only integrity/availability impact, unknown recovery, low severity, and medium-confidence claimed-actor attribution. It is a child/specific event of the broader `tAywzFCALYrs94_kFuqHZ` campaign record, not a duplicate; later PSUV incidents are distinct. No deletion is proposed.
+
+### Batch 5 transaction and restore checks
+
+- One transaction corrected five pre-existing evidence rows and both incident graphs, added four separately inspected evidence rows plus one official-response chronology event, and invalidated 51 stale translations (24 Police Vargas; 27 PSUV).
+- Post-transaction counts: 360 incidents, 1,085 evidence rows, 609 chronology rows, 260 victims, 360 verification rows, and 11,971 translations.
+- Dangling classification/vector/attacker evidence references: zero inside the transaction and after clean restore.
+- The reviewed database was exported as PostgreSQL custom archive SHA-256 `62bfc8eff2b7600718b04f7f2c48d78db106dee35ead504e73dac955db4e5872` and clean-restored into `incident_audit_batch005_verify`.
+- The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
+- The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -226,14 +267,14 @@ The portable authority for continuing elsewhere is the committed `local-dumps/pr
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `101244b23d941980d95c2a79830148e6cb1f35e2218c1ca247d4fb9a4d3a4f2e`
+- Reviewed archive SHA-256: `62bfc8eff2b7600718b04f7f2c48d78db106dee35ead504e73dac955db4e5872`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch004_verify`
-- Clean-restore counts: 360 incidents, 1,081 evidence sources, 260 victims, 360 verification rows, 12,022 translations
+- Clean verification database: `incident_audit_batch005_verify`
+- Clean-restore counts: 360 incidents, 1,085 evidence sources, 609 chronology rows, 260 victims, 360 verification rows, 11,971 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch004_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch005_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
