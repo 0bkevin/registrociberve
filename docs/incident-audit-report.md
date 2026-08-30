@@ -46,6 +46,7 @@ After every applied transaction, the dangling-source query from `docs/incident-a
 | 6 | `tAywzFCALYrs94_kFuqHZ` | 1 | Aggregate retain-with-corrections; 5 evidence rows added, 1 mis-scoped chronology row removed, 42 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`72aebb1d75b5ff92b4a4af6e4f67c7549543540876966f17fbd93dc1f25dcf59`); clean-restored | `edef829b66d63a2d9958c615bf4700cc607a1c43` |
 | 7 | `_Sv247H41DZLCE3n6F8l6` | 1 | Regional-campaign retain-with-corrections; no evidence rows added/removed; 63 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`e8ec3c9396ea1ded4a591f7d2729ddbf8755309eb38b3f2895ec4fc5972fcf3a`); clean-restored | `8f97fe38153d115654a33f56eda40aa2156f4771` |
 | 8 | `lBwyzh4PJw43goq0TcTXq` | 1 | Retain-with-corrections; 3 individually inspected evidence rows and 1 recovery chronology row added; 33 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`1d098e58951c2405cb8bf8174b80e29eb10afe03954c9a3f0587e93b15038dee`); clean-restored | `fdf321456d58060aa55c5c1ecc5148b9e8680748` |
+| 9 | `VbBnnVqDdj0gSjelvD4dy` | 1 | Claim-only retain-with-corrections; 8 individually inspected evidence rows added; 25 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`a9d078fa52a534b7f754234adf182d62fc5f4c92eb1118974a39ec18be20e76e`); clean-restored | Batch 9 checkpoint |
 
 ## Batch 1 adjudication and source-level results
 
@@ -345,6 +346,38 @@ Exact-post verification was performed individually for six status IDs. Statuses 
 - The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
 - The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 9 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_013_cantv_2014`, assigned only `VbBnnVqDdj0gSjelvD4dy`. Root independently inspected both stored pages, the originating InfoVzla archive, an independent outage-context page, all seven exact X statuses in the T3 browser, the full graph, duplicates, and all 28 linked translation rows before applying [`batch-009.sql`](incident-audit-sql/batch-009.sql).
+
+### `VbBnnVqDdj0gSjelvD4dy`
+
+Verdict: **retain with substantial corrections as an unverified actor claim**. Exact posts and contemporary reproductions establish that `@AnonymousVene10` directed messages at CANTV and published an explicit “¡HACKEADA Y ERRADICADA!” claim. They do not establish that `www.cantv.com.ve` was actually altered or unavailable. CANTV's exact posts prove a fiber outage and repair activity only; neither mentions Anonymous, a website compromise, or malicious causality. The outage, ATM/point-of-sale effects, and actor's “more than 20 hours” assertion therefore cannot be counted as incident impact.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `zOGHkjmxsSgpC_K695Wlb` — [Maduradas](https://maduradas.com/se-burlan-del-regimen-anonymous-venezuela-hackea-pagina-web-de-cantv/) | Live body, metadata and exact embedded status links visibly inspected in T3; archive available | Reproduces two official outage posts and four actor posts, including “HACKEADA.” It credits InfoVzla and shows only a generic Anonymous image, not the alleged CANTV page. | Maduradas; 22 June 2014 21:10:41 -04:30; no individual byline visible | Medium derivative media evidence for publication/claim, not technical result | Exact statuses checked separately; archived 2021 copy; derives from InfoVzla | Retain; downgrade confirmed-defacement claims to reported/claimed and document dependence. |
+| `adhVNqoax_J47NzX9qwOY` — [SiliconWeek](https://www.siliconweek.com/cloud/venezuela-incomunicada-por-un-ataque-cantv-de-anonymous-52553) | Live body, byline and metadata visibly inspected in T3 | Reports the outage, actor site claim, >20-hour assertion and espionage allegation. The body itself says “según parece” and “supuesto hackeo”; no telemetry links the outage to Anonymous. | Bárbara Bécares, SiliconWeek; 23 June 2014, visible 22:18; metadata 20:18:16Z | Medium secondary reporting, dependent on actor/earlier narrative | Alta Densidad reports normalization around 20:30 on 21 June, contradicting use of >20 hours as fact | Retain only as limited corroboration of the circulating narrative. |
+| `audit-src-cantv-2014-infovzla` — [archived InfoVzla report](https://web.archive.org/web/20140625092113id_/http://infovzla.net/2014/06/22/grupos-anonymous-de-venezuela-se-adjudican-bloqueo-a-la-fibra-principal-y-hackeo-de-la-pagina-web-de-cantv/) | T3 navigation failed, but the exact Wayback HTML was fetched and its full body, metadata, quoted embeds and status URLs inspected | Earliest recovered report reproducing two CANTV posts and five actor posts. It reports the site claim alongside the fiber outage but contains no preserved target page, HTTP record or official confirmation. | InfoVzla; published 22 June 2014 05:27:33Z, modified 05:35:30Z | Medium originating contemporary media/archive evidence | Exact post IDs preserved; Maduradas republishes it | Add as primary provenance/strongest recovered report for the claim, never technical proof. |
+| `audit-src-cantv-x-480484428054274048` — [CANTV outage post](https://x.com/salaprensaCantv/status/480484428054274048) | Exact status visibly live with account/text/time | Says a fiber cut affected telephone and Internet service; says nothing about a cyberattack or website. | CANTV `@salaprensaCantv`; visible 18:26 21 June 2014; snowflake 22:56:29.274Z | High-confidence primary official context | Reproduced by InfoVzla/Maduradas; Alta Densidad reports same outage | Add as context/contradiction to causal strengthening. |
+| `audit-src-cantv-x-480499132629790720` — [CANTV repair post](https://x.com/salaprensaCantv/status/480499132629790720) | Exact status visibly live with account/text/time | Says technical personnel were addressing telephone/Internet impact; no malicious cause or defacement. | CANTV `@salaprensaCantv`; visible 19:24 21 June 2014; snowflake 23:54:55.118Z | High-confidence primary official context | Reproduced contemporaneously | Add as outage response context only. |
+| `audit-src-cantv-x-480557524106493954` — [actor taunt](https://x.com/AnonymousVene10/status/480557524106493954) | Exact status visibly live with account/text/time | “Que paso CANTV no pueden con nosotros? ¡Noob!” proves a CANTV-directed taunt, not compromise or result. | `@AnonymousVene10`; visible 23:16 21 June 2014; snowflake 22 June 03:46:56.731Z | High-confidence primary actor publication | Reproduced by InfoVzla/Maduradas | Add as attribution/claim context with narrow support. |
+| `audit-src-cantv-x-480567950663876610` — [actor outage allegation](https://x.com/AnonymousVene10/status/480567950663876610) | Exact status visibly live with account/text/time | Mentions failing ATMs/points of sale and blames government indifference. It does not explicitly say the account caused the failures or prove access. | `@AnonymousVene10`; visible 23:58 21 June 2014; snowflake 22 June 04:28:22.616Z | High-confidence primary actor allegation | Embedded by SiliconWeek/InfoVzla | Add as claim context, not causality or impact proof. |
+| `audit-src-cantv-x-480558450737299459` — [historical “siendo limpiada” post](https://x.com/AnonymousVene10/status/480558450737299459) | Exact browser page shows sensitive/app-only; no current text/date. InfoVzla/Maduradas reproduce the wording. | Historical reproduction says CANTV was being “cleaned” and accuses it of spying. No target-identifiable image or verification. | `@AnonymousVene10`; snowflake 22 June 03:50:37.657Z (21 June 23:20 Venezuela); embeds display 22 June | Medium claim provenance because exact content is not currently web-visible | Two contemporary reproductions | Add with app-only limitation; allegations remain unverified. |
+| `audit-src-cantv-x-480578644335534080` — [historical “CANTV Fail / Down” post](https://x.com/AnonymousVene10/status/480578644335534080) | Exact browser page is sensitive/app-only; no current text/date; wording preserved in two reproductions | Actor claimed “Fail”/“Down”; no recovered image or independent availability measurement. | `@AnonymousVene10`; snowflake 22 June 05:10:52.186Z (00:40 Venezuela) | Medium actor-claim provenance | InfoVzla and Maduradas reproduce it | Add as unverified outcome claim. |
+| `audit-src-cantv-x-480581642327564288` — [historical explicit claim](https://x.com/AnonymousVene10/status/480581642327564288) | Exact browser page is sensitive/app-only; no current text/date; phrase preserved in two reproductions | Actor published “¡HACKEADA Y ERRADICADA!” according to contemporaneous embeds. No page mirror, linked image or technical artifact was recovered. | `@AnonymousVene10`; snowflake 22 June 05:22:46.963Z (00:52 Venezuela) | Medium primary actor-claim provenance, not technical evidence | InfoVzla/Maduradas preserve exact status/text | Add as claim source and low-confidence attribution basis. |
+
+The resulting record has no probable attack-start date; 22 June is the claim/report date at low underlying-incident confidence. Classification, web vector, severity, impact and attribution are explicitly claim-limited. Root found 28 graph translations rather than the worker's 23; 25 translations belonged to changed incident/source/classification/vector/impact/severity/chronology records and were invalidated, while unchanged victim, incident-victim and shared attacker translations remain. No duplicate or deletion candidate exists.
+
+### Batch 9 transaction and restore checks
+
+- One transaction corrected both stored evidence rows and the incident/date/classification/vector/impact/severity/attacker-link/chronology/verification graph, added the archived source and seven exact X rows, and invalidated 25 stale translations.
+- Post-transaction counts: 360 incidents, 1,101 evidence rows, 609 chronology rows, 260 victims, 360 verification rows, and 11,808 translations.
+- Dangling classification/vector/attacker evidence references: zero inside the transaction and after clean restore.
+- The reviewed database was exported as PostgreSQL custom archive SHA-256 `a9d078fa52a534b7f754234adf182d62fc5f4c92eb1118974a39ec18be20e76e` and clean-restored into `incident_audit_batch009_verify`.
+- The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
+- The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -362,14 +395,14 @@ The portable authority for continuing elsewhere is the committed `local-dumps/pr
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `1d098e58951c2405cb8bf8174b80e29eb10afe03954c9a3f0587e93b15038dee`
+- Reviewed archive SHA-256: `a9d078fa52a534b7f754234adf182d62fc5f4c92eb1118974a39ec18be20e76e`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch008_verify`
-- Clean-restore counts: 360 incidents, 1,093 evidence sources, 609 chronology rows, 260 victims, 360 verification rows, 11,833 translations
+- Clean verification database: `incident_audit_batch009_verify`
+- Clean-restore counts: 360 incidents, 1,101 evidence sources, 609 chronology rows, 260 victims, 360 verification rows, 11,808 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch008_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch009_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
