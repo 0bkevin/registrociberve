@@ -39,6 +39,7 @@ After every applied transaction, the dangling-source query from `docs/incident-a
 | Handoff checkpoint | `FxsgaGcmW9GkdNHNtYNLa`; `n33-berenice-gomez-twitter-2011-09`; `n33-ibeyise-pacheco-twitter-2011-09` assigned but interrupted | 0 | None | 0 | Match | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`4064676bab251f70a60642d9e62d1151c85d8af32a53cc7a4218db544f0148a9`) | This checkpoint |
 | Currency verification | All 360 remain pending; no incident assigned during verification | 0 | None | 0 | Match | Existing checkpoint hash matches; clean-restored | Pre-batch currency checkpoint |
 | 1 | `FxsgaGcmW9GkdNHNtYNLa`; `n33-berenice-gomez-twitter-2011-09`; `n33-ibeyise-pacheco-twitter-2011-09` | 3 | 3 retain-with-corrections transactions composed as one atomic batch; 4 evidence rows added; 91 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`7655087d1f73d6bf098b734163dbe9884c9550e028dc21b8276af54dec0bfa07`); clean-restored | Batch 1 checkpoint |
+| 2 | `n33-leonardo-padron-twitter-2011-09`; `n33-luis-carlos-diaz-twitter-2011-09`; `n33-nelson-bocaranda-twitter-2011-09` | 3 | 3 retain-with-corrections adjudications in one transaction; 3 evidence rows added; 62 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`a3564195070c8e8ae5a5e0b4fe8e1999e150c9892aeb8b80aa1ce19967bdf186`); clean-restored | Batch 2 checkpoint |
 
 ## Batch 1 adjudication and source-level results
 
@@ -93,6 +94,52 @@ The title/victim accent, 31 August date, source metadata, vector, impact, severi
 - The clean restore returned the same counts and zero dangling references. Canonical row counts and order-independent content hashes matched exactly between all 16 public tables in `incident_audit_reviewed` and the clean restore.
 - The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 2 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owners were `inc_004_leonardo`, `inc_005_luis_carlos`, and `inc_006_nelson`, each assigned exactly one incident. Root adjudication is captured in [`batch-002.sql`](incident-audit-sql/batch-002.sql). The root accepted cautious retention for all three but did not accept campaign-level phishing as a victim-specific vector. Every attached source, including the three added during adjudication, has its own result below.
+
+### `n33-leonardo-padron-twitter-2011-09`
+
+Verdict: **retain with corrections**. AP's direct interview and IPYS's monitoring report establish the 1 September 2011 account takeover, stolen password, unauthorized posts, lockout, email-account recovery, and CICPC complaint. N33's public claim is supported, but no forensic or state attribution is available. Campaign-level phishing remained too weak for a victim-specific vector and was changed to unknown.
+
+| Evidence ID and URL | Accessibility | Actual content and support | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `audit-src-n33-leonardo-padron-twitter-2011-09-1` — [CPJ report](https://cpj.org/reports/2012/08/pro-government-hackers-hound-venezuelan-journalist/) | Live official article inspected | Names Padrón as a victim, says N33 took credit, and documents the wider campaign/threats. Does not give his exact date, vector, private-data access, or forensic attribution. | Committee to Protect Journalists, John Otis; actual date 29 August 2012 | High-quality secondary/investigative source | Official CPJ PDF and independent AP/IPYS reporting corroborate the victim/campaign | Retain as corroboration; date/title/purpose/claims/limitations corrected. |
+| `audit-src-n33-leonardo-padron-twitter-2011-09-2` — [CBS/AP report](https://www.cbsnews.com/news/chavez-critics-find-themselves-under-hack-attack/) | Live article visibly inspected in T3 collaborative browser; body/date/identity verified | Direct Padrón interview: stolen password, lockout, unauthorized posts, three days to block the account, and recovery of email accounts. Twitter/Google call phishing likely for the campaign, not forensically proven for Padrón. | Associated Press carried by CBS News; 27 September 2011 | High-quality primary/secondary hybrid with direct victim testimony | Consistent with IPYS, CPJ, Espacio Público, and OAS/IACHR; AP syndications are not independent from one another | Added as primary victim/impact source; strongest source. |
+| `audit-src-n33-leonardo-padron-twitter-2011-09-3` — [IPYS annual report PDF](https://ipysvenezuela.org/wp-content/uploads/2013/05/Ipys_Informe_2010_2011.pdf) | PDF downloaded; pages 247–248/case 178 extracted and inspected | Records the hack on 1 September, an intimidating call, and Padrón/Gómez's CICPC complaint on 4 September. Does not provide technical logs or vector proof. | IPYS Venezuela; report 2010–2011, PDF created April 2013; incident case dated 4 September 2011 | Authoritative Venezuelan press-freedom monitoring with victim input | Espacio Público's 5 September article and annual table corroborate the chronology | Added as high-confidence timeline source. |
+
+No X/Twitter URL is stored and no historical post was recovered; no HTTP status was used as X proof. Accepted corrections include `Leonardo Padrón`, 1 September chronology, claim-aware attribution, supported credential/integrity/availability effects, medium severity with non-critical denial and extended recovery, and explicit uncertainty over private-data access. The aggregate N33 record is a campaign relation, not a duplicate. No deletion is proposed.
+
+### `n33-luis-carlos-diaz-twitter-2011-09`
+
+Verdict: **retain with corrections**. The only stored source contains Díaz's direct retrospective statement that N33 hacked his Twitter account several times during the prior year. That supports a repeated reported intrusion but not the previous 2 September 2011 date, a specific actor communiqué, or documented impact details.
+
+| Evidence ID and URL | Accessibility | Actual content and support | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `audit-src-n33-luis-carlos-diaz-twitter-2011-09-1` — [CPJ report](https://cpj.org/reports/2012/08/pro-government-hackers-hound-venezuelan-journalist/) | Live English/Spanish pages and official PDF inspected | Díaz tells CPJ that N33 hacked his Twitter account several times over the past year. Generic discussion of possible profile/DM access is not Díaz-specific. The source does not give dates, artifacts, duration, vector, data access, or forensic attribution. | Committee to Protect Journalists, John Otis; actual date 29 August 2012 | High-quality investigative report containing direct victim testimony; retrospective | Spanish/PDF versions corroborate metadata but are the same source. Knight Center, Espacio Público, IPYS, OAS/IACHR and AP were checked as threat/campaign context; AQ is CPJ-derived. | Retain as primary testimony; date/title/claims/uncertainty corrected. |
+
+No X post is attached or used. Root accepted an undated, victim-attributed title and changed the actor relation from `claimed_actor`/media report to `attributed_actor`/victim statement. Classification confidence is medium; vector, availability, integrity, private-data access, and recovery are unknown; the schema-required `service_disrupted=false` is expressly qualified. This is a distinct campaign-linked statement, not a duplicate. No deletion is proposed.
+
+### `n33-nelson-bocaranda-twitter-2011-09`
+
+Verdict: **retain with corrections at low incident confidence**. CPJ later calls Bocaranda another hacking victim; the strongest contemporaneous item located says only that N33 announced he would be attacked in coming days. The registry now exposes that tension instead of treating the 2 September campaign communiqué as a confirmed victim-specific takeover date.
+
+| Evidence ID and URL | Accessibility | Actual content and support | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `audit-src-n33-nelson-bocaranda-twitter-2011-09-1` — [CPJ report](https://cpj.org/reports/2012/08/pro-government-hackers-hound-venezuelan-journalist/) | Live and rendered successfully in the collaborative browser | Describes Bocaranda as another hacking victim in the N33 campaign. It gives no date, direct victim statement, artifact, unauthorized content, recovery, vector, private-data proof, or forensic attribution. | Committee to Protect Journalists, John Otis; actual date 29 August 2012 | Authoritative secondary reporting | CPJ Spanish/PDF and CPJ-derived AQ are not independent; contemporaneous IPYS supports targeting but not completion | Retain as the primary reported-victim source, with corrected metadata and limits. |
+| `audit-src-n33-nelson-bocaranda-twitter-2011-09-2` — [IPYS annual report PDF](https://ipysvenezuela.org/wp-content/uploads/2013/05/Ipys_Informe_2010_2011.pdf) | PDF downloaded; pages 247–248/case 178 extracted and inspected | Records that on 4 September N33 announced it would attack Nelson Bocaranda and Alberto Federico Ravell in coming days. It proves targeting/intent, not a completed takeover, and does not rule out a later event. | IPYS Venezuela; report 2010–2011, PDF created April 2013; case dated 4 September 2011 | Strong contemporaneous Venezuelan monitoring; contradiction/context for completion timing | Espacio Público's 30-case table omits Bocaranda and AP does not name him; these are limitations, not proof of non-occurrence | Added as a contradiction source and claim source for suspected-actor context. |
+
+No historical X URL is stored. The current `@nelsonbocaranda` profile was visibly checked only for identity; X historical search was login-gated and provided no event evidence. The exact date was removed, classification confidence reduced, vector and operational/data impacts made unknown, severity lowered, and N33 changed from claimed actor for a completed event to suspected actor supported by its future-target announcement. The 2016 Bocaranda incident is distinct; the N33 aggregate is a campaign relation. No deletion is proposed.
+
+### Batch 2 transaction and restore checks
+
+- One SQL transaction corrected six pre-existing attached source/incident sets, added three independently inspected AP/IPYS rows, and invalidated 62 stale translations.
+- Post-transaction counts: 360 incidents, 1,076 evidence rows, 260 victims, 360 verification rows, and 12,131 cached translations.
+- The dangling classification/vector/attacker source-reference query returned zero before commit and after commit.
+- The reviewed database was exported as PostgreSQL custom archive SHA-256 `a3564195070c8e8ae5a5e0b4fe8e1999e150c9892aeb8b80aa1ce19967bdf186` and clean-restored into `incident_audit_batch002_verify`.
+- The restore returned matching counts and zero dangling references. All 16 public tables matched exactly by canonical row count and order-independent content hash between the working database and clean restore.
+- The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -110,14 +157,14 @@ The portable authority for continuing elsewhere is the committed `local-dumps/pr
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `7655087d1f73d6bf098b734163dbe9884c9550e028dc21b8276af54dec0bfa07`
+- Reviewed archive SHA-256: `a3564195070c8e8ae5a5e0b4fe8e1999e150c9892aeb8b80aa1ce19967bdf186`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch001_verify`
-- Clean-restore counts: 360 incidents, 1,073 evidence sources, 260 victims, 360 verification rows, 12,193 translations
+- Clean verification database: `incident_audit_batch002_verify`
+- Clean-restore counts: 360 incidents, 1,076 evidence sources, 260 victims, 360 verification rows, 12,131 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch001_verify`. The original intentionally differs after Batch 1 audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch002_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 

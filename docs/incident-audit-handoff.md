@@ -57,7 +57,7 @@ The durable checkpoint is commit `a3f627cadddf42f9eecebae741dd8a4c7a457a4e` on `
 
 No audit DML had been applied at this checkpoint. A clean restore matched the source logically across all 16 public tables and had zero dangling evidence references. The earlier, lost-container thread had researched and reportedly changed 53 verification rows, but none of those unexported edits is present or counts as completed. Treat its conclusions below only as leads that must be independently revalidated by each incident's Luna reviewer and adjudicated by the root.
 
-### Latest applied checkpoint: Batch 1
+### Prior applied checkpoint: Batch 1
 
 - Durable batch commit: `7b9dee461bdae5f5d9f6dd0da3ed10ca5b5dea85` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–3 (`FxsgaGcmW9GkdNHNtYNLa`, `n33-berenice-gomez-twitter-2011-09`, and `n33-ibeyise-pacheco-twitter-2011-09`).
@@ -69,6 +69,18 @@ No audit DML had been applied at this checkpoint. A clean restore matched the so
 - The immutable source still has SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from the earliest `Pending` ledger row. Do not replay Batch 1 SQL against this reviewed archive; its effects are already present.
+
+### Latest applied checkpoint: Batch 2
+
+- Completed ledger rows: 1–6. Batch 2 covers `n33-leonardo-padron-twitter-2011-09`, `n33-luis-carlos-diaz-twitter-2011-09`, and `n33-nelson-bocaranda-twitter-2011-09`.
+- Completion state: 6 reviewed and 354 pending. Worker proposals that are not yet root-adjudicated, exported, clean-restored, committed, and pushed remain pending.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `a3564195070c8e8ae5a5e0b4fe8e1999e150c9892aeb8b80aa1ce19967bdf186`.
+- Current reviewed counts: 360 incidents, 1,076 evidence sources, 260 victims, 360 verification rows, and 12,131 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-002.sql`; three evidence rows added, 62 stale translations invalidated, and no incident deleted.
+- Clean restore: `incident_audit_batch002_verify`, with matching counts, zero dangling references, and exact canonical count/content-hash matches across all 16 public tables against `incident_audit_reviewed`.
+- The immutable source still has SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from the earliest `Pending` ledger row. Do not replay Batch 1 or Batch 2 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
