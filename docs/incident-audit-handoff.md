@@ -83,7 +83,7 @@ Resume from the earliest `Pending` ledger row. Do not replay Batch 1 SQL against
 
 Resume from the earliest `Pending` ledger row. Do not replay Batch 1 or Batch 2 SQL against this reviewed archive.
 
-### Latest applied checkpoint: Batch 3
+### Prior applied checkpoint: Batch 3
 
 - Durable batch commit: `3e52629bcd6708136c97eff78093367ae0612494` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–8. Batch 3 covers `n33-rocio-san-miguel-twitter-2011-09` and campaign aggregate `tCJ7XuydwX_ysN_I_Eg8c`.
@@ -95,6 +95,19 @@ Resume from the earliest `Pending` ledger row. Do not replay Batch 1 or Batch 2 
 - The immutable source still has SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from the earliest `Pending` ledger row. Do not replay Batch 1, Batch 2, or Batch 3 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 4
+
+- Durable batch commit: pending content commit on `t3code/review-incident-registries`; replace this line immediately after push.
+- Completed ledger rows: 1–9. Batch 4 covers `anonvz-atmb-op15o-defacement-2013-10-16`.
+- Completion state: 9 reviewed and 351 pending. Worker proposals that are not yet root-adjudicated, exported, clean-restored, committed, and pushed remain pending.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `101244b23d941980d95c2a79830148e6cb1f35e2218c1ca247d4fb9a4d3a4f2e`.
+- Current reviewed counts: 360 incidents, 1,081 evidence sources, 260 victims, 360 verification rows, and 12,022 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-004.sql`; two evidence rows added, 28 stale translations invalidated, and no incident deleted.
+- Clean restore: `incident_audit_batch004_verify`, with matching counts, zero dangling references, and exact canonical count/content-hash matches across all 16 public tables against `incident_audit_reviewed`.
+- The immutable source still has SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from the earliest `Pending` ledger row. Do not replay Batch 1, Batch 2, Batch 3, or Batch 4 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 

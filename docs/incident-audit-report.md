@@ -41,6 +41,7 @@ After every applied transaction, the dangling-source query from `docs/incident-a
 | 1 | `FxsgaGcmW9GkdNHNtYNLa`; `n33-berenice-gomez-twitter-2011-09`; `n33-ibeyise-pacheco-twitter-2011-09` | 3 | 3 retain-with-corrections transactions composed as one atomic batch; 4 evidence rows added; 91 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`7655087d1f73d6bf098b734163dbe9884c9550e028dc21b8276af54dec0bfa07`); clean-restored | Batch 1 checkpoint |
 | 2 | `n33-leonardo-padron-twitter-2011-09`; `n33-luis-carlos-diaz-twitter-2011-09`; `n33-nelson-bocaranda-twitter-2011-09` | 3 | 3 retain-with-corrections adjudications in one transaction; 3 evidence rows added; 62 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`a3564195070c8e8ae5a5e0b4fe8e1999e150c9892aeb8b80aa1ce19967bdf186`); clean-restored | Batch 2 checkpoint |
 | 3 | `n33-rocio-san-miguel-twitter-2011-09`; `tCJ7XuydwX_ysN_I_Eg8c` | 2 | 2 retain-with-corrections adjudications in one transaction; 3 evidence rows added; 81 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`d00604b510ecdbcae62464fd587287995e9819e18d1b314ecfa1a8e21f53bd0b`); clean-restored | Batch 3 checkpoint |
+| 4 | `anonvz-atmb-op15o-defacement-2013-10-16` | 1 | Retain-with-corrections adjudication; 2 mirror rows added; 28 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`101244b23d941980d95c2a79830148e6cb1f35e2218c1ca247d4fb9a4d3a4f2e`); clean-restored | Batch 4 checkpoint |
 
 ## Batch 1 adjudication and source-level results
 
@@ -182,6 +183,32 @@ No attached URL is an X/Twitter post, so exact-post verification is not applicab
 - The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
 - The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 4 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_009_atmb`, assigned only `anonvz-atmb-op15o-defacement-2013-10-16`. The Sol/xhigh/Fast root independently inspected the corrected forum publication, direct mirror content and archived metadata before applying [`batch-004.sql`](incident-audit-sql/batch-004.sql). The incident is retained with its scope limited to the observed public website.
+
+### `anonvz-atmb-op15o-defacement-2013-10-16`
+
+Verdict: **retain with corrections**. A Zone-H record and visible reconstruction directly document altered content on `etm.mil.ve` on 16 October 2013. They establish the public-site defacement and the displayed reivindication, not the intrusion method, the real operator, access to internal military systems, data theft, or operational disruption. A separately cited `www.atmb.mil.ve/robots.txt` mirror is dated 24 July 2013 and must not be conflated with the October event.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `audit-src-anonvz-atmb-op15o-defacement-2013-10-16-1` — [HackRead report](https://hackread.com/anonymous-defaces-venezuela-army-sites/) | Current page blocked by Cloudflare; archived article inspected | Reports Anonymous Venezuela's `#Op15O` claim, lists `etm.mil.ve` and `atmb.mil.ve`, links Zone-H, and says no data theft was reported. It does not independently prove the exploit, operator, or internal-system impact. | HackRead, Waqas; 16 October 2013 | Contemporaneous secondary report; high confidence for the published claim and target list | [19 October 2013 Wayback capture](https://web.archive.org/web/20131019035344id_/http://hackread.com/anonymous-defaces-venezuela-army-sites/); direct October mirror is stronger | Retain as corroboration, not primary technical proof; metadata and limitations corrected. |
+| `audit-src-anonvz-atmb-op15o-defacement-2013-10-16-2` — [elhacker.net forum post](https://foro.elhacker.net/noticias/sitios_web_del_ejercito_y_el_gobierno_de_venezuela_fueron_hackeados_por-t400773.0.html) | The originally stored `/trucos_google15.html` visibly returned 404; corrected live forum post inspected | Lists the ATMB domains and other alleged campaign targets and says sites remained altered at publication. It is a repost linked to an unavailable Softpedia España item, not an independent technical account. | `wolfbcn` on Foro elhacker.net; 16 October 2013 13:36 | Low-quality secondary repost | Live forum copy; dependency on unavailable Softpedia page disclosed | Correct the broken URL and retain only as context. |
+| `audit-src-anonvz-atmb-op15o-defacement-2013-10-16-3` — [October `etm.mil.ve` mirror](https://zonehmirrors.org/defaced/2013/10/16/etm.mil.ve/) | Live reconstructed artifact visibly inspected; archived original record metadata inspected | Shows an Anonymous Venezuela defacement page and `Hacked by R4lph`; Zone-H record 20993267 identifies `etm.mil.ve`, ColombianH as notifier, and save time 16 October 2013 05:57:49. It does not establish initial access or operator identity. | Zone-H / zonehmirrors.org; saved 16 October 2013 | Primary archive artifact; high confidence for altered public content/date | [Archived original Zone-H record](https://web.archive.org/web/20131022102903id_/http://zone-h.org/mirror/id/20993267); both media rows align | Add as primary and strongest evidence; classification/vector/claim references point here. |
+| `audit-src-anonvz-atmb-op15o-defacement-2013-10-16-4` — [July `www.atmb.mil.ve/robots.txt` mirror](https://zonehmirrors.org/defaced/2013/07/24/www.atmb.mil.ve/robots.txt) | Mirror artifact and archived original metadata inspected | Zone-H record 20349344 concerns `www.atmb.mil.ve/robots.txt` and was saved 24 July 2013. It documents another historical artifact, not an October second-domain impact. | Zone-H / zonehmirrors.org; 24 July 2013 | Primary archive for a contradiction/date-boundary | [Archived original Zone-H record](https://web.archive.org/web/20131022110510id_/http://zone-h.org/mirror/id/20349344) | Add as contradiction evidence so the two events remain separated. |
+
+No evidence row is an X/Twitter URL. Identifiers embedded in the defacement page were not treated as verified posts. The title, description, dates, victim accent and criticality, website-defacement rationale, web-surface vector, public-content impact, low severity, claimed-actor language, chronology, and verification limits were corrected. The Police Vargas record is a distinct victim in the same campaign; the July ATMB artifact is a separate event. No deletion is proposed.
+
+### Batch 4 transaction and restore checks
+
+- One transaction corrected both pre-existing source rows and the incident graph, added two separately inspected mirror rows, and invalidated 28 stale translations.
+- Post-transaction counts: 360 incidents, 1,081 evidence rows, 260 victims, 360 verification rows, and 12,022 translations.
+- Dangling classification/vector/attacker evidence references: zero inside the transaction and after clean restore.
+- The reviewed database was exported as PostgreSQL custom archive SHA-256 `101244b23d941980d95c2a79830148e6cb1f35e2218c1ca247d4fb9a4d3a4f2e` and clean-restored into `incident_audit_batch004_verify`.
+- The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
+- The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -199,14 +226,14 @@ The portable authority for continuing elsewhere is the committed `local-dumps/pr
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `d00604b510ecdbcae62464fd587287995e9819e18d1b314ecfa1a8e21f53bd0b`
+- Reviewed archive SHA-256: `101244b23d941980d95c2a79830148e6cb1f35e2218c1ca247d4fb9a4d3a4f2e`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch003_verify`
-- Clean-restore counts: 360 incidents, 1,079 evidence sources, 260 victims, 360 verification rows, 12,050 translations
+- Clean verification database: `incident_audit_batch004_verify`
+- Clean-restore counts: 360 incidents, 1,081 evidence sources, 260 victims, 360 verification rows, 12,022 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch003_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch004_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
