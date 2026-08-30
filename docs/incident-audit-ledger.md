@@ -2,7 +2,7 @@
 
 This is the durable, per-incident completion ledger for the individual review of `local-dumps/prod-full-dump.dump`. The immutable input SHA-256 is `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
-The inventory is ordered by `incident_date_summaries.primary_timeline_date`, with undated records last. `Pending` means no completed individual delegated review has been accepted. A row becomes `Reviewed` only after the root orchestrator has inspected the one-incident reviewer findings, recorded every checked source and its availability, applied or explicitly declined corrections, run the dangling-source integrity query, exported the reviewed checkpoint dump, and committed and pushed the checkpoint.
+The inventory is ordered by `incident_date_summaries.primary_timeline_date`, with undated records last. `Pending` means no completed individual delegated review has been accepted. Each pending incident must be assigned to its own `gpt-5.6-luna`/xhigh/Fast worker, exactly one incident per worker. A row becomes `Reviewed` only after the root orchestrator has inspected the one-incident reviewer findings, recorded every checked source and its availability, applied or explicitly declined corrections, run the dangling-source integrity query, exported and clean-restored the reviewed checkpoint dump, and committed and pushed the checkpoint.
 
 Deletion-candidate entries are recommendations only. No incident may be deleted without explicit user approval.
 

@@ -4,7 +4,7 @@
 
 Audit every incident in `local-dumps/prod-full-dump.dump` individually and produce a reviewed copy of the dump. The registry is intended to preserve a complete, verifiable history of cyber incidents affecting people, companies, nonprofits, government bodies, and other organizations in Venezuela.
 
-Run the new thread's root orchestrator as `gpt-5.6-sol` with **xhigh** reasoning. Use one delegated agent per incident, configured as `gpt-5.6-terra` with **high** reasoning (the available delegated 5.6 model is Terra; no model named Luna is exposed in the current harness). Work in batches of up to three delegated reviews so the root agent remains available to inspect and apply results.
+Run the root orchestrator as `gpt-5.6-sol` with **xhigh** reasoning on the **Fast** service tier. Delegate each incident to its own `gpt-5.6-luna` worker with **xhigh** reasoning on the **Fast** service tier: one incident per worker, exactly, and never multiple incidents for one reviewer. Schedule large batches of up to 30 one-incident workers while respecting the platform's actual hard concurrency limit, replenishing slots as workers finish. The current harness exposes four total concurrent agent slots, including the root, so it can run three delegated incident reviews at once. The sub-agent interface exposes the [Luna model](https://developers.openai.com/api/docs/models/gpt-5.6-luna) and xhigh reasoning overrides and identifies GPT-5.6 workers as using the priority tier; official OpenAI documentation states that [`priority` and `fast` select the same Fast processing behavior](https://developers.openai.com/api/docs/guides/fast-mode) for GPT-5.6. Do not substitute Terra or any other model if Luna is rejected: record the exact error and resolve the correct exposed Luna identifier first.
 
 ## Non-negotiable review rules
 
@@ -43,20 +43,18 @@ FROM (
 ) refs;
 ```
 
-## Persistence warning and recovery state
+## Persistence and recovery state
 
-The prior thread completed research and applied in-container changes for 53 verification rows, with zero dangling evidence references at the last check. However, that PostgreSQL container disappeared before a reviewed dump was exported. The current worktree contains only the untouched original dump:
+The durable checkpoint is commit `a3f627cadddf42f9eecebae741dd8a4c7a457a4e` on `t3code/review-incident-registries`. It contains:
 
-- Path: `local-dumps/prod-full-dump.dump`
-- SHA-256: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
+- Immutable source: `local-dumps/prod-full-dump.dump`, SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Portable reviewed working copy: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `4064676bab251f70a60642d9e62d1151c85d8af32a53cc7a4218db544f0148a9`.
+- Inventory: 360 incidents, 1,069 evidence sources, 260 victims, and 360 verification rows.
+- Completion state: 0 reviewed and 360 pending. Three earlier assignments were interrupted and returned no trustworthy result; reassign them normally.
 
-Do **not** claim the 53 database edits are present in the repository. Restore the original into a new local PostgreSQL container and either replay the audited conclusions from the originating thread or re-audit those records before counting them as complete. Export a checkpoint dump after every small batch so another runtime reset cannot discard the work.
+No audit DML had been applied at this checkpoint. A clean restore matched the source logically across all 16 public tables and had zero dangling evidence references. The earlier, lost-container thread had researched and reportedly changed 53 verification rows, but none of those unexported edits is present or counts as completed. Treat its conclusions below only as leads that must be independently revalidated by each incident's Luna reviewer and adjudicated by the root.
 
-Suggested checkpoint path:
-
-`local-dumps/prod-full-dump.reviewed-in-progress.dump`
-
-Keep the original dump unchanged. Verify its SHA-256 before each checkpoint commit.
+Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread
 
@@ -104,7 +102,7 @@ Do not delete these without explicit approval:
 
 ## Completion criteria
 
-1. Every incident has an individual high-reasoning delegated audit.
+1. Every incident has exactly one completed individual `gpt-5.6-luna`/xhigh/Fast delegated audit accepted by the root.
 2. Every applied change is transactional and passes the dangling-source check.
 3. Candidate deletions are presented to the user and are not executed without approval.
 4. The original dump hash remains unchanged.
