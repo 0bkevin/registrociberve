@@ -135,7 +135,7 @@ Resume from the earliest `Pending` ledger row. Do not replay Batch 1 through Bat
 
 Resume from the earliest `Pending` ledger row. Do not replay Batch 1 through Batch 6 SQL against this reviewed archive.
 
-### Latest applied checkpoint: Batch 7
+### Prior applied checkpoint: Batch 7
 
 - Durable batch commit: `8f97fe38153d115654a33f56eda40aa2156f4771` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–12 and 14. Batch 7 covers `_Sv247H41DZLCE3n6F8l6`; row 13 remains pending until its owner result is adjudicated/checkpointed.
@@ -147,6 +147,19 @@ Resume from the earliest `Pending` ledger row. Do not replay Batch 1 through Bat
 - The immutable source still has SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from the earliest `Pending` ledger row. Do not replay Batch 1 through Batch 7 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 8
+
+- Durable batch commit: pending content commit on `t3code/review-incident-registries`; replace this line immediately after push.
+- Completed ledger rows: 1–12, 14, and 15. Batch 8 covers `lBwyzh4PJw43goq0TcTXq`; row 13 remains the earliest pending row until its owner result is root-adjudicated/checkpointed.
+- Completion state: 14 reviewed and 346 pending. Worker proposals for rows 13 and 16 and later do not count until root-adjudicated, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `1d098e58951c2405cb8bf8174b80e29eb10afe03954c9a3f0587e93b15038dee`.
+- Current reviewed counts: 360 incidents, 1,093 evidence sources, 609 chronology rows, 260 victims, 360 verification rows, and 11,833 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-008.sql`; three individually inspected evidence rows and one recovery chronology row added, 33 stale translations invalidated, and no incident deleted.
+- Clean restore: `incident_audit_batch008_verify`, with matching counts, zero dangling references, and exact canonical count/content-hash matches across all 16 public tables against `incident_audit_reviewed`.
+- The immutable source still has SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from the earliest `Pending` ledger row. Do not replay Batch 1 through Batch 8 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
