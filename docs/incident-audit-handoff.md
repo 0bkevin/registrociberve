@@ -4,13 +4,14 @@
 
 Audit every incident in `local-dumps/prod-full-dump.dump` individually and produce a reviewed copy of the dump. The registry is intended to preserve a complete, verifiable history of cyber incidents affecting people, companies, nonprofits, government bodies, and other organizations in Venezuela.
 
-Run the root orchestrator as `gpt-5.6-sol` with **xhigh** reasoning on the **Fast** service tier. Delegate each incident to its own `gpt-5.6-luna` worker with **xhigh** reasoning on the **Fast** service tier: one incident per worker, exactly, and never multiple incidents for one reviewer. Schedule large batches of up to 30 one-incident workers while respecting the platform's actual hard concurrency limit, replenishing slots as workers finish. The current harness exposes four total concurrent agent slots, including the root, so it can run three delegated incident reviews at once. The sub-agent interface exposes the [Luna model](https://developers.openai.com/api/docs/models/gpt-5.6-luna) and xhigh reasoning overrides and identifies GPT-5.6 workers as using the priority tier; official OpenAI documentation states that [`priority` and `fast` select the same Fast processing behavior](https://developers.openai.com/api/docs/guides/fast-mode) for GPT-5.6. Do not substitute Terra or any other model if Luna is rejected: record the exact error and resolve the correct exposed Luna identifier first.
+Run the root orchestrator as `gpt-5.6-sol` with **xhigh** reasoning on the **Fast** service tier. Delegate each incident to its own `gpt-5.6-luna` worker with **xhigh** reasoning on the **Fast** service tier: one incident per owner, exactly, and never multiple incidents for one reviewer. Schedule up to 50 concurrent subagents, subject only to the runtime's enforced hard limit, and replenish slots continuously as workers finish. The current runtime explicitly exposes four total concurrent agent slots, including the root, so it presently enforces three concurrent delegated workers; use any higher limit automatically if the runtime exposes it later. The sub-agent interface exposes the [Luna model](https://developers.openai.com/api/docs/models/gpt-5.6-luna) and xhigh reasoning overrides and identifies GPT-5.6 workers as using the priority tier; official OpenAI documentation states that [`priority` and `fast` select the same Fast processing behavior](https://developers.openai.com/api/docs/guides/fast-mode) for GPT-5.6. Do not substitute Terra or any other model if Luna is rejected: record the exact error and resolve the correct exposed Luna identifier first.
 
 ## Non-negotiable review rules
 
 - Inspect every registry individually; do not replace individual review with a script or bulk heuristic.
 - Do not let delegated agents modify the database or repository. They research one incident and return concrete recommendations; the root applies direct, transactional SQL.
-- Inspect every existing evidence source and look for stronger primary, official, archival, or independent corroboration.
+- Inspect every existing evidence source individually and look for stronger primary, official, archival, or independent corroboration. Record a separate result for every source with its evidence ID, URL, accessibility, actual content and claim support, publication or account identity, date, primary/secondary quality, archive/corroboration, and verdict. Reachability alone never counts as review.
+- The incident owner must synthesize the complete one-incident review. For incidents with difficult or numerous sources, additional Luna/xhigh/Fast subagents may each investigate an individual source without changing the one-incident-per-owner rule. Track owner and source-helper assignments durably and prevent duplicate assignments.
 - For X/Twitter, do not treat an HTTP response as verification. Recover and inspect the actual post through T3 Preview when available, X oEmbed, and/or a preserved archive/embed. Record whether the post names the victim or only the wider campaign.
 - Check duplicates and incorrect victim/date/surface merges. A shared campaign is not by itself a reason to merge distinct victims.
 - Titles and descriptions must describe only what the evidence proves. Distinguish a public-site report from internal-system compromise, data exposure, or disruption of an organization's core service.
@@ -102,9 +103,10 @@ Do not delete these without explicit approval:
 
 ## Completion criteria
 
-1. Every incident has exactly one completed individual `gpt-5.6-luna`/xhigh/Fast delegated audit accepted by the root.
-2. Every applied change is transactional and passes the dangling-source check.
-3. Candidate deletions are presented to the user and are not executed without approval.
-4. The original dump hash remains unchanged.
-5. A reviewed copy is restored into a clean temporary database and checked before delivery.
-6. The reviewed dump copy and this handoff state are committed to the private repository.
+1. Every incident has exactly one completed individual `gpt-5.6-luna`/xhigh/Fast owner audit accepted by the root.
+2. Every attached evidence record has its own completed, documented source result; any source-helper assignment and its reconciliation by the incident owner and root are recorded.
+3. Every applied change is transactional and passes the dangling-source check.
+4. Candidate deletions are presented to the user and are not executed without approval.
+5. The original dump hash remains unchanged.
+6. A reviewed copy is restored into a clean temporary database and checked before delivery.
+7. The reviewed dump copy, incident ledger, source-level findings, report, and this handoff state are committed to the private repository.
