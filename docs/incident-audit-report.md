@@ -49,6 +49,7 @@ After every applied transaction, the dangling-source query from `docs/incident-a
 | 9 | `VbBnnVqDdj0gSjelvD4dy` | 1 | Claim-only retain-with-corrections; 8 individually inspected evidence rows added; 25 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`a9d078fa52a534b7f754234adf182d62fc5f4c92eb1118974a39ec18be20e76e`); clean-restored | `e07b6aa0f9a9a5c0c7ddd4e17e505e036f94dbba` |
 | 10 | `go4OXc2UOWw2XMqkFSBAZ` | 1 | Retain-with-corrections; 2 individually inspected institutional rows added; one bad stored link preserved and corrected; 38 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`bd4eab5bc2f3ad4e99c0c693bd490ec60bdf8a4cab24d953d940ad2f3bee399f`); clean-restored | `27682a316dd19a4e51776a2bc1375989f2b888e8` |
 | 11 | `EPrs1TEjQlRHlshc5LlRw` | 1 | Retain-with-corrections; 4 research/report and 4 exact X rows added; 36 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`b51936469c120d4fdeb0a28bdf9f0a762871894edc3f27a581940f37eec45d29`); clean-restored | `5f8eef9ac21f02648747a1282dddd6cce782eeb3` |
+| 12 | `XIIVYe8-bv87Iia6cIQgo` | 1 | Retain-with-corrections; linked screenshot row added; unsupported chronology removed; 26 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`ec810c6e9bf2d5d2e35c02277aaf63de7baf6fb6cfa4b7cb719f9736e9c0f8b1`); clean-restored | Batch 12 checkpoint |
 
 ## Batch 1 adjudication and source-level results
 
@@ -441,6 +442,31 @@ The corrected record preserves high confidence in occurrence and medium confiden
 - Post-transaction counts: 360 incidents, 1,111 evidence rows, 609 chronology rows, 260 victims, 360 verification rows, and 11,734 translations.
 - Dangling classification/vector/attacker evidence references: zero inside the transaction and after clean restore.
 - The reviewed database was exported as PostgreSQL custom archive SHA-256 `b51936469c120d4fdeb0a28bdf9f0a762871894edc3f27a581940f37eec45d29` and clean-restored into `incident_audit_batch011_verify`.
+- The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
+- The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 12 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_018_ivss_twitter`, assigned only `XIIVYe8-bv87Iia6cIQgo`. Root independently inspected both stored pages, opened and visually examined the original screenshot asset, checked the current `@ivssoficial` profile in the T3 browser without treating it as historical proof, searched for the unsupported Carlos Rotondaro attribution, reviewed the full graph/duplicates and reconciled all 27 linked translations before applying [`batch-012.sql`](incident-audit-sql/batch-012.sql).
+
+### `XIIVYe8-bv87Iia6cIQgo`
+
+Verdict: **retain with corrections**. Espacio Público's 9 June 2016 article reports that the official IVSS account was taken on 8 June, preserves a screenshot of a false message about Nicolás Maduro's hospitalization/condition, describes additional coma/wheelchair messages and says the account was recovered after about 25 minutes. Its annual chronology repeats the same source. No exact status ID, Twitter record, administrator statement, access method or operator identity was recovered. The stored statement that IVSS president Carlos Rotondaro attributed the event to an international destabilization plan has no support in either source or targeted research and was removed.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `Jef0hMjxwt1ICXHxLW-cI` — [Espacio Público dedicated report](https://espaciopublico.ong/hackearon-cuenta-en-twitter-del-ivss/) | Live page, date, body, source notation and linked image inspected | Reports 8 June takeover, false accident/coma/wheelchair messages, ~25-minute recovery and unidentified operators; links a screenshot. It supplies no status ID, method, platform log or Rotondaro statement. | Espacio Público; 9 June 2016; source line says IVSS on Twitter, 8 June | High-confidence contemporary civil-society report for the observed account event, not technical forensics | Annual chronology repeats it; image checked separately | Retain as primary evidence with narrow account-only claims and explicit technical limits. |
+| `-tv-2VVvaB39SeanGoTQZ` — [Espacio Público 2016 chronology](https://espaciopublico.ong/cronologia-2016-libertad-de-expresion-en-venezuela/) | Live exact 8 June entry inspected | Repeats the takeover, false accident messages, 25-minute recovery and unidentified operators, and links the dedicated report. | Espacio Público; page published 3 May 2017; underlying entry 8 June 2016 | Medium derivative public record | Same publisher/source, not independent corroboration | Retain as context only; correct date/category and dependence. |
+| `audit-src-ivss-2016-screenshot` — [original screenshot asset](https://espaciopublico.ong/wp-content/uploads/2016/06/WhatsApp-Image-20160608.jpg) | JPEG downloaded from the exact linked URL and visually inspected at original 600×499 resolution | Shows `IVSS @ivssoficial · 1 min` and the message claiming Maduro was hospitalized at Hospital Militar and in grave condition. No status ID or absolute timestamp is visible. | Screenshot attributed to `@ivssoficial`; 8 June 2016 context from parent page | Medium direct visual artifact, authentication limited | Hosted by the contemporaneous report; parent describes it as first attacker message | Add as primary archive artifact while stating that an isolated screenshot is not platform authentication. |
+
+No exact X status was available, so the root did not infer content from reachability. The current `@ivssoficial` profile loaded in T3 with its current post/follower information only; it was excluded from historical factual support. Account integrity and temporary availability are supported, while exfiltration, confidentiality loss and effects on the portal, beneficiary databases or social-security services remain unknown/unsupported. Root counted 27 linked translations: 26 belonged to changed or removed records and were invalidated; the victim-industry translation remains. The 2017 IVSS portal incident and 2022 IVSS account/NFT takeover are distinct events. No deletion is proposed.
+
+### Batch 12 transaction and restore checks
+
+- One transaction corrected both stored evidence rows and the incident/date/classification/vector/impact/severity/chronology/verification graph, added the screenshot artifact, removed one unsupported chronology event and invalidated 26 stale translations.
+- Post-transaction counts: 360 incidents, 1,112 evidence rows, 608 chronology rows, 260 victims, 360 verification rows, and 11,708 translations.
+- Dangling classification/vector/attacker evidence references: zero inside the transaction and after clean restore.
+- The reviewed database was exported as PostgreSQL custom archive SHA-256 `ec810c6e9bf2d5d2e35c02277aaf63de7baf6fb6cfa4b7cb719f9736e9c0f8b1` and clean-restored into `incident_audit_batch012_verify`.
 - The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
 - The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
