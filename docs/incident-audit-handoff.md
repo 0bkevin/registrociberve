@@ -1,0 +1,112 @@
+# Production incident registry audit handoff
+
+## Objective
+
+Audit every incident in `local-dumps/prod-full-dump.dump` individually and produce a reviewed copy of the dump. The registry is intended to preserve a complete, verifiable history of cyber incidents affecting people, companies, nonprofits, government bodies, and other organizations in Venezuela.
+
+Use one delegated agent per incident. The requested agent configuration for the continuation is `gpt-5.6-terra` with **high** reasoning (the available 5.6 model is Terra; no model named Luna is exposed in the current harness). Work in batches of up to three delegated reviews so the root agent remains available to inspect and apply results.
+
+## Non-negotiable review rules
+
+- Inspect every registry individually; do not replace individual review with a script or bulk heuristic.
+- Do not let delegated agents modify the database or repository. They research one incident and return concrete recommendations; the root applies direct, transactional SQL.
+- Inspect every existing evidence source and look for stronger primary, official, archival, or independent corroboration.
+- For X/Twitter, do not treat an HTTP response as verification. Recover and inspect the actual post through T3 Preview when available, X oEmbed, and/or a preserved archive/embed. Record whether the post names the victim or only the wider campaign.
+- Check duplicates and incorrect victim/date/surface merges. A shared campaign is not by itself a reason to merge distinct victims.
+- Titles and descriptions must describe only what the evidence proves. Distinguish a public-site report from internal-system compromise, data exposure, or disruption of an organization's core service.
+- Unknown facts should remain `NULL` when the schema permits. `incident_impacts.service_disrupted` is `NOT NULL`; when availability is unknown, use `false` only as the schema-required value and say so explicitly in `impact_description`.
+- Never delete an incident automatically. Add it to the candidate list for user approval.
+- When deleting/replacing evidence sources, update all classification, vector, and attacker source references in the same transaction.
+- Invalidate translations for every changed record and its changed children; stale translations are worse than missing translations.
+
+## Integrity check after every transaction
+
+Run this query and require `0`:
+
+```sql
+SELECT count(*)
+FROM (
+  SELECT c.source_id
+  FROM incident_classifications c
+  LEFT JOIN incident_evidence_sources e ON e.id = c.source_id
+  WHERE c.source_id IS NOT NULL AND e.id IS NULL
+  UNION ALL
+  SELECT v.source_id
+  FROM incident_vectors v
+  LEFT JOIN incident_evidence_sources e ON e.id = v.source_id
+  WHERE v.source_id IS NOT NULL AND e.id IS NULL
+  UNION ALL
+  SELECT a.claim_source_id
+  FROM incident_attackers a
+  LEFT JOIN incident_evidence_sources e ON e.id = a.claim_source_id
+  WHERE a.claim_source_id IS NOT NULL AND e.id IS NULL
+) refs;
+```
+
+## Persistence warning and recovery state
+
+The prior thread completed research and applied in-container changes for 53 verification rows, with zero dangling evidence references at the last check. However, that PostgreSQL container disappeared before a reviewed dump was exported. The current worktree contains only the untouched original dump:
+
+- Path: `local-dumps/prod-full-dump.dump`
+- SHA-256: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
+
+Do **not** claim the 53 database edits are present in the repository. Restore the original into a new local PostgreSQL container and either replay the audited conclusions from the originating thread or re-audit those records before counting them as complete. Export a checkpoint dump after every small batch so another runtime reset cannot discard the work.
+
+Suggested checkpoint path:
+
+`local-dumps/prod-full-dump.reviewed-in-progress.dump`
+
+Keep the original dump unchanged. Verify its SHA-256 before each checkpoint commit.
+
+## Audited conclusions available from the originating thread
+
+The prior thread individually reviewed a substantial first segment, including the following named records and campaign entries. These conclusions need replay/revalidation because their container was lost:
+
+- El Pitazo DDoS, PROVEA, Acción Solidaria, COFAVIC, Correo del Caroní, Conferencia Episcopal Venezolana, and TeamHDP/Carnet de la Patria.
+- MercadoLibre Venezuela (28 July), MUD/Unidad Venezuela (29 July and 6 August), and the CNE incident of 31 July.
+- The Binary Guardians targets: MPPEUCT, Armada, VTV, CANTV, Bancaribe, Asamblea Nacional, Caracas, CENCOEX, CIARA, CICPC, CNE, CONATEL, Despegar, Digitel, and DIRECTV.
+- Earlier reviewed records also covered VenApp, CICPC, Asamblea Nacional, Updrone, TSJ, Patria, DGCIM, Ministerio Público, MPPRE, Aviación Militar Bolivariana, SENIAT, Billetera Móvil, Conviasa, MPPRIJP, Televen, CONATEL, BANFANB, Alcaldía de Caracas, teleSUR, ABAE, Contraloría, Bancamiga, Portuguesa, MPP Trabajo, PCV, Movistar, CANTV, SAIME, VTV, INPC, SISGECCOM, TVES, Economía y Finanzas, embajadas de Polonia y Austria, San Fernando, Tarek William Saab, and Movilnet.
+
+Important evidence decisions from the latest completed batch:
+
+- CNE, 7 August 2017: retain as a confirmed public-site defacement with same-day restoration; DNS redirection is a later official campaign-level allegation, not proven for the individual CNE host; no electoral data/system impact.
+- CONATEL, 7 August 2017: retain as a direct actor claim with unknown portal effect. Keep the 15 August `registro.nic.ve` access limitation as separately scoped context, not proof of portal compromise.
+- CICPC, 7 August 2017: independently named as affected, but outcome/vector unknown; no evidence of police-system or data impact.
+- CENCOEX: retain as press-confirmed public-portal unavailability, not defacement or compromise of currency-control systems.
+- CIARA and Caracas: retain only as low-confidence target-list records with no proven technical effect.
+- Digitel and Despegar: retain as reported public-website unavailability based chiefly on Fran Monroy's oEmbed-verified post; no mobile-network/travel-service/internal-system impact.
+- DIRECTV: retain only as a reported `directv.com.ve` target; no evidence of satellite-TV disruption.
+- Bancaribe: retain only as an `undetermined` target-list record unless project policy requires target-specific corroboration.
+
+## User-approval deletion candidates
+
+Do not delete these without explicit approval:
+
+- `tbguardians-antv-2017-07-31` — strongest deletion recommendation; no reliable target-specific evidence, and a pre-event archive already showed the ANTV account suspended.
+- `ZOwEqnbK63nHE7LiUxpR8` — Smartmatic/CNE false-allegation record.
+- `YvNY4Ytg7xzP5-S27OeHl` — unsupported King Bike record.
+- `O740EjEPPUgOUv0LihwoI` — Farmatodo payment issue, questionable cyber-incident fit.
+- `ZERY3QpFnFaM1xKZ0gt0x` — probable Presidency duplicate.
+- `K5lIn4nmB07XeeUzyCi7S` — MPPRE targeting problem.
+- `Fa9VLCaHV-Kxy55gRytle` — AMB record relying on unrecoverable X evidence.
+- `OQahJKIpNQu2ZtNlc2LY5` — MPP Trabajo anomalous default-Apache evidence.
+- `rmgcCKxmUpw_legsLYCb9` — Movistar record supported only by X.
+- `I6-rrPUvtiMBpKpzf8IUp` — SAIME target-list claim.
+- `jij-WkePpLZNm6fcbuDmE` — CANTV secondary-only report.
+- `auiyx7h1shYu4_2vVqrYG` — INPC X-only report.
+- `qkl4sB9dwLXkDRlrWlHfg` — SISGECCOM third-party claim.
+- `S0g7rEt8ONiUsG1p7zbUn` — vague TVES post.
+- `Qnj6u3vQ3OjZQuMJ_pcsd` — unverified Poland Embassy X report.
+- `ZsERpd3VKAHBNI88y0VC5` — ambiguous Tarek William Saab record.
+- `cTc8wvbkLsG_FDGy5Rb6W` — Táchira candidate.
+
+`tbguardians-bancaribe-2017-08-07` is only a conditional candidate if the project adopts a policy requiring a second target-specific corroborator.
+
+## Completion criteria
+
+1. Every incident has an individual high-reasoning delegated audit.
+2. Every applied change is transactional and passes the dangling-source check.
+3. Candidate deletions are presented to the user and are not executed without approval.
+4. The original dump hash remains unchanged.
+5. A reviewed copy is restored into a clean temporary database and checked before delivery.
+6. The reviewed dump copy and this handoff state are committed to the private repository.
