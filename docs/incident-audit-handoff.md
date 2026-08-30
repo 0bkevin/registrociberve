@@ -85,6 +85,7 @@ Resume from the earliest `Pending` ledger row. Do not replay Batch 1 or Batch 2 
 
 ### Latest applied checkpoint: Batch 3
 
+- Durable batch commit: `3e52629bcd6708136c97eff78093367ae0612494` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–8. Batch 3 covers `n33-rocio-san-miguel-twitter-2011-09` and campaign aggregate `tCJ7XuydwX_ysN_I_Eg8c`.
 - Completion state: 8 reviewed and 352 pending. Worker proposals that are not yet root-adjudicated, exported, clean-restored, committed, and pushed remain pending.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `d00604b510ecdbcae62464fd587287995e9819e18d1b314ecfa1a8e21f53bd0b`.
