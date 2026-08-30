@@ -150,7 +150,7 @@ Resume from the earliest `Pending` ledger row. Do not replay Batch 1 through Bat
 
 ### Latest applied checkpoint: Batch 8
 
-- Durable batch commit: pending content commit on `t3code/review-incident-registries`; replace this line immediately after push.
+- Durable batch commit: `fdf321456d58060aa55c5c1ecc5148b9e8680748` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–12, 14, and 15. Batch 8 covers `lBwyzh4PJw43goq0TcTXq`; row 13 remains the earliest pending row until its owner result is root-adjudicated/checkpointed.
 - Completion state: 14 reviewed and 346 pending. Worker proposals for rows 13 and 16 and later do not count until root-adjudicated, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `1d098e58951c2405cb8bf8174b80e29eb10afe03954c9a3f0587e93b15038dee`.
