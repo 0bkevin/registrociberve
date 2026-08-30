@@ -4,7 +4,7 @@
 
 Audit every incident in `local-dumps/prod-full-dump.dump` individually and produce a reviewed copy of the dump. The registry is intended to preserve a complete, verifiable history of cyber incidents affecting people, companies, nonprofits, government bodies, and other organizations in Venezuela.
 
-Use one delegated agent per incident. The requested agent configuration for the continuation is `gpt-5.6-terra` with **high** reasoning (the available 5.6 model is Terra; no model named Luna is exposed in the current harness). Work in batches of up to three delegated reviews so the root agent remains available to inspect and apply results.
+Run the new thread's root orchestrator as `gpt-5.6-sol` with **xhigh** reasoning. Use one delegated agent per incident, configured as `gpt-5.6-terra` with **high** reasoning (the available delegated 5.6 model is Terra; no model named Luna is exposed in the current harness). Work in batches of up to three delegated reviews so the root agent remains available to inspect and apply results.
 
 ## Non-negotiable review rules
 
