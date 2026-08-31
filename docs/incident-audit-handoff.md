@@ -1040,3 +1040,13 @@ Do not replay Batch 1 through Batch 70 against this archive.
 - Earliest pending row remains 72. Eleven first source-helper launches for rows 72, 76–78, 82, 84–85, 87–89 and 91 failed before model admission because isolated `CODEX_HOME` directories lacked authentication; every log returned the exact error `HTTP error: 401 Unauthorized, url: wss://api.openai.com/v1/responses` and no result. This was not a Luna-override rejection. All eleven were immediately relaunched through the authenticated machine configuration with the same exact Luna/xhigh/Fast settings; together with continuing owners, the authenticated standalone pool contains 13 live sessions and should be replenished only slot-for-slot. Collaboration source helpers continue for rows 152, 187 and 193; completed source-helper results for rows 155, 163, 196 and 200 await Root reconciliation.
 
 Do not replay Batch 1 through Batch 71 against this archive.
+
+### Latest applied checkpoint: Batch 72
+
+- Completed rows 1–71, 73–75, 176, 181, 183, 188 and 200: 79 reviewed and 281 pending. Row 200 owner `inc_200_mqs_r4` and source helper `inc_200_mqs_sources_r5`, exact Luna/xhigh/Fast; no collaboration session UUID exposed.
+- The MásQueSeguridad record is retained as an exact @White_Hunters availability claim. The target card and all three media were visibly inspected: two images establish identity, while the actor-controlled Check-Host screenshot lacks date/measurement metadata. DDoS and outage remain unconfirmed. Both stored sources were corrected, 26 translations invalidated and nothing deleted.
+- Reviewed archive SHA-256 `af6b3110b982c2deb5a5be5f36f511291b2cc45d2b13a7ce5e9ab8b41b933367`; counts 360/1,192/612/260/371/360/8,953 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch072_verify`: all seven integrity checks zero and all 18 canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 17:08:59 UTC. Immutable original hash remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Earliest pending row remains 72. Authenticated standalone helpers continue for rows 72, 76–78, 82, 84–85, 87–89 and 91; collaboration source helpers continue for rows 152, 187 and 193. Completed helper results for rows 155, 163 and 196 await Root reconciliation.
+
+Do not replay Batch 1 through Batch 72 against this archive.

@@ -763,6 +763,27 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between the working database and clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 72 adjudication and source-level results
+
+Ledger row 200, `rjZaBwk1sNtvHcP8tVOnj`, received one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_200_mqs_r4` and one reconciled Luna/xhigh/Fast source-helper review from `inc_200_mqs_sources_r5`. Root rebuilt the graph, independently rendered the exact target card, visually inspected all three target media at full resolution, reused its immediately preceding independent inspection of the complete El Estímulo body and all five exact campaign cards, and checked all 360 rows for duplicates.
+
+The record is retained as a target-specific actor availability claim, not a confirmed DDoS. The visible @White_Hunters card says the portal was “derribado.” Two images identify the site/company; a third actor-controlled Check-Host screenshot shows timeouts from multiple locations but has no date, response codes, IP addresses, permanent report link or independent custody. No victim statement, telemetry, method, duration, internal access, alteration, exfiltration, loss or government relationship is corroborated.
+
+| Evidence | Separate accessibility/content result | Publisher/date/quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `b3Qtn1sYNvjFCJfmGqBLN` — status `1822500764142477472` | Official exact card visibly shows @White_Hunters saying `masqueseguridad(.)info` was “derribado.” Three media inspected: victim homepage, victim footer/contact and actor-supplied Check-Host timeouts. | @White_Hunters / ASTRA-CYBER HUNTERS, 11 August 2024, 05:10 UTC; medium for claim publication, low for event truth. | No independent measurement or victim statement. Current/archive site confirms company identity only. | Retain as exact target claim; reject DDoS, government affiliation and confirmed outage. |
+| `52gPA2D8aM6OuT9ouNUe1` — El Estímulo | Full body and five exact/nested cards inspected. Neither article nor cards name MásQueSeguridad; the article is dated 2 August and contains an internal “31 de agosto” error. | Redacción El Estímulo, 2 August 2024; medium campaign reporting. | Shared across 18 victim rows; not independent target corroboration. | Retain as context only, not support for this private-company event. |
+
+The exact-card root screenshot SHA-256 is `2f90caa5eeeb418bd0f7b9e1c2126e4cbca7296efa7e35591f49aadea266db7f`. The three full-resolution media SHA-256 values are `ca15b95259e83dad75e152f5c8dd49962f6f0a07bc83addde7ba69be08f50a40`, `93111d077d8e3eeec541a348265692b0f28c66ebd73ba38c74cdaecc9ec0ce45` and `b1f5dc6fc00c03fefe8886daf4394f779b222176363ec23ba6ea44f11acd3610`. No duplicate or deletion is proposed.
+
+### Batch 72 transaction and restore checks
+
+- `batch-072.sql` corrected both evidence rows and the complete graph, invalidated 26 stale incident-local translations while preserving the unchanged victim-industry translation, and deleted nothing.
+- Counts: 360 incidents, 1,192 evidence rows, 612 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows and 8,953 translations.
+- Live and clean restore `incident_audit_batch072_verify` each returned zero for all seven integrity checks; all 18 canonical table hash/count lines matched exactly.
+- Reviewed archive SHA-256 `af6b3110b982c2deb5a5be5f36f511291b2cc45d2b13a7ce5e9ab8b41b933367`; PostgreSQL custom 1.16-0 gzip archive created 2026-08-31 17:08:59 UTC by PostgreSQL 18.6.
+- Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 71 adjudication and source-level results
 
 Ledger row 188, `_ydtE4S4mOxAvZjoUaqrm`, received one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_188_movilnet_r4` and one independently reconciled Luna/xhigh/Fast source-helper review from `inc_188_movilnet_sources_r5`. Root rebuilt the complete graph, opened both accessible source bodies, inspected the relevant graphics, independently rendered the missing primary card and all five exact El Estímulo campaign cards, and checked the full inventory for duplicates.
