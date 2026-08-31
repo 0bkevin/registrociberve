@@ -464,6 +464,21 @@ Resume from ledger row 37, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 38, the earliest `Pending` row. Do not replay Batch 1 through Batch 31 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 32
+
+- Durable content commit: pending on `t3code/review-incident-registries`; push immediately, then replace this line with its exact hash in a metadata checkpoint.
+- Completed ledger rows: 1–38. Batch 32 covers `tbguardians-vtv-2017-07-31` under its unique `inc_038_vtv_july31` Luna/xhigh/Fast owner, recovered from completed session `01a0553b-b792-70c1-aec4-4173fc3910ab`.
+- Completion state: 38 reviewed and 322 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `6d5537f5e3a70e4c195d4a71502417d7f1e8137dd6902e4fd476726b52fd86da`.
+- Current reviewed counts: 360 incidents, 1,163 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,012 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-032.sql`; all five stored evidence rows and the complete graph were corrected, seven exact X posts were browser-inspected, 59 stale translations were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain an independently observed temporary VTV portal outage with claimed-actor attribution; remove unsupported defacement, DNS, DDoS, integrity, data, internal-system and television-signal assertions.
+- Clean restore: `incident_audit_batch032_verify`, with matching counts, zero dangling references, zero orphan evidence rows/duplicate evidence orders/duplicate chronology sequences, and exact canonical count/content-hash matches across all 16 public tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 03:06:22 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 39, the earliest `Pending` row. Do not replay Batch 1 through Batch 32 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread

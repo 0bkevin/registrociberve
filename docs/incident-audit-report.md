@@ -1064,6 +1064,35 @@ The corrected graph now uses `undetermined / unconfirmed_actor_claim`, an unknow
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 02:58:44 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 32 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_038_vtv_july31`, assigned only `tbguardians-vtv-2017-07-31` in completed session `01a0553b-b792-70c1-aec4-4173fc3910ab`. Root verified the worker model/effort and full proposal, independently inspected all five source pages and archive availability, rendered seven exact X statuses, queried all 360 incidents for duplicate VTV events, and reconciled the complete graph before applying [`batch-032.sql`](incident-audit-sql/batch-032.sql).
+
+### `tbguardians-vtv-2017-07-31`
+
+Verdict: **retain with corrections**. CNN supplied the decisive target-specific observation: it checked that VTV's portal was still unavailable around 11:00 local time while other government sites were functioning. That supports a temporary portal outage. An exact rendered actor post states `VTV.GOB.VE DOWN`, but it is a claim of responsibility, not proof that the actor caused the observed state. Espacio Público and HispanTV indicate same-day recovery. No reviewed source establishes defacement, DNS redirection, DDoS, internal access, television-signal interruption or data impact.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|
+| `tbguardians-vtv-2017-07-31-source-1` — [WRAL/CNN Español](https://www.wral.com/archive/16851590/) | Owner and root rendered and inspected the exact page | Reports that the actor included VTV, reproduces its `VTV.GOB.VE DOWN` claim, and says CNN checked the portal remained out of service around 11:00 local. It supplies no target screenshot, telemetry, method or victim confirmation. | CNN Español republication on WRAL; 31 July 2017 17:51:12 UTC; high target relevance | No Wayback snapshot returned; the independent CNN availability check is the strongest corroboration | Retain as primary evidence for temporary portal unavailability, not for causality or technical method. |
+| `tbguardians-vtv-2017-07-31-source-2` — [Espacio Público](https://espaciopublico.ong/vulneran-web-gobierno-tras-anuncio-eleccion-anc/) | Owner and root rendered and inspected the live body and metadata | Names Venezolana de Televisión among sites reportedly listed by the actor. At 16:00 only Communes and PNB remained down, so VTV was no longer in that subset. No exact VTV post or artifact is linked. | Espacio Público / Fátima Arévalo; 31 July 2017 20:54:58 UTC; contemporary NGO reporting, medium target confidence | Wayback snapshot from 2 August 2017 | Retain as claim/recovery corroboration, not forensic confirmation. |
+| `tbguardians-vtv-2017-07-31-source-3` — [PanAm Post](https://panampost.com/sabrina-martin/2017/07/31/la-resistencia-online-en-venezuela/) | Direct Chromium render returned Cloudflare 403; owner and root inspected a same-page text recovery | Explicitly names `VTV.gob.ve` among portals described as hacked/inaccessible and generically mentions suspended servers. It does not map each observed condition to a target or prove cause. | PanAm Post / Sabrina Martín; 31 July 2017 15:51:12 UTC; contemporary secondary report, medium | No Wayback snapshot returned; text mirror is the same source, not independent corroboration | Retain as target-specific contemporaneous corroboration with its limitations explicit. |
+| `tbguardians-vtv-2017-07-31-source-4` — [HispanTV](https://www.hispantv.com/noticias/venezuela/349076/hackean-consejo-electoral-asamblea-constituyente) | Owner and root rendered and inspected the live article | Citing Cuba Debate, says the actor reported a successful attack on VTV and that CNE/VTV later worked normally. No exact VTV post, screenshot or technical detail. | HispanTV; 31 July 2017 16:21, timezone undeclared; secondary/derivative, medium | Wayback snapshot from 2 August 2017; recovery agrees with Espacio Público | Retain as secondary claim and same-day-recovery corroboration. |
+| `tbguardians-vtv-2017-07-31-source-5` — [Freedom House](https://freedomhouse.org/country/venezuela/freedom-net/2018) | Owner and root rendered and inspected the relevant full passage | Documents the roughly 40-site campaign and names several targets, but not VTV or its domain. | Freedom House; 2017–2018 coverage; high-quality retrospective context | 2020 Wayback snapshot; underlying references are campaign/CNE-level | Retain as context only and remove false VTV-specific relevance. |
+
+Root rendered the exact actor status `891974719053983745`: account `@TBGuardians`, text `VTV.GOB.VE DOWN!! GRACIAS A #thebinaryguardians`, visible time 10:51 UTC on 31 July 2017. It was verified as a target-specific claim and deliberately not added as a sixth evidence row because the incident owner had not separately opened it as an attached source. Root also rendered campaign statuses `891965775463841792`, `891959507391098880` and `891995297479405568`; exact statuses `891996363097026560` (Ghostbar) and `891964460239335426` returned `Not found`; `891970579972149249` visibly concerns only CNE. URL or HTTP reachability was never accepted as post content.
+
+The corrected graph now classifies an observed website outage, uses an unknown vector, restricts impact to temporary availability of `vtv.gob.ve`, records same-day recovery without inventing continuous downtime, aligns victim criticality to `important`, and retains medium-confidence claimed-actor attribution. `QiWTnt3SIbbREle1aoa5r` is a separate 2024 VTV claim, not a duplicate.
+
+### Batch 32 transaction and restore checks
+
+- One transaction corrected all five stored sources and the complete incident/date/victim-link/classification/vector/impact/severity/attacker/chronology/verification graph, invalidated 59 stale translations, and deleted no incident, source or victim.
+- Post-transaction counts: 360 incidents, 1,163 evidence rows, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,012 translations.
+- Dangling classification/vector/attacker references, orphan evidence rows, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `6d5537f5e3a70e4c195d4a71502417d7f1e8137dd6902e4fd476726b52fd86da`; clean verification database: `incident_audit_batch032_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:06:22 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -1076,17 +1105,17 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–37 are complete at the Batch 31 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–38 are complete at the Batch 32 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `97bbd716a19155bcf6c2c662033a00121d334c40c585f94c65ee24417787f5ef`
+- Reviewed archive SHA-256: `6d5537f5e3a70e4c195d4a71502417d7f1e8137dd6902e4fd476726b52fd86da`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch031_verify`
-- Clean-restore counts: 360 incidents, 1,163 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,071 translations
+- Clean verification database: `incident_audit_batch032_verify`
+- Clean-restore counts: 360 incidents, 1,163 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,012 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
 - Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch030_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
