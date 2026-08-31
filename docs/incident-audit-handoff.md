@@ -780,7 +780,7 @@ Resume from ledger row 58, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 59, the earliest `Pending` row. Do not replay Batch 1 through Batch 52 SQL against this reviewed archive.
 
-### Latest applied checkpoint: Batch 53
+### Prior applied checkpoint: Batch 53
 
 - Durable content commit: `98a671d2df2f621ee866b30bc33e0329dd407060` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–59. Batch 53 covers `tbguardians-intt-2017-08-07` under its unique `cli-059` Luna/xhigh/Fast owner, session `01a05548-b7a7-7591-9952-884a851f7740`.
@@ -794,6 +794,21 @@ Resume from ledger row 59, the earliest `Pending` row. Do not replay Batch 1 thr
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from ledger row 60, the earliest `Pending` row. Do not replay Batch 1 through Batch 53 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 54
+
+- Durable content commit: `CONTENT_COMMIT_PENDING` on `t3code/review-incident-registries` (to be pushed to origin before this metadata-only update).
+- Completed ledger rows: 1–60. Batch 54 covers `tbguardians-ivss-2017-08-07` under its unique `cli-060` Luna/xhigh/Fast owner, session `01a05548-b81d-7a82-9ff9-77b44451cbfa`.
+- Completion state: 60 reviewed and 300 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `7088929a2e138e7e6833429c9eee5fc81e9d2735858d28a75856c499ae3f4272`.
+- Current reviewed counts: 360 incidents, 1,179 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 9,783 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-054.sql`; all four stored evidence rows and the complete graph were corrected, three exact X posts were individually browser-rendered, all 70 stale translations attached to changed records were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain as a medium-confidence report that IVSS was a campaign target. IT Projects publishes the exact domain and El Pitazo/EFE name IVSS or Seguro Social, but no target-specific evidence proves defacement, unavailability, DNS redirection, duration, recovery, internal access, data impact or social-security-service disruption.
+- Clean restore: `incident_audit_batch054_verify`, with matching counts, zero dangling references, zero orphan evidence/victim links, zero duplicate evidence orders/chronology sequences, and exact canonical count/content-hash matches across all 18 public audit tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 05:16:38 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 61, the earliest `Pending` row. Do not replay Batch 1 through Batch 54 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 

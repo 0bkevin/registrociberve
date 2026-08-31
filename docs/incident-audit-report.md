@@ -763,6 +763,36 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between the working database and clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 54 adjudication and source-level results
+
+Ledger row 60, `tbguardians-ivss-2017-08-07`, received exactly one completed independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-060` (session `01a05548-b81d-7a82-9ff9-77b44451cbfa`). Root independently rebuilt the graph, recorded a separate IVSS-specific result for all four stored sources, rendered all three exact embedded X statuses, and checked the full inventory for IVSS duplicates.
+
+The result is a medium-confidence report that IVSS was a campaign target. IT Projects expressly lists `http://IVSS.GOB.VE`; El Pitazo names Seguro Social/IVSS; and the EFE source family names Seguro Social. None supplies a target-specific artifact or maps a technical condition to IVSS. El Economista's exact live URL returned its geographic/security block to Root, so its owner-inspected content was reconciled against the complete identical EFE dispatch in stored source 4 and was not counted as independent corroboration.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-ivss-2017-08-07-source-1` — El Pitazo | Full rendered article names Seguro Social/IVSS twice, but gives no target condition and warns campaign-list pages had mixed states. | Redacción El Pitazo, with information from EFE; 7 August 2017; medium contemporary secondary report. | Three exact embedded posts rendered; none names IVSS. | Retain for named campaign inclusion only. |
+| `tbguardians-ivss-2017-08-07-source-2` — IT Projects | Full rendered article lists `http://IVSS.GOB.VE`; broad defacement narrative has no IVSS artifact. | IT Projects C.A.; 7 August 2017; medium secondary technical-news article. | Exact domain resolves identity, not condition. | Retain as strongest exact-domain target-list evidence. |
+| `tbguardians-ivss-2017-08-07-source-3` — El Economista/EFE | Exact URL visibly returned a live geographic/security block to Root. Unique owner inspected the page; Root reconciled its claims against complete same-wire source 4. | EFE via El Economista; 7 August 2017, 13:56; good wire source but not currently root-accessible. | Same source family as source 4; no independent count. | Retain at medium confidence with explicit access limitation. |
+| `tbguardians-ivss-2017-08-07-source-4` — 14ymedio/EFE | Full rendered article says the actor claimed Seguro Social among about 20 additional pages; aggregate EFE observation does not map a condition to IVSS. | EFE via 14ymedio; 7 August 2017, 13:17; strong contemporary wire report. | Complete accessible copy of source-3 family. | Retain for attributed named-target reporting only. |
+
+| Exact X status | Rendered result | IVSS support | Verdict |
+|---|---|---|---|
+| `894602070535307264` | Visible generic repeat-fall statement by `@TBGuardians`. | No target name. | Campaign context only. |
+| `894605236001787905` | Visible generic `#ResistenciaEnLaRed` message by `@TBGuardians`. | No target name. | Political context only. |
+| `894585636493066240` | Visible official Assembly report about its own site. | Different victim. | Explicitly rejected. |
+
+No exact duplicate exists. The 2016 and 2022 IVSS records concern X-account misuse rather than this portal claim; other 7 August records are separate victim-scoped campaign entries. No incident or evidence deletion is proposed.
+
+### Batch 54 transaction and restore checks
+
+- One transaction corrected all four stored evidence rows and the complete graph, invalidated all 70 stale translations attached to changed records, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,179 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 9,783 translations.
+- Dangling classification/vector/attacker references, orphan evidence/victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `7088929a2e138e7e6833429c9eee5fc81e9d2735858d28a75856c499ae3f4272`; clean verification database: `incident_audit_batch054_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 05:16:38 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 52 adjudication and source-level results
 
 Ledger row 58, `tbguardians-inpsasel-2017-08-07`, received exactly one completed independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-058` (session `01a05548-b51c-7772-b222-c62c0ab7c569`). Root independently rebuilt the graph, recovered and inspected both stored pages, corrected the owner's IT Projects access limitation through rendered Chromium, rendered all three exact El Pitazo X statuses, and checked the full inventory for INPSASEL duplicates.
