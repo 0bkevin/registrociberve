@@ -563,6 +563,41 @@ No X/Twitter evidence row or exact historical status is attached, and targeted r
 - The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
 - The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 16 adjudication and source-level results
+
+Batch 16 contains the accepted one-incident Luna/xhigh/Fast audit for row 22 (`inc_022_gdc`, assigned only `kapustkiy-gdc-data-breach-2017-01-14`) and a transparent root supplemental correction to row 21. While following GDC's live Security Affairs link, root recovered the exact shared Pastebin `ud0pewGL` in Wayback capture `20170115222028`. The artifact separately labels GDC, SNV and `www.estudiosydesastres.gob.ve`; that target-specific Estudios y Desastres section materially supersedes Batch 15's statement that no artifact had been recovered. Root inspected the full archive without copying personal values into the registry/report, reconciled the discovery against both incident graphs, and applied [`batch-016.sql`](incident-audit-sql/batch-016.sql).
+
+### Supplemental correction: `kapustkiy-funvisis-estudiosydesastres-2017-01-14`
+
+The archived Pastebin is a direct actor-controlled artifact dated 11 January 2017. It labels the correctly spelled Estudios y Desastres domain and visibly contains claimed names/contact information, usernames, and plaintext or hash-like password values. This strengthens the record from an unattributed aggregate claim to a medium-confidence claimed disclosure with a target-specific artifact. It does **not** forensically authenticate the origin of those values or prove the underlying intrusion. Softpedia's 14 January article remains separately documented in Batch 15; its misspelling and ambiguous cross-domain summary are now reconciled against the archived target label.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `audit-src-funvisis-kapustkiy-paste-2017` — [Pastebin `ud0pewGL`](https://pastebin.com/ud0pewGL) ([Wayback capture](https://web.archive.org/web/20170115222028id_/http://pastebin.com:80/ud0pewGL)) | Current page returns exact Pastebin 404; complete contemporaneous capture opened and inspected | Page labels `Target: www.estudiosydesastres.gob.ve` and includes apparent personal/contact information, usernames and password/hash-like values. It also keeps GDC and SNV in separate sections. Individual sensitive values were not copied or redistributed. | Pastebin page attributed to Kapustkiy; visible 11 January 2017, edited | Medium direct evidence of the public claim/artifact; actor-controlled and unauthenticated | Exact ID linked by contemporary Security Affairs; capture made 15 January. No server logs or official/independent forensic validation | Add as primary threat-actor claim; correct row 21 date/classification/vector/impact while retaining provenance uncertainty. |
+
+Row 21 now uses 11 January as the public claim date, medium confidence in a claimed information leak/SQLi web vector, and explicit claimed personal/credential exposure with unconfirmed exfiltration/provenance. No service outage is reported. The prior 23 translations had already been removed in Batch 15, so no additional stale translation existed for the newly corrected canonical text. No deletion or duplicate merge is proposed.
+
+### `kapustkiy-gdc-data-breach-2017-01-14`
+
+Verdict: **retain with corrections**. The exact archived Pastebin labels `www.gdc.gob.ve`, publishes a traversal/LFI URL aimed at `/etc/passwd`, and shows output formatted as that Unix account file. Security Affairs directly links the artifact and quotes Kapustkiy. This supports a target-specific public intrusion claim and purported file disclosure at medium confidence; it does not provide a server log, captured request/response, official confirmation or independent authentication. The user/contact databases and “around 900 records” referenced in aggregate coverage belong to separate target sections and were removed from GDC's impact.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `audit-src-kapustkiy-gdc-data-breach-2017-01-14-1` — [Security Affairs](https://securityaffairs.com/55312/hacking/kapustkiy-hacked-government-of-venezuela.html) | Live page, metadata, full body, actor quote, LFI path and Pastebin link inspected | Names GDC, reproduces the target-specific traversal URL and quotes Kapustkiy. It expressly puts roughly 800 users and 52 accounts in the other two sites, not GDC. No logs or official validation. | Pierluigi Paganini, Security Affairs; 14 January 2017 08:08:58Z | Medium primary-adjacent media source based on direct actor material | Exact Pastebin link resolves to current 404 but survives in Wayback | Retain; correct title/language/category, separate target impacts, and qualify the claim. |
+| `audit-src-kapustkiy-gdc-data-breach-2017-01-14-2` — [Hackmageddon timeline](https://www.hackmageddon.com/2017/01/30/1-15-january-2017-cyber-attacks-timeline/) | Live exact entry and master-table row inspected | Indexes GDC on 14 January with LFI/SQLi and roughly 900 Pastebin records. It links Security Affairs and does not independently validate the event; its count/technique aggregate separate sections. | Hackmageddon; page published 30 January 2017, entry dated 14 January | Low/medium derivative security chronology | Master table preserves the same Security Affairs dependency | Retain as timeline corroboration with aggregation/dependence explicit. |
+| `audit-src-gdc-kapustkiy-paste-2017` — [Pastebin `ud0pewGL`](https://pastebin.com/ud0pewGL) ([Wayback capture](https://web.archive.org/web/20170115222028id_/http://pastebin.com:80/ud0pewGL)) | Current exact page 404; complete capture inspected | Labels GDC, gives the exact `/etc/passwd` traversal and shows purported Unix account-file output. It does not authenticate the response and was an edited actor-controlled paste. | Kapustkiy on Pastebin; visible 11 January 2017, edited | Medium direct actor claim/artifact, not independent forensics | Contemporaneously archived 15 January and linked by Security Affairs | Add as strongest primary claim source; do not attribute other target databases to GDC. |
+
+There is no attached X/Twitter evidence and no exact status was used as proof. The corrected record uses 11 January as the public claim date, `intrusions / unauthorised_access_to_information_systems` and web/LFI at medium confidence, low severity, no outage, no secret password hashes or GDC personal database, and unknown/unconfirmed exfiltration provenance. Kapustkiy remains a medium-confidence claimed actor only. Twenty-six incident-specific translations were invalidated; shared Kapustkiy and victim translations remain. The FUNVISIS and SNV/SUNAVAL records are distinct target sections, not duplicate GDC incidents. No deletion is proposed.
+
+### Batch 16 transaction and restore checks
+
+- One transaction corrected the two stored GDC evidence rows and complete GDC graph, added the exact Pastebin row and a second chronology event, invalidated 26 stale GDC translations, and applied the separately documented row 21 supplemental Pastebin/canonical corrections.
+- Post-transaction counts: 360 incidents, 1,119 evidence rows, 606 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,581 translations.
+- Dangling classification/vector/attacker evidence references: zero inside the transaction and after clean restore.
+- The reviewed database was exported as PostgreSQL custom archive SHA-256 `fb3063730cd5d5e56dcff186396161f814397c6ea9367395df95a9897774e27e` and clean-restored into `incident_audit_batch016_verify` using PostgreSQL 18.6.
+- The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
+- The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -580,14 +615,14 @@ The portable authority for continuing elsewhere is the committed `local-dumps/pr
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `64bab7cb123eb156a003845e9f9e75e87b2f8fdb046495057e501fc7337c3e37`
+- Reviewed archive SHA-256: `fb3063730cd5d5e56dcff186396161f814397c6ea9367395df95a9897774e27e`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch015_verify`
-- Clean-restore counts: 360 incidents, 1,117 evidence sources, 605 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,607 translations
+- Clean verification database: `incident_audit_batch016_verify`
+- Clean-restore counts: 360 incidents, 1,119 evidence sources, 606 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,581 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch015_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch016_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
