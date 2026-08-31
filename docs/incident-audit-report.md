@@ -763,6 +763,40 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between the working database and clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 43 adjudication and source-level results
+
+Ledger row 49, `tbguardians-conatel-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-049` (session `01a05548-b102-7722-8b2b-bd25f233f663`). Root independently rebuilt the graph, inspected all four stored pages, inspected the two added sources, rendered all five relevant exact X statuses, retrieved the target-specific attachment at full 2048×1310 resolution, and checked the complete CONATEL/campaign inventory.
+
+The result is a target-specific public-portal defacement supported by the actor's exact rendered post and visible image. The screenshot shows `www.conatel.gob.ve` serving the Operación David flyer, Chaplin video and campaign text. El País independently reports the group's CONATEL claim and says all cited portals were operating normally by late afternoon. CANTV's later NIC.ve/DNS explanation remains an attributed campaign-level allegation, not proven for this target. No evidence establishes a target-specific outage, internal access, data exposure or effect on CONATEL's regulatory systems.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-conatel-2017-08-07-source-1` — El Pitazo | Live and read in full. Names CONATEL in a list of at least 25 targets; aggregate text does not individualize its condition. Three embedded posts were separately rendered. | Redacción El Pitazo / EFE; 7 August 2017; strong contemporaneous but partly wire-dependent report. | No target artifact in the article; exact actor post and El País independently strengthen the target record. | Retain for claimed target inclusion and campaign context, not target-specific modality or impact. |
+| `tbguardians-conatel-2017-08-07-source-2` — IT Projects | Root recovered, rendered and read the complete live article. It describes the campaign as defacement and includes the CONATEL domain in its partial list, without a target artifact. | IT Projects C.A.; 7 August 2017; medium secondary technical/editorial source. | No usable archive; exact domain and visible target condition are separately supported by the actor image. | Retain for domain linkage and broad campaign modality, not method or recovery. |
+| `tbguardians-conatel-2017-08-07-source-3` — EFE/El Economista | Live and read in full. Reports that the actor claimed CONATEL and says EFE found most of the collective set hacked or non-loading, without assigning either state to this target. | EFE / El Economista; 7 August 2017, 13:56, zone unspecified; high-quality agency report. | El Pitazo is partly dependent; El País and the actor image provide separate support. | Retain for the reported target claim and aggregate observation only; malformed unrelated claims removed. |
+| `tbguardians-conatel-2017-08-07-source-4` — Alba Ciudad/VTV | Original unavailable; full NODAL reproduction inspected. Relays CANTV president Manuel Fernández's NIC.ve/DNS allegation and identifies NIC.ve as a CONATEL dependency, but does not say `conatel.gob.ve` was observed redirected. | State media/CANTV official statement; article 10 August, statement 9 August; medium contextual quality. | NODAL preserves the full text; no public target-specific technical indicators corroborate the claimed method. | Retain only as attributed infrastructure context, not direct portal-impact evidence. |
+| `audit-src-conatel-2017-elpais` — El País | Live and read in full. Independently reports that the group claimed about 20 official sites including CONATEL and that all cited portals operated normally by late afternoon. | Alfredo Meza / El País; 8 August 2017, 09:28 CEST; high-quality independent reporting. | Consistent with contemporaneous media and the actor's target-specific image; not a direct observation of the altered page. | Added for independent target-name corroboration and collective same-day recovery. |
+| `audit-src-conatel-x-894574036256251906` — exact actor X status | Visibly available through the official rendered X/Twitter embed. Directly addresses `@Conatel`; its 2048×1310 image visibly shows `www.conatel.gob.ve` serving the campaign content. | The Binary Guardians `@TBGuardians`; 7 August 2017, 15:00:45 UTC; primary actor claim/artifact, medium confidence. | Image independently agrees with the campaign descriptions; it is not a forensic acquisition and does not establish access method or causation. | Added as the strongest target-specific evidence; supports visible public-content alteration only. |
+
+| Exact X status | Rendered result | CONATEL support | Verdict |
+|---|---|---|---|
+| `894574036256251906` | Visible; `@TBGuardians`; 15:00:45 UTC; directly addresses `@Conatel`; full attachment inspected. | Exact target and visible altered portal content. | Added as primary actor-claim/image evidence. |
+| `894602070535307264` | Visible; `@TBGuardians`; 16:52:09 UTC; general repeat-fall statement. | Does not name CONATEL. | Campaign context only. |
+| `894605236001787905` | Visible; `@TBGuardians`; 17:04:43 UTC; campaign hashtag. | Does not name CONATEL. | Political context only. |
+| `894585636493066240` | Visible; official `@AsambleaVE`; 15:46:50 UTC; Assembly reports its own site. | Different victim. | Explicitly rejected for CONATEL. |
+| `894571514783248384` | Visible; `@TBGuardians`; 14:50:44 UTC; says `CICPC.GOB.VE #DOWN`. | Different victim. | Explicitly rejected for CONATEL. |
+
+The 2024 `conatelenlinea.conatel.gob.ve` record has a different date, surface, actor and evidence. Other 7 August records are campaign siblings for different named victims, not duplicates. No incident or evidence deletion is proposed.
+
+### Batch 43 transaction and restore checks
+
+- One transaction corrected all four stored evidence rows and the complete graph, added El País and the exact rendered actor-X/image row, invalidated 63 stale translations, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,174 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,346 translations.
+- Dangling classification/vector/attacker references, orphan evidence/victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `93765ea67dad5566e9437c89cf0baca635682fa48c4ebb185ffc69bd778e26b3`; clean verification database: `incident_audit_batch043_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:14:21 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all public audit tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 22 adjudication and source-level results
 
 The unique Luna/xhigh/Fast owner was `inc_028_el_pitazo`, assigned only `el-pitazo-ddos-2017-03-09`. Root independently inspected the complete relational graph, all 21 translations attached to changed records, both stored sources, the five added sources, every exact embedded X status relevant to those pages in the T3 collaborative browser, and the complete 360-record inventory for duplicates before applying [`batch-022.sql`](incident-audit-sql/batch-022.sql).

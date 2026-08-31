@@ -614,7 +614,7 @@ Resume from ledger row 47, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 48, the earliest `Pending` row. Do not replay Batch 1 through Batch 41 SQL against this reviewed archive.
 
-### Latest applied checkpoint: Batch 42
+### Prior applied checkpoint: Batch 42
 
 - Durable content commit: `4f1bebe4ac9f7f0aacc3bbffe31f664bc1554276` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–48. Batch 42 covers `tbguardians-cne-2017-08-07` under its unique `cli-048` Luna/xhigh/Fast owner, session `01a05548-b1d3-7152-b1cd-daf0a33f0037`.
@@ -628,6 +628,21 @@ Resume from ledger row 48, the earliest `Pending` row. Do not replay Batch 1 thr
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from ledger row 49, the earliest `Pending` row. Do not replay Batch 1 through Batch 42 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 43
+
+- Durable content commit: pending until this checkpoint content is committed and pushed on `t3code/review-incident-registries`.
+- Completed ledger rows: 1–49. Batch 43 covers `tbguardians-conatel-2017-08-07` under its unique `cli-049` Luna/xhigh/Fast owner, session `01a05548-b102-7722-8b2b-bd25f233f663`.
+- Completion state: 49 reviewed and 311 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `93765ea67dad5566e9437c89cf0baca635682fa48c4ebb185ffc69bd778e26b3`.
+- Current reviewed counts: 360 incidents, 1,174 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,346 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-043.sql`; all four stored sources and the complete graph were corrected, five relevant exact X posts were individually browser-inspected, the target-specific 2048×1310 actor image was visually inspected, El País and the exact actor X/image evidence were added, 63 stale translations were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain as target-specific public-portal defacement supported by the exact actor post and visible image. The target-specific DNS mechanism, outage, internal-system access and data impact remain unproven; El País reports collective same-day recovery.
+- Clean restore: `incident_audit_batch043_verify`, with matching counts, zero dangling references, zero orphan evidence/victim links, zero duplicate evidence orders/chronology sequences, and exact canonical count/content-hash matches across all public audit tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 04:14:21 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 50, the earliest `Pending` row. Do not replay Batch 1 through Batch 43 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
