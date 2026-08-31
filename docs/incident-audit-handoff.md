@@ -1079,3 +1079,14 @@ Do not replay Batch 1 through Batch 73 against this archive.
 - After Batch 74 was pushed, 13 authenticated standalone source helpers were admitted for rows 101–113. Together with the unique continuing row-90 replacement owner, `pgrep` confirmed exactly 14 live Luna/xhigh/Fast standalone sessions—the observed safe ceiling, with no launch-time 429. Each helper owns exactly one incident and remains a proposal until Root adjudication.
 
 Do not replay Batch 1 through Batch 74 against this archive. Resume from ledger row 76, the earliest `Pending` row.
+
+### Latest applied checkpoint: Batch 75
+
+- Completed contiguous rows 1–76 plus out-of-order rows 176, 181, 183, 188, 196 and 200: 82 reviewed and 278 pending. Row 76 owner `cli-076-r5` and source helper `cli-076-source-r6` are exact Luna/xhigh/Fast sessions; Root independently adjudicated all sources and cleared their failed browser gates.
+- Punto de Corte is retained as a medium-confidence temporary public-site outage. Root visibly rendered all three referenced @SebastianaB cards: two report the page blocked/down and being recovered, with no attached media; the third concerns only the interview and was excluded as incident evidence. Four stored live pages, the Freedom House PDF, and two El Pitazo reports were individually inspected. The victim-attributed unauthorized-access/apparent-ciphering explanation remains unverified by public telemetry; actor, exact method, exact downtime and data impact remain unknown.
+- `batch-075.sql` corrected the five stored sources and complete graph, added two exact X evidence rows and two live El Pitazo rows, invalidated 29 stale incident-local translations while preserving the unchanged victim-industry translation, and deleted nothing.
+- Reviewed archive SHA-256 `1a7f586f5db3bae650910af1c8de3c027bc11256b52bbae408114f8f6a563518`; counts 360/1,198/612/260/371/360/8,868 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch075_verify`: all seven integrity checks zero and all 18 canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 18:20:15 UTC. Immutable original hash remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Earliest pending row is 77. The standalone row-101–113 source-helper wave has returned nonempty reports for rows 101–103, 105–111 and 113; rows 104 and 112 remain active, as does the unique row-90 replacement owner. Collaboration source-helper reports are complete for rows 161 and 164; active one-incident helpers cover rows 162, 165 and 166. Continue slot-for-slot replenishment without exceeding 14 live standalone sessions.
+
+Do not replay Batch 1 through Batch 75 against this archive. Resume from ledger row 77, the earliest `Pending` row.
