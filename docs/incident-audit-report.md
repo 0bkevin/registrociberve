@@ -1248,6 +1248,34 @@ The global check found ten incidents linked to CANTV, but each differs by date, 
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:38:56 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 38 adjudication and source-level results
+
+Ledger row 44, `tbguardians-caracas-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-044` (session `01a05548-af0d-7ed0-b7ec-b6d38f1812e0`). Root independently reconstructed the complete graph, inspected both attached sources, rendered the embedded X statuses, searched for target-specific primary and independent corroboration, and checked every incident/source reuse across the 360-record inventory.
+
+The record is retained with material qualification. Two contemporary sources independently name the target: El Pitazo lists “Gobierno de Caracas,” and IT Projects lists `http://caracas.gob.ve`. This is enough to preserve a target-specific campaign report, but neither source supplies a target screenshot, measurement, official statement, or individualized state. The database therefore no longer asserts defacement, DNS redirection, outage, system/data impact, or a known vector; it records an `undetermined / unconfirmed_target_list_claim` at low confidence.
+
+| Evidence | Accessibility | Actual support and limits | Publisher/account and date | Quality/independence and archive | Verdict |
+|---|---|---|---|---|---|
+| `tbguardians-caracas-2017-08-07-source-1` — [El Pitazo](https://elpitazo.net/politica/hackean-al-menos-25-paginas-webs-y-llaman-a-protestar/) | Live; owner and root inspected the complete article. | Includes “Gobierno de Caracas” among at least 25 pages it calls victims and attributes the campaign to The Binary Guardians. It expressly mixes pages that were hacked, did not load, or had recovered, without assigning a state to Caracas. | Redacción El Pitazo, with EFE information; 7 August 2017. | Contemporary target-naming media report, medium for inclusion and insufficient for target-specific mode/impact. No target archive or screenshot. | Retain for target inclusion only; lower confidence from high to medium. |
+| `tbguardians-caracas-2017-08-07-source-2` — [IT Projects](https://itp-projects.com/venezuela-hacktivistas-en-desobediencia-civil-electronica-realizan-ataque-masivo-portales-web) | A simple HTTP request triggered ModSecurity, but root opened and read the complete live article in rendered Chromium. | Describes the broad campaign as defacement, says most pages recovered, and lists `http://caracas.gob.ve`. It does not show the target, identify its state, or prove that the broad modality applied to every listed domain. | IT Projects C.A.; visible date 07/08/2017. | Contemporary technical/editorial secondary source, independent target naming but not independent technical confirmation; no usable archive found. | Retain as the second target-specific report; do not infer defacement or outage. |
+
+| Exact X status embedded by El Pitazo | Rendered browser result | Target support | Verdict |
+|---|---|---|---|
+| `894602070535307264` | Visible official embed; The Binary Guardians `@TBGuardians`; 2017-08-07 16:52:09 UTC. | Says previously hacked sites fell again; no Caracas name or domain. | Campaign claim only; rejected as target evidence. |
+| `894605236001787905` | Visible official embed; The Binary Guardians `@TBGuardians`; 2017-08-07 17:04:43 UTC. | Promotes `#ResistenciaEnLaRed`; no target or technical result. | Political/campaign context only. |
+| `894619733967261696` | The exact official embed rendered blank. El Pitazo and a separate contemporary El Cooperante reproduction preserve the official `@AsambleaVE` statement that the Assembly site was hacked. | Concerns Asamblea Nacional, not Gobierno de Caracas. | Availability limitation documented; independently reproduced content is explicitly rejected for this incident. |
+
+Reuters, BBC/EFE and other contemporary reports corroborate the broad campaign but do not individualize Gobierno de Caracas; they remain context rather than target proof. The same two URLs are legitimately shared by separately named campaign targets and do not make those records duplicates. The only other incident linked to this victim is a distinct 2024 Anonymous/DDoS claim with different date, actor, technique and sources. No deletion or duplicate merge is proposed.
+
+### Batch 38 transaction and restore checks
+
+- One transaction corrected both stored evidence rows and the complete graph, invalidated 35 stale translations, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,168 evidence rows, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,676 translations.
+- Dangling classification/vector/attacker references, orphan victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `69eea50ed260fea7bf96b5f8e800681333d58e8d5914d91650488b2b942df4d9`; clean verification database: `incident_audit_batch038_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:47:31 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all public audit tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -1260,19 +1288,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–43 are complete at the Batch 37 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–44 are complete at the Batch 38 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `cd7559f9619d48fde65c6b4c9d1acd6fb372713a5bfcf0d0530a87c3f46a1a63`
+- Reviewed archive SHA-256: `69eea50ed260fea7bf96b5f8e800681333d58e8d5914d91650488b2b942df4d9`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch037_verify`
-- Clean-restore counts: 360 incidents, 1,168 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,711 translations
+- Clean verification database: `incident_audit_batch038_verify`
+- Clean-restore counts: 360 incidents, 1,168 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,676 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch037_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all public audit tables between `incident_audit_reviewed` and `incident_audit_batch038_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
