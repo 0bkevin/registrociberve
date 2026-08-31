@@ -436,7 +436,7 @@ Resume from ledger row 36, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 30
 
-- Durable batch commit: pending content commit on `t3code/review-incident-registries` (push immediately, then replace this line with the exact hash in a metadata checkpoint).
+- Durable batch commit: `d6cd22d747b7b3b603f5de7ad9c0187c70f501c6` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–36. Batch 30 covers `tbguardians-antv-2017-07-31` under its unique `inc_036_antv_claim` Luna/xhigh/Fast owner.
 - Completion state: 36 reviewed and 324 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `97544f44526f466719914dfaed4a3aebafc46a1c0e4d80fa07d92dab6223126a`.
