@@ -988,3 +988,13 @@ Do not replay Batch 1 through Batch 65 against this archive.
 - Earliest pending row is 72. Replacement proposals for rows 73, 75, 79 and 152 await Root adjudication. Collaboration exact-Luna replacements are active for rows 77, 155 and 163. The standalone pool remains capped at the observed safe maximum of 14 exact Luna/xhigh/Fast owners and is refilled only slot-for-slot.
 
 Do not replay Batch 1 through Batch 66 against this archive.
+
+### Latest applied checkpoint: Batch 67
+
+- Completed rows 1–71 and 73–74: 73 reviewed and 287 pending. Row 73 owner `inc_073_vendata_r4`, exact Luna/xhigh/Fast; no session UUID exposed. The earlier incomplete proposal is rejected.
+- Vendata retained as a directly reported DDoS/availability incident with medium mechanism confidence. All five stored pages and five exact referenced X cards were separately inspected; three event-day cards were added, 35 translations invalidated and nothing deleted.
+- Reviewed archive SHA-256 `c89fc4ca8d8ba31f064bec312537a75954e9abd45f10bd4728bc9bc76c6c2708`; counts 360/1,190/611/260/371/360/9,106 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch067_verify`: all seven integrity checks zero and all 18 canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 15:43:01 UTC. Original hash unchanged.
+- Earliest pending row is 72. All 14 preceding standalone replacements for rows 72, 76, 78, 80–82 and 84–91 returned nonempty proposals and await Root gating. The next 14 standalone exact-Luna owners are active for rows 93, 96, 98, 99, 102, 109, 151, 162, 164, 165, 337, 338, 359 and 360. Collaboration replacements are active for rows 176, 181 and 183; replacement proposals for rows 75, 77, 79, 152, 155 and 163 await Root adjudication.
+
+Do not replay Batch 1 through Batch 67 against this archive.

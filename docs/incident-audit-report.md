@@ -763,6 +763,33 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between the working database and clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 67 adjudication and source-level results
+
+Ledger row 73, `8lUbKOkxV6ntHJ0XTyJEy`, received one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_073_vendata_r4`; no session UUID was exposed. The earlier exact-post-incomplete proposal is rejected. Root opened every stored page and visibly rendered all five exact posts referenced by Espacio Público.
+
+The incident is retained as a directly reported DDoS/availability event. Vendata's exact first-party card and two IPYS alerts establish the same-day report and accessibility problem. Front Line reports a last error log and server shutdown, but does not publish the log or telemetry. Mechanism confidence is therefore medium, attribution unknown and all data impacts unconfirmed.
+
+| Evidence | Separate accessibility/content result | Publisher/date/quality | Verdict |
+|---|---|---|---|
+| `85U8XXuyyJMdZgP7ppxrM` | Live/full English Front Line page; reports May 8, multiple compromised computers, blocking/site shutdown and no known responsible party; no log or telemetry published. | Front Line Defenders, 15 May 2018; medium civil-society report. | Retain as detailed corroboration, not primary forensics. |
+| `Fmmq8gvPgq97usx7AXU7I` | Live/full Spanish version with the same report. | Front Line Defenders, 15 May 2018; same source family. | Retain as language provenance; not independent corroboration. |
+| `AgZfvKF0IXiQ-ASjGk4F5` | Live/full later context page; repeats the Vendata account within attacks on Transparencia Venezuela. | Front Line Defenders, 9 July 2018; medium retrospective context. | Retain as context only. |
+| `oklQIwZNEgRHx2ombKOQT` | Live/full Espacio Público body and all five exact embedded cards inspected. It repeats the victim/IPYS/Front Line accounts; “thousands” is explanatory text, not disclosed telemetry. | Espacio Público/Mabel Sarmiento, 16 May 2018; medium secondary report. | Retain with qualified DDoS and source-dependency language. |
+| `CG1zBaUkhRomP27rN6CJC` | Live/full Transparencia Venezuela page; victim-hosted republication of Front Line, no additional technical evidence. | Transparencia Venezuela/Víctor Anzola, 15 May 2018. | Retain as official-site context, not separate confirmation. |
+| `audit-vendata-x-993948929665454080` | Official card visibly shows `@VendataOrg` reporting a powerful DDoS and access problems at 20:21:06 UTC on May 8. | First-party victim statement; high for the report, not independent telemetry. | Added as strongest primary evidence. |
+| `audit-vendata-x-993955436578705408` | Official IPYS card visibly says attacks left Vendata off the air at 20:46:57 UTC. | IPYS Venezuela; medium contemporaneous corroboration dependent on Vendata. | Added as corroborating evidence. |
+| `audit-vendata-x-993955953044312064` | Official IPYS card visibly discusses effect on audiences/access to information at 20:49:00 UTC. | IPYS Venezuela; advocacy impact statement, no count. | Added as qualified impact evidence. |
+
+Exact cards `996409115005083648` and `996541262009421825` were also visibly inspected. The first thanks Front Line and attaches the appeal; the second is a generic Vendata mission/access-to-information post. Neither was added as proof of attack or recovery. Their media, plus every page image, was inspected and contains no telemetry. No duplicate exists; row 74 is a distinct 29 June defacement. Nothing was deleted.
+
+### Batch 67 transaction and restore checks
+
+- `batch-067.sql` corrected all five stored sources and the complete graph, added three exact event-day X rows, invalidated 35 translations attached to changed records and deleted nothing.
+- Counts: 360 incidents, 1,190 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows and 9,106 translations.
+- Live and clean restore `incident_audit_batch067_verify` each returned zero for all seven checks; all 18 canonical table hashes/counts matched exactly.
+- Reviewed archive SHA-256 `c89fc4ca8d8ba31f064bec312537a75954e9abd45f10bd4728bc9bc76c6c2708`; PostgreSQL custom 1.16-0 gzip archive created 2026-08-31 15:43:01 UTC by PostgreSQL 18.6.
+- Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 66 adjudication and source-level results
 
 Ledger row 71, `eBe3lGlKUH5OIODTc-3sy`, received exactly one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_071_rayma_r4`; the collaboration runtime exposed no session UUID. The earlier source/browser-incomplete proposal is rejected and does not count. Root rebuilt the live relational graph, opened both stored sources and the added Espacio Público corroborator, visibly rendered the three exact official X cards in Chromium, inspected their media and checked all 360 incidents for duplicates.
