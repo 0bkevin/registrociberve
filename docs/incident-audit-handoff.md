@@ -1065,3 +1065,16 @@ Do not replay Batch 1 through Batch 73 against this archive.
 
 - The completed authenticated standalone wave returned nonempty one-incident source reports for rows 72, 76–78, 82, 84–85, 87–89 and 91. Row 84 remains explicitly browser-gated and is not accepted as complete. A new exact Luna/xhigh/Fast wave was launched for rows 80, 81, 83, 86 and 92–100; its row-90 helper was stopped without a result immediately after Root discovered the already-running unique row-90 replacement owner, keeping the safe exact-Luna/xhigh/Fast standalone total at 14 rather than 15.
 - Collaboration source-helper findings are complete for rows 152, 154–157, 163, 187 and 193. Current collaboration helpers cover rows 158–160, one incident each. These assignments are research proposals only and do not change the 80-reviewed/280-pending completion state.
+
+Do not replay Batch 1 through Batch 73 against this archive.
+
+### Latest applied checkpoint: Batch 74
+
+- Completed contiguous rows 1–75 plus out-of-order rows 176, 181, 183, 188, 196 and 200: 81 reviewed and 279 pending. Row 72 owner `cli-072-r5` and source helper `cli-072-source-r6` are exact Luna/xhigh/Fast sessions; Root independently adjudicated every source and the exact card.
+- Runrunes is retained as a medium-confidence victim-reported server attack and secondary-reported website fall beginning 3 March 2018. The exact verified `@RunRunesWeb` card was visibly rendered and has no attached media. The two Espacio Público pages and RedesAyuda PDF were separately inspected. A Voces del Sur/IPYS row about the distinct May 2019 Runrunes event was removed from this graph. No reviewed source establishes DDoS, another vector, actor identity, duration, exact recovery, internal access or data impact.
+- `batch-074.sql` corrected the full graph, removed one mis-scoped evidence row, added the exact first-party card and RedesAyuda report, invalidated 21 stale incident-local translations while preserving the unchanged victim-industry translation, and deleted no incident or victim.
+- Reviewed archive SHA-256 `73fce34856c4239436e3b660a6017f760ea59e9c5584900c8b8e635b6f4f25ad`; counts 360/1,194/612/260/371/360/8,897 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch074_verify`: all seven integrity checks zero and all 18 canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 17:53:17 UTC. Immutable original hash remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Earliest pending row is 76. The authenticated standalone source-helper wave for rows 80, 81, 83, 86 and 92–100 returned nonempty reports for all 13 incidents. The unique row-90 replacement owner remains active. Collaboration source-helper reports are complete for rows 158–160; one-incident helpers are active for rows 161, 162 and 164. The collaboration runtime still enforces three workers beside Root, and standalone exact Luna/xhigh/Fast launches remain capped at the observed safe maximum of 14 live sessions with slot-for-slot replenishment.
+
+Do not replay Batch 1 through Batch 74 against this archive. Resume from ledger row 76, the earliest `Pending` row.
