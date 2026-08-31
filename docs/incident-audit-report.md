@@ -763,6 +763,31 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between the working database and clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 73 adjudication and source-level results
+
+Ledger row 196, `Nu_y5Vb7UuC8pJM4cDnCe`, received one accepted independent `gpt-5.6-luna`/xhigh/Fast owner review from `inc_196_metro_r4` and one reconciled Luna/xhigh/Fast source-helper review from `inc_196_metro_sources_r5`. Root rebuilt the graph, independently inspected all five source bodies or preserved copies, visually inspected their available editorial images, opened the exact primary Instagram URL first through T3 Preview and then rendered it in Chromium, and scanned all 360 incidents for duplicates.
+
+The record is retained as a ministerial allegation that the Metro de Caracas fare-collection/recharge system was affected on 11 August 2024. Five articles reproduce the same statement that the incident caused a service collapse and that information was protected while card recharge was restored. They do not represent five independent technical confirmations. The original Instagram post is now unavailable, no direct Anonymous claim was recovered, and no source establishes DDoS, another vector, rail-operation disruption, duration, internal access or data loss.
+
+| Evidence | Separate accessibility/content result | Publisher/date/quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `XB5uVX8ddSJtjc6h5CqyT` — Noticia058 | Live page unavailable; full 12 September 2024 Wayback capture inspected. Names Metro fare collection, collapse, information protection and recharge; embeds the exact Instagram origin. | Beatriz Matheus / Noticia058, 11 August 2024, 18:46 UTC; medium secondary. | Preserved full body; same ministerial statement family. | Retain with archive and dependency limits; not technical confirmation. |
+| `-BBN5IQrGi76vsFwo16u8` — Correo del Caroní | Full live body inspected; credits La Verdad and repeats the same statement. Hero image is generic airport context. | La Verdad via Correo del Caroní, 12 August 2024, 16:41 UTC; medium secondary. | No independent telemetry. | Retain as attributed reproduction only. |
+| `uFTNXDWF1SWOQizcKvvmv` — Cuba en Resumen | Full live body inspected; explicitly credits teleSUR and repeats fare/recharge claims. Hero is a generic Metro terminal image. | Cuba en Resumen / teleSUR, 12 August 2024, 17:07 UTC; dependent secondary. | Same statement chain. | Retain with dependency recorded. |
+| `T6WUUKY4b4isO-OkQHYk-` — EFE | EFE metadata/body and syndicated full copies inspected. Reports the government allegation and fare-system scope. Hero is a generic Conviasa image. | Alfonso Hernández / EFE, 11 August 2024, 21:12 UTC; strongest secondary source. | Strong for publication of the allegation, not its technical truth. | Retain as strongest accessible secondary source. |
+| `bn1yzLC6tpbhsrjT27hJ7` — Últimas Noticias | Translated redirect, Spanish canonical body and credited reproduction inspected. Reports fare/recharge effects; same canonical article also supports the separately scoped Conviasa record. | Kleybergel González / Últimas Noticias, 11 August 2024, 22:15 UTC; medium secondary. | Shared statement, distinct victim records. | Retain; do not merge Metro and Conviasa. |
+| `audit-metro-minister-instagram-20240811` — exact Instagram origin | Exact URL rendered visibly as a broken/unavailable post. Archived Noticia058 embed preserves account `@rvaraguayan`, not the post body/media. | Ramón Velásquez Araguayán, reported 11 August 2024; primary provenance but currently low-confidence/inaccessible. | Five reproductions say Instagram; one official secondary reproduction says Threads. | Add to preserve exact provenance and the access/platform limitation; not accepted as directly inspected statement content. |
+
+Root's exact unavailable-Instagram screenshot SHA-256 is `177af83a68a7d298e31a320f1359bd4fa044dc21fc552c2894fca1291fd18a5b`. The three inspected editorial-image hashes are `dad253ce96da331cc3e63f9676da5fc8bb608ded58042fe17f389a676b566fe2`, `31d3dd4676d079b1cf38a83834075364c25f531df5a93efd03a1f61241aa0e5b` and `7c4cc824188aeabf259072552aa3d3e28d86372d46314758899d4dd5921865b6`; none is technical evidence. There are no exact X/Twitter sources in this incident. No duplicate, merge, deletion or deletion candidate is proposed.
+
+### Batch 73 transaction and restore checks
+
+- `batch-073.sql` corrected all five stored sources and the complete graph, added the unavailable exact Instagram provenance row, invalidated 35 stale incident-local translations while preserving the victim-industry translation, and deleted nothing.
+- Counts: 360 incidents, 1,193 evidence rows, 612 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows and 8,918 translations.
+- Live and clean restore `incident_audit_batch073_verify` each returned zero for all seven integrity checks; all 18 canonical table hash/count lines matched exactly.
+- Reviewed archive SHA-256 `2192d1f4fbe92d39f1b7fa8f5fd62263ddf255dd721a55afd0289dafd134dca9`; PostgreSQL custom 1.16-0 gzip archive created 2026-08-31 17:25:26 UTC by PostgreSQL 18.6.
+- Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 72 adjudication and source-level results
 
 Ledger row 200, `rjZaBwk1sNtvHcP8tVOnj`, received one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_200_mqs_r4` and one reconciled Luna/xhigh/Fast source-helper review from `inc_200_mqs_sources_r5`. Root rebuilt the graph, independently rendered the exact target card, visually inspected all three target media at full resolution, reused its immediately preceding independent inspection of the complete El Estímulo body and all five exact campaign cards, and checked all 360 rows for duplicates.

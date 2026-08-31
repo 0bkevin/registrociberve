@@ -1050,3 +1050,13 @@ Do not replay Batch 1 through Batch 71 against this archive.
 - Earliest pending row remains 72. Authenticated standalone helpers continue for rows 72, 76–78, 82, 84–85, 87–89 and 91; collaboration source helpers continue for rows 152, 187 and 193. Completed helper results for rows 155, 163 and 196 await Root reconciliation.
 
 Do not replay Batch 1 through Batch 72 against this archive.
+
+### Latest applied checkpoint: Batch 73
+
+- Completed rows 1–71, 73–75, 176, 181, 183, 188, 196 and 200: 80 reviewed and 280 pending. Row 196 owner `inc_196_metro_r4` and source helper `inc_196_metro_sources_r5`, exact Luna/xhigh/Fast; no collaboration session UUID exposed.
+- The Metro record is retained as a ministerial allegation scoped to fare collection/recharge. Five reports reproduce one statement; the exact Instagram origin is visibly unavailable and was added as explicit provenance. No source establishes DDoS, technical attribution, rail-operation impact, duration or data loss. All five stored sources were corrected, one provenance row added, 35 translations invalidated and nothing deleted.
+- Reviewed archive SHA-256 `2192d1f4fbe92d39f1b7fa8f5fd62263ddf255dd721a55afd0289dafd134dca9`; counts 360/1,193/612/260/371/360/8,918 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch073_verify`: all seven integrity checks zero and all 18 canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 17:25:26 UTC. Immutable original hash remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Earliest pending row remains 72. Source-helper proposals have now returned for rows 72, 84, 152, 154–156, 163, 187 and 193; row 84 remains browser-gated because its two exact X cards and source-image pixels were not rendered and cannot count complete yet. Collaboration source helpers are active for rows 157–159. The authenticated standalone pool remains below the observed safe cap of 14 and is replenished only slot-for-slot.
+
+Do not replay Batch 1 through Batch 73 against this archive.
