@@ -381,7 +381,7 @@ Resume from ledger row 32, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 26
 
-- Durable batch commit: Batch 26 content checkpoint on `t3code/review-incident-registries` (pushed to origin; exact hash is recorded by the following metadata commit).
+- Durable batch commit: `0bf9b957ce3a5f1c850af8cf8bc60e1d27a8f1cc` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–32. Batch 26 covers `Fa_h1SB76ewehMBM1payZ` under its unique `inc_032_cofavic` Luna/xhigh/Fast owner.
 - Completion state: 32 reviewed and 328 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `5e7fe001ddafbda4df7f6505eb7ddd7ecaf9cf57c31fbd0d661e6db98631977c`.
