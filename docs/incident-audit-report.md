@@ -1366,6 +1366,45 @@ The duplicate review found later CICPC records concerning a 2024 DDoS claim, a 2
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:03:28 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all public audit tables.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 42 adjudication and source-level results
+
+Ledger row 48, `tbguardians-cne-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-048` (session `01a05548-b1d3-7152-b1cd-daf0a33f0037`). Root independently rebuilt the current graph, inspected all seven attached sources, rendered all six unique embedded X statuses, retrieved and visually inspected every one of the three CNE-specific image attachments, and checked the entire CNE/campaign inventory.
+
+The result is a confirmed public-portal defacement with same-day restoration. Two independent contemporaneous X screenshots visibly show `www.cne.gob.ve` serving the Operación David flyer, Chaplin video and political copy; VPItv preserves a third view. BBC Mundo quotes a CNE spokesperson confirming the hack and restoration after midday, while Reuters describes the same content and a direct Binary Guardians interview. CANTV's later NIC.ve/DNS explanation remains an attributed official allegation, not a proven target-specific method. No evidence supports access to electoral systems, alteration of results, voter-data exposure or exfiltration.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-cne-2017-08-07-source-1` — El Pitazo | Live and fully read. Names CNE, describes the campaign's political message, and reports at least 25 targets; all three embedded posts were separately rendered. | Redacción El Pitazo / EFE; 7 August 2017; high-quality contemporaneous but partly wire-dependent. | No target artifact in the page; exact embeds concern the broad campaign or other victims. | Retain for CNE inclusion and campaign context, not method or internal impact. |
+| `tbguardians-cne-2017-08-07-source-2` — IT Projects | Root recovered and rendered the complete page. It describes the campaign as defacement and lists `www.cne.gob.ve`; no target capture or recovery detail. | IT Projects C.A.; 7 August 2017; medium secondary technical/editorial source. | No usable archive; exact domain and visible outcome are independently corroborated. | Retain for domain linkage and broad modality, not target-specific technique. |
+| `tbguardians-cne-2017-08-07-source-3` — BBC Mundo/Los Angeles Times | Live and fully read. Reports the altered CNE message, quotes a CNE spokesperson confirming the hack, and says the page was restored after midday. | BBC Mundo republished by Los Angeles Times; 8 August 2017, 06:46 PT; high-quality target-specific journalism/victim-spokesperson evidence. | Independently consistent with Reuters and the rendered social images. | Strongest stored confirmation and recovery source; no internal-system or access-method proof. |
+| `tbguardians-cne-2017-08-07-source-4` — Freedom House | Live report inspected. Names CNE in the Binary Guardians campaign, but its fraud message and CNE Twitter takeover belong to the separate 31 July event. | Freedom House, `Freedom on the Net 2018`; November 2018 edition; high-quality later synthesis but medium incident-specific reliability. | Verified 2020 Wayback capture recorded. | Retain only as campaign context; chronological conflation explicitly recorded. |
+| `tbguardians-cne-2017-08-07-source-5` — Alba Ciudad/VTV | Original unavailable; complete preserved NODAL republication inspected. Says the 7 August event again involved CNE and reproduces CANTV president Manuel Fernández's NIC.ve/DNS allegation and claimed remediation. | State media/CANTV official statement; article 10 August, statement 9 August; medium target-specific quality. | NODAL preserves the full text; no public technical indicators independently corroborate DNS for CNE. | Retain as attributed official infrastructure context, not proven method. |
+| `tbguardians-cne-2017-08-07-source-6` — Maduradas | Live and fully read. Reports the CNE page altered; all three embedded posts and all three attachments were separately rendered/inspected. | Redacción Maduradas; 7 August 2017, 12:01, zone unstated; medium secondary bridge source. | Its images align with BBC/Reuters descriptions and two independently posted screenshots. | Retain as the bridge to separately recorded target-specific visual evidence. |
+| `tbguardians-cne-2017-08-07-source-7` — Reuters/The Straits Times | Live Reuters text inspected. A Binary Guardians representative claimed about 40 state-site hacks; Reuters names CNE and describes its flyer and Chaplin video. | Reuters via The Straits Times; 8 August 2017; high-quality contemporary actor interview/report. | Strong independent agreement with BBC and image artifacts. | Strongest stored actor-claim/attribution source; claim is not forensic attribution. |
+| `audit-src-cne-x-894575758412316672` — Jesús Medina | Exact post visibly available. Attached 1152×2048 image shows the `www.cne.gob.ve` URL bar and altered page. | `@jesusmedinae`; 7 August 2017 15:07:35 UTC; primary contemporaneous visual, medium provenance confidence. | Consistent with the second screenshot, VPItv and major media. | Added as target-specific visual evidence; not access-method proof. |
+| `audit-src-cne-x-894578251867271168` — Ana Virginia Escobar | Exact post visibly available. Attached 1080×607 photograph shows a browser on `www.cne.gob.ve` displaying the same content. | `@anavescobar`; 7 August 2017 15:17:30 UTC; primary contemporaneous visual, medium provenance confidence. | Independently posted view consistent with the other artifacts. | Added as target-specific visual evidence; not forensic acquisition evidence. |
+| `audit-src-cne-x-894577650223767552` — VPItv | Exact post visibly available. Attached 1278×849 image identifies `www.cne.gob.ve` and shows the altered content; text reports public attribution to The Binary Guardians. | VPItv `@VPITV`; 7 August 2017 15:15:06 UTC; medium contemporaneous media evidence. | Consistent with Reuters/BBC and the two independent screenshots. | Added as target-specific corroboration and image provenance. |
+
+| Exact X status | Browser and attachment result | CNE support | Verdict |
+|---|---|---|---|
+| `894575758412316672` | Visible post and 1152×2048 image; `@jesusmedinae`; 15:07:35 UTC. | Names CNE and visibly shows its altered page. | Added as primary visual evidence. |
+| `894578251867271168` | Visible post and 1080×607 image; `@anavescobar`; 15:17:30 UTC. | Names CNE and visibly shows the altered page. | Added as primary visual evidence. |
+| `894577650223767552` | Visible post and 1278×849 image; `@VPITV`; 15:15:06 UTC. | Names CNE, shows altered page and reports actor attribution. | Added as corroborating evidence. |
+| `894602070535307264` | Visible; `@TBGuardians`; 16:52:09 UTC; general repeat-fall statement. | Does not name CNE. | Campaign context only. |
+| `894605236001787905` | Visible; `@TBGuardians`; 17:04:43 UTC; campaign hashtag. | Does not name CNE. | Political context only. |
+| `894585636493066240` | Visible; official `@AsambleaVE`; 15:46:50 UTC; Assembly reports its own site. | Different victim. | Explicitly rejected for CNE. |
+
+The 31 July CNE website/Twitter incident has different messages, timing and affected account and remains a distinct record. Later CNE DDoS and Smartmatic-related records are also distinct. Reused 7 August campaign URLs are shared provenance across different named targets, not duplicates. No incident or evidence deletion is proposed.
+
+### Batch 42 transaction and restore checks
+
+- One transaction corrected all seven stored evidence rows and the complete graph, added three exact rendered-X/image rows and one recovery chronology row, invalidated 87 stale translations, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,172 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,409 translations.
+- Dangling classification/vector/attacker references, orphan evidence/victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `108ced0feaa89106a8a488ff83ede0d3a35f571b18e7e2d60a923413571571e1`; clean verification database: `incident_audit_batch042_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:10:17 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all public audit tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -1378,19 +1417,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–47 are complete at the Batch 41 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–48 are complete at the Batch 42 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `37c5f51471bd63a7497904a73e7e1a35fe89370e8b8483a27ba29c59ab5d0c6a`
+- Reviewed archive SHA-256: `108ced0feaa89106a8a488ff83ede0d3a35f571b18e7e2d60a923413571571e1`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch041_verify`
-- Clean-restore counts: 360 incidents, 1,169 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,496 translations
+- Clean verification database: `incident_audit_batch042_verify`
+- Clean-restore counts: 360 incidents, 1,172 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,409 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all public audit tables between `incident_audit_reviewed` and `incident_audit_batch041_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all public audit tables between `incident_audit_reviewed` and `incident_audit_batch042_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 

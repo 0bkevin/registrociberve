@@ -599,7 +599,7 @@ Resume from ledger row 46, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 47, the earliest `Pending` row. Do not replay Batch 1 through Batch 40 SQL against this reviewed archive.
 
-### Latest applied checkpoint: Batch 41
+### Prior applied checkpoint: Batch 41
 
 - Durable content commit: `118a0f4c61d732c52b1874d6a3c26fc5676fd915` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–47. Batch 41 covers `tbguardians-cicpc-2017-08-07` under its unique `cli-047` Luna/xhigh/Fast owner, session `01a05548-b092-7090-813e-41586f4f3d5d`.
@@ -613,6 +613,21 @@ Resume from ledger row 47, the earliest `Pending` row. Do not replay Batch 1 thr
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from ledger row 48, the earliest `Pending` row. Do not replay Batch 1 through Batch 41 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 42
+
+- Durable content commit: pending for this checkpoint at documentation time; replace with the immediately following Batch 42 content commit after push.
+- Completed ledger rows: 1–48. Batch 42 covers `tbguardians-cne-2017-08-07` under its unique `cli-048` Luna/xhigh/Fast owner, session `01a05548-b1d3-7152-b1cd-daf0a33f0037`.
+- Completion state: 48 reviewed and 312 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `108ced0feaa89106a8a488ff83ede0d3a35f571b18e7e2d60a923413571571e1`.
+- Current reviewed counts: 360 incidents, 1,172 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,409 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-042.sql`; all seven stored sources and the complete graph were corrected, all six unique exact X posts and all three target-specific image attachments were browser-inspected, three CNE-specific X rows plus a recovery event were added, 87 stale translations were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain as confirmed public-portal defacement with same-day restoration. The CNE spokesperson, Reuters/BBC reporting and three visible screenshots establish the page alteration; NIC.ve/DNS remains an attributed CANTV allegation, and internal electoral systems/results/voter data remain out of scope and unproven.
+- Clean restore: `incident_audit_batch042_verify`, with matching counts, zero dangling references, zero orphan evidence/victim links, zero duplicate evidence orders/chronology sequences, and exact canonical count/content-hash matches across all public audit tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 04:10:17 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 49, the earliest `Pending` row. Do not replay Batch 1 through Batch 42 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
