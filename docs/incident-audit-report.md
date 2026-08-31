@@ -55,6 +55,7 @@ After every applied transaction, the dangling-source query from `docs/incident-a
 | 15 | `kapustkiy-funvisis-estudiosydesastres-2017-01-14` | 1 | Retain-with-corrections; stored evidence and canonical graph corrected; 23 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`64bab7cb123eb156a003845e9f9e75e87b2f8fdb046495057e501fc7337c3e37`); clean-restored | `23902c47712d71f720bc805bfab93696059f60cf` |
 | 16 | `kapustkiy-gdc-data-breach-2017-01-14`; supplemental row-21 artifact reconciliation | 1 new incident | Retain-with-corrections; 2 target-scoped archived-paste rows added, chronology corrected, 26 GDC translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`fb3063730cd5d5e56dcff186396161f814397c6ea9367395df95a9897774e27e`); clean-restored | `7d46ecb2263243d108c32b9fc0e98e5731ca91dd` |
 | 17 | `kapustkiy-sunaval-data-breach-2017-01-14` | 1 | Retain-with-corrections; exact archived Pastebin added, chronology row added, all 29 changed-record translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`24ec6766d005af2c2611fff8697fa9d498890ff19c86961e0d3f0bfa084d67c2`); clean-restored | `7b1c302bb87286d598324b6ceee34da25a01e071` |
+| 18 | `RKbJ30RZbYO-8O5WqWWBV` | 1 | Retain-with-corrections; 5 stored rows corrected, SNTP and IACHR rows added, unsupported DDoS/attrition removed, 31 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`39d34e84bbc18a220994753a58bbafe80d782260d48cefd1d77a7e2bc1fd685a`); clean-restored | Batch 18 checkpoint |
 
 ## Batch 1 adjudication and source-level results
 
@@ -628,6 +629,37 @@ No X/Twitter evidence row or exact historical status is attached or used as proo
 - The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
 - The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 18 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_024_el_cambur`, assigned only `RKbJ30RZbYO-8O5WqWWBV`. Root independently inspected the complete relational graph and all 31 translations attached to changed records, revalidated every stored source, downloaded and examined the full SNTP report, inspected the authoritative IACHR passage, opened all three exact X statuses embedded by Univision in the real collaborative browser, and searched the entire inventory for duplicates before applying [`batch-018.sql`](incident-audit-sql/batch-018.sql).
+
+### `RKbJ30RZbYO-8O5WqWWBV`
+
+Verdict: **retain with corrections**. IPYS and SNTP substantiate that El Cambur's portal was unavailable for about two days and that its image proxy remained affected for weeks. The public evidence does not identify a technical mechanism. Freedom House says IPYS recorded ten attacks, six DDoS, but does not assign DDoS to El Cambur individually. More decisively, the IACHR Special Rapporteur's annual report distinguishes El Cambur from the named DDoS cases and places it among sites reporting attacks based on other vulnerabilities, without saying which. The record is therefore an availability/integrity incident with unknown vector and actor, not a confirmed DDoS.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `AXBQS_nW5rpC_pY47uUok` — [IPYS, “Medio digital El Cambur sufrió ataque cibernético”](https://ipysvenezuela.org/alerta/medio-digital-cambur-sufrio-ataque-cibernetico/) | Unique Luna owner inspected the exact page in a rendered browser; root's direct/web retrieval hit Cloudflare 403 and root revalidated its claims through Freedom House, IACHR and SNTP citations | Based on administrator Rodolfo Rico's account: repeated attacks from 30 January–3 February, roughly two-day outage, image-proxy effect for weeks, IP source obscured with VPN, and a third similar episode. No telemetry, logs, named vector or actor. | IPYS Venezuela; 25 February 2017, correcting stored 6 February | High primary-adjacent victim interview, not forensics | Freedom House and IACHR cite exact URL/date; SNTP independently preserves outcome and duration | Retain as strongest incident-specific source; support occurrence/impact only. |
+| `X-3NojHv_poClGh5CUP4x` — [Freedom House, Freedom on the Net 2017](https://freedomhouse.org/country/venezuela/freedom-net/2017) | Live page; exact Technical Attacks passage and note 58 inspected | Includes El Cambur among targets in ten IPYS attacks, six of which were DDoS; does not say El Cambur itself was DDoS. | Freedom House; 14 November 2017 | High-quality independent synthesis, target fact dependent on IPYS | Note 58 cites the exact IPYS source dated 25 February | Retain as aggregate corroboration; do not derive an individual DDoS label. |
+| `eUpR4hytrcMMvmprOKOgi` — [Espacio Público, “Fuera de línea seis portales…”](https://espaciopublico.ong/fuera-de-linea-seis-portales-informativos-por-ataques-ciberneticos/) | Live page; metadata and complete body inspected | Documents 2019 DDoS attacks on six other named portals. It does not mention El Cambur or this 2017 event. | Espacio Público; 20 February 2019 | Good source for its own event, zero target-specific support here | No relevant archive needed; unrelated chronology/victims | Preserve only as low-confidence sector context; explicitly not corroboration. |
+| `UzYJIItl02V5x2sAFwU1M` — [LatAm Journalism Review/Knight Center](https://latamjournalismreview.org/articles/freedom-of-the-press-also-targeted-virtually-in-venezuela-where-cyberattacks-can-force-independent-sites-offline/) | Live page; metadata and complete body inspected | Documents March attacks against El Pitazo and broader pressure on independent outlets; does not mention El Cambur. | Knight Center; 5 April 2017, correcting stored 17 March | Strong reporting for another incident, no target-specific support here | Interviews El Pitazo/IPYS; still no El Cambur fact | Preserve only as low-confidence sector context; no vector/attribution inference. |
+| `DiOuCaTLckBcfNjceTQha` — [Univision](https://www.univision.com/noticias/america-latina/medios-y-organizaciones-criticas-a-maduro-sufren-ataques-ciberneticos-en-venezuela) | Live page; metadata, complete body and all three exact X embeds inspected | Covers the separate March wave and political suspicions; does not mention El Cambur. The X embeds concern El Pitazo, Caraota Digital and seven Yaracuy radio stations. | Pedro Pablo Peñaloza, Univision; 10 March 2017, correcting stored 30 March | Strong secondary report for other victims, no support here | Exact embeds individually browser-checked below | Preserve only as low-confidence sector context; no target-specific attribution. |
+| `audit-src-elcambur-sntp-feb2017` — [SNTP February 2017 report](https://elnuevopais.net/wp-content/uploads/2017/03/Informe-mensual.-Febrero-2017.-24-casos-de-agresi%C3%B3n-a-la-libertad-de-expresi%C3%B3n-afectaron-a-33-reporteros-y-10-medios-de-comunicaci%C3%B3n.pdf) | Live 243,308-byte, eight-page PDF; metadata and exact El Cambur entry inspected | Records the case on 3 February, two-day web outage and weeks-long proxy damage as reported from El Cambur's platform; no technique or actor. | SNTP; PDF created 7 March 2017 | High contemporaneous institutional corroboration | Independently repeats the incident outcome and provides report provenance | Add as incident-specific corroboration and timeline source. |
+| `audit-src-elcambur-iachr-rele2017` — [IACHR Special Rapporteur Annual Report 2017](https://www.oas.org/en/iachr/expression/docs/reports/annual/2017/docs/annexrele.pdf) | Official report page and exact paragraph 1278/note 1998 inspected; direct PDF download was denied to root | Expressly separates Provea/El Pitazo/Aporrea DDoS cases from El Cambur and other sites that reported attacks using other vulnerabilities; does not identify the vulnerability. | IACHR/OAS; 31 December 2017 | Highest-quality authoritative secondary classification evidence; incident fact still cites IPYS | Note 1998 cites exact IPYS source/date | Add as contradiction/correction source; remove DDoS and retain unknown vector. |
+
+The three exact Univision embeds were browser-inspected rather than accepted from HTTP status: [`@ElPitazoTV` 839884598746234880](https://x.com/ElPitazoTV/status/839884598746234880) visibly says El Pitazo contained its attack; [`@isnardobravo` 839510794006052864](https://x.com/isnardobravo/status/839510794006052864) visibly concerns Caraota Digital; and [`@sntpvenezuela` 839302787729080321](https://x.com/sntpvenezuela/status/839302787729080321) visibly reports seven Yaracuy radio suspensions. None supports El Cambur.
+
+The accepted transaction corrects the source dates and purposes, uses a claim-aware title/description, records 30 January–3 February with about 48 hours of outage, narrows classification to `availability / website_outage_or_take_down`, sets the vector and attribution to unknown, and preserves medium severity for a noncritical news portal. No evidence of data exposure is asserted. All 31 translations attached to changed records were invalidated; two unchanged shared victim/attacker translations remain. No duplicate appears among the 360 incidents and no deletion is proposed.
+
+### Batch 18 transaction and restore checks
+
+- One transaction corrected all five stored evidence rows and the complete incident/date/classification/vector/impact/severity/attacker/chronology/verification graph, added separately inspected SNTP and IACHR rows, invalidated 31 stale translations, and deleted no incident, victim or source.
+- Post-transaction counts: 360 incidents, 1,122 evidence rows, 607 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,521 translations.
+- Dangling classification/vector/attacker evidence references: zero inside the transaction and after clean restore.
+- The reviewed database was exported as PostgreSQL custom archive SHA-256 `39d34e84bbc18a220994753a58bbafe80d782260d48cefd1d77a7e2bc1fd685a` and clean-restored into `incident_audit_batch018_verify` using PostgreSQL 18.6.
+- The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
+- The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -640,19 +672,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–23 are complete at the Batch 17 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–24 are complete at the Batch 18 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `24ec6766d005af2c2611fff8697fa9d498890ff19c86961e0d3f0bfa084d67c2`
+- Reviewed archive SHA-256: `39d34e84bbc18a220994753a58bbafe80d782260d48cefd1d77a7e2bc1fd685a`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch017_verify`
-- Clean-restore counts: 360 incidents, 1,120 evidence sources, 607 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,552 translations
+- Clean verification database: `incident_audit_batch018_verify`
+- Clean-restore counts: 360 incidents, 1,122 evidence sources, 607 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,521 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch017_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch018_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 

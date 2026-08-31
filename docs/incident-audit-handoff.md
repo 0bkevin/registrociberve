@@ -258,7 +258,7 @@ Resume from ledger row 22, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 23, the earliest `Pending` row. Do not replay Batch 1 through Batch 16 SQL against this reviewed archive.
 
-### Latest applied checkpoint: Batch 17
+### Prior applied checkpoint: Batch 17
 
 - Durable batch commit: `7b1c302bb87286d598324b6ceee34da25a01e071` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–23. Batch 17 covers `kapustkiy-sunaval-data-breach-2017-01-14` under its unique `inc_023_sunaval` Luna/xhigh/Fast owner.
@@ -270,6 +270,19 @@ Resume from ledger row 23, the earliest `Pending` row. Do not replay Batch 1 thr
 - The immutable source still has SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from ledger row 24, the earliest `Pending` row. Do not replay Batch 1 through Batch 17 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 18
+
+- Durable batch commit: pending in the current content checkpoint on `t3code/review-incident-registries`; replace this line with the exact pushed commit after creating it.
+- Completed ledger rows: 1–24. Batch 18 covers `RKbJ30RZbYO-8O5WqWWBV` under its unique `inc_024_el_cambur` Luna/xhigh/Fast owner.
+- Completion state: 24 reviewed and 336 pending. Worker proposals for rows 25 and later remain pending until root-adjudicated, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `39d34e84bbc18a220994753a58bbafe80d782260d48cefd1d77a7e2bc1fd685a`.
+- Current reviewed counts: 360 incidents, 1,122 evidence sources, 607 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,521 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-018.sql`; five stored rows and the full graph corrected, two separately inspected source rows added, 31 stale translations invalidated, and no incident/source/victim deleted.
+- Clean restore: `incident_audit_batch018_verify`, with matching counts, zero dangling references, and exact canonical count/content-hash matches across all 16 public tables against `incident_audit_reviewed`.
+- The immutable source still has SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 25, the earliest `Pending` row. Do not replay Batch 1 through Batch 18 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
