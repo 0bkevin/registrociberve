@@ -788,6 +788,43 @@ No exact duplicate exists. The 2017 Assembly portal defacement and two 2024 webs
 - Reviewed archive SHA-256: `db2434b1e13b8fb1934c36fd8f2fd2ef8e815130fe685a697140fffc7d464992`; PostgreSQL custom format 1.16-0, gzip, created 2026-08-31 06:49:03 UTC by PostgreSQL 18.6.
 - Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 64 adjudication and source-level results
+
+Ledger row 67, `tbguardians-tsj-2017-08-07`, received exactly one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_067_tsj_r5`; the collaboration runtime exposed no session UUID. Earlier proposals that omitted the complete Freedom House exact-post inventory are rejected and do not count. Root independently rebuilt the graph, inspected the stored pages, visibly inspected the target screenshot and exact Fran Monroy card, reconciled every campaign/Freedom House card and checked all TSJ records across the 360-row inventory.
+
+The record is retained as a medium-confidence report of public-site defacement and availability loss. A media-reproduced browser image visibly shows `tsj.gob.ve` displaying Operación David/Charles Chaplin campaign content, while the exact Fran Monroy status names TSJ among pages down. This is strong public evidence but lacks independent forensic acquisition, chain of custody or victim confirmation. DNS redirection, initial access, duration, recovery, judicial-system access and data impact remain unproven.
+
+| Evidence URL | Accessibility and actual claim support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-tsj-2017-08-07-source-1` — `https://elpitazo.net/politica/hackean-al-menos-25-paginas-webs-y-llaman-a-protestar/` | Live/full article and image inspected. Says the campaign message appeared on TSJ/CNE/Assembly and lists TSJ; mixed aggregate page conditions do not establish duration. | El Pitazo/EFE, 7 August 2017; high contemporary secondary quality. | Three exact embedded cards rendered; general or Assembly-only. | Retain for reported TSJ defacement and campaign inclusion. |
+| `...-source-2` — `https://itp-projects.com/venezuela-hacktivistas-en-desobediencia-civil-electronica-realizan-ataque-masivo-portales-web` | Full rendered page inspected; lists exact `tsj.gob.ve` and describes campaign defacement, without target acquisition. | IT Projects C.A., 7 August 2017; medium secondary technical-news quality. | Exact domain corroborates identity, not method. | Retain as exact-domain/campaign corroboration. |
+| `...-source-3` — `https://www.eleconomista.net/actualidad/Hackean-webs-de-poderes-publicos-en-Venezuela-y-llaman-a-protestar-20170807-0017.html` | Exact URL opened but visibly security/geographic-blocked to Root. Owner findings reconciled with complete same-wire reproductions: EFE says the message appeared on TSJ. | EFE via El Economista, 7 August 2017; good wire quality, current access limited. | Same EFE family; explicit limitation retained. | Retain at medium confidence, not independent technical proof. |
+| `...-source-4` — `https://www.latimes.com/espanol/noticas-mas/articulo/2017-08-08/hoyla-int-un-ciberataque-en-protesta-contra-el-gobierno-de-maduro-afecta-al-menos-a-40-instituciones-de-venezu-20170808` | Full rendered article inspected; names TSJ, but site recovery/offline statements are aggregate. | BBC Mundo via Hoy Los Ángeles/LA Times, 8 August 2017; high derivative report. | Independent campaign corroboration without TSJ artifact. | Retain for target inclusion/context. |
+| `...-source-5` — `https://runrun.es/nacional/320667/grupo-de-hackers-tumban-varias-paginas-web-venezolanas-publicas-y-privadas-en-protesta/` | Full article, target image and three cards inspected. Image visibly shows `tsj.gob.ve` altered; Fran Monroy names TSJ among pages down. | Runrun.es/EFE, 7 August 2017; strongest target-specific media reproduction. | Image SHA prefix recorded as `376244e`; no forensic chain of custody. | Retain as primary stored defacement evidence. |
+| `...-source-6` — `https://www.ibtimes.co.uk/our-struggle-digital-hackers-open-about-attacks-venezuelan-government-websites-1634050` | Full article inspected; names Supreme Court, describes traditional defacements and includes actor interview; says no direct military-group contact. | Jason Murdock/IBTimes UK, 8 August 2017; high attribution/context quality. | Actor statement is a claim, not forensic attribution. | Retain as strongest attribution/context source. |
+| `...-source-7` — `https://freedomhouse.org/country/venezuela/freedom-net/2018` | Full report and every referenced card inspected. Names TSJ retrospectively; none of its X references documents TSJ. | Freedom House, coverage June 2017–May 2018; medium derivative target support. | 20 main +5 nested visible cards; 2 Not found; one non-status URL. | Retain as context only; placeholder publication date removed. |
+| `audit-src-tsj-x-894596214196404225` — exact Fran Monroy status | Official card visibly rendered; names TSJ among pages down at `2017-08-07T16:28:52Z`. | Fran Monroy Moret `@fmonroy`; primary contemporaneous observation, medium confidence. | Not telemetry or victim statement. | Added for reported availability only, not defacement/cause/duration. |
+
+### Exact X/browser inventory
+
+All six campaign statuses were separately rendered as official post cards: `894596214196404225` (Fran Monroy; TSJ named/down, retained), `894569499667685376` (actor political context), `894576248780935168` (Gobierno en Línea, different victim), `894585636493066240` (Assembly, different victim), `894602070535307264` (generic campaign-wide fall claim) and `894605236001787905` (campaign hashtag). Only the Fran Monroy card supports this target.
+
+The 20 Freedom House main cards were all visible and individually rejected as TSJ evidence: `954477747384061953` (Maduro QR/computer quote), `972165900395864064` (CANTV outage), `925335055781818368` (CANTV tariffs/service), `897250588563472384` (aggregate blocking statistics), `953110326773534720`, `953477757526212609` (Oscar Pérez commentary), `985159489816014848` (El Pitazo blocking), `959331418244608000`, `960868758704349184` (Aristeguieta/SEBIN), `932374146083966976` (recorded call allegation), `872513389586677762`, `896089540372316160`, `952509444398731264` (reporter material erasure), `891771811733622784` (press-worker aggression), `925724995925528580`, `926963518666084359` (Jesús Medina threats/disappearance), `880190207907201025` (personal account hack), `970772210750312449` (Runrunes 2018 attack), `891103363382865920` (Unidad Venezuela 2017) and `907286833192726530` (IPYS DDoS).
+
+Five nested cards were visible and separately rejected: `925334064239988737` (CANTV question), `952370581227393024` (reporter erasure), `952896627928219653`, `953471991641755648` (Oscar Pérez commentary) and `960867629706678272` (Aristeguieta thank-you). Official cards `925332312002387968` and `952360569880875008` visibly returned Not found. `872721760214536193` is a timeline URL rather than a status and produced no post card. These limits are recorded rather than treated as proof.
+
+All supplied images were inspected. The TSJ image and byte-identical El Pitazo copies show the target content; the Gobierno en Línea image and generic government-building image were rejected for TSJ; the full page captures support only their corresponding article text.
+
+Five other TSJ incidents concern 2021, 2024 or 2025 actors/surfaces and are not duplicates. No incident, source, victim or relationship was deleted.
+
+### Batch 64 transaction and restore checks
+
+- `batch-064.sql` corrected all seven stored sources and the complete graph, added exact status `894596214196404225`, invalidated 101 stale translations and deleted nothing.
+- Counts: 360 incidents, 1,183 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows and 9,209 translations.
+- Both live and clean restore `incident_audit_batch064_verify` returned zero for all seven integrity checks; all 18 canonical counts/content hashes matched exactly.
+- Reviewed archive SHA-256: `5f9773ba87accdedde5d1829023597048edbbf24d73633febf8390704e8dc49e`; PostgreSQL custom 1.16-0 gzip archive created 2026-08-31 06:54:07 UTC by PostgreSQL 18.6.
+- Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 55 adjudication and source-level results
 
 ## Batch 56 adjudication and source-level results

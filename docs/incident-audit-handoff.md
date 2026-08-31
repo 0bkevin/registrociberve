@@ -956,3 +956,14 @@ Do not delete these without explicit approval:
 - The stable standalone pool remains capped at 14 exact Luna/xhigh/Fast sessions to avoid 429 limits. Collaboration remains runtime-capped at three workers beside Root and is replenished immediately.
 
 Do not replay Batch 1 through Batch 63 against this archive.
+
+### Latest applied checkpoint: Batch 64
+
+- Completed contiguous rows 1–68 plus out-of-order rows 70 and 74: 70 reviewed and 290 pending. Row 67 owner `inc_067_tsj_r5`, exact Luna/xhigh/Fast; no session UUID exposed. Earlier incomplete browser-X proposals are rejected and do not count.
+- TSJ retained as a medium-confidence reported public-site defacement/outage. Seven stored sources, every image, six campaign cards, 20 main plus five nested Freedom House cards, two Not found statuses and one non-status URL were separately inspected. Exact Fran Monroy status `894596214196404225` was added; 101 translations were invalidated; nothing was deleted.
+- Reviewed archive SHA-256 `5f9773ba87accdedde5d1829023597048edbbf24d73633febf8390704e8dc49e`; counts 360/1,183/611/260/371/360/9,209 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch064_verify`: all seven integrity checks zero and all 18 canonical hashes/counts exact. PostgreSQL 18.6 custom 1.16-0 gzip, created 2026-08-31 06:54:07 UTC. Original hash unchanged.
+- Earliest pending row is now 69. Its replacement owner proposal is complete and Root has independently verified the six attached-source families; it remains pending until transaction/export/restore/checkpoint.
+- Standalone pool remains at the observed safe maximum of 14 exact Luna/xhigh/Fast sessions; collaboration remains runtime-capped at three workers beside Root and is replenished immediately.
+
+Do not replay Batch 1 through Batch 64 against this archive.
