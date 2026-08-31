@@ -260,7 +260,7 @@ Resume from ledger row 23, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 17
 
-- Durable batch commit: pending in the current content checkpoint on `t3code/review-incident-registries`; replace this line with the exact pushed commit after creating it.
+- Durable batch commit: `7b1c302bb87286d598324b6ceee34da25a01e071` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–23. Batch 17 covers `kapustkiy-sunaval-data-breach-2017-01-14` under its unique `inc_023_sunaval` Luna/xhigh/Fast owner.
 - Completion state: 23 reviewed and 337 pending. Worker proposals for rows 24 and later remain pending until root-adjudicated, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `24ec6766d005af2c2611fff8697fa9d498890ff19c86961e0d3f0bfa084d67c2`.
