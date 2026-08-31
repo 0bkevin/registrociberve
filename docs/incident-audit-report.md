@@ -763,6 +763,74 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between the working database and clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 78 adjudication and source-level results
+
+Ledger row 77, `3P32wC-JM5wnfqAxAuFJI`, received exactly one accepted independent Luna/xhigh/Fast replacement-owner proposal from `cli-077-owner-r5` and a separate one-incident source-helper proposal from `cli-077-source-r5`. Root independently rebuilt the current graph, opened all ten stored evidence URLs, read nine live articles in Chromium, recorded the exact Cloudflare block on El Pitazo, recovered that page's complete indexed body, inspected two additional corroborators, rendered every one of the 17 exact X cards linked by the pages, and inspected every attached image/video before applying [`batch-078.sql`](incident-audit-sql/batch-078.sql).
+
+The incident is retained as medium-confidence selective/intermittent access interference affecting El Pitazo and Armando.info in August 2018. OONI strongly supports DNS anomalies affecting El Pitazo across four networks. Its Armando.info evidence is deliberately narrower: the published table lists 21 results on 13 August, seven CANTV HTTP failures and fourteen accessible results, including three CANTV accesses; OONI says intentional blocking remained unclear. IPYS's exact card separately states 10 of 22 tests and names CANTV, Movistar and Digitel. Neither result is silently preferred: the discrepancy is preserved in the incident, chronology, source rows and verification record.
+
+### Ten stored evidence records
+
+| Evidence | Accessibility and actual claim support | Identity/date and quality | Archive/corroboration and media | Verdict |
+|---|---|---|---|---|
+| `gt73j56U-AbET1mL2h1R6` — LJR English | Live page read in full; reports both outlets, El Pitazo's victim-stated 50% traffic reduction and IPYS findings; DDoS statements are separate context | Paola Nalvarte / Knight Center; visible 22 Aug 2018; medium secondary | No archive; three exact linked cards inspected; Armando's linked ESET VPN tutorial page inspected | Retain as corroborating, not primary technical evidence |
+| `piIijtuAGVrVUFMOdKWyX` — LJR Spanish | Live Spanish page read in full; materially the same article and claims | Paola Nalvarte / Knight Center; 22 Aug 2018; medium secondary | Language duplicate of the English page, not independent corroboration; same linked cards inspected | Retain as Spanish context only |
+| `XZBQzZy2gdIazSAdEcxx2` — Caracas Chronicles/Armando.info | Live page read; reports blocking based on IPYS/OONI but combines it with unrelated legal pressure | Gustavo Hernández A.; 21 Aug 2018; medium secondary | Generic padlock hero inspected; four exact cards inspected; one 41.002-second promotional video sampled at 0–20 and 30–31.45 seconds | Retain only for reported blocking; exclude legal/video material from technical proof |
+| `NU92Yd2aqqB10V21YoVkU` — Caracas Chronicles/El Pitazo | Live page read; supports third-block/domain chronology and explicitly notes absent operator explanation | Gustavo Hernández A.; 13 Aug 2018; medium secondary | `BLOCKED` composite inspected; two exact cards and all media inspected; embedded IPYS YouTube page visible but playback required anti-bot sign-in | Retain with headline attribution qualified |
+| `zN01W6q_nLuzj8in6MoSH` — Efecto Cocuyo | Live page read; reproduces IPYS's 10/22 statement and names CANTV, Movistar and Digitel; contains `13 de enero` typo | Ronny Rodríguez Rosas; 15 Aug 2018; medium secondary | Exact embedded IPYS card `1029165505406558209` rendered; no attached post media | Retain with quantitative conflict and typo explicit |
+| `sosIXbLhzIKvueOlOM1ek` — Voces del Sur | Live HTTPS redirect and full body read; its main event is a 9–10 Nov 2018 El Pitazo DDoS, while one paragraph recalls the August block | Voces del Sur; 14 Jan 2019; medium secondary/context | No archive needed because live; linked Infogram identified; no incident telemetry | Detached from row 77 as mis-scoped DDoS context; preserved under row 75 |
+| `audit-src-3P32wC-JM5wnfqAxAuFJI-7` — OONI | Live technical report read completely, including methodology, tables and limitations; strongest source for DNS/HTTP anomalies and the Armando.info caution | OONI/IPYS/Conexión Segura y Libre; 16 Aug 2018, Tor update 19 Oct; high primary technical research | Four substantive images inspected; seven exact linked cards and every attachment inspected; Tor material is separate context | Retain as strongest source; incident/classification confidence medium because target-specific conclusions differ |
+| `audit-src-3P32wC-JM5wnfqAxAuFJI-8` — El Pitazo | Exact URL visibly returns Cloudflare 403 today; complete indexed live body identifies victim report from night of 1 Aug and absent provider/Conatel explanation | Redacción El Pitazo; 2 Aug 2018; high first-party statement with current access limitation | SoundCloud track 480592524 visibly rendered, duration 7:38 and played to 14 s; linked DNS YouTube page visible but anti-bot gated | Retain as first-party timeline evidence, not independent telemetry |
+| `audit-src-3P32wC-JM5wnfqAxAuFJI-9` — Prodavinci | Live page read; César Batiz reports the 1 Aug block, affected domains/networks and no explanation | Prodavinci; 3 Aug 2018; medium secondary interview | El Pitazo-logo hero inspected; no incident-specific video/X media | Retain for El Pitazo chronology |
+| `audit-src-3P32wC-JM5wnfqAxAuFJI-10` — Espacio Público | Live page read; specifically covers a 29–30 Jun 2018 DDoS using more than 1,800 IPs | Mabel Sarmiento / Espacio Público; 2 Jul 2018; medium secondary | Publication image inventory inspected; separate row 75 already preserves the source | Detached from row 77; it is not August blocking evidence |
+
+### Added evidence records
+
+| Evidence | Accessibility, content, identity/date and quality | Media/archive/corroboration | Verdict |
+|---|---|---|---|
+| `audit-row77-efecto-2019` | Live Efecto Cocuyo article read; Shari Avendaño, 19 Jun 2019; explicitly assigns 625/692 attempts from 17–22 Aug 2018 to El Pitazo | Generic `ERR_CONNECTION_RESET` hero inspected and rejected as undated telemetry; retrospective/downstream of IPYS | Added solely to correct the misattributed 625/692 chronology figure |
+| `audit-row77-x-armando-1027628606581817344` | Exact official card visible; `@ArmandoInfo`, 9 Aug 2018 18:52:06.882 UTC; victim reports access problems and recommends VPN | No card media; linked ESET VPN tutorial page visibly inspected, playback anti-bot gated | Added as high-confidence first-party statement, low technical specificity |
+| `audit-row77-x-elpitazo-1031243048586539008` | Exact official card visible; `@ElPitazoTV`, 19 Aug 2018 18:14:37.009 UTC; says portal had been blocked more than two weeks | No attached media | Added as high-confidence victim statement on perceived duration/editorial mitigation |
+| `audit-row77-x-vesinfiltro-1028975238216916993` | Exact card visible; `@vesinfiltro`, 13 Aug 2018 12:03:08.883 UTC; says it was studying an apparent Armando.info block in CANTV | Quoted VPN/Tor-bypass image visibly inspected; it is instruction, not telemetry | Added as a preliminary research timeline source |
+| `audit-row77-x-ipys-1029165159535849472` | Exact card visible; `@ipysvenezuela`, 14 Aug 2018 00:37:49.654 UTC; declares censorship detection by OONI/Venezuela Inteligente/IPYS | No attached media; conclusion is stronger than OONI's later caveat | Added as medium-confidence partner statement with conflict explicit |
+| `audit-row77-x-ipys-1029165505406558209` | Exact card visible; `@ipysvenezuela`, 14 Aug 2018 00:39:12.116 UTC; states 10/22 tests and names three operators | No attached media; conflicts numerically with OONI's later 21-row/seven-failure table | Added as the primary source for the 10/22 statement, not a replacement for OONI data |
+
+### Exact X/browser and media gate
+
+T3 Preview was tried first. It navigated to one exact card, but its snapshot failed; Root then used the permitted local Chromium/Playwright fallback. HTTP status, oEmbed data and quotations inside articles were never accepted as exact-post proof.
+
+| Status | Visible result | Media verdict |
+|---|---|---|
+| `911168317385265152` | `@ElPitazoTV`, Sept 2017 DNS/VPN-bypass instructions; prior context | Four tutorial images individually inspected; not August telemetry |
+| `1027628606581817344` | `@ArmandoInfo`, access problems/VPN recommendation | No card media; linked ESET tutorial inspected |
+| `1031243048586539008` | `@ElPitazoTV`, blocked for more than two weeks | No media |
+| `1030249851278188544` | `@ArmandoInfo`, Ben Bradlee/promotional post unrelated to measurements | 41.002 s promotional montage sampled in two segments |
+| `1030213288179773443` | `@jopoliszuk`, reports attack/block and legal measures | No media; first-person context, no telemetry |
+| `1030199620985597952` | `@sntpvenezuela`, travel restriction/legal case | No media; rejected as cyber evidence |
+| `1030198901830283264` | `@robertodeniz`, Alex Saab/legal thread | No media; rejected as cyber evidence |
+| `914648639729004545` | `@ElPitazoTV`, Oct 2017 DNS-change tutorial | 41.969 s tutorial video sampled 0–20 and 30–31.44 s; prior context |
+| `1023234289826258944` | `@ElPitazoTV`, unrelated PDVSA-money-laundering story | Two identical Porsche-building images inspected; rejected |
+| `893197963337625602` | `@vesinfiltro`, 2017 conference panel | Generic conference photo inspected; context only |
+| `897250588563472384` | `@andresAzp`, blocked-site categories | Chart inspected; aggregate historical context |
+| `897248479893958656` | `@andresAzp`, local/international distribution | Chart inspected; aggregate historical context |
+| `984156584845692928` | `@vesinfiltro`, apparent El Pitazo DNS block in Apr 2018 | No media; separate prior event |
+| `1028975238216916993` | `@vesinfiltro`, preliminary Armando.info study | One VPN/Tor-bypass instructional image inspected |
+| `1029165159535849472` | `@ipysvenezuela`, censorship-detection assertion | No media |
+| `1029165505406558209` | `@ipysvenezuela`, 10/22 assertion | No media |
+| `1009595373462151173` | `@vesinfiltro`, Tor blocked by CANTV | Tor-blocking infographic inspected; separate technical context |
+
+No exact duplicate exists among 360 incidents. Row 75 preserves the separate 29–30 June El Pitazo DDoS; row 82 is the separate March 2019 Armando.info DDoS. The unmodeled 31 July Armando.info DDoS and November El Pitazo DDoS remain context rather than being fused into this DNS/HTTP access-interference record. No incident deletion is proposed.
+
+### Batch 78 transaction and restore checks
+
+- One transaction corrected eight retained stored sources and the complete graph, detached two mis-scoped DDoS source relationships, removed the 31 July DDoS chronology event, added one retrospective correction source and five exact X rows, invalidated 71 stale translations while preserving the two unchanged victim-industry translations, and deleted no incident or victim.
+- Post-transaction counts: 360 incidents, 1,211 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 8,735 translations.
+- All seven checks—dangling classification/vector/attacker references, orphan evidence/victim links, duplicate evidence display orders and duplicate chronology sequences—are zero in both the live and clean-restored databases.
+- Reviewed custom archive SHA-256: `bacac0361262721ac5e97de167ef2fb26f0342671d41c9637e6fcdf341c61714`; clean verification database: `incident_audit_batch078_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 20:17:43 UTC by PostgreSQL 18.6. All 16 public-table canonical row counts and order-independent hashes emitted by `/tmp/incident-audit-canonical-hash.sql` match exactly across the working and clean-restored databases.
+- Correction to earlier checkpoint wording: this canonical script iterates the 16 tables in schema `public`; prior lines saying “18 canonical hashes” were a documentation count error, not a failed comparison or missing table. The foundational handoff's 16-public-table description was correct.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 76 adjudication and source-level results
 
 Ledger row 78, `iVr_e58s5j5R5efJNGj9N`, received one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-078-r5` and one independent Luna/xhigh/Fast source-helper review from `cli-078-source-r6`. Both proposals preserved important leads but remained browser-incomplete. Root first navigated T3 Preview to the exact X card; after its snapshot endpoint failed, Root rendered the official card and its single image in local Chromium, opened all three stored article bodies and their visible images, inspected RedesAyuda's rendered PDF page 27, opened the Freedom House and Cazadores pages, extracted Freedom House's exact rendered-DOM passage, and checked the full inventory for duplicates.
