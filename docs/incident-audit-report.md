@@ -1093,6 +1093,33 @@ The corrected graph now classifies an observed website outage, uses an unknown v
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:06:22 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 33 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_039_mud_aug06`, assigned only `mud-unidadvenezuela-defacement-2017-08-06` in completed session `01a05541-c1fb-7570-97e3-14066ede4795`. Root verified the worker model/effort and proposal, independently inspected each stored source, extracted the complete RedesAyuda PDF chronology, verified three archive results, rendered both exact victim posts, and compared both MUD rows before applying [`batch-033.sql`](incident-audit-sql/batch-033.sql).
+
+### `mud-unidadvenezuela-defacement-2017-08-06`
+
+Verdict: **retain with corrections as a distinct second defacement**. RedesAyuda separately records MUD website hacks on 28 July and 6 August. El Carabobeño reports different visible content for the later event—a video featuring Jean-Luc Mélenchon—and embeds two official victim posts saying the page was hacked “nuevamente”/“de nuevo.” The records therefore form a related incident series rather than duplicates. No source identifies the access method or attacker, documents downtime or recovery, or supports internal-system or exposed-data claims.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|
+| `mud-unidadvenezuela-defacement-2017-08-06-source-1` — [Freedom House](https://freedomhouse.org/country/venezuela/freedom-net/2018) | Owner and root rendered and inspected the country report; root inspected the official launch release | Mentions attacks on the opposition coalition's website and, separately, The Binary Guardians' government-site campaign. It does not date or describe this specific episode. | Freedom House; 2017–2018 coverage, global report launched 31 October 2018; high-quality retrospective context | 2020 Wayback snapshot; no target-specific artifact | Retain as context only; remove placeholder publication date and false episode-specific detail. |
+| `mud-unidadvenezuela-defacement-2017-08-06-source-2` — [RedesAyuda PDF](https://redesayuda.org/wp-content/uploads/2018/03/Informe_Redes_Ayuda_2017_ESPAN%CC%83OL-.pdf) | Owner and root downloaded, extracted and inspected the PDF and chronology | Records a MUD hack on 28 July and another on Sunday 6 August, then separately lists The Binary Guardians' government targets on 8 August. No method or actor for the MUD episode. | Asociación Civil RedesAyuda; Informe Público Doc-01/17 dated 10 December 2017; strong Venezuelan digital-rights chronology | 2020 Wayback PDF snapshot | Retain as high-value date/recurrence corroboration and duplicate discriminator. |
+| `mud-unidadvenezuela-defacement-2017-08-06-source-3` — [El Carabobeño](https://www.el-carabobeno.com/pagina-web-la-mud-fue-hackeada-nuevo/) | Owner and root inspected the live article, metadata and both embedded posts | Says the MUD page was hacked again in less than a month, describes the Mélenchon video and embeds both official victim declarations. It gives no method, actor, outage or recovery. | El Carabobeño / Rosalie Méndez Rea; visible 6 August, metadata 7 August 03:39:11 UTC = 6 August VET; strong contemporary report | Wayback snapshot from 10 August 2017 | Retain as the main narrative source for the visible content and recurrence. |
+| `audit-src-mud-aug06-x-894367375495229441` — [official victim post](https://x.com/unidadvenezuela/status/894367375495229441) | Owner and root rendered the exact post | `@unidadvenezuela` says urgently that its page had again been hacked. It does not identify domain in this post, method or actor. | Unidad Venezuela; 7 August 01:19:33.517 UTC = 6 August 21:19:33 VET; primary victim statement | Embedded by El Carabobeño; exact post remains visibly available | Added as high-confidence primary evidence for official disclosure and recurrence. |
+| `audit-src-mud-aug06-x-894367788168597504` — [official victim post](https://x.com/unidadvenezuela/status/894367788168597504) | Owner and root rendered the exact post | Identifies `unidadvenezuela.org` and says it was hacked again. It does not establish access method, actor, downtime or internal impact. | Unidad Venezuela; 7 August 01:21:11.906 UTC = 6 August 21:21:11 VET; primary victim statement | Embedded by El Carabobeño; exact post remains visibly available | Added as strongest target/domain-specific official evidence. |
+
+The corrected graph preserves `website_defacement` and the public web surface but limits impact to visible content integrity. Required `service_disrupted=false` records that no outage was documented; nullable availability fields remain unknown. The incident has no attacker relation. Its two exact post timestamps are preserved in UTC while the canonical date uses Venezuela, preventing the prior misleading 7 August chronology.
+
+### Batch 33 transaction and restore checks
+
+- One transaction corrected all three stored sources and the complete incident/date/classification/vector/impact/severity/chronology/verification graph, added two independently browser-inspected official X rows, invalidated 41 stale translations, and deleted no incident, source or victim.
+- Post-transaction counts: 360 incidents, 1,165 evidence rows, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,971 translations.
+- Dangling classification/vector/attacker references, orphan evidence rows, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `4d4a91e98ea36f1585c1491dd0142ee9fdc3eccd42e807532ae320820dc45df3`; clean verification database: `incident_audit_batch033_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:13:21 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -1105,17 +1132,17 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–38 are complete at the Batch 32 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–39 are complete at the Batch 33 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `6d5537f5e3a70e4c195d4a71502417d7f1e8137dd6902e4fd476726b52fd86da`
+- Reviewed archive SHA-256: `4d4a91e98ea36f1585c1491dd0142ee9fdc3eccd42e807532ae320820dc45df3`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch032_verify`
-- Clean-restore counts: 360 incidents, 1,163 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,012 translations
+- Clean verification database: `incident_audit_batch033_verify`
+- Clean-restore counts: 360 incidents, 1,165 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,971 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
 - Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch030_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 

@@ -479,6 +479,21 @@ Resume from ledger row 38, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 39, the earliest `Pending` row. Do not replay Batch 1 through Batch 32 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 33
+
+- Durable content commit: pending on `t3code/review-incident-registries`; push immediately, then replace this line with its exact hash in a metadata checkpoint.
+- Completed ledger rows: 1–39. Batch 33 covers `mud-unidadvenezuela-defacement-2017-08-06` under its unique `inc_039_mud_aug06` Luna/xhigh/Fast owner, recovered from completed session `01a05541-c1fb-7570-97e3-14066ede4795`.
+- Completion state: 39 reviewed and 321 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `4d4a91e98ea36f1585c1491dd0142ee9fdc3eccd42e807532ae320820dc45df3`.
+- Current reviewed counts: 360 incidents, 1,165 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,971 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-033.sql`; all three stored sources and the complete graph were corrected, two exact official victim X posts were added after independent owner/root browser inspection, 41 stale translations were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain a distinct second MUD defacement on 6 August, related to but not duplicating the 28 July event; preserve content-integrity impact and remove unsupported outage/data/method/actor claims.
+- Clean restore: `incident_audit_batch033_verify`, with matching counts, zero dangling references, zero orphan evidence rows/duplicate evidence orders/duplicate chronology sequences, and exact canonical count/content-hash matches across all 16 public tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 03:13:21 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 40, the earliest `Pending` row. Do not replay Batch 1 through Batch 33 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread
