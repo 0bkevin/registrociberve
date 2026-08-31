@@ -1276,6 +1276,36 @@ Reuters, BBC/EFE and other contemporary reports corroborate the broad campaign b
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:47:31 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all public audit tables.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 39 adjudication and source-level results
+
+Ledger row 45, `tbguardians-cencoex-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-045` (session `01a05548-afad-7781-b88a-7c1ac92575e1`). Root independently inspected the complete graph, all four attached sources, every embedded X status, the source reuse and the full CENCOEX inventory.
+
+BBC Mundo supplies target-specific availability evidence: it says it checked the affected portals and found CENCOEX still offline while others had returned. The record is therefore retained as a medium-confidence public-portal outage. The evidence does not establish defacement, DNS redirection, duration, technical causality, internal currency-control systems, data or people impact, so those assertions were removed.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-cencoex-2017-08-07-source-1` — El Pitazo | Live and fully inspected. Includes Cencoex in its 25-page list while mixing hacked, non-loading and restored pages without assigning a mode to CENCOEX. | Redacción El Pitazo / EFE; 7 August 2017; medium, contemporary and partly wire-derived. | No target artifact; exact embeds separately rendered. | Retain for campaign inclusion, not mode or duration. |
+| `tbguardians-cencoex-2017-08-07-source-2` — IT Projects | Root recovered the complete live article in rendered Chromium and verified `http://cencoex.gob.ve` in its partial list. Broad campaign called defacement; no target artifact/state. | IT Projects C.A.; 7 August 2017; medium technical/editorial secondary report. | No usable archive; target inclusion separately reported by EFE/BBC. | Retain for domain linkage only; reject target-specific defacement inference. |
+| `tbguardians-cencoex-2017-08-07-source-3` — EFE/El Economista | Live and fully inspected. Names Cencoex among targets that “corrieron la misma suerte”; EFE's observation that most pages were hacked or failed to load is collective, not mode-specific. Corrupted unrelated stored claim strings were removed. | EFE / El Economista; 7 August 2017, 13:56 HS; strong wire report, medium for the exact target effect. | UOL/Exame reproduce the same wire and are not independent. | Retain for target inclusion/attribution, not precise effect. |
+| `tbguardians-cencoex-2017-08-07-source-4` — BBC Mundo/Hoy Los Angeles | Live and fully inspected. Says BBC Mundo checked the portals and CENCOEX remained offline while others worked; no cause, duration or internal impact. | BBC Mundo republished by Hoy Los Angeles/Los Angeles Times; 8 August 2017, 6:46 AM PT; high target-specific journalistic observation. | Semana/Teletica preserve the same BBC wording, not independent reports. | Strongest source; supports availability only. |
+
+| Exact X status | Rendered result | CENCOEX support | Verdict |
+|---|---|---|---|
+| `894602070535307264` | Visible; `@TBGuardians`; 2017-08-07 16:52:09 UTC. | General repeat-fall claim; no CENCOEX. | Campaign context only. |
+| `894605236001787905` | Visible; `@TBGuardians`; 2017-08-07 17:04:43 UTC. | Campaign hashtag; no target. | Context only. |
+| `894585636493066240` | Visible; official `@AsambleaVE`; 2017-08-07 15:46:50 UTC. | Confirms another victim's site was hacked. | Explicitly rejected for CENCOEX. |
+
+CENCOEX has no second incident among the 360 records. Reuse of campaign sources by other individually named victims is shared provenance, not duplication. No source or incident deletion is proposed.
+
+### Batch 39 transaction and restore checks
+
+- One transaction corrected all four stored evidence rows and the complete graph, invalidated 64 stale translations, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,168 evidence rows, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,612 translations.
+- Dangling classification/vector/attacker references, orphan victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `10da9177eb7eadb7255cec0205ce3e6a11ea0ba420ae9657f1888e59aad9bbb0`; clean verification database: `incident_audit_batch039_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:52:18 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all public audit tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -1288,19 +1318,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–44 are complete at the Batch 38 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–45 are complete at the Batch 39 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `69eea50ed260fea7bf96b5f8e800681333d58e8d5914d91650488b2b942df4d9`
+- Reviewed archive SHA-256: `10da9177eb7eadb7255cec0205ce3e6a11ea0ba420ae9657f1888e59aad9bbb0`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch038_verify`
-- Clean-restore counts: 360 incidents, 1,168 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,676 translations
+- Clean verification database: `incident_audit_batch039_verify`
+- Clean-restore counts: 360 incidents, 1,168 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,612 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all public audit tables between `incident_audit_reviewed` and `incident_audit_batch038_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all public audit tables between `incident_audit_reviewed` and `incident_audit_batch039_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 

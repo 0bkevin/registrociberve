@@ -554,7 +554,7 @@ Resume from ledger row 43, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 44, the earliest `Pending` row. Do not replay Batch 1 through Batch 37 SQL against this reviewed archive.
 
-### Latest applied checkpoint: Batch 38
+### Prior applied checkpoint: Batch 38
 
 - Durable content commit: `178e7488c9a5cb7a2e690a0c80a4428f3ac84637` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–44. Batch 38 covers `tbguardians-caracas-2017-08-07` under its unique `cli-044` Luna/xhigh/Fast owner, session `01a05548-af0d-7ed0-b7ec-b6d38f1812e0`.
@@ -568,6 +568,21 @@ Resume from ledger row 44, the earliest `Pending` row. Do not replay Batch 1 thr
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from ledger row 45, the earliest `Pending` row. Do not replay Batch 1 through Batch 38 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 39
+
+- Durable content commit: pending on `t3code/review-incident-registries`; push immediately, then replace this line with its exact hash in a metadata checkpoint.
+- Completed ledger rows: 1–45. Batch 39 covers `tbguardians-cencoex-2017-08-07` under its unique `cli-045` Luna/xhigh/Fast owner, session `01a05548-afad-7781-b88a-7c1ac92575e1`.
+- Completion state: 45 reviewed and 315 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `10da9177eb7eadb7255cec0205ce3e6a11ea0ba420ae9657f1888e59aad9bbb0`.
+- Current reviewed counts: 360 incidents, 1,168 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,612 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-039.sql`; all four stored sources and the complete graph were corrected, all three exact embedded X posts were browser-inspected, 64 stale translations were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain a medium-confidence observed outage of CENCOEX's public portal. BBC Mundo reported checking it still offline; defacement, DNS, duration, causality and internal currency-control/data impact remain unproven.
+- Clean restore: `incident_audit_batch039_verify`, with matching counts, zero dangling references, zero orphan victim links/duplicate evidence orders/duplicate chronology sequences, and exact canonical count/content-hash matches across all public audit tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 03:52:18 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 46, the earliest `Pending` row. Do not replay Batch 1 through Batch 39 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
