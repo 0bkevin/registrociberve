@@ -629,7 +629,7 @@ Resume from ledger row 48, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 49, the earliest `Pending` row. Do not replay Batch 1 through Batch 42 SQL against this reviewed archive.
 
-### Latest applied checkpoint: Batch 43
+### Prior applied checkpoint: Batch 43
 
 - Durable content commit: `4a66161bd880efbaa383299faa9835700baa1a27` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–49. Batch 43 covers `tbguardians-conatel-2017-08-07` under its unique `cli-049` Luna/xhigh/Fast owner, session `01a05548-b102-7722-8b2b-bd25f233f663`.
@@ -643,6 +643,21 @@ Resume from ledger row 49, the earliest `Pending` row. Do not replay Batch 1 thr
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from ledger row 50, the earliest `Pending` row. Do not replay Batch 1 through Batch 43 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 44
+
+- Durable content commit: pending until this checkpoint content is committed and pushed on `t3code/review-incident-registries`.
+- Completed ledger rows: 1–50. Batch 44 covers `tbguardians-despegar-2017-08-07` under its unique `cli-050` Luna/xhigh/Fast owner, session `01a05548-b1ab-7c70-bcf1-a78d53720fc3`.
+- Completion state: 50 reviewed and 310 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `69647fbe287a21517ec4b5780c8baa5dfe1a346ff37ed7d345b9537d597d763e`.
+- Current reviewed counts: 360 incidents, 1,175 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,300 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-044.sql`; all three stored pages and the complete graph were corrected, five exact X posts were individually browser-rendered, the target-specific Fran Monroy post was added, all 46 stale translations attached to changed records were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain a medium-confidence report that Despegar's public page was down. Defacement, DNS redirection, duration, recovery, actor causality, reservation-service impact, internal access and data impact remain unproven.
+- Clean restore: `incident_audit_batch044_verify`, with matching counts, zero dangling references, zero orphan evidence/victim links, zero duplicate evidence orders/chronology sequences, and exact canonical count/content-hash matches across all public audit tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 04:21:38 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 51, the earliest `Pending` row. Do not replay Batch 1 through Batch 44 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 

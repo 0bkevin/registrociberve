@@ -1439,6 +1439,38 @@ The 31 July CNE website/Twitter incident has different messages, timing and affe
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:10:17 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all public audit tables.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 44 adjudication and source-level results
+
+Ledger row 50, `tbguardians-despegar-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-050` (session `01a05548-b1ab-7c70-bcf1-a78d53720fc3`). Root independently rebuilt the graph, inspected all three stored pages, rendered all five unique exact embedded X statuses, and checked the full inventory for Despegar and campaign duplicates.
+
+The result is a medium-confidence contemporaneous report that Despegar's public page was down. The exact rendered `@fmonroy` status names Despegar among several pages then down during `#Festihackers`; Runrun.es embeds it, El Pitazo lists the apparent typo `Depegar.com.ve`, and the root-recovered IT Projects page lists `despegar.com.ve`. No target-specific artifact supports defacement or DNS redirection, and no evidence establishes duration, recovery, actor causality, travel/reservation-system disruption, internal access or data impact.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-despegar-2017-08-07-source-1` — El Pitazo | Live and read in full. Lists `Depegar.com.ve`, an apparent typo for the Despegar domain, among at least 25 targets; aggregate text does not identify its condition. Three embedded posts were separately rendered. | Redacción El Pitazo / EFE; 7 August 2017; medium contemporaneous but partly wire-dependent report. | No target artifact in the article; IT Projects and the exact Fran Monroy post independently identify the target. | Retain for reported target inclusion, not target-specific modality or impact. |
+| `tbguardians-despegar-2017-08-07-source-2` — IT Projects | Root recovered, rendered and read the complete live article. It names `despegar.com.ve` twice and describes the broader campaign as defacement, without a Despegar artifact or direct observation. | IT Projects C.A.; 7 August 2017; medium secondary technical/editorial source. | No usable archive; exact domain and reported unavailability are separately corroborated. | Retain for exact-domain linkage and broad campaign context; reject target-specific defacement inference. |
+| `tbguardians-despegar-2017-08-07-source-3` — Runrun.es/EFE | Live and read in full. Embeds Fran Monroy's exact post naming Despegar among pages down and links the list to the campaign. Its two actor posts are general. | Redacción Runrun.es / EFE; 7 August 2017; medium contemporary bridge source. | Exact embedded status was separately rendered; no telemetry, victim confirmation or recovery observation. | Retain as the bridge to target-specific reported availability evidence; malformed unrelated claims removed. |
+| `audit-src-despegar-x-894596214196404225` — exact Fran Monroy X status | Visibly available through the official rendered X/Twitter embed. Says `#Festihackers hasta ahora caídas ... Despegar y otras más.` | Fran Monroy Moret `@fmonroy`; 7 August 2017, 16:28:52 UTC; primary contemporaneous public observation, medium confidence. | Consistent with the three campaign lists; it is not telemetry or a victim statement. | Added as strongest target-specific evidence for reported public-portal unavailability only. |
+
+| Exact X status | Rendered result | Despegar support | Verdict |
+|---|---|---|---|
+| `894596214196404225` | Visible; Fran Monroy Moret `@fmonroy`; 16:28:52 UTC; lists multiple pages then down. | Explicitly names Despegar. | Added as medium-confidence target-specific availability evidence. |
+| `894602070535307264` | Visible; `@TBGuardians`; 16:52:09 UTC; general repeat-fall statement. | Does not name Despegar. | Campaign context only. |
+| `894605236001787905` | Visible; `@TBGuardians`; 17:04:43 UTC; campaign hashtag. | Does not name Despegar. | Political context only. |
+| `894569499667685376` | Visible; `@TBGuardians`; 14:42 UTC; general appeal to support the movement. | Does not name Despegar. | Political context only. |
+| `894585636493066240` | Visible; official `@AsambleaVE`; 15:46:50 UTC; Assembly reports its own site. | Different victim. | Explicitly rejected for Despegar. |
+
+No other incident or victim relation in the 360-record inventory names Despegar. Other 7 August entries are separate victim-scoped campaign records, not duplicates. No incident or evidence deletion is proposed.
+
+### Batch 44 transaction and restore checks
+
+- One transaction corrected all three stored evidence rows and the complete graph, added the exact rendered Fran Monroy source, invalidated all 46 stale translations attached to changed records, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,175 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,300 translations.
+- Dangling classification/vector/attacker references, orphan evidence/victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `69647fbe287a21517ec4b5780c8baa5dfe1a346ff37ed7d345b9537d597d763e`; clean verification database: `incident_audit_batch044_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:21:38 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
