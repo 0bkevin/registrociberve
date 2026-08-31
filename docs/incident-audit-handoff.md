@@ -810,6 +810,20 @@ Resume from ledger row 60, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 61, the earliest `Pending` row. Do not replay Batch 1 through Batch 54 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 55
+
+- Completed ledger rows: 1–61. Batch 55 covers `tbguardians-mercadolibre-2017-08-07` under its unique replacement `inc_061_mercadolibre_r2` Luna/xhigh/Fast owner; the collaboration runtime exposed no session UUID.
+- Completion state: 61 reviewed and 299 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `b0c01bcc1a8a2f987991a0fbbeab845465f8aa424fd7500921fd3e4ee64425d7`.
+- Counts: 360 incidents, 1,180 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows and 9,735 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-055.sql`; all three stored sources and the complete graph were corrected, the exact target-specific Fran Monroy X post was added, five unique exact X posts were individually browser-rendered, 48 stale translations were invalidated, and nothing was deleted.
+- Final disposition: retain as a medium-confidence report of public-portal unavailability; defacement, DNS redirection, duration, actor causality, internal access, transaction disruption and data impact remain unproven.
+- Clean restore: `incident_audit_batch055_verify`; all seven integrity checks zero and all 18 canonical count/content hashes exactly match the working database.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip, created 2026-08-31 05:41:55 UTC by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 62. Do not replay Batch 1 through Batch 55 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread

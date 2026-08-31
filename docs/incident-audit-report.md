@@ -763,6 +763,29 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between the working database and clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 55 adjudication and source-level results
+
+Ledger row 61, `tbguardians-mercadolibre-2017-08-07`, received exactly one completed independent Luna/xhigh/Fast replacement-owner review from `inc_061_mercadolibre_r2`; the collaboration runtime exposed no session UUID. Root independently read all three complete stored pages, rendered every unique embedded X status, inspected the full relational graph, and searched all 360 incidents for duplicates.
+
+The record is retained with corrections as a medium-confidence report that Mercado Libre Venezuela's public portal was unavailable during the campaign. The exact rendered Fran Monroy post names Mercado Libre among pages “caídas”; Runrun embeds it, while El Pitazo and IT Projects include the target in campaign lists. Nothing inspected proves defacement, DNS redirection, cause, duration, recovery, actor causality, internal access, transaction disruption or data impact.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `source-1` — El Pitazo | Full page names Mercado Libre in a campaign list; mixed aggregate effects are not mapped to this target. | Redacción El Pitazo / EFE; 7 August 2017; medium secondary report. | No archive; three embeds rendered, none target-specific. | Retain for named-target inclusion only. |
+| `source-2` — IT Projects | Full page lists `http://mercadolibre.com.ve`; broad defacement language supplies no target artifact. | IT Projects C.A.; 7 August 2017; medium secondary technical report. | No archive; exact domain corroborates identity, not condition. | Retain as exact-domain campaign-list evidence. |
+| `source-3` — Runrun.es | Full page embeds Fran Monroy's exact target-specific “caídas” report; its actor posts are generic. | Redacción Runrun.es / EFE; 7 August 2017; medium secondary report. | No archive; strongest stored bridge to the exact post. | Retain at medium confidence. |
+| `audit-src-mercadolibre-x-894596214196404225` | Exact post visibly rendered; names Mercado Libre among pages down, without cause, duration, domain or recovery. | Fran Monroy Moret `@fmonroy`; 7 August 2017 16:28:52 UTC; primary contemporaneous observation. | No archive; corroborated by the embedded copy in Runrun. | Added as strongest target-specific evidence. |
+
+Five unique X statuses were visibly inspected: `894596214196404225` names Mercado Libre; `894602070535307264`, `894605236001787905` and `894569499667685376` are generic campaign/political messages; `894585636493066240` concerns the Assembly. No exact duplicate exists. A separately reported 28–29 July Mercado Libre event is absent from the inventory, so the unsupported cross-reference and attribution were removed rather than merged into this row. No deletion is proposed.
+
+### Batch 55 transaction and restore checks
+
+- One transaction corrected all three stored evidence rows and the complete graph, added the exact target-specific X source, invalidated 48 stale translations, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,180 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 9,735 translations.
+- All seven integrity checks are zero after transaction and clean restore; all 18 canonical row counts/content hashes match.
+- Reviewed archive SHA-256: `b0c01bcc1a8a2f987991a0fbbeab845465f8aa424fd7500921fd3e4ee64425d7`; clean database `incident_audit_batch055_verify`; PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 05:41:55 UTC.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 54 adjudication and source-level results
 
 Ledger row 60, `tbguardians-ivss-2017-08-07`, received exactly one completed independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-060` (session `01a05548-b81d-7a82-9ff9-77b44451cbfa`). Root independently rebuilt the graph, recorded a separate IVSS-specific result for all four stored sources, rendered all three exact embedded X statuses, and checked the full inventory for IVSS duplicates.
