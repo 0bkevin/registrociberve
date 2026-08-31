@@ -392,6 +392,20 @@ Resume from ledger row 32, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 33, the earliest `Pending` row. Do not replay Batch 1 through Batch 26 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 27
+
+- Durable batch commit: Batch 27 checkpoint on `t3code/review-incident-registries` (push immediately after this handoff update).
+- Completed ledger rows: 1–33. Batch 27 covers `2eCgRljE7emYUP6n_Jzim` under its unique `inc_033_carnet_patria_teamhdp` Luna/xhigh/Fast owner.
+- Completion state: 33 reviewed and 327 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `9ef83eb5b88975b196bf991e5c8d8619b8219bc1c5b554a074e74d259b9e9a02`.
+- Current reviewed counts: 360 incidents, 1,154 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,285 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-027.sql`; all three stored rows and the canonical graph were corrected, the separately inspected Reuters reproduction was added, all five exact unavailable X posts were independently browser-checked and documented without being added as evidence, 29 stale translations were invalidated, and no incident/source/victim was deleted.
+- Clean restore: `incident_audit_batch027_verify`, with matching counts, zero dangling references, zero orphan evidence rows/duplicate chronology sequences, and exact canonical count/content-hash matches across all 16 public tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 02:24:51 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 34, the earliest `Pending` row. Do not replay Batch 1 through Batch 27 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread

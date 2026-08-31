@@ -64,6 +64,7 @@ After every applied transaction, the dangling-source query from `docs/incident-a
 | 24 | `correo-caroni-webattack-2017-03-10` | 1 | Retain-with-corrections; 2 stored rows corrected, 2 exact victim-X/IPYS/Espacio Público/El Impulso rows added, chronology expanded, 20 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`e0ca83e441c638e15d379ca2dadb58c0516c65b0edc43057a4d90829bb72fa0b`); clean-restored | `c7b998125ff6f1528a4852b3ac8f5dd713d60392` |
 | 25 | `syaXlJl-MeXqCHWSKKOoI` | 1 | Retain-with-corrections; 3 stored rows corrected, exact official CEV X row added, unrelated chronology removed, 20 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`bbac197f3013978383ebb34b5ac59f1b9bbce89564bdd81988ae1fa967b394ff`); clean-restored | `319341d5ade84fef8fdf3f0f6650576ab5795626` |
 | 26 | `Fa_h1SB76ewehMBM1payZ` | 1 | Retain-with-corrections; 4 stored rows corrected, exact COFAVIC X/joint-NGO/CIDH rows added, bilingual dependence and date anomaly documented, 33 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`5e7fe001ddafbda4df7f6505eb7ddd7ecaf9cf57c31fbd0d661e6db98631977c`); clean-restored | `0bf9b957ce3a5f1c850af8cf8bc60e1d27a8f1cc` |
+| 27 | `2eCgRljE7emYUP6n_Jzim` | 1 | Retain-with-substantial-corrections; 3 stored rows corrected, Reuters/La República added, five exact unavailable X posts documented, 29 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`9ef83eb5b88975b196bf991e5c8d8619b8219bc1c5b554a074e74d259b9e9a02`); clean-restored | Batch 27 checkpoint |
 
 ## Batch 1 adjudication and source-level results
 
@@ -906,6 +907,34 @@ The corrected composite retains separate chronology events for 20 December 2016 
 - The archive is custom format 1.16-0 with gzip compression, created 2026-08-31 02:10:13 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match exactly across all 16 public tables between `incident_audit_reviewed` and the clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 27 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_033_carnet_patria_teamhdp`, assigned only `2eCgRljE7emYUP6n_Jzim`. Root recovered and inspected the full proposal and relational graph, inspected the complete Reuters reproduction and its corroborating passages, inspected the El Español retrospective passage, attempted independent rendered access to both contemporaneous stored pages, and rendered each of the five exact X status IDs before applying [`batch-027.sql`](incident-audit-sql/batch-027.sql). Root's La Patilla render timed out with an empty body and El Cooperante exposed a Cloudflare challenge; those limitations are recorded alongside the owner's successful T3 inspection instead of silently treating reachability as content proof.
+
+### `2eCgRljE7emYUP6n_Jzim`
+
+Verdict: **retain with substantial corrections**. La Patilla and El Cooperante establish that accounts associated with TeamHDP/#LaListaJustin publicly claimed access, record changes and disclosure of screenshots on 6 May 2017. Reuters later reported that an unidentified CANTV manager confirmed details of the breach and that people familiar with the database considered screenshots shared with Reuters plausible. This is meaningful independent corroboration, but no reviewed source publishes logs, indicators, hashes, a technical vector or an official statement. The corrected record therefore treats TeamHDP as a claimed actor and preserves personal-data disclosure impact while leaving exfiltration, record alteration, scope and per-artifact authenticity unresolved.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality and independence | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `H2hx0b0ZSZ59ycmnKmUBT` — [La Patilla](https://lapatilla.com/2017/05/06/hackers-develan-informacion-gubernamental-y-aseguran-haber-anulado-afiliaciones-al-carnet-de-la-patria/) | Owner rendered and inspected the exact full page in T3; root's independent Chromium attempt timed out with an empty body | Reports the actor accounts' access/modification and affiliation-cancellation claims, describes screenshots with personal-data fields, and repeats 450-PDF/1,000-page figures. It does not prove method, provenance, alteration, quantities or scope. | La Patilla; 6 May 2017 | Contemporaneous media presentation of an actor claim; medium | No usable archive was recovered; Reuters later provides materially independent corroboration | Retain as primary contemporaneous report, lower confidence to medium and preserve allegation language. |
+| `TMZR5jczOgV_qBHqyLgF4` — [El Cooperante](https://elcooperante.com/hackean-portal-web-del-carnet-de-la-patria-y-revelan-informacion-de-funcionarios-publicos/) | Owner rendered and inspected the exact full page in T3; root rendered a Cloudflare challenge | Repeats the claimed access, disclosure and affiliation cancellation. It relies partly on La Patilla and the same embedded posts and supplies no technical confirmation. | El Cooperante; 6 May 2017 | Contemporaneous secondary report; medium, low independence from the same claim chain | No usable archive recovered; corroborated only at claim-publication level by the parallel report | Retain as corroborating coverage with dependence and uncertainty explicit. |
+| `B0rBxZub1E08NyY0KZQ40` — [El Español](https://www.elespanol.com/porfolio/actualidad/20231119/teamhdp-pinguino-hackers-venezolanos-robaron-informacion-sensible-psoe-lado-oprimidos/810419240_0.html) | Owner and root inspected the live page and exact retrospective Carnet passage | Supports TeamHDP's Venezuelan/hacktivist identity and later self-attribution; mentions the 2017 event. It does not independently prove the incident, vector or data authenticity. | El Español, Rafa Martí; 19 November 2023 | Retrospective interview/profile; medium for attribution context, not incident confirmation | No archive needed; Reuters is the stronger target-specific source | Retain for attribution/context only. |
+| `audit-src-carnet-reuters-2018` — [Reuters reproduced by La República](https://www.larepublica.co/globoeconomia/como-la-empresa-china-zte-ayudo-a-venezuela-a-construir-un-mecanismo-de-control-social-2793359) | Owner and root inspected the full article; root verified the TeamHDP, CANTV-manager and screenshot-plausibility passages | Reports a breach, an unidentified CANTV manager's confirmation of details, screenshots received by Reuters with personal fields, and familiar sources' view that they appeared authentic. It does not publish logs, a vector, per-image authentication or quantified scope. | Reuters; reproduction dated 14 November 2018 | High-quality independent investigation using multiple anonymous/direct sources; strong but not forensic or official | Independently corroborates the core breach and plausible screenshot disclosure; exact underlying X posts are no longer viewable | Add as strongest source; retain explicit anonymous-source and forensic limits. |
+
+The exact embedded status IDs `860655151337615360`, `860688883704528904`, `860703107344236545`, `860742646393966592`, and `860884685559394304` were each opened by the owner in T3 and independently rendered by root through the specific X/Twitter embed page. The owner saw the suspended-account notice; root's current embeds each rendered `Not found`. None exposed post text, account identity or historical timestamp, and snowflake timing alone was not accepted as content proof. No X row was added and no alleged leaked artifact was downloaded, stored or redistributed.
+
+The corrected graph uses 6 May 2017 as a medium-confidence claim/publication date, retains the confidential-information-leak category at medium confidence, leaves the access vector unknown, and reduces severity to medium. Personal-data/confidentiality impact is retained because the contemporary pages displayed screenshots and Reuters obtained plausibility corroboration, while `exfiltration_confirmed`, `data_leak_confirmed` and integrity impact remain unknown. The four chronology rows now distinguish the actor claim, screenshot publication, contemporaneous coverage and Reuters' 2018 corroboration. No duplicate exists among the 360 records; the 2023 Sistema Patria incident is separate. No incident, source or victim was deleted and no deletion is proposed.
+
+### Batch 27 transaction and restore checks
+
+- One transaction corrected all three stored evidence rows and the complete incident/date/classification/vector/impact/severity/attacker/chronology/verification graph, added the separately inspected Reuters reproduction, invalidated 29 stale translations, and deleted no incident, source or victim.
+- Post-transaction counts: 360 incidents, 1,154 evidence rows, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,285 translations.
+- Dangling classification/vector/attacker references, orphan evidence rows and duplicate incident chronology sequences: zero after the transaction and clean restore.
+- Reviewed custom archive SHA-256: `9ef83eb5b88975b196bf991e5c8d8619b8219bc1c5b554a074e74d259b9e9a02`; clean verification database: `incident_audit_batch027_verify`, PostgreSQL 18.6.
+- The archive is custom format 1.16-0 with gzip compression, created 2026-08-31 02:24:51 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match exactly across all 16 public tables between `incident_audit_reviewed` and the clean restore.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -918,19 +947,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–32 are complete at the Batch 26 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–33 are complete at the Batch 27 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `5e7fe001ddafbda4df7f6505eb7ddd7ecaf9cf57c31fbd0d661e6db98631977c`
+- Reviewed archive SHA-256: `9ef83eb5b88975b196bf991e5c8d8619b8219bc1c5b554a074e74d259b9e9a02`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch026_verify`
-- Clean-restore counts: 360 incidents, 1,153 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,314 translations
+- Clean verification database: `incident_audit_batch027_verify`
+- Clean-restore counts: 360 incidents, 1,154 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,285 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch026_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch027_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
