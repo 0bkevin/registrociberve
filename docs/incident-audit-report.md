@@ -61,6 +61,7 @@ After every applied transaction, the dangling-source query from `docs/incident-a
 | 21 | `accion-solidaria-webattack-2017-03-09` | 1 | Retain-with-corrections; 2 stored rows corrected, exact X/Caracas Chronicles/joint NGO/RedesAyuda/CIDH rows added, 22 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`ec464cf0dd34583d5214d0663c70bd0716b863cda059e16150da5525935ac806`); clean-restored | `225bb2c59d34c16cdff59482862badd85bdf5f7e` |
 | 22 | `el-pitazo-ddos-2017-03-09` | 1 | Retain-with-corrections; 2 stored rows corrected, exact X/Caracas Chronicles/Freedom House/IAPA/Univision rows added, chronology split, 21 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`91e1b94db818e698956f86038520a2330f36c1ce370f59275f04fe728ecf2ab1`); clean-restored | `aed3f2ee0e2562994dc01ad2cb3aeaf248c0bffb` |
 | 23 | `provea-ddos-attempt-2017-03-09` | 1 | Retain-with-corrections; DDoS overclaim removed, 2 stored rows corrected, IPYS/Runrun/Espacio Público/2 exact-X rows added, 22 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`b7fd1bd1859cfdc96b45233dda89cb9f1af1bf6596f875d4d99464720ba8f6d6`); clean-restored | `22c529df063efed384c8241fcea2c03aaa158d28` |
+| 24 | `correo-caroni-webattack-2017-03-10` | 1 | Retain-with-corrections; 2 stored rows corrected, 2 exact victim-X/IPYS/Espacio Público/El Impulso rows added, chronology expanded, 20 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`e0ca83e441c638e15d379ca2dadb58c0516c65b0edc43057a4d90829bb72fa0b`); clean-restored | Batch 24 checkpoint |
 
 ## Batch 1 adjudication and source-level results
 
@@ -819,6 +820,35 @@ The corrected graph uses 9 March as the high-confidence probable/public/official
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between `incident_audit_reviewed` and the clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 24 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_030_correo_caroni`, assigned only `correo-caroni-webattack-2017-03-10`. Root independently recovered and inspected the full owner proposal, complete relational graph, all 23 linked translations, both stored pages, the five proposed additions and complete-inventory duplicate matches before applying [`batch-024.sql`](incident-audit-sql/batch-024.sql). The owner rendered every exact or embedded X post encountered during the research in T3. Root's direct `x.com` pages produced an authorization interstitial; root then rendered the four selected specific-post embeds in Chromium and verified account, text, timestamp and status ID rather than treating HTTP reachability as proof.
+
+### `correo-caroni-webattack-2017-03-10`
+
+Verdict: **retain with corrections**. Correo del Caroní's own posts establish that it first reported technical difficulties and later characterized its portal as the target of cyberattacks, saying it stayed offline to protect information. El Pitazo reported that the portal remained unavailable after approximately 17 hours, while Efecto Cocuyo reported continuing unavailability and file scanning on 11 March. These statements support a reported availability incident and preventive shutdown. They do not identify DDoS, an exploit, an operator, access to systems, or impact on confidential data. El Impulso's campaign report specifically cautions that reports required target-owner verification and discusses denial of service in aggregate, with El Pitazo—not Correo del Caroní—as its individual mass-attack example.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `audit-src-correo-caroni-webattack-2017-03-10-1` — [Efecto Cocuyo](https://efectococuyo.com/la-humanidad/correo-del-caroni-saca-su-portal-web-tras-un-nuevo-ataque-cibernetico/) | Live page, metadata and target passages rendered by root | Says attacks against the server forced the portal offline on 10 March; quotes editor Oscar Murillo on scanning files; reports it still offline on 11 March. No DDoS, exploit, actor or data-access proof. | Efecto Cocuyo; 11 March 2017, 19:53:16 UTC | Strong contemporaneous primary-adjacent report | Consistent with the victim posts and El Pitazo; no usable archive obtained in recheck | Retain as primary-adjacent evidence; correct accents, claims and limits. |
+| `audit-src-correo-caroni-webattack-2017-03-10-2` — [El Pitazo](https://elpitazo.net/sucesos/le-toco-el-turno-al-correo-del-caroni-en-los-ataques-ciberneticos/) | Owner rendered the live article; root received a Cloudflare interstitial and separately rendered its exact embedded posts | Reports the portal still down after about 17 hours, quotes the protective shutdown and expected return. No technique, actor, data access or final restoration. | El Pitazo; 11 March 2017 | Strong contemporaneous independent report with primary quotes | Its quoted posts and Efecto Cocuyo corroborate it; no archive found | Retain; document root access limit and the article/X timestamp discrepancy. |
+| `audit-src-correo-caroni-x-840276614407737344` — [@CorreodelCaroni status 840276614407737344](https://x.com/CorreodelCaroni/status/840276614407737344) | Owner opened exact post in T3; root direct page authorization-limited and exact embed visibly rendered | Says the website was the target of cyberattacks that forced it offline during those hours. Does not identify method, actor, intrusion or data impact. | Correo del Caroní; 10 March 2017, 3:02 p.m. VET | Primary contemporaneous victim statement | Reproduced by contemporaneous coverage | Add as strongest occurrence/public-date statement. |
+| `audit-src-correo-caroni-x-840350307318153216` — [@CorreodelCaroni status 840350307318153216](https://x.com/CorreodelCaroni/status/840350307318153216) | Owner opened exact post in T3; root direct page authorization-limited and exact embed visibly rendered | Says the portal was attacked and would stay offline to safeguard information, with an intended return the next day. It does not prove data access or actual restoration. | Correo del Caroní; 10 March 2017, 7:55 p.m. VET | Primary contemporaneous victim statement | Embedded and quoted by El Pitazo | Add as primary protective-shutdown evidence. |
+| `audit-src-correo-caroni-x-840325104361971714` — [@ipysvenezuela status 840325104361971714](https://x.com/ipysvenezuela/status/840325104361971714) | Owner opened exact post in T3; root direct page authorization-limited and exact embed visibly rendered | Says Correo del Caroní was the target of a cyberattack that kept it offline. A subsequent IPYS post refers to DDoS against El Pitazo and PROVEA, not target-specific telemetry for Correo. | IPYS Venezuela; 10 March 2017, 6:14 p.m. VET | Strong contemporaneous monitoring; not forensic evidence | Independent of the victim account, consistent with both articles | Add as high-confidence corroboration with method limitation. |
+| `audit-src-correo-caroni-x-840329390814830594` — [@espaciopublico status 840329390814830594](https://x.com/espaciopublico/status/840329390814830594) | Owner opened exact post in T3; root direct page authorization-limited and exact embed visibly rendered | Observes site failures after a reported hack and calls it the third media case in three days. “Hackeo” is monitoring terminology, not proof of access. | Espacio Público; 10 March 2017, 6:31 p.m. VET | Medium-confidence contemporaneous corroboration | Campaign context consistent with IPYS and the two reports | Add for outage/context only. |
+| `audit-src-correo-caroni-webattack-2017-03-10-7` — [El Impulso](https://www.elimpulso.com/2017/03/11/ataques-ciberneticos-12-paginas-web-venezolanas/) | Live article and relevant passages rendered by root | Includes Correo among three media sites offline for hours; quotes Carlos Correa requiring case-by-case owner verification and describing an aggregate rise in denial-of-service cases. Its individual mass-attack example is El Pitazo. | El Impulso; 11 March 2017, 14:00:19 UTC | Medium contemporaneous campaign context | Supports caution against transferring another target's method; no usable archive obtained | Add as context, not target-specific DDoS proof. |
+
+The corrected graph uses 10 March as the high-confidence public/official/primary date and retains `availability / website_outage_or_take_down` while leaving the vector unknown. The approximate 17 hours is preserved as a documented minimum, not total duration. Confidentiality, integrity and data impact are unknown rather than forensically clean; no actor is identified. Chronology now distinguishes the initial technical-difficulties notice, attack characterization, origin investigation and next-day outage report. The only other inventory match is a 2023 multi-victim WhatsApp impersonation record; other March 2017 targets are distinct victim-specific events. No incident, source or victim was deleted and no deletion is proposed.
+
+### Batch 24 transaction and restore checks
+
+- One transaction corrected both stored evidence rows and the complete incident/date/victim/classification/vector/impact/severity/attacker/chronology/verification graph, added five individually inspected evidence rows and three chronology rows, invalidated 20 stale translations, and deleted no incident, source or victim.
+- Post-transaction counts: 360 incidents, 1,149 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,367 translations.
+- Dangling classification/vector/attacker references and incident-victim orphans: zero after the transaction and clean restore.
+- Reviewed custom archive SHA-256: `e0ca83e441c638e15d379ca2dadb58c0516c65b0edc43057a4d90829bb72fa0b`; clean verification database: `incident_audit_batch024_verify`, PostgreSQL 18.6.
+- Canonical row counts and order-independent content hashes match exactly across all 16 public tables between `incident_audit_reviewed` and the clean restore.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -831,19 +861,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–29 are complete at the Batch 23 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–30 are complete at the Batch 24 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `b7fd1bd1859cfdc96b45233dda89cb9f1af1bf6596f875d4d99464720ba8f6d6`
+- Reviewed archive SHA-256: `e0ca83e441c638e15d379ca2dadb58c0516c65b0edc43057a4d90829bb72fa0b`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch023_verify`
-- Clean-restore counts: 360 incidents, 1,144 evidence sources, 608 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,387 translations
+- Clean verification database: `incident_audit_batch024_verify`
+- Clean-restore counts: 360 incidents, 1,149 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,367 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch023_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch024_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 

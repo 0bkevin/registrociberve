@@ -351,6 +351,19 @@ Resume from ledger row 29, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 30, the earliest `Pending` row. Do not replay Batch 1 through Batch 23 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 24
+
+- Durable batch commit: this Batch 24 checkpoint on `t3code/review-incident-registries` (push required immediately after commit).
+- Completed ledger rows: 1–30. Batch 24 covers `correo-caroni-webattack-2017-03-10` under its unique `inc_030_correo_caroni` Luna/xhigh/Fast owner.
+- Completion state: 30 reviewed and 330 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `e0ca83e441c638e15d379ca2dadb58c0516c65b0edc43057a4d90829bb72fa0b`.
+- Current reviewed counts: 360 incidents, 1,149 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,367 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-024.sql`; both stored rows and the canonical graph were corrected, five separately inspected evidence rows and three chronology rows were added, the target-specific method remained unknown, 20 stale translations were invalidated, and no incident/source/victim was deleted.
+- Clean restore: `incident_audit_batch024_verify`, with matching counts, zero dangling references, zero incident-victim orphans, and exact canonical count/content-hash matches across all 16 public tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 31, the earliest `Pending` row. Do not replay Batch 1 through Batch 24 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread
