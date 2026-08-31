@@ -494,6 +494,21 @@ Resume from ledger row 39, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 40, the earliest `Pending` row. Do not replay Batch 1 through Batch 33 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 34
+
+- Durable content commit: pending on `t3code/review-incident-registries`; push immediately, then replace this line with its exact hash in a metadata checkpoint.
+- Completed ledger rows: 1–40. Batch 34 covers `tbguardians-armada-2017-08-07` under its unique `inc_040_armada_aug07` Luna/xhigh/Fast owner, recovered from completed session `01a05547-9cf1-7083-8d26-26e41a3007b6`.
+- Completion state: 40 reviewed and 320 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `54e0000d6b6eaa97e8351bcb74b3a3c599a44de042991555ec818e7b461bbfcb`.
+- Current reviewed counts: 360 incidents, 1,165 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,896 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-034.sql`; all five stored evidence rows and the complete graph were corrected, three embedded exact X posts were separately browser-checked and rejected as target-specific Armada proof, 75 stale translations were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain a medium-confidence report that Armada was included in the 7 August campaign; preserve only reported public-content integrity and remove unsupported DNS, outage, internal-system and data claims.
+- Clean restore: `incident_audit_batch034_verify`, with matching counts, zero dangling references, zero orphan evidence rows/duplicate evidence orders/duplicate chronology sequences, and exact canonical count/content-hash matches across all 16 public tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 03:25:13 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 41, the earliest `Pending` row. Do not replay Batch 1 through Batch 34 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread

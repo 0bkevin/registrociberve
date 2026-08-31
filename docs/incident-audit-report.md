@@ -1120,6 +1120,39 @@ The corrected graph preserves `website_defacement` and the public web surface bu
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:13:21 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 34 adjudication and source-level results
+
+Ledger row 40, `tbguardians-armada-2017-08-07`, received one independent owner review from `inc_040_armada_aug07` (`gpt-5.6-luna`, xhigh, Fast; session `01a05547-9cf1-7083-8d26-26e41a3007b6`). Root independently reconstructed the full graph, opened all five attached sources, rendered all three exact X statuses embedded by El Pitazo, checked the shared-source and same-victim inventory across all 360 incidents, and accepted a narrowed retain-with-corrections disposition.
+
+The record now says that contemporaneous sources included Armada/`armada.mil.ve` in the 7 August campaign. It no longer treats that inclusion as target-specific proof of DNS redirection, service disruption, internal-system access or data exposure. Public-content integrity remains a reported medium-confidence impact because IT Projects explicitly lists both Armada domain forms inside a campaign it describes as defacement; the absence of an Armada capture or official statement is prominent throughout the graph.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-armada-2017-08-07-source-1` — El Pitazo | Live and rendered. Includes Armada in El Pitazo's 25-page victim list; differentiates hacked, non-loading and recovered pages without assigning one state to Armada. Its embedded actor posts are campaign-wide and the Assembly post concerns another victim. | Redacción El Pitazo / EFE; 7 August 2017; medium-quality contemporaneous coverage with declared EFE dependence. | No usable source-page archive located; EFE and later sources corroborate inclusion, not target status. | Retain as target-list corroboration; do not use for Armada-specific modality or outage. |
+| `tbguardians-armada-2017-08-07-source-2` — IT Projects | Direct command-line access varied, but owner and root rendered the full page. It calls the campaign defacement and lists `www.armada.mil.ve` and `armada.mil.ve`; it has no Armada artifact or individual status. | IT Projects C.A.; 7 August 2017; medium secondary technical/editorial source. | No usable archive located. Its claim that every domain was `.com.ve` conflicts with its own `.gob.ve`/`.mil.ve` list and is recorded as a limitation. | Retain as the most explicit domain linkage and medium-confidence classification source. |
+| `tbguardians-armada-2017-08-07-source-3` — EFE/El Economista | Article body accessible and inspected. Names Armada among security-body sites and says EFE verified the majority of the collective set as hacked while others did not load; it does not specify which state applied to Armada. | EFE / El Economista; visible 7 August 2017, 13:56 HS with unspecified zone; high-quality contemporaneous wire report. | No usable archive located; El Pitazo is partly dependent on the same wire. | Retain as strong inclusion/campaign evidence with target-status limitation. |
+| `tbguardians-armada-2017-08-07-source-4` — BBC Mundo/Los Angeles Times | Live and rendered. Names Armada among attacked sites; its observed recovery/outage details concern other portals, not Armada. | BBC Mundo republication by Los Angeles Times; 8 August 2017, 6:46 a.m. PT; high-quality contemporaneous reporting. | Corroborates the target list and broader Reuters actor claim, not an Armada artifact. | Retain as strongest stored verification source, with impact limits explicit. |
+| `tbguardians-armada-2017-08-07-source-5` — Freedom House | Live report inspected. Retrospectively includes Navy/Armada among security bodies affected by the campaign. | Freedom House, `Freedom on the Net 2018`; exact page publication date not stated; high-quality institutional synthesis, derivative of referenced reporting. | Verified capture: `http://web.archive.org/web/20200330051634/https://freedomhouse.org/country/venezuela/freedom-net/2018`. | Retain as contextual corroboration; remove the placeholder 2018-01-01 date and malformed claim. |
+
+The following exact embedded X statuses were checked independently by the owner and root in a rendered browser. They were not added as Armada evidence records because none is target-specific:
+
+| Exact status | Rendered result | Account/date | Support and verdict |
+|---|---|---|---|
+| `894602070535307264` | Visibly available; says previously hacked sites had fallen again. | The Binary Guardians `@TBGuardians`; 2017-08-07 16:52:09 UTC. | Supports a campaign-wide actor claim only; does not name Armada. |
+| `894605236001787905` | Visibly available; promotes `#ResistenciaEnLaRed`. | The Binary Guardians `@TBGuardians`; 2017-08-07 17:04:43 UTC. | Political/campaign context only; does not name Armada or a technical outcome. |
+| `894585636493066240` | Visibly available; says the Assembly website was hacked. | Asamblea Nacional `@AsambleaVE`; 2017-08-07 15:46:50 UTC. | Primary evidence for a separate victim; explicitly rejected as support for Armada. |
+
+The duplicate review found three records sharing the Armada victim: this 2017 portal campaign report, a distinct 2022 Junta Permanente de Evaluación leak, and a distinct 2024 CEOFANBVE claim. Shared campaign URLs across target-specific rows reflect one campaign's reporting provenance and do not merge the named victims into a single incident record.
+
+### Batch 34 transaction and restore checks
+
+- One transaction corrected all five stored sources and the complete incident/date/classification/vector/impact/severity/chronology/attacker/verification graph, invalidated 75 stale translations, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,165 evidence rows, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,896 translations.
+- Dangling classification/vector/attacker references, orphan evidence rows, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `54e0000d6b6eaa97e8351bcb74b3a3c599a44de042991555ec818e7b461bbfcb`; clean verification database: `incident_audit_batch034_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:25:13 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -1132,19 +1165,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–39 are complete at the Batch 33 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–40 are complete at the Batch 34 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `4d4a91e98ea36f1585c1491dd0142ee9fdc3eccd42e807532ae320820dc45df3`
+- Reviewed archive SHA-256: `54e0000d6b6eaa97e8351bcb74b3a3c599a44de042991555ec818e7b461bbfcb`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch033_verify`
-- Clean-restore counts: 360 incidents, 1,165 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,971 translations
+- Clean verification database: `incident_audit_batch034_verify`
+- Clean-restore counts: 360 incidents, 1,165 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,896 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch030_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch034_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
