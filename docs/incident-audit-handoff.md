@@ -825,6 +825,16 @@ Resume from ledger row 61, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 62. Do not replay Batch 1 through Batch 55 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 56
+
+- Completed rows: 1–62; 62 reviewed and 298 pending. Batch 56 owner: unique replacement `inc_062_movilnet_r2`, Luna/xhigh/Fast; no session UUID exposed.
+- Archive SHA-256: `0f5347ee1ac6044c0d20008051a483ce2f28a32290a6f74b26c8c904f467eb76`; counts 360/1,180/611/260/371/360/9,656 for incidents/evidence/chronology/victims/links/verifications/translations.
+- `batch-056.sql` corrected all six sources and graph fields, invalidated 79 translations and deleted nothing. The incident is retained as a reported target only; later GSM/fiber/NIC.ve facts remain separately scoped.
+- Clean restore `incident_audit_batch056_verify`: seven integrity checks zero; all 18 canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 05:46:40 UTC.
+- Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 63. Do not replay Batch 1 through Batch 56 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread

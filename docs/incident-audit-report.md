@@ -765,6 +765,29 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 
 ## Batch 55 adjudication and source-level results
 
+## Batch 56 adjudication and source-level results
+
+Ledger row 62, `tbguardians-movilnet-web-2017-08-07`, received one completed independent Luna/xhigh/Fast replacement-owner review from `inc_062_movilnet_r2`; no session UUID was exposed. Root independently inspected all six pages, the full graph and eight unique embedded X posts. The record is retained only as a medium-confidence report that Movilnet/movilnet.com.ve appeared in campaign lists. No source proves a technical effect on the portal.
+
+| Evidence | Individual result and verdict |
+|---|---|
+| El Pitazo, 7 August 2017, medium secondary | Full page names Movilnet but mixes aggregate altered/non-loading/recovered states; retain for inclusion only. Three rendered embeds do not name Movilnet. |
+| IT Projects, 7 August 2017, medium secondary | Full page twice lists exact `http://movilnet.com.ve`; retain as strongest exact-domain target-list source, not proof of defacement. |
+| Runrun.es/EFE, 7 August 2017, medium secondary | Full page supplies campaign context; its rendered Fran Monroy list omits Movilnet and actor posts are generic. Context only. |
+| Alba Ciudad/VTV, 10 August 2017, high official-statement quality | Full page separates fiber cuts, later Movilnet GSM failure and alleged NIC.ve/DNS attack; does not identify the Movilnet portal as redirected. Context only. |
+| AFP/SecurityWeek, 11 August 2017, medium secondary | Full page concerns later GSM/fiber disruption and web-wave context; no portal evidence. Context only. |
+| Maduradas, 7 August 2017, medium secondary | Full page names Movilnet without artifact or individual condition; retain for inclusion only. Four rendered embeds concern CNE/Assembly. |
+
+Eight exact X posts (`894602070535307264`, `894605236001787905`, `894569499667685376`, `894596214196404225`, `894585636493066240`, `894575758412316672`, `894578251867271168`, `894577650223767552`) were visibly rendered. None names and proves an effect on Movilnet. The later GSM/fiber incident is separately represented by `OsFmNS2GkwW0_LCeDJBr9`; it is not a duplicate and was not merged. No deletion is proposed.
+
+### Batch 56 transaction and restore checks
+
+- One transaction corrected all six evidence rows and the complete graph, invalidated 79 stale translations, and deleted nothing.
+- Counts: 360 incidents, 1,180 evidence rows, 611 chronology rows, 260 victims, 371 victim links, 360 verifications and 9,656 translations.
+- Seven integrity checks are zero after transaction and clean restore; all 18 canonical hashes/counts match.
+- Archive SHA-256 `0f5347ee1ac6044c0d20008051a483ce2f28a32290a6f74b26c8c904f467eb76`; clean database `incident_audit_batch056_verify`; PostgreSQL 18.6 custom 1.16-0 gzip archive created 2026-08-31 05:46:40 UTC.
+- Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 Ledger row 61, `tbguardians-mercadolibre-2017-08-07`, received exactly one completed independent Luna/xhigh/Fast replacement-owner review from `inc_061_mercadolibre_r2`; the collaboration runtime exposed no session UUID. Root independently read all three complete stored pages, rendered every unique embedded X status, inspected the full relational graph, and searched all 360 incidents for duplicates.
 
 The record is retained with corrections as a medium-confidence report that Mercado Libre Venezuela's public portal was unavailable during the campaign. The exact rendered Fran Monroy post names Mercado Libre among pages “caídas”; Runrun embeds it, while El Pitazo and IT Projects include the target in campaign lists. Nothing inspected proves defacement, DNS redirection, cause, duration, recovery, actor causality, internal access, transaction disruption or data impact.
