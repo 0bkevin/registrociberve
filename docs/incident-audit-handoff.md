@@ -835,6 +835,15 @@ Resume from ledger row 62. Do not replay Batch 1 through Batch 55 SQL against th
 
 Resume from ledger row 63. Do not replay Batch 1 through Batch 56 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 57
+
+- Completed rows 1–63; 63 reviewed and 297 pending. Unique owner `inc_063_movistar_r2`, Luna/xhigh/Fast; no session UUID exposed.
+- `batch-057.sql` corrected the sole stored source and graph, added the exact Fran Monroy X source, invalidated 36 translations and deleted nothing. Retained as reported public-portal unavailability; no mobile-network/internal/data impact inferred.
+- Archive `cac39b195139100ac27c2c1bfc351710e51736420cab5bf1e9fafa5af8922c7b`; counts 360 incidents, 1,181 evidence, 611 chronology, 260 victims, 371 links, 360 verifications and 9,620 translations.
+- Clean restore `incident_audit_batch057_verify`: seven checks zero and all 18 hashes/counts exact. PostgreSQL 18.6 custom 1.16-0 gzip archive created 2026-08-31 05:49:11 UTC. Original hash unchanged.
+
+Resume from ledger row 64. Do not replay Batch 1 through Batch 57 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread
