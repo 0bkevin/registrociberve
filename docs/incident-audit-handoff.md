@@ -325,6 +325,19 @@ Resume from ledger row 27, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 28, the earliest `Pending` row. Do not replay Batch 1 through Batch 21 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 22
+
+- Durable batch commit: pending in the current worktree; replace this note with the pushed content commit hash immediately after committing.
+- Completed ledger rows: 1–28. Batch 22 covers `el-pitazo-ddos-2017-03-09` under its unique `inc_028_el_pitazo` Luna/xhigh/Fast owner.
+- Completion state: 28 reviewed and 332 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `91e1b94db818e698956f86038520a2330f36c1ce370f59275f04fe728ecf2ab1`.
+- Current reviewed counts: 360 incidents, 1,139 evidence sources, 608 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,409 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-022.sql`; both stored rows and the canonical graph were corrected, five separately inspected evidence rows were added, the chronology was split into the 8 March discovery and 9 March response phases, 21 stale translations were invalidated, and no incident/source/victim was deleted.
+- Clean restore: `incident_audit_batch022_verify`, with matching counts, zero dangling references, zero incident-victim orphans, and exact canonical count/content-hash matches across all 16 public tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 29, the earliest `Pending` row. Do not replay Batch 1 through Batch 22 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread
