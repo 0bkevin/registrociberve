@@ -1329,6 +1329,43 @@ Only one CIARA incident exists among all 360 records; shared campaign provenance
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:56:50 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all public audit tables.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 41 adjudication and source-level results
+
+Ledger row 47, `tbguardians-cicpc-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-047` (session `01a05548-b092-7090-813e-41586f4f3d5d`). Root reconstructed the current graph, inspected every one of the six attached pages, rendered all six exact X posts embedded in El Pitazo and Maduradas, rendered the additional target-specific actor post, and checked all CICPC and campaign records across the 360-incident inventory.
+
+The owner's cautious proposal was materially strengthened by root browser verification of The Binary Guardians status `894571514783248384`, which visibly says `CICPC.GOB.VE #DOWN`. The record is retained as a medium-confidence, actor-claimed public-portal outage. That exact post establishes the contemporaneous claim and target identity, not technical causation, duration, defacement, DNS redirection, internal police-system access or data impact.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-cicpc-2017-08-07-source-1` — El Pitazo | Live and read in full. Names CICPC in a list of at least 25 campaign targets; its aggregate discussion does not assign a condition to CICPC. All three embedded posts were separately rendered. | Redacción El Pitazo / EFE; 7 August 2017; strong contemporaneous target-list evidence, partly wire-dependent. | No target artifact or usable page archive located; other campaign reports corroborate inclusion. | Retain for target inclusion, not CICPC-specific modality or impact. |
+| `tbguardians-cicpc-2017-08-07-source-2` — IT Projects | Root rendered and read the recovered live article. It lists both `www.cicpc.gob.ve` and `CICPC.GOB.VE` while describing the broader campaign as defacement; no CICPC artifact or observed state appears. | IT Projects C.A.; 7 August 2017; medium secondary technical/editorial source. | No usable archive located; exact target domain independently appears in the actor post. | Retain for domain linkage and broad campaign context; reject target-specific defacement inference. |
+| `tbguardians-cicpc-2017-08-07-source-3` — EFE/El Economista | Live and read in full. Names CICPC among security-body sites and says EFE found most of the collective set hacked or non-loading, without saying which state applied to CICPC. Malformed unrelated stored claims were removed. | El Economista / EFE; 7 August 2017, 13:56, zone unspecified; high-quality contemporary agency report. | Other EFE copies are dependent, not independent corroboration. | Retain for target inclusion and aggregate campaign observation only. |
+| `tbguardians-cicpc-2017-08-07-source-4` — BBC Mundo/Los Angeles Times | Live and read in full. Names CICPC in the target list but specifically identifies CENCOEX and PNB—not CICPC—as still offline. | BBC Mundo republication by Los Angeles Times; 8 August 2017, 06:46 PT; high-quality secondary report. | Corroborates campaign inclusion; no CICPC artifact. | Retain with the target-status distinction explicit. |
+| `tbguardians-cicpc-2017-08-07-source-5` — Freedom House | Live country report inspected. States that the coordinated campaign affected at least 40 government sites and explicitly names CICPC among attacked security bodies. | Freedom House, `Freedom on the Net 2018`; official edition says November 2018, not the stored placeholder 1 January; high-quality later synthesis. | Substantially derivative of earlier reporting and not target telemetry. | Retain as contextual corroboration; publication metadata and malformed claim corrected. |
+| `tbguardians-cicpc-2017-08-07-source-6` — Maduradas | Live and read in full. Says a CICPC hack was also reported, but all three embedded posts concern CNE rather than CICPC. | Redacción Maduradas; 7 August 2017, 12:01; medium local secondary report. | No target artifact; exact embeds separately rendered and scoped. | Retain as report-list corroboration, not primary CICPC evidence. |
+| `audit-src-cicpc-x-894571514783248384` — exact actor X status | Visibly available through the official rendered X/Twitter embed. The post states `CICPC.GOB.VE #DOWN A la calle señores!!!`. | The Binary Guardians `@TBGuardians`; 7 August 2017, 14:50:44 UTC; primary for the actor's own claim, not independent technical proof. | No independent telemetry or target capture was recovered; media/list sources corroborate only the surrounding campaign and target inclusion. | Added as the strongest target-specific claim source; supports medium-confidence reported availability only. |
+
+| Exact X status | Rendered result | CICPC support | Verdict |
+|---|---|---|---|
+| `894571514783248384` | Visible; `@TBGuardians`; 2017-08-07 14:50:44 UTC; says `CICPC.GOB.VE #DOWN`. | Exact target and claimed condition. | Added as primary actor-claim evidence; no causal or technical strengthening. |
+| `894602070535307264` | Visible; `@TBGuardians`; 2017-08-07 16:52:09 UTC; general repeat-fall statement. | Does not name CICPC. | Campaign context only. |
+| `894605236001787905` | Visible; `@TBGuardians`; 2017-08-07 17:04:43 UTC; campaign hashtag. | Does not name CICPC. | Political context only. |
+| `894585636493066240` | Visible; official `@AsambleaVE`; 2017-08-07 15:46:50 UTC; Assembly reports its own site. | Different victim. | Explicitly rejected for CICPC. |
+| `894575758412316672` | Visible; `@jesusmedinae`; 2017-08-07 15:07 UTC; reports CNE hack. | Different victim. | Explicitly rejected for CICPC. |
+| `894578251867271168` | Visible; `@anavescobar`; 2017-08-07 15:17 UTC; reports CNE altered. | Different victim. | Explicitly rejected for CICPC. |
+| `894577650223767552` | Visible; `@VPITV`; 2017-08-07 15:15 UTC; reports CNE and campaign attribution. | Different victim. | Explicitly rejected for CICPC. |
+
+The duplicate review found later CICPC records concerning a 2024 DDoS claim, a 2024 intranet-leak claim, a 2025 multi-institution payroll claim and a 2026 claim. They differ by date, actor, alleged surface and evidence. The 2017 campaign siblings concern separate named victims; no incident or source deletion is proposed.
+
+### Batch 41 transaction and restore checks
+
+- One transaction corrected all six stored evidence rows and the complete graph, added the exact actor X source, invalidated 87 stale translations, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,169 evidence rows, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,496 translations.
+- Dangling classification/vector/attacker references, orphan evidence/victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `37c5f51471bd63a7497904a73e7e1a35fe89370e8b8483a27ba29c59ab5d0c6a`; clean verification database: `incident_audit_batch041_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:03:28 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all public audit tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -1341,19 +1378,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–46 are complete at the Batch 40 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–47 are complete at the Batch 41 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `fe82c6e0d26698fe4bd0760cc1d1260908528799605bfc1523b101abe29ad836`
+- Reviewed archive SHA-256: `37c5f51471bd63a7497904a73e7e1a35fe89370e8b8483a27ba29c59ab5d0c6a`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch040_verify`
-- Clean-restore counts: 360 incidents, 1,168 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,583 translations
+- Clean verification database: `incident_audit_batch041_verify`
+- Clean-restore counts: 360 incidents, 1,169 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,496 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all public audit tables between `incident_audit_reviewed` and `incident_audit_batch040_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all public audit tables between `incident_audit_reviewed` and `incident_audit_batch041_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
