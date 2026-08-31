@@ -1215,6 +1215,39 @@ No other Bancaribe incident exists among the 360 records. Reuse of El Pitazo by 
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:35:51 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 37 adjudication and source-level results
+
+Ledger row 43, `tbguardians-cantv-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-043` (session `01a05548-aec8-7eb0-91b6-04bd4334af4c`). Root reconstructed the graph, inspected all five stored evidence rows, rendered every unique embedded X status, checked CANTV's ten-record history, and accepted a portal-availability disposition that is narrower than the owner's unverified-X proposal.
+
+The exact @fmonroy post visibly includes CANTV among pages then down. It supports a medium-confidence temporary portal outage, but not defacement, DNS redirection, duration or actor causality. A later declaration by CANTV's president concerns NIC.ve/DNS, fiber cuts and Movilnet as separate infrastructure events; it does not identify `cantv.com.ve` as redirected and is now scoped to context.
+
+| Attached evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-cantv-2017-08-07-source-1` — El Pitazo | Live and rendered. Includes CANTV in a 25-page campaign list while mixing hacked, non-loading and restored pages; its embeds do not name CANTV. | Redacción El Pitazo / EFE; 7 August 2017; medium contemporaneous/partly derivative report. | No target archive; exact embeds separately inspected. | Retain for campaign inclusion, not modality or duration. |
+| `tbguardians-cantv-2017-08-07-source-2` — IT Projects | Root rendered the full page and verified `cantv.com.ve` in its partial list. General campaign described as defacement, but no CANTV artifact or state. | IT Projects C.A.; 7 August 2017; medium secondary technical/editorial source. | No usable archive; target inclusion corroborated by EFE/El Pitazo. | Retain for domain linkage only. |
+| `tbguardians-cantv-2017-08-07-source-3` — EFE/El Economista | Live and inspected. Says the actor claimed CANTV among other pages; EFE's collective observation does not individualize CANTV. | EFE / El Economista; 7 August 2017, 13:56 HS, zone unspecified; high-quality wire report. | El Pitazo partly repeats the same wire. | Retain for target claim and campaign attribution, not confirmed effect. |
+| `tbguardians-cantv-2017-08-07-source-4` — Runrun.es | Live and rendered. Embeds Fran Monroy's exact CANTV-down report and actor campaign posts. | Redacción Runrun.es / EFE; 7 August 2017; medium and partly derivative. | Exact statuses separately rendered. | Retain as bridge to target-specific availability evidence; no duration or cause. |
+| `tbguardians-cantv-2017-08-07-source-5` — Alba Ciudad/VTV | Original URL unavailable, but owner/root inspected the full preserved NODAL reproduction. CANTV president describes NIC.ve/DNS, nine fiber cuts and Movilnet failure as separate events; he does not name `cantv.com.ve` as redirected. | Alba Ciudad/VTV; statement by Manuel Fernández on 9 August night, article 10 August; high-value near-primary context. | Full same-article text preserved by NODAL; no target-specific CANTV portal artifact. | Retain as campaign/infrastructure context; exclude fiber/Movilnet/DNS effects from this portal record. |
+
+| Exact X status | Browser result and identity/date | CANTV support | Verdict |
+|---|---|---|---|
+| `894596214196404225` | Visible; Fran Monroy Moret `@fmonroy`; 2017-08-07 16:28:52 UTC. | Explicitly lists CANTV among pages down. | Added as medium-confidence primary availability evidence; not telemetry, duration or causal proof. |
+| `894602070535307264` | Visible; `@TBGuardians`; 2017-08-07 16:52:09 UTC. | Broad repeat-fall claim; CANTV not named. | Campaign claim only; not added. |
+| `894605236001787905` | Visible; `@TBGuardians`; 2017-08-07 17:04:43 UTC. | Hashtag/campaign message; no target. | Context only; not added. |
+| `894569499667685376` | Visible; `@TBGuardians`; 2017-08-07 14:42:43 UTC. | Political campaign appeal; no CANTV. | Context only; not added. |
+| `894585636493066240` | Visible; `@AsambleaVE`; 2017-08-07 15:46:50 UTC. | Concerns another victim. | Rejected for CANTV. |
+
+The global check found ten incidents linked to CANTV, but each differs by date, actor or technical surface. This portal-outage report does not duplicate the 2011, 2014, 2016, 2024–2026 records.
+
+### Batch 37 transaction and restore checks
+
+- One transaction corrected all five stored source rows and the complete graph, added the exact target-specific Fran Monroy post, changed CANTV's incident role from infrastructure provider to direct victim, invalidated 76 stale translations, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,168 evidence rows, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,711 translations.
+- Dangling classification/vector/attacker references, orphan evidence rows, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `cd7559f9619d48fde65c6b4c9d1acd6fb372713a5bfcf0d0530a87c3f46a1a63`; clean verification database: `incident_audit_batch037_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:38:56 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -1227,19 +1260,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–42 are complete at the Batch 36 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–43 are complete at the Batch 37 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `a26d2f1222301706ec370b2d387737e253b369d03749171b44656f752ba5e923`
+- Reviewed archive SHA-256: `cd7559f9619d48fde65c6b4c9d1acd6fb372713a5bfcf0d0530a87c3f46a1a63`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch036_verify`
-- Clean-restore counts: 360 incidents, 1,167 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,787 translations
+- Clean verification database: `incident_audit_batch037_verify`
+- Clean-restore counts: 360 incidents, 1,168 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,711 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch036_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch037_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
