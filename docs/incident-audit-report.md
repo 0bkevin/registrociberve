@@ -773,6 +773,20 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 
 ## Batch 59 adjudication and source-level results
 
+## Batch 60 adjudication and source-level results
+
+Out-of-order row 74, `3iTX-cLq8c0hBGHpdIRQ1`, received one completed independent Luna/xhigh/Fast review from `cli-074-r3`, session `01a05655-d03d-7533-8769-7ee9da006ce5`. Root independently rendered both Front Line Defenders language versions and the original Transparencia Venezuela statement. No X/Twitter source or post is attached or referenced.
+
+| Source | Separate result |
+|---|---|
+| Front Line Defenders English, 9 Jul 2018 | Full rendered page and equivalent PDF report that on 29 June, about 02:00, one public statement page was altered/deleted and bore “Mister Spy Bot V3”; general site access was not affected. Medium-confidence institutional report, not forensics. |
+| Front Line Defenders Spanish, 9 Jul 2018 | Full rendered Spanish version reports the same facts. Retained as language provenance, explicitly not independent corroboration. |
+| Transparencia Venezuela statement, 27 Jun 2018 | Full official page and structured metadata confirm the original statement, title and publication time. Context only; it does not report the incident. |
+
+The incident is retained as a reported page-level defacement with integrity impact, not proof of CMS compromise, actor identity, internal access, exfiltration or a site-wide outage. The observed signature remains a low-confidence claimed alias. No duplicate or deletion candidate exists. `batch-060.sql` corrected three sources and the graph, invalidated 25 translations and deleted nothing.
+
+Counts: 360 incidents, 1,181 evidence, 611 chronology, 260 victims, 371 links, 360 verifications and 9,456 translations. Both databases passed seven integrity checks and all 18 canonical hashes/counts match. Archive SHA `1ad85de0bf587d968b8b5d184e1e5cb9e29572c484a731b90c7f250ed26904b8`; clean DB `incident_audit_batch060_verify`; PostgreSQL 18.6 custom 1.16-0 gzip archive created 2026-08-31 06:21:01 UTC. Original hash unchanged.
+
 Row 65, `tbguardians-presidencia-2017-08-07`, received one independent Luna/xhigh/Fast replacement-owner audit from `inc_065_presidencia_r2`; no session UUID was exposed. Root independently reconciled all four sources and recovered the complete IBTimes page in rendered Chromium after the T3 preview explicitly reported browser automation unavailable.
 
 | Source | Separate result |

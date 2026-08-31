@@ -862,6 +862,15 @@ Resume from ledger row 65. Do not replay Batch 1 through Batch 58 SQL against th
 
 Resume from ledger row 66. Do not replay Batch 1 through Batch 59 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 60
+
+- Completed rows 1–65 plus out-of-order row 74: 66 reviewed and 294 pending. Batch 60 owner: `cli-074-r3`, Luna/xhigh/Fast, session `01a05655-d03d-7533-8769-7ee9da006ce5`.
+- Row 74 retained as a medium-confidence reported page-level defacement. Three sources corrected; zero X posts applicable; 25 translations invalidated; nothing deleted.
+- Archive `1ad85de0bf587d968b8b5d184e1e5cb9e29572c484a731b90c7f250ed26904b8`; counts 360/1,181/611/260/371/360/9,456.
+- Clean restore `incident_audit_batch060_verify`: seven checks zero and all 18 hashes/counts exact; PostgreSQL 18.6 custom 1.16-0 gzip, 2026-08-31 06:21:01 UTC. Original hash unchanged.
+
+Earliest pending row remains 66. Do not replay Batch 1 through Batch 60 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread
