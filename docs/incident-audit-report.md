@@ -57,6 +57,7 @@ After every applied transaction, the dangling-source query from `docs/incident-a
 | 17 | `kapustkiy-sunaval-data-breach-2017-01-14` | 1 | Retain-with-corrections; exact archived Pastebin added, chronology row added, all 29 changed-record translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`24ec6766d005af2c2611fff8697fa9d498890ff19c86961e0d3f0bfa084d67c2`); clean-restored | `7b1c302bb87286d598324b6ceee34da25a01e071` |
 | 18 | `RKbJ30RZbYO-8O5WqWWBV` | 1 | Retain-with-corrections; 5 stored rows corrected, SNTP and IACHR rows added, unsupported DDoS/attrition removed, 31 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`39d34e84bbc18a220994753a58bbafe80d782260d48cefd1d77a7e2bc1fd685a`); clean-restored | `84a59dc3d574090d84685dbeed2a2d302fce582c` |
 | 19 | `e4a8rYfSAQj2sNLYt3qey` | 1 | Retain-with-corrections; 8 stored rows corrected, La Iguana/2 exact X/IACHR rows added, 45 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`bcc4023806f24f18999ccb5715e3d99365c5c0efcc223ef87f7fd7b5fe4aaed5`); clean-restored | `2c0b76967a90c255a6bf2e97b75ca2b2d1f197a6` |
+| 20 | `caraota-digital-cyberattack-2017-03-08` | 1 | Retain-with-corrections; 2 stored rows corrected, exact X/Efecto/CIDH rows added, 24 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`c91020bb88e66fdb0fb9e866e315649b268743bbef7bb03249298e76fe789e36`); clean-restored | This checkpoint |
 
 ## Batch 1 adjudication and source-level results
 
@@ -697,6 +698,35 @@ The accepted graph uses 16 February as the high-confidence start, 17 February as
 - The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
 - The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 20 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_026_caraota`, assigned only `caraota-digital-cyberattack-2017-03-08`. Root independently inspected the complete graph, all 24 translations attached to changed records, both stored sources, the exact victim-representative X status in the T3 collaborative browser, the contemporaneous Efecto Cocuyo article and screenshots, the official CIDH/OEA report passage, and the entire inventory for duplicates before applying [`batch-020.sql`](incident-audit-sql/batch-020.sql).
+
+### `caraota-digital-cyberattack-2017-03-08`
+
+Verdict: **retain with corrections**. Caraota Digital personnel reported two episodes around 8 March 2017: a redirect to a sales page and a later interruption of roughly 12–13 hours. The exact post by coordinator Isnardo Bravo establishes a victim-representative report from the morning of 8 March. PROVEA and Caracas Chronicles preserve the two-event account, while Efecto Cocuyo quotes victim personnel and preserves a Google “possibly hacked” warning. These support a reported web compromise/redirection and availability impact, but no public artifact identifies the supposed “virus,” exploit path, actor, or access to data. Campaign-level DDoS language must not be transferred to Caraota: Caracas Chronicles' target-specific paragraphs do not call it DDoS, and the CIDH/OEA report places Caraota among sites reporting other vulnerabilities.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `audit-src-caraota-digital-cyberattack-2017-03-08-1` — [PROVEA](https://provea.org/actualidad/medios-alternativos-y-ongs-sufrieron-ataques-ciberneticos/) | Live page and exact Caraota passage inspected | Says Caraota counted two attacks: first a redirect to a sales page, then a Wednesday outage exceeding 13 hours; quotes Isnardo Bravo describing a “virus.” It publishes no sample, log, DDoS telemetry or attribution. | PROVEA; actual date 15 March 2017, correcting stored 8 March | Strong contemporary secondary report based on victim personnel | Consistent with Caracas Chronicles and Efecto Cocuyo | Retain as the main detailed account; change from official/primary to corroborating media and treat “virus” as a colloquial victim claim. |
+| `audit-src-caraota-digital-cyberattack-2017-03-08-2` — [Caracas Chronicles](https://www.caracaschronicles.com/2017/03/12/ddosgemony-civil-society-websites-attack/) | Live article, target table, Caraota discussion and two exact embedded posts inspected | Records more than 12 hours offline on 8 March and an interview describing redirect plus later knockdown. Its DDoS details concern other targets and do not establish DDoS against Caraota. | Gustavo Hernández A., Caracas Chronicles; 12 March 2017 | Strong contemporaneous independent outlet; target details attributed to victim interview | Exact embedded CEV and Correo posts concern separate incidents | Retain as target-specific corroboration with DDoS scope limitation explicit. |
+| `audit-src-caraota-x-isnardobravo-839510794006052864` — [@isnardobravo status 839510794006052864](https://x.com/isnardobravo/status/839510794006052864) | Exact post opened in T3 browser; complete text and account visible in the X page title | Coordinator says Caraota had been attacked since dawn Wednesday and that the attack would not stop its reporting. It identifies no mechanism, duration, operator or data impact. | Isnardo Bravo; visible 8 March 2017 | Primary contemporaneous victim-representative statement | Exact text also preserved in Efecto Cocuyo's screenshot | Add as strongest primary evidence for occurrence/reporting and date only. |
+| `audit-src-caraota-efectococuyo-2017-03-09` — [Efecto Cocuyo](https://efectococuyo.com/la-humanidad/provea-y-10-medios-de-comunicacion-venezolanos-han-sido-atacados-en-las-ultimas-72-horas/) | Live body and both relevant screenshots inspected | Quotes Bravo and Dereck Blanco; records at least 12 continuous hours offline and preserves Google's “possibly hacked” warning. “International IP” language cannot attribute an operator. | Iván Reyes, Efecto Cocuyo; 9 March 2017, 10:01 pm | Strong contemporaneous secondary corroboration with victim quotations/screenshots | Preserves the exact Bravo post and a search-warning image | Add for timing, duration and compromise indicators; not forensics or attribution. |
+| `audit-src-caraota-iachr-rele2017-es` — [CIDH/OEA Annual Report 2017](https://www.oas.org/es/cidh/docs/anual/2017/docs/anexorele.pdf) | Official PDF, paragraph 1278 and footnote 1996 inspected | Includes Caraota (misspelled “Carota” in one passage) among sites reporting other vulnerabilities and cites target-specific IPYS/Caraota material; it does not classify this target as DDoS. | CIDH/OEA; 31 December 2017 | Authoritative institutional retrospective synthesis, not technical telemetry | Directly constrains campaign-level DDoS inference | Add as high-quality corroboration and classification/scope control. |
+
+The exact Caracas Chronicles embeds [`@CEVmedios` 840392761320845312](https://x.com/CEVmedios/status/840392761320845312) and [`@CorreodelCaroni` 840619130512392192](https://x.com/CorreodelCaroni/status/840619130512392192) were each visibly inspected in the T3 browser; both concern different victims and provide no Caraota support. The exact Isnardo Bravo post above was also visibly inspected and is the only attached X row used for Caraota. No X item was accepted from HTTP status alone.
+
+The corrected graph uses 8 March as start/public/official/primary date, medium-confidence `information_content_security / website_compromise_or_malicious_redirection`, an unknown web access path, medium severity, a single public portal and 13 hours of estimated downtime. Integrity and availability are supported as reported effects; confidentiality remains unknown and data impact is false because no access or extraction was reported. Attribution remains unknown. No other Caraota record appears in the 360-row inventory. All 24 translations attached to changed records were invalidated; no incident/source/victim was deleted and no deletion is proposed.
+
+### Batch 20 transaction and restore checks
+
+- One transaction corrected both stored evidence rows and the complete incident/date/classification/vector/impact/severity/attacker/chronology/verification graph, added three individually inspected evidence rows, invalidated 24 stale translations, and deleted no incident, victim or source.
+- Post-transaction counts: 360 incidents, 1,129 evidence rows, 607 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,452 translations.
+- Dangling classification/vector/attacker evidence references and incident-victim orphans: zero inside the transaction or after clean restore.
+- The reviewed database was exported as PostgreSQL custom archive SHA-256 `c91020bb88e66fdb0fb9e866e315649b268743bbef7bb03249298e76fe789e36` and clean-restored into `incident_audit_batch020_verify` using PostgreSQL 18.6.
+- The clean restore returned matching counts and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
+- The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -709,19 +739,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–25 are complete at the Batch 19 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–26 are complete at the Batch 20 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `bcc4023806f24f18999ccb5715e3d99365c5c0efcc223ef87f7fd7b5fe4aaed5`
+- Reviewed archive SHA-256: `c91020bb88e66fdb0fb9e866e315649b268743bbef7bb03249298e76fe789e36`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch019_verify`
-- Clean-restore counts: 360 incidents, 1,126 evidence sources, 607 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,476 translations
+- Clean verification database: `incident_audit_batch020_verify`
+- Clean-restore counts: 360 incidents, 1,129 evidence sources, 607 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,452 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch019_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch020_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
