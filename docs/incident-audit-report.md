@@ -470,6 +470,34 @@ No exact X status was available, so the root did not infer content from reachabi
 - The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
 - The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 13 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_019_analitica`, assigned only `q7O1j6KMokMLjwB3XxfFi`. Root independently inspected all three stored sources, both first-party Analítica archive captures, KienyKe, the exact Emilio Figueredo status in the T3 browser, the complete relational graph, all-inventory duplicate candidates, and all 28 linked translations before applying [`batch-013.sql`](incident-audit-sql/batch-013.sql).
+
+### `q7O1j6KMokMLjwB3XxfFi`
+
+Verdict: **retain with corrections**. Analítica's contemporaneous pages, an exact public alert and two secondary reports establish temporary unauthorized control of `@analitica`, lockout of its authorized team, successive username changes, deletion of recent posts/branding material and recovery after approximately 24 hours. The exact public alert and Analítica's description place the loss of access on 29 June; Espacio Público's later chronology labels it 30 June. The method and operator are unknown. The reported intention to sell the account and presumed hiring of a Panamanian hacker are uncorroborated victim-originated assertions, not attribution evidence.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `BNpvjh67jxfIznYZ1Z_W8` — [Espacio Público 2016 chronology](https://espaciopublico.ong/cronologia-2016-libertad-de-expresion-en-venezuela/) | Live page, metadata and exact Analítica entry inspected | Registers the account takeover, `@datacaracas`/`@laboratorijhrva` changes and recovery after 24 hours, but labels the entry 30 June. | Espacio Público; Andrea Garrido; published 3 May 2017, modified 29 November 2018 | Medium derivative public record | Links the dedicated Espacio Público page; not independent corroboration | Retain as context; correct publication date/category and preserve the 29/30 June conflict. |
+| `y99VaJ3MfFLcKX41K6Xdz` — [Espacio Público dedicated report](https://espaciopublico.ong/cuenta-twitter-analitica-fue-hackeada/) | Live page, full body, metadata, images and source links inspected | Reports loss of control, full handle sequence and approximately 24-hour recovery. It attributes the sale and Panamanian-hacker assertions to Analítica and supplies no platform log or method. | Espacio Público; Harold Álvarez; 13 July 2016 | Medium institutional secondary report based on victim pages | Both goo.gl source links still resolve to the two Analítica pages; not technical independence | Retain as corroborating evidence with the victim-originated assertions explicitly unverified. |
+| `BpTjIOX9DGhe3v-OOVL6G` — [Analítica initial statement](https://www.analitica.com/actualidad/actualidad-nacional/cuenta-de-twitter-de-analitica-fue-hackeada/) | Current URL returns 403/Cloudflare; [Wayback capture 20230326233028](https://web.archive.org/web/20230326233028id_/http://www.analitica.com/actualidad/actualidad-nacional/cuenta-de-twitter-de-analitica-fue-hackeada/) body and structured metadata inspected | First party says staff lost the username/password and were blocked; lists all five handle changes and deletion of branding/recent posts; embeds Figueredo's alert. No method, operator or broader-system impact. | Analítica.com; local timestamp 30 June 2016 11:15:19 -04 | High primary victim statement | Archived body plus exact browser-verified embedded status; KienyKe preserves much of the text | Retain as strongest source for takeover effects; correct placeholder date and archive/access notes. |
+| `audit-src-analitica-x-2016` — [exact Emilio Figueredo status](https://x.com/efigueredop/status/748239987720753152) | Exact post opened in T3 Preview; account, literal text and `3:41 PM · Jun 29, 2016` were browser-visible and DOM-matched | Says Analítica's Twitter was hacked and asks users to report the account. It proves the public alert/date, not the method, operator or precise start time. | Emilio Figueredo, `@efigueredop`; 29 June 2016 | High primary contemporary alert | Same exact ID is embedded in Analítica's first-party page | Add as exact browser-verified primary evidence; never infer more than the visible text. |
+| `audit-src-analitica-recovery-2016` — [Analítica recovery statement](https://www.analitica.com/actualidad/actualidad-nacional/analitica-recupera-su-cuenta-de-twitter/) | Current URL returns 403/Cloudflare; [contemporaneous Wayback capture 20160701055422](https://web.archive.org/web/20160701055422id_/http://www.analitica.com/actualidad/actualidad-nacional/analitica-recupera-su-cuenta-de-twitter/) body inspected | Announces recovery after approximately 24 hours with help from Twitter/social staff/collaborators and repeats handle changes. Its sale/Panamanian-hacker language remains unsupported by public platform or forensic evidence. | Analítica.com; 30 June 2016 | High primary victim recovery statement | Capture made 1 July 2016; directly cited by Espacio Público | Add as strongest recovery source while separating reported facts from uncorroborated attribution. |
+| `audit-src-kienyke-analitica-2016` — [KienyKe](https://www.kienyke.com/noticias/hackean-cuenta-de-twitter-de-analitica) | Live page, publication timestamp and complete body inspected | Contemporaneously repeats loss of control, staff lockout, handle changes and deleted posts, expressly attributing them to Analítica. It does not establish method, actor or recovery. | KienyKe; 30 June 2016 10:13 | Medium contemporaneous secondary report, substantially derivative | Corroborates publication of the victim account; not independent technical proof | Add as live secondary preservation with dependence explicit. |
+
+The exact X status was inspected as a specific post; HTTP reachability was not used as proof. The corrected record uses 29 June as probable/primary/public date at high confidence, 30 June for the first-party statement and recovery, an unknown vector, and impact limited to the social account. Confidentiality/exfiltration and broader-system access remain unknown/unsupported. Root counted 28 linked translations: 26 belonged to changed records and were invalidated, while the unchanged victim-industry and global unknown-attacker translations remain. A full-inventory victim/title/handle search found no duplicate. No deletion is proposed.
+
+### Batch 13 transaction and restore checks
+
+- One transaction corrected all three stored evidence rows and the incident/date/classification/vector/impact/severity/attacker-link/chronology/verification graph, added the exact X alert, first-party recovery archive and KienyKe report, and invalidated 26 stale translations.
+- Post-transaction counts: 360 incidents, 1,115 evidence rows, 608 chronology rows, 260 victims, 360 verification rows, and 11,682 translations.
+- Dangling classification/vector/attacker evidence references: zero inside the transaction and after clean restore.
+- The reviewed database was exported as PostgreSQL custom archive SHA-256 `be17632c242b5c557b8389b3c561671564a9d6c377bf6c88691fe744fd4dbdb8` and clean-restored into `incident_audit_batch013_verify` using PostgreSQL 18.6.
+- The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
+- The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -487,14 +515,14 @@ The portable authority for continuing elsewhere is the committed `local-dumps/pr
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `a9d078fa52a534b7f754234adf182d62fc5f4c92eb1118974a39ec18be20e76e`
+- Reviewed archive SHA-256: `be17632c242b5c557b8389b3c561671564a9d6c377bf6c88691fe744fd4dbdb8`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch009_verify`
-- Clean-restore counts: 360 incidents, 1,101 evidence sources, 609 chronology rows, 260 victims, 360 verification rows, 11,808 translations
+- Clean verification database: `incident_audit_batch013_verify`
+- Clean-restore counts: 360 incidents, 1,115 evidence sources, 608 chronology rows, 260 victims, 360 verification rows, 11,682 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch009_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch013_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
