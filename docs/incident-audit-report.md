@@ -775,6 +775,55 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 
 ## Batch 60 adjudication and source-level results
 
+## Batch 61 adjudication and source-level results
+
+Row 66, `tbguardians-saime-2017-08-07`, received one completed replacement Luna/xhigh/Fast audit from `inc_066_saime_r4`; no UUID was exposed. The prior `cli-066-r3` attempt was rejected because it did not render X posts and is not counted. The replacement rendered all five pages, all exact embedded statuses through official Twitter post cards, and searched all 360 incidents. Root independently validated the saved HTML artifacts and translation predicate.
+
+| Source | Separate result |
+|---|---|
+| El Pitazo, 7 Aug, medium secondary | Full page names SAIME among 25 targets but maps no condition to it. Three official embeds rendered; all generic/different-victim. Retain for target inclusion only. |
+| IT Projects, 7 Aug, medium secondary | Full rendered page lists exact `http://saime.gob.ve`; campaign-level defacement/recovery language supplies no SAIME artifact. Strongest exact-domain source. |
+| EFE/El Economista, 7 Aug, medium target-level | Full rendered page names SAIME; technical conditions remain aggregate. Visible 2017 date conflicts with JSON-LD year 2018 and is documented. Same wire family as El Pitazo. |
+| BBC Mundo/LA Times, 8 Aug, medium secondary | Full rendered page names SAIME among about 40 targets but individualizes only CENCOEX/PNB status. Campaign corroboration only. |
+| Freedom House, coverage Jun 2017–May 2018, medium derivative | Full report names SAIME; exact publication date not visible. Twenty main and five nested status IDs were separately checked; none supports SAIME. Context only. |
+
+The exact X results are individually recorded below. All except `925332312002387968` rendered a visible official post card; that ID visibly returned “No se encontró.”
+
+| Status | Account/topic | SAIME verdict |
+|---|---|---|
+| `894602070535307264` | `@TBGuardians`, generic repeat-fall claim | No target name; campaign context only. |
+| `894605236001787905` | `@TBGuardians`, `#ResistenciaEnLaRed` | Political context only. |
+| `894585636493066240` | `@AsambleaVE`, Assembly site | Different victim. |
+| `872513389586677762` | `@ipysvenezuela`, journalist/GNB | Unrelated. |
+| `880190207907201025` | Vladimir Villegas account hack | Unrelated. |
+| `891103363382865920` | Fran Monroy, Unidad Venezuela | Different victim. |
+| `891771811733622784` | SNTP press-worker abuses | Unrelated. |
+| `896089540372316160` | Espacio Público/GNB reporters | Unrelated. |
+| `897250588563472384` | general blocking statistics | Context only. |
+| `907286833192726530` | IPYS DDoS | Different victim. |
+| `925335055781818368` | CANTV tariff discussion | Unrelated. |
+| `925724995925528580` | Jesús Medina threats | Unrelated. |
+| `926963518666084359` | Jesús Medina disappearance | Unrelated. |
+| `932374146083966976` | telephone interception anecdote | Unrelated. |
+| `952509444398731264` | PNB press intimidation | Different event. |
+| `953110326773534720` | Oscar Pérez information | Unrelated. |
+| `953477757526212609` | Oscar Pérez commentary | Unrelated. |
+| `954477747384061953` | veQR statement | Unrelated. |
+| `959331418244608000` | SEBIN search | Unrelated. |
+| `960868758704349184` | SEBIN-held phone/documents | Unrelated. |
+| `970772210750312449` | Runrun servers under attack | Different victim. |
+| `972165900395864064` | Táchira connectivity | Unrelated. |
+| `985159489816014848` | El Pitazo CANTV block | Different victim. |
+| `925334064239988737` | nested CANTV discussion | Unrelated. |
+| `952370581227393024` | nested press-intimidation post | Unrelated. |
+| `952896627928219653` | nested Oscar Pérez post | Unrelated. |
+| `953471991641755648` | nested Oscar Pérez commentary | Unrelated. |
+| `925332312002387968` | official embed says Not found | Unavailable; no support. |
+
+The record is retained only as a reported target. No evidence proves SAIME defacement, DNS redirection, outage, internal access, identification/migration-service disruption or data impact. No duplicate/deletion candidate exists. `batch-061.sql` corrected five sources and the graph, invalidated the authoritative 76-row translation scope and deleted nothing.
+
+Counts: 360 incidents, 1,181 evidence, 611 chronology, 260 victims, 371 links, 360 verifications and 9,380 translations. Both databases passed seven integrity checks; all 18 canonical hashes/counts match. Archive SHA `13243177f56b8c17b4a5fba086e1da4ad55fc9d63948f7a0f7bb05fa9c571c81`; clean DB `incident_audit_batch061_verify`; PostgreSQL 18.6 custom 1.16-0 gzip archive created 2026-08-31 06:28:06 UTC. Original hash unchanged.
+
 Out-of-order row 74, `3iTX-cLq8c0hBGHpdIRQ1`, received one completed independent Luna/xhigh/Fast review from `cli-074-r3`, session `01a05655-d03d-7533-8769-7ee9da006ce5`. Root independently rendered both Front Line Defenders language versions and the original Transparencia Venezuela statement. No X/Twitter source or post is attached or referenced.
 
 | Source | Separate result |

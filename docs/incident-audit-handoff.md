@@ -871,6 +871,15 @@ Resume from ledger row 66. Do not replay Batch 1 through Batch 59 SQL against th
 
 Earliest pending row remains 66. Do not replay Batch 1 through Batch 60 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 61
+
+- Completed contiguous rows 1–66 plus out-of-order row 74: 67 reviewed and 293 pending. Row 66 owner `inc_066_saime_r4`, Luna/xhigh/Fast; no UUID exposed. The prior failed-browser attempt is not counted.
+- SAIME retained as a reported target only. Five sources corrected; 28 exact statuses separately checked through official rendered embeds; 76 translations invalidated; nothing deleted.
+- Archive `13243177f56b8c17b4a5fba086e1da4ad55fc9d63948f7a0f7bb05fa9c571c81`; counts 360/1,181/611/260/371/360/9,380.
+- Clean restore `incident_audit_batch061_verify`: seven checks zero and all 18 hashes/counts exact; PostgreSQL 18.6 custom 1.16-0 gzip, 2026-08-31 06:28:06 UTC. Original hash unchanged.
+
+Earliest pending row is 67. Do not replay Batch 1 through Batch 61 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread
