@@ -540,6 +540,29 @@ The corrected record has CANTV as its sole direct victim, medium confidence in t
 - The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
 - The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 15 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_021_funvisis`, assigned only `kapustkiy-funvisis-estudiosydesastres-2017-01-14`. Root independently opened the sole stored source, searched both domain spellings and the FUNVISIS relationship, checked the full graph, all-inventory duplicate candidates and all 28 linked translations before applying [`batch-015.sql`](incident-audit-sql/batch-015.sql). Five translations belong to unchanged shared attacker/victim records; the other 23 were invalidated.
+
+### `kapustkiy-funvisis-estudiosydesastres-2017-01-14`
+
+Verdict: **retain with substantial corrections as a low-confidence actor-claim record**. Softpedia says Kapustkiy named three Venezuelan government domains, including the misspelled `estudiosydesatres.gob.ve`. It says one of the three was reached through LFI and two through SQL injection without assigning a method to a domain. It also says the newsroom examined a database dump containing apparent personal/contact data and password hashes, but never identifies which of the three sites produced it. Consequently, neither a technique nor that data exposure can be attributed to this target. Independent academic references connect the correctly spelled “Estudios y Desastres” service and `estudiosydesastres.gob.ve` to FUNVISIS, supporting a probable entity mapping but not confirming the claimed access.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `audit-src-kapustkiy-funvisis-estudiosydesastres-2017-01-14-1` — [Softpedia, “Government of Venezuela Websites Hacked”](https://news.softpedia.com/news/government-of-venezuela-websites-hacked-511842.shtml) | Live page, exact title, byline, timestamp and complete body inspected | Names `snv.gob.ve`, `estudiosydesatres.gob.ve` and `sunaval.gob.ve` in a direct Kapustkiy statement; assigns one LFI and two SQLi attacks only at aggregate level; says Softpedia saw an unattributed dump with apparent names, emails, phones and password hashes; says all three sites remained operational and authorities had not responded. It does not identify the dump or technique for this domain. | Bogdan Popa, Softpedia; 14 January 2017, 18:58 GMT | Low target-specific confidence; primary-adjacent for the actor statement and newsroom's description, without public artifact | No stored archive, official response, reproducible dump or independent incident corroboration found; academic references only corroborate the probable service/entity relationship | Retain as the sole incident source; correct English title/language and narrow every target-specific claim. |
+
+No X/Twitter evidence row or exact historical status is attached, and targeted research found no status that could be used as direct proof. The corrected record preserves the source's typo in the claim-aware title, leaves the technical date/start unknown, uses `undetermined / unconfirmed_actor_claim` at low confidence, changes the vector to unknown, and treats exfiltration, affected data/persons and system impact as unknown. `service_disrupted` remains false because the source expressly says the sites were operating. Kapustkiy remains a medium-confidence claimed actor because Softpedia received the statement directly; this authenticates a claim, not the breach. The GDC and SUNAVAL rows are distinct targets derived from the same aggregate article, not duplicates. No deletion is proposed.
+
+### Batch 15 transaction and restore checks
+
+- One transaction corrected the sole stored evidence row and the incident/date/classification/vector/impact/severity/attacker/chronology/verification graph and invalidated 23 stale translations; no source, victim or incident was deleted.
+- Post-transaction counts: 360 incidents, 1,117 evidence rows, 605 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,607 translations.
+- Dangling classification/vector/attacker evidence references: zero inside the transaction and after clean restore.
+- The reviewed database was exported as PostgreSQL custom archive SHA-256 `64bab7cb123eb156a003845e9f9e75e87b2f8fdb046495057e501fc7337c3e37` and clean-restored into `incident_audit_batch015_verify` using PostgreSQL 18.6.
+- The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
+- The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -557,14 +580,14 @@ The portable authority for continuing elsewhere is the committed `local-dumps/pr
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `3886215c7d133ef076e3150b1157ccb14cd9f1e21f06e92a2f8c08d57232e273`
+- Reviewed archive SHA-256: `64bab7cb123eb156a003845e9f9e75e87b2f8fdb046495057e501fc7337c3e37`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch014_verify`
-- Clean-restore counts: 360 incidents, 1,117 evidence sources, 605 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,630 translations
+- Clean verification database: `incident_audit_batch015_verify`
+- Clean-restore counts: 360 incidents, 1,117 evidence sources, 605 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,607 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch014_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch015_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
