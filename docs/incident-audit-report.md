@@ -763,6 +763,31 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between the working database and clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 66 adjudication and source-level results
+
+Ledger row 71, `eBe3lGlKUH5OIODTc-3sy`, received exactly one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_071_rayma_r4`; the collaboration runtime exposed no session UUID. The earlier source/browser-incomplete proposal is rejected and does not count. Root rebuilt the live relational graph, opened both stored sources and the added Espacio Público corroborator, visibly rendered the three exact official X cards in Chromium, inspected their media and checked all 360 incidents for duplicates.
+
+The record is retained as a victim-reported website hack/outage, not a forensically confirmed intrusion. Rayma's exact posts establish her public report, her tentative cartoon-motive explanation and ongoing restoration work. The public sources do not establish method, actor, internal access, content alteration, outage duration or data impact.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `s8D-AJMwK6sNUjzGUgVBl` — Maduradas | Live/full rendered page and embedded material inspected. Reproduces Rayma's report, the cartoon context and continuing restoration work. | Maduradas, actually 28 January 2018 at 11:48; medium contemporary secondary source. | Dependent on Rayma's statements; no technical evidence. | Retain with corrected date, claims and corroborating purpose. |
+| `TOwA0KdGqlOSbymORHZTS` — TalCual | Live HTTP 200; complete HTML/body and metadata inspected. Reproduces exact posts `957345409084608514` and `957345812949950466`, describes the motive as possible and says work continued. | Valentina Rodríguez Rodríguez/TalCual, 27 January 2018 at 23:23:43 UTC; medium independent secondary report. | No forensics or actor identification. | Retain with exact title/byline/timestamp and qualified claims. |
+| `audit-rayma-x-957345409084608514` | Official card visibly rendered. `Rayma @raymacaricatura` says her page was hacked and they are working to activate it; attached outage illustration visibly inspected. | First-party victim statement, 27 January 2018 at 20:11:46 UTC; high confidence for the statement. | Screenshot SHA-256 `b00e246abc1c23b3a0c4265eb7a132557fcd2cfe03d4f5ef218df809c2d01679`. | Added as strongest primary report; does not prove method or actor. |
+| `audit-rayma-x-957436331617112064` | Official card visibly rendered. Rayma says they continue working to mount the page; attached chalet cartoon inspected. | First-party timeline update, 28 January 2018 at 02:13:04 UTC. | Screenshot SHA-256 `b658d365526882a4eac99df578f8b9c5a9b6e3bde1926824301b193aad3bc9a1`. | Added for the continuing-restoration timeline, not a measured outage interval. |
+| `audit-rayma-x-957345812949950466` | Official card visibly rendered. Rayma attributes the reported event to her cartoon and asks for its circulation; image inspected. | First-party victim-attribution statement, 27 January 2018 at 20:13:23 UTC. | Screenshot SHA-256 `f8e47fd04bbcc432e2bd1fcb0dc105e952a7268581a435d57a01f8c0df2eb92a`. | Added with high provenance confidence but no independent causal/actor confidence. |
+| `audit-rayma-espaciopublico-20180129` | Live HTTP 200; full body inspected. Reproduces the report and says Rayma indicated the portal was restored on Sunday the 28th. | Espacio Público/Mabel Sarmiento, 29 January 2018; medium civil-society secondary report. | Dependent on victim statements; no logs or exact recovery time. | Added as restoration corroboration with explicit limitation. |
+
+All three unique status IDs were separately rendered as visible official post cards; direct `x.com` 403 behavior was not used as verification. The two chalet-post images are the same cartoon; no image provides technical evidence. No duplicate exists: no other incident uses Rayma, her victim ID or `raymasuprani.com`. Nothing was deleted.
+
+### Batch 66 transaction and restore checks
+
+- `batch-066.sql` corrected both stored evidence rows and the complete graph, added three exact X rows and Espacio Público, invalidated all 20 translations attached to changed records, and deleted nothing.
+- Counts: 360 incidents, 1,187 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows and 9,141 translations.
+- Both live and clean restore `incident_audit_batch066_verify` returned zero for all seven integrity checks; all 18 canonical table counts/content hashes matched exactly.
+- Reviewed archive SHA-256 `7c29f801c1161b730df1bdc5d1814781de4f14c42ee94ffa72fd51bc66ad3332`; PostgreSQL custom 1.16-0 gzip archive created 2026-08-31 15:31:00 UTC by PostgreSQL 18.6.
+- Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 63 adjudication and source-level results
 
 Ledger row 70, `rOFddVEFPuIyUI6tDnmcM`, received exactly one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_070_asamblea_social_r4`; the collaboration runtime exposed no session UUID. Root independently rebuilt the graph, read every stored page in full, visibly inspected the exact official X post card and checked all Assembly-related records across the 360-row inventory.

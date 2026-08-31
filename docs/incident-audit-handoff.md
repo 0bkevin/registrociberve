@@ -978,3 +978,13 @@ Do not replay Batch 1 through Batch 64 against this archive.
 - The untracked `x996409.png` was generated in the repository root by an active read-only owner despite its instructions. It is not committed and must be treated as a temporary research artifact until the owning worker finishes; do not include it in an audit checkpoint.
 
 Do not replay Batch 1 through Batch 65 against this archive.
+
+### Latest applied checkpoint: Batch 66
+
+- Completed contiguous rows 1–71 plus out-of-order row 74: 72 reviewed and 288 pending. Row 71 owner `inc_071_rayma_r4`, exact Luna/xhigh/Fast; no session UUID exposed. The earlier source/browser-incomplete proposal is rejected and does not count.
+- Rayma retained as a victim-reported website hack/outage with corrections. Both stored pages, added Espacio Público corroboration and exact statuses `957345409084608514`, `957436331617112064` and `957345812949950466` plus their media were separately inspected by the owner and Root. Four evidence rows were added, all 20 changed-record translations invalidated and nothing deleted.
+- Reviewed archive SHA-256 `7c29f801c1161b730df1bdc5d1814781de4f14c42ee94ffa72fd51bc66ad3332`; counts 360/1,187/611/260/371/360/9,141 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch066_verify`: all seven integrity checks zero and all 18 canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 15:31:00 UTC. Immutable original hash remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Earliest pending row is 72. Replacement proposals for rows 73, 75, 79 and 152 await Root adjudication. Collaboration exact-Luna replacements are active for rows 77, 155 and 163. The standalone pool remains capped at the observed safe maximum of 14 exact Luna/xhigh/Fast owners and is refilled only slot-for-slot.
+
+Do not replay Batch 1 through Batch 66 against this archive.
