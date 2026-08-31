@@ -763,6 +763,28 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between the working database and clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 69 adjudication and source-level results
+
+Ledger row 183, `-k2Fh_FSvb55wDs3ndX5O`, received one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_183_sanfernando_r4`; no session UUID was exposed. Root rebuilt the complete graph, independently rendered all three exact official X cards, compared the event against the full 360-record inventory and reconciled the proposal before applying the transaction.
+
+The record is retained as two publicly visible, target-specific actor claims that the municipal website was down. The exact @White_Hunters card claims the page was “derribada,” unavailable and its infrastructure compromised, but misspells the URL. The exact @WorldsAnOnymoGt card says `#TangoDown`, names the correct domain and credits three accounts. These cards prove the claims were published; they do not independently prove the outage, DDoS, access to infrastructure, duration or data impact. The first stored @AnonGTReloaded permalink visibly shows `Not found` and is preserved only as unavailable provenance.
+
+| Evidence | Separate accessibility/content result | Publisher/date/quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `bi_DYnfKSItCxnGiOQsoV` — status `1822373029499822298` | Official exact card visibly rendered `Not found`; no body, account identity, time or media is available. | Attributed to @AnonGTReloaded; current publication metadata not verifiable; low confidence. | No recoverable substantive content or independent target proof. | Preserve as provenance only with an empty supported-claims list; do not use as incident evidence. |
+| `ncIug5tzL3Ik4PW4LSwd5` — status `1822379454385254672` | Official card visibly shows @White_Hunters saying the Alcaldía page was “DERRIBADA,” unavailable and its infrastructure compromised; the displayed URL contains `gob.)ve`. | @White_Hunters, 10 August 2024, 21:08 UTC; primary actor-controlled claim, medium confidence for publication and low for occurrence. | No telemetry, victim statement, archive or independent technical corroboration. | Retain as the first exact target claim; infrastructure compromise remains unsupported. |
+| `5uACWf_En9ZUvur7Juq8I` — status `1822431043166609708` | Official card visibly shows @WorldsAnOnymoGt saying `#TangoDown`, naming `alcaldiadesanfernando.gob.ve` and crediting @azaelx64, @nel00d and @AnonGTReloaded. | @WorldsAnOnymoGt, 11 August 2024, 00:33 UTC, still 10 August in Venezuela; actor-controlled claim, medium confidence for publication. | No independent availability measurement, technical method or victim confirmation. | Retain as strongest exact domain/attribution claim, not proof of DDoS or service impact. |
+
+Root screenshots have SHA-256 values `b3190d507c4c91358fb2e509d10ef2a7ca4db1bf426297d3652a7bbb61500370`, `56a733444cb678f5caf4fbfd258b56ecb96c96bab803b4e80ed98637167bd8b6` and `06b4eb273595cb208d05c30088f83c3aa2144d8575db86b793640941bb0fb137`, respectively. They were temporary inspection artifacts and are not committed. No exact duplicate exists; other August 2024 campaign records concern separate victims. No deletion is proposed.
+
+### Batch 69 transaction and restore checks
+
+- `batch-069.sql` corrected all three evidence rows and the full incident/date/attacker/classification/vector/impact/severity/chronology/verification graph, added one chronology event, invalidated 25 stale incident-local translations while preserving the unchanged victim-industry translation, and deleted nothing.
+- Counts: 360 incidents, 1,192 evidence rows, 612 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows and 9,029 translations.
+- Live and clean restore `incident_audit_batch069_verify` each returned zero for all seven integrity checks; all 18 canonical table hash/count lines matched exactly.
+- Reviewed archive SHA-256 `cbaa5fcbdc963eabf88361fee26f05134f25f6a54641e3298c33aae374f08eae`; PostgreSQL custom 1.16-0 gzip archive created 2026-08-31 16:37:36 UTC by PostgreSQL 18.6.
+- Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 68 adjudication and source-level results
 
 Batch 68 accepts exactly one independent `gpt-5.6-luna`/xhigh/Fast owner for ledger row 75 (`inc_075_elpitazo_ddos_r4`) and one for row 176 (`inc_176_movistar_r4`). Earlier incomplete proposals remain rejected. Root reconstructed both live graphs, inspected the source bodies/artifacts, visibly rendered the exact X cards and reconciled the proposals before applying one transaction.

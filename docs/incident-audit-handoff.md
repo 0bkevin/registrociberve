@@ -1010,3 +1010,13 @@ Do not replay Batch 1 through Batch 67 against this archive.
 - Collaboration replacements are active for rows 188, 196 and 200. Complete replacement proposals for rows 77, 79, 152, 155, 163, 181 and 183 await Root adjudication. The collaboration runtime still enforces three workers beside Root; standalone review remains capped at the observed safe 14 to avoid the prior 429 burst.
 
 Do not replay Batch 1 through Batch 68 against this archive.
+
+### Latest applied checkpoint: Batch 69
+
+- Completed rows 1–71, 73–75, 176 and 183: 76 reviewed and 284 pending. Row 183 owner `inc_183_sanfernando_r4`, exact Luna/xhigh/Fast; no session UUID exposed.
+- The San Fernando record is retained as two exact, visibly rendered actor claims of public-site unavailability. Status `1822373029499822298` shows `Not found`; statuses `1822379454385254672` and `1822431043166609708` visibly name the target and claim it was down. They do not establish DDoS, infrastructure access, duration or data impact. All three evidence rows were separately documented, one chronology event was added, 25 translations were invalidated and nothing was deleted.
+- Reviewed archive SHA-256 `cbaa5fcbdc963eabf88361fee26f05134f25f6a54641e3298c33aae374f08eae`; counts 360/1,192/612/260/371/360/9,029 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch069_verify`: all seven integrity checks zero and all 18 canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 16:37:36 UTC. Immutable original hash remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Earliest pending row remains 72. Source-helper assignments are durably recorded for the difficult row-79 split and rows 188, 196 and 200. The collaboration runtime continues to enforce three workers beside Root. The stable standalone exact-Luna pool remains capped at the observed safe 14, with slot-for-slot refills to avoid another 429 burst.
+
+Do not replay Batch 1 through Batch 69 against this archive.
