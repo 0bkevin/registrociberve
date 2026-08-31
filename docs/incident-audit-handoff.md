@@ -451,7 +451,7 @@ Resume from ledger row 37, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 31
 
-- Durable content commit: pending on `t3code/review-incident-registries`; push immediately, then replace this line with its exact hash in a metadata checkpoint.
+- Durable content commit: `98db5c91666c62258664b0dfd1c47555f0bf439c` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–37. Batch 31 covers `tbguardians-mppeuct-2017-07-31` under its unique `inc_037_mppeuct_claim` Luna/xhigh/Fast owner, recovered from completed session `01a05539-d4ec-7812-94fe-427cd2d0851a`.
 - Completion state: 37 reviewed and 323 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `97bbd716a19155bcf6c2c662033a00121d334c40c585f94c65ee24417787f5ef`.
