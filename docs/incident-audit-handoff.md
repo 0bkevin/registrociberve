@@ -944,3 +944,15 @@ Do not delete these without explicit approval:
 5. The original dump hash remains unchanged.
 6. A reviewed copy is restored into a clean temporary database and checked before delivery.
 7. The reviewed dump copy, incident ledger, source-level findings, report, and this handoff state are committed to the private repository.
+
+### Latest applied checkpoint: Batch 63
+
+- Completed contiguous rows 1–66 plus out-of-order rows 68, 70 and 74: 69 reviewed and 291 pending. Row 70 owner `inc_070_asamblea_social_r4`, exact Luna/xhigh/Fast; no session UUID exposed. Earlier incomplete browser/source attempts are not counted.
+- The Assembly/El Capitolio TV social-account incident was retained with corrections. All four stored pages were inspected, exact official status `952999354956206080` was visibly rendered and added as first-party evidence, 34 stale translations were invalidated and nothing was deleted.
+- Reviewed archive SHA-256 `db2434b1e13b8fb1934c36fd8f2fd2ef8e815130fe685a697140fffc7d464992`; counts 360 incidents, 1,182 evidence, 611 chronology, 260 victims, 371 links, 360 verifications and 9,310 translations.
+- Clean restore `incident_audit_batch063_verify`: all seven integrity checks zero and all 18 canonical counts/content hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 06:49:03 UTC.
+- Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Earliest pending row remains 67. Its exact `inc_067_tsj_r5` replacement proposal has now completed all seven sources, images, six campaign post cards, 20 main plus five nested Freedom House posts, two unavailable status cards and one non-status URL; Root reconciliation is ready for the next transaction.
+- The stable standalone pool remains capped at 14 exact Luna/xhigh/Fast sessions to avoid 429 limits. Collaboration remains runtime-capped at three workers beside Root and is replenished immediately.
+
+Do not replay Batch 1 through Batch 63 against this archive.

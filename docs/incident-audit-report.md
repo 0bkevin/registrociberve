@@ -763,6 +763,31 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between the working database and clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 63 adjudication and source-level results
+
+Ledger row 70, `rOFddVEFPuIyUI6tDnmcM`, received exactly one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_070_asamblea_social_r4`; the collaboration runtime exposed no session UUID. Root independently rebuilt the graph, read every stored page in full, visibly inspected the exact official X post card and checked all Assembly-related records across the 360-row inventory.
+
+The incident is retained as a confirmed takeover of public social-media/YouTube channels used by the National Assembly and El Capitolio TV. The exact official statement confirms the takeover and planned alternative platforms. Contemporary sources identify Twitter, Instagram and YouTube and report an audience of approximately 121,000 YouTube subscribers and more than 11,000 Twitter followers. The evidence does not establish the access method, perpetrator, duration, unauthorized content, internal-system access or data loss; Facebook was excluded because it appears only in a later retrospective source.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `I9ywNgeHnmGa6s6fxwsFz` — El Estímulo | Live and read in full. Identifies YouTube, Twitter and Instagram outside parliamentary control and more than 120,000 subscribers unable to view debates. | Redacción El Estímulo; 15 January 2018, 19:36; high-quality contemporary secondary report based on the institutional note. | No technical acquisition; corroborates the victim statement. | Retain as strong corroboration, not primary forensics. |
+| `eNz9t7ZdlZgkJe9xs_rRe` — Espacio Público | Live and read in full. Reproduces the institutional communiqué and exact official post; identifies all three platforms and the reported audience. | Espacio Público; actually published 22 January 2018; high-quality civil-society report. | Exact embedded post separately rendered. | Retain with corrected publication date and explicit dependence. |
+| `gQaOjNt_y7rAcBSqNDE4K` — Espacio Público chronology | Live and complete entry inspected. Repeats the 15 January event and links source 2. | Published 2 May 2018, modified 29 April 2020; retrospective public record. | Same publisher/source family as source 2. | Retain for timeline only at medium confidence. |
+| `bA_XpC0qFfNxeQeAoEjBW` — El Nacional | Stored URL redirected to the canonical page; complete rendered body inspected. Reproduces Twitter/Instagram/YouTube, 121,000 subscribers and more than 11,200 followers. | El Nacional; 15 January 2018; medium contemporary secondary report. | Canonical URL recorded; another reproduction of the communiqué. | Retain as corroboration with normalized URL and claims. |
+| `audit-src-asamblea-social-x-952999354956206080` — official statement | Exact official card visibly rendered. `Asamblea Nacional @AsambleaVE` says the social accounts, including YouTube, of Capitolio TV were hacked and promises new platforms. | First-party victim account; 15 January 2018, 20:22:06 UTC; high confidence for the statement. | Official rendered post card, not HTTP/oEmbed or an article quotation. | Added as strongest incident and official-statement evidence; it does not prove method or wider system impact. |
+
+No exact duplicate exists. The 2017 Assembly portal defacement and two 2024 website claims concern distinct dates and surfaces. No incident, source, victim or relationship was deleted.
+
+### Batch 63 transaction and restore checks
+
+- `batch-063.sql` corrected the four stored sources and complete graph, added the exact official X evidence, invalidated all 34 existing translations attached to changed records, and deleted nothing.
+- Counts: 360 incidents, 1,182 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows and 9,310 translations.
+- Both `incident_audit_reviewed` and clean restore `incident_audit_batch063_verify` returned zero dangling classification/vector/attacker references, orphan evidence/victim links, duplicate evidence orders and duplicate chronology sequences.
+- All 18 canonical table counts/content hashes matched exactly between live and clean-restored databases.
+- Reviewed archive SHA-256: `db2434b1e13b8fb1934c36fd8f2fd2ef8e815130fe685a697140fffc7d464992`; PostgreSQL custom format 1.16-0, gzip, created 2026-08-31 06:49:03 UTC by PostgreSQL 18.6.
+- Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 55 adjudication and source-level results
 
 ## Batch 56 adjudication and source-level results
