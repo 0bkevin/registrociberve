@@ -327,7 +327,7 @@ Resume from ledger row 28, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 22
 
-- Durable batch commit: pending in the current worktree; replace this note with the pushed content commit hash immediately after committing.
+- Durable batch commit: `aed3f2ee0e2562994dc01ad2cb3aeaf248c0bffb` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–28. Batch 22 covers `el-pitazo-ddos-2017-03-09` under its unique `inc_028_el_pitazo` Luna/xhigh/Fast owner.
 - Completion state: 28 reviewed and 332 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `91e1b94db818e698956f86038520a2330f36c1ce370f59275f04fe728ecf2ab1`.
