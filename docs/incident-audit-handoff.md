@@ -420,6 +420,20 @@ Resume from ledger row 34, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 35, the earliest `Pending` row. Do not replay Batch 1 through Batch 28 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 29
+
+- Durable batch commit: pending content commit on `t3code/review-incident-registries` (push immediately, then replace this line with the exact hash in a metadata checkpoint).
+- Completed ledger rows: 1–35. Batch 29 covers `4HlvGdU617QavQC3F1knn` under its unique `inc_035_cne_july31` Luna/xhigh/Fast owner, recovered from completed session `01a0552e-1a95-7d62-90cd-94b10547982f`.
+- Completion state: 35 reviewed and 325 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `1f76a5f8da0ff844b520c99bc94e8aff108df72cd566081eaad27f4771a31055`.
+- Current reviewed counts: 360 incidents, 1,162 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,161 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-029.sql`; all 13 stored rows and the canonical graph were corrected, two CNE-relevant exact X posts were independently rendered and added, two other exact posts were browser-checked but correctly excluded, 67 stale translations were invalidated, and no incident/source/victim was deleted.
+- Clean restore: `incident_audit_batch029_verify`, with matching counts, zero dangling references, zero orphan evidence rows/duplicate evidence orders/duplicate chronology sequences, and exact canonical count/content-hash matches across all 16 public tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 02:42:47 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 36, the earliest `Pending` row. Do not replay Batch 1 through Batch 29 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread

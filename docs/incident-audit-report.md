@@ -970,6 +970,45 @@ The corrected graph classifies the event as a high-confidence public-website def
 - The archive is custom format 1.16-0 with gzip compression, created 2026-08-31 02:34:55 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match exactly across all 16 public tables between `incident_audit_reviewed` and the clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 29 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_035_cne_july31`, assigned only `4HlvGdU617QavQC3F1knn`; its completed session `01a0552e-1a95-7d62-90cd-94b10547982f` was recovered intact. Root reconciled the proposal and complete graph, independently inspected eight stored pages, documented current tool limitations for the other five, and rendered all four exact X posts before applying [`batch-029.sql`](incident-audit-sql/batch-029.sql).
+
+### `4HlvGdU617QavQC3F1knn`
+
+Verdict: **retain with substantial corrections**. A contemporary direct observation and multiple reports establish that the CNE public portal displayed altered political content and remained inactive for several hours on 31 July 2017. Tibisay Lucena directly announced restoration that morning. CNN reported that the CNE Twitter account was also taken and used for messages disputing the election result, but the exact CNE status no longer survives. Branding, posts and the VICE interview sustain The Binary Guardians as a medium-confidence claimed actor, not forensic attribution. The group's allegation that real votes did not exceed two million is unverified, and no reviewed evidence shows access to internal election systems, modification of votes or disclosure of data.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality/independence | Verdict |
+|---|---|---|---|---|---|
+| `sA_OspNiSC4K_hb4NgzEe` — [RT](https://actualidad.rt.com/actualidad/245747-hackear-sitio-consejo-nacional-electoral-venezuela) | Owner and root inspected full live page | Portal blocked, `hacked` branding/messages, group link and normal state by publication; no Twitter takeover or technical proof | RT; 31 July 2017, 11:15 GMT | Strong contemporary observation; secondary | Retain as high-confidence defacement corroboration, not attribution proof. |
+| `fA9GPVtv7IrBMGCM3nlKH` — [Semana](https://www.semana.com/tecnologia/articulo/ciberataque-en-venezuela-de-the-binary-guardians/535607/) | Owner and root inspected full page | Covers the separate 7 August campaign, CNE reattack/restoration and retrospective statement about prior attacks | Semana; 7 August 2017, 5:42 p.m. | High-quality but event-distinct | Retain as context only; do not merge events. |
+| `lc5Nb_vYco1sn4Je6F6T7` — [El Tiempo](https://www.eltiempo.com/mundo/latinoamerica/hackean-pagina-del-consejo-nacional-electoral-de-venezuela-tras-votacion-de-constituyente-114904) | Owner rendered full article; root was blocked by robots.txt | Several-hour outage, group-branded content and Lucena restoration post; no forensics | El Tiempo; 31 July 2017 | Strong contemporary corroboration with direct embeds | Retain; root limitation and separate rendered posts recorded. |
+| `pOqGFSJ92PfL0oS1_h-xd` — [VICE](https://www.vice.com/es/article/buscamos-sacudir-al-regimen-hablamos-con-los-hackers-que-atacaron-al-gobierno-venezolano/) | Owner and root inspected full interview | Observed replacement for more than four hours and interviewed a group representative; political/vote assertions remain actor claims | VICE, Felipe Sánchez Villarreal; **31 July** 2017, 20:07 | Primary for self-attribution, not technical attribution | Retain; correct stored date and lower attacker confidence to medium. |
+| `qxi6v1Ku5y2la1p6M8Llb` — [HispanTV](https://www.hispantv.com/noticias/venezuela/349076/hackean-consejo-electoral-asamblea-constituyente) | Owner rendered page; root tool rejected current URL | Repeats defacement, messages and separate VTV effect; no method or Twitter takeover proof | HispanTV; 31 July 2017, 16:21 | Secondary and derivative; medium | Retain as limited corroboration. |
+| `4jF9oQZf5hHMRdFomElbZ` — [WRAL/CNN](https://www.wral.com/story/este-es-el-mensaje-del-grupo-que-hacke-al-cne-en-venezuela/16851612/) | Owner inspected readable redirect/canonical page; root timed out on old URL | CNN report of Twitter takeover, fraud messages, unverified ≤2-million claim and restoration | WRAL republication of CNN; 31 July 2017 | High-quality but dependent on CNN row | Retain, update canonical URL and record syndication dependence. |
+| `NDUOTqgIE09jq54XNBriM` — [CNN en Español](https://cnnespanol.cnn.com/2017/07/31/este-es-el-mensaje-del-grupo-que-hackeo-al-cne-en-venezuela) | Owner rendered full article; root web tool safety-limited | Original report of defacement, restoration and subsequent Twitter takeover | CNN en Español; 31 July 2017, 16:56 GMT | Strongest newsroom source for reported Twitter effect | Retain as primary media evidence; exact CNE post remains unavailable. |
+| `3AGX9SKyB7y9GamPO_7UO` — [CNN update](https://cnnespanol.cnn.com/2017/08/01/el-grupo-que-hackeo-al-consejo-nacional-electoral-en-venezuela-dice-que-habra-mas-ataques) | Owner rendered full article; root could not fetch it | Reports continuing-control and future-attack claims received from the actor | CNN en Español; 1 August 2017, 19:11 GMT | Same editorial chain; medium | Retain as claim timeline, not proof of continued access. |
+| `RVxHRPbjfOptct5clmvKK` — [Reuters via Emol](https://www.emol.com/noticias/Internacional/2017/08/07/870092/Hackers-atacan-sitios-del-Gobierno-de-Venezuela-y-difunden-mensajes-llamando-a-la-sublevacion.html) | Owner and root inspected full page | Reuters' distinct 7 August campaign, separate CNE reattack/restoration and group contact | Reuters/Emol; 7 August 2017, 15:40 | Strong independent context for later event | Retain as context only. |
+| `W0Mxxk4hAJmY9RkiuYZ4T` — [Noticias RCN](https://www.noticiasrcn.com/internacional/fue-hackeada-la-pagina-del-cne-en-venezuela-tras-constituyente-de-maduro-309000) | Owner and root inspected full page | Portal suspended, political messages and restoration after several hours; no Twitter takeover or technical attribution | Noticias RCN; 1 August 2017, 6:55 a.m. | Strong contemporary secondary corroboration | Retain for public effect/duration only. |
+| `709kYP1g6CnR4io3ZHINV` — [NPR/SC Public Radio](https://www.southcarolinapublicradio.org/2017-08-07/hackers-in-venezuela-hit-dozens-of-government-websites) | Owner and root inspected full page | NPR summarizes Reuters' separate 7 August campaign and names the CNE | NPR, Scott Neuman; 7 August 2017, 8:08 p.m. EDT | Reputable but derivative and event-distinct | Retain as context with Reuters dependence explicit. |
+| `ZKW8m-HDN-oXr3whhM0Hj` — [NPR/GBH](https://www.wgbh.org/news/2017-08-08/hackers-in-venezuela-hit-dozens-of-government-websites) | Owner and root inspected full page | Near-verbatim reproduction of the same NPR/Reuters report | NPR/GBH; 8 August 2017 | No independent contribution | Retain for provenance; redundant-evidence candidate, not deleted. |
+| `u4hBB_o8LdKw5yTo3yOEQ` — [BBC](https://www.bbc.com/news/world-latin-america-40853490) | Owner and root inspected full page | Independently covers the distinct 7 August campaign and lists CNE among sites | BBC; 7 August 2017 | High-quality independent context | Retain only to separate the later campaign. |
+| `audit-src-cne-x-891958190342119424` — [Radio Fe y Alegría](https://x.com/radiofeyalegria/status/891958190342119424) | Owner and root rendered exact post; account/text/ID/datetime visible | At 5:46 a.m. VET says the CNE page appeared hacked with a message from those identifying as TBG | `@radiofeyalegria`; `2017-07-31T09:46:19Z` | Primary contemporaneous observation; high | Add as strongest surviving direct observation; branding is not forensic attribution. |
+| `audit-src-cne-x-891997783590408193` — [Tibisay Lucena](https://x.com/tibisay_lucena/status/891997783590408193) | Owner and root rendered exact post; account/text/ID/datetime visible | Says the CNE page was active again after a violation by criminal groups had kept it inactive | `@tibisay_lucena`; `2017-07-31T12:23:38Z` | Direct official statement; high | Add as strongest restoration/inactivity source; political characterization is not attribution. |
+
+Two additional exact posts were independently browser-checked but not attached. [TBG status 891974719053983745](https://x.com/TBGuardians/status/891974719053983745) visibly says `VTV.GOB.VE DOWN!!` and therefore concerns VTV, not proof of the CNE event. [CNE status 892008756783067138](https://x.com/CNE_Venezuela/status/892008756783067138) rendered `Not found`; its URL/ID was not accepted as content proof. The corrected graph sets an unknown access vector, medium-confidence claimed-actor attribution, official-statement date 31 July, and high severity at medium confidence because two essential public communication surfaces were affected in an election context. Integrity and availability are supported; confidential data, votes, internal systems and people effects remain unknown.
+
+No duplicate of this 31 July event exists among all 360 incidents. `tbguardians-cne-2017-08-07` is a distinct reattack within the later approximately-40-site campaign. The WGBH/NPR row is a redundant evidence candidate, but no incident, source or victim was deleted.
+
+### Batch 29 transaction and restore checks
+
+- One transaction corrected all 13 stored evidence rows and the complete incident/date/classification/vector/impact/severity/attacker/chronology/verification graph, added two separately rendered CNE-relevant X rows, invalidated 67 stale translations, and deleted no incident, source or victim.
+- Post-transaction counts: 360 incidents, 1,162 evidence rows, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,161 translations.
+- Dangling classification/vector/attacker references, orphan evidence rows, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `1f76a5f8da0ff844b520c99bc94e8aff108df72cd566081eaad27f4771a31055`; clean verification database: `incident_audit_batch029_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 02:42:47 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -982,19 +1021,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–34 are complete at the Batch 28 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–35 are complete at the Batch 29 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `b89c4c32c93dc951c76a834a981be4a551058ba53e64072d546df971c2e03f22`
+- Reviewed archive SHA-256: `1f76a5f8da0ff844b520c99bc94e8aff108df72cd566081eaad27f4771a31055`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch028_verify`
-- Clean-restore counts: 360 incidents, 1,160 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,228 translations
+- Clean verification database: `incident_audit_batch029_verify`
+- Clean-restore counts: 360 incidents, 1,162 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,161 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch028_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch029_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
