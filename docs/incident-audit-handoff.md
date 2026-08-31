@@ -764,7 +764,7 @@ Resume from ledger row 57, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 58, the earliest `Pending` row. Do not replay Batch 1 through Batch 51 SQL against this reviewed archive.
 
-### Latest applied checkpoint: Batch 52
+### Prior applied checkpoint: Batch 52
 
 - Durable content commit: `647d74ab272506ef62e24381afd3d8d5e48c8a7e` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–58. Batch 52 covers `tbguardians-inpsasel-2017-08-07` under its unique `cli-058` Luna/xhigh/Fast owner, session `01a05548-b51c-7772-b222-c62c0ab7c569`.
@@ -779,6 +779,21 @@ Resume from ledger row 58, the earliest `Pending` row. Do not replay Batch 1 thr
 - Queue note: the runtime remains capped at 4 collaboration agents total, while exact standalone Luna has a measured stable ceiling of 14. A detached refill attempt for rows 329–336 was reaped with zero findings; the durable ledger records their successful persistent `r3` replacements. The queue is replenished slot-for-slot and is not pushed past the stable limit.
 
 Resume from ledger row 59, the earliest `Pending` row. Do not replay Batch 1 through Batch 52 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 53
+
+- Durable content commit: `CONTENT_COMMIT_PENDING` on `t3code/review-incident-registries` (to be pushed to origin before this metadata-only update).
+- Completed ledger rows: 1–59. Batch 53 covers `tbguardians-intt-2017-08-07` under its unique `cli-059` Luna/xhigh/Fast owner, session `01a05548-b7a7-7591-9952-884a851f7740`.
+- Completion state: 59 reviewed and 301 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `53a0a785b2d70c055de4fc5094956e7786bbaa694f8241b3991166ee1b586088`.
+- Current reviewed counts: 360 incidents, 1,179 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 9,853 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-053.sql`; all five stored evidence rows and the complete graph were corrected, six distinct exact X posts were individually browser-rendered, all 81 stale translations attached to changed records were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain as a medium-confidence report that INTT was a campaign target. IT Projects publishes the exact domain and three reporting families name INTT/the transport institute, but no target-specific evidence proves defacement, unavailability, DNS redirection, duration, recovery, internal access, data impact or transport-service disruption.
+- Clean restore: `incident_audit_batch053_verify`, with matching counts, zero dangling references, zero orphan evidence/victim links, zero duplicate evidence orders/chronology sequences, and exact canonical count/content-hash matches across all 18 public audit tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 05:11:51 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 60, the earliest `Pending` row. Do not replay Batch 1 through Batch 53 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 

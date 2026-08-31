@@ -1762,3 +1762,37 @@ After restoration, run the dangling-source SQL in `docs/incident-audit-handoff.m
 - `tbguardians-antv-2017-07-31` — strong deletion candidate. PanAm Post is the sole source naming ANTV, without domain or artifact; target-specific maintenance predates the alleged event, and no actor post, independent source, official statement or technical evidence verifies an incident. Batch 30 retained and relabeled it; no deletion was performed.
 
 No incident is deleted during the audit unless the user explicitly approves that exact deletion.
+
+## Batch 53 adjudication and source-level results
+
+Ledger row 59, `tbguardians-intt-2017-08-07`, received exactly one completed independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-059` (session `01a05548-b7a7-7591-9952-884a851f7740`). Root independently rebuilt the graph, inspected every stored source, rendered all six distinct embedded X statuses, and checked the full inventory for INTT duplicates.
+
+The result is a medium-confidence report that INTT was a campaign target. IT Projects expressly lists `http://INTT.GOB.VE`; El Pitazo names INTT; the EFE source family names the transport institute; and Maduradas names INTT. None supplies a target-specific artifact or maps a technical condition to INTT. El Economista's exact live URL returned its geographic/security block to Root, so its owner-inspected content was reconciled against the complete identical EFE dispatch in stored source 4 and was not counted as independent corroboration. No source proves defacement, DNS redirection, unavailability, duration, recovery, initial vector, internal access, data impact or transport-service disruption.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-intt-2017-08-07-source-1` — El Pitazo | Full rendered article names the transport institute/INTT twice, but gives no target condition and warns campaign-list pages had mixed states. | Redacción El Pitazo, with information from EFE; 7 August 2017; medium contemporary secondary report. | Three embedded posts separately rendered; none names INTT. | Retain for named campaign inclusion only. |
+| `tbguardians-intt-2017-08-07-source-2` — IT Projects | Full rendered article lists `http://INTT.GOB.VE`; broad defacement narrative has no INTT artifact. | IT Projects C.A.; 7 August 2017; medium secondary technical-news article. | Exact domain resolves identity, not condition. | Retain as strongest exact-domain target-list evidence. |
+| `tbguardians-intt-2017-08-07-source-3` — El Economista/EFE | Exact URL visibly returned a live geographic/security block to Root. Unique owner inspected the page; Root reconciled its claims against the complete same-wire source 4. | EFE via El Economista; 7 August 2017, 13:56; good wire source but not currently root-accessible. | Same source family as source 4; no independent count. | Retain at medium confidence with explicit access limitation. |
+| `tbguardians-intt-2017-08-07-source-4` — 14ymedio/EFE | Full rendered article says the actor claimed the transport institute among about 20 additional pages; aggregate EFE observation does not map a condition to INTT. | EFE via 14ymedio; 7 August 2017, 13:17; strong contemporary wire report. | Complete accessible copy of the source-3 family. | Retain for attributed named-target reporting only. |
+| `tbguardians-intt-2017-08-07-source-5` — Maduradas | Full rendered article names INTT, but focuses on CNE and supplies no INTT domain/artifact. | Redacción Maduradas; 7 August 2017, 12:01; medium secondary report. | Four exact embedded posts separately rendered; all concern CNE/Assembly. | Retain for named campaign inclusion; malformed unrelated claims removed. |
+
+| Exact X status | Rendered result | INTT support | Verdict |
+|---|---|---|---|
+| `894602070535307264` | Visible generic repeat-fall statement by `@TBGuardians`. | No target name. | Campaign context only. |
+| `894605236001787905` | Visible generic `#ResistenciaEnLaRed` message by `@TBGuardians`. | No target name. | Political context only. |
+| `894575758412316672` | Visible Jesús Medina post about CNE. | Different victim. | Explicitly rejected. |
+| `894578251867271168` | Visible Ana Virginia Escobar post about CNE. | Different victim. | Explicitly rejected. |
+| `894577650223767552` | Visible VPItv post about CNE and campaign attribution. | Different victim. | Campaign context only. |
+| `894585636493066240` | Visible official Assembly report about its own site. | Different victim. | Explicitly rejected. |
+
+No exact duplicate exists. The two 2026 INTT records concern different dates, actors and alleged data effects; other 7 August records are separate victim-scoped campaign entries. No incident or evidence deletion is proposed.
+
+### Batch 53 transaction and restore checks
+
+- One transaction corrected all five stored evidence rows and the complete graph, invalidated all 81 stale translations attached to changed records, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,179 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 9,853 translations.
+- Dangling classification/vector/attacker references, orphan evidence/victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `53a0a785b2d70c055de4fc5094956e7786bbaa694f8241b3991166ee1b586088`; clean verification database: `incident_audit_batch053_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 05:11:51 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
