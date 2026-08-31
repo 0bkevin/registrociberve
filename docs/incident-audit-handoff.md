@@ -286,6 +286,18 @@ Resume from ledger row 24, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 25, the earliest `Pending` row. Do not replay Batch 1 through Batch 18 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 19
+
+- Completed ledger rows: 1–25. Batch 19 covers `e4a8rYfSAQj2sNLYt3qey` under its unique `inc_025_aporrea` Luna/xhigh/Fast owner.
+- Completion state: 25 reviewed and 335 pending. Worker proposals for rows 26 and later remain pending until root-adjudicated, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `bcc4023806f24f18999ccb5715e3d99365c5c0efcc223ef87f7fd7b5fe4aaed5`.
+- Current reviewed counts: 360 incidents, 1,126 evidence sources, 607 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,476 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-019.sql`; eight stored rows and the full graph corrected, four individually inspected source rows added, 45 stale translations invalidated, and no incident/source/victim deleted.
+- Clean restore: `incident_audit_batch019_verify`, with matching counts, zero dangling references, and exact canonical count/content-hash matches across all 16 public tables against `incident_audit_reviewed`.
+- The immutable source still has SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 26, the earliest `Pending` row. Do not replay Batch 1 through Batch 19 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread
