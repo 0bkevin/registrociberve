@@ -674,7 +674,7 @@ Resume from ledger row 51, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 52, the earliest `Pending` row. Do not replay Batch 1 through Batch 45 SQL against this reviewed archive.
 
-### Latest applied checkpoint: Batch 46
+### Prior applied checkpoint: Batch 46
 
 - Durable content commit: `06419a47afc339857c203e8a4ba450d71f1dcee3` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–52. Batch 46 covers `tbguardians-directv-2017-08-07` under its unique `cli-052` Luna/xhigh/Fast owner, session `01a05548-b470-7f63-a53f-1f272183e8c9`.
@@ -688,6 +688,21 @@ Resume from ledger row 52, the earliest `Pending` row. Do not replay Batch 1 thr
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from ledger row 53, the earliest `Pending` row. Do not replay Batch 1 through Batch 46 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 47
+
+- Durable content commit: `CONTENT_COMMIT_PENDING` on `t3code/review-incident-registries` (to be pushed to origin before this metadata-only update).
+- Completed ledger rows: 1–53. Batch 47 covers `tbguardians-ejercito-2017-08-07` under its unique `cli-053` Luna/xhigh/Fast owner, session `01a05548-b386-73b1-9194-6d6ef17311ea`.
+- Completion state: 53 reviewed and 307 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `029a7ab01bc9ae466901b9b3dca29148dfe5c9bf4c07fa541d801cfb9da81a38`.
+- Current reviewed counts: 360 incidents, 1,177 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,138 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-047.sql`; all five stored sources and the complete graph were corrected, three exact X posts were individually browser-rendered, all 74 stale translations attached to changed records were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain as a medium-confidence report that the Army public portal was a campaign target. The exact domain is recoverable in IT Projects, but no target-specific evidence proves defacement, unavailability, DNS redirection, duration, recovery, internal access, data impact or military-service disruption.
+- Clean restore: `incident_audit_batch047_verify`, with matching counts, zero dangling references, zero orphan evidence/victim links, zero duplicate evidence orders/chronology sequences, and exact canonical count/content-hash matches across all 18 public audit tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 04:35:53 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 54, the earliest `Pending` row. Do not replay Batch 1 through Batch 47 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 

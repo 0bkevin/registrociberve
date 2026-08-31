@@ -1533,6 +1533,37 @@ No other incident or victim relation in the 360-record inventory names DIRECTV. 
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:30:34 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 47 adjudication and source-level results
+
+Ledger row 53, `tbguardians-ejercito-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-053` (session `01a05548-b386-73b1-9194-6d6ef17311ea`). Root independently rebuilt the graph, inspected all five stored sources, recovered the complete IT Projects article in rendered Chromium, inspected the complete El Economista text after its shared-browser geographic block, rendered all three exact embedded X statuses, and checked the full inventory for Army and campaign duplicates.
+
+The result is a medium-confidence report that the Army public portal was a campaign target. IT Projects expressly lists `www.ejercito.mil.ve`; El Pitazo, EFE, BBC Mundo and Freedom House name the Army. These sources describe defacement, non-loading pages and recovery only at aggregate campaign level. None maps a capture, measurement, official statement or technical artifact to the Army portal, and none establishes its individual condition, duration, recovery, initial vector, internal access, data impact or military-service disruption.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-ejercito-2017-08-07-source-1` — El Pitazo | Live and read in full in the rendered browser. Enumerates Ejército among at least 25 reported victims; says most pages were altered, some did not load and others recovered without mapping a condition to Ejército. | Redacción El Pitazo / EFE; 7 August 2017; medium contemporary secondary report. | Three embedded exact X posts were separately rendered; none names Ejército. No target capture or victim statement. | Retain for named campaign inclusion; reject target-specific effect inference. |
+| `tbguardians-ejercito-2017-08-07-source-2` — IT Projects | Recovered and read in full through rendered Chromium. Its partial list expressly contains `http://www.ejercito.mil.ve/` and it calls the broader activity defacement, but supplies no Army artifact. | IT Projects C.A.; 7 August 2017; medium secondary technical-news article. | Exact target domain is consistent with the other named-target reports; no archived target image, telemetry or official confirmation. | Retain as the best exact-domain target-list source, not proof of the portal's condition. |
+| `tbguardians-ejercito-2017-08-07-source-3` — El Economista/EFE | Shared rendered browser received a geographic 403; Root independently read the complete structured page text. Names Ejército and says EFE observed that most pages were altered while some did not load, without assigning either condition to Ejército. | EFE / El Economista; 7 August 2017, 13:56; high-quality contemporary wire report for campaign scope. | Complete lines 23–36 were inspected and reconciled with the Luna owner's full-page result. No Army-specific artifact. | Retain as strong named-target campaign reporting; not target-specific confirmation. |
+| `tbguardians-ejercito-2017-08-07-source-4` — BBC Mundo/Hoy Los Angeles | Live and read in full in the rendered browser. Names Ejército among attacked sites; BBC individualizes continuing unavailability only for CENCOEX and PNB. | Redacción BBC Mundo / Hoy Los Angeles; 8 August 2017, 06:46 PT; high-quality contemporary secondary reporting. | Corroborates Army inclusion and explicitly limits the portal conditions BBC directly observed. | Retain; reject inference that BBC observed the Army site down or altered. |
+| `tbguardians-ejercito-2017-08-07-source-5` — Freedom House | Live; relevant report passage read in the rendered browser. Says at least 40 government websites were affected and expressly includes Army and Navy sites, without domain or individual effect. | Freedom House, Freedom on the Net 2018; strong institutional retrospective, no exact publication date visible. | Independently corroborates campaign inclusion; no primary artifact or victim confirmation. | Retain as strongest institutional context; remove unsupported placeholder date `2018-01-01`. |
+
+| Exact X status | Rendered result | Army support | Verdict |
+|---|---|---|---|
+| `894602070535307264` | Visible; `@TBGuardians`; 7 August 2017, 16:52:09 UTC; general statement that previously hacked sites fell again. | Does not name Ejército. | Campaign context only. |
+| `894605236001787905` | Visible; `@TBGuardians`; 17:04:43 UTC; promotes `#ResistenciaEnLaRed`. | Does not name Ejército. | Political context only. |
+| `894585636493066240` | Visible; official `@AsambleaVE`; 15:46:50 UTC; Assembly reports its own page hacked. | Different victim. | Explicitly rejected for Ejército. |
+
+No exact duplicate exists. The 2024 Valerie and 2026 MDGhost Army records involve different dates and actors, while the other 7 August entries are separate victim-scoped campaign siblings. No incident or evidence deletion is proposed.
+
+### Batch 47 transaction and restore checks
+
+- One transaction corrected all five evidence rows and the complete graph, invalidated all 74 stale translations attached to changed records, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,177 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,138 translations.
+- Dangling classification/vector/attacker references, orphan evidence/victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `029a7ab01bc9ae466901b9b3dca29148dfe5c9bf4c07fa541d801cfb9da81a38`; clean verification database: `incident_audit_batch047_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:35:53 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
