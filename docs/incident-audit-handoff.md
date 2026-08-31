@@ -661,7 +661,7 @@ Resume from ledger row 51, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 45
 
-- Durable content commit: pending until this checkpoint content is committed and pushed on `t3code/review-incident-registries`.
+- Durable content commit: `74597acd6d0668be05e3ea493a5fbf944cd7c126` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–51. Batch 45 covers `tbguardians-digitel-web-2017-08-07` under its unique `cli-051` Luna/xhigh/Fast owner, session `01a05548-b2f8-76a3-b6bc-f7c5de468bd1`.
 - Completion state: 51 reviewed and 309 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `d6e697e4c194a962ff788ffb90ff992cc22b04a21ab00f208301cf7c38889f04`.
