@@ -1090,3 +1090,14 @@ Do not replay Batch 1 through Batch 74 against this archive. Resume from ledger 
 - Earliest pending row is 77. The standalone row-101–113 source-helper wave returned nonempty reports for all 13 rows. Eleven exact Luna/xhigh/Fast replacements were admitted for rows 114–124, then rows 125–126 filled the last two newly open slots; with the unique row-90 replacement owner, `pgrep` confirmed exactly 14 live standalone sessions. Collaboration source-helper reports are complete for rows 161, 162 and 164; active one-incident helpers cover rows 165–167. Continue slot-for-slot replenishment without exceeding the observed safe ceiling.
 
 Do not replay Batch 1 through Batch 75 against this archive. Resume from ledger row 77, the earliest `Pending` row.
+
+### Latest applied checkpoint: Batch 76
+
+- Completed contiguous rows 1–76 plus row 78 and out-of-order rows 176, 181, 183, 188, 196 and 200: 83 reviewed and 277 pending. Row 78 owner `cli-078-r5` and source helper `cli-078-source-r6` are exact Luna/xhigh/Fast sessions; Root independently cleared every source/browser gate.
+- The Sebastiana Barráez record is retained as a medium-confidence victim-reported compromise of `@SebastianaB`. All three live stored pages, the exact first-party card and its one image, RedesAyuda PDF page 27, Freedom House and Cazadores were inspected separately. The first-person account supports loss of administrative control and unknown method, while explicitly leaving causation uncertain; actor and data impact remain unknown.
+- `batch-076.sql` corrected the three stored sources and complete graph, added four evidence rows, invalidated 21 stale incident-local translations while preserving the victim-industry translation, and deleted nothing.
+- Reviewed archive SHA-256 `be9f9ca65f11305c6290472950922948b5f13b9acdc36c1437f8a04a41779bce`; counts 360/1,202/612/260/371/360/8,847 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch076_verify`: all seven integrity checks zero and all 18 canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 18:45:25 UTC. Immutable original hash remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Earliest pending row remains 77 because the earlier row-77 owner proposal is not durably recoverable; its completed source helper cannot substitute for a unique owner. A fresh exact Luna/xhigh/Fast replacement owner for row 77 is now active. Twelve completed standalone helpers for rows 114–120 and 122–126 opened slots; row 121 and the unique row-90 replacement owner continue, while the row-77 owner and row-127–137 helpers refill the pool to the observed safe ceiling of 14. Collaboration source helpers for rows 165–168 completed; active one-incident helpers now cover rows 169–171.
+
+Do not replay Batch 1 through Batch 76 against this archive. Resume from ledger row 77, the earliest `Pending` row.
