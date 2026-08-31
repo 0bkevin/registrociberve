@@ -777,6 +777,19 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 
 ## Batch 61 adjudication and source-level results
 
+## Batch 62 adjudication and source-level results
+
+Out-of-order row 68, `tbguardians-viceministerio-africa-2017-08-07`, received one completed replacement Luna/xhigh/Fast audit from `inc_068_africa_r4`; no UUID was exposed. The prior `cli-068-r3` attempt failed the browser-X gate and is not counted. Root independently reconciled both recurring campaign sources and the previously rendered official post cards.
+
+| Source | Separate result |
+|---|---|
+| El Pitazo, 7 Aug, medium secondary | Full rendered page names the Viceministerio among at least 25 targets but maps no condition to it. Exact embeds `894602070535307264`, `894605236001787905`, and `894585636493066240` rendered; all are generic or the Assembly. |
+| IT Projects, 7 Aug, medium secondary | Live page and Wayback capture rendered; both list exact `viceministerioparaafrica.gob.ve`. Aggregate defacement/recovery language has no target artifact. The archive URL was added for article preservation only. |
+
+The owner also rendered contextual statuses `894571514783248384` (CICPC) and `894576248780935168` (Gobierno en Línea); both are different victims. The record is retained solely as a reported target, not proven defacement, DNS redirection, outage, internal access or data impact. No duplicate/deletion candidate exists. `batch-062.sql` corrected two sources and the graph, invalidated the authoritative 36-row changed-record scope and deleted nothing.
+
+Counts: 360 incidents, 1,181 evidence, 611 chronology, 260 victims, 371 links, 360 verifications and 9,344 translations. Both databases passed seven integrity checks; all 18 canonical hashes/counts match. Archive SHA `54eae870d8b8a7db17cdb5a0bfbade1e63547d7a0418da8107802965c715a43a`; clean DB `incident_audit_batch062_verify`; PostgreSQL 18.6 custom 1.16-0 gzip archive created 2026-08-31 06:32:36 UTC. Original hash unchanged.
+
 Row 66, `tbguardians-saime-2017-08-07`, received one completed replacement Luna/xhigh/Fast audit from `inc_066_saime_r4`; no UUID was exposed. The prior `cli-066-r3` attempt was rejected because it did not render X posts and is not counted. The replacement rendered all five pages, all exact embedded statuses through official Twitter post cards, and searched all 360 incidents. Root independently validated the saved HTML artifacts and translation predicate.
 
 | Source | Separate result |

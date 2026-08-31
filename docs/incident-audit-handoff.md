@@ -880,6 +880,15 @@ Earliest pending row remains 66. Do not replay Batch 1 through Batch 60 SQL agai
 
 Earliest pending row is 67. Do not replay Batch 1 through Batch 61 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 62
+
+- Completed contiguous rows 1–66 plus out-of-order rows 68 and 74: 68 reviewed and 292 pending. Row 68 owner `inc_068_africa_r4`, Luna/xhigh/Fast; no UUID exposed. Prior failed-browser attempt not counted.
+- Viceministerio para África retained as a reported target only. Two sources corrected; three attached and two contextual posts rendered; archive added; 36 translations invalidated; nothing deleted.
+- Archive `54eae870d8b8a7db17cdb5a0bfbade1e63547d7a0418da8107802965c715a43a`; counts 360/1,181/611/260/371/360/9,344.
+- Clean restore `incident_audit_batch062_verify`: seven checks zero and all 18 hashes/counts exact; PostgreSQL 18.6 custom 1.16-0 gzip, 2026-08-31 06:32:36 UTC. Original hash unchanged.
+
+Earliest pending row remains 67. Do not replay Batch 1 through Batch 62 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread
