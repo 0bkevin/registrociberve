@@ -288,6 +288,7 @@ Resume from ledger row 25, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 19
 
+- Durable batch commit: `2c0b76967a90c255a6bf2e97b75ca2b2d1f197a6` on `t3code/review-incident-registries`.
 - Completed ledger rows: 1–25. Batch 19 covers `e4a8rYfSAQj2sNLYt3qey` under its unique `inc_025_aporrea` Luna/xhigh/Fast owner.
 - Completion state: 25 reviewed and 335 pending. Worker proposals for rows 26 and later remain pending until root-adjudicated, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `bcc4023806f24f18999ccb5715e3d99365c5c0efcc223ef87f7fd7b5fe4aaed5`.
