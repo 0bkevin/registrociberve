@@ -812,6 +812,7 @@ Resume from ledger row 61, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 55
 
+- Durable content commit: `85059217f38bc512ff18950d2f2ac6d743a3ce54` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–61. Batch 55 covers `tbguardians-mercadolibre-2017-08-07` under its unique replacement `inc_061_mercadolibre_r2` Luna/xhigh/Fast owner; the collaboration runtime exposed no session UUID.
 - Completion state: 61 reviewed and 299 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `b0c01bcc1a8a2f987991a0fbbeab845465f8aa424fd7500921fd3e4ee64425d7`.
