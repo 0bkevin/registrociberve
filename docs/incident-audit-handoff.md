@@ -422,7 +422,7 @@ Resume from ledger row 35, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 29
 
-- Durable batch commit: pending content commit on `t3code/review-incident-registries` (push immediately, then replace this line with the exact hash in a metadata checkpoint).
+- Durable batch commit: `fe10bda3e7bc32c75bf4c0555a4d192dc74468d4` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–35. Batch 29 covers `4HlvGdU617QavQC3F1knn` under its unique `inc_035_cne_july31` Luna/xhigh/Fast owner, recovered from completed session `01a0552e-1a95-7d62-90cd-94b10547982f`.
 - Completion state: 35 reviewed and 325 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `1f76a5f8da0ff844b520c99bc94e8aff108df72cd566081eaad27f4771a31055`.
