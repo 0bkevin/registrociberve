@@ -394,7 +394,7 @@ Resume from ledger row 33, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 27
 
-- Durable batch commit: Batch 27 checkpoint on `t3code/review-incident-registries` (push immediately after this handoff update).
+- Durable batch commit: `83ae91307b3e9eae467f57d65111f262834a426b` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–33. Batch 27 covers `2eCgRljE7emYUP6n_Jzim` under its unique `inc_033_carnet_patria_teamhdp` Luna/xhigh/Fast owner.
 - Completion state: 33 reviewed and 327 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `9ef83eb5b88975b196bf991e5c8d8619b8219bc1c5b554a074e74d259b9e9a02`.
