@@ -434,6 +434,21 @@ Resume from ledger row 35, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 36, the earliest `Pending` row. Do not replay Batch 1 through Batch 29 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 30
+
+- Durable batch commit: pending content commit on `t3code/review-incident-registries` (push immediately, then replace this line with the exact hash in a metadata checkpoint).
+- Completed ledger rows: 1–36. Batch 30 covers `tbguardians-antv-2017-07-31` under its unique `inc_036_antv_claim` Luna/xhigh/Fast owner.
+- Completion state: 36 reviewed and 324 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `97544f44526f466719914dfaed4a3aebafc46a1c0e4d80fa07d92dab6223126a`.
+- Current reviewed counts: 360 incidents, 1,163 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,116 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-030.sql`; all three stored rows and the canonical graph were corrected, the independently inspected El Pitazo pre-existing-maintenance contradiction was added, three exact X posts were separately browser-checked and correctly excluded as non-supporting, 45 stale translations were invalidated, and no incident/source/victim was deleted.
+- `tbguardians-antv-2017-07-31` is the first completed incident-level deletion candidate: retained and relabeled pending explicit user approval because only PanAm Post names ANTV, without a domain or artifact, while maintenance predates the claim.
+- Clean restore: `incident_audit_batch030_verify`, with matching counts, zero dangling references, zero orphan evidence rows/duplicate evidence orders/duplicate chronology sequences, and exact canonical count/content-hash matches across all 16 public tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 02:47:03 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 37, the earliest `Pending` row. Do not replay Batch 1 through Batch 30 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread

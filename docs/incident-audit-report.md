@@ -1009,6 +1009,34 @@ No duplicate of this 31 July event exists among all 360 incidents. `tbguardians-
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 02:42:47 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 30 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_036_antv_claim`, assigned only `tbguardians-antv-2017-07-31`. Root reconciled its full proposal and graph, independently inspected Freedom House and El Pitazo, recorded current access limitations for Espacio Público and PanAm Post, and rendered all three exact X statuses before applying [`batch-030.sql`](incident-audit-sql/batch-030.sql).
+
+### `tbguardians-antv-2017-07-31`
+
+Verdict: **strong deletion candidate pending explicit user approval**. It was not deleted. PanAm Post is the only located source naming “ANTV,” and it supplies no domain, screenshot, direct actor post, technical detail or victim confirmation. Espacio Público and Freedom House name many targets but omit ANTV. More importantly, El Pitazo documented on 11 December 2016 that the ANTV website was already non-operational and showed `antv.gob.ve` in maintenance, so PanAm's generic “servidor suspendido” observation cannot establish attack impact seven months later. The retained record is now an `undetermined / unconfirmed_target_list_claim` with unknown vector, impact and severity.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|
+| `tbguardians-antv-2017-07-31-source-1` — [Espacio Público](https://espaciopublico.ong/vulneran-web-gobierno-tras-anuncio-eleccion-anc/) | Owner inspected live page and Arquivo.pt copy; root tool currently rejected URL | Names CNE, MPPEUCT, VTV, Presidency, TSJ, TVES, Communes and PNB, but not ANTV or its domain | Espacio Público; 31 July 2017; high-quality contemporary NGO monitoring | Archived copy also omits ANTV | Retain as context/omission; remove false ANTV corroboration. |
+| `tbguardians-antv-2017-07-31-source-2` — [PanAm Post](https://panampost.com/sabrina-martin/2017/07/31/la-resistencia-online-en-venezuela/) | Owner encountered Cloudflare and recovered body through same-source text mirrors; root received 403 | Includes short name “ANTV” in a hacked-sites list and generically says visitors saw server suspended; no domain, artifact or target detail | PanAm Post, Sabrina Martín; 31 July 2017, approximately 15:51 UTC; low target confidence | Mirrors are not independent; cited Panorama is gone and El Tiempo is CNE-only | Retain as sole primary evidence that the allegation was published, not that an incident occurred. |
+| `tbguardians-antv-2017-07-31-source-3` — [Freedom House](https://freedomhouse.org/country/venezuela/freedom-net/2018) | Owner and root inspected complete page and searched the body | Reports at least 40 government sites and names CNE, TSJ, SAIME, CICPC, PNB, Army and Navy; no ANTV | Freedom House; 2017–2018 coverage, current page metadata 2020; high-quality retrospective context | Underlying campaign/CNE sources do not supply ANTV evidence | Retain as context only; remove placeholder date and unrelated text. |
+| `audit-src-antv-preexisting-maintenance-2016` — [El Pitazo](https://elpitazo.net/sucesos/videos-sindicatos-desarme-liquidacion-la-cronologia-del-ocaso-antv/) | Owner and root inspected article; owner inspected its exact embedded screenshot | States ANTV's website was not operational in December 2016; screenshot showed `antv.gob.ve` and “Sitio en mantenimiento” | El Pitazo, Oriana Vielma; 11 December 2016; strong target-specific contemporary evidence | Predates alleged event by over seven months; no continuous measurement to July | Add as contradiction/alternative explanation; it prevents treating “server suspended” as attack impact. |
+
+The owner and root rendered [TBG status 891995297479405568](https://x.com/TBGuardians/status/891995297479405568), which contains a joke with `#HACKED` but no target; [TBG status 891937065792831488](https://x.com/TBGuardians/status/891937065792831488), which claims only `cne.gob.ve`/`cne.gov.ve`; and [Ghostbar status 891996363097026560](https://x.com/ghostbar/status/891996363097026560), which rendered `Not found`. None supports ANTV and none was attached. The owner also found the current `x.com/antv` profile suspended, but could not establish its organizational identity or suspension date; it was not accepted as incident evidence.
+
+No exact duplicate exists among all 360 incidents. The other 31 July campaign rows concern different victims; shared URLs demonstrate campaign-source fan-out, not ANTV corroboration. The incident remains in the database only because deletion requires the user's explicit approval.
+
+### Batch 30 transaction and restore checks
+
+- One transaction corrected all three stored sources and the complete incident/date/classification/vector/impact/severity/attacker/chronology/verification graph, added the separately inspected pre-existing-maintenance contradiction, invalidated 45 stale translations, and deleted no incident, source or victim.
+- Post-transaction counts: 360 incidents, 1,163 evidence rows, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,116 translations.
+- Dangling classification/vector/attacker references, orphan evidence rows, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `97544f44526f466719914dfaed4a3aebafc46a1c0e4d80fa07d92dab6223126a`; clean verification database: `incident_audit_batch030_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 02:47:03 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -1021,19 +1049,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–35 are complete at the Batch 29 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–36 are complete at the Batch 30 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `1f76a5f8da0ff844b520c99bc94e8aff108df72cd566081eaad27f4771a31055`
+- Reviewed archive SHA-256: `97544f44526f466719914dfaed4a3aebafc46a1c0e4d80fa07d92dab6223126a`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch029_verify`
-- Clean-restore counts: 360 incidents, 1,162 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,161 translations
+- Clean verification database: `incident_audit_batch030_verify`
+- Clean-restore counts: 360 incidents, 1,163 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,116 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch029_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch030_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
@@ -1055,6 +1083,6 @@ After restoration, run the dangling-source SQL in `docs/incident-audit-handoff.m
 
 ## Deletion candidates requiring explicit user approval
 
-No reviewed candidates have been accepted into this report yet. Entries in the handoff remain unconfirmed leads until their own individual reviews are completed.
+- `tbguardians-antv-2017-07-31` — strong deletion candidate. PanAm Post is the sole source naming ANTV, without domain or artifact; target-specific maintenance predates the alleged event, and no actor post, independent source, official statement or technical evidence verifies an incident. Batch 30 retained and relabeled it; no deletion was performed.
 
 No incident is deleted during the audit unless the user explicitly approves that exact deletion.
