@@ -704,7 +704,7 @@ Resume from ledger row 53, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 54, the earliest `Pending` row. Do not replay Batch 1 through Batch 47 SQL against this reviewed archive.
 
-### Latest applied checkpoint: Batch 48
+### Prior applied checkpoint: Batch 48
 
 - Durable content commit: `8985c82c372cdf282134a4864abe396f87fec704` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–54. Batch 48 covers `tbguardians-farmatodo-2017-08-07` under its unique `cli-054` Luna/xhigh/Fast owner, session `01a05548-b2c4-7c60-a424-befbd6a07c6d`.
@@ -718,6 +718,21 @@ Resume from ledger row 54, the earliest `Pending` row. Do not replay Batch 1 thr
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from ledger row 55, the earliest `Pending` row. Do not replay Batch 1 through Batch 48 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 49
+
+- Durable content commit: `CONTENT_COMMIT_PENDING` on `t3code/review-incident-registries` (to be pushed to origin before this metadata-only update).
+- Completed ledger rows: 1–55. Batch 49 covers `tbguardians-fona-2017-08-07` under its unique `cli-055` Luna/xhigh/Fast owner, session `01a05548-b4d1-7ed2-aa6b-c1b8adcce3da`.
+- Completion state: 55 reviewed and 305 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `bfbdcc6aea1c7707bbcbab260615760760f50e660b4933c2b06d91a94d5b2c87`.
+- Current reviewed counts: 360 incidents, 1,178 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,058 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-049.sql`; both stored pages and the complete graph were corrected, three exact X posts were individually browser-rendered, all 34 stale translations attached to changed records were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain as a medium-confidence report that FONA was a campaign target. The exact domain is recoverable in IT Projects, but no target-specific evidence proves defacement, unavailability, DNS redirection, duration, recovery, internal access, data impact or operational disruption.
+- Clean restore: `incident_audit_batch049_verify`, with matching counts, zero dangling references, zero orphan evidence/victim links, zero duplicate evidence orders/chronology sequences, and exact canonical count/content-hash matches across all 18 public audit tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 04:45:00 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 56, the earliest `Pending` row. Do not replay Batch 1 through Batch 49 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
