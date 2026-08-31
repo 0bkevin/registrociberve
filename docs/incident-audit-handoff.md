@@ -601,7 +601,7 @@ Resume from ledger row 47, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 41
 
-- Durable content commit: pending for this checkpoint at documentation time; use the immediately following Batch 41 content commit on `t3code/review-incident-registries` after push.
+- Durable content commit: `118a0f4c61d732c52b1874d6a3c26fc5676fd915` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–47. Batch 41 covers `tbguardians-cicpc-2017-08-07` under its unique `cli-047` Luna/xhigh/Fast owner, session `01a05548-b092-7090-813e-41586f4f3d5d`.
 - Completion state: 47 reviewed and 313 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `37c5f51471bd63a7497904a73e7e1a35fe89370e8b8483a27ba29c59ab5d0c6a`.
