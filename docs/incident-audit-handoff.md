@@ -751,7 +751,7 @@ Resume from ledger row 57, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 51
 
-- Durable content commit: `CONTENT_COMMIT_PENDING` on `t3code/review-incident-registries` (to be pushed to origin before this metadata-only update).
+- Durable content commit: `80ee7a059d60166c8467b43ffc08fead5f7233cf` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–57. Batch 51 covers `tbguardians-inces-2017-08-07` under its unique `cli-057` Luna/xhigh/Fast owner, session `01a05548-b6b8-71a1-ad48-bcf527535ce6`.
 - Completion state: 57 reviewed and 303 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `78325fc8a9b4c9358c366abae3beaa371e1f48a0ce6fd6b0a74cc67b1dd5c067`.
