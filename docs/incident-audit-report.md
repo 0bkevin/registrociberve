@@ -1501,6 +1501,38 @@ Five later Digitel incidents concern different dates, actors and alleged surface
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:26:38 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 46 adjudication and source-level results
+
+Ledger row 52, `tbguardians-directv-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-052` (session `01a05548-b470-7f63-a53f-1f272183e8c9`). Root independently rebuilt the graph, inspected all three stored pages, rendered all five relevant exact X statuses, found and inspected the contemporaneous AFP report republished by UOL, and checked the full inventory for DIRECTV and campaign duplicates.
+
+The result is a medium-confidence report that DIRECTV Venezuela was an affected campaign target. AFP expressly names DirecTV among private companies affected, and the three stored press pages place it in the same target set. None individualizes whether `directv.com.ve` was unavailable, defaced or merely listed, and none establishes DNS redirection, duration, recovery, internal access, data impact or disruption of television service. The record is therefore retained as an undetermined reported target, not as a confirmed target-specific compromise or outage.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-directv-2017-08-07-source-1` — El Pitazo | Live and read in full. Lists Directv among at least 25 affected organizations, but describes technical effects only at aggregate campaign level. Its embedded actor and Assembly posts do not name DIRECTV. | El Pitazo; 8 August 2017; medium contemporary secondary reporting. | Corroborated as a named target by AFP/UOL and the other campaign lists; no target artifact or victim statement. | Retain for a target-specific press mention; reject target-specific defacement, outage and service-impact inferences. |
+| `tbguardians-directv-2017-08-07-source-2` — IT Projects | Recovered and read in full through rendered Chromium. Names `Directv.com.ve` twice in a partial target list and discusses broad campaign defacements without showing a DIRECTV-specific artifact. | IT Projects; contemporaneous technical-news aggregation; low-to-medium secondary quality. | The named domain is consistent with the other press reports, but no archive image, telemetry or victim confirmation proves its condition. | Retain as a target-list source only. |
+| `tbguardians-directv-2017-08-07-source-3` — IBTimes UK | Live and read in full. Says Deutsche Welle reported DirecTV targeted and directly interviews an actor representative about the broader campaign; its embedded actor post names a different victim. | Jason Murdock / IBTimes UK; 8 August 2017, 13:09 BST; medium secondary/partly direct campaign reporting. | The DIRECTV sentence is derivative of DW; AFP independently names DirecTV, while the actor interview supplies only campaign-level attribution context. | Retain for the target report and broad attribution; reject target-specific technical-effect inference. |
+| `audit-src-directv-afp-uol-2017` — AFP republished by UOL | Live and read in full. Explicitly names private companies DirecTV and Digitel among affected targets; says many unspecified sites were offline and many unspecified homepages altered without mapping either condition to DIRECTV. | AFP / UOL Notícias; 7 August 2017, 18:09 BRT; strong contemporary independent wire report. | Independently corroborates the target name; no target-specific artifact, victim statement, recovery observation or service evidence. | Added as the strongest independent named-target corroborator, with scope kept to the claim it actually supports. |
+
+| Exact X status | Rendered result | DIRECTV support | Verdict |
+|---|---|---|---|
+| `894602070535307264` | Visible; `@TBGuardians`; 7 August 2017, 16:52:09 UTC; general repeat-fall statement. | Does not name DIRECTV. | Campaign context only. |
+| `894605236001787905` | Visible; `@TBGuardians`; 17:04:43 UTC; campaign hashtag and political message. | Does not name DIRECTV. | Political context only. |
+| `894585636493066240` | Visible; official `@AsambleaVE`; 15:46:50 UTC; Assembly reports its own site. | Different victim. | Explicitly rejected for DIRECTV. |
+| `894576248780935168` | Visible; `@TBGuardians`; 15:09 UTC; says `gobiernoenlinea.gob.ve #DOWN` with image. | Different victim. | Explicitly rejected for DIRECTV. |
+| `894571514783248384` | Visible; `@TBGuardians`; reports `CICPC.GOB.VE #DOWN`. | Different victim. | Explicitly rejected for DIRECTV. |
+
+No other incident or victim relation in the 360-record inventory names DIRECTV. Other 7 August entries are separate victim-scoped campaign records, not duplicates. No incident or evidence deletion is proposed.
+
+### Batch 46 transaction and restore checks
+
+- One transaction corrected all three stored evidence rows and the complete graph, added the independent AFP/UOL source, invalidated all 43 stale translations attached to changed records, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,177 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,212 translations.
+- Dangling classification/vector/attacker references, orphan evidence/victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `839bb420ea2442742966ab90e26727bfe13b4ed682a232ecc9a9afed46c96d65`; clean verification database: `incident_audit_batch046_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:30:34 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.

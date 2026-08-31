@@ -659,7 +659,7 @@ Resume from ledger row 50, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 51, the earliest `Pending` row. Do not replay Batch 1 through Batch 44 SQL against this reviewed archive.
 
-### Latest applied checkpoint: Batch 45
+### Prior applied checkpoint: Batch 45
 
 - Durable content commit: `74597acd6d0668be05e3ea493a5fbf944cd7c126` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–51. Batch 45 covers `tbguardians-digitel-web-2017-08-07` under its unique `cli-051` Luna/xhigh/Fast owner, session `01a05548-b2f8-76a3-b6bc-f7c5de468bd1`.
@@ -673,6 +673,21 @@ Resume from ledger row 51, the earliest `Pending` row. Do not replay Batch 1 thr
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from ledger row 52, the earliest `Pending` row. Do not replay Batch 1 through Batch 45 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 46
+
+- Durable content commit: `CONTENT_COMMIT_PENDING` on `t3code/review-incident-registries` (to be pushed to origin before this metadata-only update).
+- Completed ledger rows: 1–52. Batch 46 covers `tbguardians-directv-2017-08-07` under its unique `cli-052` Luna/xhigh/Fast owner, session `01a05548-b470-7f63-a53f-1f272183e8c9`.
+- Completion state: 52 reviewed and 308 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `839bb420ea2442742966ab90e26727bfe13b4ed682a232ecc9a9afed46c96d65`.
+- Current reviewed counts: 360 incidents, 1,177 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,212 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-046.sql`; all three stored pages and the complete graph were corrected, AFP/UOL was added as independent target corroboration, five relevant exact X posts were individually browser-rendered, all 43 stale translations attached to changed records were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain as a medium-confidence report that DIRECTV Venezuela was an affected campaign target. No target-specific evidence proves portal defacement or unavailability, DNS redirection, duration, recovery, internal access, data impact or satellite-TV disruption.
+- Clean restore: `incident_audit_batch046_verify`, with matching counts, zero dangling references, zero orphan evidence/victim links, zero duplicate evidence orders/chronology sequences, and exact canonical count/content-hash matches across all 18 public audit tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 04:30:34 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 53, the earliest `Pending` row. Do not replay Batch 1 through Batch 46 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
