@@ -1471,6 +1471,36 @@ No other incident or victim relation in the 360-record inventory names Despegar.
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:21:38 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 45 adjudication and source-level results
+
+Ledger row 51, `tbguardians-digitel-web-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-051` (session `01a05548-b2f8-76a3-b6bc-f7c5de468bd1`). Root independently rebuilt the graph, inspected both stored pages, rendered all four unique exact embedded X statuses, and checked the full inventory for Digitel and campaign duplicates.
+
+The result is a medium-confidence contemporaneous report that Digitel's public page was down. The exact rendered `@fmonroy` status names Digitel among several pages then down during `#Festihackers`; Runrun.es embeds it. IBTimes UK separately reports, via Deutsche Welle, that Digitel's website was targeted and directly interviews the actor about the broader campaign. Neither source proves target-specific defacement or DNS redirection. No evidence establishes duration, recovery, actor causality, mobile-network/service disruption, internal access or data impact.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-digitel-web-2017-08-07-source-1` — Runrun.es/EFE | Live and read in full. Embeds Fran Monroy's exact post naming Digitel among pages down and links the list to the campaign. Its two actor posts are general. | Redacción Runrun.es / EFE; 7 August 2017; medium contemporary bridge source. | Exact embedded status was separately rendered; no telemetry, victim confirmation or recovery observation. | Retain as the bridge to target-specific reported availability evidence; malformed unrelated claims removed. |
+| `tbguardians-digitel-web-2017-08-07-source-2` — IBTimes UK | Live and read in full. Says Deutsche Welle reported Digitel and DirecTV targeted, describes general campaign defacements, and directly interviews an actor representative; it does not directly observe Digitel. Its embedded actor post names `gobiernoenlinea.gob.ve`. | Jason Murdock / IBTimes UK; 8 August 2017, 13:09 BST; medium secondary/partly direct campaign reporting. | Target statement is derivative of DW; direct actor interview concerns the broader campaign, and no target artifact is supplied. | Retain for a second target report and broad attribution; reject target-specific defacement inference. |
+| `audit-src-digitel-x-894596214196404225` — exact Fran Monroy X status | Visibly available through the official rendered X/Twitter embed. Says `#Festihackers hasta ahora caídas ... Digitel ...`. | Fran Monroy Moret `@fmonroy`; 7 August 2017, 16:28:52 UTC; primary contemporaneous public observation, medium confidence. | Consistent with both media reports; it is not telemetry or a victim statement. | Added as strongest target-specific evidence for reported public-portal unavailability only. |
+
+| Exact X status | Rendered result | Digitel support | Verdict |
+|---|---|---|---|
+| `894596214196404225` | Visible; Fran Monroy Moret `@fmonroy`; 16:28:52 UTC; lists multiple pages then down. | Explicitly names Digitel. | Added as medium-confidence target-specific availability evidence. |
+| `894602070535307264` | Visible; `@TBGuardians`; 16:52:09 UTC; general repeat-fall statement. | Does not name Digitel. | Campaign context only. |
+| `894569499667685376` | Visible; `@TBGuardians`; 14:42 UTC; general appeal to support the movement. | Does not name Digitel. | Political context only. |
+| `894576248780935168` | Visible; `@TBGuardians`; 15:09 UTC; says `gobiernoenlinea.gob.ve #DOWN` with image. | Different victim. | Explicitly rejected for Digitel. |
+
+Five later Digitel incidents concern different dates, actors and alleged surfaces: Medusa, an Anonymous DDoS claim, a seven-million-record claim, SoftVoid and GordonFreeman. They are not duplicates. Other 7 August entries are separate victim-scoped campaign records. No incident or evidence deletion is proposed.
+
+### Batch 45 transaction and restore checks
+
+- One transaction corrected both stored evidence rows and the complete graph, added the exact rendered Fran Monroy source, invalidated all 45 stale translations attached to changed records, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,176 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,255 translations.
+- Dangling classification/vector/attacker references, orphan evidence/victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `d6e697e4c194a962ff788ffb90ff992cc22b04a21ab00f208301cf7c38889f04`; clean verification database: `incident_audit_batch045_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:26:38 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
