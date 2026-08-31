@@ -734,7 +734,7 @@ Resume from ledger row 55, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 56, the earliest `Pending` row. Do not replay Batch 1 through Batch 49 SQL against this reviewed archive.
 
-### Latest applied checkpoint: Batch 50
+### Prior applied checkpoint: Batch 50
 
 - Durable content commit: `631a6f8edc902cb36235a53dc3ea64e8ed821627` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–56. Batch 50 covers `tbguardians-gobierno-en-linea-2017-08-07` under its unique `cli-056` Luna/xhigh/Fast owner, session `01a05548-b5e0-7cb2-acd3-efb58e4e0337`.
@@ -748,6 +748,21 @@ Resume from ledger row 56, the earliest `Pending` row. Do not replay Batch 1 thr
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from ledger row 57, the earliest `Pending` row. Do not replay Batch 1 through Batch 50 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 51
+
+- Durable content commit: `CONTENT_COMMIT_PENDING` on `t3code/review-incident-registries` (to be pushed to origin before this metadata-only update).
+- Completed ledger rows: 1–57. Batch 51 covers `tbguardians-inces-2017-08-07` under its unique `cli-057` Luna/xhigh/Fast owner, session `01a05548-b6b8-71a1-ad48-bcf527535ce6`.
+- Completion state: 57 reviewed and 303 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `78325fc8a9b4c9358c366abae3beaa371e1f48a0ce6fd6b0a74cc67b1dd5c067`.
+- Current reviewed counts: 360 incidents, 1,179 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 9,970 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-051.sql`; both stored pages and the complete graph were corrected, four exact X posts were individually browser-rendered, all 38 stale translations attached to changed records were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain as a medium-confidence report that INCES/INCE was a campaign target. The exact domain and a second named report are recoverable, but no target-specific evidence proves defacement, unavailability, DNS redirection, duration, recovery, internal access, data impact or educational-service disruption.
+- Clean restore: `incident_audit_batch051_verify`, with matching counts, zero dangling references, zero orphan evidence/victim links, zero duplicate evidence orders/chronology sequences, and exact canonical count/content-hash matches across all 18 public audit tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 04:52:17 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 58, the earliest `Pending` row. Do not replay Batch 1 through Batch 51 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 

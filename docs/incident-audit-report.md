@@ -1656,6 +1656,35 @@ No exact duplicate exists. A press report of Gobierno en línea being unavailabl
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:49:14 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 51 adjudication and source-level results
+
+Ledger row 57, `tbguardians-inces-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-057` (session `01a05548-b6b8-71a1-ad48-bcf527535ce6`). Root independently rebuilt the graph, inspected both stored pages, corrected the worker's IT Projects limitation through rendered Chromium, rendered all four exact Maduradas X statuses, and checked the inventory for INCES and campaign duplicates.
+
+The result is a medium-confidence report that INCES/INCE was a campaign target. IT Projects expressly lists `INCES.GOB.VE`, and Maduradas names INCE. Neither supplies a target-specific artifact or maps a technical condition to INCES. All four exact Maduradas posts concern the CNE or Assembly. No source proves defacement, DNS redirection, unavailability, duration, recovery, initial vector, internal access, data impact or educational-service disruption.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-inces-2017-08-07-source-1` — IT Projects | Recovered and read in full through rendered Chromium. Partial list expressly contains `http://INCES.GOB.VE`; broad defacement narrative has no INCES artifact. | IT Projects C.A.; 7 August 2017; medium secondary technical-news article. | Exact domain supports the target name, not its condition. | Retain as exact-domain target-list evidence only. |
+| `tbguardians-inces-2017-08-07-source-2` — Maduradas | Live and read in full. Names INCE among sites reported hacked, but the article and its four posts focus on CNE/Assembly and provide no INCES domain or artifact. | Redacción Maduradas; 7 August 2017, 12:01; medium secondary report. | Second named-target report; all four exact embedded posts separately rendered and concern different victims. | Retain for named campaign inclusion; contaminated claims removed. |
+
+| Exact X status | Rendered result | INCES support | Verdict |
+|---|---|---|---|
+| `894575758412316672` | Visible; Jesús Medina Ezaine; reports CNE. | Different victim. | Explicitly rejected. |
+| `894578251867271168` | Visible; Ana Virginia Escobar; reports CNE. | Different victim. | Explicitly rejected. |
+| `894577650223767552` | Visible; VPItv; reports CNE and campaign attribution. | Different victim. | Campaign context only. |
+| `894585636493066240` | Visible; official `@AsambleaVE`; reports its own site. | Different victim. | Explicitly rejected. |
+
+No exact duplicate exists. The 2025 privilege and 2026 J1NX5 INCES claims involve different dates, actors and alleged effects; other 7 August records are separate victim-scoped campaign entries. No incident or evidence deletion is proposed.
+
+### Batch 51 transaction and restore checks
+
+- One transaction corrected both stored evidence rows and the complete graph, invalidated all 38 stale translations attached to changed records, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,179 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 9,970 translations.
+- Dangling classification/vector/attacker references, orphan evidence/victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `78325fc8a9b4c9358c366abae3beaa371e1f48a0ce6fd6b0a74cc67b1dd5c067`; clean verification database: `incident_audit_batch051_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:52:17 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
