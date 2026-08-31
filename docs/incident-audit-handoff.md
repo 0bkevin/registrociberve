@@ -246,7 +246,7 @@ Resume from ledger row 22, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 16
 
-- Durable batch commit: pending content commit on `t3code/review-incident-registries`; replace this marker in the immediate metadata commit after pushing.
+- Durable batch commit: `7d46ecb2263243d108c32b9fc0e98e5731ca91dd` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–22. Batch 16 covers `kapustkiy-gdc-data-breach-2017-01-14` and a documented root supplemental correction to already-owned row 21 after its shared Pastebin was recovered through the GDC source trail.
 - Completion state: 22 reviewed and 338 pending. Worker proposals for rows 23 and later remain pending until root-adjudicated, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `fb3063730cd5d5e56dcff186396161f814397c6ea9367395df95a9897774e27e`.
