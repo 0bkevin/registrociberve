@@ -62,6 +62,7 @@ After every applied transaction, the dangling-source query from `docs/incident-a
 | 22 | `el-pitazo-ddos-2017-03-09` | 1 | Retain-with-corrections; 2 stored rows corrected, exact X/Caracas Chronicles/Freedom House/IAPA/Univision rows added, chronology split, 21 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`91e1b94db818e698956f86038520a2330f36c1ce370f59275f04fe728ecf2ab1`); clean-restored | `aed3f2ee0e2562994dc01ad2cb3aeaf248c0bffb` |
 | 23 | `provea-ddos-attempt-2017-03-09` | 1 | Retain-with-corrections; DDoS overclaim removed, 2 stored rows corrected, IPYS/Runrun/Espacio Público/2 exact-X rows added, 22 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`b7fd1bd1859cfdc96b45233dda89cb9f1af1bf6596f875d4d99464720ba8f6d6`); clean-restored | `22c529df063efed384c8241fcea2c03aaa158d28` |
 | 24 | `correo-caroni-webattack-2017-03-10` | 1 | Retain-with-corrections; 2 stored rows corrected, 2 exact victim-X/IPYS/Espacio Público/El Impulso rows added, chronology expanded, 20 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`e0ca83e441c638e15d379ca2dadb58c0516c65b0edc43057a4d90829bb72fa0b`); clean-restored | `c7b998125ff6f1528a4852b3ac8f5dd713d60392` |
+| 25 | `syaXlJl-MeXqCHWSKKOoI` | 1 | Retain-with-corrections; 3 stored rows corrected, exact official CEV X row added, unrelated chronology removed, 20 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`bbac197f3013978383ebb34b5ac59f1b9bbce89564bdd81988ae1fa967b394ff`); clean-restored | Batch 25 checkpoint |
 
 ## Batch 1 adjudication and source-level results
 
@@ -849,6 +850,32 @@ The corrected graph uses 10 March as the high-confidence public/official/primary
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between `incident_audit_reviewed` and the clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 25 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_031_cev`, assigned only `syaXlJl-MeXqCHWSKKOoI`. Root recovered and inspected the complete owner proposal, relational graph, changed-record translations, all three stored sources and the proposed exact X source before applying [`batch-025.sql`](incident-audit-sql/batch-025.sql). Root rendered the Univision body and target passage and the specific X embed; the embed exposed account, text, status ID and timestamp. The owner rendered the target-specific IPYS passage, while root's recheck encountered Cloudflare. The exact El Pitazo URL returned the publisher's 404/attention page and no usable archive was found. Those limitations are preserved instead of inferring support from reachability or historical metadata.
+
+### `syaXlJl-MeXqCHWSKKOoI`
+
+Verdict: **retain with corrections**. The CEV's official account stated on 10 March 2017 that its website had been hacked and that it was working on recovery. IPYS contemporaneously recorded that statement and reported the portal down. This establishes a victim-reported incident and availability impact, but no public source establishes the vector, operator, successful internal access, desfiguration, exact duration or data impact. DDoS descriptions concerning other victims in the wider March campaign were not transferred to the CEV record.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `B1XJqHTxdKTQjypVUX8UW` — [Univision](https://www.univision.com/noticias/america-latina/medios-y-organizaciones-criticas-a-maduro-sufren-ataques-ciberneticos-en-venezuela) | Live article, metadata and CEV passage rendered by owner and root | Includes the CEV website among reported targets and says no actor had claimed the campaign. It supplies no CEV-specific method, duration, technical scope or attribution. | Univision; 10 March 2017 | Medium contemporaneous independent report | Consistent with the official post and IPYS; general political suspicions are not attribution | Retain as corroborating campaign context; correct its stored date and restrict supported claims. |
+| `aRa2ULK3LKhAAkQ_5yYTT` — [El Pitazo historical URL](https://elpitazo.net/sucesos/coferencia-episcopal-denuncia-ataque-cibernetico-su-pagina-web/) | Exact URL rendered a 404/attention page; no usable archive found | The article body, author and detailed claims cannot now be inspected. Historical row metadata is consistent with other evidence but is not treated as inspected content. | El Pitazo; historical row dated 10 March 2017 | Low because content is unavailable | Official CEV post and IPYS independently support the core event, not this unavailable page | Preserve for provenance/context with an empty supported-claims list; do not use it to strengthen any claim. |
+| `cJSYdiqTflfiRnOibm96c` — [IPYS Venezuela](https://ipysvenezuela.org/alerta/medios-comunicacion-social-ong-sufren-ataques-masivos-plataformas-web/) | Owner rendered the live target-specific passage; root received Cloudflare interposition and recorded that limitation | Says the CEV account reported its website hacked, the page was down and technical staff were coordinating recovery; places it among six reported attacks in under 72 hours. It provides no CEV telemetry or forensic method. | IPYS Venezuela; 10 March 2017 | High-quality contemporaneous monitoring; derivative of victim statement for technical detail | Corroborates the exact official post; DDoS descriptions for other targets are not CEV evidence | Retain as the strongest independent corroboration with target-specific method limits. |
+| `audit-src-cev-x-840260732440719360` — [@CEVmedios status 840260732440719360](https://x.com/CEVmedios/status/840260732440719360) | Owner opened the exact post in T3; root rendered the specific embed after direct-X access was constrained | Visible official account text says the CEV website had been hacked and staff were working on recovery. The embed exposed status ID and timestamp `2017-03-10T17:59:04Z` (1:59 p.m. VET). It does not identify method, actor, intrusion scope, duration or data effect. | Conferencia Episcopal Venezolana CEV, `@CEVmedios`; 10 March 2017 | Primary contemporaneous victim statement | Quoted and corroborated by IPYS and contemporary media | Add as strongest existence/public-date/recovery source; browser verification is source-specific, not an HTTP-status inference. |
+
+The corrected graph uses 10 March as the high-confidence public, official and primary date; classifies the event as an availability/public-site outage while leaving the vector unknown; and records confidentiality, integrity and data impact as unknown. Severity is low for one non-critical public site, with recovery time unknown. One political campaign chronology row unrelated to the CEV event was removed; the official claim and recovery events remain. No actor is identified. The full 360-record inventory contains no other CEV incident, and other March 2017 victim records remain distinct. No incident, source or victim was deleted and no deletion is proposed.
+
+### Batch 25 transaction and restore checks
+
+- One transaction corrected all three stored evidence rows and the complete incident/date/victim/classification/vector/impact/severity/attacker/chronology/verification graph, added the separately inspected exact official X row, removed one unrelated chronology row, invalidated 20 stale translations, and deleted no incident, source or victim.
+- Post-transaction counts: 360 incidents, 1,150 evidence rows, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,347 translations.
+- Dangling classification/vector/attacker references and incident-victim/chronology/verification orphans: zero after the transaction and clean restore.
+- Reviewed custom archive SHA-256: `bbac197f3013978383ebb34b5ac59f1b9bbce89564bdd81988ae1fa967b394ff`; clean verification database: `incident_audit_batch025_verify`, PostgreSQL 18.6.
+- The archive is custom format 1.16-0 with gzip compression, created 2026-08-31 01:59:22 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match exactly across all 16 public tables between `incident_audit_reviewed` and the clean restore.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -861,19 +888,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–30 are complete at the Batch 24 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–31 are complete at the Batch 25 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `e0ca83e441c638e15d379ca2dadb58c0516c65b0edc43057a4d90829bb72fa0b`
+- Reviewed archive SHA-256: `bbac197f3013978383ebb34b5ac59f1b9bbce89564bdd81988ae1fa967b394ff`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch024_verify`
-- Clean-restore counts: 360 incidents, 1,149 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,367 translations
+- Clean verification database: `incident_audit_batch025_verify`
+- Clean-restore counts: 360 incidents, 1,150 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,347 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch024_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch025_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 

@@ -364,6 +364,19 @@ Resume from ledger row 30, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 31, the earliest `Pending` row. Do not replay Batch 1 through Batch 24 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 25
+
+- Durable batch commit: Batch 25 content checkpoint on `t3code/review-incident-registries` (pushed to origin; exact hash is recorded by the following metadata commit).
+- Completed ledger rows: 1–31. Batch 25 covers `syaXlJl-MeXqCHWSKKOoI` under its unique `inc_031_cev` Luna/xhigh/Fast owner.
+- Completion state: 31 reviewed and 329 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `bbac197f3013978383ebb34b5ac59f1b9bbce89564bdd81988ae1fa967b394ff`.
+- Current reviewed counts: 360 incidents, 1,150 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,347 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-025.sql`; all three stored rows and the canonical graph were corrected, the exact browser-inspected official CEV X status was added, one unrelated campaign chronology row was removed, 20 stale translations were invalidated, and no incident/source/victim was deleted.
+- Clean restore: `incident_audit_batch025_verify`, with matching counts, zero dangling references, zero incident-victim/chronology/verification orphans, and exact canonical count/content-hash matches across all 16 public tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 32, the earliest `Pending` row. Do not replay Batch 1 through Batch 25 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread
