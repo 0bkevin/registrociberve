@@ -353,7 +353,7 @@ Resume from ledger row 30, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 24
 
-- Durable batch commit: this Batch 24 checkpoint on `t3code/review-incident-registries` (push required immediately after commit).
+- Durable batch commit: `c7b998125ff6f1528a4852b3ac8f5dd713d60392` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–30. Batch 24 covers `correo-caroni-webattack-2017-03-10` under its unique `inc_030_correo_caroni` Luna/xhigh/Fast owner.
 - Completion state: 30 reviewed and 330 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `e0ca83e441c638e15d379ca2dadb58c0516c65b0edc43057a4d90829bb72fa0b`.
