@@ -1060,3 +1060,8 @@ Do not replay Batch 1 through Batch 72 against this archive.
 - Earliest pending row remains 72. Source-helper proposals have now returned for rows 72, 84, 152, 154–156, 163, 187 and 193; row 84 remains browser-gated because its two exact X cards and source-image pixels were not rendered and cannot count complete yet. Collaboration source helpers are active for rows 157–159. The authenticated standalone pool remains below the observed safe cap of 14 and is replenished only slot-for-slot.
 
 Do not replay Batch 1 through Batch 73 against this archive.
+
+### Active source-helper queue after Batch 73
+
+- The completed authenticated standalone wave returned nonempty one-incident source reports for rows 72, 76–78, 82, 84–85, 87–89 and 91. Row 84 remains explicitly browser-gated and is not accepted as complete. A new exact Luna/xhigh/Fast wave was launched for rows 80, 81, 83, 86 and 92–100; its row-90 helper was stopped without a result immediately after Root discovered the already-running unique row-90 replacement owner, keeping the safe exact-Luna/xhigh/Fast standalone total at 14 rather than 15.
+- Collaboration source-helper findings are complete for rows 152, 154–157, 163, 187 and 193. Current collaboration helpers cover rows 158–160, one incident each. These assignments are research proposals only and do not change the 80-reviewed/280-pending completion state.
