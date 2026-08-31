@@ -1153,6 +1153,41 @@ The duplicate review found three records sharing the Armada victim: this 2017 po
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:25:13 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 35 adjudication and source-level results
+
+Ledger row 41, `tbguardians-asamblea-nacional-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-041` (session `01a05548-ae3a-7593-ae0f-6a4a12e52560`). Root reconstructed the current graph, opened all six attached sources independently, rendered the six exact X statuses referenced by those pages, checked all same-victim and shared-source records, and accepted the incident with substantial corrections.
+
+The owner's runtime could not render X. Root verification materially strengthened two narrow findings: the exact official @AsambleaVE post remains visible and says its web page was hacked, while Fran Monroy's exact contemporary post lists Asamblea among sites that were down. The four actor posts are visible but do not name Asamblea. The corrected graph therefore preserves target-specific public-content integrity and temporary portal availability, while removing DNS/redirection, prolonged outage, internal-system and data claims.
+
+| Attached evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-asamblea-nacional-2017-08-07-source-1` — El Pitazo | Live and rendered. Lists Asamblea among at least 25 victims and reproduces the official victim post; its two actor embeds are campaign-wide. | Redacción El Pitazo / EFE; 7 August 2017; high-support contemporaneous report with declared EFE dependence. | No usable page archive located; exact embedded posts separately inspected. | Retain for campaign inclusion and official-disclosure bridge, not technical method or duration. |
+| `tbguardians-asamblea-nacional-2017-08-07-source-2` — IT Projects | Root rendered the page. Describes the campaign as defacement and lists `www.asambleanacional.gob.ve`; no target capture or individual recovery state. | IT Projects C.A.; 7 August 2017; medium secondary technical/editorial source. | No usable archive located; domain inclusion corroborated by media and victim statement. | Retain for domain linkage and general modality with explicit limitations. |
+| `tbguardians-asamblea-nacional-2017-08-07-source-3` — EFE/El Economista | Live content inspected. Says the political message appeared at CNE, TSJ and Asamblea sites and that Asamblea reported its own vulnerability. | EFE / El Economista; 7 August 2017, 13:56 HS, zone unspecified; high-quality wire report. | El Pitazo and later reports partly reproduce the same wire; exact victim post separately confirms the declaration. | Retain as strongest journalistic support for target-specific content alteration. |
+| `tbguardians-asamblea-nacional-2017-08-07-source-4` — Runrun.es | Live and rendered. Says the message appeared at Asamblea and embeds Fran Monroy's list of down pages plus two actor campaign posts. | Redacción Runrun.es / EFE; 7 August 2017; medium quality and partly derivative. | Exact three embedded statuses separately rendered; no page archive located. | Retain for the target-specific availability report and campaign context, not duration or cause. |
+| `tbguardians-asamblea-nacional-2017-08-07-source-5` — IBTimes UK | Live and rendered. Includes the legislature among roughly 40 targets, describes campaign-wide traditional defacements and interviews an alleged actor representative. | Jason Murdock / IBTimes UK; 8 August 2017, 13:09 BST; high-quality campaign/attribution context. | Its exact actor embed names `gobiernoenlinea.gob.ve`, not Asamblea; no target artifact. | Retain for public attribution and campaign modality, not as sole target proof. |
+| `tbguardians-asamblea-nacional-2017-08-07-source-6` — Versión Final | Live and rendered. Specifically reports the Assembly page hacked and reproduces the exact victim statement. | Redacción Versión Final; 7 August 2017, 13:15, zone unspecified; secondary local media. | Exact official post separately rendered; the article supplies no portal capture. | Retain as target-specific corroboration; corrected from `primary` to `corroborating`. |
+
+| Exact X status | Browser result and identity/date | Actual claim supported | Verdict |
+|---|---|---|---|
+| `894585636493066240` | Visible; Asamblea Nacional `@AsambleaVE`; 2017-08-07 15:46:50 UTC. | Official victim account says the Assembly web page was hacked. | Added as high-confidence primary evidence; no method, screenshot, duration or actor. |
+| `894596214196404225` | Visible; Fran Monroy Moret `@fmonroy`; 2017-08-07 16:28:52 UTC. | Lists Asamblea among multiple pages then down during `#Festihackers`. | Added as medium-confidence target-specific availability corroboration; no telemetry, duration or causal proof. |
+| `894569499667685376` | Visible; The Binary Guardians `@TBGuardians`; 2017-08-07 14:42:43 UTC. | Political appeal supporting the prior day's movement. | Campaign context only; rejected as direct Assembly evidence. |
+| `894576248780935168` | Visible; The Binary Guardians `@TBGuardians`; 2017-08-07 15:09:32 UTC. | Says `gobiernoenlinea.gob.ve #DOWN!`. | Evidence for a different target; rejected for Assembly. |
+| `894602070535307264` | Visible; The Binary Guardians `@TBGuardians`; 2017-08-07 16:52:09 UTC. | Says previously hacked sites had fallen again. | Broad actor claim only; does not name Assembly. |
+| `894605236001787905` | Visible; The Binary Guardians `@TBGuardians`; 2017-08-07 17:04:43 UTC. | Promotes `#ResistenciaEnLaRed`. | Political/campaign context only; no target or technical support. |
+
+The global duplicate check found four records sharing the Assembly victim: this 2017 portal event, a distinct 2018 social-account takeover, and two distinct 2024 website/DDoS reports. Shared 7 August campaign URLs do not make the target-specific rows duplicates.
+
+### Batch 35 transaction and restore checks
+
+- One transaction corrected all six stored evidence rows and the full graph, added the two independently inspected target-specific X rows, invalidated 81 stale translations, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,167 evidence rows, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,815 translations.
+- Dangling classification/vector/attacker references, orphan evidence rows, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `355fa64106957150f7c21f85dfa43bd551f3bca97b0e11cb284e85b4db2eb1e2`; clean verification database: `incident_audit_batch035_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:31:32 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -1165,19 +1200,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–40 are complete at the Batch 34 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–41 are complete at the Batch 35 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `54e0000d6b6eaa97e8351bcb74b3a3c599a44de042991555ec818e7b461bbfcb`
+- Reviewed archive SHA-256: `355fa64106957150f7c21f85dfa43bd551f3bca97b0e11cb284e85b4db2eb1e2`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch034_verify`
-- Clean-restore counts: 360 incidents, 1,165 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,896 translations
+- Clean verification database: `incident_audit_batch035_verify`
+- Clean-restore counts: 360 incidents, 1,167 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,815 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch034_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch035_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
