@@ -524,6 +524,21 @@ Resume from ledger row 41, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 42, the earliest `Pending` row. Do not replay Batch 1 through Batch 35 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 36
+
+- Durable content commit: pending on `t3code/review-incident-registries`; push immediately, then replace this line with its exact hash in a metadata checkpoint.
+- Completed ledger rows: 1–42. Batch 36 covers `tbguardians-bancaribe-2017-08-07` under its unique `cli-042` Luna/xhigh/Fast owner, session `01a05548-ae62-7bf3-95ef-8bdd3e73c61b`.
+- Completion state: 42 reviewed and 318 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `a26d2f1222301706ec370b2d387737e253b369d03749171b44656f752ba5e923`.
+- Current reviewed counts: 360 incidents, 1,167 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,787 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-036.sql`; the sole stored source and complete graph were corrected, three exact embedded X posts were browser-inspected and rejected as Bancaribe-specific proof, 28 stale translations were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain only as a low-confidence El Pitazo target-list report with undetermined classification and unknown vector/impact/severity. Bancaribe is a conditional deletion candidate only if policy later requires a second target-specific corroborator.
+- Clean restore: `incident_audit_batch036_verify`, with matching counts, zero dangling references, zero orphan evidence rows/duplicate evidence orders/duplicate chronology sequences, and exact canonical count/content-hash matches across all 16 public tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 03:35:51 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 43, the earliest `Pending` row. Do not replay Batch 1 through Batch 36 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread

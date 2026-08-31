@@ -1188,6 +1188,33 @@ The global duplicate check found four records sharing the Assembly victim: this 
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:31:32 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 36 adjudication and source-level results
+
+Ledger row 42, `tbguardians-bancaribe-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-042` (session `01a05548-ae62-7bf3-95ef-8bdd3e73c61b`). Root independently inspected the complete current graph, the sole attached El Pitazo source, the three exact X embeds, all shared-source uses and the entire Bancaribe victim inventory.
+
+The record is retained only as a low-confidence media target-list report. El Pitazo names Bancaribe, but does not identify a domain or say whether the bank was among pages altered, pages that failed to load, or pages already recovered. No second target-specific source, bank statement, archive, technical artifact or actor post names Bancaribe. The database no longer asserts defacement, DNS/redirection, outage, internal-bank access, data or financial impact.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-bancaribe-2017-08-07-source-1` — El Pitazo | Live and fully rendered by owner/root. El Pitazo includes Bancaribe in its list of at least 25 campaign victims, while explicitly mixing hacked, non-loading and restored pages without assigning a state to Bancaribe. | Redacción El Pitazo / EFE; 7 August 2017; medium-quality contemporary support because it is the only target-naming source and partly EFE-derived. | No Bancaribe-specific archive, screenshot, official statement or second target-naming report located. | Retain solely for the fact of El Pitazo's inclusion; reject all target-specific technical/impact inferences. |
+
+| Exact X status | Browser result and identity/date | Support for Bancaribe | Verdict |
+|---|---|---|---|
+| `894602070535307264` | Visible; The Binary Guardians `@TBGuardians`; 2017-08-07 16:52:09 UTC. | Broad claim that previously hacked sites fell again; Bancaribe not named. | Campaign context only; rejected as target evidence. |
+| `894605236001787905` | Visible; The Binary Guardians `@TBGuardians`; 2017-08-07 17:04:43 UTC. | Promotes `#ResistenciaEnLaRed`; no victim or technical effect. | Political context only; rejected as target evidence. |
+| `894585636493066240` | Visible; Asamblea Nacional `@AsambleaVE`; 2017-08-07 15:46:50 UTC. | Official statement for a different victim. | Explicitly rejected for Bancaribe. |
+
+No other Bancaribe incident exists among the 360 records. Reuse of El Pitazo by 25 separately named campaign targets is shared evidence provenance, not an incident duplicate. Bancaribe remains a conditional deletion candidate only if the project adopts a policy requiring a second target-specific corroborator; no deletion was performed.
+
+### Batch 36 transaction and restore checks
+
+- One transaction corrected the sole stored source and the complete graph, invalidated 28 row-specific translations, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,167 evidence rows, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,787 translations.
+- Dangling classification/vector/attacker references, orphan evidence rows, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `a26d2f1222301706ec370b2d387737e253b369d03749171b44656f752ba5e923`; clean verification database: `incident_audit_batch036_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:35:51 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -1200,19 +1227,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–41 are complete at the Batch 35 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–42 are complete at the Batch 36 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `355fa64106957150f7c21f85dfa43bd551f3bca97b0e11cb284e85b4db2eb1e2`
+- Reviewed archive SHA-256: `a26d2f1222301706ec370b2d387737e253b369d03749171b44656f752ba5e923`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch035_verify`
-- Clean-restore counts: 360 incidents, 1,167 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,815 translations
+- Clean verification database: `incident_audit_batch036_verify`
+- Clean-restore counts: 360 incidents, 1,167 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,787 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch035_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch036_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
