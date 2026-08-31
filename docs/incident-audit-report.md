@@ -763,6 +763,31 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between the working database and clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 68 adjudication and source-level results
+
+Batch 68 accepts exactly one independent `gpt-5.6-luna`/xhigh/Fast owner for ledger row 75 (`inc_075_elpitazo_ddos_r4`) and one for row 176 (`inc_176_movistar_r4`). Earlier incomplete proposals remain rejected. Root reconstructed both live graphs, inspected the source bodies/artifacts, visibly rendered the exact X cards and reconciled the proposals before applying one transaction.
+
+Row 75, `pIBNukPRjrEvDna3HhDuH`, is retained as a victim-reported DDoS event on 29–30 June 2018. The published sources support two reported episodes and more than 1,800 IP addresses, but do not disclose logs, telemetry, actor attribution or a measured total outage. Three stored rows had been temporally conflated with March or November 2018; they are preserved as explicitly separated context rather than deleted.
+
+| Row 75 evidence | Separate accessibility/content result | Publisher/date/quality | Verdict |
+|---|---|---|---|
+| `HrR4eWXDIW2BbKmibx27Q` | Full Espacio Público body inspected; reproduces the 20:50–06:40 window, more than 1,800 IPs and three domains, without telemetry. | Espacio Público, 2 July 2018; medium dependent civil-society report. | Retain as corroboration of El Pitazo, not primary forensics. |
+| `RJ6CJAw100F5EWTHqOe5-` | Full LJR body and exact card `839884598746234880` inspected. The visible `@ElPitazoTV` card is dated 9 March 2017 and describes the distinct March attack. | Knight Center/Cat Cardenas, 5 April 2017; high-quality contemporary secondary reporting. | Retain as March-only context; it does not support June. |
+| `kZ5fSm2PpCvEVjzn7xfjW` | Exact Voces del Sur URL is currently unavailable; stored claims and independent event chronology concern November 2018. | Voces del Sur; inaccessible secondary page, low current confidence. | Retain as explicitly separated November provenance only. |
+| `wuEEHrAYmenMwOuJdMl5L` | Exact IPYS body is currently unavailable; its title/references and the exact contemporary card identify the distinct 9 March 2017 alert. | IPYS Venezuela; institutional page, low current confidence because body is unavailable. | Retain as March-only context; remove June support. |
+| `audit-elpitazo-ddos-20180629-primary` | Independent owner inspected the complete first-party article; Root opened the canonical URL, which currently presents a Cloudflare block. The article reports two episodes, time windows and more than 1,800 IPs. | El Pitazo, 1 July 2018; high for the victim report, not independent telemetry. | Added as strongest primary statement with forensic limits. |
+| `audit-elpitazo-ddos-20180629-redesayuda` | Complete 56-page PDF and rendered page 30 inspected. It separates June and November and reproduces the 800/1,000-IP breakdown. | RedesAyuda Annual Report 2018; PDF metadata 4 August 2019; medium retrospective/dependent report. | Added as qualified corroboration and chronology control. |
+
+Row 176, `rmgcCKxmUpw_legsLYCb9`, is retained only as an unavailable claim and placed in the deletion-candidate queue pending explicit user approval. The exact official X card visibly says `Not found`; the exact account profile visibly says `Account suspended`; Wayback, Common Crawl and Arquivo.pt yielded no capture. No body, timestamp, media, victim statement, telemetry or independent corroboration was recovered. Its sole evidence row `9GcxZ730zAybfdXStwMUX` is now provenance-only with an empty substantive-claims list, `undetermined / unconfirmed_actor_claim`, unknown vector and unknown impact/severity. The victim logo was inspected and is branding, not incident evidence. The 2017, 2025 and 2026 Movistar records are distinct; no duplicate exists. No incident or source was deleted.
+
+### Batch 68 transaction and restore checks
+
+- The atomic transaction corrected both complete graphs, added two row-75 sources, preserved all six prior stored sources across the two incidents, invalidated 25 row-75 and 27 row-176 stale translations, and deleted nothing.
+- Counts: 360 incidents, 1,192 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows and 9,054 translations.
+- Live and clean restore `incident_audit_batch068_verify` each returned zero for all seven integrity checks; all 18 canonical table hash/count lines matched exactly.
+- Reviewed archive SHA-256 `72cba3035fccc0716a56ddf3e63dd514e97cb5b575b1c23d9b32dd59d0f02071`; PostgreSQL custom 1.16-0 gzip archive created 2026-08-31 16:14:33 UTC by PostgreSQL 18.6.
+- Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 67 adjudication and source-level results
 
 Ledger row 73, `8lUbKOkxV6ntHJ0XTyJEy`, received one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_073_vendata_r4`; no session UUID was exposed. The earlier exact-post-incomplete proposal is rejected. Root opened every stored page and visibly rendered all five exact posts referenced by Espacio Público.

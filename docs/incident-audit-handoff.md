@@ -998,3 +998,15 @@ Do not replay Batch 1 through Batch 66 against this archive.
 - Earliest pending row is 72. All 14 preceding standalone replacements for rows 72, 76, 78, 80–82 and 84–91 returned nonempty proposals and await Root gating. The next 14 standalone exact-Luna owners are active for rows 93, 96, 98, 99, 102, 109, 151, 162, 164, 165, 337, 338, 359 and 360. Collaboration replacements are active for rows 176, 181 and 183; replacement proposals for rows 75, 77, 79, 152, 155 and 163 await Root adjudication.
 
 Do not replay Batch 1 through Batch 67 against this archive.
+
+### Latest applied checkpoint: Batch 68
+
+- Completed rows 1–71, 73–75 and 176: 75 reviewed and 285 pending. Batch 68 accepted one exact Luna/xhigh/Fast replacement owner each for row 75 (`inc_075_elpitazo_ddos_r4`) and row 176 (`inc_176_movistar_r4`); all earlier incomplete proposals remain rejected.
+- Row 75 is retained as the victim-reported 29–30 June 2018 El Pitazo DDoS event. All four stored sources, the added first-party El Pitazo article, the complete RedesAyuda PDF and the exact referenced X card were separately inspected. The X card and three stored rows concern distinct March/November events and are preserved only as separated context. Two evidence rows were added and 25 stale translations invalidated.
+- Row 176 is retained only as an unavailable claim and is a deletion candidate pending explicit user approval. The sole exact X card visibly renders `Not found`, the account is visibly suspended and no public archive/corroboration was recovered. The graph is now undetermined/unknown and provenance-only; 27 stale translations were invalidated. Nothing was deleted.
+- Reviewed archive SHA-256 `72cba3035fccc0716a56ddf3e63dd514e97cb5b575b1c23d9b32dd59d0f02071`; counts 360/1,192/611/260/371/360/9,054 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch068_verify`: all seven integrity checks zero and all 18 canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 16:14:33 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Earliest pending row remains 72. Nonempty replacement proposals have returned for rows 72, 76, 78, 82, 84, 85, 87–89 and 91 and await Root gating. The stable standalone pool is replenished to 14 exact Luna/xhigh/Fast owners for rows 81, 90, 93, 98, 99, 109, 151, 162, 164, 165, 211, 213, 218 and 337. Row 90 has one unique pre-existing replacement process; an accidentally launched duplicate was terminated immediately and produced no accepted result.
+- Collaboration replacements are active for rows 188, 196 and 200. Complete replacement proposals for rows 77, 79, 152, 155, 163, 181 and 183 await Root adjudication. The collaboration runtime still enforces three workers beside Root; standalone review remains capped at the observed safe 14 to avoid the prior 429 burst.
+
+Do not replay Batch 1 through Batch 68 against this archive.
