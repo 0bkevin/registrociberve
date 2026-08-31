@@ -314,7 +314,7 @@ Resume from ledger row 27, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 21
 
-- Durable batch commit: this checkpoint on `t3code/review-incident-registries`.
+- Durable batch commit: `225bb2c59d34c16cdff59482862badd85bdf5f7e` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–27. Batch 21 covers `accion-solidaria-webattack-2017-03-09` under its unique `inc_027_accion_solidaria` Luna/xhigh/Fast owner.
 - Completion state: 27 reviewed and 333 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `ec464cf0dd34583d5214d0663c70bd0716b863cda059e16150da5525935ac806`.
