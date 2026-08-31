@@ -50,6 +50,11 @@ After every applied transaction, the dangling-source query from `docs/incident-a
 | 10 | `go4OXc2UOWw2XMqkFSBAZ` | 1 | Retain-with-corrections; 2 individually inspected institutional rows added; one bad stored link preserved and corrected; 38 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`bd4eab5bc2f3ad4e99c0c693bd490ec60bdf8a4cab24d953d940ad2f3bee399f`); clean-restored | `27682a316dd19a4e51776a2bc1375989f2b888e8` |
 | 11 | `EPrs1TEjQlRHlshc5LlRw` | 1 | Retain-with-corrections; 4 research/report and 4 exact X rows added; 36 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`b51936469c120d4fdeb0a28bdf9f0a762871894edc3f27a581940f37eec45d29`); clean-restored | `5f8eef9ac21f02648747a1282dddd6cce782eeb3` |
 | 12 | `XIIVYe8-bv87Iia6cIQgo` | 1 | Retain-with-corrections; linked screenshot row added; unsupported chronology removed; 26 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`ec810c6e9bf2d5d2e35c02277aaf63de7baf6fb6cfa4b7cb719f9736e9c0f8b1`); clean-restored | `1727c45b52b46d047d6e8aa8fba3aef58dc851ce` |
+| 13 | `q7O1j6KMokMLjwB3XxfFi` | 1 | Retain-with-corrections; 3 inspected evidence rows added including an exact browser-verified X status; 26 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`be17632c242b5c557b8389b3c561671564a9d6c377bf6c88691fe744fd4dbdb8`); clean-restored | `2cf8985a5960e1f7aa94742f4c6175790b2709c5` |
+| 14 | `-fswzO0QKCpF_Z6Y2QZK0` | 1 | Retain-with-corrections; 2 sources added, unsupported PDVSA victim and 3 unrelated chronology rows removed; 52 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`3886215c7d133ef076e3150b1157ccb14cd9f1e21f06e92a2f8c08d57232e273`); clean-restored | `d1c89afa9ffc3acf538f401c7fe5f5816ffea081` |
+| 15 | `kapustkiy-funvisis-estudiosydesastres-2017-01-14` | 1 | Retain-with-corrections; stored evidence and canonical graph corrected; 23 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`64bab7cb123eb156a003845e9f9e75e87b2f8fdb046495057e501fc7337c3e37`); clean-restored | `23902c47712d71f720bc805bfab93696059f60cf` |
+| 16 | `kapustkiy-gdc-data-breach-2017-01-14`; supplemental row-21 artifact reconciliation | 1 new incident | Retain-with-corrections; 2 target-scoped archived-paste rows added, chronology corrected, 26 GDC translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`fb3063730cd5d5e56dcff186396161f814397c6ea9367395df95a9897774e27e`); clean-restored | `7d46ecb2263243d108c32b9fc0e98e5731ca91dd` |
+| 17 | `kapustkiy-sunaval-data-breach-2017-01-14` | 1 | Retain-with-corrections; exact archived Pastebin added, chronology row added, all 29 changed-record translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`24ec6766d005af2c2611fff8697fa9d498890ff19c86961e0d3f0bfa084d67c2`); clean-restored | Batch 17 checkpoint |
 
 ## Batch 1 adjudication and source-level results
 
@@ -598,6 +603,31 @@ There is no attached X/Twitter evidence and no exact status was used as proof. T
 - The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
 - The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 17 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_023_sunaval`, assigned only `kapustkiy-sunaval-data-breach-2017-01-14`. Root independently inspected the complete relational graph, all 29 translations attached to changed records, both stored sources, the exact Pastebin/Wayback artifact recovered through the adjacent GDC source trail, the three target sections in that artifact, and the all-inventory duplicate relationship before applying [`batch-017.sql`](incident-audit-sql/batch-017.sql). Sensitive values visible in the artifact were not copied into the database or report.
+
+### `kapustkiy-sunaval-data-breach-2017-01-14`
+
+Verdict: **retain with corrections**. The archived 11 January Pastebin separately labels `www.snv.gob.ve` and displays an extensive dataset the actor attributed to that target, including apparent organization/person names, usernames, contact fields and hash-like password values. An official SUNAVAL annual report independently identifies `www.snv.gob.ve` as the institution's domain. Softpedia on 14 January additionally records Kapustkiy's claim against both `snv.gob.ve` and `sunaval.gob.ve`, but does not assign the described dump or one-of-three LFI/two-of-three SQLi techniques to a specific domain. The public artifact is therefore target-specific for SNV, while the separate `sunaval.gob.ve` compromise remains an unarchived claim. Neither source provides server logs, an official response, or independent forensics authenticating access or provenance.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `audit-src-kapustkiy-sunaval-data-breach-2017-01-14-1` — [Softpedia, “Government of Venezuela Websites Hacked”](https://news.softpedia.com/news/government-of-venezuela-websites-hacked-511842.shtml) | Live page; exact title, byline, timestamp and complete body inspected | Says Kapustkiy named `snv.gob.ve`, `estudiosydesatres.gob.ve` and `sunaval.gob.ve`; describes one LFI and two SQLi attacks only in aggregate and an unspecified dump with apparent names, emails, phones and password hashes; says the sites remained operational and authorities had not responded. It does not assign data or technique to `sunaval.gob.ve`. | Bogdan Popa, Softpedia; 14 January 2017, 18:58 GMT | Medium primary-adjacent report based on the actor's direct statement; no technical validation | Corroborates the multi-domain claim but its domain set does not exactly match the three sections preserved in Pastebin | Retain as the contemporary source for the additional `sunaval.gob.ve` claim and scope it explicitly. |
+| `audit-src-kapustkiy-sunaval-data-breach-2017-01-14-2` — [SUNAVAL, Informe Anual 2015](https://www.sunaval.gob.ve/wp-content/eridu/documentos/ecofinmer/informes%20anuales/infoanual15.pdf) | Live 1,551,075-byte PDF; all 88 pages, metadata, cover and exact domain reference inspected | The cover identifies Superintendencia Nacional de Valores and page 2 displays `www.snv.gob.ve`; it contains no 2017 incident claim. The PDF has no exact publication date in its metadata/body. | Official SUNAVAL public record; annual report for 2015 | High-quality authoritative identity/domain context, not incident evidence | Independently normalizes SNV and SUNAVAL as the same institution | Retain only as entity/domain context; clear the unsupported exact publication date. |
+| `audit-src-sunaval-kapustkiy-paste-2017` — [Pastebin `ud0pewGL`](https://pastebin.com/ud0pewGL) ([Wayback capture](https://web.archive.org/web/20170115222028id_/http://pastebin.com:80/ud0pewGL)) | Current page returns exact Pastebin 404; complete contemporaneous capture opened and the SNV section inspected | Labels `Target: www.snv.gob.ve` and displays the claimed dataset described above; GDC and Estudios y Desastres are separately labeled. It is actor-controlled, edited and does not authenticate where the values came from. Individual sensitive values were not reproduced. | Pastebin page attributed to Kapustkiy; visible 11 January 2017, edited; captured 15 January | Medium direct evidence of the publication/claim, not independent evidence of the underlying intrusion | Exact ID is linked by contemporaneous Security Affairs; official SUNAVAL PDF corroborates domain ownership only | Add as strongest target-specific claim artifact; retain unconfirmed provenance and forensics. |
+
+No X/Twitter evidence row or exact historical status is attached or used as proof. The corrected record uses 11 January as the public claim date; a medium-confidence `information_content_security / leak_of_confidential_information` classification and claimed web/SQLi vector; unconfirmed exfiltration and source provenance; no outage; and medium claimed-actor attribution. SNV and SUNAVAL remain a single institutional victim and incident because they are two domains of the same regulator in the same public claim. GDC and Estudios y Desastres are separate target sections and records, not duplicates. No deletion is proposed.
+
+### Batch 17 transaction and restore checks
+
+- One transaction corrected both stored evidence rows and the complete incident/date/classification/vector/impact/severity/attacker/chronology/verification graph, added one target-scoped archived Pastebin evidence row and one chronology row, invalidated 29 stale translations, and deleted no incident, victim or evidence source.
+- Post-transaction counts: 360 incidents, 1,120 evidence rows, 607 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,552 translations.
+- Dangling classification/vector/attacker evidence references: zero inside the transaction and after clean restore.
+- The reviewed database was exported as PostgreSQL custom archive SHA-256 `24ec6766d005af2c2611fff8697fa9d498890ff19c86961e0d3f0bfa084d67c2` and clean-restored into `incident_audit_batch017_verify` using PostgreSQL 18.6.
+- The clean restore returned matching counts, zero dangling references, and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
+- The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -610,19 +640,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–3 are complete at the Batch 1 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–23 are complete at the Batch 17 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `fb3063730cd5d5e56dcff186396161f814397c6ea9367395df95a9897774e27e`
+- Reviewed archive SHA-256: `24ec6766d005af2c2611fff8697fa9d498890ff19c86961e0d3f0bfa084d67c2`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch016_verify`
-- Clean-restore counts: 360 incidents, 1,119 evidence sources, 606 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,581 translations
+- Clean verification database: `incident_audit_batch017_verify`
+- Clean-restore counts: 360 incidents, 1,120 evidence sources, 607 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,552 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch016_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch017_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
