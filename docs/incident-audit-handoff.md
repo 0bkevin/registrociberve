@@ -408,7 +408,7 @@ Resume from ledger row 34, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 28
 
-- Durable batch commit: pending content commit on `t3code/review-incident-registries` (push immediately, then replace this line with the exact hash in a metadata checkpoint).
+- Durable batch commit: `93fd6bd85d533182f5cc63a74593fb30f071912a` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–34. Batch 28 covers `mud-unidadvenezuela-defacement-2017-07-29` under its unique `inc_034_mud_defacement` Luna/xhigh/Fast owner.
 - Completion state: 34 reviewed and 326 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `b89c4c32c93dc951c76a834a981be4a551058ba53e64072d546df971c2e03f22`.
