@@ -825,6 +825,31 @@ Five other TSJ incidents concern 2021, 2024 or 2025 actors/surfaces and are not 
 - Reviewed archive SHA-256: `5f9773ba87accdedde5d1829023597048edbbf24d73633febf8390704e8dc49e`; PostgreSQL custom 1.16-0 gzip archive created 2026-08-31 06:54:07 UTC by PostgreSQL 18.6.
 - Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 65 adjudication and source-level results
+
+Ledger row 69, `OsFmNS2GkwW0_LCeDJBr9`, received exactly one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_069_movilnet_gsm_r4`; no session UUID was exposed. The previous proposal that did not inspect the Inquirer/AFP body is rejected. Root independently rebuilt the graph, inspected the accessible full pages, opened every exact URL, reconciled current access limits with the owner's complete-page/archive findings and compared all CANTV/Movilnet and 7 August campaign records.
+
+The incident is retained as an official reported large Movilnet GSM interruption plus separately reported fiber cuts. The reviewed evidence does not establish a cyber mechanism, a single causal event, or The Binary Guardians as the actor. Four of the six rows belong to the same AFP family; they are not four independent confirmations.
+
+| Evidence URL | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `9HNwgN4jxCxUcy1R3sn-q` — `https://phys.org/news/2017-08-cyberattack-millions-mobile-venezuela.html` | Live/full page inspected. Reproduces Roa's GSM/seven-million and nine-cut/seven-state statements; separates the actor's website claim. | AFP via Phys.org, 10 August 2017; medium complete contemporary wire report. | Best accessible AFP copy, not technical evidence. | Retain as strongest complete public account of the official claim. |
+| `eatKvpxanBj1WCPysOgUw` — `https://www.securityweek.com/cyberattack-leaves-millions-without-mobile-phone-service-venezuela/` | Live/full page inspected; substantively word-for-word AFP. | AFP via SecurityWeek, 11 August 2017, 03:14 ET. | Same source family as row 1. | Retain with corrected `media_report` provenance; no independent count. |
+| `_wKBBVsYWa094AoPTcfxl` — canonical Runrun.es URL | Owner inspected full Spanish page; Root opened the canonical URL but its body did not extract. Repeats the same figures/official statement. | Runrun.es/AFP, 10 August 2017; medium secondary copy. | AFP family; no independent telemetry. | Retain with canonical URL/title and explicit access/dependence limits. |
+| `ujXe1DqOUc8PmIXKCgK0a` — Inquirer Technology | Current page 403. Owner recovered and inspected the complete 2019 Wayback body; Root's archive request timed out. It preserves the full AFP account. | AFP via Inquirer; displayed 11 August 02:54, JSON-LD 10 August UTC. | `20190920230827` archive recorded; same AFP family. | Retain with archive and current-access limitation, not as independent proof. |
+| `VUZHtz8sahTRbhY4TB_AD` — IT Security Guru | Owner inspected full article; Root received visible Cloudflare challenge. Late digest says telcos were switched off and attributes broadly; its RapidTV upstream is dead. | IT Security Guru, 16 August 2017; low-quality secondary digest. | No technical support and dead upstream. | Retain as low-confidence context, excluded from scoring/attribution. |
+| `G-0kxWVw8o6vHUFN7ASKT` — canonical Oneindia URL | Owner inspected full article; Root opened canonical URL but body did not extract. Repeats official scale and web-campaign context. | PTI via Oneindia, 11 August 2017, 09:30 IST; medium wire copy. | Separate wire label but still only official-claim reproduction. | Retain as corroborating public reporting, not technical evidence. |
+
+No attached source contains an exact X/Twitter status URL; generic account and share links were excluded and no HTTP status was treated as social evidence. No duplicate exists: the 7 August website records and other Movilnet/CANTV events concern different surfaces, dates or claims. Nothing was deleted.
+
+### Batch 65 transaction and restore checks
+
+- `batch-065.sql` corrected all six sources and complete graph, marked official statements and source dependence, invalidated 48 translations attached to changed records and deleted nothing.
+- Counts: 360 incidents, 1,183 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows and 9,161 translations.
+- Both live and clean restore `incident_audit_batch065_verify` returned zero for all seven integrity checks; all 18 canonical hashes/counts matched.
+- Reviewed archive SHA-256 `5095bd32f98f48aa46b853849643ac7b068de516a36f0d7c330429fb8deb96ef`; PostgreSQL custom 1.16-0 gzip archive created 2026-08-31 07:01:54 UTC by PostgreSQL 18.6.
+- Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 55 adjudication and source-level results
 
 ## Batch 56 adjudication and source-level results

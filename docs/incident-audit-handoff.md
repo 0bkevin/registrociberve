@@ -967,3 +967,14 @@ Do not replay Batch 1 through Batch 63 against this archive.
 - Standalone pool remains at the observed safe maximum of 14 exact Luna/xhigh/Fast sessions; collaboration remains runtime-capped at three workers beside Root and is replenished immediately.
 
 Do not replay Batch 1 through Batch 64 against this archive.
+
+### Latest applied checkpoint: Batch 65
+
+- Completed contiguous rows 1–70 plus out-of-order row 74: 71 reviewed and 289 pending. Row 69 owner `inc_069_movilnet_gsm_r4`, exact Luna/xhigh/Fast; no session UUID exposed. Earlier incomplete proposal not counted.
+- Movilnet retained as an official reported GSM outage plus separately reported fiber cuts; cyber mechanism, common cause and actor remain unproven. All six sources were individually documented, including the archived Inquirer body; no exact X posts apply. Forty-eight translations were invalidated and nothing was deleted.
+- Reviewed archive SHA-256 `5095bd32f98f48aa46b853849643ac7b068de516a36f0d7c330429fb8deb96ef`; counts 360/1,183/611/260/371/360/9,161.
+- Clean restore `incident_audit_batch065_verify`: seven checks zero and all 18 hashes/counts exact. PostgreSQL 18.6 custom 1.16-0 gzip, created 2026-08-31 07:01:54 UTC; original hash unchanged.
+- Earliest pending row is 71. Collaboration replacements are active for rows 71, 73 and 75. The stable 14-session standalone exact Luna/xhigh/Fast refill is active for rows 72, 76, 78, 80–82 and 84–91; each is one incident only and replaced a rejected source/browser-gated proposal.
+- The untracked `x996409.png` was generated in the repository root by an active read-only owner despite its instructions. It is not committed and must be treated as a temporary research artifact until the owning worker finishes; do not include it in an audit checkpoint.
+
+Do not replay Batch 1 through Batch 65 against this archive.
