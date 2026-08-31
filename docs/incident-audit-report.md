@@ -58,6 +58,7 @@ After every applied transaction, the dangling-source query from `docs/incident-a
 | 18 | `RKbJ30RZbYO-8O5WqWWBV` | 1 | Retain-with-corrections; 5 stored rows corrected, SNTP and IACHR rows added, unsupported DDoS/attrition removed, 31 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`39d34e84bbc18a220994753a58bbafe80d782260d48cefd1d77a7e2bc1fd685a`); clean-restored | `84a59dc3d574090d84685dbeed2a2d302fce582c` |
 | 19 | `e4a8rYfSAQj2sNLYt3qey` | 1 | Retain-with-corrections; 8 stored rows corrected, La Iguana/2 exact X/IACHR rows added, 45 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`bcc4023806f24f18999ccb5715e3d99365c5c0efcc223ef87f7fd7b5fe4aaed5`); clean-restored | `2c0b76967a90c255a6bf2e97b75ca2b2d1f197a6` |
 | 20 | `caraota-digital-cyberattack-2017-03-08` | 1 | Retain-with-corrections; 2 stored rows corrected, exact X/Efecto/CIDH rows added, 24 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`c91020bb88e66fdb0fb9e866e315649b268743bbef7bb03249298e76fe789e36`); clean-restored | `a26b1b53a3563bc69eb54f57ebcb69d11ead556d` |
+| 21 | `accion-solidaria-webattack-2017-03-09` | 1 | Retain-with-corrections; 2 stored rows corrected, exact X/Caracas Chronicles/joint NGO/RedesAyuda/CIDH rows added, 22 stale translations invalidated | 0 | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` | `local-dumps/prod-full-dump.reviewed-in-progress.dump` (`ec464cf0dd34583d5214d0663c70bd0716b863cda059e16150da5525935ac806`); clean-restored | This checkpoint |
 
 ## Batch 1 adjudication and source-level results
 
@@ -727,6 +728,35 @@ The corrected graph uses 8 March as start/public/official/primary date, medium-c
 - The clean restore returned matching counts and exact canonical row-count/order-independent content-hash matches across all 16 public tables.
 - The immutable source dump remained SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 21 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_027_accion_solidaria`, assigned only `accion-solidaria-webattack-2017-03-09`. Root independently inspected the full graph, all 22 changed-record translations, both stored sources, three complete reports/letters, Caracas Chronicles, the exact linked X status in T3 Preview, and all-inventory duplicate candidates before applying [`batch-021.sql`](incident-audit-sql/batch-021.sql).
+
+### `accion-solidaria-webattack-2017-03-09`
+
+Verdict: **retain with corrections**. Contemporary reporting supports that Acción Solidaria's public site lost published content and went offline on 9 March 2017. A 21 March joint NGO statement said it remained in maintenance to recover content and strengthen security, but the final restoration date is unknown. Espacio Público quotes director Feliciano Reyna saying the outage prevented the NGO from informing users about medicine distribution. RedesAyuda retrospectively labeled the event DDoS and placed initial errors on 8 March, but supplied no telemetry and depended on a now-unavailable IPYS page. The CIDH/OEA annual report instead distinguishes Acción Solidaria from the named DDoS cases and lists it among sites reporting attacks based on other vulnerabilities. The corrected record therefore preserves content loss and availability impact without claiming a target-specific DDoS, exploit, actor or confidential-data access.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/account and date | Quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|---|
+| `audit-src-accion-solidaria-webattack-2017-03-09-1` — [PROVEA](https://provea.org/actualidad/medios-alternativos-y-ongs-sufrieron-ataques-ciberneticos/) | Live page, exact target passage and linked post inspected | Says the site went offline, lost published content and remained down. “Same modality” does not technically identify DDoS. | PROVEA; 15 March 2017 | Strong secondary NGO report, not the victim's official statement | Links exact contemporaneous Uzcátegui post | Retain as target-specific corroboration; correct category/provenance and mechanism limits. |
+| `audit-src-accion-solidaria-webattack-2017-03-09-2` — [Espacio Público annual report](https://espaciopublico.ong/informe-2017-situacion-del-derecho-a-la-libertad-de-expresion-html/) | Live page and exact chronology/passage inspected | Records 9 March, page without content, and Reyna's statement that the event prevented medicine-distribution information. No logs/vector/duration. | Espacio Público; actual date 2 May 2018 | High-quality institutional retrospective report with victim-director quotation | Cites the historical IPYS report | Retain as strongest impact/official-statement source; correct publication date. |
+| `audit-src-accion-solidaria-x-fanzinero-839981339155824642` — [@fanzinero status 839981339155824642](https://x.com/fanzinero/status/839981339155824642) | Exact post opened in T3 browser; complete text/account visible | Says attackers put Acción Solidaria's site out of service; no mechanism, duration or content/data detail. | Rafael Uzcátegui; 9 March 2017, 23:28:52 UTC by snowflake | High-value contemporary informed third-party statement, not victim account | Linked by PROVEA and Caracas Chronicles | Add as earliest exact public outage report; no inference from HTTP status. |
+| `audit-src-accion-solidaria-caracaschron-2017-03-12` — [Caracas Chronicles](https://www.caracaschronicles.com/2017/03/12/ddosgemony-civil-society-websites-attack/) | Live target paragraph and links inspected | Quotes Uzcátegui saying the site was emptied and later taken down. The campaign-title word DDoS does not classify every target. | Gustavo Hernández A.; 12 March 2017 | Strong contemporary interview-based secondary report | Consistent with PROVEA/Espacio Público | Add for two-stage impact; preserve source dependence and no-forensics limit. |
+| `audit-src-accion-solidaria-joint-letter-2017-03-21` — [joint NGO letter](https://transparenciave.org/wp-content/uploads/2017/03/Carta-democratica-y-ataques-a-ONG-y-defensores.pdf) | Complete eight-page PDF and paragraphs 10–12 inspected | Records the 9 March event and continuing maintenance to recover content/strengthen security on 21 March. Its Venezuela-origin assertion is not actor attribution. | Venezuelan human-rights organizations, hosted by Transparencia Venezuela; 21 March 2017 | Contemporary primary sector statement | Corroborates prolonged recovery without exact hours | Add as strongest recovery-state evidence; no technical attribution. |
+| `audit-src-accion-solidaria-redesayuda-2017` — [RedesAyuda 2017 report](https://redesayuda.org/wp-content/uploads/2018/03/Informe_Redes_Ayuda_2017_ESPAN%CC%83OL-.pdf) | Complete 50-page PDF and pages 36–37 inspected | Says errors began 8 March, worsened next day, caused content loss and maintenance; labels DDoS while citing IPYS. Publishes no telemetry. | RedesAyuda; March 2018 precision | Medium retrospective digital-rights analysis | Depends on unavailable current IPYS page; English edition matches | Add as qualified chronology/corroboration; DDoS remains a secondary label, not accepted fact. |
+| `audit-src-accion-solidaria-iachr-rele2017` — [CIDH/OEA Annual Report 2017](https://www.oas.org/es/cidh/docs/anual/2017/docs/anexorele.pdf) | Official PDF, paragraph 1278 and footnote 1999 inspected | Lists Acción Solidaria among attacks based on other vulnerabilities and cites IPYS/NTN24, separately from named DDoS cases. Does not name the vulnerability. | CIDH/OEA; 31 December 2017 | Authoritative institutional synthesis, not telemetry | Directly contradicts treating the later DDoS label as settled | Add as classification/scope control. |
+
+The exact @fanzinero post was browser-inspected; no X item was accepted through curl or reachability. The corrected graph uses 8 March only as a medium-confidence probable start from the retrospective report, 9 March as public/official/primary date, `availability / website_outage_with_public_content_loss`, an unknown web attack path, medium severity, a single public portal, unknown outage duration and unknown actor. Public-content integrity and availability are affected; confidential-data access/exfiltration is not reported and confidentiality remains unknown. No duplicate appears among the 360 records. All 22 translations attached to changed records were invalidated; shared victim/attacker translations were preserved. No incident/source/victim was deleted and no deletion is proposed.
+
+### Batch 21 transaction and restore checks
+
+- One transaction corrected both stored evidence rows and the complete incident/date/classification/vector/impact/severity/attacker/chronology/verification graph, added five individually inspected source rows, invalidated 22 stale translations, and deleted no incident, victim or source.
+- Post-transaction counts: 360 incidents, 1,134 evidence rows, 607 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,430 translations.
+- Dangling classification/vector/attacker references and incident-victim orphans: zero after the transaction and clean restore.
+- Reviewed custom archive SHA-256: `ec464cf0dd34583d5214d0663c70bd0716b863cda059e16150da5525935ac806`; clean verification database: `incident_audit_batch021_verify`, PostgreSQL 18.6.
+- Canonical row counts and order-independent content hashes match exactly across all 16 public tables between the working database and clean restore.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -739,19 +769,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–26 are complete at the Batch 20 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–27 are complete at the Batch 21 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `c91020bb88e66fdb0fb9e866e315649b268743bbef7bb03249298e76fe789e36`
+- Reviewed archive SHA-256: `ec464cf0dd34583d5214d0663c70bd0716b863cda059e16150da5525935ac806`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch020_verify`
-- Clean-restore counts: 360 incidents, 1,129 evidence sources, 607 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,452 translations
+- Clean verification database: `incident_audit_batch021_verify`
+- Clean-restore counts: 360 incidents, 1,134 evidence sources, 607 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,430 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch020_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch021_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
