@@ -719,7 +719,7 @@ Resume from ledger row 54, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 55, the earliest `Pending` row. Do not replay Batch 1 through Batch 48 SQL against this reviewed archive.
 
-### Latest applied checkpoint: Batch 49
+### Prior applied checkpoint: Batch 49
 
 - Durable content commit: `17da108ede26a48a826b36e7e3d5da861656dc50` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–55. Batch 49 covers `tbguardians-fona-2017-08-07` under its unique `cli-055` Luna/xhigh/Fast owner, session `01a05548-b4d1-7ed2-aa6b-c1b8adcce3da`.
@@ -733,6 +733,21 @@ Resume from ledger row 55, the earliest `Pending` row. Do not replay Batch 1 thr
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from ledger row 56, the earliest `Pending` row. Do not replay Batch 1 through Batch 49 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 50
+
+- Durable content commit: `CONTENT_COMMIT_PENDING` on `t3code/review-incident-registries` (to be pushed to origin before this metadata-only update).
+- Completed ledger rows: 1–56. Batch 50 covers `tbguardians-gobierno-en-linea-2017-08-07` under its unique `cli-056` Luna/xhigh/Fast owner, session `01a05548-b5e0-7cb2-acd3-efb58e4e0337`.
+- Completion state: 56 reviewed and 304 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `938481313def091057a27dc2acef679d09b1e21db5f7c12692ad2ac187d19b72`.
+- Current reviewed counts: 360 incidents, 1,179 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,008 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-050.sql`; all three stored pages and the complete graph were corrected, five exact X posts and two full-resolution actor images were individually inspected, the target-specific actor row was added, all 50 stale translations attached to changed records were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain a medium-confidence actor-claimed public-site defacement supported by the exact post and visible target image. DNS redirection, measured outage, duration, recovery, internal access, data impact and government-service disruption remain unproven.
+- Clean restore: `incident_audit_batch050_verify`, with matching counts, zero dangling references, zero orphan evidence/victim links, zero duplicate evidence orders/chronology sequences, and exact canonical count/content-hash matches across all 18 public audit tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 04:49:14 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 57, the earliest `Pending` row. Do not replay Batch 1 through Batch 50 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 

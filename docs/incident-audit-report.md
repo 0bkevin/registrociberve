@@ -1624,6 +1624,38 @@ No exact duplicate or other FONA incident exists. Other 7 August entries are sep
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:45:00 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 50 adjudication and source-level results
+
+Ledger row 56, `tbguardians-gobierno-en-linea-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-056` (session `01a05548-b5e0-7cb2-acd3-efb58e4e0337`). Root independently rebuilt the graph, inspected all three stored pages, recovered IT Projects in rendered Chromium, inspected El Economista's complete text after its shared-browser geographic block, rendered five exact X statuses, recovered and visually inspected both relevant full-resolution actor images, and checked the full inventory for duplicates.
+
+The result is a medium-confidence direct actor claim with target-specific screenshot support for public-site defacement. Exact status `894576248780935168` visibly names `gobiernoenlinea.gob.ve`, says `#DOWN`, and its 1919×1002 image shows that domain with campaign content. This is an actor artifact, not independent forensic acquisition. The `#DOWN` text does not establish measured availability or duration, and no source proves DNS redirection, initial method, recovery, internal access, data impact or disruption of government services.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-gobierno-en-linea-2017-08-07-source-1` — El Pitazo | Live and read in full. Names Gobierno en línea; its three embedded posts are general or about the Assembly. | Redacción El Pitazo / EFE; 7 August 2017; medium contemporary secondary report. | Exact embedded posts separately rendered; target artifact comes from the added direct actor post. | Retain for target and campaign corroboration. |
+| `tbguardians-gobierno-en-linea-2017-08-07-source-2` — IT Projects | Recovered and read in full through rendered Chromium. Lists `http://gobiernoenlinea.gob.ve`; broad defacement narrative supplies no individual capture. | IT Projects C.A.; 7 August 2017; medium secondary technical-news article. | Corroborates exact domain and campaign, not independent technical acquisition. | Retain as exact-domain corroboration. |
+| `tbguardians-gobierno-en-linea-2017-08-07-source-3` — El Economista/EFE | Shared browser geoblocked; complete structured page text inspected. Says the actor claimed Gobierno en línea and describes aggregate campaign effects without target mapping. | EFE / El Economista; 7 August 2017, 13:56; high-quality contemporary campaign report. | Reconciled with Luna owner's full-page result; no target artifact. | Retain for named-target and attribution corroboration; contaminated claims removed. |
+| `audit-src-gobierno-en-linea-x-894576248780935168` — exact actor X/image | Exact post visibly rendered: `http://gobiernoenlinea.gob.ve #DOWN!`. Full 1919×1002 image visibly shows the domain with altered campaign content. | The Binary Guardians `@TBGuardians`; 7 August 2017, 15:09:32 UTC; primary actor-claim artifact, medium confidence. | Media ID `894576215218106368`; image SHA-256 `81b5d397379de111ba45576a8ed1f69332a590b2839f3f0c918ba504f803c6e3`. Not independent forensics. | Added as strongest target-specific defacement and attribution evidence. |
+
+| Exact X status | Rendered result | Target support | Verdict |
+|---|---|---|---|
+| `894576248780935168` | Visible direct actor post; explicitly names the domain and says `#DOWN`; attached target image inspected. | Direct target name and visible altered content. | Added; supports actor-claimed defacement, not measured outage. |
+| `894602070535307264` | Visible; general repeat-fall statement. | Does not name target. | Campaign context only. |
+| `894605236001787905` | Visible; campaign hashtag. | Does not name target. | Political context only. |
+| `894585636493066240` | Visible; Assembly reports its own site. | Different victim. | Explicitly rejected. |
+| `894577787012558853` | Visible; says the page was changed to identify it; its recovered 2732×1720 image visibly shows `tsj.gob.ve`. | Different victim. | Explicitly rejected; image visually inspected. |
+
+No exact duplicate exists. A press report of Gobierno en línea being unavailable on 31 July concerns a separate earlier condition and is not merged. Other 7 August entries are distinct victim-scoped campaign records. No incident or evidence deletion is proposed.
+
+### Batch 50 transaction and restore checks
+
+- One transaction corrected all three stored evidence rows and the complete graph, added the exact actor X/image evidence, invalidated all 50 stale translations attached to changed records, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,179 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,008 translations.
+- Dangling classification/vector/attacker references, orphan evidence/victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `938481313def091057a27dc2acef679d09b1e21db5f7c12692ad2ac187d19b72`; clean verification database: `incident_audit_batch050_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:49:14 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
