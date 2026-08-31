@@ -8,6 +8,8 @@ Run the root orchestrator as `gpt-5.6-sol` with **xhigh** reasoning on the **Fas
 
 The user subsequently authorized separate Codex CLI owner sessions as an additional concurrency path and, on 2026-08-31, expanded the total ceiling to **up to 50 concurrent subagents, subject only to the runtime's enforced hard limit**. `codex debug models` confirmed that exact slug `gpt-5.6-luna` supports `xhigh` and exposes the Fast tier; a `--strict-config` pilot succeeded with `--model gpt-5.6-luna`, `model_reasoning_effort="xhigh"`, and `service_tier="fast"`. A 47-CLI-owner probe, combined with the three collaboration owners, attempted the requested 50-owner wave. All launches used one incident per owner and the exact Luna/xhigh/Fast configuration, but the service admitted only 14 standalone sessions to substantive work; the other 33 ended without a result with the exact error `ERROR: exceeded retry limit, last status: 429 Too Many Requests`. The effective observed ceiling is therefore 14 simultaneous standalone owners plus the runtime-limited three collaboration owners (17 incident owners total). After the user's instruction to avoid further Codex limits, hold the standalone pool at no more than 14 live sessions and launch only slot-for-slot replacements after existing sessions finish; do not repeat the 50-launch burst. Retry every 429-ended row only after a slot opens, record its replacement session, and keep the admitted queue replenished without overlap. The first detached launch also showed that this tool runtime culls background children when their parent exits, so standalone processes must run under a persistent supervisor. Result files live only in `/tmp/incident-audit-cli/` until the root adjudicates and records them; they are proposals and do not count as reviewed. The sub-agent interface exposes the [Luna model](https://developers.openai.com/api/docs/models/gpt-5.6-luna) and xhigh reasoning overrides; the CLI accepts both `priority` and `fast` for the documented Fast processing behavior. Do not substitute Terra or any other model if Luna is rejected: record the exact error and resolve the correct exposed Luna identifier first.
 
+On 2026-08-31 a replenishment check caught that a newly spawned collaboration owner for row 83 overlapped an already recorded CLI proposal. The redundant worker was interrupted immediately before returning a result; it is not used or counted. Row 83 retains its original unique proposal, and subsequent replenishment resolves the next unassigned row from the ledger before launch.
+
 ## Non-negotiable review rules
 
 - Inspect every registry individually; do not replace individual review with a script or bulk heuristic.
@@ -376,6 +378,19 @@ Resume from ledger row 31, the earliest `Pending` row. Do not replay Batch 1 thr
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from ledger row 32, the earliest `Pending` row. Do not replay Batch 1 through Batch 25 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 26
+
+- Durable batch commit: Batch 26 content checkpoint on `t3code/review-incident-registries` (pushed to origin; exact hash is recorded by the following metadata commit).
+- Completed ledger rows: 1–32. Batch 26 covers `Fa_h1SB76ewehMBM1payZ` under its unique `inc_032_cofavic` Luna/xhigh/Fast owner.
+- Completion state: 32 reviewed and 328 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `5e7fe001ddafbda4df7f6505eb7ddd7ecaf9cf57c31fbd0d661e6db98631977c`.
+- Current reviewed counts: 360 incidents, 1,153 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,314 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-026.sql`; all four stored rows and the canonical graph were corrected, three independently inspected sources were added, bilingual dependence/date anomalies were documented, 33 stale translations were invalidated, and no incident/source/victim was deleted.
+- Clean restore: `incident_audit_batch026_verify`, with matching counts, zero dangling references, zero incident-victim/chronology/verification orphans, and exact canonical count/content-hash matches across all 16 public tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 33, the earliest `Pending` row. Do not replay Batch 1 through Batch 26 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
