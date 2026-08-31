@@ -763,6 +763,34 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between the working database and clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 52 adjudication and source-level results
+
+Ledger row 58, `tbguardians-inpsasel-2017-08-07`, received exactly one completed independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-058` (session `01a05548-b51c-7772-b222-c62c0ab7c569`). Root independently rebuilt the graph, recovered and inspected both stored pages, corrected the owner's IT Projects access limitation through rendered Chromium, rendered all three exact El Pitazo X statuses, and checked the full inventory for INPSASEL duplicates.
+
+The result is a medium-confidence report that INPSASEL was a campaign target. IT Projects expressly lists `http://inpsasel.gob.ve`, and El Pitazo independently includes “Inpsaasel” among 25 reported victim pages. Neither supplies a target-specific artifact or maps a technical condition to INPSASEL. El Pitazo itself warns that some pages did not load because of traffic and others returned to normal. No source proves defacement, DNS redirection, unavailability, duration, recovery, initial vector, internal access, data impact or labor-service disruption.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-inpsasel-2017-08-07-source-1` — El Pitazo | Live and read in full in rendered Chromium. Names “Inpsaasel” among 25 reported victims, but gives no exact domain or target artifact and explicitly describes mixed conditions among listed pages. | Redacción El Pitazo, with information from EFE; 7 August 2017; medium contemporary secondary report. | Independent named-target report. Three exact embedded posts were separately rendered; none names INPSASEL. | Retain for named campaign inclusion only; target-specific effects rejected. |
+| `tbguardians-inpsasel-2017-08-07-source-2` — IT Projects | Recovered and read in full in rendered Chromium. Partial list expressly contains `http://inpsasel.gob.ve`; broad defacement narrative has no INPSASEL artifact. | IT Projects C.A.; 7 August 2017; medium secondary technical-news article. | Exact domain resolves the target identity, not its condition. | Retain as exact-domain target-list evidence only. |
+
+| Exact X status | Rendered result | INPSASEL support | Verdict |
+|---|---|---|---|
+| `894602070535307264` | Visible `@TBGuardians` post saying previously hacked sites fell again. | Generic; no target name. | Campaign context only. |
+| `894605236001787905` | Visible `@TBGuardians` campaign hashtag message. | Generic; no target name. | Political context only. |
+| `894585636493066240` | Visible official `@AsambleaVE` report about its own site. | Different victim. | Explicitly rejected. |
+
+No exact duplicate exists. The 2024 INPSASEL record concerns a different date and an official ministry statement; other 7 August records are separate victim-scoped campaign entries. No incident or evidence deletion is proposed.
+
+### Batch 52 transaction and restore checks
+
+- One transaction corrected both stored evidence rows and the complete graph, invalidated all 36 stale translations attached to changed records, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,179 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 9,934 translations.
+- Dangling classification/vector/attacker references, orphan evidence/victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `3b17e76e51f379084dca03554dbfcc3ea6c03b05012ae44d659d05cb778a4f39`; clean verification database: `incident_audit_batch052_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 05:04:28 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 43 adjudication and source-level results
 
 Ledger row 49, `tbguardians-conatel-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-049` (session `01a05548-b102-7722-8b2b-bd25f233f663`). Root independently rebuilt the graph, inspected all four stored pages, inspected the two added sources, rendered all five relevant exact X statuses, retrieved the target-specific attachment at full 2048×1310 resolution, and checked the complete CONATEL/campaign inventory.
