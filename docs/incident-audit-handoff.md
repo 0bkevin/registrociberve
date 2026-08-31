@@ -631,7 +631,7 @@ Resume from ledger row 49, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 43
 
-- Durable content commit: pending until this checkpoint content is committed and pushed on `t3code/review-incident-registries`.
+- Durable content commit: `4a66161bd880efbaa383299faa9835700baa1a27` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–49. Batch 43 covers `tbguardians-conatel-2017-08-07` under its unique `cli-049` Luna/xhigh/Fast owner, session `01a05548-b102-7722-8b2b-bd25f233f663`.
 - Completion state: 49 reviewed and 311 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `93765ea67dad5566e9437c89cf0baca635682fa48c4ebb185ffc69bd778e26b3`.
