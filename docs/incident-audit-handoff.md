@@ -301,7 +301,7 @@ Resume from ledger row 26, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 20
 
-- Durable batch commit: this checkpoint on `t3code/review-incident-registries`.
+- Durable batch commit: `a26b1b53a3563bc69eb54f57ebcb69d11ead556d` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–26. Batch 20 covers `caraota-digital-cyberattack-2017-03-08` under its unique `inc_026_caraota` Luna/xhigh/Fast owner.
 - Completion state: 26 reviewed and 334 pending. Worker proposals for rows 27 and later remain pending until root-adjudicated, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `c91020bb88e66fdb0fb9e866e315649b268743bbef7bb03249298e76fe789e36`.
