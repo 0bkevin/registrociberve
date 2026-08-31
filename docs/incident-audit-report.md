@@ -2649,3 +2649,33 @@ No aggregate duplicate was found across the full 360-record inventory; row 88 an
 - All seven integrity checks are zero in both live and clean-restored databases. All 16 public-table row counts and canonical order-independent hashes match exactly.
 - Reviewed custom archive SHA-256: `fec3f5f7d1913105324271e882df0c9ad8676c2fbf7a1c88a1976f86ef537c64`; clean verification database: `incident_audit_batch084_verify`, PostgreSQL 18.6.
 - Archive: custom format 1.16-0, gzip, created 2026-08-31 23:20:11 UTC by PostgreSQL 18.6. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 85 adjudication and source-level results
+
+Row 86 (`ldlp-sebin-db-destruction-claim-2020-03`) is retained with material corrections as the visibly preserved 18 September 2020 claim by `@LDLP2020` that it had destroyed a SEBIN database in March. The exact post and four actor-controlled images are available, but they do not independently authenticate system ownership, database destruction, a March operation, weeks of disruption or any exposed data. The Luna owner and source helper were proposals only. Root independently recovered the exact status ID omitted by both proposals, rendered both media pages and the Telegram reproduction, inspected every X attachment and applied [batch-085.sql](incident-audit-sql/batch-085.sql) transactionally.
+
+| Evidence ID | URL/accessibility | Actual support | Identity/date/quality | Browser, media, archive and verdict |
+|---|---|---|---|---|
+| `audit-row86-ldlp-x-20200918` | `https://x.com/LDLP2020/status/1306948784006594567`; exact official card visibly rendered | The account claims its first objective in March was destruction of the SEBIN database and addresses DGCIM; four images are attached | Los Libertadores de la Patria / `@LDLP2020`; `2020-09-18T13:30:46Z`; primary evidence of the claim/high, low for underlying event | Complete card and pixels inspected (`21996dfa…`). Add as strongest provenance; it is not independent confirmation. |
+| `audit-src-ldlp-sebin-db-destruction-claim-2020-03-1` | `https://porlacalledelmedio.com/grupo-cibernetico-hackeo-las-bases-de-datos-del-sebin-y-la-dgcim/`; full live page and WordPress JSON read | Reports two actor claims, embeds the exact status and says no official response was found | Por la Calle del Medio; corrected from stored 18 September to actual 10 October 2020; secondary report/medium | Page screenshot `42ef75b…`; exact permalink recovered from live HTML. Retain as corroboration, not primary technical evidence. |
+| `audit-src-ldlp-sebin-db-destruction-claim-2020-03-2` | `https://lapatilla.com/2020/10/10/grupo-cibernetico-se-atribuye-ataques-a-los-sistemas-informaticos-del-sebin-y-la-dgcim/`; full live article rendered despite direct HTTP Cloudflare 403 | Repeats the account profile and March/September SEBIN and DGCIM assertions; no independent validation | La Patilla; visible `2020-10-10T08:56:26-04:00`; derivative secondary report/medium | Page screenshot `9992bb2…`; retain as public-circulation corroboration only. |
+
+### Exact X attachment results
+
+| Attachment | Visible content | SHA-256 | Evidentiary verdict |
+|---|---|---|---|
+| 1 | FreeRDP desktop at private address `172.16.1.3`, with visible 15 September 2020 system date and files/icons | `8a87c8eae05c2492d1466aff01450857524231a18e23a2300ef49fa48e263a6b` | Actor-supplied claimed-access image; no independently verifiable host ownership or database destruction. |
+| 2 | Notepad message stating that SEBIN had felt the group's anger and DGCIM would follow | `65089790c26266c1597b68997600379f52c2f2d34f8913c1a3c1855054c018db` | Claim text displayed on a remote desktop; not proof of the technical assertion. |
+| 3 | Webmail inbox labeled DGCIM with 2,156 total messages | `919892d33bbcde17ab417bcd85f0cadfe12290fee4bc6e7578c4d6f6cf437402` | Claimed DGCIM access, not a SEBIN database or independent confirmation; relevant campaign context only. |
+| 4 | FreeRDP desktop at private address `172.16.1.95`, Windows task list and files dated September 2020 | `b74212dea2c2fe5c1266c9974489c3adebc3743a77555bb98a5df115c7bce7f2` | Claimed access with no verifiable system identity; September timing conflicts with a literal March-operation reading. |
+
+The live Telegram reproduction at `https://t.me/s/HastaQueCaigaLaTirania?before=2203&q=%23dgcim` was read as derivative preservation and not added. It also preserves a separate 9 October Tamara Suju allegation about names, salaries, aliases and clandestine sites; those asserted data types were removed from row 86 because they are not established by this incident's exact post. T3 Preview status timed out and `preview_open` returned a transport error, so Root used the already-enabled real Chromium CDP fallback. No curl status, article quotation, oEmbed response or mirror was counted as X verification.
+
+No duplicate was found across all 360 incidents. Row 90 is the related but distinct September DGCIM claim; 2024 and 2025 SEBIN records involve other actors/dates. No deletion candidate is proposed. The transaction added the exact X row, corrected both media records, changed chronology to the exact claim date, made classification/attribution/severity low-confidence, left the vector and underlying impact unknown, removed 28 stale incident-local translations while preserving the unchanged global actor and victim-industry translations, and deleted no incident, victim or relationship.
+
+### Batch 85 transaction and restore checks
+
+- Post-transaction counts: 360 incidents, 1,222 evidence rows, 619 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows and 8,538 translations.
+- All seven integrity checks are zero in both live and clean-restored databases. All 16 public-table row counts and canonical order-independent hashes match exactly.
+- Reviewed custom archive SHA-256: `7abbb38f9511ebff28c343a2260d5b7bc420daf6239fd5d7ff10d708cd84503a`; clean verification database: `incident_audit_batch085_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip, created 2026-08-31 23:44:08 UTC by PostgreSQL 18.6. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.

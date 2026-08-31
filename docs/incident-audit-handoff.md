@@ -1200,3 +1200,17 @@ Do not replay Batch 1 through Batch 83 against this archive. Resume from ledger 
 - The user authorizes up to 50 concurrent one-incident subagents subject to runtime limits. On this machine the demonstrated safe limits remain three collaboration workers beside Root plus 14 authenticated standalone exact Luna/xhigh/Fast sessions. Replenish only slot-for-slot to avoid the prior 429 burst; never bundle incidents or mark completion from a bulk heuristic.
 
 Do not replay Batch 1 through Batch 84 against this archive. Resume from ledger row 86, the earliest `Pending` row.
+
+### Latest applied checkpoint: Batch 85
+
+- Completed contiguous rows 1–86 plus out-of-order rows 176, 181, 183, 188, 196 and 200: 92 reviewed and 268 pending. Earliest pending is row 87. Row 86 owner `cli-086-r4` and source helper `cli-086-source-r6` are independent exact Luna/xhigh/Fast assignments; Root independently recovered the exact source both proposals missed and adjudicated the graph.
+- The SEBIN record is retained only as `@LDLP2020`'s visible 18 September 2020 claim that it had destroyed a database in March. Root rendered the exact official card and inspected all four actor-controlled images. They show claimed remote desktops, a note and a DGCIM mailbox, but do not independently prove system ownership, destruction, timing, outage or exposed data.
+- Both stored articles are live and were read in full. Por la Calle del Medio's date was corrected from the embedded claim date to its actual 10 October publication date; its HTML preserves exact status `1306948784006594567`. La Patilla rendered in real Chromium despite direct HTTP Cloudflare 403. The derivative Telegram reproduction was also inspected but not attached.
+- [batch-085.sql](incident-audit-sql/batch-085.sql) added the exact X evidence, corrected both media rows and the full graph, invalidated 28 stale incident-local translations while preserving two unchanged global actor/victim translations, and deleted no incident, victim or relationship.
+- Reviewed archive SHA-256 `7abbb38f9511ebff28c343a2260d5b7bc420daf6239fd5d7ff10d708cd84503a`; counts 360/1,222/619/260/371/360/8,538 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch085_verify`: all seven integrity checks zero and all 16 public-table canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 23:44:08 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Row 321 and rows 327–333 and 336–338 returned exact standalone source proposals. Ten released slots were refilled one-for-one for rows 343–352. Rows 334–335 and 340 remain active; with rows 343–352 and the unique long-running row-90 replacement owner, the pool is exactly at the demonstrated 14-session safe ceiling.
+- Collaboration proposals are now available for rows 294–296, 314, 322–324 and 326. Current one-incident collaboration helpers cover rows 339, 341 and 342 at the runtime-enforced three-worker limit beside Root. The API accepts Luna/xhigh but exposes no Fast selector; this remains explicit.
+- The user authorizes up to 50 concurrent one-incident subagents subject to runtime limits. Replenish only slot-for-slot at the demonstrated three collaboration plus 14 standalone ceiling; never bundle incidents or mark completion from a bulk heuristic.
+
+Do not replay Batch 1 through Batch 85 against this archive. Resume from ledger row 87, the earliest `Pending` row.
