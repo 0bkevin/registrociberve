@@ -1020,3 +1020,13 @@ Do not replay Batch 1 through Batch 68 against this archive.
 - Earliest pending row remains 72. Source-helper assignments are durably recorded for the difficult row-79 split and rows 188, 196 and 200. The collaboration runtime continues to enforce three workers beside Root. The stable standalone exact-Luna pool remains capped at the observed safe 14, with slot-for-slot refills to avoid another 429 burst.
 
 Do not replay Batch 1 through Batch 69 against this archive.
+
+### Latest applied checkpoint: Batch 70
+
+- Completed rows 1–71, 73–75, 176, 181 and 183: 77 reviewed and 283 pending. Row 181 owner `inc_181_combustible_r4`, exact Luna/xhigh/Fast; no session UUID exposed.
+- The SISGECCOM record is retained only as an unverified VenariX third-party claim and is a deletion candidate pending explicit approval. Exact status `1821509444364038408` is visibly available, but its only image is a generic Cloudflare visitor-block response and does not prove an incident. The sole evidence row and full graph were corrected, 24 translations invalidated and nothing deleted.
+- Reviewed archive SHA-256 `99fc4749be6979cc49b3f2a3724662a7368d7d078d22df8595f8b4b97b4cd8c2`; counts 360/1,192/612/260/371/360/9,005 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch070_verify`: all seven integrity checks zero and all 18 canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 16:47:13 UTC. Immutable original hash remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Earliest pending row remains 72. Row 79 source-helper findings confirm that the current record conflates distinct 2019 payroll and 2020 intelligence-network operations; Root will split them transactionally in a later checkpoint. Source helpers for rows 188, 196 and 200 remain in the reconciliation queue.
+
+Do not replay Batch 1 through Batch 70 against this archive.

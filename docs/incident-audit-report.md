@@ -763,6 +763,26 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between the working database and clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 70 adjudication and source-level results
+
+Ledger row 181, `qkl4sB9dwLXkDRlrWlHfg`, received one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_181_combustible_r4`; no session UUID was exposed. Root rebuilt the complete graph, independently rendered the exact official card, inspected its only image at full resolution, examined the current target response and checked all 360 records for duplicates.
+
+The record is retained only as an unverified third-party claim and is a deletion candidate pending explicit user approval. The visible VenariX post says Anonymous “hackeó” SISGECCOM and identifies its domain and purpose, but it does not link an original actor statement. Its only image is a generic Cloudflare “Sorry, you have been blocked” response. That response can arise from visitor-specific WAF rules and does not prove a hack, general outage, access, alteration, exfiltration or impact. No victim statement, official notice, technical report, telemetry or independent target-specific corroboration was found.
+
+| Evidence | Separate accessibility/content result | Publisher/date/quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `MJfJ6cEw6E7hlh6kbtd52` — status `1821509444364038408` | Exact official card visibly rendered. It says Anonymous hacked the Sistema de Gestión de Combustible, names `sisgeccom.org.ve`, Bolívar and subsidized-fuel distribution. The sole 1899×929 image visibly shows only a generic Cloudflare visitor-block page. | Verified VenariX en Español account `@_venarixES_`, 8 August 2024, 11:31 UTC; low-quality third-party intelligence/republication for event truth. | No original actor source, archive, victim statement, CERT/regulator notice, telemetry or independent corroboration recovered. | Retain strictly as provenance for a public claim; do not infer any technical incident from the screenshot. |
+
+The root card screenshot SHA-256 is `f0f6e8d0976ae1d3b5d266ae3170bbeb960ccf67b9d1618f993dd670ca0a185f`; the full-resolution attached image SHA-256 is `5beb8bbe65ff6ab36c9950a8cc6e2964350a0e8feb3c95ba3e40fa6a20a2118e`. No duplicate exists. Nothing was deleted.
+
+### Batch 70 transaction and restore checks
+
+- `batch-070.sql` corrected the sole source and the complete graph to an undetermined third-party claim, removed unsupported exfiltration/system-impact assertions, set severity and vector to unknown, invalidated 24 stale incident-local translations while preserving the unchanged victim-industry translation, and deleted nothing.
+- Counts: 360 incidents, 1,192 evidence rows, 612 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows and 9,005 translations.
+- Live and clean restore `incident_audit_batch070_verify` each returned zero for all seven integrity checks; all 18 canonical table hash/count lines matched exactly.
+- Reviewed archive SHA-256 `99fc4749be6979cc49b3f2a3724662a7368d7d078d22df8595f8b4b97b4cd8c2`; PostgreSQL custom 1.16-0 gzip archive created 2026-08-31 16:47:13 UTC by PostgreSQL 18.6.
+- Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 69 adjudication and source-level results
 
 Ledger row 183, `-k2Fh_FSvb55wDs3ndX5O`, received one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_183_sanfernando_r4`; no session UUID was exposed. Root rebuilt the complete graph, independently rendered all three exact official X cards, compared the event against the full 360-record inventory and reconciled the proposal before applying the transaction.
