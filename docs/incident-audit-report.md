@@ -763,6 +763,28 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 - Canonical row counts and order-independent content hashes match exactly across all 16 public tables between the working database and clean restore.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 71 adjudication and source-level results
+
+Ledger row 188, `_ydtE4S4mOxAvZjoUaqrm`, received one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_188_movilnet_r4` and one independently reconciled Luna/xhigh/Fast source-helper review from `inc_188_movilnet_sources_r5`. Root rebuilt the complete graph, opened both accessible source bodies, inspected the relevant graphics, independently rendered the missing primary card and all five exact El Estímulo campaign cards, and checked the full inventory for duplicates.
+
+The record is retained as a low-confidence named campaign claim. The exact @AnonGTReloaded post cannot be recovered: its official card visibly says `Not found` and the account is suspended. TecnetOne names Movilnet in an aggregate list and republishes Mincyt campaign graphics, but provides no domain, timestamp, telemetry, duration or customer impact. El Estímulo does not name Movilnet; none of its five exact visible cards names the target. These sources do not establish DDoS, website or telecom-service unavailability, access, data impact or technical attribution.
+
+| Evidence | Separate accessibility/content result | Publisher/date/quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `mNngRL5oi4u3719VIgSU2` — status `1822340430094045216` | Official exact card visibly rendered `Not found`; the profile is visibly suspended. No body, displayed account/time, media or archive was recovered. | Attributed locally to @AnonGTReloaded/Anonymous Guatemala and 10 August 2024; low confidence because content is unavailable. | No target artifact or recoverable post. | Preserve as provenance only with no substantive supported claim. |
+| `K2-P3mxcMvPy0O2txbAq2` — TecnetOne | Full live body inspected. Article and Mincyt institution-list graphic name Movilnet in an aggregate campaign list; the attack-types graphic is aggregate and does not map DDoS to Movilnet. | Adan Cuevas / Equipo TecnetOne, 13 August 2024; medium secondary reporting, dependent on government/campaign narratives. | Both relevant graphics visually inspected; no target telemetry or primary Movilnet statement. | Retain as strongest accessible evidence that Movilnet was named, not that this incident occurred. |
+| `gWxamf9MvFqYBTM0UMOqk` — El Estímulo | Full body and exact cards `1819026327938170920`, `1819231034460061917`, `1819230517708882210`, `1819222944171667622` and `1819199453342937414` visibly inspected. Article/cards concern the broader 1–2 August campaign and do not name Movilnet. | Redacción El Estímulo, 2 August 2024; medium contemporary campaign report with an internal “31 de agosto” date error. | All five cards rendered; none is target-specific. | Retain as separated campaign context only; reject as corroboration for 10 August or Movilnet. |
+
+The primary missing-card root screenshot SHA-256 is `b3190d507c4c91358fb2e509d10ef2a7ca4db1bf426297d3652a7bbb61500370`. The Mincyt graphic hashes are `fe71442a71523840d8854d85ab2124c25b22f47eabaed176bdb7e72995a74899` and `e53fe2333df37466874b4b68a2f3dd62cd07f1b1b72c49cdab58fb7924adaf84`; all five card hashes are recorded in the evidence traceability JSON. The 1 August measured CANTV/Movilnet connectivity event and 13 August rain-related failures are distinct and not imported. No duplicate or deletion is proposed.
+
+### Batch 71 transaction and restore checks
+
+- `batch-071.sql` corrected all three evidence rows and the complete graph, invalidated 26 stale incident-local translations while preserving the unchanged victim-industry translation, and deleted nothing.
+- Counts: 360 incidents, 1,192 evidence rows, 612 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows and 8,979 translations.
+- Live and clean restore `incident_audit_batch071_verify` each returned zero for all seven integrity checks; all 18 canonical table hash/count lines matched exactly.
+- Reviewed archive SHA-256 `7abe7effc88bb9184968983c7fce939eed8a03b96cb1e79df90eff2da9e67e20`; PostgreSQL custom 1.16-0 gzip archive created 2026-08-31 16:59:49 UTC by PostgreSQL 18.6.
+- Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Batch 70 adjudication and source-level results
 
 Ledger row 181, `qkl4sB9dwLXkDRlrWlHfg`, received one accepted independent `gpt-5.6-luna`/xhigh/Fast replacement-owner review from `inc_181_combustible_r4`; no session UUID was exposed. Root rebuilt the complete graph, independently rendered the exact official card, inspected its only image at full resolution, examined the current target response and checked all 360 records for duplicates.

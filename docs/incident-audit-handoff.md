@@ -1030,3 +1030,13 @@ Do not replay Batch 1 through Batch 69 against this archive.
 - Earliest pending row remains 72. Row 79 source-helper findings confirm that the current record conflates distinct 2019 payroll and 2020 intelligence-network operations; Root will split them transactionally in a later checkpoint. Collaboration source helpers remain assigned for difficult rows 155, 163, 196 and 200 as slots turn over. The standalone pool was refilled to its observed safe maximum of 14 exact Luna/xhigh/Fast sessions: three continuing replacement owners for rows 81, 90 and 162 plus eleven independently tracked source helpers for rows 72, 76–78, 82, 84–85, 87–89 and 91. Launch replacements only slot-for-slot.
 
 Do not replay Batch 1 through Batch 70 against this archive.
+
+### Latest applied checkpoint: Batch 71
+
+- Completed rows 1–71, 73–75, 176, 181, 183 and 188: 78 reviewed and 282 pending. Row 188 owner `inc_188_movilnet_r4` and source helper `inc_188_movilnet_sources_r5`, exact Luna/xhigh/Fast; no collaboration session UUID exposed.
+- The 10 August Movilnet record is retained as a low-confidence named campaign claim. The exact primary card is `Not found` and its account is suspended; TecnetOne names Movilnet only in an aggregate list; El Estímulo and all five exact embedded cards do not name it. DDoS, outage and customer impact were removed, 26 translations invalidated and nothing deleted.
+- Reviewed archive SHA-256 `7abe7effc88bb9184968983c7fce939eed8a03b96cb1e79df90eff2da9e67e20`; counts 360/1,192/612/260/371/360/8,979 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch071_verify`: all seven integrity checks zero and all 18 canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 16:59:49 UTC. Immutable original hash remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Earliest pending row remains 72. Eleven first source-helper launches for rows 72, 76–78, 82, 84–85, 87–89 and 91 failed before model admission because isolated `CODEX_HOME` directories lacked authentication; every log returned the exact error `HTTP error: 401 Unauthorized, url: wss://api.openai.com/v1/responses` and no result. This was not a Luna-override rejection. All eleven were immediately relaunched through the authenticated machine configuration with the same exact Luna/xhigh/Fast settings; together with continuing owners, the authenticated standalone pool contains 13 live sessions and should be replenished only slot-for-slot. Collaboration source helpers continue for rows 152, 187 and 193; completed source-helper results for rows 155, 163, 196 and 200 await Root reconciliation.
+
+Do not replay Batch 1 through Batch 71 against this archive.
