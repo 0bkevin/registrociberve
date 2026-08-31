@@ -273,7 +273,7 @@ Resume from ledger row 24, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 18
 
-- Durable batch commit: pending in the current content checkpoint on `t3code/review-incident-registries`; replace this line with the exact pushed commit after creating it.
+- Durable batch commit: `84a59dc3d574090d84685dbeed2a2d302fce582c` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–24. Batch 18 covers `RKbJ30RZbYO-8O5WqWWBV` under its unique `inc_024_el_cambur` Luna/xhigh/Fast owner.
 - Completion state: 24 reviewed and 336 pending. Worker proposals for rows 25 and later remain pending until root-adjudicated, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `39d34e84bbc18a220994753a58bbafe80d782260d48cefd1d77a7e2bc1fd685a`.
