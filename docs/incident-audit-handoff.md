@@ -1148,3 +1148,15 @@ Do not replay Batch 1 through Batch 79 against this archive. Resume from ledger 
 - Collaboration source-helper proposals are now available for rows 204 and 218–220. Current collaboration slots cover rows 234–236, one incident each. The collaboration spawn interface still exposes Luna and xhigh but no explicit Fast argument; that limitation is recorded rather than silently relabeled or substituted.
 
 Do not replay Batch 1 through Batch 80 against this archive. Resume from ledger row 82, the earliest `Pending` row.
+
+### Latest applied checkpoint: Batch 81
+
+- Completed contiguous rows 1–82 plus out-of-order rows 176, 181, 183, 188, 196 and 200: 88 reviewed and 272 pending. Earliest pending is row 83. Row 82 owner `cli-082-r5` and source helper `cli-082-source-r6` are independent exact Luna/xhigh/Fast assignments; Root independently reopened every source, exact X status and attachment.
+- The Armando.info record is retained as a first-party-reported public-site blockage beginning 2 March 2019. The DDoS/request-volume and geographic-origin details remain medium-confidence IPYS-based reporting because the public sources expose no raw telemetry. Russia is request-origin context, not actor attribution; operator identity, continuous downtime, recovery and internal/data impact remain unknown.
+- [`batch-081.sql`](incident-audit-sql/batch-081.sql) corrected the two retained stored sources and full graph, added CPJ and two exact first-party X rows, detached the unrelated Efecto Cocuyo source and its 4 March event, invalidated 26 stale translations while preserving three unchanged global/victim translations, and deleted no incident, victim or relationship.
+- Reviewed archive SHA-256 `815ddc7efd78f3d143540e49c6306e5d343e0156381bbdc8b2df3869d0d14303`; counts 360/1,212/611/260/371/360/8,641 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch081_verify`: all seven integrity checks zero and all 16 public-table canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 21:43:09 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Exact standalone Luna/xhigh/Fast source-helper proposals returned for rows 221–228, 231–241, 243–247 and 249; rows 229–230, 242 and 248 remained active when this checkpoint was prepared. Nine released slots were refilled one-for-one with source helpers for rows 253–261, while the unique row-90 replacement owner continued. This maintains the observed safe ceiling without repeating the earlier 429-producing burst.
+- Collaboration source-helper proposals are available for rows 234–238. Current one-incident collaboration helpers cover rows 250–252. The collaboration runtime still enforces three workers beside Root and its spawn API exposes Luna/xhigh but no explicit Fast field; the limitation is recorded rather than relabeled or silently substituted.
+
+Do not replay Batch 1 through Batch 81 against this archive. Resume from ledger row 83, the earliest `Pending` row.
