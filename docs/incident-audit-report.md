@@ -769,6 +769,20 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 
 ## Batch 57 adjudication and source-level results
 
+## Batch 58 adjudication and source-level results
+
+Row 64, `tbguardians-pnb-2017-08-07`, received one independent Luna/xhigh/Fast replacement-owner audit from `inc_064_pnb_r2`; no session UUID was exposed. Root reconciled every source. El Pitazo and EFE name PNB in campaign lists; IT Projects lists exact `policianacional.gob.ve`; BBC Mundo/Hoy Los Ángeles reports that the Police site remained offline while other portals had returned; Freedom House later cites the campaign. The incident is retained as reported public-site unavailability, not proven defacement, DNS redirection, actor causality, internal-system access, data or police-operation impact.
+
+| Source | Separate result |
+|---|---|
+| El Pitazo, 7 Aug, medium secondary | Full article names PNB; aggregate effects only. Retain as target-list corroboration. |
+| IT Projects, 7 Aug, medium secondary | Full article gives exact historic domain; no target condition/artifact. Retain for identity. |
+| EFE/El Economista, 7 Aug, medium target-level | Exact URL rendered an error; owner inspected extract and Root reconciled same-wire content. Names PNB without individual condition. |
+| BBC Mundo via Hoy Los Ángeles/LA Times, 8 Aug, high secondary | Reports direct checking and that PNB site remained offline. Strongest availability evidence; no cause/duration. |
+| Freedom House, coverage Jun 2017–May 2018, medium derivative | Names PNB and cites BBC; context only; publication date cleared because not visible. |
+
+The owner visibly inspected 23 stored exact X references; each is generic, contextual, unrelated or a different victim, and none names PNB. No X row was added. No duplicate or deletion candidate was found. `batch-058.sql` corrected five sources and the graph, invalidated 76 translations and deleted nothing. Counts: 360 incidents, 1,181 evidence, 611 chronology, 260 victims, 371 links, 360 verifications, 9,544 translations. Both databases passed seven checks; 18 hashes/counts match. Archive SHA `605583f8f4f74e138f9d135844146e1694541a3376d72a7ce593139f35d49d49`; clean DB `incident_audit_batch058_verify`; custom 1.16-0 gzip created 2026-08-31 06:03:52 UTC. Original hash unchanged.
+
 Ledger row 63, `tbguardians-movistar-web-2017-08-07`, received one independent Luna/xhigh/Fast replacement-owner audit from `inc_063_movistar_r2`; no session UUID was exposed. Root independently read the sole stored Runrun.es/EFE page and visibly rendered all three embedded exact posts. Fran Monroy's `894596214196404225` names Movistar among pages “caídas”; `894602070535307264` and `894569499667685376` are generic actor messages. The stored page is retained at medium secondary quality and the exact Fran post was added as the primary target-specific observation. Neither proves domain state, duration, recovery, defacement, DNS redirection, actor causality, mobile-network/service impact, internal access or data impact.
 
 No duplicate exists across the 360 records: the 2024 DDoS and 2025/2026 leak claims are distinct, as is the Movilnet GSM/fiber incident. No deletion is proposed. One transaction corrected the stored source and full graph, added one evidence row, invalidated 36 stale translations and deleted nothing. Counts are 360 incidents, 1,181 evidence, 611 chronology, 260 victims, 371 victim links, 360 verifications and 9,620 translations. Both databases passed all seven integrity checks and all 18 canonical hashes/counts match. Archive SHA-256: `cac39b195139100ac27c2c1bfc351710e51736420cab5bf1e9fafa5af8922c7b`; clean restore `incident_audit_batch057_verify`; PostgreSQL 18.6 custom 1.16-0 gzip archive created 2026-08-31 05:49:11 UTC. Immutable original hash remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.

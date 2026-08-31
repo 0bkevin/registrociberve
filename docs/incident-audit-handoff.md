@@ -844,6 +844,15 @@ Resume from ledger row 63. Do not replay Batch 1 through Batch 56 SQL against th
 
 Resume from ledger row 64. Do not replay Batch 1 through Batch 57 SQL against this reviewed archive.
 
+### Latest applied checkpoint: Batch 58
+
+- Completed rows 1–64; 64 reviewed and 296 pending. Unique replacement owner `inc_064_pnb_r2`, Luna/xhigh/Fast; no session UUID exposed.
+- Retained as BBC-reported public-site unavailability; five sources corrected, all 23 stored X references individually rendered, 76 translations invalidated, nothing deleted.
+- Archive `605583f8f4f74e138f9d135844146e1694541a3376d72a7ce593139f35d49d49`; counts 360/1,181/611/260/371/360/9,544.
+- Clean restore `incident_audit_batch058_verify`: seven checks zero, all 18 hashes/counts exact; PostgreSQL 18.6 custom 1.16-0 gzip, 2026-08-31 06:03:52 UTC. Original hash unchanged.
+
+Resume from ledger row 65. Do not replay Batch 1 through Batch 58 SQL against this reviewed archive.
+
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
 ## Audited conclusions available from the originating thread
