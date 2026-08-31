@@ -1037,6 +1037,33 @@ No exact duplicate exists among all 360 incidents. The other 31 July campaign ro
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 02:47:03 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 31 adjudication and source-level results
+
+The unique Luna/xhigh/Fast owner was `inc_037_mppeuct_claim`, assigned only `tbguardians-mppeuct-2017-07-31` in completed session `01a05539-d4ec-7812-94fe-427cd2d0851a`. Root confirmed the exact worker model and effort, reconciled its full proposal and relational graph, independently inspected every stored source, checked archive availability, rendered the exact Ghostbar status, and searched all 360 incidents for a duplicate before applying [`batch-031.sql`](incident-audit-sql/batch-031.sql).
+
+### `tbguardians-mppeuct-2017-07-31`
+
+Verdict: **retain with corrections as a contemporaneously reported, unverified target claim**. Espacio Público expressly names the Ministry of Popular Power for University Education, Science and Technology in a list reportedly published by The Binary Guardians. That is sufficient provenance for preserving a historical claim. It is not enough to assert defacement, DNS redirection, outage, internal access or data impact: the article supplies no exact actor post for this target, domain, screenshot, artifact or ministry confirmation. PanAm Post says only the ambiguous “Ministerio de Educación,” and Freedom House corroborates the campaign without naming MPPEUCT.
+
+| Evidence ID and URL | Accessibility | Actual support/limits | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|
+| `tbguardians-mppeuct-2017-07-31-source-1` — [Espacio Público](https://espaciopublico.ong/vulneran-web-gobierno-tras-anuncio-eleccion-anc/) | Owner rendered the page; root inspected its live body and metadata | Explicitly names the university/science ministry among sites the actor account reportedly listed as vulnerable. It does not identify `mppeuct.gob.ve`, an exact post, technical method, artifact or victim confirmation. It also says only Communes and PNB still remained down at 16:00. | Espacio Público / Fátima Arévalo; 31 July 2017 20:54:58 UTC; strong contemporary NGO reporting, medium confidence for the underlying incident | Wayback captured the article on 2 August 2017 | Retain as the sole target-specific primary record of the public claim; do not treat it as technical confirmation. |
+| `tbguardians-mppeuct-2017-07-31-source-2` — [PanAm Post](https://panampost.com/sabrina-martin/2017/07/31/la-resistencia-online-en-venezuela/) | Direct render returned Cloudflare 403; owner and root inspected the recovered same-page text | Reports the broader campaign and generically names “Ministerio de Educación” among portals described as hacked/inaccessible. It does not identify MPPEUCT or its domain, and its generic server-suspended description is not target-specific. | PanAm Post / Sabrina Martín; 31 July 2017 15:51:12 UTC; contemporary secondary report, medium | No Wayback capture was returned; a text mirror is access to the same source, not independent corroboration | Retain as context only; remove the false implication that it independently corroborates MPPEUCT. |
+| `tbguardians-mppeuct-2017-07-31-source-3` — [Freedom House](https://freedomhouse.org/country/venezuela/freedom-net/2018) | Owner and root inspected the complete relevant passage | Says The Binary Guardians affected at least 40 government sites and names CNE, TSJ, SAIME, CICPC, PNB, Army and Navy. It does not name MPPEUCT or its domain. | Freedom House; 2017–2018 coverage; high-quality institutional retrospective | A 2020 Wayback capture exists; underlying citations concern the campaign/CNE | Retain as high-quality campaign context only; remove the invented exact publication date and unrelated supported-claim text. |
+
+PanAm Post embeds [Ghostbar status 891996363097026560](https://x.com/ghostbar/status/891996363097026560). The owner and root both inspected the exact post through a rendered browser; direct X access was authorization-blocked for root and the official embed visibly returned `Not found`. Its ID and the article's paraphrase were not accepted as direct proof of post content or of this target. Espacio Público names the actor account but exposes no exact status URL for MPPEUCT.
+
+The corrected graph now uses `undetermined / unconfirmed_actor_claim`, an unknown vector, unknown target-specific impact and severity, and low-confidence claimed-actor attribution. The required `service_disrupted=false` value is explicitly documented as a schema constraint rather than a finding of normal availability. No duplicate exists across the 360-record inventory; other July 2017 campaign rows concern different victims.
+
+### Batch 31 transaction and restore checks
+
+- One transaction corrected all three stored evidence rows and the complete incident/date/classification/vector/impact/severity/attacker/chronology/verification graph, invalidated 45 stale translations, and deleted no incident, source or victim.
+- Post-transaction counts: 360 incidents, 1,163 evidence rows, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 11,071 translations.
+- Dangling classification/vector/attacker references, orphan evidence rows, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `97bbd716a19155bcf6c2c662033a00121d334c40c585f94c65ee24417787f5ef`; clean verification database: `incident_audit_batch031_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 02:58:44 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all 16 public tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -1049,17 +1076,17 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–36 are complete at the Batch 30 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–37 are complete at the Batch 31 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `97544f44526f466719914dfaed4a3aebafc46a1c0e4d80fa07d92dab6223126a`
+- Reviewed archive SHA-256: `97bbd716a19155bcf6c2c662033a00121d334c40c585f94c65ee24417787f5ef`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch030_verify`
-- Clean-restore counts: 360 incidents, 1,163 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,116 translations
+- Clean verification database: `incident_audit_batch031_verify`
+- Clean-restore counts: 360 incidents, 1,163 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 11,071 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
 - Logical comparison: canonical, order-independent row-content hashes and row counts matched across all 16 public tables between `incident_audit_reviewed` and `incident_audit_batch030_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
