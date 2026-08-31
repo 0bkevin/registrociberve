@@ -1564,6 +1564,38 @@ No exact duplicate exists. The 2024 Valerie and 2026 MDGhost Army records involv
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:35:53 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 48 adjudication and source-level results
+
+Ledger row 54, `tbguardians-farmatodo-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-054` (session `01a05548-b2c4-7c60-a424-befbd6a07c6d`). Root independently rebuilt the graph, inspected all three stored pages, recovered IT Projects in rendered Chromium, rendered all five unique relevant X statuses, and checked the full inventory for Farmatodo and campaign duplicates.
+
+The result is a medium-confidence contemporaneous report that Farmatodo's public page was down. Fran Monroy's exact visible post explicitly names Farmatodo among several pages then down; Runrun.es embeds it, El Pitazo independently lists Farmatodo among reported victims, and IT Projects gives `farmatodo.com.ve`. None proves target-specific defacement, DNS redirection, duration, recovery, actor causality, pharmacy/payment disruption, internal access or data impact.
+
+| Evidence | Accessibility and actual support | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|
+| `tbguardians-farmatodo-2017-08-07-source-1` — El Pitazo | Live and read in full. Lists Farmatodo among at least 25 reported victims; aggregate effects are not mapped to it. Three embedded posts are general or about the Assembly. | Redacción El Pitazo / EFE; 7 August 2017; medium contemporary secondary report. | Exact embedded statuses were separately rendered; no Farmatodo artifact or statement. | Retain for named campaign inclusion only. |
+| `tbguardians-farmatodo-2017-08-07-source-2` — IT Projects | Recovered and read in full through rendered Chromium. Partial list includes `http://farmatodo.com.ve`; broad defacement description has no target artifact. | IT Projects C.A.; 7 August 2017; medium secondary technical-news article. | Exact domain corroborates the target name, not its individual condition. | Retain as exact-domain target-list evidence only. |
+| `tbguardians-farmatodo-2017-08-07-source-3` — Runrun.es/EFE | Live and read in full. Embeds Fran Monroy's exact post naming Farmatodo among pages down and links it to the campaign; its two actor posts are general. | Redacción Runrun.es / EFE; 7 August 2017; medium contemporary bridge source. | Exact target-specific status independently rendered; no telemetry, victim confirmation or recovery observation. | Retain as the bridge to reported availability evidence. |
+| `audit-src-farmatodo-x-894596214196404225` — exact Fran Monroy X status | Visibly available through the official rendered X/Twitter embed; names Farmatodo among pages then down during `#Festihackers`. | Fran Monroy Moret `@fmonroy`; 7 August 2017, 16:28:52 UTC; primary contemporaneous public observation, medium confidence. | Consistent with all three pages; not telemetry or a victim statement. | Added as strongest target-specific evidence for reported public-portal unavailability only. |
+
+| Exact X status | Rendered result | Farmatodo support | Verdict |
+|---|---|---|---|
+| `894596214196404225` | Visible; Fran Monroy Moret `@fmonroy`; 16:28:52 UTC; lists multiple pages then down. | Explicitly names Farmatodo. | Added as medium-confidence target-specific availability evidence. |
+| `894602070535307264` | Visible; `@TBGuardians`; 16:52:09 UTC; general repeat-fall statement. | Does not name Farmatodo. | Campaign context only. |
+| `894605236001787905` | Visible; `@TBGuardians`; 17:04:43 UTC; campaign hashtag. | Does not name Farmatodo. | Political context only. |
+| `894569499667685376` | Visible; `@TBGuardians`; 14:42 UTC; general appeal to support the movement. | Does not name Farmatodo. | Political context only. |
+| `894585636493066240` | Visible; official `@AsambleaVE`; 15:46:50 UTC; Assembly reports its own site. | Different victim. | Explicitly rejected for Farmatodo. |
+
+The 2024 electronic-payment and 2025 Akira records have different dates, alleged mechanisms and evidence and are not duplicates. Other 7 August records are separate victim-scoped campaign entries. No incident or evidence deletion is proposed.
+
+### Batch 48 transaction and restore checks
+
+- One transaction corrected all three stored evidence rows and the complete graph, added the exact rendered Fran Monroy source, invalidated all 46 stale translations attached to changed records, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,178 evidence rows, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,092 translations.
+- Dangling classification/vector/attacker references, orphan evidence/victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `d63c9677125a209ad35a3cf879a0fceaadba7401056aaeaa177b4832e9c09104`; clean verification database: `incident_audit_batch048_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 04:41:30 UTC by PostgreSQL 18.6. All 18 canonical row counts and order-independent content hashes match across the working and clean-restored databases.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.

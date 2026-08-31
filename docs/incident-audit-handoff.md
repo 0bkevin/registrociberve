@@ -689,7 +689,7 @@ Resume from ledger row 52, the earliest `Pending` row. Do not replay Batch 1 thr
 
 Resume from ledger row 53, the earliest `Pending` row. Do not replay Batch 1 through Batch 46 SQL against this reviewed archive.
 
-### Latest applied checkpoint: Batch 47
+### Prior applied checkpoint: Batch 47
 
 - Durable content commit: `dcabe274bcffd69f1e087be0a9e7401c0872ca25` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–53. Batch 47 covers `tbguardians-ejercito-2017-08-07` under its unique `cli-053` Luna/xhigh/Fast owner, session `01a05548-b386-73b1-9194-6d6ef17311ea`.
@@ -703,6 +703,21 @@ Resume from ledger row 53, the earliest `Pending` row. Do not replay Batch 1 thr
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 Resume from ledger row 54, the earliest `Pending` row. Do not replay Batch 1 through Batch 47 SQL against this reviewed archive.
+
+### Latest applied checkpoint: Batch 48
+
+- Durable content commit: `CONTENT_COMMIT_PENDING` on `t3code/review-incident-registries` (to be pushed to origin before this metadata-only update).
+- Completed ledger rows: 1–54. Batch 48 covers `tbguardians-farmatodo-2017-08-07` under its unique `cli-054` Luna/xhigh/Fast owner, session `01a05548-b2c4-7c60-a424-befbd6a07c6d`.
+- Completion state: 54 reviewed and 306 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
+- Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `d63c9677125a209ad35a3cf879a0fceaadba7401056aaeaa177b4832e9c09104`.
+- Current reviewed counts: 360 incidents, 1,178 evidence sources, 611 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,092 translations.
+- Applied transaction: `docs/incident-audit-sql/batch-048.sql`; all three stored pages and the complete graph were corrected, five exact X posts were individually browser-rendered, the target-specific Fran Monroy post was added, all 46 stale translations attached to changed records were invalidated, and no incident/source/victim was deleted.
+- Final disposition: retain a medium-confidence report that Farmatodo's public page was down. Defacement, DNS redirection, duration, recovery, actor causality, pharmacy/payment disruption, internal-system access and data impact remain unproven.
+- Clean restore: `incident_audit_batch048_verify`, with matching counts, zero dangling references, zero orphan evidence/victim links, zero duplicate evidence orders/chronology sequences, and exact canonical count/content-hash matches across all 18 public audit tables.
+- Archive metadata: PostgreSQL custom format 1.16-0, gzip compression, created 2026-08-31 04:41:30 UTC from `incident_audit_reviewed` by PostgreSQL 18.6.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+Resume from ledger row 55, the earliest `Pending` row. Do not replay Batch 1 through Batch 48 SQL against this reviewed archive.
 
 Keep the original dump unchanged. Export the reviewed database to the in-progress checkpoint path after every batch or small checkpoint, clean-restore it, verify the original hash, and commit and push so no accepted work exists only in a container.
 
