@@ -1306,6 +1306,29 @@ CENCOEX has no second incident among the 360 records. Reuse of campaign sources 
 - Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:52:18 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all public audit tables.
 - Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
+## Batch 40 adjudication and source-level results
+
+Ledger row 46, `tbguardians-ciara-2017-08-07`, received exactly one independent `gpt-5.6-luna`/xhigh/Fast owner review from `cli-046` (session `01a05548-b043-7510-99ae-0c980a6aeadc`). Root independently inspected the full graph, sole attached source, target/entity mapping, campaign sources, exact contextual X posts and all-inventory duplicates.
+
+The owner's runtime could not retrieve IT Projects, but root recovered the complete live page in rendered Chromium and verified that its partial list contains `http://ciara.gov.ve`. That supports preserving the fact of a contemporary target-list report. It does not establish what happened to CIARA, and El Pitazo, BBC Mundo, EFE, Xataka and the rendered actor posts do not name CIARA. The record is now a low-confidence `undetermined / unconfirmed_target_list_claim` with unknown vector, impact and severity.
+
+| Evidence | Accessibility | Actual support and limits | Publisher/date and quality | Archive/corroboration | Verdict |
+|---|---|---|---|---|---|
+| `tbguardians-ciara-2017-08-07-source-1` — [IT Projects](https://itp-projects.com/venezuela-hacktivistas-en-desobediencia-civil-electronica-realizan-ataque-masivo-portales-web) | Owner could not recover the article; root opened and read the complete live page in Chromium despite ModSecurity blocking simple requests. | Describes the general campaign as defacement, says most pages recovered, and lists `http://ciara.gov.ve`. It gives no CIARA screenshot, measurement, state, method or duration. | IT Projects C.A.; visible 07/08/2017; low target-specific confidence because it is a secondary technical/editorial source and the only source naming CIARA. | No usable archive. Broad campaign independently corroborated, but inspected El Pitazo/BBC/EFE/Xataka versions omit CIARA. | Retain as sole provenance for list inclusion; reject all technical and impact inferences. |
+
+There is no attached X evidence. Root nevertheless rendered four exact statuses reached through contextual coverage: `894602070535307264` (general repeat-fall claim), `894605236001787905` (campaign hashtag), `894585636493066240` (official Assembly statement), and `894571514783248384` (actor names CICPC down). All are visibly available and dated 7 August 2017; none names CIARA, so none upgrades the incident.
+
+Only one CIARA incident exists among all 360 records; shared campaign provenance is not a duplicate. No deletion occurred. CIARA is a conditional deletion candidate only if the project later requires independent target-specific corroboration for inclusion; the recoverable exact-domain list currently supports retaining the transparently qualified report.
+
+### Batch 40 transaction and restore checks
+
+- One transaction corrected the sole evidence row and complete graph, invalidated 29 stale translations, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,168 evidence rows, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, and 10,583 translations.
+- Dangling classification/vector/attacker references, orphan victim links, duplicate evidence display orders and duplicate chronology sequences: zero after transaction and clean restore.
+- Reviewed custom archive SHA-256: `fe82c6e0d26698fe4bd0760cc1d1260908528799605bfc1523b101abe29ad836`; clean verification database: `incident_audit_batch040_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip compression, created 2026-08-31 03:56:50 UTC by PostgreSQL 18.6. Canonical row counts and order-independent content hashes match across all public audit tables.
+- Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
 ## Resumed environment state
 
 The earlier thread was stopped on 2026-08-30 because it was running in the wrong environment (`vm-t3code-dev`). The audit is now resumed on the required `t3code-agents` machine from the durable checkpoint.
@@ -1318,19 +1341,19 @@ The PostgreSQL container `registrociberve-incident-audit` on `t3code-agents` con
 - `incident_audit_reviewed`: separate clone made from that restoration; no audit DML was applied before the stop;
 - PostgreSQL 18.6, which clean-restored both archives and is the current local audit runtime.
 
-The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–45 are complete at the Batch 39 checkpoint.
+The portable authority for continuing elsewhere is the committed `local-dumps/prod-full-dump.reviewed-in-progress.dump`, together with this report, the applied batch SQL, and `docs/incident-audit-ledger.md`. The next environment must restore that reviewed dump, leave `local-dumps/prod-full-dump.dump` untouched, and continue from the earliest `Pending` ledger row. Rows 1–46 are complete at the Batch 40 checkpoint.
 
 ## Checkpoint archive and restore verification
 
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`
-- Reviewed archive SHA-256: `10da9177eb7eadb7255cec0205ce3e6a11ea0ba420ae9657f1888e59aad9bbb0`
+- Reviewed archive SHA-256: `fe82c6e0d26698fe4bd0760cc1d1260908528799605bfc1523b101abe29ad836`
 - Immutable original SHA-256 rechecked: `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`
 - Format: PostgreSQL custom archive, dump format 1.16-0, gzip compression
 - Producer and tested server: PostgreSQL 18.6
-- Clean verification database: `incident_audit_batch039_verify`
-- Clean-restore counts: 360 incidents, 1,168 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,612 translations
+- Clean verification database: `incident_audit_batch040_verify`
+- Clean-restore counts: 360 incidents, 1,168 evidence sources, 610 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows, 10,583 translations
 - Dangling classification/vector/attacker evidence references after clean restore: 0
-- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all public audit tables between `incident_audit_reviewed` and `incident_audit_batch039_verify`. The original intentionally differs after accepted audit DML and remains immutable.
+- Logical comparison: canonical, order-independent row-content hashes and row counts matched across all public audit tables between `incident_audit_reviewed` and `incident_audit_batch040_verify`. The original intentionally differs after accepted audit DML and remains immutable.
 
 Restore on another machine with PostgreSQL 18:
 
