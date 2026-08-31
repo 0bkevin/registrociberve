@@ -771,6 +771,21 @@ The exact @fanzinero post was browser-inspected; no X item was accepted through 
 
 ## Batch 58 adjudication and source-level results
 
+## Batch 59 adjudication and source-level results
+
+Row 65, `tbguardians-presidencia-2017-08-07`, received one independent Luna/xhigh/Fast replacement-owner audit from `inc_065_presidencia_r2`; no session UUID was exposed. Root independently reconciled all four sources and recovered the complete IBTimes page in rendered Chromium after the T3 preview explicitly reported browser automation unavailable.
+
+| Source | Separate result |
+|---|---|
+| El Pitazo, 7 Aug, medium secondary | Names Presidencia in a campaign list but maps no individual condition; retain for inclusion only. |
+| IT Projects, 7 Aug, medium secondary | Lists exact `presidencia.gob.ve`; aggregate defacement language has no target artifact. Strongest exact-domain source. |
+| EFE/El Economista, 7 Aug, medium target-level | Attributes a list including Presidencia to the actor; wire observations remain aggregate. |
+| Jason Murdock/IBTimes, 8 Aug, medium context | Full article reports the page dedicated to the president was later restored, without documenting its prior condition. Embedded `894576248780935168` names Gobierno en Línea, a different victim. |
+
+The owner visibly rendered six exact X posts: `894602070535307264`, `894605236001787905`, `894585636493066240`, `894576248780935168`, `894630128952770560`, and `894671161950392320`. None names `presidencia.gob.ve`; no X row was added. The record is retained as a reported target only, not proven defacement, DNS redirection, outage, actor causality, internal access or data impact. No duplicate or deletion candidate exists.
+
+`batch-059.sql` corrected four sources and the graph, invalidated 63 translations and deleted nothing. Counts: 360 incidents, 1,181 evidence, 611 chronology, 260 victims, 371 links, 360 verifications, 9,481 translations. Both databases passed seven integrity checks; all 18 canonical hashes/counts match. Archive SHA `d4fdb9f0ff376444a30b5b3bf9145a5e16255859f481d34724a95219c03add7c`; clean DB `incident_audit_batch059_verify`; PostgreSQL 18.6 custom 1.16-0 gzip archive created 2026-08-31 06:09:16 UTC. Original hash unchanged.
+
 Row 64, `tbguardians-pnb-2017-08-07`, received one independent Luna/xhigh/Fast replacement-owner audit from `inc_064_pnb_r2`; no session UUID was exposed. Root reconciled every source. El Pitazo and EFE name PNB in campaign lists; IT Projects lists exact `policianacional.gob.ve`; BBC Mundo/Hoy Los Ángeles reports that the Police site remained offline while other portals had returned; Freedom House later cites the campaign. The incident is retained as reported public-site unavailability, not proven defacement, DNS redirection, actor causality, internal-system access, data or police-operation impact.
 
 | Source | Separate result |
