@@ -340,7 +340,7 @@ Resume from ledger row 29, the earliest `Pending` row. Do not replay Batch 1 thr
 
 ### Latest applied checkpoint: Batch 23
 
-- Durable batch commit: pending in the current worktree; replace this note with the pushed content commit hash immediately after committing.
+- Durable batch commit: `22c529df063efed384c8241fcea2c03aaa158d28` on `t3code/review-incident-registries` (pushed to origin).
 - Completed ledger rows: 1–29. Batch 23 covers `provea-ddos-attempt-2017-03-09` under its unique `inc_029_provea` Luna/xhigh/Fast owner.
 - Completion state: 29 reviewed and 331 pending. Later worker results remain proposals until root-adjudicated, applied, exported, clean-restored, committed, and pushed.
 - Reviewed archive: `local-dumps/prod-full-dump.reviewed-in-progress.dump`, SHA-256 `b7fd1bd1859cfdc96b45233dda89cb9f1af1bf6596f875d4d99464720ba8f6d6`.
