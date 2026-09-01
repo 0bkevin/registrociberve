@@ -1383,3 +1383,16 @@ Do not replay Batch 1 through Batch 97 against this archive. Resume from ledger 
 - Continue grouping several fully adjudicated incidents into each checkpoint when practical. Grouping applies only to SQL/export/restore/commit overhead: never combine incident ownership, source results, X inspection or Root decisions.
 
 Do not replay Batch 1 through Batch 98 against this archive. Resume from ledger row 101, the earliest `Pending` row; rows 1–100 and the listed out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 99
+
+- Completed contiguous rows 1–102 plus out-of-order rows 176, 181, 183, 188, 196 and 200: **108 reviewed and 252 pending**. Earliest pending is row 103. Rows 101 and 102 each retained a unique exact Luna/xhigh/Fast owner, independent source helpers and a collaboration Luna/xhigh challenge; Root separately reconciled all sources, media, X records and graph fields, then grouped only the guarded persistence work.
+- Row 101 retains the confirmed 5 July 2022 IVSS `@ivssoficial` account misuse and fake-NFT promotion. Both exact posts were visibly rendered/read in a real browser. Venezuelan local time governs the incident and official-statement date; scam branding was removed as actor identity; access method, actor, clicks, losses and internal-data access remain unknown.
+- Row 102 retains an attributed Guacamaya/DDoSecrets Oryx publication. Armando.info independently reports journalist review of Oryx-attributed materials, but technical access, complete authenticity and the 133 GB/170,000/175,000 figures remain unverified. The embedded exact X teaser was browser/archive-inspected and excluded as context-only.
+- [batch-099.sql](incident-audit-sql/batch-099.sql) corrected five stored sources and both complete graphs, added three evidence rows, invalidated 55 stale local translations while preserving nine unchanged shared translations, and deleted no incident, victim, relationship or prior evidence row.
+- Reviewed archive SHA-256 `628ca746fe1737bafea2882f791b8c88eec64e0aaf6203694cbbba16ff1e72dc`; counts 360/1,255/622/261/372/360/8,059 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch099_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-01 04:35:49 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- The collaboration challenge for row 104 returned a complete low-confidence listing proposal and its slot was replenished one-for-one with row 106. Current collaboration workers cover rows 103, 105 and 106 at the runtime-enforced three-worker limit beside Root. Exact `gpt-5.6-luna`/xhigh is accepted; this API exposes no separate Fast selector.
+- Continue grouping several fully adjudicated incidents into each checkpoint when practical. Grouping applies only to SQL/export/restore/commit overhead; never combine incident ownership, per-source results, X/browser inspection or Root decisions.
+
+Do not replay Batch 1 through Batch 99 against this archive. Resume from ledger row 103, the earliest `Pending` row; rows 1–102 and the listed out-of-order rows are already applied.
