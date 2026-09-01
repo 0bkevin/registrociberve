@@ -3005,3 +3005,29 @@ The accepted graph uses 8 October 2021 solely as the listing/discovery date, wit
 - All seven integrity checks are zero in both live and clean-restored databases. All 16 public-table row counts and order-independent full-row hashes match exactly.
 - Reviewed custom archive SHA-256: `b704b218fbd5e21f28f1906bc00f17bdfc35725559b56227cd0a06caccb8cbee`; clean verification database: `incident_audit_batch096_verify`, PostgreSQL 18.6.
 - Archive: custom format 1.16-0, gzip, created 2026-09-01 03:44:07 UTC by PostgreSQL 18.6. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 97 — row 98 (`vk4PihG4SEcsLET7wuBhN`)
+
+### Decision and reconciliation
+
+Retain with material corrections as a low-confidence public listing, not a confirmed compromise. Cybercrimeinfo associated `unexca.edu.ve` with Bl@Ckt0r on 13 December 2021; the exact Ransomware.live page currently shows `unexca-edu-ve`, Blacktor and discovery at `2021-12-30 10:10 UTC`; Libre Expression repeated the association on 31 December with an alleged US$30,000 demand. No source confirms intrusion, execution of ransomware, encryption, exfiltration, publication, disruption or loss. The Luna owner, source helper and two challenges were proposals only; Root independently reconstructed the graph, rendered every page, inspected the full PDF and all substantive media, checked every exposed exact X status and applied [batch-097.sql](incident-audit-sql/batch-097.sql).
+
+| Evidence | Accessibility, identity/date | Actual support, quality and Root disposition |
+|---|---|---|
+| `vuCPS4SO_itwO5xfasWR9` | Cybercrimeinfo week-49 page live; Peter Lahousse; 13 December 2021 | Retained as media/corroborating/medium for its exact `Unexca.edu.ve | Bl@ckt0r | unexca.edu.ve | Venezuela` row. The page cites diverse/anonymous sources and supplies no original actor artifact or technical proof. |
+| `gsGlRe7MfGEvi9CbyHBed` | Exact Ransomware.live page visibly rendered; Blacktor; discovery `2021-12-30 10:10 UTC` | Retained as primary/medium for existence and current content of the tracker record only. Its visible disclaimer says it indexes public actor/open-web information and does not possess or inspect underlying stolen data. |
+| `6jnk5TqAjTciMedpgM0zs` | Exact official 360CERT 11-page PDF downloaded; report published 14 January 2022, correcting stored 16 December 2021 | Retained as security-research context/medium. Page 1 names Bl@ckt0r among new double-extortion families; page 6 contains `RKPT`, `Unexca.edu.ve` and `lipinskilogging.com` as adjacent cells in a three-organization row. It does not map UNEXCA to Bl@ckt0r. |
+| `audit-row98-libre-expression-20211231` | Libre Expression full live article; Fidel Plume; 31 December 2021 | Added as media/corroborating/low. It names UNEXCA as a target and reports an alleged demand and identity fields, but exposes no target-specific artifact or independent authentication. |
+
+### Browser, X, media and duplicate gate
+
+Root inspected six substantive Cybercrimeinfo images, all three Libre Expression images and the relevant rendered pages 1 and 6 of the 360CERT PDF. The images concern generic ransomware, Volvo, BlackCat, Nordic Choice, Abiom, automobiles or Entropy; none is an authenticated UNEXCA artifact. Four exact X IDs exposed only as page context were opened through official embeds: `1468713125457371139`, `1467264298237972484` and `1444651700766248965` visibly rendered; `1467523631437828099` returned `Not found`. All concern unrelated BlackCat, Cerber, SPAR or French ransomware context and were excluded.
+
+The accepted graph replaces the unsupported 30 November chronology with the 13 December public-listing date, leaves the attack/claim date unknown, lowers Bl@Ckt0r attribution and ransomware classification to low confidence, and leaves vector and observed impact/severity unknown. The 14 GB and 11,000-document figures were removed; the alleged demand is explicitly secondary. The canonical entity now uses its current official `https://www.unexca.org/` site while the incident relation preserves historical target domain `unexca.edu.ve`. No duplicate exists among 360 incidents. No incident, victim or source was deleted. Root's direct database count found 31 linked translations; 26 changed local translations were removed and five unchanged shared attacker/victim translations preserved.
+
+### Batch 97 transaction and restore checks
+
+- Post-transaction counts: 360 incidents, 1,244 evidence rows, 622 chronology rows, 261 victims, 372 incident-victim links, 360 verification rows and 8,175 translations.
+- All seven integrity checks are zero in both live and clean-restored databases. All 16 public-table row counts and order-independent full-row hashes match exactly.
+- Reviewed custom archive SHA-256: `c9d7097be779622a5fe4f7e6ad78efea48408b93940d8c0f3e144e62a38d2329`; clean verification database: `incident_audit_batch097_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip, created 2026-09-01 04:01:11 UTC by PostgreSQL 18.6. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.

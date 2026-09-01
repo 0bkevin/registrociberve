@@ -1359,3 +1359,14 @@ Do not replay Batch 1 through Batch 95 against this archive. Resume from ledger 
 - The user authorizes up to 50 concurrent subagents, subject only to the runtime's enforced hard limit. The current collaboration limit is four total agents. Standalone exact Luna/xhigh/Fast concurrency previously admitted 14 sessions but higher bursts returned 429; do not launch further standalone sessions until the uncertain prior process state is resolved, then replenish only known-finished slots.
 
 Do not replay Batch 1 through Batch 96 against this archive. Resume from ledger row 98, the earliest `Pending` row; rows 1–97 and the listed out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 97
+
+- Completed contiguous rows 1–98 plus out-of-order rows 176, 181, 183, 188, 196 and 200: 104 reviewed and 256 pending. Earliest pending is row 99. Row 98 has one exact Luna/xhigh/Fast owner, source helper and standalone challenge plus one collaboration Luna/xhigh challenge; Root independently cleared all source, PDF, image and X gates.
+- The UNEXCA record is retained only as a low-confidence public association with Bl@Ckt0r/Blacktor. Cybercrimeinfo and Ransomware.live establish listing provenance, while Libre Expression repeats an alleged demand. No reviewed material confirms intrusion, encryption, exfiltration, publication, disruption or loss. 360CERT's adjacent `RKPT | Unexca.edu.ve | lipinskilogging.com` cells are organizations, not an actor-victim mapping.
+- [batch-097.sql](incident-audit-sql/batch-097.sql) corrected all three stored sources and the full graph, added Libre Expression, normalized the current victim URL while preserving the historical domain, invalidated 26 stale local translations while preserving five unchanged shared translations, and deleted no incident, victim, evidence row or relationship.
+- Reviewed archive SHA-256 `c9d7097be779622a5fe4f7e6ad78efea48408b93940d8c0f3e144e62a38d2329`; counts 360/1,244/622/261/372/360/8,175 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch097_verify`: all seven integrity checks zero and all 16 public-table order-independent full-row hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-01 04:01:11 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Collaboration challenges continue for rows 99, 101 and 102; row 100's proposal is available. Slots are replenished one-for-one at the runtime-enforced limit of three workers beside Root. Exact Luna/xhigh is accepted; the collaboration API has no separate Fast selector.
+
+Do not replay Batch 1 through Batch 97 against this archive. Resume from ledger row 99, the earliest `Pending` row; rows 1–98 and the listed out-of-order rows are already applied.
