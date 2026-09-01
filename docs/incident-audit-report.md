@@ -2737,3 +2737,38 @@ No duplicate was found across all 360 incidents. Row 85 is a source-bounded aggr
 - All seven integrity checks are zero in both live and clean-restored databases. All 16 public-table row counts and canonical order-independent hashes match exactly.
 - Reviewed custom archive SHA-256: `188942ac1bc215498dbfc96618f13059a1651cb30edc957fd70283415fadca4a`; clean verification database: `incident_audit_batch087_verify`, PostgreSQL 18.6.
 - Archive: custom format 1.16-0, gzip, created 2026-09-01 00:20:03 UTC by PostgreSQL 18.6. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 88 adjudication and source-level results
+
+Row 89 (`s7OT_fxdSGCYVNRKlOOiu`) is retained with material corrections. The exact first-party La Gran Aldea post proves that the victim publicly reported an ongoing DDoS and limited access on 11 September 2020. IPYS Venezuela and the later RedesAyuda report place the start on 10 September and report mostly Venezuelan request IPs, approximately 700 visits per minute and about two days of impaired access, but publish no raw server/provider telemetry. Espacio Público instead says the portal returned shortly after the 11 September notice. The duration remains expressly conflicting. The Luna owner, source helper and additional challenge were proposals only; Root reconstructed the graph, rendered every accessible page and exact X card, inspected exposed media and applied [batch-088.sql](incident-audit-sql/batch-088.sql) transactionally.
+
+| Evidence ID | URL/accessibility | Actual support and identity/date | Root verdict and disposition |
+|---|---|---|---|
+| `audit-row89-x-lagranaldea-20200911` | Exact `@lagranaldea/1304472949534191616` official embed visibly rendered | Verified La Gran Aldea account; `2020-09-11T17:32:41Z`; says its portal was receiving a DDoS and access was limited; no dates beyond the post, metrics, logs, actor or media attachment | Added as primary/high for the victim's public report, not independent technical confirmation. |
+| `DpjIXZTsiwsCaMFSy5gMx` | Exact IPYS URL visibly stops at Cloudflare human verification | Exact title identifies a DDoS that impeded organic reader access. RedesAyuda page 36 cites this URL for mostly Venezuelan IPs and approximately 700 visits/minute | Retained as target-specific primary/medium with the inaccessible-body limitation and archive failures recorded. Challenge screenshot `d97ec9e2…`. |
+| `MzvAHRSk3qPLGmx9AO0o-` | TalCual full live 4,851-character article | TalCual, visible 11 September 2020. Quotes the exact victim statement; does not report IP geography, 700/minute or two days | Retained as contemporaneous corroborating/medium; placeholder date corrected. Full-page screenshot `4c64e9d9…`. |
+| `audit-row89-espacio-publico-20200913` | Espacio Público full live 3,466-character article | Visible 13 September 2020. Quotes the victim and says the portal returned shortly afterward | Added as contemporaneous corroborating/medium and the explicit counterpoint to the later two-day account. Screenshot `aa495041…`. |
+| `9NjFxRjjREHT7RlMUZ53_` | Voces del Sur full live 4,032-character article | Visible 23 October 2020. Main article and headline concern the separate October legal/DMCA outage; only its final retrospective paragraph supports the September DDoS, approximately 700 spam visits/minute and almost two days offline | Retained, normalized to HTTPS and downgraded to corroborating/medium; October headline/40-hour figure excluded from row 89. Screenshot `ca586ce4…`. |
+| `audit-row89-redesayuda-informe20` | Live RedesAyuda PDF, SHA-256 `4d5dfab5…`; page 36 visibly inspected | Reports two days, mostly Venezuelan IPs and approximately 700 visits/minute; footnotes identify the exact victim post and IPYS alert as its dependencies | Added as derivative security-research/medium. Page screenshot `a8c0567d…`; no independent telemetry. |
+| `audit-row89-freedom-house-2021` | Freedom House full live 71,054-character report | JSON-LD published 20 September 2021. Reports that La Gran Aldea was targeted by DDoS in September 2020 and cites the exact victim post | Added as independent-publisher corroboration/medium, while recording its dependence on the victim post. Full-page screenshot `c755fe8a…`. |
+
+### Batch 88 exact X and media results
+
+| Exact status | Browser result | Incident relevance | Media result |
+|---|---|---|---|
+| `@lagranaldea/1304472949534191616` | Exact verified-account card visible; screenshot `5062fa71…` | Primary September DDoS/limited-access statement | No attachment. |
+| `@espaciopublico/1304481130326953984` | Exact card visible; screenshot `e39e37d7…` | Derivative September report quoting the victim | Quoted first-party card only. |
+| `@ipysvenezuela/1314976023126171650` | Exact card visible; screenshot `02b4507a…` | Separate October false-copyright outage | Attached mobile 404 screenshot inspected (`216549a7…`); no September evidence. |
+| `@lagranaldea/1315346716267294720` | Exact card visible; screenshot `26108035…` | Separate October reputation/legal episode | Google-result screenshot about Haiman El Troudi inspected (`103ff7d5…`). |
+| `@lagranaldea/1315395623491981315` | Exact card visible; screenshot `d4571e92…` | Recovery from the separate October episode | Generic portal-active graphic inspected (`5b0aca91…`). |
+
+The Voces hero was separately rendered and is a screenshot of the Haiman El Troudi article (`0e8846ee…`), not DDoS telemetry. TalCual's separately rendered hero is a generic terminal/filesystem stock image from a 2019 upload (`2fcc594f…`). No page or X image establishes traffic, duration or operator. Root removed the unsupported references to Gustavo Perdomo and Jorge Giménez: those articles belong to the distinct November 2023 La Gran Aldea incident.
+
+No duplicate was found across the 360 incidents. The November 2023 La Gran Aldea DDoS has different dates, publications and facts. The October 2020 legal/DMCA takedown is also distinct and remains contextual only. The transaction added four evidence rows, corrected all three original rows and the complete incident graph, invalidated 26 stale incident-local translations while preserving the two unchanged global attacker/victim translations, and deleted no incident, victim, evidence row or relationship.
+
+### Batch 88 transaction and restore checks
+
+- Post-transaction counts: 360 incidents, 1,225 evidence rows, 618 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows and 8,457 translations.
+- All seven integrity checks are zero in both live and clean-restored databases. All 16 public-table row counts and canonical order-independent hashes match exactly.
+- Reviewed custom archive SHA-256: `a5884c8aadc2f377c3219da4d9b7cb025fe17ffd5d55250b7d96a90096077e64`; clean verification database: `incident_audit_batch088_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip, created 2026-09-01 00:37:24 UTC by PostgreSQL 18.6. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.

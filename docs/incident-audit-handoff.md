@@ -1242,3 +1242,17 @@ Do not replay Batch 1 through Batch 86 against this archive. Resume from ledger 
 - The user authorizes up to 50 concurrent one-incident subagents subject to runtime limits. Replenish only slot-for-slot at the demonstrated three collaboration plus 14 standalone ceiling to avoid 429s; never bundle incidents or mark completion from a bulk heuristic.
 
 Do not replay Batch 1 through Batch 87 against this archive. Resume from ledger row 89, the earliest `Pending` row.
+
+### Latest applied checkpoint: Batch 88
+
+- Completed contiguous rows 1–89 plus out-of-order rows 176, 181, 183, 188, 196 and 200: 95 reviewed and 265 pending. Earliest pending is row 90. Row 89 owner `cli-089-r5`, source helper `cli-089-source-r6` and challenge helper `cli-089-source-r9` are independent exact Luna/xhigh/Fast assignments; Root independently rendered every accessible source, all five exact X cards and every substantive image before adjudication.
+- The La Gran Aldea record is retained for the victim's first-party DDoS/limited-access report. Later claims of a 10 September start, mostly Venezuelan request IPs, approximately 700 visits/minute and about two days are derivative and lack raw telemetry; Espacio Público's shorter recovery account is preserved as a conflict.
+- Voces del Sur primarily documents the separate October legal/DMCA takedown, with only its final paragraph relevant to September. TalCual is fully live and dated 11 September. The IPYS body remains behind Cloudflare but its exact title and RedesAyuda citation are preserved. Four target-specific sources were added; no source or incident was deleted.
+- [batch-088.sql](incident-audit-sql/batch-088.sql) corrected the seven-source graph and full incident metadata, removed the 2023 article contamination, invalidated 26 stale incident-local translations while preserving two unchanged global attacker/victim translations, and deleted no incident, victim, evidence row or relationship.
+- Reviewed archive SHA-256 `a5884c8aadc2f377c3219da4d9b7cb025fe17ffd5d55250b7d96a90096077e64`; counts 360/1,225/618/260/371/360/8,457 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch088_verify`: all seven integrity checks zero and all 16 public-table canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-01 00:37:24 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Exact standalone Luna/xhigh/Fast challenges for rows 89 and 94 returned. The 11 remaining row-91–102 challenges, two slot-for-slot replacements on rows 104–105, and the unique long-running row-90 replacement owner restore exactly 14 standalone sessions at the demonstrated safe ceiling.
+- Collaboration challenges for rows 96, 103, 335 and 353 are available. Current helpers cover rows 107, 108 and 109 at the runtime-enforced three-worker limit beside Root. The collaboration API accepts exact Luna/xhigh but exposes no Fast selector, so that limitation remains explicit.
+- The user authorizes up to 50 concurrent one-incident subagents subject to runtime limits. Replenish only slot-for-slot at the demonstrated three collaboration plus 14 standalone ceiling to avoid 429s; never bundle incidents or mark completion from a bulk heuristic.
+
+Do not replay Batch 1 through Batch 88 against this archive. Resume from ledger row 90, the earliest `Pending` row.
