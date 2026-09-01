@@ -1396,3 +1396,15 @@ Do not replay Batch 1 through Batch 98 against this archive. Resume from ledger 
 - Continue grouping several fully adjudicated incidents into each checkpoint when practical. Grouping applies only to SQL/export/restore/commit overhead; never combine incident ownership, per-source results, X/browser inspection or Root decisions.
 
 Do not replay Batch 1 through Batch 99 against this archive. Resume from ledger row 103, the earliest `Pending` row; rows 1–102 and the listed out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 100
+
+- Completed contiguous rows 1–105 plus out-of-order rows 176, 181, 183, 188, 196 and 200: **111 reviewed and 249 pending**. Earliest pending is row 106. Each row had a unique exact Luna/xhigh/Fast owner and independent source work/challenge; Root separately reconciled every graph/source/media/X result before grouping persistence.
+- Rows 103 and 104 retain only low-confidence public LockBit listings for `makler.com.ve` and Amazing Global. No intrusion, encryption, exfiltration or impact is confirmed. Makler's mismatched RedPacket/CCInfo row was corrected to the exact live CCInfo table; Amazing's later Dispossessor `Duplicate Entry` remains an unresolved tracker relationship.
+- Row 105 remains one explicit aggregate of two separately described threads—Palpitar Instagram account-channel outcomes and a Noticia y Punto probable DNS restriction—because silently introducing an unaudited incident 361 or dropping valid provenance would violate the fixed inventory. No common actor, cause or operation is inferred. Four exact target X posts and all attached media were visibly inspected in Chromium.
+- [batch-100.sql](incident-audit-sql/batch-100.sql) corrected nine stored source rows and all three graphs, added five evidence rows and one chronology row, invalidated 73 stale local translations while preserving 11 unchanged shared translations, and deleted no incident, victim, relationship or evidence row.
+- Reviewed archive SHA-256 `27dc6b7fc978eec40ce31271ff5fc6b9f57883789b2d5e2e12cc740b41eeead5`; counts 360/1,260/623/261/372/360/7,986 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch100_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-01 04:48:40 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Current collaboration workers cover rows 106–108 at the runtime-enforced three-worker limit beside Root. Exact `gpt-5.6-luna`/xhigh is accepted; the collaboration API exposes no Fast selector. Replenish each completed slot one-for-one and continue grouped persistence only after incident-level adjudication.
+
+Do not replay Batch 1 through Batch 100 against this archive. Resume from ledger row 106, the earliest `Pending` row; rows 1–105 and the listed out-of-order rows are already applied.

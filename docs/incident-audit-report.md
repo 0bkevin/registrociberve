@@ -3114,3 +3114,56 @@ The DDoSecrets page's exact embedded X post `1550947848023310336` was inspected 
 - All seven integrity checks returned zero in the live and clean-restored databases. All 16 public-table row counts and canonical order-independent full-row hashes matched exactly.
 - Reviewed custom archive SHA-256: `628ca746fe1737bafea2882f791b8c88eec64e0aaf6203694cbbba16ff1e72dc`; clean verification database: `incident_audit_batch099_verify`.
 - Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-01 04:35:49 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 100 — rows 103–105 (`LgLyuj0rXfmED2tutNLiZ`, `FCX7Qi7Qkl7nFghFkr96v`, `zyDNUoQJEOExpIjuG2rSY`)
+
+Three unique one-incident Luna/xhigh/Fast owners, their independent source helpers and separate collaboration challenges supplied proposals. Root independently re-read the complete graphs and every final source, checked all exposed exact X posts in Chromium after T3 preview explicitly became unavailable, inspected target/substantive media and applied [batch-100.sql](incident-audit-sql/batch-100.sql). Grouping was limited to persistence overhead.
+
+### Row 103 — public Makler listing
+
+Verdict: **retain with material corrections as a low-confidence listing**. The sources repeatedly associate `makler.com.ve` with LockBit on 14–15 September 2022. None proves intrusion, ransomware execution, encryption, exfiltration, data publication, impact or the incident date. A separate December 2021 `grupomakler.com` listing is unresolved historical context, not a proven duplicate.
+
+| Evidence | Individual result |
+|---|---|
+| `WT5KSW9vCe9F29u6InkHp` — [Ransomware.live](https://ransomware.live/id/bWFrbGVyLmNvbS52ZUBsb2NrYml0Mw) | Exact page rendered: `makler.com.ve`, Lockbit3, discovered 14 September 21:11 UTC. Retained as primary/medium for listing provenance only; the tracker disclaimer and unrelated current infostealer enrichment prevent incident confirmation. No target leak artifact is displayed. |
+| `0u4z_ppD6YYXdCMnBf6or` — [BreachSense canonical target page](https://www.breachsense.com/breaches/makler-data-breach/) | Exact page says Makler, `makler.com.ve`, LockBit, 15 September and `Leak Size N/A`. Retained as corroborating/medium. The previous monthly URL is preserved in traceability; generic LockBit image SHA `5290ab89…` has no target content. |
+| `If02EZVNA6Y8pJscom4gC` — [CCInfo week 37](https://www.ccinfo.nl/menu-nieuws-trends/cyberaanvallen-weekoverzichten/1029188_overzicht-cyberaanvallen-week-37-2022) | The row had a RedPacket URL with CCInfo metadata; RedPacket rendered only a Cloudflare challenge. It was corrected, not deleted, to the exact live CCInfo page, whose 19 September table lists `makler.com.ve / LockBit / Venezuela`. Retained as aggregate corroborating/medium with DarkTracer/common-feed dependence disclosed. |
+
+The long CCInfo page exposes five exact posts: `1569698738339463174`, `1570584747071639552`, `1570342395581206531`, `1570577801790783493` and `1570600708680060929`. Root loaded each official embed in Chromium; all visibly concern OakBend, Uber or Bisamware and none mentions Makler. They were excluded. The accepted graph makes 14 September a listing date, lowers attribution/classification/severity to low, leaves vector/impact unknown and removes positive data/exfiltration assertions. Twenty-three stale local translations were removed; three unchanged shared translations remain.
+
+### Row 104 — public Amazing Global listing
+
+Verdict: **retain with material corrections as a low-confidence listing**. BreachSense and CCInfo preserve the 12 December 2022 LockBit/domain tuple. Ransomware.live later records Dispossessor, a 19 April 2024 discovery, estimated 12 December date and `Duplicate Entry`; that does not resolve whether the entry is a republication, related operator or second event.
+
+| Evidence | Individual result |
+|---|---|
+| `3bjwWziVc8EpuUEQ87plc` — [BreachSense canonical page](https://www.breachsense.com/breaches/amazing-global-de-venezuela-data-breach/) | Exact page visibly records Amazing Global, `amazing-global.com`, LockBit, 12 December and `Leak Size N/A`. Retained as primary/medium for the listing; its current credential-enrichment disclaimer says the data is not necessarily related. Generic LockBit image is not target evidence. |
+| `jJW_w7WRjdXYb-ynlLoBE` — [Ransomware.live](https://ransomware.live/id/YW1hemluZy1nbG9iYWwuY29tQGRpc3Bvc3Nlc3Nvcg) | Tracker metadata and target image separately inspected. The image says `Leaked Data`, `Published`, target domain and uploaded 12 December, but exposes no file listing, content or hash; SHA `bdf16e9b…`. Retained as corroborating/medium for the later record/public claim, not confirmed exfiltration. |
+| `audit-row104-ccinfo-week50-2022` — [CCInfo week 50](https://www.ccinfo.nl/menu-nieuws-trends/cyberaanvallen-weekoverzichten/1124223_overzicht-cyberaanvallen-week-50-2022) | Added as contemporaneous corroborating/medium. Exact 19 December page lists `amazing-global.com / LockBit / Venezuela / 12-12-2022 09:04`; DarkTracer/common-feed dependence disclosed. Generic week header SHA `7b482312…` is not target evidence. |
+
+CCInfo exposes exact PT SWARM post `1503360681978077185`; Root rendered it in Chromium and read its Veeam-vulnerability content, which is unrelated and excluded. A second chronology event now records only the 2024 tracker discovery. Exfiltration remains a public claim because of the preserved actor-site presentation, while confirmation, data impact and operational effects are NULL/unknown. Severity and attribution are low. Twenty-four stale local translations were removed and three shared translations preserved. No database duplicate or deletion candidate exists.
+
+### Row 105 — explicit two-thread aggregate
+
+Verdict: **retain with material corrections**. The original row merged (a) Palpitar Trujillano's repeated Instagram channel losses and (b) a separate probable DNS-access restriction affecting Noticia y Punto. Creating a new 361st incident without an individual owner would violate the fixed audit inventory, while dropping either valid branch would lose provenance. Root therefore retained the row as an explicit non-causal aggregate: both threads remain, but no common actor, operation or mechanism is asserted.
+
+| Evidence | Individual result |
+|---|---|
+| `_pVmJzgTqSFFuQFkgtxvv` — [Espacio Público](https://espaciopublico.ong/hackean-cuenta-en-instagram-del-medio-palpitar-trujillano/) | Direct interview, 2 January 2023. Supports the reported 10/15/20/25 December sequence, CICPC complaint and unknown actor. Retained primary/high for reported occurrence, not four technical takeovers or common authorship. Byline `Andrés Briceño Sulbarán` conflicts with communiqué signature `Andrés Brisbarán`. |
+| `EX5CV5K1IIL7CGLeAPMES` — [Efecto Cocuyo](https://efectococuyo.com/la-humanidad/bloqueos-desconexiones-y-censura-el-informe-de-ipys-venezuela-sobre-los-derechos-digitales-en-2022/) | Broad IPYS-report summary; displayed local date corrected to 25 May 2023 (UTC metadata 26 May). Retained context/medium, not independent target confirmation; current hero is editorial only. |
+| `yBtkswIQ__YONf8FByYS0` — [IPYS combined alert](https://ipysvenezuela.org/alerta/alerta-ipysve-plataformas-digitales-de-dos-medios-se-vieron-vulnerados-en-diciembre/) | Live 29 December 2022 institutional-monitoring alert; supports both separately described branches and embeds all four exact posts. Retained primary/high with source scope explicit; IPYS is not Meta, an ISP or either victim. |
+| `o6hxZE-N-AhYWpPo0urMM` — [Infobae](https://www.infobae.com/venezuela/2023/05/25/censura-en-venezuela-el-instituto-prensa-y-sociedad-denuncio-40-casos-de-bloqueo-a-medios-digitales-en-2022/) | Gastón Calvo, 25 May 2023. Retained context/medium only for the Noticia/IPYS annual-report branch. It is derivative and its press/censorship images are generic. |
+| `audit-row105-palpitar-x-1603560741398880256` — [replacement-channel post](https://x.com/PalpitarT/status/1603560741398880256) | Exact victim card visible: 15 December local, directs readers to an alternative account. Added timeline/medium; 1:49 video poster shows staff, not the access mechanism (SHA `2b0620d5…`). |
+| `audit-row105-palpitar-x-1605343924419182593` — [20 December victim post](https://x.com/PalpitarT/status/1605343924419182593) | Exact victim post/media visible, publicly characterizes a third attack and affected staff. Added primary/medium for the statement, not technical attribution; full communiqué SHA `67e4e8fa…`. |
+| `audit-row105-palpitar-x-1607472675877707779` — [formal victim communiqué](https://x.com/PalpitarT/status/1607472675877707779) | Exact card and full media visible; 26 December communiqué describes the prior-day fourth account outcome and continued alternate channels. Added official-statement/primary/high for the victim claim, not common actor or internal compromise; SHA `92131460…`. |
+| `audit-row105-ipys-x-1606334698090815488` — [exact IPYS/OONI post](https://x.com/ipysvenezuela/status/1606334698090815488) | Exact card/media visible: IPYS says OONI detected potential DNS blocks from Cantv, Digitel and Movistar. Attached 23 December Cantv result says probably blocked by DNS manipulation and warns false positives can occur; SHA `4555bea5…`. Added primary/high for the observation, not ISP intent. |
+
+All four target X posts and their video/image media were visibly inspected; no HTTP status was used as proof. The accepted chronology begins with the 10 December Meta suspension (not itself a hack), preserves reported subsequent account outcomes, notes the 22/23 December Noticia date difference and replaces the 2 January article event with the exact 26 December victim communiqué. Both classification branches remain at medium confidence; channel availability/integrity effects are supported, but internal systems/data, duration and a common cause are not. Twenty-six stale local translations were removed and five unchanged attacker/victim/link translations preserved. No incident or relationship was deleted.
+
+### Batch 100 transaction and restore checks
+
+- One guarded transaction adjudicated three independently reviewed incidents, corrected nine stored source rows, added five evidence rows and one chronology event, and invalidated 73 stale incident-local translations.
+- Post-transaction counts: 360 incidents, 1,260 evidence rows, 623 chronology rows, 261 victims, 372 incident-victim links, 360 verification rows and 7,986 translations.
+- All seven integrity checks returned zero in live and clean-restored databases. All 16 public-table canonical full-row counts/hashes matched exactly.
+- Reviewed custom archive SHA-256: `27dc6b7fc978eec40ce31271ff5fc6b9f57883789b2d5e2e12cc740b41eeead5`; clean verification database: `incident_audit_batch100_verify`.
+- Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-01 04:48:40 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
