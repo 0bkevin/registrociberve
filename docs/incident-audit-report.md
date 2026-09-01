@@ -3167,3 +3167,54 @@ All four target X posts and their video/image media were visibly inspected; no H
 - All seven integrity checks returned zero in live and clean-restored databases. All 16 public-table canonical full-row counts/hashes matched exactly.
 - Reviewed custom archive SHA-256: `27dc6b7fc978eec40ce31271ff5fc6b9f57883789b2d5e2e12cc740b41eeead5`; clean verification database: `incident_audit_batch100_verify`.
 - Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-01 04:48:40 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 101 — rows 106–108 (`TZLSHWHEQ5tCsjaPsO5yv`, `Rv_JPQ7HZUVFUjgnpmGZZ`, `28LbMQE3yABdXPc7r5qma`)
+
+Each incident retained its unique Luna/xhigh/Fast owner and independent source helpers, and received a separate Luna/xhigh collaboration challenge. Root independently queried every graph, rendered or otherwise recovered every stored page, inspected all substantive media, and visibly loaded all exact X cards exposed by accepted/context pages. [batch-101.sql](incident-audit-sql/batch-101.sql) groups only persistence overhead.
+
+### Row 106 — Cervecería Regional / Play public claim
+
+Verdict: **retain with material corrections as a low-confidence public claim/listing**. The evidence supports that Play publicly listed C.A. Cervecería Regional and that secondary sources circulated 18/22/26 December dates. It does not confirm compromise, ransomware execution, encryption, exfiltration, authentic data publication or operational impact.
+
+| Evidence | Individual source result |
+|---|---|
+| `btk3AuRJs2n8YYDhLAkEI` — [Ransomware.live](https://ransomware.live/id/Q2VydmVjZXLDrWEgUmVnaW9uYWxAcGxheQ==) | Exact page fully rendered: Cervecería Regional, Play, discovered 22 December 2022 10:36 UTC. Retained primary/medium for listing provenance only. The page disclaims possession/access to stolen content and shows no target artifact. |
+| `audit-src-cerveceria-databreaches-20260705` — [DataBreaches](https://databreaches.net/2022/12/30/bits-n-pieces-trozos-y-piezas-21/) | Direct Root Chromium reached a Cloudflare block; the exact body was independently recovered through a text reader and matched the owner's rendered content. It reports a Play listing on 18 December, an alleged dump on 26 December, no victim notice and no reply. Retained corroborating/medium as attributed secondary reporting, not authentication. |
+| `audit-row106-ccinfo-week51-2022` — [CCInfo week 51](https://www.ccinfo.nl/menu-nieuws-trends/cyberaanvallen-weekoverzichten/1130432_overzicht-cyberaanvallen-week-51-2022) | Added corroborating/medium. Exact 26 December page lists Cervecería Regional / Play / domain / Venezuela and 22 December 08:31. Aggregate monitoring lineage prevents incident confirmation. |
+
+CCInfo exposes exact X statuses `1604426250059059205` and `1605176126967615489`. Root visibly rendered both cards. FalconFeeds discusses three other Play targets—its three inspected images show OPUS IT Services, Creta Farm and H-Hotels—and Rabobank discusses its own service issue. Neither supports Cervecería. BreachSense and Codebook were also inspected: they repeat the listing/date allegations, but provide no independent technical artifact. The official site confirms entity identity only. The graph now distinguishes the reported 18 December listing, 22 December tracker observation and alleged 26 December publication; classification, attribution and severity are low, and every confirmed impact remains unknown. Twenty-three stale local translations were removed and three unchanged shared translations preserved.
+
+### Row 107 — Telares de Palo Grande / Bl00dy public claim
+
+Verdict: **retain with material corrections as an unconfirmed public actor/domain claim**. The earliest accessible observation is 3 January 2023, not 2 January. Neither the repeated listing nor later relay proves access, encryption, exfiltration, files, interruption or loss.
+
+| Evidence | Individual source result |
+|---|---|
+| `jdrrNOLSEpIoCxlrdBzLf` — [Codebook](https://codebook.machinarecord.com/threatreport/24508) | Full 13 January article rendered/read. The Venezuela paragraph says Bl00dy claimed an attack against “Telas Palo Grande” and posted screenshots/CSV files as alleged proof on Telegram. Retained primary/medium for the reported claim; its Silobreaker lineage and lack of original artifacts are explicit. |
+| `audit-src-telares-hacknotice-20260706` — [HackNotice Facebook post](https://www.facebook.com/hacknoticefeed/posts/bl00dy-ransomware-gang-encrypted-the-network-servers-of-company-allegedly-hacked/751986189813747/) | Exact post visibly rendered: HackNotice Hack Feed, Facebook ID `100057646201637`, 20 February 2023. It repeats alleged encryption of `telarespg.com`, contains malformed residual text and only a generic preview. Retained corroborating/low as a relay, never encryption proof. |
+| `audit-row107-ccinfo-week01-2023` — [CCInfo week 01](https://www.ccinfo.nl/menu-nieuws-trends/cyberaanvallen-weekoverzichten/1147811_overzicht-van-slachtoffers-cyberaanvallen-week-01-2023) | Added corroborating/medium. Exact page/table gives `telarespg.com / Bl00dy / Venezuela / 03-01-2023 03:19`; timestamp meaning/timezone and common-feed dependence remain unresolved. |
+
+The CCInfo page's five exact posts—`1607201512719007745`, `1609962445136617482`, `1609754235557777408`, `1609826533560160257` and `1609261929855320067`—were each visibly rendered. They concern an Atlanta firm, Potsdam, Deezer or SickKids and are excluded. No target-specific X post exists. The current official company site establishes `C.A. Telares de Palo Grande` and its current domain; `telarespg.com` remains only the historical claimed target. Unsupported Active Directory structure and positive impact flags were removed. Twenty-six local translations were invalidated; the three unchanged global/industry translations remain.
+
+### Row 108 — 100%Banco / LockBit 3.0 public claim
+
+Verdict: **retain with material corrections as a low-confidence listing**. Multiple contemporaneous trackers support the 7 January 2023 public tuple, but the supposed original proxy is now parked and no victim/forensic confirmation, file sample, encryption, exfiltration, publication, outage or loss was found.
+
+| Evidence | Individual source result |
+|---|---|
+| `THLoi6FcmNmXqvy6hrPCo` — [historical onion.ly pointer](https://lockbitapt2d73krlbewgv27tquljgxr33xbwwsp6rkyieto7u4ncead.onion.ly/post/0Ue8nuLFPYZyT9Ul63b937f0dc12b) | Exact URL rendered only a parked domain-for-sale page. Retained primary/low solely as historical provenance; it currently proves no post text, date or event. No archive/media survived. |
+| `-qkMNw7iyUoQswdbRH-0O` — [Hackmanac](https://hackmanac.com/news/hacks-of-the-day-07-01-2023) | Direct Chromium met Cloudflare; exact target block was independently read through a text reader. It lists 100%Banco/domain/Venezuela/LockBit3, miscellaneous documents, “all” exfiltrated data and a 19 January deadline. Retained primary/medium for reported listing labels, not actual data theft/publication. |
+| `1UIF0rJ6a9XpJltEXjBjV` — [Ransomware.live](https://ransomware.live/id/MTAweDEwMGJhbmNvLmNvbUBsb2NrYml0Mw) | Exact page rendered: domain, Lockbit3, Venezuela, discovered 7 January 12:09 UTC. Retained corroborating/medium; its disclaimer and unrelated current HudsonRock enrichment prevent stronger use. |
+| `Amy3ESPCG2PacbOVtwhWK` — [El Diario](https://eldiario.com/2023/04/19/hackers-amenazaron-banco-de-venezuela-tras-presunto-ciberataque/) | Full 19 April article by Jordan Flores rendered/read. A short contextual paragraph repeats the January 100%Banco claim/deadline and says the bank made no public statement. Retained context/medium; the article and all its incident media primarily concern the distinct Banco de Venezuela event. |
+| `audit-row108-ccinfo-week01-2023` — [CCInfo week 01](https://www.ccinfo.nl/menu-nieuws-trends/cyberaanvallen-weekoverzichten/1147811_overzicht-van-slachtoffers-cyberaanvallen-week-01-2023) | Added corroborating/medium. Exact target row says `100x100banco.com / LockBit / Venezuela / 07-01-2023 09:22`; no target artifact is shown. |
+| `audit-row108-ransomfeed-5724` — [Ransomfeed ID 5724](https://www.ransomfeed.it/index.php?id_post=5724&page=post_details) | Added corroborating/medium after Root rendered the complete detail: domain, lockbit3, Venezuela, financial sector, 7 January 10:58:51, RF hash and **0 GB** published. The 0-GB field contradicts Hackmanac's “all” wording but cannot prove absence of acquisition. |
+
+El Diario embeds exact Banco de Venezuela statuses `1648789648561283083` and `1648714108999458818`; both cards and all three images were visibly rendered and inspected. They show the separate April 2023 BDV statement/LockBit page, not 100%Banco. The five exact CCInfo statuses were likewise individually visible and unrelated. No HTTP status was used as proof. The final graph records Hackmanac's all-data wording versus Ransomfeed's 0-GB field as unresolved conflict, keeps the 19 January date only as a claimed deadline, withdraws positive confidentiality/data impact, and lowers attribution/classification/severity. Thirty local translations were invalidated and three unchanged shared translations preserved.
+
+### Batch 101 transaction and restore checks
+
+- One guarded transaction corrected eight stored evidence rows and all three complete graphs, added four individually inspected evidence rows and one chronology event, invalidated 79 stale local translations, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,264 evidence rows, 624 chronology rows, 261 victims, 372 incident-victim links, 360 verification rows and 7,907 translations.
+- All seven integrity checks returned zero in live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts/hashes matched exactly.
+- Reviewed custom archive SHA-256: `3a8c40942018a5caacbed39cd4141e72e4a5c232c40008e70b7024a78d44094a`; clean verification database: `incident_audit_batch101_verify`.
+- Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-01 05:05:46 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
