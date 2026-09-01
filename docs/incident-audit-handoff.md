@@ -1228,3 +1228,17 @@ Do not replay Batch 1 through Batch 85 against this archive. Resume from ledger 
 - The user authorizes up to 50 concurrent one-incident subagents subject to runtime limits. Replenish only slot-for-slot at the demonstrated three collaboration plus 14 standalone ceiling to avoid the prior 429 burst; never bundle incidents or mark completion from a bulk heuristic.
 
 Do not replay Batch 1 through Batch 86 against this archive. Resume from ledger row 88, the earliest `Pending` row.
+
+### Latest applied checkpoint: Batch 87
+
+- Completed contiguous rows 1–88 plus out-of-order rows 176, 181, 183, 188, 196 and 200: 94 reviewed and 266 pending. Earliest pending is row 89. Row 88 owner `cli-088-r5` and source helper `cli-088-source-r6` are independent exact Luna/xhigh/Fast assignments; Root independently rendered the complete sources, six exact X cards and every substantive image before adjudication.
+- The El Diario record is retained for its first-party HTTP DDoS report and temporary availability impact. Approximately three hours, 18.23 million requests and 500,000 from one IP are victim-reported figures without independent telemetry; later RedesAyuda and CIDH transcriptions conflict on the single-IP count and duration.
+- Freedom House 2020 does not name El Diario and predates the incident period; the stored IPYS URL documents La Gran Aldea. Both were detached only from row 88 and remain preserved on their pertinent incidents. Live target-specific Espacio Público corroboration was added.
+- [batch-087.sql](incident-audit-sql/batch-087.sql) corrected the source associations and full graph, invalidated 21 stale incident-local translations while preserving the unchanged global attacker/victim translations, and deleted no incident, victim or relationship.
+- Reviewed archive SHA-256 `188942ac1bc215498dbfc96618f13059a1651cb30edc957fd70283415fadca4a`; counts 360/1,221/618/260/371/360/8,483 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch087_verify`: all seven integrity checks zero and all 16 public-table canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-01 00:20:03 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Exact standalone Luna/xhigh/Fast helper proposals are now available for rows 334–358. With all planned first-pass owners/helpers through row 360 returned or assigned, the released exact-session capacity was reused for additional independent source challenges on rows 89 and 91–102. Together with the unique long-running row-90 replacement owner, this restores exactly 14 standalone sessions at the demonstrated safe ceiling.
+- Collaboration proposals are available through rows 359 and 360; current helpers cover row 353 and difficult high-source rows 335 and 96 at the runtime-enforced three-worker limit beside Root. The API accepts exact Luna/xhigh but exposes no Fast selector, so that limitation remains explicit.
+- The user authorizes up to 50 concurrent one-incident subagents subject to runtime limits. Replenish only slot-for-slot at the demonstrated three collaboration plus 14 standalone ceiling to avoid 429s; never bundle incidents or mark completion from a bulk heuristic.
+
+Do not replay Batch 1 through Batch 87 against this archive. Resume from ledger row 89, the earliest `Pending` row.

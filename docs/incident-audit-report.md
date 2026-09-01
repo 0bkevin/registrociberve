@@ -2704,3 +2704,36 @@ The transaction corrected all three evidence rows and the incident, date summary
 - All seven integrity checks are zero in both live and clean-restored databases. All 16 public-table row counts and canonical order-independent hashes match exactly.
 - Reviewed custom archive SHA-256: `bf2dad2d930fa8b8260fa7724e743e00eee4614b4dccf9b8b5da922e06c75071`; clean verification database: `incident_audit_batch086_verify`, PostgreSQL 18.6.
 - Archive: custom format 1.16-0, gzip, created 2026-08-31 23:59:48 UTC by PostgreSQL 18.6. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 87 adjudication and source-level results
+
+Row 88 (`Z979BripPzMqeFyxcivkn`) is retained with corrections. El Diario's direct report and exact X status support a 26 July 2020 HTTP DDoS claim, an approximately three-hour portal outage, 18.23 million reported homepage requests in under an hour and approximately 500,000 from one IP. Espacio Público contemporaneously repeated the report and said the site returned with help from WordPress Engine's technical team. No provider logs, raw traffic export, independent telemetry or operator attribution was published. The Luna owner and source helper were proposals only; Root rendered the attached pages, reconciled all six exact X cards and their media, inspected every substantive article image, read the later Freedom House/RedesAyuda/CIDH synthesis and applied [batch-087.sql](incident-audit-sql/batch-087.sql) transactionally.
+
+| Original evidence ID | URL/accessibility | Actual support and identity/date | Root verdict and disposition |
+|---|---|---|---|
+| `w3ze_GEXltAWd-2Ce4XwJ` | `https://eldiario.com/2020/07/27/ataques-ddos-un-mecanismo-de-censura-a-medios-de-comunicacion/`; full live 10,320-character article | Julián Castillo / El Diario; published and updated 27 July 2020 7:55 p.m. -04:00. First-party support for the reported DDoS, 26 July outage, approximate three hours and traffic figures; no independent telemetry or actor | Retained as primary/high. Full-page screenshot `4f91f0aa…`; three article images and all six exact embedded X cards inspected separately. |
+| `VX1IBHjnjPQuxyraOsduV` | `https://freedomhouse.org/country/venezuela/freedom-net/2020`; full live 79,160-character report | Freedom House, 14 October 2020. Its coverage period ends before row 88 and its target passage names Crónica.uno, Noticiero Digital, CNVE24 and El Pitazo, not El Diario | Detached from row 88 as non-target context; the same URL remains preserved on rows 85 and 87. |
+| `F4dLr3pgeEoyt6Nu6yGLj` | IPYS URL for “Portal de La Gran Aldea sufrió ataque de DDoS…”; exact browser page visibly stops at Cloudflare challenge | The title and RedesAyuda footnote 106 show that it documents La Gran Aldea's September event, not El Diario | Detached from row 88; the same URL remains preserved on row 89. |
+| `audit-row88-espacio-publico-20200727` | `https://espaciopublico.ong/atacan-el-sitio-web-de-el-diario/`; full live 3,462-character page | Espacio Público, 27 July 2020. Repeats El Diario's 18.23m/500k figures and IP-country statement; reports restoration with WordPress Engine assistance | Added as contemporaneous target-specific corroboration/medium, explicitly derivative. Page screenshot `fd1b94c…`; exact X card and quoted attachment inspected. |
+
+### Batch 87 exact X and media results
+
+| Exact status | Browser result | Content support | Media verdict |
+|---|---|---|---|
+| `@eldiario/1287460103382335490` | Exact official card visible; `2020-07-26T18:49:43Z`; screenshot `a8950c8d…` | First-party HTTP DDoS, 18.23m and 500k statement | One attached El Diario article-preview image (`f1129287…`), visibly unrelated to the DDoS. |
+| `@ipysvenezuela/1287760557643366403` | Exact card visible; `2020-07-27T14:43:37Z`; screenshot `165debbd…` | Derivative report quoting El Diario | Quotes the same unrelated preview image. |
+| `@espaciopublico/1287737284075421699` | Exact card visible; `2020-07-27T13:11:08Z`; screenshot `467408d5…` | Derivative report and explicit restoration statement | Quotes the same unrelated preview image. |
+| `@ElPitazoTV/839884598746234880` | Exact card visible; `2017-03-09T17:04:27Z`; screenshot `bdbf1f51…` | Historical El Pitazo comparator, unrelated to row 88 | Communiqué image inspected (`7e275a46…`). |
+| `@VendataOrg/993948929665454080` | Exact card visible; `2018-05-08T20:21:06Z`; screenshot `1b36611b…` | Historical Vendata comparator, unrelated | No substantive attachment. |
+| `@ipysvenezuela/993955953044312064` | Exact card visible; `2018-05-08T20:49:00Z`; screenshot `4df62308…` | Derivative historical Vendata comparator, unrelated | No substantive attachment. |
+
+El Diario's three substantive article images were opened separately: a generic DDoS stock hero (`fcd8e2e5…`), a generic topology diagram (`69040421…`) and a generic global attack map (`97f84d00…`); none is incident evidence. The later RedesAyuda PDF was downloaded from its live canonical host (SHA-256 `4d5dfab5…`) and page 36 visually inspected (`a8c0567d…`): it says 1.5 million requests from one IP, conflicting with El Diario's 500,000, while citing the primary article. The CIDH 2020 report says approximately 10 hours and cites El Diario/IPYS, conflicting with the victim's approximately three hours. Both later figures are recorded as derivative discrepancies rather than promoted to confirmed facts.
+
+No duplicate was found across all 360 incidents. Row 85 is a source-bounded aggregate for other media and a different period; row 89 is La Gran Aldea's September event. The transaction removed two wrong associations, added one target-specific source, corrected the full graph, invalidated 21 stale incident-local translations while preserving the unchanged global unknown-attacker and victim translations, and deleted no incident, victim or relationship.
+
+### Batch 87 transaction and restore checks
+
+- Post-transaction counts: 360 incidents, 1,221 evidence rows, 618 chronology rows, 260 victims, 371 incident-victim links, 360 verification rows and 8,483 translations.
+- All seven integrity checks are zero in both live and clean-restored databases. All 16 public-table row counts and canonical order-independent hashes match exactly.
+- Reviewed custom archive SHA-256: `188942ac1bc215498dbfc96618f13059a1651cb30edc957fd70283415fadca4a`; clean verification database: `incident_audit_batch087_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip, created 2026-09-01 00:20:03 UTC by PostgreSQL 18.6. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
