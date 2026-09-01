@@ -2954,3 +2954,30 @@ Root separately inspected the official 16, 17 and 20 September cards, the PRIMIC
 - All seven integrity checks are zero in both live and clean-restored databases. All 16 public-table row counts and order-independent full-row hashes match exactly.
 - Reviewed custom archive SHA-256: `9f161ce5b8b1e43b0dd766aa93530066b32194ea7d7c43e84f2937d5fae7f7fb`; clean verification database: `incident_audit_batch094_verify`, PostgreSQL 18.6.
 - Archive: custom format 1.16-0, gzip, created 2026-09-01 03:03:37 UTC by PostgreSQL 18.6. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 95 — row 90 (`ldlp-dgcim-db-destruction-claim-2020-09`)
+
+### Decision and reconciliation
+
+Retain with material corrections as an unverified actor claim. The exact 18 September 2020 `@LDLP2020` post is still visibly available through the official Twitter browser embed and says the group had destroyed a DGCIM database on the preceding Tuesday. Two articles published on 10 October reproduce that claim and actor-controlled screenshots, while expressly noting that no official or independent confirmation existed. None of the material authenticates a host, system, session, destructive action, extraction, service interruption or impact. The individual Luna/xhigh/Fast replacement owner supplied a proposal only; Root reconstructed the graph, rendered every source and exact X card, inspected all substantive media, rejected one unsupported domain correction, and applied [batch-095.sql](incident-audit-sql/batch-095.sql).
+
+| Evidence | Browser/accessibility, identity/date | Actual support, media and Root disposition |
+|---|---|---|
+| `audit-row90-x-ldlp-1306948795830333442` | Exact official X embed visibly rendered; Los Libertadores de la Patria / `@LDLP2020`; `2020-09-18T13:30:49Z` | Added as threat-actor claim/primary/low. It proves publication of the destruction claim, not the event. Root separately inspected the FelaMiMail inbox labeled DGCIM, `dgim.int` network listing, Issabel PBX panel and visible GIF thumbnail; all are actor-controlled and unauthenticated. |
+| `audit-src-ldlp-dgcim-db-destruction-claim-2020-09-1` | Miami Diario full live article; Daniel Brito; 10 October 2020 | Retained as media/corroborating/low. It quotes the 18 September DGCIM claim, links two exact 24 September posts, and says there was no official statement. Root inspected its generic SEBIN photo, desktop capture, DGCIM-labeled webmail capture and generic hacker image. |
+| `audit-src-ldlp-dgcim-db-destruction-claim-2020-09-2` | El Político full live article; Fernando Núñez-Noda; visible date 10 October 2020, correcting stored 24 September | Retained as media/corroborating/low. It reports alleged SEBIN/DGCIM access and explicitly says there was no regime reaction or independent confirmation. Root inspected its generic hero, actor proclamation, desktop, DGCIM webmail and command-shell images; its prediction of future confidential-document publication is not observed impact. |
+
+### Exact X and media gate
+
+Root loaded all three exact status IDs exposed by the two stored pages through official browser-rendered embeds. All three visibly rendered with account and timestamp: `1306948795830333442` (18 September claim and four media items), `1309195894936530947` (24 September political proclamation) and `1309195900808560644` (24 September desktop, note, webmail and command-shell images). The later cards contain little or no visible post text but retain actor provenance and their attachments. The eight unique X attachments and nine article images were each downloaded from the browser-resolved media URLs and visually inspected; two article captures are binary-identical copies of actor media. Images show interfaces and labels consistent with the allegation but have no chain of custody or independent authentication.
+
+The accepted graph keeps 18 September as the public claim date, lowers attribution and claimed-destruction classification confidence to low, leaves the access vector and observed severity unknown, and clears unsupported confidentiality, integrity, data, people and systems impact assertions. `service_disrupted=false` remains only because that schema column is non-null; the impact narrative explicitly says disruption was not established. The incident-victim link was normalized to the canonical accented name and `dgim.mil.ve` domain. Root rejected the proposal to null that domain because the shared canonical victim already uses it and historical/official-profile references support it; no unsupported `dgcim.mil.ve` substitution was made.
+
+No duplicate exists among all 360 incidents. The March 2020 SEBIN claim, September 2021 DGCIM document-publication claim and two August 2024 DGCIM claims have different dates, claimed actors or underlying events. No incident, victim or evidence row was deleted. Twenty-nine stale incident-local translations were removed; the unchanged shared attacker and victim translations were preserved.
+
+### Batch 95 transaction and restore checks
+
+- Post-transaction counts: 360 incidents, 1,242 evidence rows, 622 chronology rows, 261 victims, 372 incident-victim links, 360 verification rows and 8,221 translations.
+- All seven integrity checks are zero in both live and clean-restored databases. All 16 public-table row counts and order-independent full-row hashes match exactly.
+- Reviewed custom archive SHA-256: `fe9b4da4a4e9f5ff06ff2795dd7ea74b3a203292a864b3fd0a6cf73900ca3c54`; clean verification database: `incident_audit_batch095_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip, created 2026-09-01 03:26:57 UTC by PostgreSQL 18.6. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
