@@ -1347,3 +1347,15 @@ Do not replay Batch 1 through Batch 94 against this archive. Resume from ledger 
 - The user authorizes up to 50 concurrent subagents, subject only to the runtime's enforced hard limit. Every assignment remains one incident only; no incident/source is completed by bulk heuristic, and Root must reconcile every proposal before DML.
 
 Do not replay Batch 1 through Batch 95 against this archive. Resume from ledger row 97, the earliest `Pending` row; rows 1–96 and the listed out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 96
+
+- Completed contiguous rows 1–97 plus out-of-order rows 176, 181, 183, 188, 196 and 200: 103 reviewed and 257 pending. Earliest pending is row 98. Row 97 owner `cli-097`, source helper `cli-097-source-r6` and challenge `cli-097-source-r9` are independent exact Luna/xhigh/Fast assignments; Root independently rendered the accepted pages and inspected their imagery.
+- The DUSA record is retained only as a low-confidence public LockBit 2.0 listing dated 8 October 2021. Ransomware.live and Cybercrimeinfo establish publication/listing provenance, but no source confirms intrusion, encryption, exfiltration, files for sale, operational impact, a 2022 event or LockBit 3.0 involvement.
+- [batch-096.sql](incident-audit-sql/batch-096.sql) corrected the stored evidence and complete graph, added the contemporaneous Cybercrimeinfo table, invalidated 20 stale incident-local translations while preserving two unchanged shared translations, and deleted no incident, victim, evidence row or relationship.
+- Reviewed archive SHA-256 `b704b218fbd5e21f28f1906bc00f17bdfc35725559b56227cd0a06caccb8cbee`; counts 360/1,243/622/261/372/360/8,201 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch096_verify`: all seven integrity checks zero and all 16 public-table order-independent full-row hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-01 03:44:07 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Current collaboration challenges cover rows 98–100 at the runtime-enforced three-worker ceiling beside Root. Exact `gpt-5.6-luna`/xhigh is accepted; the collaboration API exposes no separate Fast selector, which is recorded rather than silently relabeled.
+- The user authorizes up to 50 concurrent subagents, subject only to the runtime's enforced hard limit. The current collaboration limit is four total agents. Standalone exact Luna/xhigh/Fast concurrency previously admitted 14 sessions but higher bursts returned 429; do not launch further standalone sessions until the uncertain prior process state is resolved, then replenish only known-finished slots.
+
+Do not replay Batch 1 through Batch 96 against this archive. Resume from ledger row 98, the earliest `Pending` row; rows 1–97 and the listed out-of-order rows are already applied.

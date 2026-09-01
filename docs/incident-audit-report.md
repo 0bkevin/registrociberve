@@ -2981,3 +2981,27 @@ No duplicate exists among all 360 incidents. The March 2020 SEBIN claim, Septemb
 - All seven integrity checks are zero in both live and clean-restored databases. All 16 public-table row counts and order-independent full-row hashes match exactly.
 - Reviewed custom archive SHA-256: `fe9b4da4a4e9f5ff06ff2795dd7ea74b3a203292a864b3fd0a6cf73900ca3c54`; clean verification database: `incident_audit_batch095_verify`, PostgreSQL 18.6.
 - Archive: custom format 1.16-0, gzip, created 2026-09-01 03:26:57 UTC by PostgreSQL 18.6. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 96 — row 97 (`k8NVJo5ewtmkOzNO8yEh-`)
+
+### Decision and reconciliation
+
+Retain with material corrections as a low-confidence public LockBit 2.0 listing, not a confirmed compromise. The exact Ransomware.live page currently identifies `dusa.com.ve`, Lockbit2 and discovery at `2021-10-08 14:48 UTC`; its own disclaimer says it indexes information published by ransomware operators and open-web sources and does not possess the underlying stolen material. A contemporaneous Cybercrimeinfo weekly table lists the same domain, actor, country and date, but may derive from the same actor-monitoring lineage and is not independent technical confirmation. No reviewed source establishes intrusion, encryption, exfiltration, files offered for sale, operational impact, a 2022 event or LockBit 3.0 involvement. The Luna owner, source helper and challenge supplied proposals only; Root independently rendered the pages, read their content and inspected their imagery before applying [batch-096.sql](incident-audit-sql/batch-096.sql).
+
+| Evidence | Browser/accessibility, identity/date | Actual support, quality and Root disposition |
+|---|---|---|
+| `5o03JWJfojkxs_W4rwtZ6` | Exact Ransomware.live victim page rendered in Chromium; current page shows `dusa.com.ve`, Lockbit2 and `2021-10-08 14:48 UTC` discovery | Retained as primary/medium for the existence and present content of the public listing only. The site disclaimer and lack of underlying artifacts prevent treating it as incident confirmation. Its dynamically supplied logo and page branding are generic and were inspected. |
+| `audit-row97-ccinfo-week40-2021` | Cybercrimeinfo week-40 overview rendered in full; Peter Lahousse; published/modified 11 October 2021 | Added as corroborating/low. Its exact table row says `dusa.com.ve | LockBit | dusa.com.ve | Venezuela`; the same-publisher LockBit index repeats the tuple. It corroborates public listing history but may share lineage with actor trackers. Generic “week overview” artwork was inspected and supplies no technical evidence. |
+
+### Browser, provenance and duplicate gate
+
+Root also rendered the Cybercrimeinfo LockBit index, the current DUSA corporate site, a retrospective ZATAZ LockBit list and Breach House pagination. DUSA's site confirms the entity/domain and Venezuelan operation but contains no incident acknowledgment. ZATAZ repeats the same 8 October tuple retrospectively; Breach House did not expose the target under current pagination. These were retained as research context rather than additional database evidence. Neither accepted source exposes an exact X/Twitter status, so the X browser rule is not applicable.
+
+The accepted graph uses 8 October 2021 solely as the listing/discovery date, with `attacker_claimed_at=NULL`. It preserves ransomware classification at low confidence and LockBit 2.0 as a low-confidence claimed actor, leaves the vector and observed impact unknown, and sets severity to unknown/low confidence. `service_disrupted=false` remains only because the column is non-null; the narrative states that disruption was not established. No duplicate exists among all 360 incidents. No incident, victim, evidence row or relationship was deleted. Twenty incident-local stale translations were removed while the unchanged shared attacker and victim translations were preserved.
+
+### Batch 96 transaction and restore checks
+
+- Post-transaction counts: 360 incidents, 1,243 evidence rows, 622 chronology rows, 261 victims, 372 incident-victim links, 360 verification rows and 8,201 translations.
+- All seven integrity checks are zero in both live and clean-restored databases. All 16 public-table row counts and order-independent full-row hashes match exactly.
+- Reviewed custom archive SHA-256: `b704b218fbd5e21f28f1906bc00f17bdfc35725559b56227cd0a06caccb8cbee`; clean verification database: `incident_audit_batch096_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip, created 2026-09-01 03:44:07 UTC by PostgreSQL 18.6. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
