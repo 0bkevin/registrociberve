@@ -3218,3 +3218,54 @@ El Diario embeds exact Banco de Venezuela statuses `1648789648561283083` and `16
 - All seven integrity checks returned zero in live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts/hashes matched exactly.
 - Reviewed custom archive SHA-256: `3a8c40942018a5caacbed39cd4141e72e4a5c232c40008e70b7024a78d44094a`; clean verification database: `incident_audit_batch101_verify`.
 - Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-01 05:05:46 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 102 — rows 109–111 (`qpev-false-copyright-restriction-2023-03-04`, `1FsLg8H5Atweongg5j7wV`, `okXI2zOvXk-o1qPBtdR6l`)
+
+Each incident retained a unique Luna/xhigh/Fast owner and independent source helpers, and received a separate exact Luna/xhigh collaboration challenge. Root independently queried each graph, rendered every accepted source, inspected every substantive image and visibly verified every exact X card before applying [batch-102.sql](incident-audit-sql/batch-102.sql). The SQL groups only persistence overhead.
+
+### Row 109 — false copyright complaint impersonating Roberto Deniz
+
+Verdict: **retain with corrections as a documented impersonation/copyright-process abuse incident**. QPEV and El Nacional reported administrative/editorial restrictions lasting approximately 26 and more than 13 hours. No reviewed evidence establishes credential theft, technical account compromise, exfiltration, a general public-site outage or the responsible actor.
+
+| Evidence | Individual source result |
+|---|---|
+| `audit-src-qpev-false-copyright-restriction-2023-03-04-1` — [Voces del Sur / IPYS](https://vocesdelsurunidas.org/incidentes/portales-de-el-nacional-y-que-pasa-en-venezuela-fueron-limitados-tras-falsa-denuncia-por-plagio%EF%BF%BC/) | Exact article rendered/read. Published 20 March with 17 March dateline; gives the March 4–6 intervals, false address, preventive removal, denials and restoration. Retained primary/high as institutional victim-account reporting, not provider/forensic proof. The 1080×600 image is only El Nacional/QPEV branding. |
+| `audit-row109-roberto-deniz-x-1632800337491795969` — [Roberto Deniz](https://x.com/robertodeniz/status/1632800337491795969) | Added corroborating/high. Exact official embed visibly showed `@robertodeniz`, 6 March 2023 and his statement that `rdeniz.armandoinfo@gmail.com` was a false address used to force republicators to remove the report. It does not identify the sender or prove provider mechanics. |
+
+IPYS's annual report, Armando.Info, El Universal México, El Carabobeño and the CIDH/OEA report were individually inspected. The CIDH/OEA's May date conflicts with contemporaneous March sources and is preserved as a secondary-source error. Exact status `1633110479798239232` visibly returned `Not found`; El Nacional statuses `1632182890476781575` and `1641902160467181571` rendered but provide editorial context only. The two relevant article images are branding/newspaper context, not technical artifacts. The final graph replaces two `compromise` chronology types with `other`, removes phishing/integrity overstatement, retains fraud/impersonation and medium severity, and invalidates 24 local translations while preserving seven shared translations.
+
+### Row 110 — Ferretería EPA / Royal public listing
+
+Verdict: **retain with material corrections as a low-confidence public Royal claim**. Four trackers converge on a 10 March 2023 listing, but none confirms access, ransomware execution, encryption, exfiltration, publication, disruption or loss.
+
+| Evidence | Individual source result |
+|---|---|
+| `gWZIbcL4A1oUnuwKbiqLq` — [Ransomware.live](https://ransomware.live/id/RmVycmV0ZXLDrWEgRVBBQHJveWFs) | Exact page rendered: Ferretería EPA, `epaenlinea.com`, Royal, Venezuela, discovered 10 March 09:18 UTC. Its preserved 1280×961 Royal-page screenshot was visually inspected and shows 2 March and `0%`; neither establishes an intrusion date or absence of acquisition/publication. Retained primary/medium for listing provenance. |
+| `ILNxLqYQMMSz-RvdNKRa1` — [Binary Response](https://binary-response.com/ransomware-tracker/victim/httpswwwepaenlineacom.html) | Exact page rendered: Royal/domain, 10 March and `Data Published: Not yet published`, plus an explicit unverified-claim disclaimer. Retained corroborating/medium only for the public listing. |
+| `e9lP5k0SQnKD9Oix7AeCM` — [CCInfo week 10](https://www.ccinfo.nl/menu-nieuws-trends/cyberaanvallen-weekoverzichten/1233496_overzicht-van-slachtoffers-cyberaanvallen-week-10-2023) | Exact table rendered: Ferretería EPA / Royal / domain / 10 March, but country `El Salvador`. This conflicts with Ransomware.live, Ransomfeed and official Venezuelan legal identity. Retained context/medium with the conflict explicit. |
+| `audit-row110-ransomfeed-6390` — [Ransomfeed ID 6390](https://www.ransomfeed.it/index.php?id_post=6390&page=post_details) | Added corroborating/medium after exact detail render: Ferretería EPA, Royal, Venezuela, 10 March 09:18:53, RF hash and 0 GB. The field does not prove that no data were accessed or would later be published. |
+
+CCInfo's six exact X cards—`1625031735460208642`, `1626288868898004993`, `1553823393140580352`, `1632834103111213056`, `1622838659689988098` and `1632623293089071104`—were each visibly rendered. They concern Aspera/Spark vulnerabilities, Buhti, Hospital Clínic or Eye4Fraud and are excluded. All exposed source/X media were inspected and none concerns EPA beyond the preserved Royal listing image. The graph now records the 2/10 March and Venezuela/El Salvador conflicts, withdraws positive confidentiality/data/exfiltration impact, and lowers attribution, classification and severity. Twenty-four local translations were invalidated and three shared translations preserved.
+
+### Row 111 — temporary teleSUR content alteration
+
+Verdict: **retain with material corrections**. The content alteration and recovery within minutes are confirmed by an archived official teleSUR statement, Patricia Villegas's exact post, contemporary reporting and portal captures. TeamHDP remains a claimed actor; the access route, continuing-access claim and any data exposure are not independently verified.
+
+| Evidence | Individual source result |
+|---|---|
+| `PgCLQ8rGGTAcCMBAjOJuX` — [Infobae](https://www.infobae.com/venezuela/2023/04/12/telesur-denuncio-un-hackeo-tras-publicar-mensajes-que-pedian-libertad-para-venezuela-y-los-presos-politicos/) | Exact full article rendered/read. It reproduces the victim statement, affected publishing-user wording and political posts. All three target images were inspected. Retained corroborating/medium; no telemetry or forensic attribution. |
+| `R44l6ew4G-qFoJBp5Df3b` — [Efecto Cocuyo](https://efectococuyo.com/la-humanidad/hackean-portal-del-telesur-en-espanol-con-mensajes-a-favor-de-presos-politicos/) | Exact full article and collage rendered. It repeats Villegas and observed normal operation on 12 April. Retained corroborating/medium; publisher-independent but evidentially dependent on the same statement/images. |
+| `audit-row111-telesur-wayback-20230412034028` — [archived official teleSUR statement](https://web.archive.org/web/20230412034028if_/https://www.telesurtv.net/news/telesur-denuncia-hackeo-pagina-web-espanol-20230411-0036.html) | Added official/high. Root rendered the exact Wayback capture: teleSUR says a publishing-capable user was hacked during the night of 11 April, control was recovered and security would be reinforced. Its `09:46 -04:00` metadata conflicts with its nighttime narrative/X chronology and is not treated as the event time. |
+| `audit-row111-patricia-x-1645959194603048962` — [Patricia Villegas](https://x.com/pvillegas_tlSUR/status/1645959194603048962) | Added primary/high. Exact card visibly states the Spanish site was hacked for minutes and control recovered; timestamp is 01:17 UTC on 12 April / 22:17 local on 11 April. |
+| `audit-row111-teamhdp-x-1645941428315406337` — [SistemFail claim](https://x.com/FailSistem/status/1645941428315406337) | Added primary/medium for actor claim only. Exact embed now identifies `@comandpsa` under the historical `@FailSistem` URL and says `TELESUR #HACKED #TeamHDP`. Both attached portal screenshots were visibly inspected. |
+| `audit-row111-teamhdp-x-1646002135190872065` — [SistemFail follow-up](https://x.com/FailSistem/status/1646002135190872065) | Added context/low. Exact card claims continuing access and correspondence review. All four attached screenshots were inspected and show historical 2018/2020 emails; they do not prove 2023 exfiltration or their acquisition route. |
+
+The graph now treats the publishing user as teleSUR's reported fact but leaves the initial vector unknown, preserves TeamHDP as `claimed_actor`, records the victim/actor disagreement about continuing access, and does not convert old email screenshots into a confirmed breach. Severity is low with high occurrence and medium overall/attribution confidence. The distinct 2024 Anonymous/teleSUR DDoS record is not a duplicate. Fourteen local translations were invalidated and six shared translations preserved.
+
+### Batch 102 transaction and restore checks
+
+- One guarded transaction corrected six stored evidence rows and all three complete graphs, added six individually inspected evidence rows, invalidated 62 stale local translations, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,270 evidence rows, 624 chronology rows, 261 victims, 372 incident-victim links, 360 verification rows and 7,845 translations.
+- All seven integrity checks returned zero in live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts/hashes matched exactly.
+- Reviewed custom archive SHA-256: `0a7d1b96e20708634e032e1499bcf4b02a9cd889de724bade4f2a6913ade5f7e`; clean verification database: `incident_audit_batch102_verify`.
+- Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-01 05:24:48 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.

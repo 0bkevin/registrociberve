@@ -1420,3 +1420,15 @@ Do not replay Batch 1 through Batch 100 against this archive. Resume from ledger
 - Current collaboration challenges cover rows 109–111 at the runtime-enforced three-worker limit beside Root. Exact `gpt-5.6-luna`/xhigh is accepted; the API exposes no separate Fast selector. Grouping remains limited to persistence overhead.
 
 Do not replay Batch 1 through Batch 101 against this archive. Resume from ledger row 109, the earliest `Pending` row; rows 1–108 and the listed out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 102
+
+- Completed contiguous rows 1–111 plus out-of-order rows 176, 181, 183, 188, 196 and 200: **117 reviewed and 243 pending**. Earliest pending is row 112. Rows 109–111 each retained a unique exact Luna/xhigh/Fast owner, independent source helpers and a separate collaboration Luna/xhigh challenge; Root independently reconciled every graph/source/media/X result.
+- Row 109 retains a documented impersonation/false-copyright complaint that caused temporary editorial/admin restrictions at QPEV and El Nacional; it is not represented as technical compromise, credential theft, exfiltration or a confirmed general outage. Row 110 retains only a low-confidence Royal listing involving Ferretería EPA. Row 111 retains a confirmed brief teleSUR content alteration with TeamHDP explicitly limited to a public actor claim.
+- [batch-102.sql](incident-audit-sql/batch-102.sql) corrected six stored evidence rows and all three complete graphs, added six independently inspected evidence rows, invalidated 62 stale local translations while preserving 16 unchanged shared translations, and deleted no incident, source, victim or relationship.
+- All 13 exact X records exposed by accepted/context sources were separately browser-inspected: four for row 109, six for row 110 and three for row 111. One unavailable Deniz status is explicitly `Not found`; unrelated CCInfo/El Nacional posts were excluded; all six TeamHDP attached images were inspected and the historical 2018/2020 emails were not treated as 2023 exfiltration. No HTTP status was used as proof.
+- Reviewed archive SHA-256 `0a7d1b96e20708634e032e1499bcf4b02a9cd889de724bade4f2a6913ade5f7e`; counts 360/1,270/624/261/372/360/7,845 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch102_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-01 05:24:48 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Current collaboration challenges cover rows 112–114 at the runtime-enforced three-worker limit beside Root. Exact `gpt-5.6-luna`/xhigh is accepted; the collaboration API exposes no separate Fast selector. Grouping remains limited to persistence overhead.
+
+Do not replay Batch 1 through Batch 102 against this archive. Resume from ledger row 112, the earliest `Pending` row; rows 1–111 and the listed out-of-order rows are already applied.
