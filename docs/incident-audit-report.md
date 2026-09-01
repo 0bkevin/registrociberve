@@ -2888,3 +2888,36 @@ The accepted graph preserves two chronology events: the low-confidence 2 August 
 - All seven integrity checks are zero in both live and clean-restored databases. All 16 public-table row counts and canonical order-independent hashes match exactly.
 - Reviewed custom archive SHA-256: `81639dfe472678c23a69c02548b6d3d754d6b77474041b6166c65b60c295f51f`; clean verification database: `incident_audit_batch092_verify`, PostgreSQL 18.6.
 - Archive: custom format 1.16-0, gzip, created 2026-09-01 02:14:41 UTC by PostgreSQL 18.6. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 93 — row 95 (`5xd-GbXZCXHIOY7XjyAU0`)
+
+### Decision and reconciliation
+
+Retain with material corrections as an unverified document-publication claim. Contemporaneous pages and publicly downloadable files support that TeamHDP/System Failure claimed to publish documents attributed to the DGCIM concerning operations in Colombia on 14 September 2021. They do not authenticate the documents, establish how they were obtained, prove compromise of a DGCIM system, or verify completeness. SEBIN appears only as contextual terminology in some reporting and is not a victim of this record. The Luna owner, source helper and challenge were proposals only; Root rendered every stored and added source, inspected all 15 downloadable Office/PDF artifacts, checked all nine exact X IDs and inspected the substantive media before applying [batch-093.sql](incident-audit-sql/batch-093.sql).
+
+| Evidence ID | URL/accessibility | Actual support, identity/date and quality | Root verdict and disposition |
+|---|---|---|---|
+| `kSuRhXT-L7iaozDwMrHfw` | DataConfirmada full live page and eight direct downloads | Metadata `2021-09-14T15:17:47Z`; reports the claim and links seven DOCX files plus one PPT. Every file was downloaded, text-inspected and hashed; none independently authenticates provenance | Retained as the strongest public artifact/medium for publication provenance only. The incident image was inspected. Sensitive alleged personal information is not reproduced. |
+| `RylwZvu6P9MOaCPs-VEai` | TheFreedomPost full live page | Visible 14 September 2021; reproduces the actor claim and nine exact X links without independent technical authentication | Retained as contemporaneous attribution/medium. It supplies the complete exact-post inventory, not independent proof of access. |
+| `audit-row95-x-tamara-1437828567921045505` | Exact official X embed visibly rendered | `@TAMARA_SUJU`, 14 September 2021; alleges publication of DGCIM-related documents and displays one attachment | Added as primary evidence-role/medium for the public allegation only. Attachment inspected and hashed; it contains sensitive alleged personal information and is not reproduced. |
+| `audit-row95-x-tamara-1437833506390937607` | Exact official X embed visibly rendered | Same account/date; quotes the preceding post and repeats the allegation with the same image | Added as corroborating/low because it is the same account and artifact, not an independent source. |
+| `hmqZiwf0YiZKjxYVaJ3jw` | CyberShafarat full live page and seven direct PDFs | Visible 17 September 2021. Seven linked PDFs remain accessible, totaling 160 pages; every PDF was downloaded, text-inspected and hashed | Retained as corroborating/medium for public availability, not document authenticity or intrusion. The target-profile image was inspected; sensitive content is not reproduced. |
+| `YDVgk2cjRC2qOQfui6nEE` | Infobae full live article | Visible 26 October 2021; derivative of Israel Hayom and describes alleged DGCIM material in broader Hezbollah/Iran reporting | Retained as later context/medium. Generic illustration inspected; no independent technical proof. |
+| `MUHLWT4BhsatHl1UUx3rv` | La Patilla full live June 2022 article | Concerns a distinct TeamHDP publication involving the Armada's Junta Permanente de Evaluación; generic hacker image inspected | Detached from row 95 as contaminated evidence. It remains preserved on distinct incident `UtEfx9noKIrz-w9RUZGW9`. |
+| `unC6n8DEvR7v7uh5em7jr` | Infobae full live June 2022 article | Also concerns the distinct Armada event; generic hacker image inspected | Detached from row 95 and preserved on the separate Armada incident. |
+| `8ltvVvoTO8Zcg8XksnQkS` | ABC exact URL failed DNS resolution | Stored title concerns Venezuelan Naval Intelligence, not this DGCIM event; no recoverable target-specific content or archive was found | Detached from row 95 as inaccessible and incident-mismatched. No other incident or source row was deleted. |
+
+### Exact X, attachment and media gate
+
+Root loaded all nine numeric status IDs through the official browser embed. Tamara Suju IDs `1437828567921045505` and `1437833506390937607` visibly rendered with the account, text, date and common image. The seven `@failure_sistem` IDs `1437813283684225032`, `1437815295557709825`, `1437816201367990278`, `1437816776230940673`, `1437818213195296772`, `1437819970168184833` and `1437820269897322504` each visibly returned `Not found`. Article quotation and surviving downloads were retained as provenance but were not substituted for browser verification of those unavailable posts.
+
+All seven CyberShafarat PDFs were separately downloaded and inspected: 26, 29, 23, 20, 31, 22 and 9 pages, respectively, totaling 160 pages. All eight DataConfirmada Office files were likewise separately downloaded, inspected and hashed. These artifacts contain alleged operational and personal information, so the audit records their availability and provenance without reproducing sensitive data. The exact visible X attachment SHA-256 is `61d96dd7d409652c0c0ef3e800625acc71a2adb68bcf534ed8e4a75ef42a54d0`.
+
+The accepted graph uses 14 September 2021 as the low-confidence public/claim date. It retains TeamHDP as a low-confidence claimed actor, classifies the event as claimed disclosure of confidential information at medium confidence, leaves the vector and actual system/data/person impact unknown, and uses medium severity with low confidence. The 2022 chronology entry and three contaminated evidence associations were removed; two claim chronology events remain. No duplicate exists among all 360 incidents: the June 2022 Armada event is separately represented by `UtEfx9noKIrz-w9RUZGW9`. No incident or victim was deleted. Fifty-nine stale incident-local translations were removed while five unchanged shared attacker/victim translations were preserved.
+
+### Batch 93 transaction and restore checks
+
+- Post-transaction counts: 360 incidents, 1,236 evidence rows, 620 chronology rows, 261 victims, 372 incident-victim links, 360 verification rows and 8,291 translations.
+- All seven integrity checks are zero in both live and clean-restored databases. All 16 public-table row counts and canonical order-independent hashes match exactly.
+- Reviewed custom archive SHA-256: `bbd87fbb79e70c3114d9b3c6e44e0d3a838bacb367e6ce076b33c7d7c80a7dde`; clean verification database: `incident_audit_batch093_verify`, PostgreSQL 18.6.
+- Archive: custom format 1.16-0, gzip, created 2026-09-01 02:32:57 UTC by PostgreSQL 18.6. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
