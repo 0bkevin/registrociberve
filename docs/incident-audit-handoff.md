@@ -1214,3 +1214,17 @@ Do not replay Batch 1 through Batch 84 against this archive. Resume from ledger 
 - The user authorizes up to 50 concurrent one-incident subagents subject to runtime limits. Replenish only slot-for-slot at the demonstrated three collaboration plus 14 standalone ceiling; never bundle incidents or mark completion from a bulk heuristic.
 
 Do not replay Batch 1 through Batch 85 against this archive. Resume from ledger row 87, the earliest `Pending` row.
+
+### Latest applied checkpoint: Batch 86
+
+- Completed contiguous rows 1–87 plus out-of-order rows 176, 181, 183, 188, 196 and 200: 93 reviewed and 267 pending. Earliest pending is row 88. Row 87 owner `cli-087-r5` and source helper `cli-087-source-r6` are independent exact Luna/xhigh/Fast assignments; Root independently reconstructed the graph, rendered every source and inspected every incident image before adjudication.
+- The Héroes de la Salud record is retained for VE sin Filtro's documented false DNS responses observed on CANTV, look-alike domain and personal-data form. Successful submissions/exfiltration, victim count, operator identity and government-command attribution remain unconfirmed. Efecto Cocuyo and Freedom House are useful public corroboration but substantially depend on VE sin Filtro.
+- Root inspected the complete three pages, VE sin Filtro social preview and four technical images, Efecto Cocuyo incident hero and Freedom House passage. No attached page exposes an incident-specific exact X status; Freedom House's 21 unrelated X links had already been separately browser-checked in Batch 84 and were not counted as row-87 evidence.
+- [batch-086.sql](incident-audit-sql/batch-086.sql) corrected the three evidence rows and full graph, removed the erroneous March chronology event, invalidated 34 stale incident-local/victim translations while preserving four unchanged global attacker translations, and deleted no incident, victim or relationship.
+- Reviewed archive SHA-256 `bf2dad2d930fa8b8260fa7724e743e00eee4614b4dccf9b8b5da922e06c75071`; counts 360/1,222/618/260/371/360/8,504 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch086_verify`: all seven integrity checks zero and all 16 public-table canonical hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-08-31 23:59:48 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Exact standalone Luna/xhigh/Fast source proposals are newly available for rows 334, 335, 340, 345 and 347. Their released slots were replenished one-for-one with rows 354–358; together with rows 343, 344, 346, 348–352 and the unique long-running row-90 replacement owner, the pool remains exactly at the demonstrated 14-session safe ceiling.
+- Collaboration source-helper proposals are newly available for rows 339, 341 and 342. Current one-incident collaboration helpers cover rows 353, 359 and 360 at the runtime-enforced limit of three workers beside Root. The API accepts exact Luna/xhigh but exposes no Fast selector, so that limitation remains explicit.
+- The user authorizes up to 50 concurrent one-incident subagents subject to runtime limits. Replenish only slot-for-slot at the demonstrated three collaboration plus 14 standalone ceiling to avoid the prior 429 burst; never bundle incidents or mark completion from a bulk heuristic.
+
+Do not replay Batch 1 through Batch 86 against this archive. Resume from ledger row 88, the earliest `Pending` row.
