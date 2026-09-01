@@ -1456,3 +1456,15 @@ Do not replay Batch 1 through Batch 103 against this archive. Resume from ledger
 - Collaboration workers now cover rows 118–120 at the runtime-enforced three-worker ceiling beside Root. Exact `gpt-5.6-luna`/xhigh is accepted; the API exposes no separate Fast selector. Replenish each completed slot one-for-one and keep every owner assignment to exactly one incident.
 
 Do not replay Batch 1 through Batch 104 against this archive. Resume from ledger row 118, the earliest `Pending` row; rows 1–117 and the listed out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 105
+
+- Completed contiguous rows 1–120 plus out-of-order rows 176, 181, 183, 188, 196 and 200: **126 reviewed and 234 pending**. Earliest pending is row 121. Rows 118–120 each retained a unique one-incident exact Luna/xhigh owner plus the earlier independent source proposals; Root independently reconciled every graph, page, exact X post and substantive image/GIF before DML.
+- Row 118 retains a reported apparent Conviasa public-page alteration and point-in-time site outage, without technical method, authenticated actor, duration, flight/reservation impact or data access. Row 119 retains only an unconfirmed 8BASE/GENICA public listing with all material impact unknown. Row 120 retains documented El Pitazo WhatsApp impersonation attempts and official warnings, with no successful code delivery, account takeover, data leak or outage.
+- [batch-105.sql](incident-audit-sql/batch-105.sql) corrected all six stored sources and all three complete graphs, added five individually inspected evidence rows and seven chronology events, invalidated 54 stale local translations while preserving nine unchanged translations, and deleted no incident, source, victim or relationship.
+- Every exact X record exposed by accepted/context sources was browser-inspected: four for row 118 and three for row 120; row 119 had no status-level X source. All target-specific screenshots and the two generic El Pitazo GIFs were inspected. No HTTP status was used as X proof.
+- Reviewed archive SHA-256 `f0e2de64ebb43c5c36161f8df0feaec91908a01720abd2ca1d0c77e164422881`; counts 360/1,290/637/261/372/360/7,604 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch105_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-01 06:31:26 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- The individual row-121 owner proposal is available for Root reconciliation; current collaboration workers cover rows 122–124 at the runtime-enforced three-worker ceiling beside Root. Exact `gpt-5.6-luna`/xhigh continues to be accepted; the collaboration API exposes no separate Fast selector.
+
+Do not replay Batch 1 through Batch 105 against this archive. Resume from ledger row 121, the earliest `Pending` row; rows 1–120 and the listed out-of-order rows are already applied.
