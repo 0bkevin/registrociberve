@@ -1444,3 +1444,15 @@ Do not replay Batch 1 through Batch 102 against this archive. Resume from ledger
 - Current collaboration challenges cover rows 115–117 at the runtime-enforced three-worker limit beside Root. Exact `gpt-5.6-luna`/xhigh is accepted; the collaboration API exposes no separate Fast selector. Replenish each completed slot one-for-one and keep each assignment to exactly one incident.
 
 Do not replay Batch 1 through Batch 103 against this archive. Resume from ledger row 115, the earliest `Pending` row; rows 1–114 and the listed out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 104
+
+- Completed contiguous rows 1–117 plus out-of-order rows 176, 181, 183, 188, 196 and 200: **123 reviewed and 237 pending**. Earliest pending is row 118. Rows 115–117 each retained a unique one-incident exact Luna/xhigh owner and independent source helpers/challenges; Root independently reconciled all graph, source, X, image, video and PDF results.
+- Row 115 retains an apparent Ministerio Público public-page alteration and TeamHDP/SistemFail claim; the separate Patria assertion was removed from its graph. Row 116 retains that Patria assertion only as an unconfirmed public actor claim despite accessible images/video. Row 117 retains victim-reported DDoS activity on 7–8 May and independently recorded availability impact, without telemetry or actor attribution.
+- [batch-104.sql](incident-audit-sql/batch-104.sql) corrected all 11 stored source rows and all three complete graphs, added six individually inspected sources, removed one contaminated chronology row, added one recurrence event, aligned one victim link and invalidated 81 local translations. No incident, source, victim or relationship was deleted.
+- All five unique exact X cards in scope were individually rendered in official browser embeds: two SistemFail posts were separated by victim, and all three Aporrea/Gómez posts were visible with no incident-specific attached media. Every substantive page/X image, the preserved Patria video and relevant CIDH/OEA/IPYS PDF pages were inspected. No HTTP status was used as X proof.
+- Reviewed archive SHA-256 `4f2e2edc609491e3d2aad6d3886f15dd95ff0e34332b619d0d6c14076078a80e`; counts 360/1,285/630/261/372/360/7,658 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch104_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row hashes/counts exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-01 06:03:45 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Collaboration workers now cover rows 118–120 at the runtime-enforced three-worker ceiling beside Root. Exact `gpt-5.6-luna`/xhigh is accepted; the API exposes no separate Fast selector. Replenish each completed slot one-for-one and keep every owner assignment to exactly one incident.
+
+Do not replay Batch 1 through Batch 104 against this archive. Resume from ledger row 118, the earliest `Pending` row; rows 1–117 and the listed out-of-order rows are already applied.
