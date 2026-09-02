@@ -1520,3 +1520,16 @@ Do not replay Batch 1 through Batch 108 against this archive. Resume from ledger
 - Continue from row 132 with deliberately modest concurrency. The current environment has no live worker; start only narrowly scoped Luna work that Root can promptly reconcile.
 
 Do not replay Batch 1 through Batch 109 against this archive. Resume from ledger row 132, the earliest `Pending` row; rows 1–131 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 110
+
+- Completed contiguous rows 1–132 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **138 reviewed and 222 pending**. Earliest pending is row 133.
+- Row 132 retains a documented GlorySec claim involving the Banco Central de Venezuela, while credentials, access, exfiltration, leak, disruption and material impact remain unverified. It is a sibling victim-specific record to the same-day PSUV claim, not a duplicate.
+- [batch-110.sql](incident-audit-sql/batch-110.sql) corrected the complete graph and stored LinkedIn source, added two individually checked evidence rows and two chronology events, invalidated 18 stale translations while preserving one unchanged victim-industry translation, and deleted no incident, source, victim or relationship.
+- The exact public LinkedIn post, account, complete text, date and sole image were visibly inspected by the one-incident Luna/xhigh owner and Root. Both Cyber Shafarat pages, the complete ten-page Cipher PDF and all substantive media were assessed. The final graph contains zero exact X status URLs.
+- Firecrawl authenticated successfully for the difficult Cyber Shafarat page and correctly reported LinkedIn unsupported; You.com authenticated successfully for a small official-BCV-domain search that found no incident-specific statement. Both remain discovery/extraction aids only; credentials and raw responses remain outside the repository.
+- Reviewed archive SHA-256 `91544c7dbef7c93e0b61d683be38f03ccb9f201e829891125c5374e52ec1f907`; counts 360/1,314/652/261/372/360/7,357 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch110_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-02 23:44:24 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 133 with deliberately modest concurrency: one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Reuse Firecrawl cache/main-content extraction and You.com snippets sparingly to control budget; browser-inspect every exact X post.
+
+Do not replay Batch 1 through Batch 110 against this archive. Resume from ledger row 133, the earliest `Pending` row; rows 1–132 and the listed prior out-of-order rows are already applied.
