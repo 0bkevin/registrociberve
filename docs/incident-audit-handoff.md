@@ -1572,3 +1572,16 @@ Do not replay Batch 1 through Batch 112 against this archive. Resume from ledger
 - Continue from row 136 with deliberately modest concurrency: one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl and You.com selectively; visibly inspect every exact X post.
 
 Do not replay Batch 1 through Batch 113 against this archive. Resume from ledger row 136, the earliest `Pending` row; rows 1–135 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 114
+
+- Completed contiguous rows 1–136 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **142 reviewed and 218 pending**. Earliest pending is row 137.
+- Row 136 is retained only as a target-specific unverified King Bike claim. Cyber Shafarat preserves the PC-screenshot assertion and exact Foresiet X preserves a later `.mdf`/407,149-line forum screenshot, but neither authenticates access, malware, data or impact. The `kingbike.ve`/`kingbike.com.ve` mismatch is explicit.
+- [batch-114.sql](incident-audit-sql/batch-114.sql) corrected the stored source and complete graph, added the exact browser-inspected Foresiet X artifact plus one chronology event, invalidated 19 stale translations while preserving two unchanged victim-industry translations, and deleted nothing.
+- The exact Foresiet status/account/time/image was visibly inspected by the one-incident Luna/xhigh owner and Root. Cyber Shafarat, the related row-137 Daily Dark Web article/image, the current victim site and the public Telegram landing page were also assessed. The DDW source was not duplicated onto row 136.
+- Firecrawl authenticated and extracted the stored article. You.com was called through the current documented endpoint but returned HTTP 402 `payment_required` because the prepaid balance is depleted; both credentials and raw responses remain outside the repository.
+- Reviewed archive SHA-256 `a85ddc54b01ef2bbdf1a135cdc1b47c465097d5920aa629141dfbd301f4b58f3`; counts 360/1,318/657/261/372/360/7,237 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch114_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 01:07:53 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 137 with deliberately modest concurrency: one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl selectively. Retry You.com only after its prepaid balance is replenished; visibly inspect every exact X post.
+
+Do not replay Batch 1 through Batch 114 against this archive. Resume from ledger row 137, the earliest `Pending` row; rows 1–136 and the listed prior out-of-order rows are already applied.
