@@ -2037,3 +2037,17 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total slots. Keep the queue bounded by Root's ability to verify every source and attachment.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions, run the global duplicate/integrity suite, clean-restore the final reviewed archive and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 216
+
+- Accounting is **157 applied + 59 individually owner-reviewed/Root-reconciled staged + 144 pending = 360**. Accepted owner `cli-216-r2`, durable session `01a055d0-208c-71d1-aff0-2e0ac07974bd`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 216.
+- The three stored sources describe the 1–2 August public-site campaign, not a 17-August intranet/data leak. Root recovered and visibly rendered the target-specific @White_Hunters post and both originals; they show `cicpc.gob.ve`, an archived portal and a connection error, with no intranet, credentials or data.
+- `docs/incident-audit-staging/row-216-ItKOkD4lOVEbH6puUooMj.sql` passed complete `ROLLBACK`, canonicalizes the public domain/date, limits classification/impact, invalidates 32 translations and does not delete anything.
+- Row 216 is a strong semantic duplicate of already reviewed row 153. Merge/delete only after explicit approval.
+- Firecrawl was used only for the two new exact pages; the fresh identical Check Point result was reused to conserve credits. No secret/cache/artifact is tracked.
+- Database counts remain 360 incidents, 1,330 evidence rows, 662 chronology rows, 261 victims, 372 victim links, 360 verifications and 6,849 translations; all seven global checks remain zero. Reviewed/original dump hashes remain `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b` and `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`; the credential scan was clean.
+- Resume with row 217 using its ledger-recorded one-incident owner and source proposal; do not create a duplicate owner.
+
+The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total slots. Keep the queue bounded by Root's source-level reconciliation capacity.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions, run the global duplicate/integrity suite, clean-restore the final reviewed archive and obtain separate authorization for production deployment.
