@@ -1941,4 +1941,15 @@ The operating policy remains Sol/xhigh/Fast Root orchestration with exact Luna/x
 
 The operating policy remains Sol/xhigh/Fast Root orchestration with exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime currently exposes four total slots. Keep the queue bounded by Root's capacity to independently inspect every source and attachment.
 
+### Latest deferred-production checkpoint: rows 205–207
+
+- Applied/clean-restored state remains Batch 129: **157 applied**. There are now **50 individually owner-reviewed, Root-reconciled staged incidents** and **153 pending**; accounting is 157 + 50 + 153 = 360.
+- Rows 205–207 each retained their exact previously assigned `gpt-5.6-luna`/xhigh/Fast one-incident owner. Root independently reconciled every stored and added source, archive and substantive attachment. Row 207's exact two X posts and two Instagram posts were visibly rendered; HTTP/oEmbed alone was not accepted.
+- Guarded staged files `row-205-VByz7ekOn7CLSRN3UAkeO.sql`, `row-206-gLxDR5Lzp9LNGeVF1u9rx.sql` and `row-207-aygrHrU0JLPmwCje8YHt9.sql` passed full execution with final `ROLLBACK`. No reviewed/production DML or dump export occurred.
+- The newest Firecrawl credential remains only in `/tmp/incident-audit-api.env` with mode 600. Narrow exact-page requests supported source inspection; no key, raw response or browser artifact is committed. You.com remains paused after its documented HTTP 402.
+- Database counts remain 360 incidents, 1,330 evidence, 662 chronology, 261 victims, 372 victim links, 360 verifications and 6,849 translations. Reviewed archive SHA-256 remains `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b`; immutable original remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Resume with row 208. Its exact Luna/xhigh/Fast owner session `01a055c9-4953-7f00-9ac9-6d493fd5bfa0` and source proposal already exist; recover and reconcile them rather than launching a duplicate owner.
+
+The operating policy remains Sol/xhigh/Fast Root orchestration with exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total slots. Keep a bounded replenished queue that preserves source-by-source Root verification. Consolidate staged SQL later against a clean clone of the then-current authoritative production dump, and obtain separate authorization before any production deployment.
+
 Do not replay staged rows independently against production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions once, run global duplicate/integrity checks, clean-restore the combined archive and obtain separate authorization before production deployment.
