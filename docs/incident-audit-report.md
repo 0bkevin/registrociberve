@@ -3936,3 +3936,31 @@ Twenty-two changed-record translations were invalidated; the two unchanged INPSA
 - All seven integrity checks returned zero in dry-run, live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts and hashes matched exactly.
 - Reviewed custom archive SHA-256: `a7d763137f5a328526813131e447dce552582a852e33c9bdf2348bcdd408d21f`; clean verification database: `incident_audit_batch120_verify`.
 - Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-03 02:54:15 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 121 — row 143 (`6fGx1zfSylVhFQbf8ODGM`)
+
+Row 143 retained one completed exact Luna/xhigh one-incident owner of record, `inc_143_review_replacement`. The first current-turn owner, `inc_143_review`, remained stuck after stop requests, was interrupted without a result and does not count. Root and the replacement independently read the complete graph, rendered the exact Telegram message and attachment, inspected the exact adjacent X card, and reconciled conclusions before Root applied [batch-121.sql](incident-audit-sql/batch-121.sql).
+
+### Row 143 — visible actor claim and Firebase error, not confirmed DDoS or outage
+
+Verdict: **retain only as an unverified actor claim and list as a deletion candidate if registry policy requires verified technical incidents**. Anonymous Venezuela publicly attributed a VenApp takedown to CyberHuntersOp. The message does not say DDoS, and its own screenshot shows a responsive Firebase `Invalid Dynamic Link` page rather than a timeout, traffic measurement or proof of causality.
+
+| Evidence ID / exact URL | Accessibility and actual support/limits | Identity/date and quality | Archive/corroboration and verdict |
+|---|---|---|---|
+| `audit-src-anonymousvzla-venapp-20260704` — [exact Telegram message 196](https://t.me/AnonymousVzla/196) | Exact message visibly rendered by owner and Root. It says `app.venapp.com` was “DERRIBADO” by `#CyberHuntersOp` / `#AnonymousVenezuela`; its exact time element is `2024-08-01T10:44:58Z` (06:44:58 VET), correcting the stored 31 July date. It contains no DDoS terminology, request volume, duration, independent measurement or victim statement. | Public `@AnonymousVzla` channel self-described as Anonymous Venezuela; primary actor-claim provenance/medium, technical truth/low | Sole 627×800 JPEG, SHA-256 `152e6bbc5b65d7195e5e125173fe7090217a172d15cad1d693275edae5113564`, shows Safari receiving Firebase's `Invalid Dynamic Link` response. This is an error state but not proof of outage or attack. Retain only as claim provenance. |
+
+The channel context says a 25-site operation had begun and earlier describes VenApp/CC200 as analyzed and vulnerable; that is campaign intent, not independent impact validation. The Telegram page also exposes exact X status `1818799039602999570` in adjacent message 193. Owner and Root visibly rendered that post and its checker screenshot in T3: it concerns `mpprijp.gob.ve`, not VenApp, and was excluded from incident support. No HTTP status was used as X proof.
+
+The first Firecrawl token returned HTTP 402 insufficient credits. After the user supplied a replacement, Root made one exact-page HTTP-200/cache-miss request and the independent owner one HTTP-200/cache-hit request; each reported 198 Markdown characters, complete OG claim/image metadata and `creditsUsed=1`. No further Firecrawl retry occurred. Wayback CDX indexed a 27 March 2025 HTTP-200 capture, but replay timed out and was not treated as verified archive content. Targeted searches found independent reporting about VenApp's app-store removal and political use, not evidence that this subdomain was attacked or unavailable.
+
+The corrected graph sets both claim/public-report date to 1 August and leaves the actual start unknown. It preserves the claimed-actor relationship with explicit provenance, replaces DDoS with `undetermined / unverified_actor_claim`, sets vector and every material effect to unknown, and changes severity to unknown. Seventeen stale translations were invalidated and two unchanged VenApp industry translations preserved.
+
+No other inventory row or source names VenApp or `app.venapp.com`. Carabobo and the other #OpVenezuela targets are distinct campaign claims, not duplicates. No incident was deleted; row 143 is now recorded as a concrete deletion candidate under a verified-only inclusion policy.
+
+### Batch 121 transaction and restore checks
+
+- One guarded transaction corrected the exact source and full graph, invalidated 17 stale translations, preserved two unchanged victim-industry translations and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,321 evidence rows, 656 chronology rows, 261 victims, 372 incident-victim links, 360 verification rows and 7,060 translations.
+- All seven integrity checks returned zero in dry-run, live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts and hashes matched exactly.
+- Reviewed custom archive SHA-256: `d96e4a3f3c019bb8aebdb0faca7fb2434f2dc34e79e4f41697cbf4d27f1d2f7b`; clean verification database: `incident_audit_batch121_verify`.
+- Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-03 03:17:16 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.

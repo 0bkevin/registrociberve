@@ -1663,3 +1663,16 @@ Do not replay Batch 1 through Batch 119 against this archive. Resume from ledger
 - Continue from row 143 with deliberately modest concurrency and one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl once per substantive exact page; retry You.com only after prepaid balance is restored; visibly inspect every exact X post.
 
 Do not replay Batch 1 through Batch 120 against this archive. Resume from ledger row 143, the earliest `Pending` row; rows 1–142 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 121
+
+- Completed contiguous rows 1–143 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **149 reviewed and 211 pending**. Earliest pending is row 144.
+- Row 143 is retained only as an exact actor claim and is a deletion candidate under a verified-only policy. The post says `app.venapp.com` was taken down but never says DDoS; its own attachment shows a responsive Firebase `Invalid Dynamic Link` error, not verified outage or causality.
+- [batch-121.sql](incident-audit-sql/batch-121.sql) corrected the date to 1 August 2024, source metadata/traceability, title/description, classification, vector, impact and severity, invalidated 17 stale translations, preserved two unchanged translations and deleted nothing.
+- The completed owner was `inc_143_review_replacement` (exact Luna/xhigh); `inc_143_review` hung/interrupted without a result and does not count. Owner and Root independently rendered the Telegram, inspected/hash-matched its sole image and visibly opened exact adjacent X status `1818799039602999570`, which concerns another target.
+- The initial Firecrawl key became exhausted (HTTP 402). With the user-supplied replacement, Root and owner each performed one exact-page request: HTTP 200, complete OG claim/image metadata, 198 Markdown characters, one cache miss/one cache hit, `creditsUsed=1` each. No extra retries. You.com remains paused after its own HTTP 402 depleted balance. No credential or raw response is committed.
+- Reviewed archive SHA-256 `d96e4a3f3c019bb8aebdb0faca7fb2434f2dc34e79e4f41697cbf4d27f1d2f7b`; counts 360/1,321/656/261/372/360/7,060 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch121_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 03:17:16 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 144 with modest concurrency and one exact Luna/xhigh owner at a time. Use one Firecrawl scrape per substantive page unless failure/recovery requires a documented retry; visibly inspect every exact X post.
+
+Do not replay Batch 1 through Batch 121 against this archive. Resume from ledger row 144, the earliest `Pending` row; rows 1–143 and the listed prior out-of-order rows are already applied.
