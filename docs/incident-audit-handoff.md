@@ -1598,3 +1598,16 @@ Do not replay Batch 1 through Batch 114 against this archive. Resume from ledger
 - Continue from row 138 with deliberately modest concurrency and one exact Luna/xhigh owner at a time. Use Firecrawl selectively; retry You.com only after prepaid balance is restored; visibly inspect every exact X post.
 
 Do not replay Batch 1 through Batch 115 against this archive. Resume from ledger row 138, the earliest `Pending` row; rows 1–137 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 116
+
+- Completed contiguous rows 1–138 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **144 reviewed and 216 pending**. Earliest pending is row 139.
+- Row 138 is retained as an observed Farmatodo payment-channel outage with fallback service. Cyber cause, hacking, ransomware, Medusa attribution, access, data impact, national scope and exact duration remain unconfirmed.
+- [batch-116.sql](incident-audit-sql/batch-116.sql) corrected the two stored sources and full graph, added the original Sumarium report and three exact X records, added one chronology event, cleared the unsupported attacker-claim date, invalidated 23 stale translations while preserving two unchanged victim-industry translations, and deleted nothing.
+- The one-incident Luna/xhigh owner and Root inspected all final pages, posts and substantive media. Exact x01x00, Tecnochui and Naldoxx statuses were visibly browser-inspected; HTTP status was never treated as X proof. Sumarium now renders and is the direct-observation source; Aporrea is a derivative mirror.
+- Firecrawl authenticated and was used selectively for exact-page discovery/extraction, including the formerly excluded Sumarium page. You.com was not retried after its documented endpoint returned HTTP 402 `payment_required`; no unusable paid call was repeated. Credentials and raw responses remain outside the repository.
+- Reviewed archive SHA-256 `3bda509c778f50be7fa4c3143e1eb7a9fd850baa862ba7a338c689fc0eeb272e`; counts 360/1,322/658/261/372/360/7,180 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch116_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 01:41:26 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 139 with deliberately modest concurrency and one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl selectively; retry You.com only after prepaid balance is restored; visibly inspect every exact X post.
+
+Do not replay Batch 1 through Batch 116 against this archive. Resume from ledger row 139, the earliest `Pending` row; rows 1–138 and the listed prior out-of-order rows are already applied.
