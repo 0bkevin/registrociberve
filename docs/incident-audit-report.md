@@ -4057,3 +4057,29 @@ A narrow authenticated Firecrawl search with the user's current key found no add
 - All seven integrity checks returned zero in dry-run, live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts and hashes matched exactly.
 - Reviewed custom archive SHA-256: `acc84d74706f6d60dddf13307aa217dedfa7930d662e14eb1590bd85dd77035d`; clean verification database: `incident_audit_batch124_verify`.
 - Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-03 04:36:04 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 125 — row 147 (`pQcmzVHdaOhBiJ1COLl7h`)
+
+Row 147 was completed by one exact Luna/xhigh one-incident owner, `inc_147_review`; earlier CLI/source proposals remained context and did not count as completion. The owner and Root independently inspected the entire graph, the sole exact Telegram source and both attachments before Root applied [batch-125.sql](incident-audit-sql/batch-125.sql).
+
+### Row 147 — exact actor claim and screenshots retained; DDoS and impact unconfirmed
+
+Verdict: **retain as a low-confidence actor-claim record; remove DDoS and confirmed impact**. The public `@AnonymousVzla` channel explicitly claimed that `#CyberHuntersOp` had taken down `carabobo.gob.ve`. Its two actor-controlled screenshots show availability-looking observations, but neither provides independent measurement, a permanent report, traffic telemetry or causality.
+
+| Evidence ID / exact URL | Accessibility and actual support/limits | Identity/date and quality | Archive/corroboration and verdict |
+|---|---|---|---|
+| `audit-src-anonymousvzla-carabobo-20260704` — [exact Telegram message 188](https://t.me/AnonymousVzla/188) | Exact live message inspected. It says the Gobernación de Carabobo was “DERRIBADA” by `#CyberHuntersOp` and that the official site was unavailable. It does not say DDoS, name a method, give duration or claim access/data compromise. | Public `ANONYMOUS VENEZUELA` / `@AnonymousVzla` channel; exact time `2024-08-01T03:24:40Z` / `2024-07-31T23:24:40-04:00` VET; primary actor-claim provenance/medium, underlying event/low | Owner's authenticated Firecrawl request returned HTTP 200; Root separately inspected 105,636-byte live HTML. Wayback CDX timed out. Narrow searches found only the same channel/message. Retain as exact claim provenance, not independent confirmation. |
+
+Both grouped attachments were checked individually. Image 1 is an 800×587 Check-Host screenshot showing connection timeouts from multiple locations for `www.carabobo.gob.ve` at `190.9.132.29`, SHA-256 `6329dd42aee8c3358b730b9f7ced55685988c686a7c566199dd84ef8b87b64c5`. Image 2 is an 800×198 browser developer-tools screenshot showing a GET request without a visible response, SHA-256 `a84bb5a79335a9a2a93c897173f00991849fbaeff356d9fc069872a1349ae9ee`. Neither image exposes a verifiable capture timestamp, permanent Check-Host result, request volume, protocol abuse or proof that the claimant caused the state.
+
+The corrected graph retains 31 July as the Venezuelan local claim date and records the exact UTC timestamp. It changes `distributed_denial_of_service` to low-confidence `service_disruption_claim`, changes `attrition` to unknown, leaves availability/system/service impact unconfirmed and keeps severity low. The Anonymous/Cyber Hunters edge remains a claimed relationship at medium confidence for public claim provenance only, not forensic attribution. Seventeen stale translations were invalidated; the unchanged victim-industry translation was preserved.
+
+The current Firecrawl key was used economically: one owner exact-page request and two narrow Root searches; no 30-credit X postprocessor call. You.com remained paused after its documented HTTP 402 `payment_required`. Credentials and raw responses remain outside the repository. Root's 360-row search found no same-target/date duplicate; Universidad de Carabobo and Alcaldía de Montalbán records are different entities/events. No deletion is proposed.
+
+### Batch 125 transaction and restore checks
+
+- One guarded transaction corrected the sole source and complete graph, invalidated 17 stale translations and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,327 evidence rows, 660 chronology rows, 261 victims, 372 incident-victim links, 360 verification rows and 6,959 translations.
+- All seven integrity checks returned zero in dry-run, live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts and hashes matched exactly.
+- Reviewed custom archive SHA-256: `575f5261244283aefa41c47c66095119da01142fc5ddcee6ae88a27c1d2f2418`; clean verification database: `incident_audit_batch125_verify`.
+- Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-03 04:48:39 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.

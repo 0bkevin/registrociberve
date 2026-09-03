@@ -1717,3 +1717,16 @@ Do not replay Batch 1 through Batch 123 against this archive. Resume from ledger
 - Continue from row 147 with deliberately modest concurrency and one exact Luna/xhigh owner at a time unless one difficult source justifies a narrowly scoped helper. Reuse valid exact-page extracts, avoid Firecrawl's 30-credit X postprocessor, and visibly inspect every exact X source whenever the T3 browser is available.
 
 Do not replay Batch 1 through Batch 124 against this archive. Resume from ledger row 147, the earliest `Pending` row; rows 1–146 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 125
+
+- Completed contiguous rows 1–147 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **153 reviewed and 207 pending**. Earliest pending is row 148.
+- Row 147 retains the exact `@AnonymousVzla` claim that `#CyberHuntersOp` took down `carabobo.gob.ve` and both actor-controlled screenshots. DDoS, causality, duration, independent outage and operational/data impact remain unconfirmed.
+- [batch-125.sql](incident-audit-sql/batch-125.sql) corrected the exact Telegram source and complete graph, preserved the local 31 July date with exact UTC/VET time, changed DDoS to a low-confidence disruption claim, changed vector to unknown, invalidated 17 stale translations, preserved one unchanged translation and deleted nothing.
+- The completed owner was `inc_147_review` (exact Luna/xhigh one-incident owner). Owner and Root separately reviewed the live message and both grouped attachments: an 800×587 Check-Host timeout screenshot and 800×198 browser request screenshot. Neither was treated as independent telemetry.
+- The replacement Firecrawl key remains only in `/tmp/incident-audit-api.env` (mode 600). One owner exact-page request and two narrow Root searches were used; no expensive X postprocessor. You.com remains paused after HTTP 402. No credentials/raw responses are committed.
+- Reviewed archive SHA-256 `575f5261244283aefa41c47c66095119da01142fc5ddcee6ae88a27c1d2f2418`; counts 360/1,327/660/261/372/360/6,959 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch125_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 04:48:39 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 148 with deliberately modest concurrency and one exact Luna/xhigh owner at a time; use narrowly scoped helpers only for genuinely difficult individual sources.
+
+Do not replay Batch 1 through Batch 125 against this archive. Resume from ledger row 148, the earliest `Pending` row; rows 1–147 and the listed prior out-of-order rows are already applied.
