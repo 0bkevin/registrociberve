@@ -1783,3 +1783,15 @@ Do not replay Batch 1 through Batch 128 against this archive. Resume from ledger
 - Continue from row 152. Its existing exact Luna/xhigh/Fast owner proposal `inc_152_updrone_r4` and source review are pending Root reconciliation; do not duplicate that owner.
 
 Do not replay Batch 1 through Batch 129 against this archive. Resume from ledger row 152, the earliest `Pending` row; rows 1–151 and the listed prior out-of-order rows are already applied.
+
+### Latest research-only staged checkpoint: rows 152–160
+
+- The user explicitly changed the near-term workflow: prioritize correct per-incident/source audit records and defer dump export/restore and database application until a later consolidated reconciliation. Production remains out of scope without separate authorization.
+- Applied/clean-restored state remains Batch 129: **157 applied**, archive SHA-256 `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b`, with 360 incidents, 1,330 evidence rows, 662 chronology rows and all seven integrity checks zero.
+- Rows 152–160 are now **nine individually owner-reviewed, Root-reconciled staged incidents**. Their guarded transactions live in `docs/incident-audit-staging/`; every file was executed against `incident_audit_reviewed` with final `COMMIT` replaced by `ROLLBACK` and passed its preconditions/postconditions.
+- Ledger accounting is 157 applied + 9 staged + **194 pending** = 360. Resume with row 161. Do not reassign a row whose completed owner is already recorded; stale “active” labels without a live process/result must be resolved explicitly before replacement.
+- Rows 158–160 were closed without database DML. Row 158 has 3/3 stored sources plus exact X/media and an added fact-check; row 159 has 9/9 stored sources plus exact X/media and added Aviacionline; row 160 has 3/3 stored sources plus exact X/media and all substantive screenshots.
+- Firecrawl credentials remain only in `/tmp/incident-audit-api.env` with mode `600`. The latest user-supplied key was rotated in and validated against the row-159 Aviacionline page with authenticated HTTP 200; never print or commit it. Cache extraction per URL and use one request only when needed. You.com remains paused after `402 payment_required`.
+- Root orchestration remains Sol/xhigh/Fast; every incident owner must be exact `gpt-5.6-luna`/xhigh/Fast and own one incident only. The user authorizes up to 50 concurrent subagents subject only to the runtime hard limit, but specifically requested avoiding overload/limits; maintain a small continuously replenished pool that Root can rigorously reconcile.
+
+Do not replay staged rows 152–160 as independent production writes. When the user authorizes database reconciliation, combine and revalidate them transactionally against a clean clone of the then-current authoritative production dump, resolve any changed preconditions, run global integrity/duplicate checks, and only then produce a reviewed archive. No production deployment is authorized by this checkpoint.
