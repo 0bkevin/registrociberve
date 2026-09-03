@@ -1929,3 +1929,16 @@ The operating policy remains Sol/xhigh/Fast Root orchestration with exact Luna/x
 - Every one of six sources was separately checked. Four article pages were revalidated with authenticated Firecrawl; Publimetro is claim-dependent, Fermoctezuma derivative, Infobae later amplification and Ciudad CCS only a broad official-list report.
 - `docs/incident-audit-staging/row-203-LJetAACb3KZJYjG8EnCsG.sql` passed complete `ROLLBACK` validation, bounds the September leak as a distinct contextual claim and invalidates the database-derived 38 local translations. No database DML or dump export occurred.
 - Resume with row 204. Its owner `01a055c9-48b9-7012-8438-e1154b7bb871` and source helper `inc_204_sources_r7` already returned proposals; do not duplicate the owner.
+
+### Latest research-only staged checkpoint: row 204 added
+
+- Accounting is **157 applied + 47 individually owner-reviewed/Root-reconciled staged + 156 pending = 360**. Row 204 reused exact Luna/xhigh/Fast owner `01a055c9-48b9-7012-8438-e1154b7bb871`; source helper `inc_204_sources_r7` was Luna/xhigh but its interface exposed no Fast selector, and the unfinished challenge returned nothing and is not counted.
+- Root rendered exact X status `1823415295865970899` in Chromium and inspected both original SAPI images. They show a Squid timeout and Check-Host timeouts for WebPI/`186.167.8.172`; they do not prove DDoS, causality or duration. The nested BANAVIH post and image were excluded as row-202 material.
+- The newly supplied Firecrawl key replaced the prior key only in `/tmp/incident-audit-api.env`, still mode 600. Root used it for one narrow authenticated scrape of the EsLaRed PDF: HTTP 200 and 159,076 Markdown characters. Local page-53 extraction independently confirms that WebPI was marked active in October 2024, not that SAPI suffered DDoS. No credential or raw response is tracked.
+- El Estímulo's complete cached extraction and Wayback capture contain no SAPI/WebPI reference. There is no other SAPI/WebPI incident among the 360 rows; the shared article is campaign fan-out rather than a duplicate.
+- `docs/incident-audit-staging/row-204-QwSu217YhKyZ1zsGiEx9k.sql` passed full `ROLLBACK` validation, corrects actor/vector/source scope and invalidates the database-derived 27 local translations. No database DML or dump export occurred.
+- Resume with row 205. Its exact owner `01a055c9-48d2-72a1-9d29-26d7a6fff1b2` and source helper already returned proposals; recover and reconcile them without reassignment. Rows 206–209 likewise have distinct recorded owners, so do not create duplicates.
+
+The operating policy remains Sol/xhigh/Fast Root orchestration with exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime currently exposes four total slots. Keep the queue bounded by Root's capacity to independently inspect every source and attachment.
+
+Do not replay staged rows independently against production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions once, run global duplicate/integrity checks, clean-restore the combined archive and obtain separate authorization before production deployment.
