@@ -4728,3 +4728,52 @@ The exact Luna/xhigh/Fast owner CLI `01a055b9-ff72-7601-a89c-672d1618ae2d` revie
 - The three new guarded SQL files passed complete precondition/postcondition execution with final `ROLLBACK`; no reviewed/production DML and no dump export occurred.
 - All seven stored sources, both exact target X cards, five target attachments, three article-linked X cards and the separate Telegram post were individually inspected. Existing El Estímulo, Check Point and Peoples Dispatch Firecrawl results were reused without spending new credits.
 - Continue with row 192. Rows 192–194 already have exact Luna/xhigh/Fast owner/source proposals and row 195 has its own recorded Luna/xhigh/Fast proposal; do not duplicate those owners.
+
+## Research-only staged checkpoint: rows 192–194
+
+Root accepted the three already assigned, one-incident `gpt-5.6-luna`/xhigh/Fast owner proposals only after independently re-reading each complete graph, checking duplicate candidates across all 360 records, rendering every exact social post in the real T3 browser, opening every original image and adjudicating every stored evidence row. The database and both dumps remain unchanged under the user-authorized deferred-reconciliation workflow.
+
+Accounting after this checkpoint is **157 applied + 39 staged + 164 pending = 360**. Rows 192–194 are individually complete for audit purposes and their guarded transactions passed full execution with final `ROLLBACK`.
+
+### Row 192 — `jzaglp8RASnBbnh6Cgydp`
+
+**Verdict:** retain a target-specific Cyber Hunters availability claim at low confidence. Do not state DDoS, backend compromise, duration or consular-service impact as fact.
+
+- `vF0fyZg45i9Dao-iT5QG3`, exact X status `1822475939290230913`: the official X card visibly rendered the verified `@White_Hunters` account, ASTRA/Cyber Hunters display identity, target domain and claim that the portal was disabled/unavailable and its structure compromised. Exact time is `2024-08-11T03:31:38Z`, or 10 August 23:31:38 VET. Its 1150×772 PNG (SHA-256 `0563ae2730843998088b93ae43e45f7a0a5bf5ca83167a2a6cf12ba8d95c20cd`) shows Check-Host timeouts for the target in all visible nodes. This is primary actor-originated evidence with high confidence in what was published but low, non-independent support for causal incident claims. It does not identify DDoS or prove backend access.
+- `ArczA5uPgMmN6MxPHQV0V`, Wayback pointer: the normal replay exposed the archive interface/JavaScript limitation and the `id_` replay ended in `ERR_CONNECTION_RESET`; neither showed readable post content. Its encoded capture time is 16 August, not the post date. Retain only as an archival pointer with no supported incident claim.
+- Independent entity check: the Ayuntamiento de Madrid directory links `consuladodevenezuelaenmadrid.com` to the Venezuelan consulate, supporting target identity only. No consular statement, independent telemetry or target-specific media corroboration was found.
+- Duplicate check: no second record uses this consulate, target domain or exact status. Other diplomatic-target campaign entries are separate victims.
+- Staged result: `docs/incident-audit-staging/row-192-jzaglp8RASnBbnh6Cgydp.sql`; availability/take-down claim, unknown vector and unknown material impact; 20 incident-local translations invalidated for later regeneration.
+
+### Row 193 — `-ub4ZgOgjFNhM4rcTwNmS`
+
+**Verdict:** retain the 13 August MINCYT availability claims at low confidence. Correct the date, actor/source scope and publication metadata; DDoS remains a claimed method, not a verified cause.
+
+- `A9deJW0ST7gSG6xu6H10p`, exact X status `1823508456210354601`: contrary to the owner's initial browser limitation, Root rendered the official exact card. The verified `@mstrbotnet`/MS BOTNET Cyberhunter post says `mincyt.gob.ve #down`, addresses the minister and refers to “nuestra Botnet”; exact time is `2024-08-13T23:54:29Z` / 19:54:29 VET. The two originals separately show Check-Host timeouts/reset (790×1016, SHA-256 `3f46833690426fd13d9dd4a4e20e63b1783c575cdd2ab2b8d7b2445961fd935a`) and a browser `ERR_CONNECTION_TIMED_OUT` (1537×828, SHA-256 `1e63cc242097381db784153d7cc1444fe695a0a3d12e4f0927055597954e6818`). They preserve an actor-controlled observation, not causal telemetry.
+- `MEMne1Av3G-GIKqu8JzR0`, TecnetOne: the newly rotated Firecrawl credential produced an authenticated HTTP-200, 10,314-character complete extraction; HTML/JSON-LD identifies Adan Cuevas and `datePublished=2024-08-13T18:36:05Z`. The article names the Ministry among sites it says were taken down, but supplies no domain-specific measurement, time or technical source. Verdict: low-quality target-name corroboration, likely derivative of the shared campaign narrative; not independent confirmation.
+- `PXsDC5yO4hMucuPHWsqRO`, El Estímulo: complete article and metadata show publication `2024-08-02T05:29:18-04:00`. It reports the earlier broad campaign but never names MINCYT; its three exact embedded X cards were individually checked and also omit MINCYT. Verdict: medium-quality campaign context only.
+- `PjAnFz39eSBYfEYClC0jp`, Resolver: the live page is dated 13 August and reproduces Ignacio Gómez Villaseñor/Publimetro material dated 12 August. It names the ministry among supposedly down sites but gives no target-specific measurement. Verdict: low-quality secondary republication; correct stored 19 August date to 13 August and do not treat it as technical confirmation.
+- `SBAzoVPp3mTStdeUUEKM9`, Check Point Research: complete text, metadata and all six figures/captions were inspected. It was published `2024-08-13T14:34:18Z`, not 29 August, identifies MS BOTNET Cyberhunter/Cyber Hunters and discusses the campaign, but contains zero MINCYT/domain references. Verdict: medium-quality security-research context only.
+- Added provenance source `audit-row193-telegram-351`, exact Telegram `/AnonymousVzla/351`: the official widget visibly rendered the channel, full text and exact `2024-08-14T01:04:41Z` / 13 August 21:04:41 VET time. It claims `mincyt.gob.ve` was compromised/closed and uses `#DDoS`; its 800×553 JPEG (SHA-256 `6b8d1c39e93a6d4864c70bf6787832d53bbb675366a53f567513af62016f17c8`) shows all visible Check-Host nodes timing out. Verdict: target-specific but same-campaign actor evidence, not independent corroboration or proof of compromise/DDoS.
+- A Wayback capture rendered the official MINCYT homepage earlier on 13 August. That establishes earlier availability only and neither disproves nor confirms the later actor observations.
+- Duplicate check: the October MINCYT source-code/repository access claim is a different event and exact source; campaign URL reuse is not duplication.
+- Staged result: `docs/incident-audit-staging/row-193--ub4ZgOgjFNhM4rcTwNmS.sql`; primary date 13 August, Cyber Hunters/MS BOTNET claimed-actor relation, availability/take-down claim, attrition only as low-confidence claimed method, one added Telegram evidence row and 47 translations invalidated.
+
+### Row 194 — `-zL0pKRok8SlnFkptbC-b`
+
+**Verdict:** retain a target-specific Cyber Hunters/CENDITEL availability claim at low confidence. Replace the unsupported direct Anonymous attribution and DDoS assertion.
+
+- `N3293tY7ecoxpFgcfIiTO`, exact X status `1822710483188674693`: Root rendered the official card and then the full exact X thread. The verified `@White_Hunters`/ASTRA Cyber Hunters post claims `seguridad.cenditel.gob.ve` was taken down, uses `#TangoDown`, `#Anonymous` and `#CyberHuntersOp`, and is timestamped `2024-08-11T19:03:38Z`. Its 1200×473 WebP (SHA-256 `1004f90dc80109a6142f0cfd45633c719dd5ca9602ba4640e85cbbb9f333c2cc`) shows the target serving `502 Bad Gateway` with a visible GET/502 developer-tools row. The stored Wayback URL reports no usable capture. A public same-thread reply says the page still opened, without reproducible measurement. Verdict: primary actor claim and actor-controlled point observation; no method or cause established.
+- Added provenance source `audit-row194-whitehunters-1822710959657673060`, exact self-reply: the official card visibly rendered `@White_Hunters`, exact time `2024-08-11T19:05:31Z` and its media. The 1133×770 WebP (SHA-256 `083da42473fde0c386d59711457046512e729b0e07cc59c4fd00cf959642973d`) shows Check-Host timeouts, resets and one 502 for IP `200.11.216.68`. Verdict: same-actor thread provenance, not independent corroboration; the symptoms do not distinguish DDoS from server/network/configuration failure.
+- Check Point and El Estímulo were rechecked only as campaign context and do not name CENDITEL. No victim statement or target-specific independent report was found.
+- Duplicate check: no other row uses CENDITEL, `seguridad.cenditel.gob.ve`, either exact status or the stored archive pointer.
+- Staged result: `docs/incident-audit-staging/row-194--zL0pKRok8SlnFkptbC-b.sql`; Cyber Hunters claimed actor, availability/take-down claim, unknown vector/impact, one added exact self-reply evidence row and 14 translations invalidated.
+
+### Checkpoint verification
+
+- All three SQL files passed complete guarded preconditions, DML and postconditions with final `ROLLBACK`; the reviewed database and production dump were not modified.
+- All seven global checks remain zero: dangling classification/vector/attacker sources, orphan evidence/incidents, orphan victim links and duplicate evidence/chronology ordering.
+- Counts remain 360 incidents, 1,330 evidence rows, 662 chronology rows, 261 victims, 372 victim links, 360 verification rows and 6,849 translations.
+- Reviewed archive SHA-256 remains `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b`; immutable original remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- The replacement Firecrawl credential is stored only in the mode-600 temporary environment file. The one new TecnetOne request consumed one reported credit; no key, response cache or browser artifact was committed. You.com remains paused after its earlier payment-required response.
+- Resume with row 195. Its original exact Luna/xhigh/Fast one-incident owner proposal is already recorded; recover and reconcile that result rather than launching a duplicate owner. Rows 197–199 likewise have completed proposals, while rows 196 and 200 are already applied.
