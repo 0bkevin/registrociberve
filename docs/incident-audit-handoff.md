@@ -1676,3 +1676,17 @@ Do not replay Batch 1 through Batch 120 against this archive. Resume from ledger
 - Continue from row 144 with modest concurrency and one exact Luna/xhigh owner at a time. Use one Firecrawl scrape per substantive page unless failure/recovery requires a documented retry; visibly inspect every exact X post.
 
 Do not replay Batch 1 through Batch 121 against this archive. Resume from ledger row 144, the earliest `Pending` row; rows 1–143 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 122
+
+- Completed contiguous rows 1–144 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **150 reviewed and 210 pending**. Earliest pending is row 145.
+- Row 144 retains a documented public-site availability incident and exact Cyber Hunters claim, but removes target-specific DDoS and confirmed Anonymous attribution. ENTER.CO and El Estímulo independently observed the Presidency site unavailable; the verified VTV presentation names Presidency services among targets but supplies only aggregate DDoS statistics.
+- [batch-122.sql](incident-audit-sql/batch-122.sql) corrected the four stored sources and complete graph, added ENTER.CO, the browser-verified exact X claim and verified VTV presentation, changed the attacker edge to claimed Cyber Hunters, created a four-event chronology, invalidated 28 stale translations, preserved three unchanged translations and deleted nothing.
+- The completed current owner was `inc_144_review` (exact Luna/xhigh one-incident owner). Root independently inspected every stored/final source, archive, substantive image and exact X card. HTTP status was never used as X proof.
+- The user-supplied Firecrawl key is active only in `/tmp/incident-audit-api.env` (mode 600). Root used one scrape per stored page plus ENTER.CO: HTTP 200 with 11,246/8,514/11,708/14,076 Markdown characters and one HTTP 595/234-character PSUV failure recovered through Wayback. Raw results and credentials remain outside the repository. You.com remains paused after the documented HTTP 402 depleted balance.
+- Pending row `ZERY3QpFnFaM1xKZ0gt0x` is a probable duplicate of row 144 because its “29 August” title conflicts with its own 1–2 August chronology/sources. Do not merge/delete it until it receives its own individual Luna audit and Root adjudication.
+- Reviewed archive SHA-256 `9e20fa832a9eb9d811566c460b1f497d0da9669f8d344e147aef2fa94bbfa716`; counts 360/1,324/659/261/372/360/7,032 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch122_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 03:43:33 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 145 with deliberately modest concurrency and one exact Luna/xhigh owner at a time. Use one Firecrawl scrape per substantive exact page unless recovery requires a documented retry; visibly inspect every exact X post.
+
+Do not replay Batch 1 through Batch 122 against this archive. Resume from ledger row 145, the earliest `Pending` row; rows 1–144 and the listed prior out-of-order rows are already applied.
