@@ -3910,3 +3910,29 @@ No other Valerie incident exists. The Ejército event from 2017, the August 2024
 - All seven integrity checks returned zero in dry-run, live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts and hashes matched exactly.
 - Reviewed custom archive SHA-256: `0ab3d69836e71bc245eb40e38941a63a6b2e3f88e06056e14f86a6298de416bc`; clean verification database: `incident_audit_batch119_verify`.
 - Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-03 02:37:45 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 120 — row 142 (`3JnpV19wMCxKSjcw4DnaP`)
+
+Row 142 retained one completed exact Luna/xhigh one-incident owner of record, `inc_142_review_replacement`. The first current-turn owner, `inc_142_review`, remained stuck after two stop requests, was interrupted without a result and does not count as an audit. Earlier proposal sessions remain context only. Root independently reconstructed the complete graph, inspected the official page and image, reconciled the replacement owner's conclusions, and applied [batch-120.sql](incident-audit-sql/batch-120.sql).
+
+### Row 142 — official portal/integrity report; unsupported ctf and database assertions removed
+
+Verdict: **retain with corrections**. INPSASEL, through its parent ministry, officially said its portal suffered cyberattacks and warned that information published during 30–31 July 2024 was unofficial. This supports a portal/content-integrity incident at the level of the victim statement, but not a particular method, actor, outage, internal-system access, database leak or 1,356-record claim.
+
+| Evidence ID / exact URL | Accessibility and actual support/limits | Identity/date and quality | Archive/corroboration and verdict |
+|---|---|---|---|
+| `x5WbbC9JlmvABL_Oy2T1P` — [MPPPST official article](https://www.mpppst.gob.ve/mpppstweb/index.php/2024/07/31/inpsasel-ataque-ciberneticos/) | Complete live article inspected; authenticated Firecrawl returned HTTP 200/6,573 Markdown characters. It says the INPSASEL web page suffered cyberattacks, a specialized team and the national government were addressing the issue, and all information published on `inpsasel.gob.ve` during 30–31 July was unofficial. It gives no actor, method, logs, exact changed content, downtime, data evidence or recovery detail. | MPPPST Prensa / Ministry of Labor; metadata published `2024-07-31T13:51:06Z`, modified `13:52:30Z`; primary official statement/high | Sole substantive 1299×1299 institutional notice, SHA-256 `dd40789f19700f3f3847214aa44fcfa241294c6e06ab7475bfbe94879353d693`, visibly confirms attacks (“Hackeo”) and response measures but not dates or technical details. No usable independent archive or target-specific independent corroboration recovered. Retain as the strongest and sole incident source. |
+
+The page refers to an Instagram statement but exposes no exact post URL; its social links are generic account links. It contains no exact X/Twitter URL or embed, so no X browser inspection was applicable. A current 2026 TikTok widget and other dynamic page/footer material were explicitly excluded from the 2024 evidence. No HTTP status or generic account page was substituted for social-post verification.
+
+The corrected graph uses 30 July only as a medium-confidence start for the affected-content window, moves public and official disclosure to 31 July, and clears the unsupported attacker-claim date. The old `ctf` chronology became the official disclosure, and the source-less `ctf` incident relationship was removed while leaving any global actor profile intact. Classification remains source-linked content-integrity/unauthorized modification; the exact content is unknown. The vector is unknown because a public portal is the affected surface, not proof of initial access. Integrity/system impact is retained, while availability, confidentiality, data/person scope, downtime and recovery remain unknown. Severity remains medium with medium confidence and unknown functional/recovery impact.
+
+Twenty-two changed-record translations were invalidated; the two unchanged INPSASEL industry translations were preserved. The separate 2017 INPSASEL/The Binary Guardians row and August 2024 MPPPST/AnonGTReloaded claim concern different dates, targets or campaigns. No duplicate, merge or deletion is proposed.
+
+### Batch 120 transaction and restore checks
+
+- One guarded transaction corrected the sole evidence source and complete graph, replaced the unsupported chronology, removed one unsupported incident-attacker relationship, invalidated 22 stale translations, preserved two unchanged victim-industry translations and deleted no incident, evidence source or victim.
+- Post-transaction counts: 360 incidents, 1,321 evidence rows, 656 chronology rows, 261 victims, 372 incident-victim links, 360 verification rows and 7,077 translations.
+- All seven integrity checks returned zero in dry-run, live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts and hashes matched exactly.
+- Reviewed custom archive SHA-256: `a7d763137f5a328526813131e447dce552582a852e33c9bdf2348bcdd408d21f`; clean verification database: `incident_audit_batch120_verify`.
+- Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-03 02:54:15 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.

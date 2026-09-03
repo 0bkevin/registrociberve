@@ -1650,3 +1650,16 @@ Do not replay Batch 1 through Batch 118 against this archive. Resume from ledger
 - Continue from row 142 with deliberately modest concurrency and one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl selectively; retry You.com only after prepaid balance is restored; visibly inspect every exact X post.
 
 Do not replay Batch 1 through Batch 119 against this archive. Resume from ledger row 142, the earliest `Pending` row; rows 1–141 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 120
+
+- Completed contiguous rows 1–142 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **148 reviewed and 212 pending**. Earliest pending is row 143.
+- Row 142 is retained as an officially reported INPSASEL portal/content-integrity incident. The victim statement does not establish `ctf`, BreachForums, a database/1,356-record leak, method, outage, internal-system access or operational consequences.
+- [batch-120.sql](incident-audit-sql/batch-120.sql) corrected the sole source and complete graph, moved disclosure to 31 July, replaced the unsupported `ctf` chronology, removed the source-less incident-attacker edge, changed the vector to unknown, preserved only supported integrity/system impact, invalidated 22 stale translations and deleted no incident or evidence source.
+- The completed one-incident owner was `inc_142_review_replacement` (exact Luna/xhigh). `inc_142_review` hung, was interrupted without a result and does not count. Root independently inspected the full official page and sole substantive image before reconciliation.
+- Firecrawl authenticated and separately extracted the exact stored page (HTTP 200/6,573 Markdown characters) as a reading aid. The article exposes no exact X post and mentions Instagram without an exact post URL; no generic link/status was accepted as social proof. You.com was not retried after its documented HTTP 402 `payment_required`; credentials/raw responses remain outside the repository.
+- Reviewed archive SHA-256 `a7d763137f5a328526813131e447dce552582a852e33c9bdf2348bcdd408d21f`; counts 360/1,321/656/261/372/360/7,077 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch120_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 02:54:15 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 143 with deliberately modest concurrency and one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl once per substantive exact page; retry You.com only after prepaid balance is restored; visibly inspect every exact X post.
+
+Do not replay Batch 1 through Batch 120 against this archive. Resume from ledger row 143, the earliest `Pending` row; rows 1–142 and the listed prior out-of-order rows are already applied.
