@@ -4791,3 +4791,46 @@ Accounting after this checkpoint is **157 applied + 39 staged + 164 pending = 36
 - Staged file `docs/incident-audit-staging/row-195-4XKtXAr3gHUFGizbrZLXs.sql` passed complete rollback validation. It reorders the earlier/stronger post first, changes the primary date to 10 August, adds the 11 August chronology entry, maps the concrete claimant to Cyber Hunters/MS BOTNET, changes DDoS/attrition to an availability claim with unknown vector, and invalidates 17 translations.
 
 Accounting is now **157 applied + 40 staged + 163 pending = 360**. The applied database/dumps remain unchanged. Resume with row 197 because row 196 is already reviewed/applied; rows 197–199 have existing exact Luna/xhigh/Fast proposals and must not be reassigned.
+
+## Deferred-production review wave — rows 197–199
+
+The three already assigned one-incident owners and their three source reviewers were recovered from durable session logs and reconciled without reassignment. Every exact X card was browser-rendered by both the Luna/xhigh/Fast owner and source reviewer. Root independently inspected the database graph, publication metadata, duplicate inventory and all eight original images. T3 Preview reopened the row-197 official embed but its snapshot endpoint failed twice; Root recorded that limitation and did not treat HTTP or the FxTwitter retrieval API as proof of the post. The two independent browser inspections remain the exact-post proof, while FxTwitter was used only to retrieve original media after that proof.
+
+### Row 197 — `Sugs0S-Q1gVLJoEtpjfEe` / C.V.G. Bauxilum
+
+Verdict: **retain as a low-confidence, target-specific MS BOTNET Cyberhunter availability claim; DDoS, causality, duration and industrial impact remain unverified**. The exact post uses `#down` and two target-specific captures, but all material is actor-controlled.
+
+| Evidence ID / URL | Accessibility and actual content | Identity/date/quality, archive/corroboration and verdict |
+|---|---|---|
+| `1BeR8-KvkjKrZPpKH6G6v` — [exact X](https://x.com/mstrbotnet/status/1822509196895502341) | Exact card rendered in Chromium by owner and source reviewer. It names a malformed Bauxilum URL and uses `#down`, `#Anonymous` and `#CyberHuntersOp`. Root separately opened all three originals: `e3b32352…` shows `www.bauxilum.com.ve` with `503 Service Unavailable`; `81bb1d8e…` shows Check-Host timeouts for the correct domain/IP `54.39.85.227`; `269b9943…` is generic North-Macedonia hacker art reused in several posts. | MS BOTNET Cyberhunter / `@mstrbotnet`; exact `2024-08-11T05:43:47Z`; primary actor claim/high for publication content but low for the underlying event. No exact Wayback capture. Retain as primary claim evidence, not proof of DDoS or caused outage. |
+| `--3eU1lQOCIejWwFvicUB` — [El Estímulo](https://elestimulo.com/elecciones-2024/2024-08-02/anonymous-y-cyber-hunters-hackean-al-menos-325-paginas-del-gobierno-de-maduro/) | Full live page, 3-August Wayback capture and authenticated Firecrawl extraction inspected. It names several other state portals but contains no Bauxilum or `bauxilum.com.ve`. | El Estímulo; `2024-08-02T05:29:18-04:00`, modified 05:37:45; secondary campaign report/medium. Retain only as context; no target-specific corroboration. |
+
+The staged [row-197 transaction](incident-audit-staging/row-197-Sugs0S-Q1gVLJoEtpjfEe.sql) passed full precondition/postcondition execution with final `ROLLBACK`. It maps the actual claimant to Cyber Hunters, replaces DDoS/attrition with an availability claim/unknown vector, clears unsupported impact assertions, synchronizes victim-link criticality and invalidates 23 incident-local translations. The victim, exact domain and exact X URL each occur in only this incident; no merge or deletion is proposed.
+
+### Row 198 — `W_gWAMWabOfv-7BwPFR0b` / Ministerio de Industrias
+
+Verdict: **retain as a low-confidence, target-specific MS BOTNET Cyberhunter availability claim; DDoS, causality, duration and ministerial impact remain unverified**. The post text only names the domain and campaign; the availability allegation derives from an attached actor-controlled Check-Host capture.
+
+| Evidence ID / URL | Accessibility and actual content | Identity/date/quality, archive/corroboration and verdict |
+|---|---|---|
+| `DTVhLSrkRcB7dh8ciRmVv` — [exact X](https://x.com/mstrbotnet/status/1822532584259145810) | Exact card rendered in Chromium by owner and source reviewer. The text names `industrias.gob.ve` and campaign tags but says neither DDoS nor attack. Root opened both originals: `1fa6b311…` shows Check-Host timeouts for the correct domain/IP `201.249.59.27`; `269b9943…` is the same generic art. | MS BOTNET Cyberhunter / `@mstrbotnet`; exact `2024-08-11T07:16:43Z`; primary actor claim/high for publication content but low for the underlying event. No exact archive. Retain as primary claim evidence only. |
+| `vzVn2bIUst72ClaTSj-XA` — [El Estímulo](https://elestimulo.com/elecciones-2024/2024-08-02/anonymous-y-cyber-hunters-hackean-al-menos-325-paginas-del-gobierno-de-maduro/) | The same complete live/Wayback/Firecrawl page was inspected independently for this association. It does not name the ministry or `industrias.gob.ve`. | El Estímulo; 2 August 2024; secondary campaign context/medium. Retain only as context, not date or incident corroboration. |
+
+The staged [row-198 transaction](incident-audit-staging/row-198-W_gWAMWabOfv-7BwPFR0b.sql) passed full rollback validation. It corrects actor, classification, vector, source purposes and unknown impact/severity, and invalidates 29 incident-local translations. The victim, domain and exact post are unique among 360 incidents; no merge or deletion is proposed.
+
+### Row 199 — `kH91YDjCyblj_StzsLj3b` / Radio Miraflores
+
+Verdict: **retain as a low-confidence, target-specific MS BOTNET Cyberhunter availability claim; DDoS, causality, duration and broadcast impact remain unverified**.
+
+| Evidence ID / URL | Accessibility and actual content | Identity/date/quality, archive/corroboration and verdict |
+|---|---|---|
+| `B3YsQW5OTTs1K119XwnbI` — [exact X](https://x.com/mstrbotnet/status/1822513208885653631) | Exact card rendered in Chromium by owner and source reviewer. Text names the domain, says “aloo… se escucha” and uses campaign tags. Root opened all originals: `be3075dd…` shows `radiomiraflores.net.ve` with `Error establishing a database connection`; `98a75eff…` shows Check-Host timeouts for the correct domain/IP `216.246.47.70`; `269b9943…` is generic reused art. | MS BOTNET Cyberhunter / `@mstrbotnet`; exact `2024-08-11T05:59:44Z`; primary actor claim/high for publication content but low for incident truth. No exact archive or independent target confirmation. Victim-owned posts on 12–13 August show later continuity only. Retain as primary claim evidence. |
+
+The staged [row-199 transaction](incident-audit-staging/row-199-kH91YDjCyblj_StzsLj3b.sql) passed full rollback validation. It corrects actor/classification/vector, normalizes the incident-victim copy to the canonical important criticality, makes impact and severity unknown and invalidates 24 incident-local translations. Radio Miraflores and its exact URL occur only here; the later Miraflores TV record is a different victim/domain. No deletion occurred.
+
+### Deferred-production checkpoint through row 199
+
+- Accounting is **157 applied + 43 individually owner-reviewed/Root-reconciled staged + 160 pending = 360**. Rows 196 and 200 remain applied out of order and were not duplicated.
+- The three guarded SQL files passed complete execution with final `ROLLBACK`; no reviewed/production DML and no dump export occurred.
+- The latest Firecrawl credential remains only in the mode-600 temporary environment file. One economical authenticated request served both row-197 and row-198 association checks: HTTP 200, exact metadata and 8,514 Markdown characters. No API key, cache or raw response is tracked. You.com remains paused after HTTP 402.
+- Resume with row 201. Its recorded exact Luna/xhigh/Fast owner and source/challenge proposals already exist; reconcile them rather than assigning a duplicate owner.
