@@ -1637,3 +1637,16 @@ Do not replay Batch 1 through Batch 117 against this archive. Resume from ledger
 - Continue from row 141 with deliberately modest concurrency and one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl selectively; retry You.com only after prepaid balance is restored; visibly inspect every exact X post.
 
 Do not replay Batch 1 through Batch 118 against this archive. Resume from ledger row 141, the earliest `Pending` row; rows 1–140 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 119
+
+- Completed contiguous rows 1–141 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **147 reviewed and 213 pending**. Earliest pending is row 142.
+- Row 141 is retained as a partially supported Valerie/Army database claim. HackerDose says it acquired an 82.8 MB archive and its screenshot shows a plausible 284,355,254-byte unpacked structure; neither it nor the independent Chinese monitoring report authenticates origin, more than one million unique records, affected people or the access method.
+- [batch-119.sql](incident-audit-sql/batch-119.sql) corrected all five initial sources and the full graph, removed one exact duplicate HackerDose row, separated two later site-availability reports as context, invalidated 34 stale translations and deleted no incident.
+- The current one-incident Luna/xhigh owner and Root inspected all initial/final pages and substantive media. Four embedded exact X posts and seven attachments were visibly checked in T3; all concern availability campaigns, not the Valerie leak.
+- Firecrawl authenticated and separately extracted all five initial exact URLs. The two HackerDose extracts were byte-identical after canonicalization. Firecrawl remained a reading aid. You.com was not retried after HTTP 402 `payment_required`; credentials/raw responses remain outside the repository.
+- Reviewed archive SHA-256 `0ab3d69836e71bc245eb40e38941a63a6b2e3f88e06056e14f86a6298de416bc`; counts 360/1,321/656/261/372/360/7,099 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch119_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 02:37:45 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 142 with deliberately modest concurrency and one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl selectively; retry You.com only after prepaid balance is restored; visibly inspect every exact X post.
+
+Do not replay Batch 1 through Batch 119 against this archive. Resume from ledger row 142, the earliest `Pending` row; rows 1–141 and the listed prior out-of-order rows are already applied.
