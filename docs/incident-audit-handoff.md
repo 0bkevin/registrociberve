@@ -1704,3 +1704,16 @@ Do not replay Batch 1 through Batch 122 against this archive. Resume from ledger
 - Continue from row 146 with deliberately modest concurrency and one exact Luna/xhigh owner at a time unless one difficult source justifies a narrowly scoped helper. Use Firecrawl once per substantive exact page; visibly inspect every exact X post.
 
 Do not replay Batch 1 through Batch 123 against this archive. Resume from ledger row 146, the earliest `Pending` row; rows 1–145 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 124
+
+- Completed contiguous rows 1–146 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **152 reviewed and 208 pending**. Earliest pending is row 147.
+- Row 146 is retained as a point-in-time El Vigilante observation that `ucs.gob.ve` was unavailable on 1 August. Attack causality, DDoS, duration, direct actor claim and internal/data impact remain unconfirmed; Anonymous/Cyber Hunters was reduced to inconsistent low-confidence media attribution.
+- [batch-124.sql](incident-audit-sql/batch-124.sql) corrected both stored sources and the complete graph, moved the date to 1 August, added a separate observation event, changed vector to unknown, lowered severity, invalidated 23 stale translations, preserved one unchanged translation and deleted nothing.
+- The completed current owner was `inc_146_review_replacement` (exact Luna/xhigh). `inc_146_review` hung/interrupted without a result and does not count; earlier CLI/source proposals remain context. Owner and Root separately assessed both stored sources and the aggregate image. Root visibly opened exact X status `1818894008279499004` in T3; the owner documented its browser-host/403 limitation rather than using HTTP as proof.
+- The user's replacement Firecrawl key is active only in `/tmp/incident-audit-api.env` (mode 600). Existing one-credit exact-page extracts were reused. One narrow search found no target corroboration; one X postprocessor call cost 30 credits and added no UCS evidence, so this expensive route will not be repeated. You.com remains paused after its documented HTTP 402 depleted balance. No credential or raw response is committed.
+- Reviewed archive SHA-256 `acc84d74706f6d60dddf13307aa217dedfa7930d662e14eb1590bd85dd77035d`; counts 360/1,327/660/261/372/360/6,976 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch124_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 04:36:04 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 147 with deliberately modest concurrency and one exact Luna/xhigh owner at a time unless one difficult source justifies a narrowly scoped helper. Reuse valid exact-page extracts, avoid Firecrawl's 30-credit X postprocessor, and visibly inspect every exact X source whenever the T3 browser is available.
+
+Do not replay Batch 1 through Batch 124 against this archive. Resume from ledger row 147, the earliest `Pending` row; rows 1–146 and the listed prior out-of-order rows are already applied.
