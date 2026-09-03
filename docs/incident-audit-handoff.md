@@ -1907,3 +1907,10 @@ Database counts, seven integrity checks and both dump hashes remain as in the im
 - Resume with row 201 because rows 196 and 200 are already applied. Row 201's exact Luna/xhigh/Fast owner `01a055c9-498f-7cd3-b7d4-bff8a9585219`, source helper `inc_201_sources_r7` and challenge proposal `inc_201_sources_r12` are already recorded; extract and reconcile them without reassignment.
 
 The operating policy remains Sol/xhigh/Fast Root orchestration with exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total slots; keep a bounded queue that Root can reconcile source by source. Consolidate staged SQL later against a clean clone of the then-current authoritative production dump and obtain separate authorization before production deployment.
+
+### Latest research-only staged checkpoint: row 201 added
+
+- Accounting is **157 applied + 44 individually owner-reviewed/Root-reconciled staged + 159 pending = 360**. Row 201 reused its exact Luna/xhigh/Fast owner and its two recorded source reviews; no duplicate owner was created.
+- All three reviewers visibly rendered the exact `@White_Hunters` post. Root independently inspected its two originals: Check-Host 502/timeouts/resets and an nginx 502/DevTools screenshot. They support a #TangoDown claim, not confirmed DDoS, causal outage, duration or impact.
+- `docs/incident-audit-staging/row-201-NPFXT8BQ0WR3DUuM1OCRE.sql` passed complete execution with final `ROLLBACK`, corrects the claimant/vector/scope and invalidates 22 local translations. No database DML or dump export occurred.
+- Resume with row 202. Its exact owner `01a055c9-492b-7363-b196-fdd4ac172663` and source helper already returned proposals; the challenge helper was recorded active and may be recovered if completed. Do not reassign the incident owner.

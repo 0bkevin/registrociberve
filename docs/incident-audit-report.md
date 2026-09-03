@@ -4834,3 +4834,17 @@ The staged [row-199 transaction](incident-audit-staging/row-199-kH91YDjCyblj_Stz
 - The three guarded SQL files passed complete execution with final `ROLLBACK`; no reviewed/production DML and no dump export occurred.
 - The latest Firecrawl credential remains only in the mode-600 temporary environment file. One economical authenticated request served both row-197 and row-198 association checks: HTTP 200, exact metadata and 8,514 Markdown characters. No API key, cache or raw response is tracked. You.com remains paused after HTTP 402.
 - Resume with row 201. Its recorded exact Luna/xhigh/Fast owner and source/challenge proposals already exist; reconcile them rather than assigning a duplicate owner.
+
+## Deferred-production review wave — row 201 (`NPFXT8BQ0WR3DUuM1OCRE`)
+
+Verdict: **retain a low-confidence, target-specific Cyber Hunters #TangoDown availability claim; DDoS, causal outage, duration and editorial impact remain unverified**.
+
+| Evidence ID / exact URL | Individual accessibility/content check | Identity/date/quality, archive/corroboration and verdict |
+|---|---|---|
+| `EpYNMW6hN5c62NRnqO9t_` — [exact X](https://x.com/White_Hunters/status/1823126302221611254) | The exact card was visibly rendered by the one-incident owner and two independent source reviewers. It names a deformed `ultimasnoticias.com.ve` URL and `#TangoDown`. Root opened both original images separately: `3ec9bda3…` shows Check-Host 502 responses, timeouts, resets and broken pipes for the correct domain; `61a01531…` shows the site and DevTools returning nginx 502. These are claimant-controlled captures without visible timestamps. | Cyber Hunters / `@White_Hunters`; exact `2024-08-12T22:35:57Z`; primary actor claim/high for publication content, low for incident truth. No exact X archive. A Wayback capture rendered the target roughly 2 h 26 min before the post but does not resolve its later state. Retain as claim evidence, not proof of DDoS or causality. |
+
+Root's T3 Preview reopened the exact embed but again failed to return a snapshot; the three prior real-browser inspections therefore supply the exact-post proof, and HTTP/FxTwitter was not accepted as a substitute. Root used FxTwitter only to obtain original media URLs after that proof and recorded the current originals' hashes rather than hashes of browser-transcoded variants.
+
+The staged [row-201 transaction](incident-audit-staging/row-201-NPFXT8BQ0WR3DUuM1OCRE.sql) passed full rollback validation. It maps the concrete claimant to Cyber Hunters, replaces DDoS/attrition with an availability claim/unknown vector, clears unsupported impact certainty, normalizes the victim-link URL and invalidates 22 incident-local translations. The victim, domain and exact status are unique among 360 records; no merge or deletion is proposed.
+
+Accounting is now **157 applied + 44 staged + 159 pending = 360**. No reviewed/production DML or dump export occurred. Resume with row 202, whose exact Luna/xhigh/Fast owner and source proposal already exist; do not duplicate that owner.
