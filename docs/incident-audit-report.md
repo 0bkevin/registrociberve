@@ -5060,3 +5060,30 @@ The guarded [row-212 transaction](incident-audit-staging/row-212-myZNaYd_6UdR73j
 - Row 212's guarded SQL passed all preconditions, DML and postconditions under `ROLLBACK`. Database counts/dumps remain unchanged pending the standard checkpoint verification below.
 - The unchanged database remains at 360 incidents, 1,330 evidence rows, 662 chronology rows, 261 victims, 372 victim links, 360 verifications and 6,849 translations. All seven global orphan/dangling/duplicate-order checks returned zero. Reviewed/original dump SHA-256 values remain `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b` and `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`; the audit-document credential scan was clean.
 - Resume with row 213. Its ledger-recorded replacement owner `cli-213-r5` must be recovered if it returned a trustworthy exact-post proposal; do not create a duplicate owner merely because its current status is not live.
+
+## Incident 213 — `-4-TxxGJejKYA34DiKXSu` — Lotería de Caracas
+
+Verdict: retain only as provenance for an unavailable claim previously catalogued against the Lotería de Caracas. The single source no longer exposes its text, media or account, and no target-specific archive or corroboration was recovered. The status ID reliably dates the URL to 17 August in Venezuela, but it cannot prove that the post named the victim or claimed DDoS. The current DDoS, outage, #OpVenezuela and impact assertions are removed.
+
+The accepted one-incident owner was `cli-213-r5`, durable session `01a055ca-e92e-7b72-b2dd-617be2cac728`, exact `gpt-5.6-luna`/xhigh/Fast. It reviewed only row 213 and its one source. A separate later proposal that explicitly could not attest its model/browser was not used as the owner result. Root independently inspected the graph, exact status/profile, archive paths and duplicate candidates.
+
+Source-level result:
+
+1. `ET6z5wWHPjx5svvIXI3sP` — `https://x.com/W0nd3rGhost/status/1825002608873922787`. The Luna owner rendered the exact URL and saw X's unavailable/suspended-account state. Root separately opened the exact status in T3 Chromium and visibly received “Something went wrong” with no post content; the exact `@W0nd3rGhost` profile visibly returned “this page doesn’t exist.” The ID decodes to `2024-08-18T02:51:43.521Z`, or 22:51 on 17 August in Venezuela. No text, image, victim name, account identity, DDoS, hashtag, outage or impact could be inspected. An authenticated Firecrawl request used its X postprocessor but returned only a 75-character empty `Post`/`Top Comments` shell despite HTTP 200 and reported 30 credits; this empty output was rejected as evidence. The owner found no oEmbed, syndication response, mirror, repository capture or archive; Root's CDX request produced no capture before timeout. Current official-site reachability establishes entity identity only. Exact searches and broad Check Point/El Estímulo campaign coverage do not name Lotería de Caracas. Verdict: low-confidence primary claim pointer, not proof of a technical incident.
+
+Duplicate review found one Lotería de Caracas victim/domain row, one occurrence of this status URL and no same-victim/date/title duplicate among 360 incidents. Same-day #OpVenezuela rows concern other targets and remain distinct.
+
+### Deletion-candidate reasoning — row 213
+
+This row is a conditional deletion candidate under a recoverable-evidence or verified-incident-only policy because its only source is unavailable and no target-specific text, image, archive, victim statement, outage observation or independent report survives. Under the registry's claim-preservation policy, the exact permalink and timestamp still provide limited provenance, so the row is retained and sharply relabelled. No deletion is performed without explicit user approval.
+
+The guarded [row-213 transaction](incident-audit-staging/row-213--4-TxxGJejKYA34DiKXSu.sql) passed complete execution with final `ROLLBACK`. It changes the classification/vector to an unconfirmed claim/unknown, clears unsupported impact and severity fields, preserves the schema-required false service flag with an explicit limitation, and invalidates all 15 changed incident-local translations. No reviewed/production DML or dump export occurred.
+
+### Deferred-production checkpoint through row 213
+
+- Applied/clean-restored state remains Batch 129: **157 applied + 56 individually owner-reviewed/Root-reconciled staged + 147 pending = 360**.
+- The only evidence source was independently audited and the exact X browser limitation was recorded. No inaccessible content was inferred from HTTP status, permalink existence or an empty scraper result.
+- Because Firecrawl's exact-X postprocessor consumed 30 reported credits yet returned no post content, do not use it again for X URLs by default. Continue using the real T3 browser and only use archival/search routes when they add substantive content.
+- Row 213's guarded SQL passed all preconditions, DML and postconditions under `ROLLBACK`. The unchanged database remains at 360 incidents, 1,330 evidence rows, 662 chronology rows, 261 victims, 372 victim links, 360 verifications and 6,849 translations; all seven global orphan/dangling/duplicate-order checks returned zero.
+- Reviewed/original dump SHA-256 values remain `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b` and `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`; the audit-document credential scan was clean.
+- Resume with row 214 using its already recorded exact Luna/xhigh/Fast owner `inc_214_row_2024` (`01a055ce-d849-72b2-8ea5-e3ee86bd8ab3`) and source proposal; do not duplicate the assignment.
