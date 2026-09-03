@@ -1887,3 +1887,12 @@ Do not replay staged rows individually against production. Later consolidate the
 The requested operating policy remains: Sol/xhigh/Fast Root orchestrator, exact Luna/xhigh/Fast one-incident owners, and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime currently exposes four total agent slots. Keep enough concurrency to avoid owner idle time without exceeding Root's ability to inspect every source/media result independently.
 
 Do not replay staged rows independently against production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions once, run global duplicate/integrity checks, clean-restore the combined archive, and obtain separate authorization before production deployment.
+
+### Latest research-only staged checkpoint: row 195 added
+
+- Accounting is now **157 applied + 40 individually owner-reviewed/Root-reconciled staged + 163 pending = 360**. Row 195's original `inc_195_row_2024` Luna/xhigh/Fast proposal was recovered from the durable Codex session log; no duplicate owner was created.
+- Root visibly rendered both exact `@mstrbotnet` X cards and opened all six originals. Only one image checks the correct MINHVI domain; four are generic/unrelated and the later post/image use the typo `minvih.gob.ve`. The record remains a claim, not a confirmed DDoS/outage.
+- `docs/incident-audit-staging/row-195-4XKtXAr3gHUFGizbrZLXs.sql` passed full rollback validation; it corrects date/source order, actor, scope and vector, adds the second chronology event and invalidates all 17 database-derived incident-local translations.
+- Resume with row 197 because row 196 is already reviewed/applied. Rows 197–199 have recorded completed exact Luna/xhigh/Fast owner/source proposals; reconcile them without reassignment. Row 200 is already applied.
+
+Database counts, seven integrity checks and both dump hashes remain as in the immediately preceding checkpoint. No production/reviewed DML or dump export occurred.
