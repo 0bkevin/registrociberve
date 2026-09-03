@@ -2092,3 +2092,17 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total collaboration slots. Keep the queue bounded by Root's source-level reconciliation capacity.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions, run the global duplicate/integrity suite, clean-restore the final reviewed archive and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 220
+
+- Accounting is **157 applied + 63 individually owner-reviewed/Root-reconciled staged + 140 pending = 360**. Accepted owner `cli-220-r2`, durable session `01a055d2-1cd1-7390-9e18-6c5ce563ee26`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 220 and its sole source.
+- The owner rendered an authorization interstitial. Root independently opened the exact X status and saw only an error without text/account/media; the exact profile was visibly suspended. Both Wayback URL variants were empty, and exact authenticated Firecrawl plus ordinary searches found no relevant 2024 corroboration.
+- Current `apuestas.inh.gob.ve` reachability verifies entity identity only. A documented April 2026 INH incident is later and distinct and was not imported as corroboration.
+- `docs/incident-audit-staging/row-220--bLXoTByx_gaHGBqBLvL-.sql` passed complete `ROLLBACK`; it removes DDoS/impact certainty, changes classification/vector/severity to unknown claim-safe values and invalidates 13 translations. No database DML or dump export occurred.
+- The row has a unique victim and URL. It is a conditional deletion candidate under a recoverable-evidence policy; no deletion occurred.
+- Database counts remain 360 incidents, 1,330 evidence rows, 662 chronology rows, 261 victims, 372 victim links, 360 verifications and 6,849 translations; all seven global checks remain zero. Reviewed/original dump hashes remain `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b` and `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`; the credential scan was clean.
+- Resume with row 221 using existing owner `inc_221_row_2024` (`01a055d7-52b1-7fc2-bd3c-6a75a27f751a`) and its recorded proposal. Do not assign a duplicate owner.
+
+The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total collaboration slots. Keep the queue bounded by Root's source-level reconciliation capacity.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions, run the global duplicate/integrity suite, clean-restore the final reviewed archive and obtain separate authorization for production deployment.

@@ -5247,3 +5247,22 @@ The guarded [row-219 transaction](incident-audit-staging/row-219-YkOLVXE64yOarrt
 - Firecrawl was used narrowly for the two article pages; the identical Check Point extraction was reused. The active credential remains only in the protected temporary environment file; no key, cache or browser artifact is tracked. You.com remains paused after its documented 402.
 - Row 219's guarded SQL passed under `ROLLBACK`. The database and dump remain unchanged pending later consolidation.
 - Resume with row 220 using existing exact Luna/xhigh/Fast owner `cli-220-r2` (`01a055d2-1cd1-7390-9e18-6c5ce563ee26`) and its source proposal; do not create a duplicate owner.
+
+## Incident 220 — `-bLXoTByx_gaHGBqBLvL-` — Instituto Nacional de Hipódromos
+
+Verdict: retain only as an unavailable claim pointer attributed to @IlasanKurosaki. The surviving URL and its Snowflake timestamp do not establish that the post named the INH, involved Anonymous, claimed DDoS or documented any outage or impact. This is a conditional deletion candidate under a recoverable-evidence or verified-incident-only policy; no deletion occurred.
+
+The accepted one-incident owner was `cli-220-r2`, durable session `01a055d2-1cd1-7390-9e18-6c5ce563ee26`, exact `gpt-5.6-luna`/xhigh/Fast. It reviewed only row 220, the complete graph, source, translations and duplicates. Root independently repeated the source, archive, search and victim checks.
+
+Source result — `IYc52A66FNykAsEu1vpOC`, `https://x.com/IlasanKurosaki/status/1825074072650121485`: the owner rendered an authorization interstitial with no post. Root opened the exact status in T3 Chromium and visibly obtained “Something went wrong”, with no text, account or media; the exact profile visibly showed “Account suspended”. The identifier dates the object to `2024-08-18T07:35:41.813Z` / 03:35:41 VET, but this does not recover content. Wayback CDX returned empty sets for both exact x.com and twitter.com variants. An authenticated Firecrawl exact-ID/target search and ordinary web searches returned no relevant 2024 target-specific corroboration; Firecrawl was not used as X proof. The currently live `apuestas.inh.gob.ve` portal identifies the INH but says nothing about historical availability. Search results concerning an official April 2026 INH cyber incident are later and distinct.
+
+The exact URL and victim occur only once in the 360-row inventory; seven records share 18 August but have different victims. No duplicate exists.
+
+The guarded [row-220 transaction](incident-audit-staging/row-220--bLXoTByx_gaHGBqBLvL-.sql) passed complete execution with final `ROLLBACK`. It removes unsupported DDoS/attrition and material-impact certainty, records the inaccessible X state and searches, changes classification/vector/severity to unknown claim-safe values, and invalidates all 13 changed incident-local translations. No database or production DML occurred.
+
+### Deferred-production checkpoint through row 220
+
+- Applied/clean-restored state remains Batch 129: **157 applied + 63 individually owner-reviewed/Root-reconciled staged + 140 pending = 360**.
+- The sole attached source received owner and independent Root browser inspection; the profile, both archive URL variants, exact searches and current victim site were checked separately.
+- Row 220's guarded SQL passed under `ROLLBACK`. Database counts/dump remain unchanged pending later consolidation.
+- Resume with row 221 using existing exact Luna/xhigh/Fast owner `inc_221_row_2024` (`01a055d7-52b1-7fc2-bd3c-6a75a27f751a`) and its recorded source proposal; do not create a duplicate owner.
