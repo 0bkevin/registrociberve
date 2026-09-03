@@ -2010,3 +2010,16 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total slots. Keep the queue bounded by Root's ability to verify every source and attachment.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions, run the global duplicate/integrity suite, clean-restore the final reviewed archive and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 214
+
+- Accounting is **157 applied + 57 individually owner-reviewed/Root-reconciled staged + 146 pending = 360**. Accepted owner `inc_214_row_2024`, durable session `01a055ce-d849-72b2-8ea5-e3ee86bd8ab3`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 214.
+- The exact @AnonymousVene10 status remains live and was visibly rendered by owner and Root. It contains a target-specific URL, apparent credential lines and a UBA-branded screenshot of an apparently authenticated session. This verifies the claim/material, not credential validity, intrusion or impact. Values resembling credentials were not reproduced.
+- Root separately opened the 1024×476 X original and all six Check Point figures. Check Point supplies campaign context only and contains no UBA/secretariauba target reference; authenticated Firecrawl returned HTTP 200 and 8,507 Markdown characters with no target-name match.
+- `docs/incident-audit-staging/row-214-5Ep37g35MsaL7DZvaKYZr.sql` passed complete `ROLLBACK`, limits the record to a low-confidence apparent-credential/access claim and invalidates 33 translations. No database DML or dump export occurred.
+- Database counts remain 360 incidents, 1,330 evidence rows, 662 chronology rows, 261 victims, 372 victim links, 360 verifications and 6,849 translations; all seven global checks remain zero. Reviewed/original dump hashes remain `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b` and `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`; the credential scan was clean.
+- Resume with row 215 using existing owner `cli-215-r2` (`01a055d0-208a-7391-a47e-b6d3a4e8323b`) and its source proposal; do not create a duplicate owner.
+
+The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total slots. Keep the queue bounded by Root's ability to verify every source and attachment.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions, run the global duplicate/integrity suite, clean-restore the final reviewed archive and obtain separate authorization for production deployment.
