@@ -4143,3 +4143,30 @@ The newest user-supplied Firecrawl token remained only in `/tmp/incident-audit-a
 - All seven integrity checks returned zero in dry-run, live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts and hashes matched exactly.
 - Reviewed custom archive SHA-256: `b29b77427e96cc083bc93dc8b664ed1758d465e9c7bd8815f9ff827f8e13dac0`; clean verification database: `incident_audit_batch127_verify`.
 - Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-03 05:16:19 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 128 — row 150 (`iDKUp2AqJZ74hN_hRyyTQ`)
+
+Row 150 had one completed exact Luna/xhigh one-incident owner, `inc_150_review_replacement`. Root independently reopened the full graph, both stored pages, all metadata, every substantive image and the 360-row duplicate inventory before applying [batch-128.sql](incident-audit-sql/batch-128.sql).
+
+### Row 150 — an indirect media mention, not a verified Plataforma Patria incident
+
+Verdict: **retain only as an unverified media-reported campaign target and list as a deletion candidate under a verified-only policy**. CW+ says unspecified social-media users reported that Plataforma Patria had been taken down, but publishes no target-specific post, screenshot, probe or named account. Check Point documents the wider campaign but never names Plataforma Patria or `patria.org.ve`. No attack, outage, attribution, vector, duration, access or data impact is confirmed.
+
+| Evidence ID / exact URL | Accessibility and actual support/limits | Identity/date and quality | Archive/corroboration and verdict |
+|---|---|---|---|
+| `NKbm8O3q8q7cYKlPA-ct6` — [CW+ Noticias](https://cwmas.com.co/internacional/2024/08/01/anonymous-y-cyber-hunter-le-declaran-la-guerra-a-maduro-para-atacar-las-paginas-del-gobierno-de-venezuela) | Complete live article inspected. Its only Patria-specific sentence says that “en redes sociales se ha reportado” the portal's fall, without linking the report or supplying evidence. Both X embeds and their images concern Presidencia or general solidarity, not Patria. | Esly Gonzalez / CW+; published `2024-08-01T11:53:30-05:00` / 16:53:30Z, modified one second later; medium for existence of the report, low for the alleged event | Current-token Firecrawl HTTP 200/cache miss/23,642 characters/one credit. Wayback CDX returned no 2024–2025 capture. Hero `07b606d7…`, Presidency originals `2f77141b…` and `d2b6a0fe…`, solidarity image `bdecfda1…`; all inspected and none shows Patria. Retain only as provenance of the indirect report. |
+| `1CESpKUcG40QSwcSj8zfn` — [Check Point Research](https://blog.checkpoint.com/research/hacktivisms-role-in-political-conflict-the-renewed-campaign-of-opvenezuela) | Complete report and all six figures inspected. It never names Plataforma Patria/`patria.org.ve`. Figure 3 describes an actor claim against `carteramovil.gob.ve` and mentions identities associated with Carnet Patria users; that is not evidence about this portal. | Tomer Spungin / Check Point Research; 13 Aug 2024; high-quality campaign context, no target support | Reusable Firecrawl HTTP 200/8,507 characters; [19 August archive](https://web.archive.org/web/20240819121253/https://blog.checkpoint.com/research/hacktivisms-role-in-political-conflict-the-renewed-campaign-of-opvenezuela/). Six image hashes recorded in SQL. Context only; reject as Patria corroboration. |
+
+T3 preview status/open returned no available automation host to the owner. Exact statuses `1818829517265240138` and `1818978794264576064` were therefore not marked browser-verified. Their complete publisher-rendered text and downloadable originals were inspected, and neither names Plataforma Patria. HTTP status was not treated as proof.
+
+The corrected graph keeps 1 August only as the publication date, changes the actor to unknown, classifies the item as `undetermined / reported_campaign_target`, sets vector and impact unknown and severity unknown. `service_disrupted=false` is schema-required and the record explicitly says it is not proof of normal availability. Twenty local stale translations were invalidated; the two shared Anonymous and Plataforma Patria master translations were preserved.
+
+No duplicate was found. The other Plataforma Patria rows cover claimed access/data in 2017 and 2023, 2025 phishing and a different October 2025 claim. No row was deleted; explicit user approval is still required.
+
+### Batch 128 transaction and restore checks
+
+- One guarded transaction corrected two sources and the complete graph, invalidated 20 stale translations, preserved two shared master translations and deleted nothing.
+- Post-transaction counts: 360 incidents, 1,329 evidence rows, 660 chronology rows, 261 victims, 372 incident-victim links, 360 verification rows and 6,877 translations.
+- All seven integrity checks returned zero in dry-run, live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts and hashes matched exactly.
+- Reviewed custom archive SHA-256: `cde31b7e9617a635eec1ece5c5761fe4233ba8591ecc3bc208e022e2d8cc1069`; clean verification database: `incident_audit_batch128_verify`.
+- Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-03 05:22:43 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.

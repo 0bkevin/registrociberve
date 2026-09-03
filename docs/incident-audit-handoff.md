@@ -1757,3 +1757,16 @@ Do not replay Batch 1 through Batch 126 against this archive. Resume from ledger
 - Continue from row 150. Its exact Luna/xhigh owner proposal is complete but still pending Root reconciliation. Row 151 has exactly one current collaboration owner, `inc_151_review`; do not duplicate either assignment.
 
 Do not replay Batch 1 through Batch 127 against this archive. Resume from ledger row 150, the earliest `Pending` row; rows 1–149 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 128
+
+- Completed contiguous rows 1–150 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **156 reviewed and 204 pending**. Earliest pending is row 151.
+- Row 150 is retained only as an unverified media report that Plataforma Patria appeared in a campaign target list. CW+ provides no target-specific post, image, measurement or named account, and Check Point never names `patria.org.ve`. It is a deletion candidate under a verified-only policy, but no deletion was executed.
+- [batch-128.sql](incident-audit-sql/batch-128.sql) corrected both sources and the complete graph, changed the actor to unknown, changed the classification to `undetermined / reported_campaign_target`, removed attrition and confirmed impact, invalidated 20 stale translations, preserved two shared master translations and deleted nothing.
+- The completed owner was `inc_150_review_replacement` (exact Luna/xhigh one-incident owner). Root independently opened both pages, all six Check Point figures, CW+'s hero and all three embedded originals and checked the full inventory for duplicates.
+- The current Firecrawl token remains only in `/tmp/incident-audit-api.env` (mode 600). One exact CW+ scrape returned HTTP 200, cache miss, 23,642 Markdown characters and one credit. Check Point's exact extraction was reused. You.com remains paused after HTTP 402; no expensive X postprocessor or raw response was committed.
+- Reviewed archive SHA-256 `cde31b7e9617a635eec1ece5c5761fe4233ba8591ecc3bc208e022e2d8cc1069`; counts 360/1,329/660/261/372/360/6,877 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch128_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 05:22:43 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 151. Its exact collaboration owner is `inc_151_review`; do not duplicate that assignment.
+
+Do not replay Batch 1 through Batch 128 against this archive. Resume from ledger row 151, the earliest `Pending` row; rows 1–150 and the listed prior out-of-order rows are already applied.
