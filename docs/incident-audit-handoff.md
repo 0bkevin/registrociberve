@@ -1914,3 +1914,10 @@ The operating policy remains Sol/xhigh/Fast Root orchestration with exact Luna/x
 - All three reviewers visibly rendered the exact `@White_Hunters` post. Root independently inspected its two originals: Check-Host 502/timeouts/resets and an nginx 502/DevTools screenshot. They support a #TangoDown claim, not confirmed DDoS, causal outage, duration or impact.
 - `docs/incident-audit-staging/row-201-NPFXT8BQ0WR3DUuM1OCRE.sql` passed complete execution with final `ROLLBACK`, corrects the claimant/vector/scope and invalidates 22 local translations. No database DML or dump export occurred.
 - Resume with row 202. Its exact owner `01a055c9-492b-7363-b196-fdd4ac172663` and source helper already returned proposals; the challenge helper was recorded active and may be recovered if completed. Do not reassign the incident owner.
+
+### Latest research-only staged checkpoint: row 202 added
+
+- Accounting is **157 applied + 45 individually owner-reviewed/Root-reconciled staged + 158 pending = 360**. The exact Luna/xhigh/Fast owner and source reviewer were reused; the unfinished challenge helper returned no result and is not counted.
+- Root rendered the exact `@White_Hunters` card in Chromium and inspected its sole PNG. Primicia and NotiPrensa were separately verified with authenticated Firecrawl and both name BANAVIH, but derive from the same ministerial list and provide no technical proof.
+- `docs/incident-audit-staging/row-202-CcSOrlgfwmiLScnEm9Fg8.sql` passed full `ROLLBACK` validation, corrects actor/vector/scope and invalidates the database-derived 18 local translations. No database DML or dump export occurred.
+- Resume with row 203. Its exact owner `01a055c9-48a8-77f0-b5df-09c3a23880a2` and source helper `inc_203_sources_r7` already returned proposals; do not reassign the owner.
