@@ -3824,3 +3824,29 @@ The corrected graph clears the unsupported attacker-claim date, changes the firs
 - All seven integrity checks returned zero in dry-run, live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts and hashes matched exactly.
 - Reviewed custom archive SHA-256: `3bda509c778f50be7fa4c3143e1eb7a9fd850baa862ba7a338c689fc0eeb272e`; clean verification database: `incident_audit_batch116_verify`.
 - Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-03 01:41:26 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 117 — row 139 (`-xJr6GFj08-gSOkfw7Obk`)
+
+Row 139 retained one exact Luna/xhigh one-incident owner of record, `inc_139_review`. The owner assessed all three stored evidence records and their substantive media. Root independently read and reconciled every page, source lineage, date, claim and relevant image before applying [batch-117.sql](incident-audit-sql/batch-117.sql).
+
+### Row 139 — 4,097 CANTV modems is a single-source actor allegation
+
+Verdict: **retain only as an unverified actor claim; do not present access, configuration changes, TR-069 abuse, 4,097 devices or service disruption as confirmed**. Publimetro is the sole incident-specific publication and exposes neither its source nor an actor artifact. The other two stored pages are one later Spanish/English article lineage and do not mention this event.
+
+| Evidence ID / exact URL | Accessibility and actual support/limits | Identity/date and quality | Archive/corroboration and verdict |
+|---|---|---|---|
+| `GTqb4ruiIQ0_6oxk6N6DA` — [Publimetro México](https://www.publimetro.com.mx/noticias/2024/07/31/ghostsec-desconectan-internet-como-ataque-a-telecomunicaciones-en-venezuela-durante-elecciones/) | Complete live article inspected; Firecrawl returned HTTP 200/6,989 Markdown characters. Reproduces the GhostSec-attributed total, four model counts and password/network/TR-069 quote, but provides no original post, artifact, CANTV statement, measurement, duration or recovery. Sole incident image is generic cut-cable imagery. | Sebastian Huerta Viurcos; visible 30 Jul 18:17, metadata `2024-07-30T18:17:57-06:00`; secondary/medium | No usable archive or primary actor post recovered. Image 1600×900, SHA-256 `fbe46f53c4f07c1d562287b7a340480ff60445fdc50d5f31c29ef677bad26cf0`. Retain as evidence that the allegation was published, not event truth. |
+| `Uma0xGN5-XtDm8n-VjOBO` — [Peoples Dispatch](https://peoplesdispatch.org/2024/08/18/cyber-attacks-against-venezuela-their-scope-and-technical-dimensions/) | Complete English article and its minister photo, MINCYT DDoS chart and cost graphic inspected; Firecrawl returned HTTP 200/16,319 Markdown characters. Discusses post-election DDoS and alleged 9–11 Aug CANTV IP hijacking, not GhostSec, modems, 4,097 or TR-069. | Misión Verdad byline / Peoples Dispatch; 18 Aug 2024; derivative context/medium | Explicit English republication of Misión Verdad, not independent corroboration. Context only; zero support for this row's actor, date, method or impact. |
+| `ljGimhg0gELek5vifbsoB` — [Misión Verdad](https://misionverdad.com/venezuela/ciberataques-contra-venezuela-sus-alcances-y-dimensiones-tecnicas) | Complete Spanish article, canonical metadata and substantive media inspected; Firecrawl returned HTTP 200/11,246 Markdown characters. Covers official aggregate statistics, later DDoS/NETSCOUT observations and alleged IP hijacking, never this modem claim. | Misión Verdad; visible `14 Ago 2024, 12:28 pm`, metadata confirms; political/campaign context/medium | Original of the Peoples Dispatch republication. Same URL also occurs on pending row 144; source reuse is not independent corroboration. Context only. |
+
+There is no exact X/Twitter status URL in this row. Targeted searches did not recover an original GhostSec account, post, channel, date or media, so no primary actor artifact could be browser-verified. The corrected graph clears `attacker_claimed_at`, keeps 28 July only as the low-confidence alleged action date, and records Publimetro's visible 30 July publication. It reduces four chronology rows to claim/publication, changes outage to `unverified_actor_claim`, and leaves the vector and all material effects unknown. The alleged TR-069 mechanism and four device-model counts remain in claim-qualified fields only. Twenty-eight stale translations were invalidated and two unchanged CANTV industry translations preserved.
+
+The 28 July CNE DDoS, later August CANTV DDoS claim and historical/future CANTV rows concern different targets, actors, mechanisms or dates; no merge is warranted. Row 139 is a deletion candidate under a verified-only inclusion policy, but no incident or evidence was deleted.
+
+### Batch 117 transaction and restore checks
+
+- One guarded transaction corrected all three stored sources and the complete graph, removed two misleading chronology rows, invalidated 28 stale translations while preserving two unchanged victim-industry translations, and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,322 evidence rows, 656 chronology rows, 261 victims, 372 incident-victim links, 360 verification rows and 7,152 translations.
+- All seven integrity checks returned zero in dry-run, live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts and hashes matched exactly.
+- Reviewed custom archive SHA-256: `dcae6eee284580b4ee7ef302817119e4a5e12024e1a72d53aad1ad6ce854be83`; clean verification database: `incident_audit_batch117_verify`.
+- Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-03 01:59:28 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.

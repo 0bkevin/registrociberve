@@ -1611,3 +1611,16 @@ Do not replay Batch 1 through Batch 115 against this archive. Resume from ledger
 - Continue from row 139 with deliberately modest concurrency and one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl selectively; retry You.com only after prepaid balance is restored; visibly inspect every exact X post.
 
 Do not replay Batch 1 through Batch 116 against this archive. Resume from ledger row 139, the earliest `Pending` row; rows 1–138 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 117
+
+- Completed contiguous rows 1–139 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **145 reviewed and 215 pending**. Earliest pending is row 140.
+- Row 139 is retained only as an unverified GhostSec claim about 4,097 CANTV modems. Publimetro is the sole incident-specific publication; no actor post, device artifact, CANTV confirmation, measurement or independently observed service impact was recovered.
+- [batch-117.sql](incident-audit-sql/batch-117.sql) corrected all three stored sources and the complete graph, reduced four chronology rows to claim/publication, replaced outage with a claim classification, left TR-069 and impact unconfirmed, invalidated 28 stale translations while preserving two unchanged CANTV industry translations, and deleted no source or incident.
+- The one-incident Luna/xhigh owner and Root inspected all pages and substantive media. Misión Verdad and Peoples Dispatch are one later Spanish/English context lineage and never mention GhostSec, modems, 4,097 or TR-069. The final row contains no exact X status URL; targeted searches found no primary actor post.
+- Firecrawl authenticated and extracted all three exact pages and was used sparingly for primary-source discovery. You.com was not retried after HTTP 402 `payment_required`. Credentials and raw responses remain outside the repository.
+- Reviewed archive SHA-256 `dcae6eee284580b4ee7ef302817119e4a5e12024e1a72d53aad1ad6ce854be83`; counts 360/1,322/656/261/372/360/7,152 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch117_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 01:59:28 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 140 with deliberately modest concurrency and one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl selectively; retry You.com only after prepaid balance is restored; visibly inspect every exact X post.
+
+Do not replay Batch 1 through Batch 117 against this archive. Resume from ledger row 140, the earliest `Pending` row; rows 1–139 and the listed prior out-of-order rows are already applied.
