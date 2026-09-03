@@ -2065,3 +2065,16 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total collaboration slots. Keep the active queue bounded by Root's ability to reconcile every source independently.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions, run the global duplicate/integrity suite, clean-restore the final reviewed archive and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 218
+
+- Accounting is **157 applied + 61 individually owner-reviewed/Root-reconciled staged + 142 pending = 360**. Accepted owner `cli-218-r5`, durable session `01a055d1-c8a6-7e61-8b49-eb9efff2b01c`, `gpt-5.6-luna`/xhigh with Fast recorded by assignment; it reviewed only row 218 and both stored sources.
+- Root added the victim's direct 11-August report after full independent inspection. It establishes a cyberattack report and brief portal outage, but no DDoS, telemetry, actor, intrusion or data impact. The two stored 22-August pages reproduce one Granma text and only provide aggregate campaign context.
+- All three pages and their article images were individually inspected. Firecrawl succeeded fully for La Iguana TV and NICALEAKS; its Agaton extraction was incomplete, so the full browser page and contemporaneous Wayback replay were used. There is no exact X post in the graph.
+- `docs/incident-audit-staging/row-218-YSgFEhfY81-uC4lXb1QyO.sql` passed complete `ROLLBACK`; it adds the primary victim source, corrects the date/chronology, removes DDoS/actor overclaims and invalidates 22 translations. No deletion or DML occurred.
+- The row is unique by victim and all final evidence URLs are unique across the inventory; no duplicate/deletion candidate exists.
+- Resume with row 219 using existing exact owner `cli-219-r2` (`01a055d2-1cc3-7172-ad34-9ff02d0c375f`) and its source proposal. Do not duplicate the owner.
+
+The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total collaboration slots. Keep the queue bounded by Root's ability to reconcile every source independently.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions, run the global duplicate/integrity suite, clean-restore the final reviewed archive and obtain separate authorization for production deployment.
