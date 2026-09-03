@@ -1559,3 +1559,16 @@ Do not replay Batch 1 through Batch 111 against this archive. Resume from ledger
 - Continue from row 135 with deliberately modest concurrency: one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl and You.com selectively at their documented endpoints; visibly inspect every exact X post.
 
 Do not replay Batch 1 through Batch 112 against this archive. Resume from ledger row 135, the earliest `Pending` row; rows 1–134 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 113
+
+- Completed contiguous rows 1–135 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **141 reviewed and 219 pending**. Earliest pending is row 136.
+- Row 135 is retained only as an unverified aggregate #OPVenezuela claim. Daily Dark Web says more than 50 sites but visibly lists 43 names; Cipher records 50 without a list. No individual target, access, alteration, outage or data impact is inferred from either count.
+- [batch-113.sql](incident-audit-sql/batch-113.sql) corrected four retained sources and the complete graph, added the independently checked ten-page Cipher report, detached a duplicate June worm source that remains on row 137, reduced five chronology rows to two claim-specific events, invalidated 38 stale translations, and deleted no incident or victim.
+- The exact Daily Dark Web X post/account/time/image was visibly inspected by the one-incident Luna/xhigh owner and Root. The full article/list/media, complete Check Point and SOCRadar pages/relevant figures, separate June worm article/image and all ten Cipher pages were assessed individually.
+- Firecrawl authenticated and extracted SOCRadar; You.com authenticated through its documented POST endpoint and returned only known/generic results. Both were used sparingly as aids, never proof; credentials and raw responses remain outside the repository.
+- Reviewed archive SHA-256 `8ca7c41650a1c60fc1e524e1ca0a2957bff9d4b1ad5bfda22997d1ba2b439341`; counts 360/1,317/656/261/372/360/7,256 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch113_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 00:49:57 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 136 with deliberately modest concurrency: one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl and You.com selectively; visibly inspect every exact X post.
+
+Do not replay Batch 1 through Batch 113 against this archive. Resume from ledger row 136, the earliest `Pending` row; rows 1–135 and the listed prior out-of-order rows are already applied.
