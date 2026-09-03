@@ -1743,3 +1743,17 @@ Do not replay Batch 1 through Batch 125 against this archive. Resume from ledger
 - Continue from row 149 with deliberately modest concurrency and one exact Luna/xhigh owner per incident. Two current replacement owners are independently reviewing rows 149 and 150; do not duplicate those assignments.
 
 Do not replay Batch 1 through Batch 126 against this archive. Resume from ledger row 149, the earliest `Pending` row; rows 1–148 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 127
+
+- Completed contiguous rows 1–149 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **155 reviewed and 205 pending**. Earliest pending is row 150.
+- Row 149 is a deletion candidate because it is an exact duplicate of canonical Presidency incident `IbISe63LmwqifGSslOdws`: same victim/domain, same 31 July–2 August episode and the same El Estímulo URL. No source supports a distinct 29 August event. The row was not deleted because explicit user approval is required.
+- [batch-127.sql](incident-audit-sql/batch-127.sql) corrected all four sources and the complete graph, removed the false 29 August date, DDoS/attrition and overstated impact, invalidated 33 stale translations, preserved the two shared Anonymous/Presidency master translations and deleted nothing.
+- The completed owner was `inc_149_review_replacement` (exact Luna/xhigh one-incident owner). Root independently inspected the graph, all four pages, metadata, archives, six Check Point figures and every substantive image, then compared the row across the entire 360-record inventory.
+- The newest user-supplied Firecrawl token is active only in `/tmp/incident-audit-api.env` (mode 600). Root validated it with one exact CNN scrape: HTTP 200, cache hit, 10,156 Markdown characters and one reported credit. Existing Check Point, El Estímulo and Resolver exact-page extracts were reused. You.com remains paused after HTTP 402 `payment_required`; the 30-credit X postprocessor was not used. No credential/raw response is committed.
+- The T3 browser host remained explicitly unavailable. El Estímulo's four exact posts had been visibly checked in Batch 122; CNN's two exact posts were not marked browser-verified and neither names the target. HTTP status was never accepted as X proof.
+- Reviewed archive SHA-256 `b29b77427e96cc083bc93dc8b664ed1758d465e9c7bd8815f9ff827f8e13dac0`; counts 360/1,329/660/261/372/360/6,897 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch127_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 05:16:19 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 150. Its exact Luna/xhigh owner proposal is complete but still pending Root reconciliation. Row 151 has exactly one current collaboration owner, `inc_151_review`; do not duplicate either assignment.
+
+Do not replay Batch 1 through Batch 127 against this archive. Resume from ledger row 150, the earliest `Pending` row; rows 1–149 and the listed prior out-of-order rows are already applied.
