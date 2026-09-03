@@ -1982,3 +1982,17 @@ Do not replay staged rows individually against production. Later consolidate all
 The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime currently exposes four total slots. Keep the active queue bounded by Root's ability to inspect every source and attachment independently.
 
 Do not apply staged SQL directly to production. Consolidate it later, in ledger order, against a clean clone of the then-current authoritative production dump; reconcile cross-file preconditions, run global duplicate/integrity checks, clean-restore the consolidated archive and obtain separate production authorization.
+
+### Latest deferred-production checkpoint: row 212
+
+- Accounting is **157 applied + 55 individually owner-reviewed/Root-reconciled staged + 148 pending = 360**. Reused exact one-incident owner `inc_212_row_2024` (`01a055c9-d9ba-7820-b73a-45007196a710`, `gpt-5.6-luna`/xhigh/Fast); no duplicate owner was assigned.
+- Root recovered and visibly rendered exact X status `1824579525344367044`, which names CEOFANB and attributes the claim to Ilasan Kurosaki. Its sole image is generic; its WeTransfer is visibly expired. The earlier stored Ilasan status remains inaccessible/suspended and is not treated as verified content.
+- Publimetro's two apparent Armada/Ilasan images, Crónica's full derivative Wayback replay and TwStalker's currently accessible mirror were separately inspected. They establish publication of the claim/material, not access, provenance, authenticity, confidentiality or impact.
+- `docs/incident-audit-staging/row-212-myZNaYd_6UdR73jF7T73K.sql` adds the surviving primary post, bounds both claimed military targets, removes unsupported impact certainty, invalidates 28 translations and passed complete `ROLLBACK`. No database DML or dump export occurred.
+- Database counts remain 360 incidents, 1,330 evidence rows, 662 chronology rows, 261 victims, 372 victim links, 360 verifications and 6,849 translations; all seven global checks remain zero. Reviewed/original dump hashes remain `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b` and `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- The active Firecrawl credential remains only in the protected temporary environment file and was used for narrow exact-page requests. No credential, cache or browser artifact is tracked; You.com remains paused after 402.
+- Resume with row 213 by recovering its already recorded replacement owner/source proposals. Do not launch a duplicate owner unless the durable session proves the earlier owner produced no trustworthy result.
+
+The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total slots. Keep the queue bounded by Root's source-level reconciliation capacity.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions, run the global duplicate/integrity suite, clean-restore the final reviewed archive and obtain separate authorization for production deployment.
