@@ -4685,3 +4685,46 @@ The exact Luna/xhigh/Fast owner CLI `01a055b9-fe2b-7673-9602-b0c207efedb3` revie
 - The three new guarded SQL files passed complete precondition/postcondition execution with final `ROLLBACK`; no production or reviewed-database DML occurred and no dump was exported.
 - All six stored sources were individually checked, with the three exact X cards and all five target-specific original images inspected in the real browser/full resolution. The new Firecrawl key was used once, economically, on the blocked NotiExpressColor URL; its 403/98-character result was recorded as a limitation, not evidence. Credentials and raw responses remain outside the repository.
 - The unchanged database counts, seven global integrity checks, dump hashes and credential scan are reverified at this checkpoint below. Continue with row 189 because row 188 is already reviewed; rows 189–191 already have exact Luna/xhigh/Fast one-incident owner/source proposals and must not be reassigned.
+
+## Deferred-production review wave — row 189 (`cTc8wvbkLsG_FDGy5Rb6W`)
+
+Verdict: **retain as a target-specific MS BOTNET Cyberhunter availability claim; DDoS, cause, duration and impact remain unverified**. It is a conditional deletion candidate only if registry policy excludes all incidents lacking independent confirmation.
+
+| Evidence ID / exact URL | Individual accessibility/content check | Identity/date/quality, archive/corroboration and verdict |
+|---|---|---|
+| `C52C-Tw72D3qPRbjqQPz6` — [exact X](https://x.com/mstrbotnet/status/1822411642379939875) | Official card visibly rendered with full account/text/time and both original attachments. The 1546×966 image shows `www.tachira.gob.ve` and “The connection was reset”; the 781×897 image shows Check-Host timeouts in every visible location. Neither preserves an independent timestamp, raw data or cause. | Verified MS BOTNET Cyberhunter / `@mstrbotnet`; 10 Aug 23:16:08Z / 19:16 VET; primary actor claim/low for incident truth. Hashes `91d29222…` and `3035b688…`. Retain as claim and point-observation provenance. |
+| `rI5945zqubKhHJRHofuN7` — [El Estímulo](https://elestimulo.com/elecciones-2024/2024-08-02/anonymous-y-cyber-hunters-hackean-al-menos-325-paginas-del-gobierno-de-maduro/) | Complete page and existing authenticated 8,514-character extraction inspected; no Táchira or `tachira.gob.ve` occurrence. | El Estímulo; 2 Aug; secondary campaign context/low for this target. It predates the claim by eight days and does not corroborate it. |
+
+The exact Luna/xhigh/Fast owner CLI `01a055b9-ff1f-7e62-a6f3-1a67cbba684e` reviewed only this incident. Root replaced the owner's FxTwitter-only view with the required official visible X card, inspected both originals and corrected translation scope from 27 to 26 local rows. The staged [row-189 transaction](incident-audit-staging/row-189-cTc8wvbkLsG_FDGy5Rb6W.sql) passed rollback validation, maps the relation to the existing Cyber Hunters entity with MS BOTNET aliases, removes DDoS/attrition certainty and records unknown impact/severity. No duplicate or deletion occurred.
+
+## Deferred-production review wave — row 190 (`gnN0kBdyfjg6P13qhskqI`)
+
+Verdict: **retain as a target-specific MS BOTNET Cyberhunter CNTI availability claim; DDoS, cause and impact remain unverified**.
+
+| Evidence ID / exact URL | Individual accessibility/content check | Identity/date/quality, archive/corroboration and verdict |
+|---|---|---|
+| `CIoIqoo-T69KjDZsK-fBg` — [exact X](https://x.com/mstrbotnet/status/1822424992228769989) | Official card visibly rendered with “www.cnti.gob(.)ve a caído,” account and time. Root downloaded all three originals: generic North-Macedonia hacker art; Check-Host with almost all timeouts and one `No such device or address`; and a browser `ERR_NAME_NOT_RESOLVED` for the domain. | Verified MS BOTNET Cyberhunter / `@mstrbotnet`; 11 Aug 00:09:11Z / 10 Aug 20:09 VET; primary actor claim/low for incident truth. Hashes `269b9943…`, `83889789…`, `8403f3e6…`. Retain with limits. |
+| `a0FN8wG12thR9qPUyH8Uh` — [Check Point Research](https://blog.checkpoint.com/research/hacktivisms-role-in-political-conflict-the-renewed-campaign-of-opvenezuela) | Complete 8,507-character article/extraction and all six figures inspected. It names MS BOTNET and documents #OpVenezuela, but never names CNTI or this domain. | Tomer Spungin / Check Point Research; 13 Aug; independent campaign context/medium, not target corroboration. |
+
+The exact Luna/xhigh/Fast owner CLI `01a055b9-fef8-76b2-82ee-355fdbd72ad7` reviewed only this incident. Root corrected its explicit inability to inspect image content by opening all three originals, one of which is exactly the generic image used on row 187, and corrected translation scope from 19/14 to all 18 changed local rows. The staged [row-190 transaction](incident-audit-staging/row-190-gnN0kBdyfjg6P13qhskqI.sql) passed rollback validation, corrects the actor relation and removes DDoS/attrition/impact certainty. No duplicate or deletion occurred.
+
+## Deferred-production review wave — row 191 (`hAsK2KN8_jZWSVyXbT7bv`)
+
+Verdict: **retain as a low-confidence secondary report of a supposed PSUV database extraction; no primary claim, artifact or independent confirmation was found**. The stored 10-August date conflated this allegation with a separate PSUV website-availability claim.
+
+| Evidence ID / exact URL | Individual accessibility/content check | Identity/date/quality, archive/corroboration and verdict |
+|---|---|---|
+| `IzIRTRJdOcwa_zNVqIC3d` — [Peoples Dispatch](https://peoplesdispatch.org/2024/08/18/cyber-attacks-against-venezuela-their-scope-and-technical-dimensions) | Complete existing authenticated 16,319-character extraction inspected. It covers official claims and NETSCOUT aggregate telemetry; it refers inferentially to infrastructure of the party claiming electoral victory on an attacked telco, but never names PSUV or a database. | Peoples Dispatch / Misión Verdad; 18 Aug; secondary context/low for this incident. Remove false target corroboration. |
+| `q8Ggqu8_TUPYOtLa9yOl0` — [Anonymous Hackers](https://www.anonymoushackers.net/anonymous-news/anonymous-and-its-growing-support-for-venezuela/) | Full page rendered in T3. It generally says sites affiliated with PSUV were compromised and personal details leaked, without naming `psuv.org.ve`, a PSUV database, artifact or source. Metadata proves publication on 24 March 2025, not 1 August 2024. | Anonymous Hackers; actor-aligned retrospective/low. Retain only as late context and correct the false date. |
+| `crY6jNFUf_J5g5MfwVuCk` — [The Gateway Pundit](https://www.thegatewaypundit.com/2024/08/hacker-group-anonymous-venezuela-breaks-maduros-communist-party/) | Full article visibly inspected. Its body says Anonymous announced extracting the PSUV database, but publishes no source link, base, sample, hash or technical record. Root separately rendered all three exact X cards embedded/referenced: `1819167710867058980` concerns the Presidency; `1819572417980694637` concerns DGCIM official lists; `1819683740391530839` concerns faces of alleged perpetrators. None mentions a PSUV database. | Gateway Hispanic / The Gateway Pundit; 4 Aug 08:45:05-05; partisan secondary/low. Strongest source only for public circulation of the target allegation, not its truth. |
+
+Root also rendered [Telegram post 322](https://t.me/AnonymousVzla/322), dated 10 Aug 23:30:50Z, which explicitly claims the PSUV website was taken down. That is a separate availability claim and does not support database extraction. Other PSUV rows cover a 2014 account takeover, an April 2024 GlorySec access claim and a 20-August defacement, so none is an exact duplicate.
+
+The exact Luna/xhigh/Fast owner CLI `01a055b9-ff72-7601-a89c-672d1618ae2d` reviewed only this incident. Root independently reconciled all three sources and four social posts, corrected the incident date to the earliest recoverable target-specific publication (4 August) and corrected translation scope from 33/31 to 32 local rows. The staged [row-191 transaction](incident-audit-staging/row-191-hAsK2KN8_jZWSVyXbT7bv.sql) passed rollback validation, retains only the reported exfiltration allegation, uses unknown vector/impact/severity and retargets claim provenance to Gateway Pundit. No deletion occurred.
+
+### Deferred-production checkpoint through row 191, excluding previously completed rows 176, 181, 183 and 188
+
+- Applied/clean-restored state remains Batch 129: **157 applied**. There are now **36 individually owner-reviewed, Root-reconciled staged incidents** and **167 pending**. Accounting is 157 + 36 + 167 = 360.
+- The three new guarded SQL files passed complete precondition/postcondition execution with final `ROLLBACK`; no reviewed/production DML and no dump export occurred.
+- All seven stored sources, both exact target X cards, five target attachments, three article-linked X cards and the separate Telegram post were individually inspected. Existing El Estímulo, Check Point and Peoples Dispatch Firecrawl results were reused without spending new credits.
+- Continue with row 192. Rows 192–194 already have exact Luna/xhigh/Fast owner/source proposals and row 195 has its own recorded Luna/xhigh/Fast proposal; do not duplicate those owners.

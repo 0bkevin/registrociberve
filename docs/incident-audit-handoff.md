@@ -1862,3 +1862,14 @@ Do not replay staged rows individually against production. Later consolidate the
 - Database counts remain unchanged at 360 incidents, 1,330 evidence rows, 662 chronology rows, 261 victims, 372 victim links, 360 verifications and 6,849 translations. The reviewed/original hashes remain `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b` and `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` after rollback verification.
 
 Do not replay staged rows individually against production. Later consolidate them in ledger order against a clean clone of the then-current authoritative dump, reconcile cross-file preconditions once, run global duplicate/integrity checks, clean-restore the combined archive and obtain separate authorization before production deployment.
+
+### Latest research-only staged checkpoint: rows 152–191, excluding applied rows 176, 181, 183 and 188
+
+- Applied/clean-restored state remains Batch 129: **157 applied**. There are now **36 individually owner-reviewed, Root-reconciled staged incidents** and **167 pending**. Rows 189–191 reused their exact already assigned Luna/xhigh/Fast one-incident owners; no duplicate was launched.
+- All three guarded SQL files passed complete execution with the final `COMMIT` replaced by `ROLLBACK`. No reviewed/production database DML or dump export occurred.
+- Root visibly rendered the exact target posts for rows 189/190 and downloaded all five original attachments. Row 189 shows connection reset/timeouts; row 190 contains generic reused art plus timeouts/DNS failure. DDoS and causal impact remain unverified.
+- Row 191 is re-dated from 10 to 4 August and retained only as Gateway Pundit's report of a PSUV database-extraction allegation. Root inspected all three stored sources, all three article-linked exact X cards and the separate 10-August Telegram website-availability claim; none supplies a primary PSUV database artifact.
+- Existing authenticated Firecrawl extractions for El Estímulo (8,514 characters), Check Point (8,507) and Peoples Dispatch (16,319) were reused without new requests. The user-supplied key remains only in the mode-600 temporary environment file; You.com remains paused after 402.
+- Resume with row 192. Existing exact Luna/xhigh/Fast owners already returned for rows 192–195; reconcile those proposals instead of reassigning them. Database counts/hashes remain unchanged pending the verification commands recorded with this checkpoint.
+
+Do not replay staged rows individually against production. Later consolidate them in ledger order against a clean clone of the then-current authoritative dump, reconcile cross-file preconditions once, run global duplicate/integrity checks, clean-restore the combined archive and obtain separate authorization before production deployment.
