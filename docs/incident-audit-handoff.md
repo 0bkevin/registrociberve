@@ -1690,3 +1690,17 @@ Do not replay Batch 1 through Batch 121 against this archive. Resume from ledger
 - Continue from row 145 with deliberately modest concurrency and one exact Luna/xhigh owner at a time. Use one Firecrawl scrape per substantive exact page unless recovery requires a documented retry; visibly inspect every exact X post.
 
 Do not replay Batch 1 through Batch 122 against this archive. Resume from ledger row 145, the earliest `Pending` row; rows 1–144 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 123
+
+- Completed contiguous rows 1–145 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **151 reviewed and 209 pending**. Earliest pending is row 146.
+- Row 145 is retained as a medium-confidence first-party report of an unconfirmed high-volume availability attempt against `resultadosconvzla.com`. The exact verified-account post and Cloudflare panel support WAF mitigation figures but not DDoS, actor identity, a 24-hour dashboard range or attack-caused outage; the post says the site remained accessible.
+- VE sin Filtro's independently documented DNS/HTTP(S) blocking of the same domain is retained as explicitly separate censorship/access context, not as the vector or impact of the WAF traffic. No duplicate or deletion candidate was found.
+- [batch-123.sql](incident-audit-sql/batch-123.sql) corrected all six stored sources and the complete graph, added three exact browser-inspected X sources, changed confirmed DDoS/attrition to an unconfirmed availability attempt with unknown vector, set no demonstrated attack impact, reduced severity to low, invalidated 33 stale translations, preserved one unchanged victim-industry translation and deleted nothing.
+- The completed owner was `inc_145_review` (exact Luna/xhigh one-incident owner), including a supplemental source-level review of the exact VE sin Filtro X post and all four attachments. Root independently inspected all nine final sources, early archives and substantive media. HTTP status was never used as X proof.
+- The user-supplied Firecrawl key remains only in `/tmp/incident-audit-api.env` (mode 600). Root used one authenticated scrape for each of the six stored pages; all returned HTTP 200 with 19,239/16,811/10,993/13,521/13,323/9,629 Markdown characters. Two narrow searches located exact primary posts; no API result was treated as proof. You.com remains paused after its documented HTTP 402 `payment_required`.
+- Reviewed archive SHA-256 `f8e0faab500f66d6aeb099439ade42a643577a2ea7af93001d36c76af22fe1bb`; counts 360/1,327/659/261/372/360/6,999 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch123_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 04:16:06 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 146 with deliberately modest concurrency and one exact Luna/xhigh owner at a time unless one difficult source justifies a narrowly scoped helper. Use Firecrawl once per substantive exact page; visibly inspect every exact X post.
+
+Do not replay Batch 1 through Batch 123 against this archive. Resume from ledger row 146, the earliest `Pending` row; rows 1–145 and the listed prior out-of-order rows are already applied.
