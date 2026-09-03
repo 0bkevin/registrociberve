@@ -4170,3 +4170,32 @@ No duplicate was found. The other Plataforma Patria rows cover claimed access/da
 - All seven integrity checks returned zero in dry-run, live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts and hashes matched exactly.
 - Reviewed custom archive SHA-256: `cde31b7e9617a635eec1ece5c5761fe4233ba8591ecc3bc208e022e2d8cc1069`; clean verification database: `incident_audit_batch128_verify`.
 - Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-03 05:22:43 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 129 — row 151 (`laFbAljfAswiIYmvspnoK`)
+
+Row 151 had one completed exact Luna/xhigh owner, `inc_151_review`. Root independently reopened the complete graph, all three stored sources, every relevant image and the duplicate inventory, then added one independently checked corroborating source before applying [batch-129.sql](incident-audit-sql/batch-129.sql).
+
+### Row 151 — site unavailability observed; exact Anonymous claim, but no DDoS proof
+
+Verdict: **retain with material corrections**. El Vigilante observed `asambleanacional.gob.ve` unavailable around 10:00 VET on 1 August; later that evening Anonymous TV claimed the takedown and attached two timeout screenshots. El Estímulo independently reported on 2 August that it could not view the portal. This supports point-in-time website unavailability and claim provenance, not DDoS, cause, duration, internal access, parliamentary-service interruption or data impact.
+
+| Evidence ID / exact URL | Accessibility and actual support/limits | Identity/date and quality | Archive/corroboration and verdict |
+|---|---|---|---|
+| `CeDTQIIZLJ5KCBvveRYW7` — [exact X post](https://x.com/YourAnonTV/status/1819197223734854037) | T3 was unavailable and direct `x.com` visibly returned 403. X's exact official platform embed then rendered in real Chromium with account, text, date, reply context and both attachments. The post claims Anonymous took down the Assembly site; text links erroneous `.gov.ve`, while both images show canonical `.gob.ve`. | `@YourAnonTV` / Anonymous TV; snowflake `2024-08-02T02:23:11.845Z` = 1 Aug 22:23:11 VET; primary actor-claim provenance/medium, technical attribution/low | 1080×1321 Check-Host image `05020695…`; 1080×936 Chrome timeout `78fba280…`; browser capture `3f3320e7…`. No exact archive. Retain exact claim/screenshots; reject DDoS/causality. |
+| `lvYHXu_s9dRUBKRPyBrcv` — [El Vigilante Web](https://elvigilanteweb.com/sitios-web-anonymous-tumbar-gobierno-nicolas-maduro) | Complete page inspected. It says its own check around 10:00 VET found 11 of 24 portals unavailable, including Assembly. No raw probe, history, restoration time or cause. | Pahola Villasmil Ferrer; published 1 Aug 14:50:15Z / 10:50 VET; independent target observation/high | Firecrawl HTTP 200/cache hit/16,768 characters/one credit. Earliest [Wayback capture](https://web.archive.org/web/20240801145021/https://elvigilanteweb.com/sitios-web-anonymous-tumbar-gobierno-nicolas-maduro) currently shows bot verification. Campaign image `a37a822d…` includes Assembly. Strongest observation, not DDoS proof. |
+| `1JJ5Utw-h9vCUqo1Hqw4E` — [El Vigilante Instagram](https://www.instagram.com/elvigilantemcbo/p/C-Ifj1dutjc/) | Exact post visibly loaded in real Chromium. Caption repeats the 10:00 check and lists Assembly among eleven unavailable sites; first slide is generic. | `@elvigilantemcbo`; browser-visible 1 Aug 2024; same-publisher social repost/medium | No archive. Browser capture `8a3f6599…`; generic OG image `accf1c5d…`. Retain as same-publisher reproduction, not independent corroboration. |
+| `audit-row151-elestimulo-20240802` — [El Estímulo](https://elestimulo.com/elecciones-2024/2024-08-02/anonymous-y-cyber-hunters-hackean-al-menos-325-paginas-del-gobierno-de-maduro/) | Complete page inspected. It names the Assembly among portals it says it checked and could not view inside or outside Venezuela. No raw measurement, duration or cause. | House byline; published 2 Aug 05:29:18-04; independent target observation/high | Reusable Firecrawl HTTP 200/8,514 characters; [earliest archive](https://web.archive.org/web/20240802205158id_/https://elestimulo.com/elecciones-2024/2024-08-02/anonymous-y-cyber-hunters-hackean-al-menos-325-paginas-del-gobierno-de-maduro/). Second independent observation; not DDoS proof. |
+
+The direct X route was not accepted from an HTTP result. Root used the permitted fallback only after T3 explicitly lacked a host: the exact official X embed visibly rendered the specific post in Chromium, and both full-resolution originals were opened separately. The post's `.gov.ve` typo is preserved rather than silently corrected. Relevant embedded campaign cards from the media pages were scoped and do not supply target-level telemetry.
+
+The corrected graph records the El Vigilante observation, exact actor claim and El Estímulo observation as separate chronology entries; classifies the incident as a website outage; changes vector to unknown; and lowers severity to low. Anonymous remains a claimed actor at medium confidence only for public-claim provenance. Twenty-eight local translations were invalidated and two shared master translations preserved.
+
+No exact duplicate exists. Assembly rows from 2017/2018 and the later 13–16 August 2024 claim/official report are temporally distinct. No deletion is proposed.
+
+### Batch 129 transaction and restore checks
+
+- One guarded transaction corrected three stored sources and the graph, added one evidence row and two chronology rows, invalidated 28 stale translations and deleted nothing.
+- Post-transaction counts: 360 incidents, 1,330 evidence rows, 662 chronology rows, 261 victims, 372 incident-victim links, 360 verification rows and 6,849 translations.
+- All seven integrity checks returned zero in dry-run, live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts and hashes matched exactly.
+- Reviewed custom archive SHA-256: `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b`; clean verification database: `incident_audit_batch129_verify`.
+- Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-03 05:30:53 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.

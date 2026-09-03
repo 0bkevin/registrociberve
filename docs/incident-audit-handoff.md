@@ -1770,3 +1770,16 @@ Do not replay Batch 1 through Batch 127 against this archive. Resume from ledger
 - Continue from row 151. Its exact collaboration owner is `inc_151_review`; do not duplicate that assignment.
 
 Do not replay Batch 1 through Batch 128 against this archive. Resume from ledger row 151, the earliest `Pending` row; rows 1–150 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 129
+
+- Completed contiguous rows 1–151 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **157 reviewed and 203 pending**. Earliest pending is row 152.
+- Row 151 retains two independent observations that `asambleanacional.gob.ve` was unavailable and an exact Anonymous TV claim with two timeout screenshots. DDoS, continuous duration, technical causality, internal access and operational/data impact remain unconfirmed.
+- [batch-129.sql](incident-audit-sql/batch-129.sql) corrected all three stored sources and the graph, added independently checked El Estímulo corroboration and two chronology events, changed attrition to unknown, reduced severity to low, invalidated 28 stale translations, preserved two shared master translations and deleted nothing.
+- The completed owner was `inc_151_review` (exact Luna/xhigh one-incident owner). Root independently inspected all URLs/media and resolved the browser limitation: after T3 and direct X failed, the exact official X platform embed visibly rendered status `1819197223734854037` in real Chromium with account, text, time and both attachments. HTTP status alone was not used as proof.
+- Current Firecrawl use was one cached El Vigilante scrape (HTTP 200/16,768 characters/one credit); El Estímulo was reused. You.com remains paused after HTTP 402, and no expensive X postprocessor was used.
+- Reviewed archive SHA-256 `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b`; counts 360/1,330/662/261/372/360/6,849 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch129_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 05:30:53 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 152. Its existing exact Luna/xhigh/Fast owner proposal `inc_152_updrone_r4` and source review are pending Root reconciliation; do not duplicate that owner.
+
+Do not replay Batch 1 through Batch 129 against this archive. Resume from ledger row 152, the earliest `Pending` row; rows 1–151 and the listed prior out-of-order rows are already applied.
