@@ -1533,3 +1533,16 @@ Do not replay Batch 1 through Batch 109 against this archive. Resume from ledger
 - Continue from row 133 with deliberately modest concurrency: one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Reuse Firecrawl cache/main-content extraction and You.com snippets sparingly to control budget; browser-inspect every exact X post.
 
 Do not replay Batch 1 through Batch 110 against this archive. Resume from ledger row 133, the earliest `Pending` row; rows 1–132 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 111
+
+- Completed contiguous rows 1–133 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **139 reviewed and 221 pending**. Earliest pending is row 134.
+- Row 133 now follows Avelina/Inproceca's official 3 May statement confirming a hack of its technology platform. Akira remains only a low-confidence derivative tracker claim and is explicitly in conflict with BreachSense's RansomHub mapping; ransomware, data, availability and material severity remain unconfirmed/unknown.
+- [batch-111.sql](incident-audit-sql/batch-111.sql) corrected all six stored sources and the complete graph, added one individually checked conflict source and six chronology events, invalidated 29 stale translations while preserving one unchanged victim-industry translation, and deleted no incident, source, victim or relationship.
+- The exact official Avelina Instagram post and full 1080×1080 statement, the exact 147.8-second Nelín Escalante reel, both complete news articles, the complete Hackmanac/CCInfo pages and all substantive images were inspected by the one-incident Luna/xhigh owner and Root. The final graph contains zero exact X status URLs.
+- You.com snippets and Firecrawl main-content extraction were used sparingly to surface the conflicting BreachSense page; Root then rendered/read the canonical page and its generic image. API credentials and raw responses remain outside the repository.
+- Reviewed archive SHA-256 `d1d514a16df8563dc2f6afff6c2d066752480dc32230928d38f0143c747a01bd`; counts 360/1,315/658/261/372/360/7,328 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch111_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 00:05:21 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 134 with deliberately modest concurrency: one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl cache/main-content extraction and You.com snippets selectively; visibly inspect every exact X post.
+
+Do not replay Batch 1 through Batch 111 against this archive. Resume from ledger row 134, the earliest `Pending` row; rows 1–133 and the listed prior out-of-order rows are already applied.
