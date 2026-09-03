@@ -1968,3 +1968,17 @@ Do not replay staged rows independently against production. Consolidate later ag
 The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime currently exposes four total slots. Keep the queue bounded by Root's capacity to independently inspect every source and attachment.
 
 Do not replay staged rows individually against production. Later consolidate all staged transactions in ledger order against a clean clone of the then-current authoritative production dump, reconcile cross-file preconditions, run the global duplicate/integrity suite, clean-restore the consolidated archive and obtain separate authorization before production deployment.
+
+### Latest deferred-production checkpoint: row 211
+
+- Accounting is **157 applied + 54 individually owner-reviewed/Root-reconciled staged + 149 pending = 360**. The accepted owner was `inc_211_owner_final`, exact `gpt-5.6-luna`/xhigh/Fast, and reviewed only row 211. Earlier incomplete replacement work is not counted.
+- Root independently inspected all three stored sources, three added sources and the full preserved Brain Cipher screenshot. The artifact shows the target branding/domain, a 300 GB actor claim and apparent internal/payment/identity samples; it does not authenticate the material or establish intrusion, encryption, volume, vector or operational impact.
+- The exact LinkedIn URL was opened in T3 Chromium but redirected to login and did not render the post body/date; Firecrawl reported LinkedIn unsupported. No X/Twitter URL exists, so no X completion is claimed.
+- `docs/incident-audit-staging/row-211-R3HWcvv3MTLJ9jJkTagiF.sql` adds Ransomware.live, Ransomfeed and Cipher/Prosegur provenance; corrects the primary date/classification/impact; invalidates 27 translations; and passed complete execution with final `ROLLBACK`. No reviewed/production DML or dump export occurred.
+- Database counts remain 360 incidents, 1,330 evidence rows, 662 chronology rows, 261 victims, 372 victim links, 360 verifications and 6,849 translations; all seven global integrity checks returned zero. Reviewed/original dump hashes remain `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b` and `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- The active Firecrawl credential remains only in `/tmp/incident-audit-api.env`, mode 600. Narrow authenticated requests were used; no key, response cache or browser artifact is tracked. You.com remains paused after its documented 402.
+- Resume with row 212. Reuse its already recorded exact Luna/xhigh/Fast owner `01a055c9-d9ba-7820-b73a-45007196a710` and source proposal; do not assign another owner.
+
+The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime currently exposes four total slots. Keep the active queue bounded by Root's ability to inspect every source and attachment independently.
+
+Do not apply staged SQL directly to production. Consolidate it later, in ledger order, against a clean clone of the then-current authoritative production dump; reconcile cross-file preconditions, run global duplicate/integrity checks, clean-restore the consolidated archive and obtain separate production authorization.
