@@ -2023,3 +2023,17 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total slots. Keep the queue bounded by Root's ability to verify every source and attachment.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions, run the global duplicate/integrity suite, clean-restore the final reviewed archive and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 215
+
+- Accounting is **157 applied + 58 individually owner-reviewed/Root-reconciled staged + 145 pending = 360**. Accepted owner `cli-215-r2`, durable session `01a055d0-208a-7391-a47e-b6d3a4e8323b`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 215.
+- The two stored sources only repeat aggregate lists/percentages. Root added earlier Radio Miraflores provenance after a separate one-source worker proposal and independent Root inspection. The runtime accepted the exact Luna/xhigh override; the worker disclosed that its session could not introspect model metadata, so its proposal was not treated as self-authenticating proof.
+- All three pages, three substantive images and three archives were inspected. No final evidence URL is X/Twitter. None establishes a discrete BCV event, Anonymous target claim, DDoS, 503, outage or impact.
+- `docs/incident-audit-staging/row-215-7jYdB8McRD6ph_fz_jilY.sql` passed complete `ROLLBACK`, adds the earliest aggregate source, removes the unsupported attacker/DDoS/impact assertions and invalidates 16 translations. No database DML or dump export occurred.
+- Row 215 is a conditional consolidation/deletion candidate because it overlaps the August BCV campaign without defining another event. No deletion occurred.
+- Database counts remain 360 incidents, 1,330 evidence rows, 662 chronology rows, 261 victims, 372 victim links, 360 verifications and 6,849 translations; all seven global checks remain zero. Reviewed/original dump hashes remain `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b` and `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`; the credential scan was clean.
+- Resume with row 216 using existing owner `cli-216-r2` (`01a055d0-208c-71d1-aff0-2e0ac07974bd`) and source proposal; do not create a duplicate owner.
+
+The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total slots. Keep the queue bounded by Root's ability to verify every source and attachment.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions, run the global duplicate/integrity suite, clean-restore the final reviewed archive and obtain separate authorization for production deployment.
