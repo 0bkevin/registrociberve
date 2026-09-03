@@ -1730,3 +1730,16 @@ Do not replay Batch 1 through Batch 124 against this archive. Resume from ledger
 - Continue from row 148 with deliberately modest concurrency and one exact Luna/xhigh owner at a time; use narrowly scoped helpers only for genuinely difficult individual sources.
 
 Do not replay Batch 1 through Batch 125 against this archive. Resume from ledger row 148, the earliest `Pending` row; rows 1–147 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 126
+
+- Completed contiguous rows 1–148 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **154 reviewed and 206 pending**. Earliest pending is row 149.
+- Row 148 retains the exact 5 August Cyber Hunters claim and its DGCIM Check-Host screenshot, while removing DDoS, confirmed compromise/impact and direct Anonymous attribution. The 1–3 August DGCIM leak row `IV20FXUkmhOG8ktTpCCmv` is related but distinct.
+- [batch-126.sql](incident-audit-sql/batch-126.sql) corrected all six stored sources and the graph, added Publimetro plus exact X status `1820524622192038076`, invalidated 29 stale translations, preserved one victim translation and deleted nothing.
+- The completed owner was `inc_148_review` (exact Luna/xhigh). Root independently inspected all six pages, all substantive heroes, all six Check Point figures and the target post's four originals. The owner found no target-specific support in the original six rows; Root accepted that finding and additionally retained the narrower later exact claim.
+- Current T3 browser automation was explicitly unavailable. The exact post had been visibly rendered in Batch 119 and its originals were rechecked; no HTTP status was used as social proof. Six one-credit Firecrawl exact-page scrapes succeeded. You.com remains paused after HTTP 402 and the 30-credit Firecrawl X postprocessor was not used.
+- Reviewed archive SHA-256 `0022be8008b5ded05e8fdae74a8d052fa3018cbeecc6659bd5394ed3affdef8a`; counts 360/1,329/660/261/372/360/6,930 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch126_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 05:04:15 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 149 with deliberately modest concurrency and one exact Luna/xhigh owner per incident. Two current replacement owners are independently reviewing rows 149 and 150; do not duplicate those assignments.
+
+Do not replay Batch 1 through Batch 126 against this archive. Resume from ledger row 149, the earliest `Pending` row; rows 1–148 and the listed prior out-of-order rows are already applied.
