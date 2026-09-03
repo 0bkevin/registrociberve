@@ -3772,3 +3772,32 @@ Row 137 is the parent/aggregate campaign record for the alleged USB worm and mor
 - All seven integrity checks returned zero in dry-run, live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts and hashes matched exactly.
 - Reviewed custom archive SHA-256: `a85ddc54b01ef2bbdf1a135cdc1b47c465097d5920aa629141dfbd301f4b58f3`; clean verification database: `incident_audit_batch114_verify`.
 - Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-03 01:07:53 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+## Batch 115 — row 137 (`LAnRXIoRdrXP4aAWAreyh`)
+
+Row 137 retained one exact Luna/xhigh one-incident owner of record, `inc_137_review`. The owner independently assessed all four stored evidence records and their substantive media. Root re-read and reconciled each source, including the exact actor-statement images, before applying [batch-115.sql](incident-audit-sql/batch-115.sql).
+
+### Row 137 — “100 companies” is an actor claim, not 100 confirmed infections
+
+Verdict: **retain as an unverified aggregate campaign claim; do not present USB delivery, malware execution, infection, system takeover or access to 100 companies as confirmed**. The actor screenshot says exactly “100 different companies”; Daily Dark Web's prose says over 100. No list, victim confirmation, malware, IOC, telemetry or independent measurement supports either count.
+
+| Evidence ID / exact URL | Accessibility and actual support/limits | Identity/date and quality | Archive/corroboration and verdict |
+|---|---|---|---|
+| `vjb6wKTcPaLLoac1f3OJC` — [Daily Dark Web](https://dailydarkweb.net/glorysec-launches-malware-attack-in-venezuela-and-hints-at-future-operations-in-russia/) | Complete live article inspected. It publishes the USB-worm/over-100-company claim and says GlorySecStorage showed KingBike PC screenshots. Its sole image is the actor statement: 100 companies, claimed takeover/access and KingBike, but no victim list or technical proof. | Daily Dark Web; visible 7 Jun 2024; JSON-LD `2024-06-07T16:30:01+06:00`; secondary/medium | No usable archive found. Image 750×962, SHA-256 `8f6faea6d4606b0c9a0fe47e0e5b05635062abfbf38fcd4dc12f7329557e68ed`. Retained as the contemporaneous public record, not confirmation. |
+| `9HHdHZNHKOxw7l54zzIZ9` — [TrendAI canonical](https://www.trendaisecurity.com/en-us/resources-insights/deep-research/understanding-hacktivists-the-overlap-of-ideology-and-cybercrime) | Stored Trend Micro URL redirects to the live canonical. The article says GlorySec allegedly gained access to 100 companies. Figure 34 is an exact actor Telegram screenshot dated 06 June 22:52 and repeats the claim; no malware or victim artifact is shown. | David Sancho / Trend Micro, now TrendAI; 4 Feb 2025; high-quality research identity, medium incident evidence | Firecrawl authenticated and extracted 34,174 Markdown characters after page inspection. Figure 34, 613×451, SHA-256 `a3cea4c105cbefa0605550272375ff8916a4663c747aaae24c62fd15cfa25cca`. Retained as professional corroboration of claim provenance/date, not event truth. |
+| `Ht9HxENyRA2JrzZX2Qqag` — [SOCRadar profile](https://socradar.io/blog/dark-web-profile-glorysec/) | Complete actor profile and substantive media inspected. It covers GlorySec's Venezuela focus, claimed techniques and uncertain assertions, but does not mention or validate this worm event. | SOCRadar; published 10 Sep and updated 1 Nov 2024; contextual/medium | Retained only as explicitly separated actor context; zero direct support for count, malware, vector or impact. |
+| `ffVrgfvrOgYi1Qnh9QKGT` — [Check Point Research](https://blog.checkpoint.com/research/hacktivisms-role-in-political-conflict-the-renewed-campaign-of-opvenezuela/) | Complete article and all six substantive figures assessed. It concerns the distinct post-election July/August campaign and does not mention the June worm claim. | Tomer Spungin / Check Point Research; 13 Aug 2024; contextual/high | Retained only to distinguish the later campaign phase; zero direct incident support. |
+
+There are no exact X/Twitter status URLs in row 137. X references embedded in the later Check Point page were not used as evidence for this incident, and no HTTP status was treated as proof.
+
+The corrected graph uses 6 June as the low-confidence claim date from Trend Figure 34 and 7 June as the DDW publication date. It changes the aggregate entity from more than 100 private industrial companies to 100 unidentified companies “according to GlorySec,” with sector, kind, organization type and criticality unknown. Classification is now a high-confidence description of an `unverified_actor_claim`, not `infected_system`; USB remains an alleged mechanism rather than an established vector; all material impacts and severity remain unknown. Thirty-four stale translations were invalidated.
+
+Row 137 is the aggregate parent/context record for the alleged USB-worm campaign. Row 136 remains a distinct King Bike-specific subclaim with separate target evidence and a later database allegation; row 135 is the earlier May aggregate #OPVenezuela claim. Context-source reuse is not a duplicate relationship. Because all incident-specific support ultimately derives from actor material, row 137 is a deletion candidate under a verified-incidents-only policy, but it was not deleted.
+
+### Batch 115 transaction and restore checks
+
+- One guarded transaction corrected all four stored sources and the complete incident graph, including the aggregate victim entity and both chronology events; it invalidated 34 stale translations and deleted no incident, source, victim or relationship.
+- Post-transaction counts: 360 incidents, 1,318 evidence rows, 657 chronology rows, 261 victims, 372 incident-victim links, 360 verification rows and 7,203 translations.
+- All seven integrity checks returned zero in dry-run, live and clean-restored databases. All 16 public-table canonical, order-independent full-row counts and hashes matched exactly.
+- Reviewed custom archive SHA-256: `419ffa599c79406167b9417eb7007b466b63ac0d1ca22752f7bec4757f86ce92`; clean verification database: `incident_audit_batch115_verify`.
+- Archive: PostgreSQL 18.6 custom format 1.16-0, gzip, created 2026-09-03 01:21:05 UTC. Immutable source SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.

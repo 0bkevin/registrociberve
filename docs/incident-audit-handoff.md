@@ -1585,3 +1585,16 @@ Do not replay Batch 1 through Batch 113 against this archive. Resume from ledger
 - Continue from row 137 with deliberately modest concurrency: one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl selectively. Retry You.com only after its prepaid balance is replenished; visibly inspect every exact X post.
 
 Do not replay Batch 1 through Batch 114 against this archive. Resume from ledger row 137, the earliest `Pending` row; rows 1–136 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 115
+
+- Completed contiguous rows 1–137 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **143 reviewed and 217 pending**. Earliest pending is row 138.
+- Row 137 is retained only as an unverified aggregate GlorySec claim. The exact actor screenshot says 100 companies; DDW says over 100. No company list, malware, IOC, telemetry, victim confirmation, execution, access or scope was validated.
+- [batch-115.sql](incident-audit-sql/batch-115.sql) corrected all four stored sources and the complete graph, normalized the aggregate victim/count and 6/7 June chronology, replaced infected-system classification with a claim classification, invalidated 34 stale translations and deleted nothing.
+- The one-incident Luna/xhigh owner and Root inspected all four pages and substantive media. DDW's 750×962 actor image and Trend Figure 34 at 613×451 were read in full. SOCRadar and Check Point remain only as explicitly separated context. There are no exact X status URLs in row 137.
+- Firecrawl authenticated and extracted the heavy redirected Trend page. You.com was not retried because its immediately preceding documented-endpoint call returned HTTP 402 `payment_required`; no unusable paid call was repeated. Credentials/raw responses remain outside the repository.
+- Reviewed archive SHA-256 `419ffa599c79406167b9417eb7007b466b63ac0d1ca22752f7bec4757f86ce92`; counts 360/1,318/657/261/372/360/7,203 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch115_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 01:21:05 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 138 with deliberately modest concurrency and one exact Luna/xhigh owner at a time. Use Firecrawl selectively; retry You.com only after prepaid balance is restored; visibly inspect every exact X post.
+
+Do not replay Batch 1 through Batch 115 against this archive. Resume from ledger row 138, the earliest `Pending` row; rows 1–137 and the listed prior out-of-order rows are already applied.
