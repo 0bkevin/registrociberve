@@ -2051,3 +2051,17 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total slots. Keep the queue bounded by Root's source-level reconciliation capacity.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions, run the global duplicate/integrity suite, clean-restore the final reviewed archive and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 217
+
+- Accounting is **157 applied + 60 individually owner-reviewed/Root-reconciled staged + 143 pending = 360**. Accepted owner `cli-217-r2`, durable session `01a055d0-20a2-72b3-a550-0bc443b78a45`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 217 and all three attached sources.
+- The exact @White_Hunters post visibly shows only BANFANB's domain and “Permisito señores” with a generic GIF. It does not support DDoS, outage, access, defacement or impact. Efecto Cocuyo found the portal functional and left historical impact undetermined; Paginaweb.app supplies unsupported/speculative commentary.
+- `docs/incident-audit-staging/row-217-VNvbd-yqaglj6w9jKrcrN.sql` passed complete `ROLLBACK`; it relinks the claim to Cyber Hunters, narrows the classification and impact, records source/media provenance, invalidates 25 changed translations and does not delete or apply anything.
+- Row 217 is a strong probable merge/deletion candidate with earlier BANFANB row `a-jJuKjCJaR8D8DXeV6ON`; preserve its unique 17-August provenance before any user-approved merge. No deletion occurred.
+- Firecrawl was used only on the two article pages; the exact X post and GIF were inspected in the real browser. No secret/cache/browser artifact is tracked.
+- Database counts remain 360 incidents, 1,330 evidence rows, 662 chronology rows, 261 victims, 372 victim links, 360 verifications and 6,849 translations; all seven global checks remain zero. Reviewed/original dump hashes remain `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b` and `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Resume with row 218 using its ledger-recorded exact one-incident owner/source proposal. Do not duplicate an owner merely to fill a slot.
+
+The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total collaboration slots. Keep the active queue bounded by Root's ability to reconcile every source independently.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions, run the global duplicate/integrity suite, clean-restore the final reviewed archive and obtain separate authorization for production deployment.
