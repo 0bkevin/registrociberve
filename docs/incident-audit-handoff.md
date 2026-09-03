@@ -1546,3 +1546,16 @@ Do not replay Batch 1 through Batch 110 against this archive. Resume from ledger
 - Continue from row 134 with deliberately modest concurrency: one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl cache/main-content extraction and You.com snippets selectively; visibly inspect every exact X post.
 
 Do not replay Batch 1 through Batch 111 against this archive. Resume from ledger row 134, the earliest `Pending` row; rows 1–133 and the listed prior out-of-order rows are already applied.
+
+### Latest applied checkpoint: Batch 112
+
+- Completed contiguous rows 1–134 plus prior out-of-order rows 176, 181, 183, 188, 196 and 200: **140 reviewed and 220 pending**. Earliest pending is row 135.
+- Row 134 is retained as a low-confidence target-specific apparent public-page defacement. A contemporaneous VenariX screenshot and OWNZYOU local mirror show the domain and GlorySec-branded content; actor control, access method, availability, internal scope and data effects remain unconfirmed.
+- [batch-112.sql](incident-audit-sql/batch-112.sql) corrected all three stored sources and the complete graph, added the exact May 29 Daily Dark Web update plus OWNZYOU mirror record, added one chronology event, invalidated 34 stale translations while preserving one unchanged victim-industry translation, and deleted no incident, source, victim or relationship.
+- The exact VenariX X post, broad Daily Dark Web X post, target-specific Daily Dark Web X update and all three attached images were visibly inspected by the one-incident Luna/xhigh owner and Root. The complete article/images and OWNZYOU record/embedded mirror were also assessed. HTTP status was never used as X proof.
+- Firecrawl authenticated and extracted the already-rendered OWNZYOU record. You.com authenticated through the current documented `POST https://ydc-index.io/v1/search` endpoint and returned no new target-specific corroboration. API credentials and raw responses remain outside the repository.
+- Reviewed archive SHA-256 `c852cad02aaca845000a1e171936ab56df49b3bcda3e3374bb207ae71966beeb`; counts 360/1,317/659/261/372/360/7,294 for incidents/evidence/chronology/victims/links/verifications/translations.
+- Clean restore `incident_audit_batch112_verify`: all seven integrity checks zero and all 16 public-table canonical order-independent full-row counts/hashes exact. PostgreSQL 18.6 custom archive 1.16-0, gzip, created 2026-09-03 00:26:52 UTC. Immutable original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Continue from row 135 with deliberately modest concurrency: one exact Luna/xhigh owner at a time unless a difficult source justifies one narrowly scoped helper. Use Firecrawl and You.com selectively at their documented endpoints; visibly inspect every exact X post.
+
+Do not replay Batch 1 through Batch 112 against this archive. Resume from ledger row 135, the earliest `Pending` row; rows 1–134 and the listed prior out-of-order rows are already applied.
