@@ -1921,3 +1921,11 @@ The operating policy remains Sol/xhigh/Fast Root orchestration with exact Luna/x
 - Root rendered the exact `@White_Hunters` card in Chromium and inspected its sole PNG. Primicia and NotiPrensa were separately verified with authenticated Firecrawl and both name BANAVIH, but derive from the same ministerial list and provide no technical proof.
 - `docs/incident-audit-staging/row-202-CcSOrlgfwmiLScnEm9Fg8.sql` passed full `ROLLBACK` validation, corrects actor/vector/scope and invalidates the database-derived 18 local translations. No database DML or dump export occurred.
 - Resume with row 203. Its exact owner `01a055c9-48a8-77f0-b5df-09c3a23880a2` and source helper `inc_203_sources_r7` already returned proposals; do not reassign the owner.
+
+### Latest research-only staged checkpoint: row 203 added
+
+- Accounting is **157 applied + 46 individually owner-reviewed/Root-reconciled staged + 157 pending = 360**. The exact Luna/xhigh/Fast owner and source reviewer were reused; the unfinished challenge returned nothing and is not counted.
+- Root rendered the complete primary X post and corrected the owner's truncated reading: it does name BCV/`bcv.org.ve`/#OffLine, but its only image is a public-looking PDVSA bond sheet. Root also rendered the Daniel Di Martino and quoted Anonymous Venezuela posts, inspected four later images and verified in Chromium that their TransferNow is gone.
+- Every one of six sources was separately checked. Four article pages were revalidated with authenticated Firecrawl; Publimetro is claim-dependent, Fermoctezuma derivative, Infobae later amplification and Ciudad CCS only a broad official-list report.
+- `docs/incident-audit-staging/row-203-LJetAACb3KZJYjG8EnCsG.sql` passed complete `ROLLBACK` validation, bounds the September leak as a distinct contextual claim and invalidates the database-derived 38 local translations. No database DML or dump export occurred.
+- Resume with row 204. Its owner `01a055c9-48b9-7012-8438-e1154b7bb871` and source helper `inc_204_sources_r7` already returned proposals; do not duplicate the owner.
