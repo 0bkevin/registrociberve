@@ -2174,6 +2174,18 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 - Victim, domain and URL are unique; generic Presidency rows are distinct. Database counts and dump hashes remain unchanged; all seven integrity checks are zero and the credential scan is clean.
 - Resume with row 227 using existing owner `cli-227-r2` (`01a055db-205a-7520-a0da-5f2a71a648d4`) and its proposal; do not duplicate it.
 
+Continue the economical one-owner/one-source-result workflow. Exact X still requires rendered browser inspection; use narrow Firecrawl/You.com calls and shared-source reuse.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 227
+
+- Accounting is **157 applied + 70 individually owner-reviewed/Root-reconciled staged + 133 pending = 360**. Accepted owner `cli-227-r2`, session `01a055db-205a-7520-a0da-5f2a71a648d4`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 227 and its sole source.
+- Root visibly rendered the exact @White_Hunters status. It contains only SAREN's defanged domain, emojis and campaign tags/accounts, with no explicit attack or target-state evidence and no attachment. Exact archives and narrow authenticated searches returned nothing.
+- `docs/incident-audit-staging/row-227-GnyVTR6fkOJCKE2zgnFtE.sql` passed final `ROLLBACK`; it relinks Cyber Hunters with role `unknown`, removes DDoS/outage/impact certainty and invalidates 23 translations. No DML or dump export occurred.
+- The 2026 SAREN/SAIME data claim is distinct. Conditional deletion candidate only under an incident-only policy; no deletion occurred. Database counts and dump hashes remain unchanged; all seven integrity checks are zero and the credential scan is clean.
+- Resume with row 228 using existing owner `cli-228-r2` (`01a055db-210e-7a23-9bf5-8faa1cc6da79`) and its proposal; do not duplicate it.
+
 Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.

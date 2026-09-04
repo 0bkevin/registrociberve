@@ -5374,3 +5374,22 @@ The guarded [row-226 transaction](incident-audit-staging/row-226-l9deo1Sf7m8ljyQ
 
 - Applied state remains Batch 129: **157 applied + 69 individually owner-reviewed/Root-reconciled staged + 134 pending = 360**.
 - The only attached source received exact browser, archive and search reconciliation. Resume with row 227 using existing owner `cli-227-r2` (`01a055db-205a-7520-a0da-5f2a71a648d4`); do not duplicate it.
+
+## Incident 227 — `GnyVTR6fkOJCKE2zgnFtE` — SAREN
+
+Verdict: retain the exact publication as provenance for a Cyber Hunters target reference, but do not treat it as a confirmed or even explicit attack claim. The post contains SAREN's defanged domain, emojis, campaign tags and account mentions; it does not say DDoS, outage, compromise, access, exfiltration or impact.
+
+The accepted owner was `cli-227-r2`, session `01a055db-205a-7520-a0da-5f2a71a648d4`, exact `gpt-5.6-luna`/xhigh/Fast. It reviewed only row 227, the full graph, translations and its sole source. Root independently rendered the direct exact status, checked for media, checked both archive variants, ran narrow authenticated Firecrawl/You searches, and compared all SAREN records.
+
+Source `67r6qzN0i5gIthPFw5eke`, `https://x.com/White_Hunters/status/1825628776384049163`: Root's direct T3 Chromium render visibly showed the ASTRA/Cyber Hunters identity, `@White_Hunters`, the defanged `www.saren.gob(.)ve` URL, emojis, hashtags and account list. It displayed 4:19 PM on 19 August 2024; Snowflake `2024-08-19T20:19:53.489Z`. No image, video or other target-state artifact is attached. Wayback returned no exact capture. Authenticated Firecrawl and You.com exact-ID/domain/account searches returned no corroboration. Retain as low-confidence social-media/target-reference evidence, not proof of an incident.
+
+Root relinks the incident-local relationship from generic Anonymous to the actual publisher's canonical Cyber Hunters entity, but uses role `unknown` and researcher-assessment basis because the post itself does not assert responsibility. Campaign hashtags do not establish participation by Anonymous or GhostSec.
+
+The other SAREN record is a distinct May 2026 SAREN/SAIME data-leak claim; the exact X URL is unique. Row 227 is a conditional deletion candidate if the registry requires actual incident claims and excludes target references, but no deletion is performed without approval.
+
+The guarded [row-227 transaction](incident-audit-staging/row-227-GnyVTR6fkOJCKE2zgnFtE.sql) initially exposed and then corrected an enum-invalid proposed role; the final version passed full execution with `ROLLBACK`. It removes DDoS/outage/impact certainty, records the exact no-media source state, relinks Cyber Hunters with role `unknown`, and invalidates 23 changed incident-local translations. No reviewed/production DML or dump export occurred.
+
+### Deferred-production checkpoint through row 227
+
+- Applied state remains Batch 129: **157 applied + 70 individually owner-reviewed/Root-reconciled staged + 133 pending = 360**.
+- Resume with row 228 using existing owner `cli-228-r2` (`01a055db-210e-7a23-9bf5-8faa1cc6da79`); do not duplicate it.
