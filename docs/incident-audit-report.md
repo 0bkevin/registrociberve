@@ -6170,3 +6170,22 @@ The guarded [row-270 transaction](incident-audit-staging/row-270-jnoyQLY6hhp1iaM
 
 - Accounting: **157 applied + 113 staged + 90 pending = 360**.
 - Resume with row 271 using existing owner `inc_271_row_2025`; do not duplicate it.
+
+## Incident 271 — `eK5BJtAAjsb4kUVuZREJP` — HvcKMvsoneria33 / apparent PNB personnel archive
+
+Verdict: retain the visible sale claim and nine apparent personnel portraits with low incident confidence; the archive, identities, institutional provenance, 15.6 GB/27,000-image scale, access, exfiltration and impact remain unverified. Owner `inc_271_row_2025`, session `01a055f6-99bc-7080-ad34-fa70f3914504`, exact Luna/xhigh/Fast, reviewed only this incident and its source; helper `cli-271-source-r8` reviewed only that source. Root independently reconciled the complete graph, current source, every embedded image, metadata, authenticated search and duplicates.
+
+`cRrDNC2fk49h6SDvYzOPt`, DarkForums: the stored `.ru` URL returns HTTP 301 to the identical `.as` path, which loads publicly and rendered in T3 Chromium. This supersedes both proposals' inaccessible-source observations. The exact page identifies author `HvcKMvsoneria33`, title `Bolivarian National Police Database 27k Images + .txt With ID Numbers And Full Names` and publication `10-10-25, 07:42 PM`, correcting the chronology's 11 October date. Its single post alleges 15.6 GB, 27,000 images and a TXT with ID numbers/full names and asks USD 150. It exposes no archive/download link. The account is now struck through and the site displays a permanent ban reason of scam and reputation farming, a material credibility limitation.
+
+Root inspected every embedded image separately. The first is a 640×640 PNB emblem (SHA-256 `cfa7b513f44f49ead8d954017fb32ba9994a2d044149d047a11eefb6a72ac16b`). The next nine are apparent portraits of personnel, mostly in PNB/CPNB-style uniforms; several visibly contain insignia or name patches. Their SHA-256 values are `a9b8e511cc49c7eb570d9f8b335d351c3e73c7ca769bebe52c6123f3ad0e64c0`, `7715880cf20eacf05218bc60eb91f84bef31e6c3de08bbe839e72fb3a24d000d`, `00a4071073042b898c10dde6c7d6811c9df979ab90bc0f24836483529c660a03`, `2b257aecbd85a28569bf470a21c6cc45502c04b52a9fc4334e72d69020bce955`, `8dd936a343ffc56677b7dc3e2ef5ddfee1d820a21215d9fb89770e78eb761e4d`, `5b40013c75669a8c386ae4872b7abc4cc5a63f2ec8bb5b9b6feb8c189ca46c40`, `df68e8f691046aa76f95df1732b1139fb97520329861a7c710c2f05e4873bd33`, `1b3ac8c90d7fb6373b13303481e9ab05dbf88a77ba1d2bbf99b8a8718871a26e` and `1895e28002cae5a01305f8d50c793cfe367e6c233adc7ba8c9983dfa47c06d5a`. No faces, names, identifiers or markings are reproduced in this audit. Three retain phone/device timestamps from April 2024 and one contains GPS metadata; coordinates are not retained. These properties are compatible with camera-origin images but do not prove the subjects, location or institutional provenance. The separate 225×300 generic account avatar is not incident evidence (SHA-256 `3442b1a78e51d9ae8e728069fe1c3cc0fe164b8ee2c95f93f35df39c5be7e152`).
+
+Authenticated You.com found general PNB identity pages but no corroboration of the exact claim. The registered `cpnb.com.ve` site reached a Vercel 429 checkpoint during Root review; its identity context does not establish this event. Firecrawl was conserved because the exact page and media were directly recoverable. No X/Twitter source exists.
+
+The exact URL, normalized title and victim/actor/date combination are unique. Other CPNB incidents and six other HvcKMvsoneria33 incidents concern distinct dates, sources or scopes. Root's explicit changed-record scope contains 21 translations; the shared actor profile and two unchanged victim-industry translations remain intact.
+
+The guarded [row-271 transaction](incident-audit-staging/row-271-eK5BJtAAjsb4kUVuZREJP.sql) passed complete execution with final `ROLLBACK`; it records the current page and every sample without exposing personal data, corrects the chronology date, bounds all archive/scale/impact claims and invalidates 21 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 271
+
+- Accounting: **157 applied + 114 staged + 89 pending = 360**.
+- Resume with row 272 using existing owner `inc_272_row_2025` (`01a055f9-85b1-7a50-be60-290400820a71`); do not duplicate it.

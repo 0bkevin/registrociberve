@@ -2618,3 +2618,14 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Serex/DragonForce/title/URLs are unique. Resume row 271 with existing owner `inc_271_row_2025`; do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 271
+
+- Accounting: **157 applied + 114 staged + 89 pending = 360**. Accepted owner `inc_271_row_2025`, session `01a055f6-99bc-7080-ad34-fa70f3914504`, exact Luna/xhigh/Fast, reviewed only row 271 and its source; Root reconciled the source-helper proposal.
+- Root recovered the exact current `.as` page, superseding both proposals' source failure. It visibly supplies author, 10 October time, 15.6 GB/27,000-image/TXT allegation, USD 150 offer, nine apparent personnel portraits and the author's current scam/reputation-farming ban.
+- Root inspected the emblem, each of nine portraits and the generic account avatar independently. Some portraits include visible insignia/name patches; three preserve April 2024 device timestamps and one GPS metadata. No faces, identifiers, coordinates or other personal data are reproduced.
+- T3 and direct retrieval exposed the complete public post. Authenticated You found no incident corroboration; Firecrawl was conserved. No X source exists.
+- `docs/incident-audit-staging/row-271-eK5BJtAAjsb4kUVuZREJP.sql` passed complete execution with final `ROLLBACK`; it corrects the chronology date, records samples and limitations, clears scale/impact certainty and invalidates 21 translations. No reviewed/production DML or deletion occurred.
+- URL/title/victim-actor-date are unique; other CPNB/HvcKMvsoneria33 rows are distinct. Resume row 272 with `inc_272_row_2025` (`01a055f9-85b1-7a50-be60-290400820a71`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
