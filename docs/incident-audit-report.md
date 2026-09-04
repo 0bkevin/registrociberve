@@ -6783,3 +6783,18 @@ The guarded [row-306 transaction](incident-audit-staging/row-306-Gl-XwlbP22xVEbQ
 - Accounting: **157 applied + 149 staged + 54 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 307 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 307 — `xhCPSqAGEU7BS7q4GTMxp` — SUVE/Metro data-sale allegation
+
+Verdict: retain only as a low-confidence public allegation; do not state a confirmed attack, dataset, actor, access, exfiltration, balance manipulation or outage. Owner `cli-307-r2`, session `01a05613-1071-7542-932d-642770d4703c`, exact Luna/xhigh/Fast, reviewed only this incident/one source. Helper `cli-307-source-r8`/`inc_307_sources_r8`, session `01a05a0b-3bce-79d3-bb5a-08d8e7c98c88`, Luna/xhigh/Fast requested, independently reviewed the source. Root reconstructed the graph and directly inspected the evidence.
+
+1. `kW_aTB_0VYsycWcQ5GGlL`, [Giuseppe Gangi on YouTube](https://www.youtube.com/watch?v=pctv1JI1sDw): authenticated Firecrawl's YouTube postprocessor returned complete metadata, description and transcript (`01a06d0b-7a04-71fd-90fd-abc043dbb1cf`). The visible publication date is 28 February 2026. Its description alleges more than 650,000 SUVE records and names identification, card and travel-use fields; the transcript adds inconsistent people/movement figures and alleged balance modification. Root also rendered the exact page/account/title in real Chromium; playback was blocked by `LOGIN_REQUIRED`. The 1280×720 thumbnail (`1f8a8337…`) was opened and is an editorial montage, not an incident artifact; the page capture is `7acbbe72…`. The source does not name GordonFreeman or preserve the alleged forum post. Verdict: secondary corroborating/low for circulation and content of the allegation only.
+
+The official SUVE identity/site and privacy materials establish the Venezuelan transit-payment context and the kinds of data SUVE normally handles, not exposure. No original forum material, authenticated sample, chain of custody, victim statement or technical validation was found. The 2024 Metro incident has a different date, actor/source set and event; no duplicate or deletion candidate exists.
+
+The guarded [row-307 transaction](incident-audit-staging/row-307-xhCPSqAGEU7BS7q4GTMxp.sql) passed all changes and postconditions with final `ROLLBACK`; it corrects the source/publication date, records browser/Firecrawl/archive provenance, removes unsupported impact certainty and invalidates 17 incident-local translations. No reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 307
+
+- Accounting: **157 applied + 150 staged + 53 pending = 360**.
+- Resume with row 308 using its existing exact owner/source proposals; do not duplicate its owner.

@@ -2980,3 +2980,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Resume row 306 with its existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 307
+
+- Accounting: **157 applied + 150 staged + 53 pending = 360**. Accepted exact Luna/xhigh/Fast owner `cli-307-r2`, session `01a05613-1071-7542-932d-642770d4703c`, one incident/one source; Root reconciled helper `cli-307-source-r8`/`inc_307_sources_r8`, session `01a05a0b-3bce-79d3-bb5a-08d8e7c98c88`.
+- Root rendered the YouTube page/account/title in Chromium, recovered complete metadata/description/transcript with authenticated Firecrawl and opened the thumbnail. Playback itself was login-gated; the thumbnail is editorial, not proof.
+- The video does not name GordonFreeman or preserve the forum artifact. It supports circulation of a 650k-plus SUVE allegation only; dataset, actor, access, exfiltration, balance manipulation and impact remain unverified.
+- `docs/incident-audit-staging/row-307-xhCPSqAGEU7BS7q4GTMxp.sql` passed final `ROLLBACK`, corrects provenance/date, bounds the claim and invalidates 17 translations. No DML/deletion.
+- Resume row 308 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
