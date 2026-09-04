@@ -2833,3 +2833,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Victim/actor/date/URLs unique. Resume row 292 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 292
+
+- Accounting: **157 applied + 135 staged + 68 pending = 360**. Accepted owner `inc_292_row_2026`, session `01a05609-3d76-7361-9d1d-adb617805fbc`, exact Luna/xhigh/Fast; Root reconciled helper `cli-292-source-r8`, session `01a05a01-327a-7030-8d9a-6d616ba4871b`.
+- Root opened all five stored sources plus an added APNIC/Kentik technical follow-up, used authenticated Firecrawl/You.com and inspected all 14 incident-specific images. No attached or relied-upon X source exists.
+- Cloudflare and APNIC/Kentik verify a route leak and narrow reachability effects; they do not substantiate interception, espionage, critical-service compromise or national outage. Low Orbit's geopolitical theory remains speculation.
+- `docs/incident-audit-staging/row-292-Dk8gkWRnjcpCqNnuRGQ7d.sql` passed full final-`ROLLBACK` execution; it adds APNIC, fixes dates/impact and invalidates 37 translations. No DML/deletion.
+- No URL or victim/date duplicate. Resume row 293 with existing proposals; do not duplicate its owner. Row 293 has exact X links in its research packet, so render each specific post and inspect all media before relying on it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
