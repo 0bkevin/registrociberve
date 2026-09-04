@@ -3250,3 +3250,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No incident duplicate. Cashea is a separate claim. Duplicate Correo source and inaccessible HackNotice are approval-only source-retirement candidates. Resume row 336 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 336
+
+- Accounting: **157 applied + 179 staged + 24 pending = 360**. Accepted owner `cli-336-r3`, session `01a0562d-c22c-7931-991a-bbcb36928395`, and helper `cli-336-source-r8`, session `01a05a26-5bac-7dc0-97d8-864360101e28`, for exactly row 336/one source under the requested Luna/xhigh/Fast assignment.
+- Root recovered the full VECERT text through authenticated Firecrawl, rendered the exact X account/text/time in the official embed and inspected its sole original. It is a monitoring card with an illegible forum thumbnail, not a sample.
+- `docs/incident-audit-staging/row-336-46IsQOWu3K4CIxB9dTSwC.sql` passed final `ROLLBACK`; uses 11 May as the recoverable public date, clears the actor date/counts/actual impact and invalidates 32 translations under the current standard predicate. No reviewed/production DML.
+- No duplicate/deletion. Resume row 337 from its durable owner/source packets; note that its recoverable owner is Luna/xhigh on priority after the runtime rejected Fast, and preserve that exception exactly.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

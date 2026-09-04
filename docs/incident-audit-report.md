@@ -7332,3 +7332,19 @@ The guarded [row-335 transaction](incident-audit-staging/row-335-y3gqgb0mfajM5Dd
 - Accounting: **157 applied + 178 staged + 25 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references. Staged validation transiently adds two attacker entities and three relations, then rolls them back.
 - Resume with row 336 using its recovered exact owner/source proposals; do not duplicate its owner.
+
+## Incident 336 — `46IsQOWu3K4CIxB9dTSwC` — exact VECERT report of an unconfirmed prtsc/360NET claim
+
+Verdict: retain the exact monitor report as provenance for a claim that prtsc offered documents attributed to 360NET C.A.; reject a confirmed dataset, provenance, unauthorized access, exfiltration, inherited 5.5-GB/350-USDT values, service effect or other realized impact. Owner `cli-336-r3`, session `01a0562d-c22c-7931-991a-bbcb36928395`, and source helper `cli-336-source-r8`, session `01a05a26-5bac-7dc0-97d8-864360101e28`, reviewed only this incident/source under the requested Luna/xhigh/Fast assignment. Their historical browser limitation was resolved by Root.
+
+1. `audit-src-360net-vecert-x-20260705`, [VECERT exact X](https://x.com/VECERTRadar/status/2053809620410335454): authenticated Firecrawl (`01a06de8-b913-7599-833b-1bb0a0f41a06`) and Twitter's official embed visibly establish `@VECERTRadar`, complete text and 12:09 UTC on 11 May. VECERT attributes a sale claim to prtsc, names 360NET/fibra360.net and lists alleged projects, reports, maps, permits, contracts, invoices and KMZ/DWG files. It expressly labels the report unconfirmed and says authenticity, integrity and scope were not independently confirmed. Root opened the sole original (`ca5b6f1d…`): a VECERT card with a small forum screenshot, not a legible sample. Verdict: strongest recoverable claim/circulation provenance, medium; no technical confirmation.
+
+The post body labels its report date 10 May, but the only recoverable publication timestamp is 11 May, so the primary/public date becomes 11 May and `attacker_claimed_at` is cleared. The victim remains the named infrastructure provider; classification records only a low-confidence alleged leak, vector and actual impact remain unknown, and conditional sabotage/continuity scenarios are not recorded as events. The historical packet counted 35 broadly associated translations; Root's current standard predicate matched 32 and that guarded set is invalidated.
+
+The guarded [row-336 transaction](incident-audit-staging/row-336-46IsQOWu3K4CIxB9dTSwC.sql) passed all updates and postconditions with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate or deletion candidate exists.
+
+### Deferred-production checkpoint through row 336
+
+- Accounting: **157 applied + 179 staged + 24 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 337 using the recovered durable one-incident owner/source packets; do not create another review unless the documented runtime-tier exception requires user-directed replacement.
