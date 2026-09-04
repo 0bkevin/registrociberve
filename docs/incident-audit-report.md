@@ -5610,3 +5610,20 @@ The guarded [row-240 transaction](incident-audit-staging/row-240-x6g47Hnsww7c61F
 
 - Accounting: **157 applied + 83 staged + 120 pending = 360**.
 - Resume with row 241 using existing owner `cli-241-r2` (`01a055e8-4df9-73d3-9538-c1e2646d8a65`); do not duplicate it.
+
+## Incident 241 — `yDe8rVkO47Pc8XPtqUHk5` — Brain Cipher / Estar Seguros
+
+Verdict: retain a target-specific Brain Cipher listing and actor-page screenshot, but not as proof of intrusion, ransomware execution, exfiltration, 230 GB or operational impact. Owner `cli-241-r2`, session `01a055e8-4df9-73d3-9538-c1e2646d8a65`, exact Luna/xhigh/Fast, reviewed only this incident and both sources. Root independently reconciled all pages, the linked image, Ransomfeed, searches and duplicates.
+
+1. `kWyvKpw-SfjlkdlMwgGaB`, Ransomware.live: complete page identifies Estar Seguros, `estarseguros.com`, Braincipher and discovery `2024-12-12 09:56 UTC`. Its 1280×720 “Leak Screenshot” is a real Brain Cipher page naming Estar Seguros and claiming possession of 230 GB to be published, with a countdown; it shows no file or sample. SHA-256 `590eb01a1c7269438f4efdbfcbccf967de8aa4158d4b6826e6e1f8362d10d5b7`. The site's current Mexico flag conflicts with the other sources and the Venezuelan entity, so it is rejected. Medium quality for claim provenance, low for incident truth.
+2. Added `audit-row241-ransomfeed-19392`: exact record 19392 visibly rendered in T3 Chromium. It records Estar Seguros, `estarseguros.com`, Braincipher, Venezuela, detection `12-12-2024 01:53:33` and data published `N/D`. It corroborates the listing/date/country, not compromise or data possession.
+3. `rCB0FlRDzVk9_KQGg7EAG`, ccinfo.nl: complete 16 December weekly article by Peter Lahousse inspected. Its exact table row gives Estar Seguros, Brain Cipher, Venezuela, Insurance Carriers and `11-dec-24`; no direct actor URL or technical artifact is provided. Low-quality derivative corroboration. The owner located a 12 January 2025 archive, but replay timed out and was not treated as independently verified content.
+
+Authenticated Firecrawl extracted both stored pages separately; narrow You.com search returned only the Ransomware.live BrainCipher profile. There is no X/Twitter source. The other Brain Cipher incident concerns Tiendas Macuto in August; victim and URLs are unique.
+
+The guarded [row-241 transaction](incident-audit-staging/row-241-yDe8rVkO47Pc8XPtqUHk5.sql) passed full `ROLLBACK`; it adds Ransomfeed, preserves 230 GB only as an actor allegation, changes the classification to an unconfirmed ransomware listing, clears confirmed data/impact assertions and invalidates 23 changed incident-local translations. No DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 241
+
+- Accounting: **157 applied + 84 staged + 119 pending = 360**.
+- Resume with row 242 using existing owner `cli-242-r2` (`01a055e8-4e8a-7760-9899-cf5f8cf769c3`); do not duplicate it.

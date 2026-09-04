@@ -2323,3 +2323,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Resume row 240 with existing owner `inc_240_row_2024`; do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 241
+
+- Accounting: **157 applied + 84 staged + 119 pending = 360**. Accepted owner `cli-241-r2`, session `01a055e8-4df9-73d3-9538-c1e2646d8a65`, exact Luna/xhigh/Fast, reviewed only row 241 and both sources.
+- Root inspected both complete pages, the target-specific 1280×720 Brain Cipher image and exact Ransomfeed 19392. The image claims 230 GB/future publication but shows no data; Ransomfeed says data published N/D.
+- `docs/incident-audit-staging/row-241-yDe8rVkO47Pc8XPtqUHk5.sql` passed `ROLLBACK`; it adds Ransomfeed, removes ransomware/data/impact certainty and invalidates 23 translations. No DML occurred.
+- No X source. Tiendas Macuto is a distinct Brain Cipher row; victim/URLs unique. Resume row 242 with `cli-242-r2` (`01a055e8-4e8a-7760-9899-cf5f8cf769c3`).
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
