@@ -2396,3 +2396,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate or deletion candidate. Resume row 249 with `cli-249-r2` (`01a055e8-4f32-70a1-bc95-6a0590a1a45b`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 249
+
+- Accounting: **157 applied + 92 staged + 111 pending = 360**. Accepted owner `cli-249-r2`, session `01a055e8-4f32-70a1-bc95-6a0590a1a45b`, exact Luna/xhigh/Fast, reviewed only row 249, its two sources and proposed VE sin Filtro evidence. An exact Luna/xhigh source helper independently reviewed only the newly found Dark Web Informer X; the collaboration API has no separate Fast selector.
+- Root rendered both exact X posts and inspected each sole original. Dark Web Informer visibly preserves the Cypher404x forum alias and a 5–10m claim; VE sin Filtro verifies >4m records / at least 3.25m users but explicitly cannot determine whether the source was Movistar. No personal values were reproduced.
+- All five resulting source records were reconciled separately. Authenticated You search and archives found no Movistar statement or forensic origin confirmation.
+- `docs/incident-audit-staging/row-249-zQ-WNupgcJNafnEQ5mj8X.sql` passed `ROLLBACK`; it adds three sources/events, keeps metrics source-bounded, clears exact counts and confirmed exfiltration, invalidates 26 translations and performs no DML.
+- Other Movistar rows are distinct. Resume row 250 with `cli-250-r2` (`01a055e8-4e6c-7182-9b33-f0f3ad53a2ad`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

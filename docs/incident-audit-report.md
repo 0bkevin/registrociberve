@@ -5759,3 +5759,24 @@ The global inventory contains no other Los Ciberandinos record and no repeated e
 
 - Accounting: **157 applied + 91 staged + 112 pending = 360**.
 - Resume with row 249 using existing owner `cli-249-r2` (`01a055e8-4f32-70a1-bc95-6a0590a1a45b`); do not duplicate it.
+
+## Incident 249 — `zQ-WNupgcJNafnEQ5mj8X` — Movistar-user data publication
+
+Verdict: retain the verified public disclosure of Movistar-user data, with source-system compromise and exfiltration origin unconfirmed. Owner `cli-249-r2`, session `01a055e8-4f32-70a1-bc95-6a0590a1a45b`, exact Luna/xhigh/Fast, reviewed only this incident, both stored sources and the proposed VE sin Filtro evidence. A dedicated exact Luna/xhigh helper reviewed only the newly discovered Dark Web Informer X source; the collaboration API exposes no separate Fast selector. Root independently reconciled the graph, all five resulting sources, both X posts/media, archives, search and duplicates.
+
+1. Added `audit-row249-darkwebinformer-x`, exact @DarkWebInformer X: the full post visibly renders at `2025-04-27T17:24:26.960Z` and calls the database alleged, claiming CSV fields and 5–10 million records with roughly five million extracted. Its sole 1259×824 original visibly shows a `MOVISTAR VENEZUELA DATABASE` forum sale listing and the alias `Cypher404x`; the sample and contact are blurred/obscured. SHA-256 `f04e022e94510ef785b2dc1b7ca464396878997c0171c756075bfa1f4170f53d`. It preserves the claim and alias, not an authenticated dataset, forum, actor, access or origin.
+2. Added `audit-row249-vesinfiltro-report`, VE sin Filtro: the complete first-party 30 April report says the organization independently verified that the published content belonged to Movistar users. It reports more than four million records corresponding to at least 3,250,000 people and cédula/name/city/telephone fields, while expressly saying it could not determine whether the source was Movistar or another source. It also says no passwords, hashes or communication contents were exposed. Wayback capture `20250521052252` exists.
+3. Added `audit-row249-vesinfiltro-x`, exact @vesinfiltro X: contrary to the owner's temporary authorization interstitial, Root later visibly rendered the complete lead post at `2025-04-30T10:51:27.616Z` and its thread context. The lead post preserves the same verification/origin distinction. Its sole 1200×628 original shows a forum screenshot with a publisher-obscured sample and adds no proof of origin; SHA-256 `25a97ac57064dedc4883056fa60a23d7925b01ad6821a3a973ac0605d76e9525`. Same organization as source 2, so it is not double-counted as independent. Wayback capture `20250430134435` exists.
+4. `oaYihG9FBDysK7SXo0CvY`, Efecto Cocuyo: complete live article by @efectococuyo, 30 April 13:51. It accurately reproduces VE sin Filtro's anonymous-offer, 3.25-million-user and unknown-origin findings. Its separate 2024 Digitel paragraph is unrelated. Wayback capture `20250430190337` exists.
+5. `6nW1JyiktafRlgz3XEqoI`, Asilo Digital: complete Substack article is dated 30 April, not 1 May. It reproduces the VE sin Filtro fields/scale but calls the event a Movistar breach beyond the underlying organization's explicit origin limit. The CDX query timed out; the live page is complete.
+
+The source-level metrics remain separate: Dark Web Informer claims 5–10 million records; VE sin Filtro verified more than four million records corresponding to at least 3.25 million people. Neither is stored as an exact structured count. Public disclosure of personal data is confirmed; direct exfiltration from Movistar is not. Cypher404x remains only a low-confidence claimed alias because it is visible in the monitoring screenshot. Movistar's victim role becomes indirect because the exposed users are direct data subjects and the source organization is unresolved.
+
+Authenticated narrow You.com searches found the same VE sin Filtro-derived coverage and the post that led Root to the exact primary monitoring X; no Movistar statement or forensic origin analysis was found. Five Movistar-linked rows describe distinct 2016, 2017, 2024, 2025 and 2026 events. No evidence URL is duplicated.
+
+The guarded [row-249 transaction](incident-audit-staging/row-249-zQ-WNupgcJNafnEQ5mj8X.sql) passed full execution with final `ROLLBACK`; it adds three individually reviewed sources and three chronology events, separates claim from validated metrics, clears exact counts and confirmed exfiltration, lowers attribution, and invalidates 26 changed incident-local translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 249
+
+- Accounting: **157 applied + 92 staged + 111 pending = 360**.
+- Resume with row 250 using existing owner `cli-250-r2` (`01a055e8-4e6c-7182-9b33-f0f3ad53a2ad`); do not duplicate it.
