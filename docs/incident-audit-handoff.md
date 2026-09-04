@@ -2960,3 +2960,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Resume row 305 with its existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 305
+
+- Accounting: **157 applied + 148 staged + 55 pending = 360**. Accepted exact Luna/xhigh/Fast owner `cli-305-r2`, session `01a05612-36a4-7721-91db-777d023fbbc8`, one incident/three sources; Root reconciled Luna/xhigh/Fast helper `cli-305-source-r8`.
+- All three URLs were independently recovered with authenticated Firecrawl. Ransomware.live preserves the listing, while RedPacket and HookPhish disclose derivative actor/feed lineages. The only screenshot is a generic verification-timeout page.
+- No victim statement, readable direct actor post, validated file, ransom note, encryption/exfiltration/outage evidence or exact X status exists. Retain as an unconfirmed list entry; no duplicate/deletion candidate.
+- `docs/incident-audit-staging/row-305-91NlaY9zG5I1e1Hnjleqm.sql` passed final `ROLLBACK`, updates all three source records and invalidates 31 translations. Database remains unchanged with zero dangling references.
+- Resume row 306 with its existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

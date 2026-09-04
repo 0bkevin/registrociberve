@@ -6747,3 +6747,20 @@ The guarded [row-304 transaction](incident-audit-staging/row-304-nx4NOkggZBo1Yju
 
 - Accounting: **157 applied + 147 staged + 56 pending = 360**.
 - Resume with row 305 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 305 — `91NlaY9zG5I1e1Hnjleqm` — The Gentlemen/Industrias Iberia listing
+
+Verdict: retain with material corrections as a low-confidence public victim-listing claim, not a confirmed compromise. Owner `cli-305-r2`, session `01a05612-36a4-7721-91db-777d023fbbc8`, exact Luna/xhigh/Fast, reviewed only this incident/three sources; helper `cli-305-source-r8`, Luna/xhigh/Fast, independently reviewed all three. Root reconstructed the graph and independently inspected every source and the only target-adjacent image.
+
+1. `N2OxAddT-dQ4yk4TpKJzw`, [Ransomware.live](https://ransomware.live/id/SW5kdXN0cmlhcyBJYmVyaWFAdGhlZ2VudGxlbWVu): complete authenticated Firecrawl extraction (`3d5b704b…`) visibly lists `industriasiberia.com`, Thegentlemen and discovery at 24 February 18:56 UTC. Its ES country field conflicts with its own Venezuela description and the official company identity. The sole 1280×1000 screenshot (`ce95bd6c…`) was opened; it is a generic “Verification timed out” page with no victim artifact. Verdict: primary/medium for tracker listing only.
+2. `Vft_eEYrIY-rZ96nCt21H`, [RedPacket Security](https://www.redpacketsecurity.com/thegentlemen-ransomware-victim-industrias-iberia/): complete page (`9ee8f503…`) carries actor-post metadata of 24 February 17:57:19 and explicitly says no breach mode, leaked files or ransom figure are visible. It warns The Gentlemen listings may be unverified or fabricated and identifies its actor-Onion scrape lineage. Verdict: derivative corroboration/low.
+3. `eT1g2MgSQsbvEgtNRvlAt`, [HookPhish](https://www.hookphish.com/blog/ransomware-group-thegentlemen-hits-industrias-iberia/): complete page (`9368472a…`) repeats the target/domain/group/feed timestamps and calls it a breach, but its disclaimer says data comes from public threat-intelligence feeds. Its logo is identity imagery only. Verdict: derivative corroboration/low; reject breach language as established fact.
+
+No victim statement, readable original actor post, ransom note, validated files, access/encryption/exfiltration proof, service impact or compromise date was found. General Microsoft/Check Point/Group-IB research establishes The Gentlemen as a real operation, but does not name Industrias Iberia. No exact X/Twitter URL exists. Other The Gentlemen rows concern distinct victims/dates; no duplicate or deletion candidate.
+
+The guarded [row-305 transaction](incident-audit-staging/row-305-91NlaY9zG5I1e1Hnjleqm.sql) passed all source/graph changes and postconditions with final `ROLLBACK`; it changes classification/severity to unknown claim-scoped values, removes unsupported malware/impact certainty and invalidates 31 incident-local translations. No reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 305
+
+- Accounting: **157 applied + 148 staged + 55 pending = 360**.
+- Resume with row 306 using its existing exact owner/source proposals; do not duplicate its owner.
