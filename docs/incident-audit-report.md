@@ -6092,3 +6092,22 @@ The guarded [row-266 transaction](incident-audit-staging/row-266-hmCHt9azYwsS4gl
 
 - Accounting: **157 applied + 109 staged + 94 pending = 360**.
 - Resume with row 267 using existing owner `cli-267-r2` (`01a055f3-bda5-7c91-bc5e-93308b8eefcf`); do not duplicate it.
+
+## Incident 267 — `bGTC2o7fJirGLxWk_LbO4` — malconguerra2 / Milicia Bolivariana apparent samples
+
+Verdict: retain the visible actor claim and two apparent sample montages, while leaving identities, authenticity, Milicia/FANB provenance, scale, access, exfiltration and impact unconfirmed. Owner `cli-267-r2`, session `01a055f3-bda5-7c91-bc5e-93308b8eefcf`, exact Luna/xhigh/Fast, reviewed only this incident and its source; source helper `cli-267-source-r8` reviewed only that source. Root independently reconciled the complete graph, migrated source, all four pages, every embedded image, authenticated extraction/search and duplicates.
+
+`X0TcZiOWWLHg387AuCYCF`, DarkForums: the stored `.ru` URL returns HTTP 301 to the identical `.as` path, which loads with exact title `VENEZUELA Bolivarian Militia UPDATED 163.5k, 15.2GB`, author `malconguerra2`, publication `03-10-25, 07:09 AM` and modification at 07:11. The post alleges information on 163,500 militia members, 15.2 GB, photos, militia IDs, names, identification cards, headquarters information and TXT/JPG formats. The supposed sample-file area is registration/login-gated. A page-three reply says that the content no longer exists and asks for a re-upload; generic reactions over four pages do not authenticate it.
+
+Root inspected each embedded URL separately. `milicia.png` is only a 250×250 Milicia emblem (SHA-256 `df311c029954e9b5b9b158f44ccbad8df49a304129e161171f54e01a672b7ba3`). `Commander.png` is a 1722×554 apparent montage with portraits, signatures and fingerprints (SHA-256 `b9539ad997eff8646587042572d67a24567dc763329308088108dd4d2788dc37`). The second `milicia.png` is a 1733×828 apparent montage with many portraits and numeric labels (SHA-256 `a15c00d2c40483306a204422907cc4aca5399174f04324e737b3257f7f92b4b2`). The audit does not reproduce identities, numbers, faces or other personal details. These images prove that apparent samples were posted, not who the subjects are, their institutional origin, the complete file or the claimed scale.
+
+The exact page loaded in T3 Chromium; direct HTML independently recovered all four pages. Authenticated Firecrawl used one credit and matched title, author, timestamp, page structure, body, image URLs and login gate. Authenticated You.com search found no corroboration of the exact leak claim. No X/Twitter source exists.
+
+Milicia and the exact URL are unique. The same actor's row 265 FANB post and row 300 420 GB FANB post repeat broader military-data descriptions and may overlap or continue a common alleged corpus. This row retains its distinct victim/component and exact source; merge/deletion is deferred through row 300 and deletion still requires user approval. The unsupported inherited 24 September chronology is removed because `UPDATED` alone does not establish that date. Root's explicit changed-record scope contains 24 translations.
+
+The guarded [row-267 transaction](incident-audit-staging/row-267-bGTC2o7fJirGLxWk_LbO4.sql) passed complete execution with final `ROLLBACK`; it canonicalizes the source, records apparent samples without exposing personal data, bounds all scale/impact claims, removes the unsupported prior event and invalidates 24 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 267
+
+- Accounting: **157 applied + 110 staged + 93 pending = 360**.
+- Resume with row 268 using existing owner `cli-268-r2` (`01a055f3-bdaa-70d3-92f0-ae6590319ae2`); do not duplicate it.

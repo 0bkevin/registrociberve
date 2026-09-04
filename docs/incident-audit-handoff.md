@@ -2578,3 +2578,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - SIGDME/URL are unique; other HvcKMvsoneria33 records have different targets/dates. Resume row 267 with `cli-267-r2` (`01a055f3-bda5-7c91-bc5e-93308b8eefcf`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 267
+
+- Accounting: **157 applied + 110 staged + 93 pending = 360**. Accepted owner `cli-267-r2`, session `01a055f3-bda5-7c91-bc5e-93308b8eefcf`, exact Luna/xhigh/Fast, reviewed only row 267 and its source; Root reconciled the source-helper proposal.
+- Root proved `.ru → .as`, recovered all four pages and inspected each of the three embedded images: one emblem and two apparent sensitive sample montages. No personal details are reproduced. The hidden file remains login-gated and a reply reports it unavailable.
+- T3/direct HTML and one authenticated Firecrawl credit independently agreed. Authenticated You added no incident corroboration; no X source exists.
+- `docs/incident-audit-staging/row-267-bGTC2o7fJirGLxWk_LbO4.sql` passed complete execution with final `ROLLBACK`; it removes the unsupported 24 September event, bounds all data/scale/impact claims and invalidates 24 translations. No reviewed/production DML or deletion occurred.
+- Milicia/URL are unique; possible overlap with broader FANB rows 265/300 is deferred through row 300. Resume row 268 with `cli-268-r2` (`01a055f3-bdaa-70d3-92f0-ae6590319ae2`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
