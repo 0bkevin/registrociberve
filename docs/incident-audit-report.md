@@ -5506,3 +5506,16 @@ The guarded [row-233 transaction](incident-audit-staging/row-233-SSOMAOUgeC106qC
 - Applied state remains Batch 129: **157 applied + 76 individually owner-reviewed/Root-reconciled staged + 127 pending = 360**.
 - Both sources and the X image were individually reconciled. No deletion or merge is proposed.
 - Resume with row 234 using existing owner `cli-234-r2` (`01a055db-2145-7912-8c6d-ba86f8503ddc`); do not duplicate it.
+
+## Incident 234 — `KMOTtP5b7zIPSWQwOa2uP` — Globovisión
+
+Verdict: retain as a low-confidence web-error claim, not a confirmed attack. Owner `cli-234-r2`, session `01a055db-2145-7912-8c6d-ba86f8503ddc`, exact `gpt-5.6-luna`/xhigh/Fast, reviewed only this incident and its sole source. Root independently reconciled its graph, exact post, image, archive, searches and duplicates.
+
+Source `h7ueXtM35AA4JUkSwuBmL`, `https://x.com/AnonymousVene10/status/1827906323876335957`: Root visibly rendered ANONYMOUS VENEZUELA / `@AnonymousVene10`, its message that @globovision had page problems, and 11:10 PM on 25 August VET (`2024-08-26T03:10:03Z`). The 1242×2101 original visibly shows `globovision.com`, “500 Internal Server Error” and nginx/1.18.0; SHA-256 `dd450551c85682add5e74f179e4f9aa716f0fd0e346b9453ab63108b96df0403`. The text does not claim attack or DDoS, and a 500 error does not establish cause or duration. A 23,408-byte Wayback replay independently preserves structured post JSON, author, edit history and media metadata; SHA-256 `fd69659b8630044f1a6fd750b03774c527257155c2f0edbd2fc4d7f5ba388b72`. Narrow authenticated Firecrawl/You searches found no independent incident corroboration.
+
+Victim/domain/URL are unique. The guarded [row-234 transaction](incident-audit-staging/row-234-KMOTtP5b7zIPSWQwOa2uP.sql) passed complete `ROLLBACK`; it corrects the unique victim name, removes attack/DDoS and confirmed-impact certainty, and invalidates 22 changed incident-local translations. No DML or dump export occurred.
+
+### Deferred-production checkpoint through row 234
+
+- Accounting: **157 applied + 77 staged + 126 pending = 360**.
+- Resume with row 235 using existing owner `cli-235-r2` (`01a055db-201f-7612-9f4d-a0f05307103f`); do not duplicate it.

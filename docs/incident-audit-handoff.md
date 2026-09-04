@@ -2256,3 +2256,12 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 234
+
+- Accounting is **157 applied + 77 individually owner-reviewed/Root-reconciled staged + 126 pending = 360**. Accepted owner `cli-234-r2`, session `01a055db-2145-7912-8c6d-ba86f8503ddc`, exact Luna/xhigh/Fast; it reviewed only row 234 and its sole source.
+- Root visibly rendered the exact edited X post and inspected its 1242×2101 error-500 image; a 23,408-byte Wayback JSON replay preserves text, author, edit history and media. Narrow authenticated searches found no independent corroboration.
+- `docs/incident-audit-staging/row-234-KMOTtP5b7zIPSWQwOa2uP.sql` passed `ROLLBACK`; it corrects the unique victim name, removes attack/DDoS/confirmed-impact certainty and invalidates 22 translations. No DML occurred.
+- Victim/domain/URL are unique; no deletion candidate. Counts/hashes remain unchanged and integrity/credential checks are clean. Resume with row 235 owner `cli-235-r2` (`01a055db-201f-7612-9f4d-a0f05307103f`).
+
+Continue the economical one-owner/one-source-result workflow; exact X requires rendered browser inspection. Do not apply staged SQL directly to production.
