@@ -6590,3 +6590,19 @@ Authenticated You.com found derivative coverage, not a second forensic source. T
 
 - Accounting: **157 applied + 138 staged + 65 pending = 360**.
 - Resume with row 296 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 296 — `6OU7kNt2-w73Di7TIs9li` — Nova/RALord claim concerning Cisneros Group
+
+Verdict: retain only as a visibly preserved target-list claim. Owner `cli-296-r2`, session `01a0560e-36f5-7bb0-8e12-5c5fe1cbbf94`, exact Luna/xhigh/Fast, reviewed only this incident and its stored source. Helper `inc_296_sources_r8`, session `01a05a06-73f0-7de1-a90f-8145f0ba92e4`, separately checked the source; its API did not permit the requested Luna/xhigh override and exposed no Fast selector, so that limitation is recorded and no unsupported runtime identity is claimed. Root independently reconstructed the graph, opened the source and stronger target page, inspected every image/capture, and reconciled the result.
+
+1. `hYzB829cbnTB9UrHkKHK6`, [Xcitium ThreatLabs](https://threatlabsnews.xcitium.com/blog/from-ralord-to-nova-how-this-raas-gang-is-wreaking-havoc-worldwide/): complete live article and authenticated Firecrawl extraction, published 13 January 2026. It identifies Nova as renamed RALord and lists Cisneros on 11 January while repeating the actor's access/data allegation. It supplies no raw actor artifact, sample, hash, telemetry, victim statement or forensics, and its broad “confirmed” wording conflicts with a dashboard showing zero confirmed targets/zero-percent exfiltration. Root separately inspected the generic 2400×1792 Nova cover (`fdad5325...`) and 1536×2752 editorial infographic (`604eda17...`); neither proves this incident. Verdict: secondary corroboration/low for circulation of the listing, not the underlying compromise.
+2. `audit-row296-ransomwarelive`, [Ransomware.live target page](https://www.ransomware.live/id/Q2lzbmVyb3MgZ3JvdXBAbm92YQ): added as strongest visible listing evidence. Complete HTML, authenticated Firecrawl and its 1280×27100 actor-page capture were checked. The Cisneros card is dated 11 January, says `500GB` and `Samples Provided`, and shows Download/countdown controls, but exposes no sample contents or downloadable artifact. HTML/Firecrawl/full-capture/visible-card SHA-256 are `71941aca...`, `b965fd55...`, `23870e64...`, and `cf5b6ea3...`. Verdict: medium for preservation of the actor claim/date, not for access, volume, sample authenticity, encryption, exfiltration or impact.
+
+Authenticated You.com returned the same two pages and derivative monitors. RansomLook, RedPacket and CronUp reproduce the same underlying list rather than independently validate it. Cisneros' official site supports Venezuelan origin, Miami headquarters and media/entertainment identity; no incident statement was located. There is no attached or relied-upon X/Twitter source.
+
+The guarded [row-296 transaction](incident-audit-staging/row-296-6OU7kNt2-w73Di7TIs9li.sql) passed every update/insert and postcondition with final `ROLLBACK`. It adds Ransomware.live, changes attribution to claim-scoped/low, clears unsupported impact certainty, sets severity unknown, preserves geography/date conflicts, and invalidates 13 incident-local translations. No Cisneros/Nova duplicate, deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 296
+
+- Accounting: **157 applied + 139 staged + 64 pending = 360**.
+- Resume with row 297 using its existing exact owner/source proposals; do not duplicate its owner.

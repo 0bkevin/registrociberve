@@ -2873,3 +2873,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Jan-8 is a phase, not duplicate. Resume row 296 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 296
+
+- Accounting: **157 applied + 139 staged + 64 pending = 360**. Accepted owner `cli-296-r2`, session `01a0560e-36f5-7bb0-8e12-5c5fe1cbbf94`, exact Luna/xhigh/Fast, reviewed only row 296/one source. Helper `inc_296_sources_r8` independently checked it; the artifact explicitly records that its API could not apply the requested Luna/xhigh override or Fast selector.
+- Root checked the complete Xcitium page, Firecrawl extraction and both images, then added/checked Ransomware.live's target page, extraction, full capture and visible Cisneros card. The card says 500GB/Samples Provided but shows no sample content or technical proof. No X source exists.
+- `docs/incident-audit-staging/row-296-6OU7kNt2-w73Di7TIs9li.sql` passed final `ROLLBACK`; adds the target-card source, bounds the claim/impact and invalidates 13 translations. No DML/deletion.
+- Cisneros/Nova/title/victim/domain/URLs are unique. Resume row 297 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
