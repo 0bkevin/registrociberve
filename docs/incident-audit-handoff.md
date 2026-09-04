@@ -3349,3 +3349,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 347 from its durable owner/source packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 347
+
+- Accounting: **157 applied + 190 staged + 13 pending = 360**. Accepted owner `cli-347-r2`, session `01a0563d-48a1-75a2-83a7-c0ec0a9c4b34`, and helper `cli-347-source-r8`, session `01a05a38-55d5-7aa2-81b8-24b7ef120b18`, assigned Luna/xhigh/Fast for exactly one incident.
+- Root recovered the canonical forum, full 00SEC brief and complete Hendry article and inspected all substantive images. The forum contains apparent JSON PII; no values are reproduced in repository docs.
+- `docs/incident-audit-staging/row-347-0C95VXPGeZUF9-KR3umCV.sql` passed final `ROLLBACK`; corrects Hendry's date, canonicalizes sources, clears normalized counts/actual impact and invalidates 36 translations.
+- No duplicate/deletion. Resume row 348 from its durable owner/source packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

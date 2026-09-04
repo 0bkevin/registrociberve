@@ -7526,3 +7526,21 @@ The guarded [row-346 transaction](incident-audit-staging/row-346-cn6r31fd9pAfncx
 - Accounting: **157 applied + 189 staged + 14 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 347 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 347 — `0C95VXPGeZUF9-KR3umCV` — recoverable SUNACOOP publication
+
+Verdict: retain malconguerra2's recoverable SUNACOOP publication and apparent inline JSON records; reject confirmed origin, 58,153-record scale, access, exfiltration or impact. Owner `cli-347-r2`, session `01a0563d-48a1-75a2-83a7-c0ec0a9c4b34`, and helper `cli-347-source-r8`, session `01a05a38-55d5-7aa2-81b8-24b7ef120b18`, were assigned Luna/xhigh/Fast for exactly this incident. Root independently resolved every historical source gate.
+
+1. `my0nGqhrTf3_WJlatoq6J`, [canonical DarkForums](https://darkforums.as/Thread-VENEZUELA-SUNACOOP-58-2K-INFORMATION-CONFIDENTIAL-02-06-2026): the stored `.ru` URL redirects to the complete `.as` thread. Visible byline: malconguerra2 at 21:23 on 2 June. It alleges exactly 58,153 records and contains repeated apparent JSON records with identity, contact and address/location fields. No values are reproduced here. Its substantive image is a SUNACOOP logo (`3354b1b5…`), repeated contextually. Verdict: strongest claim/apparent-record provenance/medium, not corpus validation.
+2. `7cVCd_q_VwF2S075K9fNm`, [00SEC](https://00sec.com/daily/EmfojJ4Bp1ppm_bbguqH): complete 2-June Chinese brief repeats malconguerra2, 58.2K and alleged field categories. Its substantive illustration is generic dark-web artwork (`bff8081c…`). Verdict: bulk derivative monitoring/low.
+3. `8H7zbiUIKZNo_3HO8gSYF`, [Hendry Adrian / Cybersecurity News Everyday](https://www.hendryadrian.com/threat-actor-claims-to-sell-58k-confidential-sunacoop-venezuela-cooperative-records/): complete article is dated 3 June, not 2 June, and bylined DarkWebInformer. It repeats 58,153/JSON/names/addresses/location and explicitly says the claim is unverified and independently unconfirmed. Its image is generic breach artwork (`2e410644…`). Verdict: derivative context/low.
+
+Apparent records justify `contains_personal_data=true` and qualified JSON/data categories, but normalized counts and all actual-impact flags are cleared. Root's standard predicate matches and invalidates 36 translations.
+
+The guarded [row-347 transaction](incident-audit-staging/row-347-0C95VXPGeZUF9-KR3umCV.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge, source-retirement or deletion candidate exists.
+
+### Deferred-production checkpoint through row 347
+
+- Accounting: **157 applied + 190 staged + 13 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 348 from its recovered one-incident owner/source packets; do not duplicate its owner.
