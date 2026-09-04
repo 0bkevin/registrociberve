@@ -2939,3 +2939,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - June-2026 GordonFreeman/BCV is distinct. Resume row 303 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 303
+
+- Accounting: **157 applied + 146 staged + 57 pending = 360**. Accepted owner `cli-303-r2`, session `01a0560e-3797-7d03-b1e1-a0dc16b0906e`, exact Luna/xhigh/Fast, reviewed only row 303/four sources; Root reconciled exact Luna/xhigh/Fast helper `cli-303-source-r8`.
+- Root rendered the exact VECERT status in Chromium and inspected its sole original image. The report labels 11-Feb, while the visible X publication is 12-Feb; staging separates those chronology facts.
+- Brinztech, GitHub and Substack were individually checked with authenticated Firecrawl. GitHub/Substack are one author/project lineage; the Substack diagram is speculative analytical attribution, not incident proof. No original forum post, sample or official/technical confirmation exists.
+- `docs/incident-audit-staging/row-303-G1GVPdn0UIpFp3QyHuWVw.sql` passed final `ROLLBACK`; adds the publication event, bounds claim/impact and invalidates 41 translations. No DML/deletion.
+- X status `2021794473026400522` is incorrectly reused by pending row 352 and must be corrected there. No Bancrecer duplicate. Resume row 304 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

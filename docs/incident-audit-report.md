@@ -6699,3 +6699,21 @@ The guarded [row-302 transaction](incident-audit-staging/row-302-bNj0BhOusDCN5Ju
 
 - Accounting: **157 applied + 145 staged + 58 pending = 360**.
 - Resume with row 303 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 303 — `G1GVPdn0UIpFp3QyHuWVw` — GordonFreeman/Bancrecer 65,000-record claim
+
+Verdict: retain the public reporting trail as an unverified sale/leak claim; do not confirm dataset authenticity, count, fields, access, exfiltration, actor identity or impact. Owner `cli-303-r2`, session `01a0560e-3797-7d03-b1e1-a0dc16b0906e`, exact Luna/xhigh/Fast, reviewed only this incident/four sources. Helper `cli-303-source-r8`, Luna/xhigh/Fast, independently reviewed all four. Root reconstructed the graph, rendered X, opened all pages/media and reconciled date/source dependence.
+
+1. `audit-src-bancrecer-vecert-x-20260705`, [exact VECERT X status](https://x.com/VECERTRadar/status/2021794473026400522): Root rendered the specific post in Chromium via Twitter's official embed. The visible publication is `3:52 AM · Feb 12, 2026`; report image 3250 labels the internal timestamp 11 February, GordonFreeman and a 65K Bancrecer bank-account claim. Its sole 1882×827 original (`8fccd35d...`; browser capture `f6f5f3f...`) contains a small forum screenshot but no public sample/hash/original URL; the description remains locked. Verdict: primary/medium for VECERT's publication and claim metadata, low for the alleged data.
+2. `audit-src-bancrecer-brinztech-20260705`, [Brinztech alert](https://www.brinztech.com/breach-alerts/brinztech-alert-the-alleged-database-of-bancrecer-venezuela-is-on-sale/): complete Firecrawl extraction (`caf19ad2...`), published 13 February. It repeats the 65,000-record sale and alleged financial fields, but its critical-vulnerability/API/IDOR and harm sections are speculation without artifacts. It has only generic template media. Verdict: separate-publisher corroboration/low for circulation, not technical validation.
+3. `audit-src-bancrecer-github-20260705`, [Ringmast4r GitHub file](https://github.com/Ringmast4r/vecert-exposed/blob/master/TeamHDP-Accomplices.md): complete page/Firecrawl (`39c3fcf...`) and file commit `ad31f640...` checked; it repeats the 11-Feb/65K claim but provides no original post or sample. Only an avatar is present. Verdict: context/low.
+4. `aBqJf90i-UbBJ-8MBMGwM`, [Ringmast4r Substack](https://ringmast4r.substack.com/p/the-spiders-web-inside-teamhdps-criminal): complete Firecrawl extraction (`9a2e050f...`), 23 February. It repeats the same claim and makes broader TeamHDP-attribution inferences. Root separately inspected its 1337×1118 network diagram (`1a2d18f...`); it is analytical attribution artwork, not Bancrecer evidence. Same authors/project as GitHub, so the pair is one reporting lineage, not independent corroborators.
+
+No original forum post, authenticated sample, victim/SUDEBAN notice or independent technical validation was found. The exact X URL is also incorrectly attached to pending row 352, a distinct June BCV/Plataforma de Oro claim; that source error is explicitly queued for correction when row 352 is adjudicated, not treated as an incident duplicate.
+
+The guarded [row-303 transaction](incident-audit-staging/row-303-G1GVPdn0UIpFp3QyHuWVw.sql) passed all changes/insertion/postconditions with final `ROLLBACK`; it separates the internal 11-Feb report date from the visible 12-Feb X publication, adds a publication chronology event, bounds secondary-source claims/impact and invalidates 41 incident-local translations. No deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 303
+
+- Accounting: **157 applied + 146 staged + 57 pending = 360**.
+- Resume with row 304 using its existing exact owner/source proposals; do not duplicate its owner.
