@@ -5661,3 +5661,20 @@ The guarded [row-243 transaction](incident-audit-staging/row-243-Rcx-WXjotD5VOXd
 
 - Accounting: **157 applied + 86 staged + 117 pending = 360**.
 - Resume with row 244 using existing owner `cli-244-r2` (`01a055e8-4e9c-7840-8db4-2a85fe263cac`); do not duplicate it.
+
+## Incident 244 — `yC9mE1ejGFUg0IC43kjrQ` — @Alph4_Sec / CPNB claim
+
+Verdict: retain the exact target-specific public claim and its three apparent artifacts, but not as a confirmed breach, credential compromise, extraction or attribution. Owner `cli-244-r2`, session `01a055e8-4e9c-7840-8db4-2a85fe263cac`, exact Luna/xhigh/Fast, reviewed only this incident and its sole source. Root independently reconciled the complete graph, exact post, every image, timestamp, target redirect, narrow search and inventory duplicates.
+
+`yGyYohByU0r_A6hPrrkUt`, exact @Alph4_Sec X status: Root visibly rendered the live post in T3 Chromium. It names the Venezuelan PNB, attributes the allegation to “Deface Peru,” alleges leaked information and institutional-email access, and displays `9:07 PM · Jan 25, 2025`. Its Snowflake independently resolves to `2025-01-26T01:07:38Z`, or `2025-01-25 21:07:38 VET`. The publishing account is a reporter of the alleged attribution, not an authenticated actor account.
+
+All three attachments were opened separately without reproducing sensitive-looking values: a 479×569 WebP shows an apparent Telegram item and 8.4 MB `policianacionalbolivariana.rar` (`0478f748c3647df99c5ccc9d69412883a0c125d701956cc9606cdd3d1a066897`); a 468×537 WebP shows an apparent mail client and credential screen (`630f40491e49a0cdca6915adcb6fa2d4286a2a0af183c9a3e69208e460022d9e`); and a 1282×487 JPEG shows an apparent local document list and preview (`a7f0d12d6b7f30613972f8f39f66c4a6a23fb88bfc141b536bcb980f84f033c2`). These support what the post presented, not authenticity, victim-system provenance, usable credentials, access, extraction or impact. No exact usable public archive or independent incident-specific corroboration was recovered.
+
+The claimed `policianacionalbolivariana.org` currently redirects to the canonical `https://www.cpnb.com.ve/`, supporting target association only. An authenticated narrow You.com search returned later reporting about Deface Peru, but nothing that independently validates this January claim. The exact source URL is unique; the five other CPNB rows differ by date, publisher, alleged actor and modality.
+
+The guarded [row-244 transaction](incident-audit-staging/row-244-yC9mE1ejGFUg0IC43kjrQ.sql) passed full execution with final `ROLLBACK`; it retains claim-level provenance, canonicalizes the incident-local victim URL, changes the classification to an unconfirmed actor claim, clears access/leak/attribution/impact certainty and invalidates 22 changed incident-local translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 244
+
+- Accounting: **157 applied + 87 staged + 116 pending = 360**.
+- Resume with row 245 using existing owner `cli-245-r2` (`01a055e8-4edf-7ae0-b80c-bc670b4cb9b2`); do not duplicate it.

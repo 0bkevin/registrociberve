@@ -2350,3 +2350,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No X source; victim/actor/URLs unique; no deletion candidate. Resume row 244 with `cli-244-r2` (`01a055e8-4e9c-7840-8db4-2a85fe263cac`).
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 244
+
+- Accounting: **157 applied + 87 staged + 116 pending = 360**. Accepted owner `cli-244-r2`, session `01a055e8-4e9c-7840-8db4-2a85fe263cac`, exact Luna/xhigh/Fast, reviewed only row 244 and its single source.
+- Root visibly rendered the exact @Alph4_Sec X status and independently inspected its three attachments. They show apparent claim artifacts, not authenticated credentials, files, access, extraction or impact; no sensitive-looking values were reproduced in the audit.
+- `docs/incident-audit-staging/row-244-yC9mE1ejGFUg0IC43kjrQ.sql` passed `ROLLBACK`; it canonicalizes the CPNB victim URL, removes breach/attribution/impact certainty and invalidates 22 translations. No DML occurred.
+- The exact URL is unique; five other CPNB records are distinct. Resume row 245 with `cli-245-r2` (`01a055e8-4edf-7ae0-b80c-bc670b4cb9b2`).
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
