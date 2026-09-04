@@ -2106,3 +2106,15 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 The operating policy remains Sol/xhigh/Fast Root orchestration, exact Luna/xhigh/Fast one-incident owners and up to **50 concurrent subagents subject only to the runtime-enforced hard limit**. This runtime exposes four total collaboration slots. Keep the queue bounded by Root's source-level reconciliation capacity.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump, resolve cross-file preconditions, run the global duplicate/integrity suite, clean-restore the final reviewed archive and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 221
+
+- Accounting is **157 applied + 64 individually owner-reviewed/Root-reconciled staged + 139 pending = 360**. Accepted owner `inc_221_row_2024`, session `01a055d7-52b1-7fc2-bd3c-6a75a27f751a`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 221 and its sole source. No redundant reviewer was added.
+- Owner and Root separately rendered the exact X status and suspended profile. Root recovered the next-day Wayback capture, but it is only a 2,762-byte X migration shell with no post content. Authenticated You.com returned identity pages only; authenticated Firecrawl returned no result.
+- `docs/incident-audit-staging/row-221-9OtgrDQnDGzYjLhDpNVZN.sql` passed complete `ROLLBACK`; it removes leak/impact certainty, uses claim-safe unknown classification/vector/severity and invalidates 14 translations. No DML or dump export occurred.
+- The victim and URL are unique. Row 221 is a conditional deletion candidate under a recoverable-evidence policy; no deletion occurred.
+- Database counts/dump remain unchanged. Resume with row 222 using existing owner `inc_222_row_2024` (`01a055d7-acfa-7990-805d-ae3e91e60613`) and its proposal.
+
+The operating policy remains one exact Luna/xhigh/Fast owner per incident, one individual result per attached source, and Sol Root reconciliation. Do not add redundant reviewers unless a genuinely difficult source needs its own specialist. Use narrow Firecrawl/You.com discovery economically; exact X posts still require rendered browser inspection.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.

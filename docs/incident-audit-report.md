@@ -5266,3 +5266,21 @@ The guarded [row-220 transaction](incident-audit-staging/row-220--bLXoTByx_gaHGB
 - The sole attached source received owner and independent Root browser inspection; the profile, both archive URL variants, exact searches and current victim site were checked separately.
 - Row 220's guarded SQL passed under `ROLLBACK`. Database counts/dump remain unchanged pending later consolidation.
 - Resume with row 221 using existing exact Luna/xhigh/Fast owner `inc_221_row_2024` (`01a055d7-52b1-7fc2-bd3c-6a75a27f751a`) and its recorded source proposal; do not create a duplicate owner.
+
+## Incident 221 — `9OtgrDQnDGzYjLhDpNVZN` — Hidrolara C.A.
+
+Verdict: retain only as an unavailable historical claim pointer attributed to @Wond3rGhost and associated in the registry with ColHackers. Neither the target-specific post nor data exposure, actor relationship, access, exfiltration or service impact is recoverable. Conditional deletion candidate under a recoverable-evidence policy; no deletion occurred.
+
+The accepted owner `inc_221_row_2024`, session `01a055d7-52b1-7fc2-bd3c-6a75a27f751a`, exact `gpt-5.6-luna`/xhigh/Fast, reviewed only this incident and its sole source. Root independently reconciled the graph and source without commissioning redundant reviews.
+
+Source `ykRmQjXDkTujgdH-vP5gP`, `https://x.com/Wond3rGhost/status/1825366659227320452`: owner and Root separately rendered the exact status and saw only “Something went wrong”, without text or media; the exact profile visibly showed “Account suspended”. The Snowflake dates it to `2024-08-19T02:58:19.889Z`, or 18 August 22:58:19 VET. Wayback has a next-day capture, but the complete 2,762-byte replay is only an x.com-to-twitter migration shell, SHA-256 `f6eed3f4e0c324a09c9eada2816c362cada8177188993b11dd3abac13d96814b`; it contains no post. An authenticated You.com search returned only Hidrolara identity pages, while an authenticated Firecrawl search returned zero results. Neither was treated as X proof.
+
+The victim and exact URL each occur only once in the 360-row inventory. Other 18-August claims concern different victims.
+
+The guarded [row-221 transaction](incident-audit-staging/row-221-9OtgrDQnDGzYjLhDpNVZN.sql) passed complete execution with final `ROLLBACK`. It changes the row to an undetermined historical claim, preserves exfiltration only as the registry's unverified allegation, clears unsupported impact certainty, sets vector/severity unknown and invalidates 14 changed incident-local translations. No database or production DML occurred.
+
+### Deferred-production checkpoint through row 221
+
+- Accounting: **157 applied + 64 individually owner-reviewed/Root-reconciled staged + 139 pending = 360**.
+- The sole attached source, exact profile, migration-only archive and narrow Firecrawl/You.com searches were individually checked. No redundant reviewer was added.
+- Resume with row 222 using existing owner `inc_222_row_2024` (`01a055d7-acfa-7990-805d-ae3e91e60613`) and its proposal; do not duplicate the owner.
