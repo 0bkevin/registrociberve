@@ -2406,3 +2406,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Other Movistar rows are distinct. Resume row 250 with `cli-250-r2` (`01a055e8-4e6c-7182-9b33-f0f3ad53a2ad`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 250
+
+- Accounting: **157 applied + 93 staged + 110 pending = 360**. Accepted owner `cli-250-r2`, session `01a055e8-4e6c-7182-9b33-f0f3ad53a2ad`, exact Luna/xhigh/Fast, reviewed only row 250 and both sources.
+- Root rendered Hackmanac's exact claimed-or-disclosed EPK row and Ransomware.live's complete target page/JSON-LD. Neither exposes the actor post, 27 GB, ransomware execution, data or impact. Current Hudson Rock counts are unrelated enrichment.
+- Narrow authenticated You search and RansomLook context added no target-specific proof. No X source exists; archive checks timed out.
+- `docs/incident-audit-staging/row-250-bpA4xfL2qhFtWkbVUD4Wh.sql` passed `ROLLBACK`; it keeps a low-confidence claim record, removes unsupported technical/impact certainty, invalidates 23 translations and performs no DML.
+- Hackmanac is shared with distinct BranchCore; EPK and the target URL are unique. Resume row 251 with `cli-251-r2` (`01a055e8-4eb4-7bd2-a598-4784e2b34e24`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

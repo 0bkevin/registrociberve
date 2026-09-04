@@ -5780,3 +5780,19 @@ The guarded [row-249 transaction](incident-audit-staging/row-249-zQ-WNupgcJNafnE
 
 - Accounting: **157 applied + 92 staged + 111 pending = 360**.
 - Resume with row 250 using existing owner `cli-250-r2` (`01a055e8-4e6c-7182-9b33-f0f3ad53a2ad`); do not duplicate it.
+
+## Incident 250 — `bpA4xfL2qhFtWkbVUD4Wh` — NightSpire / EPK listing
+
+Verdict: retain the target-specific public listing as an unconfirmed NightSpire claim; remove the unsupported 27 GB, ransomware execution, exfiltration and impact assertions. Owner `cli-250-r2`, session `01a055e8-4e6c-7182-9b33-f0f3ad53a2ad`, exact Luna/xhigh/Fast, reviewed only this incident and its two sources. Root independently reconciled the complete graph, both pages, JSON-LD, tracker methodology, search, context and duplicates.
+
+1. `k6woAp0H_jfKiuIRqhGXt`, Hackmanac: the complete weekly page is visibly headed as a list of attacks “CLAIMED OR DISCLOSED” and contains a distinct `NightSpire | EPK | 4.25` row. It supplies no incident date, domain, country text, actor post, volume or technical evidence. Its separate BranchCore row confirms two different target listings, not a duplicate.
+2. `jAmiwutBFS_54kQP13V9W`, Ransomware.live: the complete target page and Article JSON-LD identify EPK, `epkweb.com`, Nightspire, discovery at 19 May 18:15 UTC and estimated attack on 18 May. Its description is `Not Found`; no actor page, file, sample, volume or validation is present. Current Hudson Rock credential counts are separate enrichment and explicitly are not attributed to this historical claim.
+
+Authenticated narrow You.com searches found only general NightSpire research and tracker pages, not a target-specific victim statement or artifact. Root also rendered RansomLook's current Nightspire page, which repeats EPK and Branchcore with a 7 June date but no content or explanation; it does not resolve the May dates and was not added. Neither attached source shows the stored 27 GB assertion. No X/Twitter URL is attached. Archive CDX checks timed out, so no archive URL is claimed.
+
+EPK, its domain and the Ransomware.live URL are unique. The Hackmanac URL is shared with the distinct BranchCore incident because the same weekly table contains separate target rows. The guarded [row-250 transaction](incident-audit-staging/row-250-bpA4xfL2qhFtWkbVUD4Wh.sql) passed full execution with final `ROLLBACK`; it retains claim-level provenance and low-confidence dates, changes classification/severity to unknown, clears 27 GB/ransomware/data/impact certainty and invalidates 23 changed incident-local translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 250
+
+- Accounting: **157 applied + 93 staged + 110 pending = 360**.
+- Resume with row 251 using existing owner `cli-251-r2` (`01a055e8-4eb4-7bd2-a598-4784e2b34e24`); do not duplicate it.
