@@ -7577,3 +7577,21 @@ The guarded [row-349 transaction](incident-audit-staging/row-349-mSbWQM0bLBm_nDh
 - Accounting: **157 applied + 192 staged + 11 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 350 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 350 — `tu67M26YKuaan8PUYVc5t` — grouped government-payroll claim
+
+Verdict: retain the recoverable GordonFreeman/L4TAMFUCK3R$ grouped payroll claim while rejecting confirmed system identity, authentic dataset, counts, access, extraction or impact. Owner `cli-350-r2`, session `01a0563d-48be-7b42-b458-901609fb57c3`, and helper `cli-350-source-r8`, session `01a05a38-5868-71b1-a476-3edf296b6794`, were Luna/xhigh for exactly this incident; the owner records Fast and the helper reports that the Fast selector was not exposed. Root discarded the owner's row-349 contamination and independently resolved all three row-350 sources.
+
+1. `wFln1fzZx5N2-s7fNJMyi`, [canonical DarkForums](https://darkforums.as/Thread-DATABASE-Payrolls-of-the-Ministry-of-Education-Defense-and-Health-of-Venezuela-2026-425k): complete body recovered from the stored `.ru` URL. Visible author/time is GordonFreeman at 01:37 on 12 June. Under the L4TAMFUCK3R$ banner it alleges a full compromise/query-API extraction and counts of 392,286 Education, 22,507 Defense and 9,459 Health records, totaling 424,252. No independently testable records are exposed. Its substantive image is generic AI-generated ministry art (`94e80043…`). Verdict: strongest claim provenance/medium, not validation.
+2. `audit-src-tu67M26YKuaan8PUYVc5t-2`, [Dark Web Informer exact X](https://x.com/DarkWebInformer/status/2065179010724753674): official embed rendered @DarkWebInformer at 21:06 on 11 June with the complete allegation. Both originals were inspected (`9c50c698…`, `883be643…`): one preserves the forum wording and figures; the proof blocks in both are blurred. Verdict: dependent public circulation/medium, not an authentic sample or corroboration.
+3. `audit-src-tu67M26YKuaan8PUYVc5t-3`, [IDK Manager](https://idkmanager.com/blog/digercic-gordonfreeman-reciclaje-datos/): complete article is visibly dated 6 May, not 1 January. It analyzes a different Ecuadorian DIGERCIC/MSP case and argues that a GordonFreeman claim recycled older data. Its hero (`03cebf54…`) was inspected. Verdict: general attribution-caution context/low; it does not evidence this incident and is an approval-only source-retirement candidate.
+
+The exact X circulation date remains 11 June and the canonical forum byline 12 June. The victim is a claimed dataset rather than a demonstrated government system. The three ministry figures remain qualified narrative only; normalized counts, field arrays and actual-impact flags are cleared. GordonFreeman and L4TAMFUCK3R$ are separate low-confidence claimed relations. Root's current standard predicate matches and invalidates 43 translations.
+
+The guarded [row-350 transaction](incident-audit-staging/row-350-tu67M26YKuaan8PUYVc5t.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge or incident deletion candidate exists; the claim remains one bundled event, not three ministry incidents.
+
+### Deferred-production checkpoint through row 350
+
+- Accounting: **157 applied + 193 staged + 10 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 351 from its recovered one-incident owner/source packets; do not duplicate its owner.

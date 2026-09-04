@@ -3376,3 +3376,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 350 from its durable owner/source packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 350
+
+- Accounting: **157 applied + 193 staged + 10 pending = 360**. Accepted owner `cli-350-r2`, session `01a0563d-48be-7b42-b458-901609fb57c3`, and helper `cli-350-source-r8`, session `01a05a38-5868-71b1-a476-3edf296b6794`, Luna/xhigh for exactly one incident; owner recorded Fast and helper reports its selector unavailable.
+- Root discarded row-349 contamination, recovered the canonical forum, rendered the exact X post and both originals, and read the complete IDK article. IDK concerns a different Ecuadorian event; the X proof blocks are blurred.
+- `docs/incident-audit-staging/row-350-tu67M26YKuaan8PUYVc5t.sql` passed final `ROLLBACK`; distinguishes 11-June circulation from 12-June forum byline, bounds every claim and invalidates 43 translations.
+- No duplicate/deletion. The unrelated IDK context source is an approval-only retirement candidate. Resume row 351 from its durable packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
