@@ -2793,3 +2793,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Victim/actor/title/URLs unique. Resume row 288 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 288
+
+- Accounting: **157 applied + 131 staged + 72 pending = 360**. Accepted owner `inc_288_row_2025`, session `01a05606-f991-7713-b8dd-443f35eaa665`, exact Luna/xhigh/Fast; Root reconciled helper `cli-288-source-r8` and superseded both access failures.
+- DarkForums `.ru` redirects to live `.as`; Root inspected all seven pages and both originals. The actor/claim/apparent samples are visible, but hidden download, scale, count, origin and impact remain unverified.
+- Complete GM7 and all five media were checked; three repeat the claim and two are unrelated. Daily Tech Feed was added as low-confidence contemporaneous reporting. No X source; authenticated You found no validation.
+- `docs/incident-audit-staging/row-288-X6OzPo3gmSFVO9vjcVjrQ.sql` passed final `ROLLBACK`; it canonicalizes source, adds one source and invalidates 36 translations. No DML/deletion.
+- Same-victim/actor records are distinct. Resume row 289 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

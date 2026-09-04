@@ -6464,3 +6464,18 @@ The official company site establishes the Venezuelan legal entity and `flordeara
 
 - Accounting: **157 applied + 130 staged + 73 pending = 360**.
 - Resume with row 288 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 288 — `X6OzPo3gmSFVO9vjcVjrQ` — malconguerra2 / PNB 207.5-GB claim
+
+Verdict: retain the directly visible actor claim and apparent samples; corpus, 207.5-GB volume, 153.5K count, provenance, access, exfiltration and impact remain unverified. Owner `inc_288_row_2025`, session `01a05606-f991-7713-b8dd-443f35eaa665`, exact Luna/xhigh/Fast, reviewed only this incident/two sources; helper `cli-288-source-r8`, session `01a059fc-625f-7a30-823d-08814234bebe`, reviewed only those sources. Root independently superseded both proposals' access failures and reconciled every page/media item, graph, translations and duplicates.
+
+1. `TCeOAO0nV_QqcO1iJgID1`, DarkForums: `.ru` now redirects to `.as`, where the complete seven-page thread is live. The first post visibly identifies malconguerra2 and `22-12-25, 09:27 AM`, alleges 207.5 GB compressed, 153.5K JSON records, JSON/PNG/PDF and police/family identity/education documents, and hides the download behind registration. Root inspected all seven pages and both originals. One is a generic 201×251 PNB anniversary image (`SHA-256 d855ac75fe469ef0dbe50b285ae34ad7ba3d94d17d8c9bf6a05fd92d85269bdf`); the 2448×1724 montage appears to show police portraits, documents and file listings, inspected without reproducing identities (`9d6d3d3675a713553faa4b1c6649366da7defa3316dbf8d7b511058401e4f28e`). Apparent samples do not authenticate origin or scale.
+2. `5Tsy6jbQ6YMHJlO3uQtBM`, GM7: the full Chinese article is live, published 14 February 2026, and repeats/inflates the same assertions. Root inspected all five embedded media URLs: two forum-header crops, a watermarked sample-montage copy, and two unrelated site/current-content images. It is derivative and makes unsupported intrusion/strategic-impact inferences.
+3. Added `audit-row288-dailytech`, The Daily Tech Feed (23 December): its same-period daily report says malconguerra2 claimed 207.5 GB from PNB, but offers no source link, sample or validation.
+
+No X/Twitter source exists. Authenticated You.com returned actor-profile context but no official or technical validation. The guarded [row-288 transaction](incident-audit-staging/row-288-X6OzPo3gmSFVO9vjcVjrQ.sql) passed full execution with final `ROLLBACK`; it canonicalizes the forum URL, adds Daily Tech Feed, keeps 20 December only as claim/sample metadata, bounds all counts/data/impact, changes classification to `undetermined/unconfirmed_actor_claim` and invalidates 36 graph-confirmed changed translations. The January 19 apparent reindex remains qualified because GM7 visibly preserves its screenshot. Same-victim and same-actor rows concern distinct claims. No deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 288
+
+- Accounting: **157 applied + 131 staged + 72 pending = 360**.
+- Resume with row 289 using its existing exact owner/source proposals; do not duplicate its owner.
