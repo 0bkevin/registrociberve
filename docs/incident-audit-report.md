@@ -6508,3 +6508,17 @@ Authenticated You.com returned RedPacket and HookPhish entries preserving/repeat
 
 - Accounting: **157 applied + 133 staged + 70 pending = 360**.
 - Resume with row 291 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 291 — `jfLw0wzIKIkOI8K-75zz4` — malconguerra2 / Policía de Chacao 31.7-GB claim
+
+Verdict: retain the directly visible actor claim and apparent sample; corpus, 31.7-GB volume, provenance, access, exfiltration and impact remain unverified. Owner `cli-291-r2`, session `01a05608-6f6a-7172-9083-336051bc2c62`, exact Luna/xhigh/Fast, reviewed only this incident/two sources; helper `cli-291-source-r8`, session `01a059fc-62bc-7eb3-b47e-8a91991e152b`, reviewed only those sources. Root independently superseded their access failures and reconciled every page/media item, graph, translations and duplicates.
+
+1. `NoozHPHt27zgTZTyN00SD`, DarkForums: `.ru` now redirects to live `.as`, where Root inspected all five pages. The first post visibly identifies malconguerra2 and `27-12-25, 11:22 AM`, alleges 31.7 GB, police/citizen information and PNG/XLSX/PDF, and hides the sample URL behind registration. Root separately inspected all three originals: a generic 299×169 Policía de Chacao graphic (`SHA-256 d7246f540ed3e26097e538c652cbd39ccf2bd407ec926f26cdc86ed0baeef5c8`), a public 1280×853 police group photograph (`df69d7e4330479444727ff5b8a8a67d6bb328da6dfa42f81b3542140fd805cb6`), and an 1146×833 apparent sample montage with portraits/forms/signatures/vehicle/tabular data, inspected without reproducing identities (`b31fc65ca47370e72f9510479cde515f9dbe190c67da5fbae2424b343be74e75`). Apparent samples do not authenticate origin, completeness or scale.
+2. `wLjL04E8BIxgMDczc4vSI`, Hacker Alert: the complete live entry 212227 preserves the exact title, malconguerra2 author, Darkforums source and 27 December indexing date. It labels the item `CRITICAL: Dataleak`, but supplies no thread text, files, samples or technical validation; that label is repository metadata, not measured incident severity.
+
+Authenticated You.com found official victim identity/context but no incident-specific corroboration. No X/Twitter source exists. The guarded [row-291 transaction](incident-audit-staging/row-291-jfLw0wzIKIkOI8K-75zz4.sql) passed full execution with final `ROLLBACK`; it canonicalizes the forum URL, keeps 25 December only as title metadata, bounds all data/impact claims, changes classification to `undetermined/unconfirmed_actor_claim` and invalidates 39 graph-confirmed changed translations. Other same-actor/government records concern separate claims. No deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 291
+
+- Accounting: **157 applied + 134 staged + 69 pending = 360**.
+- Resume with row 292 using its existing exact owner/source proposals; do not duplicate its owner.

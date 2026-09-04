@@ -2823,3 +2823,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Construtodo and later FamilyBox/Grupo TEALCA records are distinct. Resume row 291 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 291
+
+- Accounting: **157 applied + 134 staged + 69 pending = 360**. Accepted owner `cli-291-r2`, session `01a05608-6f6a-7172-9083-336051bc2c62`, exact Luna/xhigh/Fast; Root reconciled helper `cli-291-source-r8` and superseded access failures.
+- DarkForums `.ru` redirects to live `.as`; Root inspected all five pages and all three originals, including an apparent sample montage without reproducing identities. Hidden sample/corpus, volume, origin and impact remain unverified.
+- Complete Hacker Alert preserves title/author/date only. Authenticated Firecrawl and You were used; no independent or official validation and no X source.
+- `docs/incident-audit-staging/row-291-jfLw0wzIKIkOI8K-75zz4.sql` passed final `ROLLBACK`; it bounds the visible claim and invalidates 39 translations. No DML/deletion.
+- Victim/actor/date/URLs unique. Resume row 292 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
