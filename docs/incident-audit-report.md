@@ -6414,3 +6414,24 @@ The guarded [row-284 transaction](incident-audit-staging/row-284-h_NN8qpojaznBv2
 
 - Accounting: **157 applied + 127 staged + 76 pending = 360**.
 - Resume with row 285 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 285 — `BQ5j35c4hnNSKMOyYWFQU` — PDVSA administrative-system cyberattack
+
+Verdict: retain PDVSA's officially reported administrative-system cyberattack, remove the unsupported Lotus/wiper/destructive-loss attribution, and preserve operational disruption plus U.S. attribution only as disputed claims. Owner `cli-285-r2`, session `01a055ff-a1e3-7ca3-8c05-9e2ef64d237a`, exact Luna/xhigh/Fast, reviewed only this incident and seven sources; helper `cli-285-source-r8`, session `01a059fc-630e-7c21-8122-ae9c9e79dfc4`, reviewed only those sources. Root independently reconciled all seven stored records, two official additions, social media, relevant media, graph, translations and duplicates.
+
+1. `vgeDvHAgSY0pm5yNf4RvQ`, The Record/Kaspersky (22 April 2026): documents Lotus against unnamed Venezuelan energy/utility organizations and explicitly says there is no proof it was used in the PDVSA incident. It materially contradicts the inherited title/classification.
+2. `ldAAZOrl7neQfd6zTiZXg`, BleepingComputer (21 April): corroborates the sector/country Lotus campaign but does not identify PDVSA.
+3. `9wjf9MuT3drP0MkmL6Lxt`, El Nacional (15 December): reports PDVSA's administrative-system claim, no-operational-impact position and unsupported U.S. attribution.
+4. `a1eea5a4ce259e80b911d`, The Record (16 December): juxtaposes PDVSA's continuity statement with Reuters sources alleging systems offline, manual work and suspended cargo deliveries; no technical attribution evidence.
+5. `38e1d527f4ed0e10d7595`, Security Affairs (16 December): derivative Bloomberg/Reuters reporting of precautionary shutdowns/export disruption, conflicting with PDVSA.
+6. `ced76b709ea0064146f37`, Cubadebate: current automated access is blocked, but its referenced exact Con el Mazo Dando X status was rendered and examined as described below. It republishes the official account, not independent validation.
+7. `ec2ea2058b54510d448a4`, BlackFog: authenticated Firecrawl recovered the complete living roundup (`markdown SHA-256 978b461844a0a60599b6d61c2d3e68175c6e18e125da131211ce25e371645f95`). It summarizes the same official/Reuters conflict and supplies no ransomware or Lotus proof.
+8. Added `audit-row285-pdvsa-telegram`, official PDVSA post 6099: primary statement that the company detected and neutralized a cyberattack, limited it to the administrative system and denied operational/supply/export impact. It is authoritative for PDVSA's account, not attacker/cause.
+9. Added `audit-row285-official-x`, status `2000571302394880470`: T3 was explicitly unavailable, so Root used the official X embed in real Playwright Chromium. The rendered card visibly identifies verified Con el Mazo Dando/`@ConElMazoDando`, exact text, `2025-12-15T14:19:01.965Z` and one communiqué image; Root inspected that sole image (`browser SHA-256 7a0599bbf2ea3d0a5bf32db2549f81f8dd51f7b90306202debd9253bbceeaed1`). HTTP/snowflake alone was not accepted as post proof.
+
+The guarded [row-285 transaction](incident-audit-staging/row-285-BQ5j35c4hnNSKMOyYWFQU.sql) passed complete execution with final `ROLLBACK`; it adds the two official sources, deletes only the two mis-scoped Lotus chronology events, classifies the event as `undetermined/reported_cyberattack`, retains official administrative-system impact while clearing wiper/destructive-loss certainty, and invalidates 30 translations. Other PDVSA records concern different events. No deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 285
+
+- Accounting: **157 applied + 128 staged + 75 pending = 360**.
+- Resume with row 286 using its existing exact owner/source proposals; do not duplicate its owner.

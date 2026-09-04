@@ -2762,3 +2762,14 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Unique URL/slug/dataset. Conditional deletion candidate pending explicit approval. Resume row 285 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 285
+
+- Accounting: **157 applied + 128 staged + 75 pending = 360**. Accepted owner `cli-285-r2`, session `01a055ff-a1e3-7ca3-8c05-9e2ef64d237a`, exact Luna/xhigh/Fast, reviewed only row 285/seven sources; Root reconciled helper `cli-285-source-r8`.
+- Root opened all seven stored sources, added/checked official PDVSA Telegram and exact Con el Mazo Dando X, and used authenticated Firecrawl for the full BlackFog roundup. Kaspersky coverage expressly says no proof links Lotus to PDVSA.
+- T3 unavailable; exact X rendered in official-embed Chromium with verified account/text/time and its sole communiqué image inspected. HTTP was not proof.
+- Official PDVSA says administrative-only impact/continuity; Reuters-linked media reports systems offline/manual work/cargo disruption. U.S. attribution is unsubstantiated.
+- `docs/incident-audit-staging/row-285-BQ5j35c4hnNSKMOyYWFQU.sql` passed final `ROLLBACK`; it adds two sources, removes two mis-scoped Lotus timeline rows and invalidates 30 translations. No DML/deletion.
+- Other PDVSA rows are distinct. Resume row 286 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
