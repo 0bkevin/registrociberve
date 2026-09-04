@@ -2341,3 +2341,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No X source; victim/actor/URLs unique; no deletion candidate. Resume row 243 with `cli-243-r2` (`01a055e8-4efd-7e80-ad90-f4988db6a1bf`).
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 243
+
+- Accounting: **157 applied + 86 staged + 117 pending = 360**. Accepted owner `cli-243-r2`, session `01a055e8-4efd-7e80-ad90-f4988db6a1bf`, exact Luna/xhigh/Fast, reviewed only row 243 and both sources.
+- Root inspected the substantive 1280×1085 RansomEXX v2 page: it visibly lists 26 parts/hashes and 37.6 GB, but no file was recovered or validated. Security CHU and RansomLook were separately reconciled.
+- `docs/incident-audit-staging/row-243-Rcx-WXjotD5VOXd0y6Lxz.sql` passed `ROLLBACK`; it adds RansomLook, removes confirmed data/ransomware/impact certainty and invalidates 26 translations. No DML occurred.
+- No X source; victim/actor/URLs unique; no deletion candidate. Resume row 244 with `cli-244-r2` (`01a055e8-4e9c-7840-8db4-2a85fe263cac`).
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

@@ -5644,3 +5644,20 @@ The guarded [row-242 transaction](incident-audit-staging/row-242-sgf5Vxt1KYeSkhS
 
 - Accounting: **157 applied + 85 staged + 118 pending = 360**.
 - Resume with row 243 using existing owner `cli-243-r2` (`01a055e8-4efd-7e80-ad90-f4988db6a1bf`); do not duplicate it.
+
+## Incident 243 — `Rcx-WXjotD5VOXd0y6Lxz` — RansomEXX / Grupo Vargas
+
+Verdict: retain the target-specific RansomEXX v2 listing and visible 26-part claim, but not as a confirmed compromise or data release. Owner `cli-243-r2`, session `01a055e8-4efd-7e80-ad90-f4988db6a1bf`, exact Luna/xhigh/Fast, reviewed only this row and both sources. Root independently reconciled every page, the actor image, RansomLook API, searches and duplicates.
+
+1. `zl1Ar-YFlaM07ZFyuW6Vg`, Ransomware.live: complete page records Grupo Vargas/RansomEXX, discovery `2025-03-04 20:28 UTC`, estimated 21 December date and 37.6 GB. The linked 1280×1085 RansomEXX v2 image is substantive: it names Grupo Vargas, is dated 21 December 2024, describes Laboratorios Vargas/Zuoz Pharma/Genérico de Calidad, lists 26 parts with sizes and SHA-1 values, and states raw 37.6 GB / packed 13.6 GB. No file was recovered or hash validated. Image SHA-256 `898d6bae4cf44b6a831343454579bbe5a2f7261741bd87efbfbd277caf068cbb`.
+2. `audit-src-grupovargas-securitychu-20260706`, Security CHU: Root rendered the complete 30 December Spanish article and target image in T3 Chromium. It reports that RansomEXX published Laboratorios Vargas on 21 December and released 37.6 GB, but supplies no downloadable data or independent validation. Its Firecrawl extraction returned only an embedded NewsChu block, so browser content—not the incomplete scrape—controls.
+3. Added `audit-row243-ransomlook-api`: exact JSON API result preserves one Grupo Vargas/RansomEXX record, discovery `2025-03-09 04:49:40`, description `37.6GB`, screenshot path and an Onion URL containing `/2024/12/21/grupo-vargas/`; magnet is null. It corroborates metadata, not the files.
+
+You.com returned only the same Ransomware.live listings. No X source exists. Grupo Vargas, RansomEXX and source URLs are unique; Policía Municipal de Vargas is a different victim.
+
+The guarded [row-243 transaction](incident-audit-staging/row-243-Rcx-WXjotD5VOXd0y6Lxz.sql) passed full `ROLLBACK`; it adds RansomLook, preserves the 26-part/size text strictly as a visible actor claim, clears confirmed ransomware/data/impact assertions and invalidates 26 incident-local translations. No DML or deletion occurred.
+
+### Deferred-production checkpoint through row 243
+
+- Accounting: **157 applied + 86 staged + 117 pending = 360**.
+- Resume with row 244 using existing owner `cli-244-r2` (`01a055e8-4e9c-7840-8db4-2a85fe263cac`); do not duplicate it.
