@@ -5533,3 +5533,19 @@ Authenticated Firecrawl found only the exact post; You.com found no incident val
 
 - Accounting: **157 applied + 78 staged + 125 pending = 360**.
 - Resume with row 236 using owner `cli-236-r2` (`01a055db-213e-7e80-afe1-dbfbcbf5b5c8`).
+
+## Incident 236 — `8rjZaXN-JdXtSEG_Kd5jp` — Granja Alconca / LockBit listing
+
+Verdict: retain as a repeated but unconfirmed target listing, not a confirmed ransomware incident. Owner `cli-236-r2`, session `01a055db-213e-7e80-afe1-dbfbcbf5b5c8`, exact Luna/xhigh/Fast, reviewed only this row and its four sources. Root independently reconciled the full graph, every page, metadata, linked image, archives, search limitation and inventory duplicates.
+
+1. `FoP-Mumse72PBo5WP00xi`, Ransomware.live: accessible complete tracker page, author metadata Julien Mousqueton; records alconca.com.ve, Lockbit3, Venezuela and discovery at 2024-08-30 08:08 UTC. Its own disclaimer describes indexing public operator/open-web information. The linked 1280×720 “Leak Screenshot” is visibly a Ransomware.live CAPTCHA, not LockBit content or leaked data (SHA-256 `fd7e5c3a2857c58815bb39d6efa425eeaf05bd9821b0e02123e59d78ca1540f1`). Medium-quality derivative primary provenance; no usable archive.
+2. `FS5m7WjR16y3giNoh2yZE`, Hackmanac: accessible complete weekly tracker article by Stefano Favarato, published 3 September 2024. The exact table row says `29/08/2024 | LockBit 3.0 | Granja Alconca | Venezuela`; it supplies no target artifact or impact evidence. A 10 September replay was independently retrieved (118,468 bytes; SHA-256 `c30471026dff44c1e205682310a74631ef4c00e2278a9573e8000e329dc4aa4d`). Medium-quality secondary corroboration of listing circulation.
+3. `oa9YL_ZThBkby-SL8GHuh`, Cybercrimeinfo.nl: accessible complete Dutch compilation by Peter Lahousse, published 2 September 2024. Its narrative names Granja Alconca and says extent is unknown; its table says `alconca.com.ve | LockBit | Venezuela | ... | 30-aug-24`. A 8 December replay was inspected (504,458 bytes; SHA-256 `f9a061401b82e2cd089307cfc03019ca4b7180622855d02df52a499c96f87901`). Low-quality derivative support; categorical attack wording is not proof.
+4. `VcDDl0KZR6x5Vw-rq-kci`, BreachSense: accessible commercial tracker page identifying alconca.com.ve, LockBit, 30 August and `Leak Size: Unknown`. Its categorical “breached” wording has no actor page, artifact, sample or victim confirmation. A 16 September replay was inspected (763,677 bytes; SHA-256 `f27784ea6d5b11df36ddd20cc6802920c392b655fc9962af8d837ed51e9025b4`). Low-quality derivative corroboration.
+
+All four authenticated Firecrawl scrapes were performed separately. The required narrow You.com request returned `payment_required` because the prepaid balance is depleted, so it is recorded as a tooling limitation rather than represented as search evidence. The victim, domain and all four URLs are unique in the 360-row inventory. The guarded [row-236 transaction](incident-audit-staging/row-236-8rjZaXN-JdXtSEG_Kd5jp.sql) passed `ROLLBACK`; it removes the unsupported deadline, site outage, executed-ransomware, data and impact certainty, normalizes evidence order 1–4 and invalidates 29 incident-local translations. No DML or deletion occurred.
+
+### Deferred-production checkpoint through row 236
+
+- Accounting: **157 applied + 79 staged + 124 pending = 360**.
+- Resume with row 237 using its existing exact Luna/xhigh/Fast one-incident owner; do not create a duplicate review.

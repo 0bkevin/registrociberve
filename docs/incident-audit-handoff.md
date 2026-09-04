@@ -2274,3 +2274,13 @@ Continue the economical one-owner/one-source-result workflow; exact X requires r
 - CANTV rows are distinct; URLs unique; no deletion candidate. Resume row 236 with `cli-236-r2` (`01a055db-213e-7e80-afe1-dbfbcbf5b5c8`).
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 236
+
+- Accounting: **157 applied + 79 staged + 124 pending = 360**. Accepted owner `cli-236-r2`, session `01a055db-213e-7e80-afe1-dbfbcbf5b5c8`, exact Luna/xhigh/Fast; it reviewed only row 236 and its four sources.
+- Root separately inspected all four complete tracker pages, source identities/dates, the Ransomware.live linked 1280×720 image and three useful archives. The linked image is only a Ransomware.live CAPTCHA, not LockBit content or leaked data.
+- `docs/incident-audit-staging/row-236-8rjZaXN-JdXtSEG_Kd5jp.sql` passed `ROLLBACK`; it removes unsupported deadline/outage/ransomware/data/impact certainty, normalizes four source orders and invalidates 29 translations. No DML occurred.
+- Victim/domain/URLs are unique; no deletion candidate. The narrow You.com API request returned `payment_required` because prepaid credit is depleted; continue economical Firecrawl use and record You as unavailable until replenished.
+- Counts/hashes remain unchanged and integrity/credential checks are clean. Resume row 237 with its existing exact Luna/xhigh/Fast one-incident owner; do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
