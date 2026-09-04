@@ -2118,3 +2118,14 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 The operating policy remains one exact Luna/xhigh/Fast owner per incident, one individual result per attached source, and Sol Root reconciliation. Do not add redundant reviewers unless a genuinely difficult source needs its own specialist. Use narrow Firecrawl/You.com discovery economically; exact X posts still require rendered browser inspection.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 222
+
+- Accounting is **157 applied + 65 individually owner-reviewed/Root-reconciled staged + 138 pending = 360**. Accepted owner `inc_222_row_2024`, session `01a055d7-acfa-7990-805d-ae3e91e60613`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 222 and its sole source. No redundant reviewer was added.
+- The exact @White_Hunters status is live and names NIC.ve. Its sole image visibly shows an undated maintenance/no-commercial-service notice, not proof of DDoS or actor causality. Root opened the 1363×713 original; authenticated Firecrawl/You searches found no independent target-specific corroboration.
+- `docs/incident-audit-staging/row-222-IUeoBfj5zimDjHx88totF.sql` passed complete `ROLLBACK`; it relinks Cyber Hunters, removes DDoS/impact certainty, uses unknown vector/severity and invalidates 17 translations. No DML or dump export occurred.
+- The victim and URL are unique; no deletion candidate. Resume with row 223 using existing owner `inc_223_row_2024` (`01a055d7-cb95-7b83-88a2-12e76557ccca`).
+
+Continue the economical one-owner/one-source-result workflow. Do not add redundant reviewers. Exact X still requires rendered browser inspection; use narrow Firecrawl/You.com discovery and reuse identical results.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.

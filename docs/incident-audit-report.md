@@ -5284,3 +5284,18 @@ The guarded [row-221 transaction](incident-audit-staging/row-221-9OtgrDQnDGzYjLh
 - Accounting: **157 applied + 64 individually owner-reviewed/Root-reconciled staged + 139 pending = 360**.
 - The sole attached source, exact profile, migration-only archive and narrow Firecrawl/You.com searches were individually checked. No redundant reviewer was added.
 - Resume with row 222 using existing owner `inc_222_row_2024` (`01a055d7-acfa-7990-805d-ae3e91e60613`) and its proposal; do not duplicate the owner.
+
+## Incident 222 — `IUeoBfj5zimDjHx88totF` — NIC.ve
+
+Verdict: retain the exact @White_Hunters target post and its sole NIC.ve maintenance screenshot, but remove the unsupported DDoS, causality and impact assertions. The post does not explicitly say “attack” or “DDoS”; the screenshot is undated and actor-controlled.
+
+The accepted owner `inc_222_row_2024`, session `01a055d7-acfa-7990-805d-ae3e91e60613`, exact `gpt-5.6-luna`/xhigh/Fast, reviewed only row 222 and its sole source. Root independently rendered the exact post, opened the original and reconciled narrow searches without adding a redundant reviewer.
+
+Source `zNiCn1dU1-sNLi5Zog7Ix`, `https://x.com/White_Hunters/status/1825308349841502415`: exact X content is visibly live. It names `www.nic.ve`, tags campaign accounts/hashtags and was posted at `2024-08-18T23:06:37.848Z` / 19:06:37 VET. Its one 1363×713 original shows NIC.ve and a maintenance notice saying commercial service would not be provided, SHA-256 `f78f5af90691f0471cf11d92726ea16f88db85e39062107b282a381b8ad75bbc`; the public support contact was not reproduced. The image has no visible date or signed provenance. Authenticated You.com and Firecrawl searches found current identity/profile material but no independent target-specific incident report. A fresh archive request timed out and was not repeatedly retried to conserve resources.
+
+The victim and exact URL occur only once in the inventory. The guarded [row-222 transaction](incident-audit-staging/row-222-IUeoBfj5zimDjHx88totF.sql) passed full execution with final `ROLLBACK`; it relinks the claim to Cyber Hunters, changes DDoS/attrition to an unconfirmed claim/unknown vector, clears unsupported impact certainty, sets severity unknown and invalidates 17 translations. No DML occurred.
+
+### Deferred-production checkpoint through row 222
+
+- Accounting: **157 applied + 65 individually owner-reviewed/Root-reconciled staged + 138 pending = 360**.
+- Resume with row 223 using existing owner `inc_223_row_2024` (`01a055d7-cb95-7b83-88a2-12e76557ccca`) and its proposal; do not duplicate the owner.
