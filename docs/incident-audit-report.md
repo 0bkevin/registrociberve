@@ -5878,3 +5878,21 @@ The guarded [row-254 transaction](incident-audit-staging/row-254-AdGPxFaW1lzp3OD
 
 - Accounting: **157 applied + 97 staged + 106 pending = 360**.
 - Resume with row 255 using existing owner `inc_255_row_2025`; do not duplicate it.
+
+## Incident 255 — `W0C0xpPx9zGgWKjdL7i0G` — CyberTeam / CANTV claim
+
+Verdict: retain the target-specific claim and apparent UISP artifact, but do not confirm access, compromise or service interruption. Owner `inc_255_row_2025`, session `01a055eb-64b7-7093-a9c3-43b77b9c069a`, exact Luna/xhigh/Fast, reviewed only this incident and its source. Root independently reconciled the complete graph, the resulting two exact X sources, both originals, authenticated search, archive limitations and duplicates.
+
+1. `ao2IdKXuOVfq2T68t2K0y`, exact VenariX en Español X `1944803910235132063`: Root fully rendered the canonical page, complete post text, account and 14 July 2025 timestamp. The owner had previously received a 403, establishing variable X access; Root's complete render, not HTTP reachability, controls current availability. Its sole 1499×540 original shows three CANTV cards, including a CyberTeam/14 July 2025 entry explicitly marked `Status: Inconclusive` and `unauthorized access`; SHA-256 `39c8985fa18c26dc82ac2e957c4c1693d10e10cb1b79071db629571d3f0cdc1d`. Retain as browser-verifiable monitoring corroboration, not incident validation.
+2. Added `audit-row255-cyberteam-1944778482115907774`, exact CyberTeam X `1944778482115907774`: the canonical URL was opened in T3 Chromium but X displayed a Sensitive Content/app-only gate, and the official embed returned `Not found`; no direct post text or media was visible. FxTwitter recovered the quoted text, UTC timestamp and original-media URL as a research aid and is explicitly not independent/archival proof. The claim says CANTV was hacked and internet, television and telephone access blocked. Root separately inspected the recovered 1915×1035 original: it appears to show `uisp.cantv.com.ve/nms/devices`, 6,445 GPON devices, multiple site labels, `Update available` firmware indicators and partly redacted IP/MAC columns; SHA-256 `b9c9f000b47a3b185bdc245f56609eb7eb390d1acbeb6fa9772f9d736a5a833b`. The screenshot has no verifiable timestamp and proves neither session identity, authorization, administrative control, causation nor outage. Retain as the low-confidence primary-claim URL with the exact browser limitation.
+
+Authenticated You.com search found no independent July 2025 corroboration; its apparently same-date CANTV outage result was inspected and was actually published on 14 July 2021 about a fiber cut. No CANTV/CONATEL statement, outage telemetry, forensic report or verifiable archive was found. Firecrawl was unnecessary because the stored VenariX X rendered completely.
+
+The global graph has 12 rows directly tied to CANTV or its services across 2011–2026. None duplicates this CyberTeam claim. The MPPRE claim on the same day uses another victim and exact X status; the 2024 Anonymous/GhostSec and 2026 BGP/GordonFreeman incidents are distinct.
+
+The guarded [row-255 transaction](incident-audit-staging/row-255-W0C0xpPx9zGgWKjdL7i0G.sql) passed full execution with final `ROLLBACK`; it adds the actor-source provenance and VenariX publication chronology, corrects the description's false statement that source claims were absent, reclassifies the row as an unconfirmed actor claim, clears asserted impact and invalidates 20 incident-local translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 255
+
+- Accounting: **157 applied + 98 staged + 105 pending = 360**.
+- Resume with row 256 using existing owner `inc_256_row_2025`; do not duplicate it.

@@ -2457,3 +2457,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Resume row 255 with existing owner `inc_255_row_2025`; do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 255
+
+- Accounting: **157 applied + 98 staged + 105 pending = 360**. Accepted owner `inc_255_row_2025`, session `01a055eb-64b7-7093-a9c3-43b77b9c069a`, exact Luna/xhigh/Fast, reviewed only row 255 and its source; Root reconciled the existing source-helper proposal and both resulting source records.
+- Root fully rendered the exact VenariX X after the owner had seen a 403, inspected its sole 1499×540 original, and documented variable access. The exact CyberTeam source remained sensitive-content/app-only gated and its official embed returned `Not found`; mirror/API recovery is documented as an aid, not proof. Its separately inspected 1915×1035 original appears to show a CANTV UISP/6,445-GPON view but does not establish control or outage.
+- Authenticated You search added no 2025 corroboration; one same-date result was a 2021 fiber-cut report. No CANTV/CONATEL statement, telemetry, forensic report or archive was found. Firecrawl was unnecessary.
+- `docs/incident-audit-staging/row-255-W0C0xpPx9zGgWKjdL7i0G.sql` passed complete execution with final `ROLLBACK`; it adds the actor source/event, corrects the narrative, clears confirmed-impact fields and invalidates 20 translations. No reviewed/production DML or deletion occurred.
+- Other CANTV records and same-day MPPRE are distinct. Resume row 256 with existing owner `inc_256_row_2025`; do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
