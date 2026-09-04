@@ -2275,7 +2275,16 @@ Continue the economical one-owner/one-source-result workflow; exact X requires r
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
 
-### Latest deferred-production checkpoint: row 313
+### Latest deferred-production checkpoint: row 314
+
+- Accounting: **157 applied + 157 staged + 46 pending = 360**. Accepted exact Luna/xhigh/Fast owner `cli-314-r2`, session `01a0561b-7d02-7830-920b-885faa3980ab`, one incident/three sources; Root reconciled helper `inc_314_sources_r8`, session `01a05a16-2c3a-7432-a472-8caa87b35e2b`, Luna/xhigh with no Fast selector exposed by the collaboration interface.
+- Root superseded historical access failures: the DarkForums URL resolves to a complete canonical thread with apparent samples, and exact VECERT/CiscoCANFT statuses both render. Personal values were not reproduced; every substantive media reference was inspected.
+- `docs/incident-audit-staging/row-314-Z0HiCp8XQUAwE2ppKVhLQ.sql` passed final `ROLLBACK`; adds VECERT/CriptoNoticias plus publication chronology, bounds provenance/counts/impact and invalidates 29 translations. Database remains 360/1,330/662/6,849 with zero dangling references; no DML/deletion.
+- Resume row 315 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Prior deferred-production checkpoint: row 313
 
 - Accounting: **157 applied + 156 staged + 47 pending = 360**. Accepted exact Luna/xhigh/Fast owner `cli-313-r2`, session `01a0561b-7d71-71a3-8712-c912fd8486da`, one incident/three sources; Root reconciled exact Luna/xhigh/Fast helper `cli-313-source-r8`, session `01a05a13-b5c6-77d1-926a-7511e350e599`.
 - Root superseded both proposals' old access failures: the stored DarkForums URL resolves to a complete canonical thread whose text displays apparent personal-data samples, and the exact VECERT status renders through Twitter's official embed. Root did not reproduce personal values and inspected every substantive media reference.
