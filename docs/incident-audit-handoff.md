@@ -2186,6 +2186,18 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 - The 2026 SAREN/SAIME data claim is distinct. Conditional deletion candidate only under an incident-only policy; no deletion occurred. Database counts and dump hashes remain unchanged; all seven integrity checks are zero and the credential scan is clean.
 - Resume with row 228 using existing owner `cli-228-r2` (`01a055db-210e-7a23-9bf5-8faa1cc6da79`) and its proposal; do not duplicate it.
 
+Continue the economical one-owner/one-source-result workflow. Exact X still requires rendered browser inspection; use narrow Firecrawl/You.com calls and shared-source reuse.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 228
+
+- Accounting is **157 applied + 71 individually owner-reviewed/Root-reconciled staged + 132 pending = 360**. Accepted owner `cli-228-r2`, session `01a055db-210e-7a23-9bf5-8faa1cc6da79`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 228 and all three stored sources.
+- Root recovered and visibly rendered Telegram `AnonymousVzla/322`, which claims the PSUV site was downed on 10 August without technical proof. All three Gateway-linked exact X posts rendered and concern the Presidency or alleged DGCIM/personnel material, not PSUV defacement. Both article bodies, four substantive images, archives and the shared Check Point source were reconciled.
+- `docs/incident-audit-staging/row-228-IVfFcoFxxwxCkZ9zYcpSj.sql` passed final `ROLLBACK`; it adds the Telegram source, corrects the event to the 10-August unconfirmed claim and invalidates 30 translations. No DML or deletion occurred.
+- Strong merge/deletion candidate with `hAsK2KN8_jZWSVyXbT7bv`; preserve Telegram provenance before any user-approved consolidation. Database counts and dump hashes remain unchanged; all seven integrity checks are zero and the credential scan is clean.
+- Resume with row 229 using existing owner `cli-229-r2` (`01a055db-2168-7d32-a4fb-0ff57bafa678`) and its proposal; do not duplicate it.
+
 Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.

@@ -5393,3 +5393,25 @@ The guarded [row-227 transaction](incident-audit-staging/row-227-GnyVTR6fkOJCKE2
 
 - Applied state remains Batch 129: **157 applied + 70 individually owner-reviewed/Root-reconciled staged + 133 pending = 360**.
 - Resume with row 228 using existing owner `cli-228-r2` (`01a055db-210e-7a23-9bf5-8faa1cc6da79`); do not duplicate it.
+
+## Incident 228 — `IVfFcoFxxwxCkZ9zYcpSj` — PSUV
+
+Verdict: strong merge/deletion candidate with `hAsK2KN8_jZWSVyXbT7bv`. The stored sources do not support a distinct 20-August defacement, the named subdomains or `nel00d`. The only target-specific source recovered is an exact Anonymous Venezuela Telegram claim that `www.psuv.org.ve` was downed on 10 August—the same victim/date/campaign already represented by the consolidation target. No deletion is performed without explicit approval.
+
+The accepted owner was `cli-228-r2`, session `01a055db-210e-7a23-9bf5-8faa1cc6da79`, exact `gpt-5.6-luna`/xhigh/Fast. It reviewed only row 228, its graph, translations and all three stored sources. Root independently reloaded the graph, extracted both new article bodies with authenticated Firecrawl, inspected four substantive article images, visibly rendered the exact Telegram post and all three X posts linked by Gateway Pundit, checked exact archives and ran a narrow You.com search.
+
+Source-level results:
+
+1. Added `https://t.me/AnonymousVzla/322` — exact public Telegram post from ANONYMOUS VENEZUELA, timestamp `2024-08-10T23:30:50Z` / 19:30:50 VET. Root visibly rendered the full post. It claims `www.psuv.org.ve` was downed by `#CyberHuntersOp` and `#Anonymous`, but contains no screenshot, measurement, telemetry, duration or victim confirmation. Wayback has a 21-August capture. Retain as the primary low-confidence actor claim and as evidence that row 228 is misdated/duplicative.
+2. `_sDHVkKgiF-_ZsYVQKYpU` — Peoples Dispatch / Misión Verdad, 18 August 2024. The complete 16,319-character extraction contains no PSUV/domain match. Its three substantive images—event photo and two general MINCYT DDoS/CANTV charts—were individually opened; SHA-256 values `1655ee43f0c64f922c5ddaeeccafab12c3f79d05aadaef9ea3baff8b988f3e37`, `39fc1bee896df3449b094444c5655ce7f3ec9dbb3fcbb582c5c0ae23ecb324c0`, and `2ffd9f908f19045d406a45f992c54a7f94e3672ac2cad84df2af57aa02128ba2`. Same-day Wayback capture exists. Campaign context only.
+3. `owV-tv-Mqyg7vA_3b5gVT` — Gateway Hispanic / Gateway Pundit, 4 August 2024. The complete 28,759-character extraction narrates an alleged PSUV/party database extraction, not a defacement or 20-August event; the generic header image SHA-256 is `27c381ef4f3ff5dc6d717618879170c8e4eb7c2cebfb0ad97823576ec8721771`. Root visibly rendered its three exact linked X statuses: `1819167710867058980` concerns the Presidency; `1819572417980694637` alleges DGCIM personnel data; `1819683740391530839` discusses faces of officials. None supports PSUV-site defacement. Sensitive fields/media were not reproduced. Same-day archives exist. Low-quality claim-dependent context.
+4. `9P3SaArrQBp2Ai9qUug0q` — Check Point Research, 13 August 2024. The already reconciled complete article/archive and six figures document campaign context and a GlorySec party-account/data claim, but never name PSUV, its domain, subdomains, `nel00d` or this alleged event. Context only.
+
+Across the PSUV inventory, row 228 and `hAsK2KN8_jZWSVyXbT7bv` share the victim, corrected 10-August claim, campaign and both Peoples Dispatch and Gateway Pundit URLs. Other PSUV rows concern a distinct April 2024 GlorySec claim and a 2014 account takeover. Recommended disposition after approval: preserve the Telegram provenance in the canonical August row, then remove only row 228's incident-local graph.
+
+The guarded [row-228 transaction](incident-audit-staging/row-228-IVfFcoFxxwxCkZ9zYcpSj.sql) caught and corrected a display-order collision and one evidence-ID transposition during rollback validation. Its final form passed full execution with `ROLLBACK`; it adds the Telegram source, corrects the date/title/classification/vector/impact, removes unsupported aliases and invalidates 30 changed incident-local translations. No reviewed/production DML or deletion occurred.
+
+### Deferred-production checkpoint through row 228
+
+- Applied state remains Batch 129: **157 applied + 71 individually owner-reviewed/Root-reconciled staged + 132 pending = 360**.
+- Resume with row 229 using existing owner `cli-229-r2` (`01a055db-2168-7d32-a4fb-0ff57bafa678`); do not duplicate it.
