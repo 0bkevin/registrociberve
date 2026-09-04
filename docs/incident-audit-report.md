@@ -6606,3 +6606,17 @@ The guarded [row-296 transaction](incident-audit-staging/row-296-6OU7kNt2-w73Di7
 
 - Accounting: **157 applied + 139 staged + 64 pending = 360**.
 - Resume with row 297 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 297 — `Sn0Bjgf3qBb0yHMdJUQSi` — malconguerra2 claim concerning INTT
+
+Verdict: retain the recovered actor-forum claim and apparent sample images, while treating ownership, authenticity, 500 GB/546,743-file scale, access, exfiltration and impact as unverified. Owner `cli-297-r2`, session `01a0560e-3688-7dd1-88cb-7ea1ed115995`, exact Luna/xhigh/Fast, reviewed only this incident/two sources. Source helper `cli-297-source-r8`, Luna/xhigh/Fast, independently reviewed the same two sources. Root rebuilt the graph and superseded the earlier access failure with current direct/Firecrawl and image inspection.
+
+1. `Obxoxd0DqwSOieyPGMjU9`, [DarkForums canonical thread](https://darkforums.as/Thread-Document-VENEZUELA-INTT-500GB-National-Institute-of-Land-Transportation-16-01-2026): the stored `.ru` address redirects to `.as`; direct access stops at an interactive browser challenge, while authenticated Firecrawl recovered the exact thread. It visibly attributes the 17 January post to `malconguerra2`, labels the material 16 January, alleges 500 GB/546,743 PDFs plus identity/licence/emergency/medical fields, and hides the sample behind login. Its sole open 640×419 image is a generic public INTT licence explainer (`SHA-256 4426effa...`), not a sample. Direct-challenge/Firecrawl hashes are `d7b2d69d...` and `60d741c8...`. Verdict: primary/medium for the publication and its claims, not dataset proof.
+2. `xo0L-Q_tlr9yOCo_yeoo5`, [0.zone issue 828](https://0.zone/dailyDetails/3_Wk1ZsBp1ppm_bbMXKM): complete live HTML and authenticated Firecrawl checked. The 19 January monitoring report repeats 500 GB and alleged personal/medical fields and expressly says the platform does not judge or test authenticity. Root individually inspected its four apparent licence documents (668×520, 682×520, 662×520 and 675×520; SHA-256 `234ddcd5...`, `65a37f0c...`, `cc45a3c...`, `857cffa7...`) without reproducing visible personal data. They lack provenance, hashes or victim/forensic authentication. Verdict: corroborating/medium for circulation/apparent samples, not independent confirmation.
+
+The INTT official portal supplied organization context but no incident confirmation. Authenticated You.com was queried and returned no useful result for the target. No X/Twitter URL exists. The guarded [row-297 transaction](incident-audit-staging/row-297-Sn0Bjgf3qBb0yHMdJUQSi.sql) passed every update/insert and postcondition with final `ROLLBACK`; it canonicalizes the forum URL, adds the 0.zone disclosure event, clears asserted counts/data/impact, sets severity unknown and invalidates 28 changed incident-local translations. Two other INTT records concern distinct 2017 and June-2026 actors/events. No deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 297
+
+- Accounting: **157 applied + 140 staged + 63 pending = 360**.
+- Resume with row 298 using its existing exact owner/source proposals; do not duplicate its owner.

@@ -2882,3 +2882,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Cisneros/Nova/title/victim/domain/URLs are unique. Resume row 297 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 297
+
+- Accounting: **157 applied + 140 staged + 63 pending = 360**. Accepted owner `cli-297-r2`, session `01a0560e-3688-7dd1-88cb-7ea1ed115995`, exact Luna/xhigh/Fast, reviewed only row 297/two sources; Root reconciled separately assigned Luna/xhigh/Fast helper `cli-297-source-r8`.
+- Root superseded old access failure: `.ru` redirects to `.as`; authenticated Firecrawl recovered the exact forum claim. All five source images were individually inspected. Four appear to be licences, but no origin/authenticity/scale/access/exfiltration is validated; 0.zone expressly disclaims authenticity testing. No X source exists.
+- `docs/incident-audit-staging/row-297-Sn0Bjgf3qBb0yHMdJUQSi.sql` passed final `ROLLBACK`; canonicalizes the forum, adds the disclosure event, bounds data/impact and invalidates 28 translations. No DML/deletion.
+- Two other INTT incidents are distinct. Resume row 298 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
