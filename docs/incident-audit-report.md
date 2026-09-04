@@ -6859,3 +6859,21 @@ The guarded [row-310 transaction](incident-audit-staging/row-310-UacgPE1qSXFFVje
 
 - Accounting: **157 applied + 153 staged + 50 pending = 360**.
 - Resume with row 311 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 311 — `rZcWQDlO4Uw_m-0Lfb39-` — FreshTools/Portillo Seguros listing
+
+Verdict: retain only as an unverified public credential-listing claim. Owner `cli-311-r2`, session `01a0561b-7dd1-7c53-a3e7-35b36a8392ed`, exact Luna/xhigh/Fast, reviewed only this incident/one stored source; helper `cli-311-source-r8`, session `01a05a13-b7b4-7053-8390-b5bb1eec17ac`, exact Luna/xhigh/Fast, independently reviewed that source. Root reconciled both proposals and the complete graph.
+
+1. `_8uNb3mddiAKP-r76KfUk`, [exact Threads permalink](https://www.threads.com/@minargpu/post/DV_Zz6ODZrS): the post could not be inspected. T3 preview status/open explicitly reported no automation host; Firecrawl expressly rejects Threads; local real Chromium produced no DOM and the exact web/archive search found no usable copy. Consequently `@minargpu`, text, timestamp and media are unverified, and media presence is unknown rather than absent. Verdict: retain as a low-quality historical provenance pointer only; it proves no credentials, access, compromise, exfiltration or impact.
+2. `audit-src-portillo-vecert-20260904`, [VECERT FreshTools actor graph](https://analyzer.vecert.io/graph_actor?actor=freshtools), added: Root recovered the complete live page with authenticated Firecrawl (`01a06d2a-9b9c-73eb-874a-2faca31d69e2`). Among 58 tracked posts, node 13 is visibly titled “Portillo Seguros 07 Cpanel Accounts” and dated 13 March 2026. The page exposes no body, credentials, sample, source artifact or validation. Verdict: corroborating/low for listing metadata only.
+
+The current official-domain check returned a bare LiteSpeed directory index (`01a06d2a-02bb-756d-b17a-c47d61adcbe3`), so Root did not use it as incident or entity proof. No X/Twitter status exists in this graph. No official statement, authenticated credential, technical artifact, access evidence or independent forensic report was found.
+
+The guarded [row-311 transaction](incident-audit-staging/row-311-rZcWQDlO4Uw_m-0Lfb39-.sql) passed all graph/source changes and postconditions with final `ROLLBACK`; it adds VECERT as the strongest accessible listing source, clears the misleading record count and confirmed-impact implications, and invalidates 19 translations under the standard incident-local predicate. No reviewed or production DML occurred.
+
+No duplicate exists. Conditional deletion/archive candidacy is recorded only if project policy later requires independent victim-specific corroboration; no deletion is proposed or executed.
+
+### Deferred-production checkpoint through row 311
+
+- Accounting: **157 applied + 154 staged + 49 pending = 360**.
+- Resume with row 312 using its existing exact owner/source proposals; do not duplicate its owner.

@@ -2275,6 +2275,16 @@ Continue the economical one-owner/one-source-result workflow; exact X requires r
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
 
+### Latest deferred-production checkpoint: row 311
+
+- Accounting: **157 applied + 154 staged + 49 pending = 360**. Accepted exact Luna/xhigh/Fast owner `cli-311-r2`, session `01a0561b-7dd1-7c53-a3e7-35b36a8392ed`, one incident/one stored source; Root reconciled exact Luna/xhigh/Fast helper `cli-311-source-r8`, session `01a05a13-b7b4-7053-8390-b5bb1eec17ac`.
+- Threads did not render through T3/Firecrawl/real Chromium, so its account/text/time/media remain unverified. Root recovered VECERT's full actor graph (`01a06d2a-9b9c-73eb-874a-2faca31d69e2`), which visibly preserves the target/date/seven-account listing metadata but no credentials or technical proof.
+- No X source, official statement, authenticated credentials, access/exfiltration evidence or duplicate. Conditional archive/deletion candidacy is documented without action.
+- `docs/incident-audit-staging/row-311-rZcWQDlO4Uw_m-0Lfb39-.sql` passed final `ROLLBACK`; adds VECERT, bounds impact and invalidates 19 translations. No DML/deletion.
+- Resume row 312 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
 ### Latest deferred-production checkpoint: row 310
 
 - Accounting: **157 applied + 153 staged + 50 pending = 360**. Accepted exact Luna/xhigh/Fast owner `cli-310-r2`, session `01a05615-de45-7a32-a137-37ae3bbb6d43`, one incident/eight sources; Root reconciled its separate Luna/xhigh/Fast source proposal.
