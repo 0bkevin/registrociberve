@@ -5446,3 +5446,21 @@ The embassy victim, domain and exact URL occur only in this row. No duplicate wa
 - Applied state remains Batch 129: **157 applied + 73 individually owner-reviewed/Root-reconciled staged + 130 pending = 360**.
 - The sole evidence record received its own owner review plus Root's exact browser, archive and narrow-search reconciliation.
 - Resume with row 231 using existing owner `cli-231-r2` (`01a055db-2198-7840-984a-4255a319f04c`); do not duplicate it.
+
+## Incident 231 — `559BhbLZt_nMSVYGLDlMs` — Miraflores TV
+
+Verdict: retain with corrections as a low-confidence Cyber Hunters availability claim. The exact post and image are recoverable and target-specific, but they do not prove DDoS, malicious cause, duration or independently confirmed operational impact.
+
+The accepted owner was `cli-231-r2`, session `01a055db-2198-7840-984a-4255a319f04c`, exact `gpt-5.6-luna`/xhigh/Fast. It reviewed only row 231, its complete graph, translations and sole attached evidence record. Root independently reloaded the graph, visibly rendered the attached X status and a related @White_Hunters status, inspected the original image, checked Wayback, used narrow authenticated Firecrawl and You.com searches, and checked duplicates.
+
+Source `htcwUjYVUilD72lTQTRpw`, `https://x.com/AnonymousVene10/status/1826655569538900254`: the exact page visibly identifies ANONYMOUS VENEZUELA / `@AnonymousVene10`, names the Miraflores TV radio path, attributes the claim to `@CyberHuntersOp`, and is dated `2024-08-22T16:20:00.054Z` / 12:20 VET. Its 1115×768 original image visibly shows connection resets/timeouts from multiple checking locations against `miraflorestv.com.ve/radio-en-vivo/`; SHA-256 `4455cc8e46a6e6d516941f3196c3db60b1dcfd942681197c00642a0c0ceaf670`. The screenshot is undated and actor-controlled. It supports publication and an apparent external availability observation, not DDoS, cause, duration, victim confirmation, access or data impact. No exact Wayback capture exists.
+
+Authenticated Firecrawl exact-ID/path searching recovered the attached post and a same-claim @White_Hunters status. Root visibly rendered that related status (`1826652986933678580`), which predates the attached repost by minutes and identifies Cyber Hunters; this is same-campaign provenance, not independent confirmation. You.com's current documented POST endpoint returned the live Miraflores TV path plus unrelated Radio Miraflores pages and no incident corroboration. Root therefore relinks the incident-local claim from generic Anonymous to the canonical Cyber Hunters entity.
+
+Miraflores TV, its victim ID/domain and attached URL occur only here. The 11-August Radio Miraflores row uses another entity and domain and is not a duplicate. The guarded [row-231 transaction](incident-audit-staging/row-231-559BhbLZt_nMSVYGLDlMs.sql) passed full execution with final `ROLLBACK`; it removes DDoS and confirmed-impact certainty, makes the vector unknown, relinks Cyber Hunters and invalidates 21 changed incident-local translations. The owner estimated 20; Root's explicit preconditioned graph scope found 21, including the changed attacker relation. No reviewed/production DML or dump export occurred.
+
+### Deferred-production checkpoint through row 231
+
+- Applied state remains Batch 129: **157 applied + 74 individually owner-reviewed/Root-reconciled staged + 129 pending = 360**.
+- The sole attached source received its own owner review plus Root's browser/image/archive/search reconciliation. No deletion or merge is proposed.
+- Resume with row 232 using its existing individual Luna owner; do not duplicate the assignment.

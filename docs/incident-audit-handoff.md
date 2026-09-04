@@ -2223,3 +2223,14 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 231
+
+- Accounting is **157 applied + 74 individually owner-reviewed/Root-reconciled staged + 129 pending = 360**. Accepted owner `cli-231-r2`, session `01a055db-2198-7840-984a-4255a319f04c`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 231 and its sole attached source.
+- Root visibly rendered the exact @AnonymousVene10 post, the same-claim @White_Hunters post and the 1115×768 original image. The image shows multi-location resets/timeouts without date or sufficient methodology; neither post says or proves DDoS. Narrow authenticated Firecrawl/You searches found no independent corroboration.
+- `docs/incident-audit-staging/row-231-559BhbLZt_nMSVYGLDlMs.sql` passed complete `ROLLBACK`; it relinks the claim to Cyber Hunters, removes DDoS/confirmed-impact certainty and invalidates 21 translations. No DML occurred.
+- Miraflores TV/domain/URL are unique; Radio Miraflores is distinct. No deletion candidate. Database counts and dump hashes remain unchanged; all seven integrity checks are zero and the credential scan is clean. Resume with row 232 using its existing individual Luna owner.
+
+Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
