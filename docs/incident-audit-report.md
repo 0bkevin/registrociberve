@@ -6815,3 +6815,23 @@ The guarded [row-308 transaction](incident-audit-staging/row-308-DOJMpHJAaWTYPLr
 
 - Accounting: **157 applied + 151 staged + 52 pending = 360**.
 - Resume with row 309 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 309 — `Dj2983SV_VggJW0pMwmnR` — RAPIKOM 5,000-record claim
+
+Verdict: retain the detailed public GordonFreeman/RAPIKOM claim, but do not confirm the dataset, fields, count, access, exfiltration, actor or impact. Owner `cli-309-r2`, session `01a05615-de51-7562-9862-f5b4d768b4d2`, exact Luna/xhigh/Fast, reviewed only this incident/five sources; Root reconciled the separate Luna/xhigh/Fast source proposal and independently inspected the complete graph.
+
+1. `audit-src-rapikom-vecert-x-20260831`, [exact VECERT X post](https://x.com/VECERTRadar/status/2030748991953232378), added as strongest provenance: Root rendered `@VECERTRadar`, `8:54 PM · Mar 8, 2026`, RAPIKOM, GordonFreeman and 5,000 company records. The sole 1702×712 image (`a1f0fa3d…`) shows VECERT report 3847 with a locked report and small apparent forum capture; browser capture `ab6a60cf…`. Verdict: primary/medium for publication of the claim, not its truth.
+2. `1Amnbz8lbQ6O8g3rKwDKN`, [2001Online](https://2001online.com/nacionales/hackeo-a-apps-de-delivery-en-venezuela-que-hacer-si-usas-yummy-o-rapikom-20263914370): full Firecrawl (`01a06d16-1a9f-77e7-80d6-a5b174051fee`), Jessica Molero, 9 March. It repeats the fields via CriptoNoticias. Its 1200×675 composite (`6a3ebdd5…`) contains a small apparent forum excerpt but no verifiable sample. Verdict: derivative corroborating/low.
+3. `yBgCiA6ZOq0HUEqX1p2cI`, [DiarioBitcoin](https://diariobitcoin.com/venezuela/venezuela-enfrenta-ola-de-hackeos-yummy-rides-rapikom-se-suman-con-miles-de-datos-robados): full Firecrawl (`01a06d16-1abb-735a-8e95-81c5eefd06cf`), Hannah Pérez, 10 March, explicitly AI-written. Its exact publisher post `2031467158660694072` and sole 1080×1080 title card (`79308874…`) were rendered/opened. Verdict: derivative context/low.
+4. `XT326HtOLc0oKqp1qRZbb`, [La Red](https://lared.com.ve/venezuela-bajo-ciberataques-ola-de-hackeos-contra-yummy-rapikom-cashea-y-krece): full Firecrawl (`01a06d16-7d26-746a-bb69-41161c6279e8`), Verónica Díaz, 19 March. It repeats the claim and admits penetration details are unknown; image `b4f02e1c…` is generic. Verdict: later context/low.
+5. `J5MoqbwaXxwN0bDZHOwC6`, [Telecomunicaciones360](https://telecomunicaciones360.com/2026/03/09/2-mas-hackeadas-rapikom-y-yummy-rides-se-unen-a-cashea-metro-de-caracas-y-krece-en-ultimas-semanas): full Firecrawl (`01a06d16-1afb-708e-9527-9502a981d5d8`), William Peña, 9 March. VECERT-derived; generic image `ba5503c…`. Verdict: contemporaneous corroborating/low.
+6. `bNGjMdINdbYsWYwH9VzIo`, [La Patilla/CriptoNoticias](https://lapatilla.com/2026/03/09/yummy-rides-y-rapikom-se-suman-a-la-lista-de-startups-hackeadas-en-venezuela): full Firecrawl (`01a06d16-1b32-7051-8699-301a9fe4ce6b`) explicitly republishes CriptoNoticias; its 1200×800 image (`2d814d4d…`) is AI-generated. Verdict: derivative context/low.
+
+Root also rendered the separate Yummy VECERT status `2030973668877119867` and sole image (`dae66967…`) only to separate campaign context. The five stored reports share VECERT/CriptoNoticias lineage and are not five independent confirmations. No RAPIKOM duplicate or deletion candidate exists; the shared La Patilla/DiarioBitcoin coverage legitimately supports two distinct victim records.
+
+The guarded [row-309 transaction](incident-audit-staging/row-309-Dj2983SV_VggJW0pMwmnR.sql) passed all changes/postconditions with final `ROLLBACK`; it adds the exact VECERT source and publication event, corrects all stored source metadata/provenance, clears unsupported impact certainty and invalidates 36 translations. No reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 309
+
+- Accounting: **157 applied + 152 staged + 51 pending = 360**.
+- Resume with row 310 using its existing exact owner/source proposals; do not duplicate its owner.

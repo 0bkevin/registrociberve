@@ -3000,3 +3000,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Resume row 309 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 309
+
+- Accounting: **157 applied + 152 staged + 51 pending = 360**. Accepted exact Luna/xhigh/Fast owner `cli-309-r2`, session `01a05615-de51-7562-9862-f5b4d768b4d2`, one incident/five sources; Root reconciled its separate Luna/xhigh/Fast source proposal.
+- Root recovered all five stored pages with authenticated Firecrawl and inspected their substantive images. All share the same VECERT/CriptoNoticias claim lineage; none independently authenticates data.
+- Exact VECERT RAPIKOM X plus its sole media were added as strongest claim provenance. Root also rendered the separate Yummy VECERT and derivative DiarioBitcoin posts and their sole images to separate the two victim events.
+- `docs/incident-audit-staging/row-309-Dj2983SV_VggJW0pMwmnR.sql` passed final `ROLLBACK`, adds one evidence source and one chronology event, bounds claim/impact and invalidates 36 translations. No DML/deletion.
+- Resume row 310 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
