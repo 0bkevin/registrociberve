@@ -2416,3 +2416,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Hackmanac is shared with distinct BranchCore; EPK and the target URL are unique. Resume row 251 with `cli-251-r2` (`01a055e8-4eb4-7bd2-a598-4784e2b34e24`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 251
+
+- Accounting: **157 applied + 94 staged + 109 pending = 360**. Accepted owner `cli-251-r2`, session `01a055e8-4eb4-7bd2-a598-4784e2b34e24`, exact Luna/xhigh/Fast, reviewed only row 251 and all six sources.
+- Root rendered every source, including the exact FalconFeeds.io X and sole 1051×276 original. It separates BranchCore/50GB from EPK/27GB; the earlier size “conflict” was a reading error. X access was variable for the owner, but Root's complete browser render—not HTTP—supports current availability.
+- Two BreachSense views are one dataset; HookPhish is feed-derived and contradicts itself geographically. Ransomware.live and Hackmanac remain claim trackers, not technical confirmation. Narrow authenticated You search and the official BranchCore site added no incident proof.
+- `docs/incident-audit-staging/row-251-jAN7GShavOfRnOERLhoe4.sql` passed `ROLLBACK`; it preserves the 50GB/claimed dates as allegations, removes technical and impact certainty, invalidates 38 translations and performs no DML.
+- Shared Hackmanac/X evidence visually contains distinct EPK and BranchCore entries; no duplicate. Resume row 252 with `cli-252-r2` (`01a055e8-4f2b-7dd2-876f-704bd6673a32`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

@@ -5796,3 +5796,23 @@ EPK, its domain and the Ransomware.live URL are unique. The Hackmanac URL is sha
 
 - Accounting: **157 applied + 93 staged + 110 pending = 360**.
 - Resume with row 251 using existing owner `cli-251-r2` (`01a055e8-4eb4-7bd2-a598-4784e2b34e24`); do not duplicate it.
+
+## Incident 251 — `jAN7GShavOfRnOERLhoe4` — NightSpire / BranchCore claim
+
+Verdict: retain the target-specific claim and 50 GB artifact, but do not confirm compromise, ransomware execution, exfiltration, publication or impact. Owner `cli-251-r2`, session `01a055e8-4eb4-7bd2-a598-4784e2b34e24`, exact Luna/xhigh/Fast, reviewed only this incident and its six sources. Root independently reconciled the graph, every complete source, exact X/original, dependencies, JSON-LD, search, official site and duplicates.
+
+1. `Hb3Gbm-TRnHLSxMrhv6NE`, Ransomware.live: complete target page and Article JSON-LD identify `branchcore.com`, Nightspire, discovery 19 May at 18:15 UTC and estimated attack 18 May. It provides no actor post, file, sample, volume or validation and states that it only indexes public operator/open-web information.
+2. `n0lEbUdTtorhWiCIDZHoC`, BreachSense detail: complete canonical page and Dataset JSON-LD list BranchCore, NightSpire, 20 May and 50 GB. It has no actor artifact, sample or method. Generic current credential marketing is not event evidence.
+3. `o0dLjFyTRRcLCJK0mho7R`, Hackmanac: complete weekly table is explicitly “CLAIMED OR DISCLOSED” and has a distinct `NightSpire | Branchcore Technology | 4.11` row. It supplies no domain, incident date, volume or proof; EPK appears separately.
+4. `r7EWtm9NiNVYe0W8faoFc`, HookPhish: complete feed-derived page is dated 19 May and exactly reuses the 18:15:05.119155 discovery time, while simultaneously calling BranchCore US-based and showing `branchcore (Venezuela)`. Its disclaimer says the data comes from public threat-intelligence feeds. It is internally inconsistent and not independent confirmation.
+5. `avB-I5XGTOUavLwRSRymv`, BreachSense May index: complete page repeats the same target/group/20 May record and links to source 2. It is the same publisher/database and adds no independent support; EPK again appears separately.
+6. `W4tp33xfkgKzV69tsFYjM`, exact FalconFeeds.io X: Root visibly rendered the full post, account and `2025-05-19T18:29:10.770Z`. Its sole 1051×276 original separately shows BranchCore with claimed hack 18 May, leak 22 May and 50 GB, and EPK with 27 GB; SHA-256 `b098bb8b87a89856e99b5980d022d92372b7b1a052a8cf0d1fa3026a7fb710a0`. The owner encountered an authorization denial and recovered oEmbed/media; Root's later complete render establishes variable access. Neither route authenticates the underlying actor portal or data.
+
+Thus 27 GB was never a competing BranchCore metric—it belongs to EPK's adjacent card. The remaining 50 GB and 22 May “LEAK AT” date are explicit claims only. No file or sample was found to establish publication. A narrow authenticated You.com search returned only HookPhish and BreachSense. BranchCore's live official site verifies the Venezuelan organization/domain and contains no current visible incident notice; that absence is not treated as proof that none existed.
+
+BranchCore is unique in the inventory. Hackmanac and FalconFeeds.io are legitimately shared with the separate EPK row, whose entries are visually distinct. The guarded [row-251 transaction](incident-audit-staging/row-251-jAN7GShavOfRnOERLhoe4.sql) passed full execution with final `ROLLBACK`; it records all six source results, adds the claimed leak-date chronology, removes ransomware/data/impact certainty, corrects the false 27 GB conflict and invalidates 38 changed incident-local translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 251
+
+- Accounting: **157 applied + 94 staged + 109 pending = 360**.
+- Resume with row 252 using existing owner `cli-252-r2` (`01a055e8-4f2b-7dd2-876f-704bd6673a32`); do not duplicate it.
