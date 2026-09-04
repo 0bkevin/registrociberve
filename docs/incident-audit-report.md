@@ -6494,3 +6494,17 @@ Authenticated You.com and open search found Ransomfeed, RansomLook, SOCRadar and
 
 - Accounting: **157 applied + 132 staged + 71 pending = 360**.
 - Resume with row 290 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 290 — `Tuq7B_DKqCAhKiVneMBFd` — LockBit 5.0 / TEALCA target card
+
+Verdict: retain the visible actor-branded target card at low incident confidence; intrusion, ransomware execution, encryption, files, exfiltration and impact remain unverified. Owner `cli-290-r2`, session `01a05608-6f72-7d41-8f6f-eddc40d882a9`, exact Luna/xhigh/Fast, reviewed only this incident/two sources; helper `cli-290-source-r8`, session `01a059fc-626c-75d0-ad0d-6d760026d476`, reviewed only those sources. Root independently reconciled both pages, their media, dates, identity, graph, translations and duplicates.
+
+1. `N3Lcti56Jfly8Je7OdDsa`, Ransomware.live: the complete live tracker and authenticated Firecrawl copy list `tealca.com` under Lockbit5 and Venezuela, discovered 26 December at 15:44 UTC. Root separately inspected its sole 2611×1000 preserved leak-site screenshot (`SHA-256 80e46c0ac246a08d113946ebbdfbc0c0368713ad65b9353db665b9628267dca3`): it visibly shows LockBit 5.0 branding, the domain/public company description, upload/update time 24 December at 17:17:51 UTC and deadline 14 January 2026. It shows no files, sample, volume, demand or technical detail. The tracker disclaims acquiring stolen content; its current dynamic 8 May estimated-date enrichment conflicts with the preserved December card and is not used as an attack date. Its infostealer counters are unrelated enrichment, not evidence for this event.
+2. `IGHGVKTiPldDu5aUl1aHF`, DeXpose: the full 27 December article repeats actor, target and Venezuela and quotes a future-publication/contact statement. It calls the claim a cyberattack without an original URL, files, demand or technical validation. Its sole 800×600 media item is a DeXpose-branded alert card rather than actor evidence (`SHA-256 8e6ebc02769b3d114e6ae1571bed136bf2eaf8324f3ac378d449be7dec9995b3`).
+
+Authenticated You.com returned RedPacket and HookPhish entries preserving/repeating the same listing and 24/26 December timing, not independent validation. The official victim site establishes the Venezuelan company identity, not an incident. No X/Twitter source exists. The guarded [row-290 transaction](incident-audit-staging/row-290-Tuq7B_DKqCAhKiVneMBFd.sql) passed full execution with final `ROLLBACK`; it uses the visible 24 December actor-card date and 14 January deadline, changes classification to `undetermined/unconfirmed_target_list_claim`, clears unsupported impact certainty and invalidates 17 graph-confirmed changed translations while preserving canonical profiles/industry. Construtodo is another victim in the same posting batch; the May 2026 FamilyBox.Store/Grupo TEALCA record is a distinct claim. No deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 290
+
+- Accounting: **157 applied + 133 staged + 70 pending = 360**.
+- Resume with row 291 using its existing exact owner/source proposals; do not duplicate its owner.

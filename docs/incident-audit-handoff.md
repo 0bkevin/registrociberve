@@ -2813,3 +2813,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - TEALCA is a distinct same-batch victim. Resume row 290 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 290
+
+- Accounting: **157 applied + 133 staged + 70 pending = 360**. Accepted owner `cli-290-r2`, session `01a05608-6f72-7d41-8f6f-eddc40d882a9`, exact Luna/xhigh/Fast; Root reconciled helper `cli-290-source-r8`.
+- Both complete live pages and authenticated Firecrawl versions were checked. Root separately inspected Ransomware.live's preserved actor card and DeXpose's promotional card.
+- Actor card visibly has upload 24 December and deadline 14 January, but no files/sample/volume/technical proof. The tracker's current May estimate conflicts with its preserved card; DeXpose is derivative. Authenticated You found only more aggregators. No X source.
+- `docs/incident-audit-staging/row-290-Tuq7B_DKqCAhKiVneMBFd.sql` passed final `ROLLBACK`; it bounds the record to an unconfirmed target-list claim and invalidates 17 translations. No DML/deletion.
+- Construtodo and later FamilyBox/Grupo TEALCA records are distinct. Resume row 291 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
