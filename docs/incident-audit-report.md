@@ -7402,3 +7402,21 @@ The guarded [row-339 transaction](incident-audit-staging/row-339-xI-WLDZtAkOK6Ka
 - Accounting: **157 applied + 182 staged + 21 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 340 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 340 — `p5tNkLSwcRYS-w5hhzwqy` — recoverable CANTV ABA Ultra publication
+
+Verdict: retain GordonFreeman's recoverable claim and extensive apparent inline subscriber/network records, while rejecting confirmed provenance, 7,500-user/4,000-device scale, access, exfiltration, sabotage or operational impact. Owner `cli-340-r3`, session `01a0562e-6f65-79e2-96cc-0383d280c349`, and source helper `cli-340-source-r8`, session `01a05a2d-8417-7840-b3d5-24a24bd5d616`, each reviewed only this incident under Luna/xhigh; Fast was requested but persisted `service_tier` is null. Root independently recovered every page and artifact currently available.
+
+1. `bGTN3tcj8rK4Rj3RH49u6`, [canonical DarkForums](https://darkforums.as/Thread-DATABASE-CANTV-ABA-ULTRA-Venezuela-2026-7-5K-Personal-Data-4K-Data-OLT-GPON-Fiber-Optic): the stored `.ru` URL redirects to the complete `.as` thread (`01a06e08-5d89-766c-9de9-c49ab5d47e7a`). The visible author/time is GordonFreeman at 02:03 on 15 May, correcting the inherited 14-May date. The body claims a UISP/Ubiquiti panel attributed to CANTV ABA Ultra, alleges 7,500 users and 4,000 OLT/GPON devices, and publishes extensive apparent personal, service, network-device and location records. No values are reproduced here. It threatens possible physical sabotage but does not show that sabotage occurred. The signature separately names GordonFreeman, Izanagi, cantpwn, YoSoyGroot and L4TAMFUCK3RS. Its only substantive image is ABA Ultra promotional art (`063c8d0c…`). Verdict: strongest claim/apparent-record provenance/medium, not authentication or full-corpus proof.
+2. `9qvIvTu-i35LL4jXyBZCz`, [00SEC](https://00sec.com/daily/Xw5-Op4Bp1ppm_bb6DkE): complete 15-May Chinese brief recovered (`01a06e08-601d-7149-b717-c976083594e8`). It repeats the actor's counts/categories and frames sabotage as a risk. Its only substantive illustration is generic dark-web artwork (`bff8081c…`); remaining media is branding/QR material. Verdict: derivative monitoring context/medium, not independent validation.
+3. `emIywg36pRanPEZyFfwNh`, [HackNotice](https://hacknotice.com/2026/05/15/database-cantv-aba-ultra-venezuela-2026-7-5k-personal-data-4k-data-olt-gpon-fiber-optic/): exact page and metadata recovered (`01a06e08-6330-70af-be96-84f5b49fb5a6`). It records only that a monitored stream reported the exact listing title on 15 May; all nine assets are generic branding/backgrounds. Verdict: automated circulation context/low.
+
+The recovered forum justifies `contains_personal_data=true` and carefully qualified apparent data/system categories, but not structured counts or actual-impact flags. The sabotage statement remains a prospective threat. The five named handles/team are represented as separate low-confidence claimed participants rather than aliases. Root's standard predicate invalidates 28 changed translations; the guarded transaction transiently adds two attacker entities and four relations before rollback.
+
+The guarded [row-340 transaction](incident-audit-staging/row-340-p5tNkLSwcRYS-w5hhzwqy.sql) passed all source, actor and postcondition checks with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge or incident deletion candidate exists.
+
+### Deferred-production checkpoint through row 340
+
+- Accounting: **157 applied + 183 staged + 20 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 341 from its recovered one-incident owner/source packets; do not duplicate its owner.

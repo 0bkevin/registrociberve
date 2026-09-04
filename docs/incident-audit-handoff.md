@@ -3286,3 +3286,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 340 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 340
+
+- Accounting: **157 applied + 183 staged + 20 pending = 360**. Accepted owner `cli-340-r3`, session `01a0562e-6f65-79e2-96cc-0383d280c349`, and helper `cli-340-source-r8`, session `01a05a2d-8417-7840-b3d5-24a24bd5d616`, Luna/xhigh for exactly one incident; Fast was requested but persisted tier is null.
+- Root recovered the canonical forum thread, complete 00SEC brief and exact HackNotice page. The forum contains extensive apparent personal/network records, not reproduced here, and names five separate claimed participants. All substantive media were inspected.
+- `docs/incident-audit-staging/row-340-p5tNkLSwcRYS-w5hhzwqy.sql` passed final `ROLLBACK`; fixes the date to 15 May, canonicalizes sources, separates the five named actors, clears structured counts/actual impact and invalidates 28 translations. No reviewed/production DML.
+- No duplicate/deletion. Resume row 341 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
