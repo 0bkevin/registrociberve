@@ -2280,7 +2280,17 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Accounting: **157 applied + 79 staged + 124 pending = 360**. Accepted owner `cli-236-r2`, session `01a055db-213e-7e80-afe1-dbfbcbf5b5c8`, exact Luna/xhigh/Fast; it reviewed only row 236 and its four sources.
 - Root separately inspected all four complete tracker pages, source identities/dates, the Ransomware.live linked 1280×720 image and three useful archives. The linked image is only a Ransomware.live CAPTCHA, not LockBit content or leaked data.
 - `docs/incident-audit-staging/row-236-8rjZaXN-JdXtSEG_Kd5jp.sql` passed `ROLLBACK`; it removes unsupported deadline/outage/ransomware/data/impact certainty, normalizes four source orders and invalidates 29 translations. No DML occurred.
-- Victim/domain/URLs are unique; no deletion candidate. The narrow You.com API request returned `payment_required` because prepaid credit is depleted; continue economical Firecrawl use and record You as unavailable until replenished.
+- Victim/domain/URLs are unique; no deletion candidate. Correction: the first You request used an empty, incorrectly named variable; the request repeated with `YDC_API_KEY` succeeded and returned only derivative listings/context, not independent validation.
 - Counts/hashes remain unchanged and integrity/credential checks are clean. Resume row 237 with its existing exact Luna/xhigh/Fast one-incident owner; do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 237
+
+- Accounting: **157 applied + 80 staged + 123 pending = 360**. Accepted owner `inc_237_row_2024`, session `01a05687-4df8-7801-bda2-064c8e332d5d`, exact Luna/xhigh/Fast; it reviewed only row 237 and both attached sources.
+- Root visibly rendered the exact X status and Telegram message, inspected all four original images without reproducing personal values in the audit documents, and opened the historical WeTransfer destination, which exposes no recoverable package.
+- `docs/incident-audit-staging/row-237-0tlBPLgtSrY4b5oMNZAqK.sql` passed `ROLLBACK`; it preserves the unverified claim/apparent artifacts, lowers breach/attribution/severity certainty and invalidates 24 translations. No DML occurred.
+- Three AMB incidents are distinct by date/publication/modality; both source URLs are unique; no deletion candidate. Narrow authenticated Firecrawl and You searches found only same-actor material.
+- Counts/hashes remain unchanged and integrity/credential checks are clean. Resume row 238 with its existing exact Luna/xhigh/Fast one-incident owner; do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
