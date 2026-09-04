@@ -3313,3 +3313,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 343 from its durable owner/source packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 343
+
+- Accounting: **157 applied + 186 staged + 17 pending = 360**. Accepted owner `cli-343-r2`, session `01a0563d-4812-7730-9c13-594b05e7dc26`, Luna/xhigh/Fast for exactly one incident; helper `cli-343-source-r8`, session `01a05a38-55d6-7643-8e3a-a323d0bce550`, was Luna/xhigh without Fast attestation.
+- Root rendered the sole exact X post: complete qualified report, exact account/time and no incident attachment. It explicitly says the allegation has no official confirmation or independent technical validation and does not specifically establish the inherited Army mapping.
+- `docs/incident-audit-staging/row-343-8_1kCyIXV34fmssOe8chK.sql` passed final `ROLLBACK`; bounds every claim and invalidates 20 translations.
+- No duplicate/deletion. Resume row 344 from its durable owner/source packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

@@ -7457,3 +7457,19 @@ The guarded [row-342 transaction](incident-audit-staging/row-342-l4lRNuFi3Yqdq3F
 - Accounting: **157 applied + 185 staged + 18 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 343 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 343 — `8_1kCyIXV34fmssOe8chK` — qualified MDGhost report
+
+Verdict: retain the recoverable @BancaVzla report of an alleged MDGhost claim; reject confirmed actor activity, specific Ejército Bolivariano compromise, corpus, access, exfiltration, 670-GB volume or impact. Owner `cli-343-r2`, session `01a0563d-4812-7730-9c13-594b05e7dc26`, was Luna/xhigh/Fast for exactly this incident. Helper `cli-343-source-r8`, session `01a05a38-55d6-7643-8e3a-a323d0bce550`, was Luna/xhigh and does not attest Fast.
+
+The sole evidence, `amWb5CCt_F8gGTn0J9Vkm`, [exact @BancaVzla X status](https://x.com/BancaVzla/status/2058180533436256439), rendered in Twitter's official embed as Alan Inc / @BancaVzla at 13:37 on 23 May 2026. Its complete visible text reports a *presunto* 670-GB hack of Venezuelan military infrastructure for 2021–2026, attributed to MDGhost, and expressly says that it has no official confirmation or independent technical validation. It contains no incident-specific attachment; the only image is the account avatar. It does not link the actor claim, name a particular system/corpus, or specifically establish the Ejército Bolivariano mapping. Verdict: primary for the qualified public report/medium, not for the alleged event.
+
+Attacker date is cleared because no actor-original claim was recovered; classification becomes `undetermined / unconfirmed_actor_claim`; actor attribution basis becomes media report/low. Data/system arrays, actual-impact flags and severity are cleared or made unknown. Root's standard predicate matches and invalidates 20 translations.
+
+The guarded [row-343 transaction](incident-audit-staging/row-343-8_1kCyIXV34fmssOe8chK.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge, source-retirement or deletion candidate exists.
+
+### Deferred-production checkpoint through row 343
+
+- Accounting: **157 applied + 186 staged + 17 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 344 from its recovered one-incident owner/source packets; do not duplicate its owner.
