@@ -6764,3 +6764,22 @@ The guarded [row-305 transaction](incident-audit-staging/row-305-91NlaY9zG5I1e1H
 
 - Accounting: **157 applied + 148 staged + 55 pending = 360**.
 - Resume with row 306 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 306 — `Gl-XwlbP22xVEbQyv4m8i` — conflicting FEVP data-sale/leak claims
+
+Verdict: retain the malconguerra2/315,000-record publication as an unauthenticated claim and preserve the earlier GordonFreeman/320,000-record post as conflicting evidence. Owner `inc_306_row_2026`, exact Luna/xhigh/Fast, reviewed only this incident/four sources. Helper `cli-306-source-r8`, session `01a05a0b-3b31-7522-b73f-0ee2d2f05b6f`, exact Luna/xhigh/Fast, independently reviewed the sources. Root reconstructed the graph and independently inspected every source and its substantive media.
+
+1. `dpQfw9tH3-DEwPiA5G47l`, [Dark Web Informer](https://darkwebinformer.com/315-000-records-from-venezuelas-school-of-planning-foundation-leaked-with-sensitive-personal-data/): complete authenticated Firecrawl extraction (`ed98371…`) has a visible 25-February page date and reproduces an actor-controlled image labelled 24 February 20:42, `malconguerra2`, 217 MB, about 315,000 records and a 6,500-record sample. Root inspected the 2278×1079 image (`c09687f4…`). Verdict: primary/medium for publication of the claim, not authentication of the data.
+2. `3ksWMVOIuQa4WJbOam3CA`, [exact Dark Web Informer X status](https://x.com/DarkWebInformer/status/2024992271490257035): Root rendered the specific post through Twitter's official embed. It visibly identifies `@DarkWebInformer`, `11:39 PM · Feb 20, 2026`, and alleges a different 320,000-record FEVP dataset attributed to GordonFreeman. The sole 2283×1011 original image (`e7acf4ac…`) was opened; the browser capture is `7c2a2d5…`. Verdict: contradiction/medium for publication, not independent confirmation of malconguerra2 or either dataset.
+3. `WoccProi4FTOGfPnZ-Bxp`, [Hendry Rahardja on LinkedIn](https://www.linkedin.com/posts/hendry-rahardja_cybersecurity-databreach-venezuela-activity-7432480560719085569-npPS): the full public account/post rendered in Chromium and repeats the 315,000/217 MB/malconguerra2 claim. Its sole 1200×630 image (`809e2fe0…`) is a generic breach banner. Verdict: tertiary context/low, not independent corroboration.
+4. `audit-src-fevp-cst-20260706`, [Cybersecurity Times](https://www.thecybersecuritytimes.com/threat-actors-claim-leak-of-315000-sensitive-records-from-venezuelas-school/): complete Firecrawl extraction (`9ce2ffe0…`), by Lucas Martin on 26 February, derives the claim from Dark Web Informer and adds unsupported speculation. Its 1304×618 image (`a9d7fbe…`) is a resized reproduction of the same forum image. Verdict: derivative context/low.
+
+No original forum thread, authenticated/redacted sample, hashes, chain of custody, FEVP statement or independent technical validation was found. The two claims differ in actor, date, count, fields and sample framing, so one cannot corroborate the other or safely be merged. There is no duplicate incident or deletion candidate.
+
+The guarded [row-306 transaction](incident-audit-staging/row-306-Gl-XwlbP22xVEbQyv4m8i.sql) passed all source/graph changes and postconditions with final `ROLLBACK`; it separates the conflicting publications, preserves claim-only classification/impact language and invalidates 41 incident-local translations. The reviewed and production databases remain unchanged.
+
+### Deferred-production checkpoint through row 306
+
+- Accounting: **157 applied + 149 staged + 54 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 307 using its existing exact owner/source proposals; do not duplicate its owner.

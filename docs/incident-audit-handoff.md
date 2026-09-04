@@ -2275,6 +2275,16 @@ Continue the economical one-owner/one-source-result workflow; exact X requires r
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
 
+### Latest deferred-production checkpoint: row 306
+
+- Accounting: **157 applied + 149 staged + 54 pending = 360**. Accepted exact Luna/xhigh/Fast owner `inc_306_row_2026`, one incident/four sources; Root reconciled exact Luna/xhigh/Fast helper `cli-306-source-r8`, session `01a05a0b-3b31-7522-b73f-0ee2d2f05b6f`.
+- Root independently checked all four pages and every substantive image. The exact X status rendered in Chromium and proves a distinct GordonFreeman/320k publication, not confirmation of the later malconguerra2/315k claim.
+- Neither alleged FEVP dataset has an original forum record, authenticated sample, chain of custody, victim statement or technical validation. The actor/date/count/field conflicts are preserved explicitly.
+- `docs/incident-audit-staging/row-306-Gl-XwlbP22xVEbQyv4m8i.sql` passed final `ROLLBACK`, corrects all source provenance, bounds claim/impact and invalidates 41 translations. Database remains unchanged with zero dangling references.
+- Resume row 307 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
 ### Latest deferred-production checkpoint: row 240
 
 - Accounting: **157 applied + 83 staged + 120 pending = 360**. Accepted owner `inc_240_row_2024`, durable session `01a05687-4dee-7532-9aab-ed58efd13fc3`, exact Luna/xhigh/Fast, reviewed only row 240 and both sources.
