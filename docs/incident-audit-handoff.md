@@ -3394,3 +3394,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 352 from its durable packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 352
+
+- Accounting: **157 applied + 195 staged + 8 pending = 360**. Accepted owner `cli-352-r2`, session `01a0563d-48d9-7cd0-a033-66428f4d7f9b`, and helper `cli-352-source-r8`, session `01a05a38-5782-7301-aa91-308a2672461c`, Luna/xhigh for exactly one incident; owner recorded Fast and helper did not attest it.
+- Root recovered CriptoNoticias via its official API, opened the complete Crypto News copy and HackNotice gate, rendered the stored X and the nested exact VECERT alert, and inspected all three originals. The stored X is unrelated Bancrecer material.
+- `docs/incident-audit-staging/row-352-YG6r6aiURg85ffqxLrVbe.sql` passed final `ROLLBACK`; bounds the claim, corrects source dates/roles, separates L4 and invalidates 40 translations.
+- No incident duplicate/deletion. Unrelated X and inaccessible HackNotice are approval-only retirement candidates. Resume row 353 from its durable packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

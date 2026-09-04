@@ -7612,3 +7612,22 @@ The guarded [row-351 transaction](incident-audit-staging/row-351-8c78HnmxiRUBx5-
 - Accounting: **157 applied + 194 staged + 9 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 352 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 352 — `YG6r6aiURg85ffqxLrVbe` — qualified BCV Sovereign Gold claim
+
+Verdict: retain the recoverable VECERT/CriptoNoticias report of an unconfirmed BCV platform claim while rejecting a confirmed dataset, 186,500-record count, access, exfiltration or impact. Owner `cli-352-r2`, session `01a0563d-48d9-7cd0-a033-66428f4d7f9b`, and helper `cli-352-source-r8`, session `01a05a38-5782-7301-aa91-308a2672461c`, were Luna/xhigh for exactly this incident; the owner records Fast and the helper does not attest it. Root resolved every stored source plus the nested exact VECERT alert.
+
+1. `M-4atVesR3YWxBzeKxDIz`, [CriptoNoticias](https://www.criptonoticias.com/seguridad-bitcoin/hackers-banco-central-venezuela/): the page returns 403, but its complete official WordPress API record is accessible and dated 18 June at 07:01. It reports the actor claim, alleged count/categories, VECERT's analysis, explicit suspected-not-confirmed status and absence of a BCV statement. Its nested VECERT status `2067408471419486557` rendered at 00:46 on 18 June; both originals are a claim-monitoring screenshot (`5e3381cb…`) and graph (`c7021b01…`), not an authenticated sample. The two article image URLs returned 403. Verdict: strongest complete qualified report/medium, not independent confirmation.
+2. `YeGHB3fzWkjti-v4Ty_6i`, [Crypto News](https://cryptonews.net/es/news/security/33028737/): complete near-verbatim aggregation visibly dated 19 June at 09:37 UTC, not 18 June. Loaded images are advertisements. Verdict: dependent republication/low.
+3. `WeTmStWs0d7KwDApuJJE5`, [HackNotice](https://hacknotice.com/2026/06/18/l4tamfuck3r-sovereign-gold-platform-central-bank-of-venezuela-186-5k-records/): exact page renders only a Cloudflare verification gate. Verdict: inaccessible monitoring lead/low, supported claims empty.
+4. `WEA90m-auihF6JZ5mnuHx`, [stored VECERT X](https://x.com/VECERTRadar/status/2021794473026400522): exact official embed is a February Bancrecer/GordonFreeman alert, not this BCV event. Its sole Bancrecer card (`8fccd35d…`) was inspected. Verdict: unrelated context/low and approval-only retirement candidate.
+
+The 17-June actor date remains report-attributed because no actor-original post was recovered; the qualified VECERT/publication date is 18 June. Alleged counts and fields remain narrative only, while normalized arrays/counts and actual-impact flags are cleared. GordonFreeman and L4TAMFUCK3R$ are separate low-confidence report-attributed relations. Root's current standard predicate matches and invalidates 40 translations.
+
+The guarded [row-352 transaction](incident-audit-staging/row-352-YG6r6aiURg85ffqxLrVbe.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. No incident duplicate, merge or deletion candidate exists; the unrelated X and inaccessible HackNotice sources require approval before any retirement.
+
+### Deferred-production checkpoint through row 352
+
+- Accounting: **157 applied + 195 staged + 8 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 353 from its recovered one-incident owner/source packets; do not duplicate its owner.
