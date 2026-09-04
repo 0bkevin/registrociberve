@@ -7441,3 +7441,19 @@ The guarded [row-341 transaction](incident-audit-staging/row-341-W4lrlzhOG90zuhb
 - Accounting: **157 applied + 184 staged + 19 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 342 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 342 — `l4lRNuFi3Yqdq3Fpp9Gpb` — unavailable UBA claim
+
+Verdict: retain a provenance-only claim attributed by the inherited record to vansel; reject confirmed actor, date, 20,000-record scale, access, leak or impact. Owner `cli-342-r2`, session `01a0563d-4898-7be2-8e24-f41561636a98`, was Luna/xhigh/Fast for exactly this incident. Helper `inc_342_sources_r8`, session `01a05a36-4746-74e3-a4db-eb22585f3651`, supplied the source proposal; its historical runtime metadata was mixed and does not attest Fast.
+
+The sole evidence, `xlTe3QmVaoKcKpWhKYAs8`, [exact X status](https://x.com/0xlpl0it/status/2057322804341547210), was rendered by Root in Twitter's official embed. It visibly displayed `Not found`, with no text, timestamp, account state or media. The URL handle is @0xlpl0it, not the alleged actor vansel. No status/HTTP-only result was accepted and no independent source, archive, university statement, sample or technical validation was found. Verdict: preserve as the registry provenance pointer/low; supported claims empty.
+
+The 21-May date survives only as an inherited low-confidence publication date; attacker date is cleared. Classification becomes `undetermined / unconfirmed_actor_claim`; the actor relation remains low-confidence without a claim source; all normalized counts, data/system categories and actual-impact flags are cleared. Root's current standard predicate matches and invalidates 20 translations.
+
+The guarded [row-342 transaction](incident-audit-staging/row-342-l4lRNuFi3Yqdq3Fpp9Gpb.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. There is no duplicate, merge, deletion or source-retirement recommendation.
+
+### Deferred-production checkpoint through row 342
+
+- Accounting: **157 applied + 185 staged + 18 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 343 from its recovered one-incident owner/source packets; do not duplicate its owner.

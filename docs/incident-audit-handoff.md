@@ -3304,3 +3304,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No incident duplicate/deletion. Inaccessible HackNotice is an approval-only source-retirement candidate. Resume row 342 from its durable owner/source packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 342
+
+- Accounting: **157 applied + 185 staged + 18 pending = 360**. Accepted owner `cli-342-r2`, session `01a0563d-4898-7be2-8e24-f41561636a98`, Luna/xhigh/Fast for exactly one incident; helper `inc_342_sources_r8`, session `01a05a36-4746-74e3-a4db-eb22585f3651`, has mixed historical metadata and no Fast attestation.
+- Root rendered the sole exact X status in the official embed; it displayed `Not found`, with no text, timestamp, account state or media. The URL's @0xlpl0it handle also conflicts with the alleged actor vansel.
+- `docs/incident-audit-staging/row-342-l4lRNuFi3Yqdq3Fpp9Gpb.sql` passed final `ROLLBACK`; downgrades to provenance-only, clears unsupported claims and invalidates 20 translations.
+- No duplicate/deletion. Resume row 343 from its durable owner/source packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
