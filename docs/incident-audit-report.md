@@ -7722,3 +7722,21 @@ The guarded [row-357 transaction](incident-audit-staging/row-357-inces-j1nx5-dat
 - Accounting: **157 applied + 200 staged + 3 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 358 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 358 — `tax-stamp-malconguerra2-2026-07-03` — recoverable regional tax-stamp publication
+
+Verdict: retain the canonical malconguerra2 publication and apparent JSON records while rejecting confirmed authenticity, exact system/victim, 1.5M/1.5GB scale, access, exfiltration, sale or impact. Owner `cli-358-r2`, session `01a05648-92a9-7f40-b7b4-9673d37a4ecf`, and helper `cli-358-source-r8`, session `01a05a43-5486-7de1-92ed-5722642e1d88`, were Luna/xhigh for exactly this incident with Fast requested. Root resolved all three sources and artifacts.
+
+1. `source-taxstamp-darkforums-20260703`, [canonical DarkForums](https://darkforums.as/Thread-VENEZUELA-TAXT-STAMP-1-5-MILLION-INFORMATION-CONFIDENTIAL-DATA-03-07-2026): complete 26,448-character thread rendered. Visible author/time is malconguerra2 at 00:00 on 4 July, although the title says 3 July and alleges 1.5 million records. Six rendered apparent JSON blocks are three repeated blocks containing contributor/operator, credential/token, location and stamp/payment fields; values are not reproduced. Root inspected a public SENIAT stamp reference (`e005c689…`), Miranda logo (`1ceafb6e…`) and SIARTEC logo (`9c811b0d…`). Verdict: strongest actor-claim/apparent-record provenance/medium, not corpus validation.
+2. `source-taxstamp-oihec-x-2073262014084874365`, [OIHEC exact X](https://x.com/HackersOIHEC/status/2073262014084874365): official embed rendered @HackersOIHEC at 04:25 on 4 July quoting VECERT. Its earthquake-related comment does not describe or validate the incident; the original is the same VECERT card (`f663c61f…`). Verdict: dependent circulation/low.
+3. `source-taxstamp-vecert-x-20260703`, [VECERT exact X](https://x.com/VECERTRadar/status/2073256407869063436): official embed rendered @VECERTRadar at 04:03 on 4 July and expressly labels the claim unconfirmed. Its card identifies Miranda and uses the SENIAT/Miranda/SIARTEC imagery (`f663c61f…`). Verdict: dependent monitoring circulation/medium.
+
+The mixed SENIAT, Miranda and SIARTEC/Carabobo references do not establish one exact operator, so the victim is explicitly qualified. Apparent records justify qualified sensitive categories, while normalized totals and actual-impact flags are cleared. Root's current standard predicate matches and invalidates 53 translations.
+
+The guarded [row-358 transaction](incident-audit-staging/row-358-tax-stamp-malconguerra2-2026-07-03.sql) passed every update and postcondition with final `ROLLBACK`; it adds one claim chronology event. No reviewed/production DML occurred. No duplicate, merge, source-retirement or incident deletion candidate exists.
+
+### Deferred-production checkpoint through row 358
+
+- Accounting: **157 applied + 201 staged + 2 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references; row 358's added chronology remains staged.
+- Resume with row 359 from its recovered one-incident owner/source packets; do not duplicate its owner.

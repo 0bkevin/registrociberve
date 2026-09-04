@@ -3448,3 +3448,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 358 from its durable packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 358
+
+- Accounting: **157 applied + 201 staged + 2 pending = 360**. Accepted owner `cli-358-r2`, session `01a05648-92a9-7f40-b7b4-9673d37a4ecf`, and helper `cli-358-source-r8`, session `01a05a43-5486-7de1-92ed-5722642e1d88`, Luna/xhigh for exactly one incident with Fast requested.
+- Root recovered the canonical forum and apparent JSON blocks without reproducing PII, rendered both exact X posts, and inspected the shared monitoring card plus all three forum images.
+- `docs/incident-audit-staging/row-358-tax-stamp-malconguerra2-2026-07-03.sql` passed final `ROLLBACK`; fixes the public date and victim ambiguity, adds one claim chronology, bounds impact and invalidates 53 translations.
+- No duplicate/deletion. Resume row 359 from its durable packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
