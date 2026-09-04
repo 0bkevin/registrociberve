@@ -2990,3 +2990,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Resume row 308 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 308
+
+- Accounting: **157 applied + 151 staged + 52 pending = 360**. Accepted exact Luna/xhigh/Fast owner `cli-308-r2`, session `01a05615-de44-7723-8db0-de4de340b5d8`, one incident/three sources; Root reconciled exact Luna/xhigh/Fast helper `cli-308-source-r8`, session `01a05a0b-3c88-7a93-88bc-76e01534a7b5`.
+- Krece's reproduced statement confirms unauthorized access and limited exposure, denies password/credential/payment-data exposure and says services remained normal. The six-million/147 MB/sample claims and malconguerra2 responsibility remain unverified.
+- Root independently checked all three pages and six incident-specific images. The attached exact X and its three originals rendered; referenced VECERT plus its media rendered; the exact linked Krece statement status is now `Not found`.
+- `docs/incident-audit-staging/row-308-DOJMpHJAaWTYPLruuY-jg.sql` passed final `ROLLBACK`, adds two source-qualified chronology events, corrects provenance/impact and invalidates 33 translations. No DML/deletion.
+- Resume row 309 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

@@ -6798,3 +6798,20 @@ The guarded [row-307 transaction](incident-audit-staging/row-307-xhCPSqAGEU7BS7q
 
 - Accounting: **157 applied + 150 staged + 53 pending = 360**.
 - Resume with row 308 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 308 — `DOJMpHJAaWTYPLruuY-jg` — Krece unauthorized access and limited exposure
+
+Verdict: retain the Krece-confirmed unauthorized access and limited data exposure, while treating six million records, 147 MB, the detailed sample counts, full exfiltration and malconguerra2 responsibility as unverified claims. Owner `cli-308-r2`, session `01a05615-de44-7723-8db0-de4de340b5d8`, exact Luna/xhigh/Fast, reviewed only this incident/three sources. Helper `cli-308-source-r8`, session `01a05a0b-3c88-7a93-88bc-76e01534a7b5`, Luna/xhigh/Fast, independently reviewed each source. Root reconstructed the graph, opened all three pages and inspected every substantive image.
+
+1. `ZBjaoC7rjmXnEKM9H0uX6`, [DiarioBitcoin](https://www.diariobitcoin.com/america-latina/alerta-en-venezuela-filtracion-en-app-krece-expone-datos-de-6-millones-de-usuarios-a-fraudes-masivos/): complete authenticated Firecrawl extraction (`01a06d10-6e2c-7704-b6b3-61979bc2135c`) repeats the six-million/147 MB/four-category claim from Dark Web Informer and VECERT. The article states that it is AI-written; its sole 1536×1024 incident image (`8644c7e…`) is AI-generated and even depicts unsupported password/bank-account exposure. Verdict: derivative context/low, not incident confirmation.
+2. `G5Ejuu0EXuVhmQcHGjTjm`, [exact Dark Web Informer X status](https://x.com/DarkWebInformer/status/2029300098182856947): Root rendered the specific post through Twitter's official embed, verifying `@DarkWebInformer`, `8:57 PM · Mar 4, 2026` and the allegation. All three original images were opened (`8e0d2b7…`, `1276155d…`, `558767a4…`); they show an apparent malconguerra2 forum post and blurred sample tables. Firecrawl independently recovered the complete exact-post text (`01a06d10-6eb4-753f-9f2b-3ae1d12aa46c`); browser capture `5156eab9…`. Verdict: primary/medium for publication of the claim, not for authenticity/provenance or actor responsibility.
+3. `audit-src-krece-eldiario-20260706`, [El Diario](https://eldiario.com/2026/03/05/krece-confirmo-un-acceso-no-autorizado-exposicion-datos/): complete extraction (`01a06d10-711d-75d1-8b99-ff060cf37f03`) reproduces Krece's statement. Root opened both the identity illustration (`3dddc287…`) and the 1003×1280 statement image (`155838ce…`). The statement confirms access to part of Krece's systems and exposure of certain company/user data, while saying passwords, credentials and payment data were intact and services remained normal. The linked exact Krece X status `2029377504243327184` visibly returned `Not found` in the official embed (`d477c87e…`). Verdict: strongest corroborating/high evidence for limited access/exposure and the explicit limits.
+
+As referenced corroboration, Root also rendered VECERT status `2029305230350008770` and its sole original report image (`6b58c180…`); it repeats the actor-derived six-million claim and is not independent dataset validation. No duplicate or deletion candidate exists.
+
+The guarded [row-308 transaction](incident-audit-staging/row-308-DOJMpHJAaWTYPLruuY-jg.sql) passed all source/graph changes and postconditions with final `ROLLBACK`; it adds source-qualified access/disclosure events, corrects statement/date/provenance, bounds impact and attribution, and invalidates 33 incident-local translations. No reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 308
+
+- Accounting: **157 applied + 151 staged + 52 pending = 360**.
+- Resume with row 309 using its existing exact owner/source proposals; do not duplicate its owner.
