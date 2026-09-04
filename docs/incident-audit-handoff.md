@@ -3367,3 +3367,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 349 from its durable owner/source packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 349
+
+- Accounting: **157 applied + 192 staged + 11 pending = 360**. Accepted owner `cli-349-r2`, session `01a0563d-4759-7573-a8c4-cdeced190240`, and helper `cli-349-source-r8`, session `01a05a38-55d8-7ea3-9553-0bf4c73d2e0b`, Luna/xhigh/Fast for exactly one incident.
+- Root recovered the complete canonical forum, corrected the date to 7 June, inspected its image and confirmed apparent JSON PII without reproducing values. HackNotice remains behind Cloudflare.
+- `docs/incident-audit-staging/row-349-mSbWQM0bLBm_nDhFKDGFT.sql` passed final `ROLLBACK`; separates GordonFreeman/L4TAMFUCK3R$, clears normalized counts/actual impact and invalidates 34 translations.
+- No duplicate/deletion. Resume row 350 from its durable owner/source packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

@@ -7560,3 +7560,20 @@ The guarded [row-348 transaction](incident-audit-staging/row-348-Wsjt1BbW2PvA7Ck
 - Accounting: **157 applied + 191 staged + 12 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 349 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 349 — `mSbWQM0bLBm_nDhFKDGFT` — recoverable INTT publication
+
+Verdict: retain the recoverable GordonFreeman/L4TAMFUCK3RS INTT publication and apparent inline records; reject confirmed origin, 788,000-record scale, access, exfiltration or impact. Owner `cli-349-r2`, session `01a0563d-4759-7573-a8c4-cdeced190240`, and helper `cli-349-source-r8`, session `01a05a38-55d8-7ea3-9553-0bf4c73d2e0b`, were Luna/xhigh/Fast for exactly this incident.
+
+1. `E2XGocX1qzvs_AHCxZLkJ`, [canonical DarkForums](https://darkforums.as/Thread-DATABASE-L4TAMFUCK3RS-BD-INTT-Venezuela-2026-788k-Records-National-Transit-Registry): complete `.as` thread recovered from the stored `.ru` URL. Visible author/time is GordonFreeman at 01:02 on 7 June, correcting the inherited 6-June date. The title carries L4TAMFUCK3RS and alleges 788K records. The body contains an apparent JSON sample with identity, contact, address, basic medical and licence fields; no values are reproduced here. The image is generic INTT institutional art (`e908bcbd…`). Verdict: strongest claim/apparent-record provenance/medium.
+2. `source-intt-hacknotice-20260608`, [HackNotice](https://hacknotice.com/2026/06/08/database-l4tamfuck3rs-bd-intt-venezuela-2026-788k-records-national-transit-registry/): exact page renders only a Cloudflare verification gate. No body or media is inspectable. Verdict: inaccessible context/low, supported claims empty.
+
+Apparent records justify `contains_personal_data=true` and qualified categories, but normalized counts and all actual-impact flags are cleared. GordonFreeman and L4TAMFUCK3R$ are separate low-confidence claimed relations. Root's standard predicate matches and invalidates 34 translations.
+
+The guarded [row-349 transaction](incident-audit-staging/row-349-mSbWQM0bLBm_nDhFKDGFT.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge or incident deletion candidate exists.
+
+### Deferred-production checkpoint through row 349
+
+- Accounting: **157 applied + 192 staged + 11 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 350 from its recovered one-incident owner/source packets; do not duplicate its owner.
