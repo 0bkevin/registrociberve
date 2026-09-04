@@ -2919,3 +2919,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - The separate 2025 FANB/malconguerra2 record differs in date/title/URL and is not a supported duplicate. Resume row 301 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 301
+
+- Accounting: **157 applied + 144 staged + 59 pending = 360**. Accepted owner `cli-301-r2`, session `01a0560e-37e3-7dd3-a4b5-608e06f56b83`, exact Luna/xhigh/Fast, reviewed only row 301/two sources; Root reconciled exact Luna/xhigh/Fast helper `cli-301-source-r8`.
+- Root rendered the exact VECERT status in Chromium via the official Twitter embed and inspected its sole original image. The post proves VECERT published an Omoikane/Banco Plaza weakness claim; its substantive report is locked and no vulnerability, exploitation or impact evidence is public.
+- GM7 was checked live and through authenticated Firecrawl; all five images were inspected and none is Banco Plaza evidence. Its displayed 16-Feb date conflicts with current 13-Mar metadata. Firecrawl official-domain search found no victim statement; You.com remained `Forbidden`.
+- `docs/incident-audit-staging/row-301-3UxDQPLI0ZjHhmId6QvN6.sql` passed final `ROLLBACK`; bounds the claim/impact, fixes provenance and invalidates 21 translations. No DML/deletion.
+- No duplicate. Resume row 302 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

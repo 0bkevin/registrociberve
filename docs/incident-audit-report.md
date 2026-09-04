@@ -6667,3 +6667,19 @@ The guarded [row-300 transaction](incident-audit-staging/row-300-XkeMKxe-WacUJAU
 
 - Accounting: **157 applied + 143 staged + 60 pending = 360**.
 - Resume with row 301 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 301 — `3UxDQPLI0ZjHhmId6QvN6` — Omoikane/Banco Plaza security-weakness claim
+
+Verdict: retain as a target-specific published claim, not a confirmed vulnerability, exploit, compromise, leak or outage. Owner `cli-301-r2`, session `01a0560e-37e3-7dd3-a4b5-608e06f56b83`, exact Luna/xhigh/Fast, reviewed only this incident/two sources. Helper `cli-301-source-r8`, Luna/xhigh/Fast, independently reviewed both. Root rebuilt the graph, browser-rendered the exact X status, inspected every media item and reconciled source/date limitations.
+
+1. `audit-src-omoikane-vecert-20260704`, [exact VECERT X status](https://x.com/VECERTRadar/status/2020498206178599196): Root rendered the specific post through Twitter's official embed in a real Chromium browser. `@VECERTRadar`, the text and `2:01 PM · Feb 8, 2026` were visible. Report 3155 names Venezuela/finance, Omoikane and Banco Plaza and describes alleged security weaknesses; its full description remains restricted. The sole original 2280×1062 JPEG (`56aa7ebb...`) was inspected and is the same locked report artifact, with no public exploit, system/vulnerability detail, sample or log. Browser capture hash `5d396b4e...`. Verdict: primary/medium for VECERT's publication, low for the underlying claim.
+2. `audit-src-banco-plaza-gm7-20260705`, [GM7 compilation](https://www.gm7.org/archives/43393): complete live HTML and authenticated Firecrawl extraction inspected (`3953a25b...` / `d4303218...`). The embedded article line says 16 February at 09:33 Beijing, while current page metadata says 13 March; this conflict is preserved. Its Banco Plaza paragraph says Omoikane claimed a security weakness, no sample was provided and technical capability remained unverified. The surrounding article makes unsupported broad inferences. Root inspected all five images: generic summary cover/panel and three screenshots for different incidents; none concerns Banco Plaza. Verdict: dependent context/low, not independent technical corroboration.
+
+Firecrawl search restricted to Banco Plaza's official domain returned no incident confirmation; no official, regulator/CERT, CVE, technical artifact, original Omoikane publication or outage evidence was found. You.com remained `Forbidden`. The exact source URLs, victim and actor pair are unique across the 360 records.
+
+The guarded [row-301 transaction](incident-audit-staging/row-301-3UxDQPLI0ZjHhmId6QvN6.sql) passed all changes/postconditions with final `ROLLBACK`; it retains `vulnerable/reported_security_weakness` at low claim-level confidence, records the exact X/browser/media provenance and GM7's date conflict, clears unsupported impact booleans, sets severity dimensions unknown and invalidates 21 incident-local translations. No deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 301
+
+- Accounting: **157 applied + 144 staged + 59 pending = 360**.
+- Resume with row 302 using its existing exact owner/source proposals; do not duplicate its owner.
