@@ -6227,3 +6227,21 @@ The guarded [row-273 transaction](incident-audit-staging/row-273-4DQGugr_eqxpE6R
 
 - Accounting: **157 applied + 116 staged + 87 pending = 360**.
 - Resume with row 274 using existing owner `inc_274_row_2025` (`01a055ff-40ff-7e42-9ed1-efe994ebb507`); do not duplicate it.
+
+## Incident 274 — `DyWzqbdc8diOkObs8RI_z` — HvcKMvsoneria33 / Plataforma Patria sale claim
+
+Verdict: retain the recoverable 0.zone monitoring entry as a low-confidence, unconfirmed sale/leak claim. The alleged dataset, 30-million count, fields, Patria origin, access, exfiltration and impact remain unverified. Owner `inc_274_row_2025`, session `01a055ff-40ff-7e42-9ed1-efe994ebb507`, exact Luna/xhigh/Fast, reviewed only this incident and its stored source; helper `cli-274-source-r8`, session `01a059ec-a629-7fe3-8e75-8de56ccd077f`, reviewed only that source. Root independently reconciled the graph, both 0.zone URLs, complete report, every report image, authenticated searches and duplicates.
+
+1. `FqL4LnitAAxtxL-5cOTQa`, stored 0.zone target slug: HTTP 200 currently returns only a 6,990-byte application shell with no article body (`SHA-256 94fb17cdfb2e5743b0f9fdf302c63ed3d477e056205f851ee53b1926a174a216`). Its descriptive URL is retained as provenance, not proof.
+2. Added `audit-row274-0zone-daily`, issue 760: the complete 14 October 2025 report records seller `HvcKMvsoneria33`, Venezuela, Patria, quantity `30000000`, a small sample and alleged identity-number/phone/email fields. The same section expressly says 0.zone does not judge or test authenticity. Direct HTML (`SHA-256 808ed07c8f4a7d0ec5a3369957f92c2da8700ed83722bca96acdcab9eca19cb1`) and an authenticated Firecrawl extraction independently exposed the exact entry and disclaimer. There is no original actor URL, accessible sample, file, hash, chain of custody, technical artifact or victim confirmation.
+
+Root inspected all seven report images: four are apparent pages about United States intelligence strategy toward Russia, two are 0.zone promotional QR banners and one is a generic daily-intelligence graphic. None depicts Patria data or validates the claim. Authenticated You.com found only actor profiles and unrelated events. A later Antiy paper repeats a broad Patria/30-million statement without actor, exact date, source, sample or method and is research context only. The T3 preview host was explicitly unavailable; no attached X/Twitter URL exists and no exact incident status was found, so no X claim was accepted.
+
+The stored description's 13 October date, DarkForums origin, 11.4 GB, USD 500, full-name/gender fields and “corroborated breach” wording have no support and are removed. The 14 October 0.zone publication is retained as a claim/listing date, not an attack date. Impact and severity are reset to unknown/claim-qualified values, and the count moves out of the structured confirmed field.
+
+The guarded [row-274 transaction](incident-audit-staging/row-274-DyWzqbdc8diOkObs8RI_z.sql) passed complete execution with final `ROLLBACK`; it adds the recoverable issue-760 source, preserves the broken original URL, bounds all claims and invalidates 16 changed translations. The unchanged victim-industry translation remains. Plataforma Patria, title, URLs and actor/date combination are unique; the other Patria and HvcKMvsoneria33 records describe distinct events. No deletion or merge occurred.
+
+### Deferred-production checkpoint through row 274
+
+- Accounting: **157 applied + 117 staged + 86 pending = 360**.
+- Resume with row 275 using existing owner `inc_275_row_2025` (`01a055ff-a1e7-74e2-9fcf-d86ccf09b981`); do not duplicate it.

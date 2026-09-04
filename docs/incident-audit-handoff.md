@@ -2651,3 +2651,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - IDB/Sinobi/title/URLs are unique. Resume row 274 with `inc_274_row_2025` (`01a055ff-40ff-7e42-9ed1-efe994ebb507`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 274
+
+- Accounting: **157 applied + 117 staged + 86 pending = 360**. Accepted owner `inc_274_row_2025`, session `01a055ff-40ff-7e42-9ed1-efe994ebb507`, exact Luna/xhigh/Fast, reviewed only row 274 and its source; Root reconciled helper `cli-274-source-r8`, session `01a059ec-a629-7fe3-8e75-8de56ccd077f`.
+- The stored target slug now exposes only an HTTP 200 shell. Root recovered the complete issue-760 report directly and through authenticated Firecrawl; it records the seller/Patria/30-million/field claim and explicitly says 0.zone does not verify authenticity.
+- Root inspected all seven report images; all concern an unrelated Russia document or 0.zone promotion/branding, not Patria data. Authenticated You found no incident corroboration. T3 was explicitly unavailable; there is no attached or recovered exact X status.
+- `docs/incident-audit-staging/row-274-DyWzqbdc8diOkObs8RI_z.sql` passed complete execution with final `ROLLBACK`; it adds the daily report, removes unsupported date/11.4GB/USD500/field/corroboration claims, clears structured count/impact certainty and invalidates 16 translations. No reviewed/production DML or deletion occurred.
+- Patria/title/URLs/actor-date are unique; other same-victim and same-actor rows are distinct. Resume row 275 with `inc_275_row_2025` (`01a055ff-a1e7-74e2-9fcf-d86ccf09b981`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
