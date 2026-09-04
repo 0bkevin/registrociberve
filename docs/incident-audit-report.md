@@ -7491,3 +7491,21 @@ The guarded [row-344 transaction](incident-audit-staging/row-344-UpCW6dKPxgo5ReC
 - Accounting: **157 applied + 187 staged + 16 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 345 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 345 — `VlEwvjCBWzWWVaXuVCKP2` — Prokompra leak-site listing
+
+Verdict: retain the TheGentlemen leak-site listing claim; reject confirmed ransomware execution, encryption, exfiltration, target domain or impact. Owner `cli-345-r2`, session `01a0563d-47e3-7c83-9265-f65856ec85dd`, and helper `cli-345-source-r8`, session `01a05a38-5c08-72e3-82cd-5a8cddf9672f`, were assigned Luna/xhigh/Fast for exactly this incident. Root independently rendered all three evidence pages and inspected their media.
+
+1. `dQjsRMEbbLL2eJFtvWGKt`, [Ransomware.live](https://ransomware.live/id/Q29ycG9yYWNpb24gUHJva29tcHJhQHRoZWdlbnRsZW1lbg==): visibly indexes Corporacion Prokompra under Thegentlemen, discovered 28 May at 18:53 UTC with an estimated same-day attack date. Its disclaimer says it indexes public operator/open-web information and does not acquire or host underlying data. Only generic logo media. Verdict: strongest recoverable listing provenance/medium, not technical confirmation.
+2. `6gAV0B3DAnHDUNNuVF1PK`, [DeXpose](https://www.dexpose.io/thegentlemen-ransomware-attack-on-corporacion-prokompra/): visible publication date is 29 May, while its table says reported 28 May. It repeats the claim and alleged threat to publish unless contacted. Its derivative alert card (`b83c428c…`) wrongly treats dnb.com—the business-profile source—as the victim website. Verdict: dependent circulation/low.
+3. `jpAMOIxbXxv2ZA3HvoXsT`, [HookPhish](https://www.hookphish.com/blog/ransomware-group-thegentlemen-hits-corporacion-prokompra/): visible 28-May feed article repeats the tracker, labels country `CL` while describing a Venezuelan retailer, and also mistakes dnb.com for the target domain. Its only target-like image is a D&B logo (`99171580…`), not Prokompra evidence. Verdict: erroneous derivative context/low.
+
+Classification becomes `undetermined / unconfirmed_ransomware_claim`; all actual-impact fields are cleared, and the extortion/exfiltration statement remains explicitly alleged. Root's standard predicate matches and invalidates 14 translations.
+
+The guarded [row-345 transaction](incident-audit-staging/row-345-VlEwvjCBWzWWVaXuVCKP2.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge, source-retirement or deletion candidate exists.
+
+### Deferred-production checkpoint through row 345
+
+- Accounting: **157 applied + 188 staged + 15 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 346 from its recovered one-incident owner/source packets; do not duplicate its owner.

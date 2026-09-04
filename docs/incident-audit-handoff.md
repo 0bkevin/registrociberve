@@ -3331,3 +3331,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 345 from its durable owner/source packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 345
+
+- Accounting: **157 applied + 188 staged + 15 pending = 360**. Accepted owner `cli-345-r2`, session `01a0563d-47e3-7c83-9265-f65856ec85dd`, and helper `cli-345-source-r8`, session `01a05a38-5c08-72e3-82cd-5a8cddf9672f`, assigned Luna/xhigh/Fast for exactly one incident.
+- Root rendered the complete tracker and both derivative articles and inspected their media. Ransomware.live proves an indexed actor listing; DeXpose/HookPhish misread dnb.com as the victim domain, and HookPhish also labels country CL.
+- `docs/incident-audit-staging/row-345-VlEwvjCBWzWWVaXuVCKP2.sql` passed final `ROLLBACK`; converts to an unconfirmed ransomware listing, clears actual impact and invalidates 14 translations.
+- No duplicate/deletion. Resume row 346 from its durable owner/source packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
