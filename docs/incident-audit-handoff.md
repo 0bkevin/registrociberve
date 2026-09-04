@@ -2558,3 +2558,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - IPASME/title/domain/URL are unique. Resume row 265 with `cli-265-r2` (`01a055f3-bd36-79d2-8572-7c87ddb9ffb6`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 265
+
+- Accounting: **157 applied + 108 staged + 95 pending = 360**. Accepted owner `cli-265-r2`, session `01a055f3-bd36-79d2-8572-7c87ddb9ffb6`, exact Luna/xhigh/Fast, reviewed only row 265 and its source; Root reconciled the source-helper proposal.
+- Root proved `.ru → .as`, recovered all six pages and corrected publication from inherited 28 September to the exact 29 September; `27/09` is only the post's update label.
+- The post makes detailed 250/400GB, 280K and raw-line assertions. Root inspected all three embedded URLs: one dead-image placeholder and two apparent sensitive sample montages. No personal details are reproduced. The hidden link was reported dead by a user; no official or independent confirmation exists.
+- Authenticated You added no corroboration; Firecrawl was unnecessary and there is no X source. `docs/incident-audit-staging/row-265-rPyrjUP4sQsDUrxICc576.sql` passed complete execution with final `ROLLBACK`, clearing scale/impact certainty and invalidating 26 translations.
+- The same actor/FANB's January 2026 420GB post repeats the same formats/content and is likely an update/continuation. Defer merge/deletion until row 300's independent reconciliation; no DML or deletion occurred. Resume row 266 with `cli-266-r2` (`01a055f3-bd2a-7bc0-9a6a-03a063d8e4a0`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

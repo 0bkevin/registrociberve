@@ -6054,3 +6054,22 @@ The guarded [row-264 transaction](incident-audit-staging/row-264-8pTQQTWU42StNDD
 
 - Accounting: **157 applied + 107 staged + 96 pending = 360**.
 - Resume with row 265 using existing owner `cli-265-r2` (`01a055f3-bd36-79d2-8572-7c87ddb9ffb6`); do not duplicate it.
+
+## Incident 265 — `rPyrjUP4sQsDUrxICc576` — malconguerra2 / FANB and apparent samples
+
+Verdict: retain the visible actor claim and two apparent sample montages, while leaving authenticity, FANB/CICPC provenance, scale, access, exfiltration and impact unconfirmed. Owner `cli-265-r2`, session `01a055f3-bd36-79d2-8572-7c87ddb9ffb6`, exact Luna/xhigh/Fast, reviewed only this incident and its source. Root independently reconciled the complete graph, current domain migration, all six thread pages, every embedded image, authenticated search and duplicates.
+
+`j7qLKLkNwhGpv_UgIFgdT`, DarkForums: the stored `.ru` URL now returns HTTP 301 to the identical path at `darkforums.as`, which returns HTTP 200. This supersedes the owner/helper inaccessible-source observations. The exact thread visibly identifies `malconguerra2`, publication `29-09-25, 02:35 AM`, modification at 9:39 PM, and labels its content `UPDATE DATA 27/09/2025`. It claims complete information on the Venezuelan armed forces and the Army, National Guard, Air Force and Navy; photos, signatures, fingerprints and family relationships; JSON/TXT/PNG/JPG/BMP; approximately 250 GB compressed and 400 GB uncompressed; 280,000 identity-card holders; and literally `32,251.561 LINES`, whose incompatible separators are not normalized. It also labels one montage `PHOTOS CICPC` and gives a Telegram contact.
+
+Root inspected each of the three embedded URLs separately. `VENEZUELA.png` currently returns a 180×180 imgBB `image not found` placeholder (SHA-256 `63e3696c5e5e8b037e28e8fbef871184b0d1d60a7314c965b1426d9cce84dd69`). The 1625×818 `sample.png` montage visibly contains apparent portraits, signatures and fingerprints (SHA-256 `3e3b3c1d1ea19facf1c375bebb7ef4b36702e94b31fca497cf673334c602722d`). The 1615×824 `PHOTOcicpc.png` montage visibly contains many apparent headshots and numeric labels (SHA-256 `636c1d95f6487a4913b9229f6737364e6fdfb6c0ae12d19565031255dc81a965`). The audit does not reproduce names, numbers, faces or other personal details. Images demonstrate that apparent samples were published, not who the subjects are or where the content originated. The author uses the generic DarkForums default avatar already hashed in row 261.
+
+The download/content area is registration/login-gated. A 29 October reply says the link is dead; December users ask whether it remains available. The author posted only the initial message, and the many generic replies do not authenticate anything. No useful independent archive or official confirmation was recovered. Authenticated You.com search found no target-specific corroboration. Firecrawl was not spent because direct retrieval recovered the page and originals. No X/Twitter source exists.
+
+The same actor and FANB appear again in row 300 on 23 January 2026, claiming 420 GB, 351,309 folders and the same formats, photos, signatures, fingerprints and family relationships. Root inspected that later source only to assess duplication. It strongly suggests an update or continuation of the same alleged corpus rather than an independent intrusion. Both exact URLs remain unique; any merge or deletion is deferred until row 300's own owner proposal and full Root reconciliation, and still requires user approval for deletion. Root's complete changed-record scope is 26 incident-local translations.
+
+The guarded [row-265 transaction](incident-audit-staging/row-265-rPyrjUP4sQsDUrxICc576.sql) passed complete execution with final `ROLLBACK`; it corrects the 27/28/29 September distinctions, records the apparent samples without exposing personal details, bounds all counts/volumes as allegations, clears confirmed impact and invalidates 26 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 265
+
+- Accounting: **157 applied + 108 staged + 95 pending = 360**.
+- Resume with row 266 using existing owner `cli-266-r2` (`01a055f3-bd2a-7bc0-9a6a-03a063d8e4a0`); do not duplicate it.
