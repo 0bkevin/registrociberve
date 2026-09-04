@@ -2773,3 +2773,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Other PDVSA rows are distinct. Resume row 286 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 286
+
+- Accounting: **157 applied + 129 staged + 74 pending = 360**. Accepted owner `cli-286-r2`, session `01a055ff-a1fb-7991-900b-33f7f116214a`, exact Luna/xhigh/Fast, reviewed only row 286/two sources; Root reconciled helper `cli-286-source-r8`.
+- Root opened Ransomware.live direct and via authenticated Firecrawl, inspected its only original image, and found only a blurred Qilin target card. The target is an Instagram profile; tracker DNS enrichment is Meta infrastructure, not the stored corporate domain.
+- Reddit/old/JSON routes were blocked and no archive recovered; its URL slug is not content. Authenticated You found no technical/official corroboration. No X source exists.
+- `docs/incident-audit-staging/row-286-cl0oyIFIaFHFDvRUDZ3Hr.sql` passed final `ROLLBACK`; it bounds the entry to an unconfirmed target-list claim and invalidates 29 translations. No DML/deletion.
+- Victim/actor-date/title/URLs unique. Resume row 287 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

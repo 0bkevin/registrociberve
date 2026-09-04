@@ -6435,3 +6435,18 @@ The guarded [row-285 transaction](incident-audit-staging/row-285-BQ5j35c4hnNSKMO
 
 - Accounting: **157 applied + 128 staged + 75 pending = 360**.
 - Resume with row 286 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 286 — `cl0oyIFIaFHFDvRUDZ3Hr` — Qilin / Rio Supermarket target listing
+
+Verdict: retain the visible tracker listing at low confidence; ransomware execution, intrusion, encryption, exfiltration, data publication and impact are not verified. Owner `cli-286-r2`, session `01a055ff-a1fb-7991-900b-33f7f116214a`, exact Luna/xhigh/Fast, reviewed only this incident/two sources; helper `cli-286-source-r8`, session `01a059fc-62eb-77d0-8cfe-d57a20e22f8f`, reviewed only those sources. Root independently reconciled both exact URLs, the sole media artifact, entity identity, authenticated research, translations and duplicates.
+
+1. `yUocNoOQ08cqxrYEQV4Mk`, Ransomware.live: the exact page is live and authenticated Firecrawl recovered it completely (`markdown SHA-256 cac1908dd99f48a24d03e07018afa5150ab61086a033168ad95b04ba97ca1abf`). It lists `Rio supermarket` under Qilin, Venezuela, discovery `2025-12-20 09:15 UTC`, and links `instagram.com/rio_supermarket`; the 16 December value is explicitly an estimated attack date. The displayed DNS enrichment belongs to Meta infrastructure rather than the stored corporate domain. The tracker disclaims acquiring or validating stolen content.
+2. The page's sole 1280×1000 “leak screenshot” is heavily blurred and watermarked; only the Rio name/logo and an apparent target card can be recognized (`SHA-256 848367db34ccb40fe4649b33312d6942436efe984386d2346bfa172bdf9c9d54`). It contains no readable files, sample, size or impact proof.
+3. `ydJ7ejWixmGkEIQNtN2sN`, Reddit: exact, old Reddit and JSON routes returned access-block pages, and authenticated Firecrawl did not recover the post. No usable archive exists. Its slug is retained only as secondary historical provenance, not evidence.
+
+Authenticated You.com returned the tracker, public Rio identity and a DeXpose article that incorrectly called the company U.S.-based; no technical or official corroboration was found. No X/Twitter source exists. The guarded [row-286 transaction](incident-audit-staging/row-286-cl0oyIFIaFHFDvRUDZ3Hr.sql) passed complete execution with final `ROLLBACK`; it uses the tracker discovery date, changes classification to `undetermined/unconfirmed_target_list_claim`, clears impact certainty and invalidates the graph-confirmed 29 changed translations while preserving canonical actor/victim records. Victim, actor-date, title and exact URLs are unique. No deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 286
+
+- Accounting: **157 applied + 129 staged + 74 pending = 360**.
+- Resume with row 287 using its existing exact owner/source proposals; do not duplicate its owner.
