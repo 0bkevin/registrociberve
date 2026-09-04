@@ -6683,3 +6683,19 @@ The guarded [row-301 transaction](incident-audit-staging/row-301-3UxDQPLI0ZjHhmI
 
 - Accounting: **157 applied + 144 staged + 59 pending = 360**.
 - Resume with row 302 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 302 — `bNj0BhOusDCN5Ju0lkGDc` — GordonFreeman/BCV webmail-access claim
+
+Verdict: retain the recovered primary claim and extensive apparent artifacts, while leaving credential validity, unauthorized access, provenance, persistence, exfiltration and impact unconfirmed. Owner `cli-302-r2`, session `01a0560e-373f-7840-852e-43bea52f8478`, exact Luna/xhigh/Fast, reviewed only this incident/two sources. Helper `cli-302-source-r8`, Luna/xhigh/Fast, independently reviewed both. Root superseded both proposals' access failures, reconstructed the graph and inspected all source media.
+
+1. `NKdP-8_xqgmwjbwL4w8jW`, [canonical DarkForums thread](https://darkforums.as/Thread-Full-Access-To-The-Banco-Central-de-Venezuela-BCV-Webmail-System): the stored `.ru` URL redirects to `.as`; Root recovered complete live HTML and authenticated Firecrawl content (`43a6b139...` / `7c75f810...`). The post visibly identifies GordonFreeman and 10 February at 02:42 PM, alleges full BCV webmail access, displays a BCV webmail URL and publishes a plaintext credential pair. Root did not test or reproduce the credential. The logo plus all nine substantive images were inspected separately; they show apparent network queries, internal BCV forms/records, a GroupWise inbox and system/command outputs. Their ten hashes are preserved in the staging record. Visible personal data were not reproduced. Verdict: primary/medium for the publication and apparent artifacts, low for actual access because none has chain of custody or victim/forensic authentication.
+2. `audit-src-bcv-vecert-x-20260705`, [exact VECERT X status](https://x.com/VECERTRadar/status/2021185740898525674): Root browser-rendered the specific post through Twitter's official embed. It visibly identifies `@VECERTRadar`, alert 3194, GordonFreeman, alleged BCV webmail compromise and `11:33 AM · Feb 10, 2026`. Its sole original 2280×974 image (`76f7197f...`) was inspected and reproduces the forum claim inside VECERT's locked report; browser capture hash `d33aa212...`. Verdict: corroborating/medium for circulation and date, not independent access validation.
+
+The apparent inbox/forms/system outputs make this more substantial than a URL-only allegation, but the credential was deliberately not used and the screenshots can be fabricated or historical. Classification therefore remains `intrusions/privileged_account_compromise` only at low, explicitly claim-scoped confidence; actual impact and severity dimensions are unknown. The 18 June 2026 GordonFreeman/BCV record concerns a different named platform, date and source set and is not a duplicate.
+
+The guarded [row-302 transaction](incident-audit-staging/row-302-bNj0BhOusDCN5Ju0lkGDc.sql) passed all changes/postconditions with final `ROLLBACK`; it canonicalizes DarkForums, records exact browser/media provenance, removes stale inaccessible-source claims, clears unsupported impacts and invalidates 23 incident-local translations. No credential testing, deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 302
+
+- Accounting: **157 applied + 145 staged + 58 pending = 360**.
+- Resume with row 303 using its existing exact owner/source proposals; do not duplicate its owner.

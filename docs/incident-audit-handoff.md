@@ -2929,3 +2929,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate. Resume row 302 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 302
+
+- Accounting: **157 applied + 145 staged + 58 pending = 360**. Accepted owner `cli-302-r2`, session `01a0560e-373f-7840-852e-43bea52f8478`, exact Luna/xhigh/Fast, reviewed only row 302/two sources; Root reconciled exact Luna/xhigh/Fast helper `cli-302-source-r8`.
+- Root superseded both old access failures: DarkForums `.ru` redirects to a fully recoverable `.as` thread, and the exact VECERT status rendered in Chromium via Twitter's official embed. Root inspected the logo, all nine substantive forum captures and the sole X image separately.
+- The thread publishes a plaintext credential and apparent BCV inbox/forms/system artifacts. Root neither tested nor reproduced the credential or personal data. These support a substantial public access claim, not validated access, provenance, persistence, exfiltration or impact.
+- `docs/incident-audit-staging/row-302-bNj0BhOusDCN5Ju0lkGDc.sql` passed final `ROLLBACK`; canonicalizes the source, records media provenance, bounds access/impact and invalidates 23 translations. No DML/deletion.
+- June-2026 GordonFreeman/BCV is distinct. Resume row 303 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
