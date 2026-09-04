@@ -2711,3 +2711,14 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Target/actor/title/URL are unique. Resume row 280 with `cli-280-r2` (`01a055ff-a2c6-7cd3-9cef-ad730be03a59`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 280
+
+- Accounting: **157 applied + 123 staged + 80 pending = 360**. Accepted owner `cli-280-r2`, session `01a055ff-a2c6-7cd3-9cef-ad730be03a59`, exact Luna/xhigh/Fast, reviewed only row 280 and five stored sources; Root reconciled helper `inc_280_sources_r8`, session `01a059f7-863a-7912-9354-2831c285d750`.
+- Root added the official El Pitazo WordPress statement and Instagram post plus exact SNTP X corroboration. The first-party text says hosted information was unavailable and cause unresolved; secondary outlets use stronger deletion wording. Availability is documented, irreversible loss/cyberattack are not.
+- T3 was explicitly unavailable. Root rendered the exact SNTP X post in official-embed Chromium and verified account/text/time/zero media; the Instagram account/date/caption/one image also rendered. No HTTP-only social conclusion was used.
+- Authenticated Firecrawl proved the attached IPYS page was a 2018 DNS-blocking alert and mis-scoped; the staged SQL detaches only that evidence. Authenticated You found no Contabo/forensic corroboration.
+- `docs/incident-audit-staging/row-280-I-KVwzXK4SmYdBqfSYMhj.sql` passed final `ROLLBACK`, adds three sources and invalidates 37 translations. No reviewed/production DML or incident deletion occurred.
+- Incident is unique; older El Pitazo rows are distinct. Resume row 281 with `cli-281-r2` (`01a055ff-a1e5-7ec1-9eea-41db5890cef9`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
