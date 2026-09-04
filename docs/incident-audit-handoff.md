@@ -2608,3 +2608,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - KFC/iDaddy/URLs/actor-date are unique. Resume row 270 with `cli-270-r2` (`01a055f3-bdae-7c41-a52e-26d865d36e05`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 270
+
+- Accounting: **157 applied + 113 staged + 90 pending = 360**. Accepted owner `cli-270-r2`, session `01a055f3-bdae-7c41-a52e-26d865d36e05`, exact Luna/xhigh/Fast, reviewed only row 270 and five sources; Root reconciled the source-helper proposal.
+- All five URLs were independently examined. Ransomware.live now preserves a long actor-site capture with 110.82 GB/`Published files`, but no file content. DeXpose preserves threat language; BreachSense/DrDisk are trackers; Blackpoint's 30-page PDF never mentions Serex.
+- Root inspected every relevant image and the full PDF text/representative pages. T3 rendered all HTML pages. Authenticated Firecrawl recovered DrDisk through direct 403; You found dependent entries only. No X source.
+- Official Serex context rejects the CR/Costa Rica labels and supports correction to Venezuelan agroindustry/logistics. `docs/incident-audit-staging/row-270-jnoyQLY6hhp1iaMNxdgby.sql` passed complete execution with final `ROLLBACK` and invalidates 43 translations. No reviewed/production DML or deletion occurred.
+- Serex/DragonForce/title/URLs are unique. Resume row 271 with existing owner `inc_271_row_2025`; do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

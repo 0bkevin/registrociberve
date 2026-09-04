@@ -6149,3 +6149,24 @@ The guarded [row-269 transaction](incident-audit-staging/row-269-aNllpBe1_T6ztaV
 
 - Accounting: **157 applied + 112 staged + 91 pending = 360**.
 - Resume with row 270 using existing owner `cli-270-r2` (`01a055f3-bdae-7c41-a52e-26d865d36e05`); do not duplicate it.
+
+## Incident 270 — `jnoyQLY6hhp1iaMNxdgby` — DragonForce / Grupo Serex extortion listing
+
+Verdict: retain the captured extortion listing with low incident confidence; no files, intrusion, ransomware execution, 110.82 GB volume, exfiltration, publication content, disruption or impact are verified. Owner `cli-270-r2`, session `01a055f3-bdae-7c41-a52e-26d865d36e05`, exact Luna/xhigh/Fast, reviewed only this incident and all five sources; helper `cli-270-source-r8` reviewed only those sources. Root independently reconciled the complete graph, every URL, relevant media, PDF, official entity and duplicates.
+
+1. `17YSQ1EiYo1GBKz2X545Z`, DeXpose / intelfeeds: the stored URL redirects to the `www` trailing-slash canonical page, published 8 October and modified 10 October. It says DragonForce claimed Grupo Serex and threatened to publish the full leak unless contacted, but presents no actor-site URL, file, sample, malware or telemetry. Its 800×600 alert card names the target/domain/Venezuela/date only (SHA-256 `eeccbb4a5b6000f9cd8b792cf2fae0c8dd9bb54b279aa28bcf725f44bbaa4ccf`).
+2. `hv7kf60CLvlnN6QzKEdu7`, BreachSense: the canonical current page records DragonForce, discovery 9 October and 110.82 GB. Its only target-page image is a generic 550×84 DragonForce wordmark (SHA-256 `0b77490bdb20a74c97cb45e7022c41108aeba6e1c7b929b922b2a224cdfc7024`). Current credential/infostealer counts marked checked 31 August 2026 concern later external data and are explicitly excluded from this incident.
+3. `-bYmfH5X8KxYvbat352vS`, Ransomware.live: contrary to proposal-time unavailability, the exact record now loads and gives discovery `2025-10-08 08:48 UTC`. Its generated 1024×1024 service logo is generic (SHA-256 `79270e29ab9b68f57b36dbc57b901390f79d320984a196cf97fd89426bd615ae`). More importantly, its 1280×7300 stitched actor-publication capture repeatedly shows Grupo Serex, Venezuela, 110.82 GB and `Published files`/click-here labels, but no file contents (SHA-256 `bb367d518e6227f9d8d24a1d33105c94b704648e0b1a587518bba433a176554f`). Current HudsonRock enrichments are unrelated later context.
+4. `7TDDlTkFPo2ZanyKDpLVO`, DrDisk Lab: direct HTTP returned 403, but the exact target record rendered in T3 and authenticated Firecrawl recovered it for one credit. It gives Grupo Serex, Dragonforce and attack/disclosure 8 October, but incorrectly assigns Costa Rica and provides no size, source, screenshot, file or method. Root separately recovered its 256×256 Serex icon (SHA-256 `975db4b3fe186c6b62f9a56cc5ff6d5604cc785b943cdae7223e256dcdfd4db7`).
+5. `kIPDLMCsPFQfVjxNPbKtH`, Blackpoint Cyber: the live 30-page PDF (SHA-256 `204555128b4150a2db216a1255af54d0f67c5bda6d960b6e52cfb29709b6894f`) is a general DragonForce profile created 10 February 2026. Root extracted/searched the full document and visually checked representative cover, contents, MITRE and closing pages. It contains no `Grupo Serex`, `gruposerex.com`, `Serex`, Venezuela or this Ransomware.live record, so it remains context only and cannot establish vector or malware execution here.
+
+All four HTML records rendered in T3 Chromium. Ransomware.live and DrDisk incorrectly show CR/Costa Rica, but the actor capture says Venezuela, DeXpose says Venezuela, and the live official site describes Grupo Serex as a Venezuelan agroindustrial group with port/logistics operations. The entity industry is corrected to `agroindustria y logística`; foreign-country metadata is rejected. Authenticated You found only Ransomware.live and derivatives with the same CR error. No X/Twitter source exists.
+
+Grupo Serex, the DragonForce relation, normalized title and every URL are unique. Root's exact changed-record/entity scope contains 43 translations, not the 6/10 proposed; only the shared canonical DragonForce profile translation is preserved.
+
+The guarded [row-270 transaction](incident-audit-staging/row-270-jnoyQLY6hhp1iaMNxdgby.sql) passed complete execution with final `ROLLBACK`; it canonicalizes sources, records the actor-site capture, rejects the country conflict, corrects entity metadata, removes unsupported ransomware/impact certainty and invalidates 43 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 270
+
+- Accounting: **157 applied + 113 staged + 90 pending = 360**.
+- Resume with row 271 using existing owner `inc_271_row_2025`; do not duplicate it.
