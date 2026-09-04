@@ -6938,3 +6938,21 @@ The guarded [row-314 transaction](incident-audit-staging/row-314-Z0HiCp8XQUAwE2p
 - Accounting: **157 applied + 157 staged + 46 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 315 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 315 — `rtCGQ9FrPXuD-ZK0-OJkF` — LockBit 5/Toncan Digital listing
+
+Verdict: retain the visibly preserved LockBit 5 target card for `toncandigital.com`, but do not confirm ransomware execution, access, encryption, exfiltration, linked-file authenticity or operational impact. Owner `cli-315-r2`, session `01a0561b-7d14-7d91-8473-a1c698d54738`, exact Luna/xhigh/Fast, reviewed only this incident/three sources; helper `cli-315-source-r8`, session `01a05a18-588b-7261-a387-70ad69058e51`, exact Luna/xhigh/Fast, independently reviewed each source. Root superseded their old Ransomware.live access failure and reconciled the complete graph.
+
+1. `srcEl8nau4uU0gZNol9gI`, [DeXpose](https://www.dexpose.io/lockbit-5-targets-toncan-digital-in-venezuela/): complete Firecrawl extraction (`01a06d47-a9fa-7071-9c84-f8fd585ae0e4`) identifies publication on 22 March and says the listing was reported on 21 March. The purported “Threat Actor Statement” is ordinary Toncan website marketing text. Its sole 800×600 target card (`0dc911e1…`) contains no actor artifact or data. Verdict: derivative corroboration/low.
+2. `vosojdINzwfoS1VVMoR_d`, [Ransomware.live](https://www.ransomware.live/id/dG9uY2FuZGlnaXRhbC5jb21AbG9ja2JpdDU): full Firecrawl (`01a06d47-a75e-743f-819d-cdaabb7f5207`) now exposes discovery on 30 March, an unexplained estimated attack date of 24 February and an incorrect US flag. Crucially, its only original 1280×1000 leak-site screenshot (`aed8f579…`) visibly shows a LockBit 5 card for `toncandigital.com`, uploaded/updated 14 March at 14:42:29 UTC, deadline 29 March and nine buttons labelled as additional links with stolen data. The capture shows neither linked files nor encryption/access evidence. Verdict: primary/medium for the actor-portal listing/date/deadline, not the underlying incident.
+3. `Kx7hKffBcI7oxzIp5-fOi`, [BreachSense](https://www.breachsense.com/breaches/toncan-digital-data-breach/): full Firecrawl (`01a06d47-a5d8-72cf-9a2f-f69e479c7ca4`) says discovery on 16 March, correctly describes the current Venezuelan company and reports leak size unknown. Its only image (`5290ab89…`) is a generic LockBit 3.0 logo despite the LockBit listing. The credential panel explicitly says external credentials need not relate to this event. Verdict: automated context/low.
+
+The preserved card's 14 March upload is the best public claim date; BreachSense says 16 March, DeXpose/RansomLook say 21 March and Ransomware.live says discovery on 30 March. Staging preserves those conflicts and the visible 29 March deadline without treating any date as a compromise date. No exact X/Twitter status exists. No victim statement, validated link/file, ransom note, forensic artifact, encryption or outage evidence was found. No Toncan duplicate exists.
+
+The guarded [row-315 transaction](incident-audit-staging/row-315-rtCGQ9FrPXuD-ZK0-OJkF.sql) passed all source/graph changes and postconditions with final `ROLLBACK`; it records the portal capture/date/deadline, changes the classification to an unconfirmed ransomware listing, clears unsupported impact certainty and invalidates 26 incident-local translations. No reviewed or production DML occurred.
+
+### Deferred-production checkpoint through row 315
+
+- Accounting: **157 applied + 158 staged + 45 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 316 using its existing exact owner/source proposals; do not duplicate its owner.

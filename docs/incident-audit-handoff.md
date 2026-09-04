@@ -2275,7 +2275,16 @@ Continue the economical one-owner/one-source-result workflow; exact X requires r
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
 
-### Latest deferred-production checkpoint: row 314
+### Latest deferred-production checkpoint: row 315
+
+- Accounting: **157 applied + 158 staged + 45 pending = 360**. Accepted exact Luna/xhigh/Fast owner `cli-315-r2`, session `01a0561b-7d14-7d91-8473-a1c698d54738`, one incident/three sources; Root reconciled exact Luna/xhigh/Fast helper `cli-315-source-r8`, session `01a05a18-588b-7261-a387-70ad69058e51`.
+- Root recovered all three pages through authenticated Firecrawl and opened their sole substantive images. Ransomware.live now preserves the actual LockBit 5 target card: uploaded 14 March, deadline 29 March and nine link buttons, but no visible linked data, access, encryption or impact.
+- `docs/incident-audit-staging/row-315-rtCGQ9FrPXuD-ZK0-OJkF.sql` passed final `ROLLBACK`; records date/deadline conflicts, makes the classification an unconfirmed listing, bounds impact and invalidates 26 translations. Database remains 360/1,330/662/6,849 with zero dangling references; no DML/deletion.
+- Resume row 316 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Prior deferred-production checkpoint: row 314
 
 - Accounting: **157 applied + 157 staged + 46 pending = 360**. Accepted exact Luna/xhigh/Fast owner `cli-314-r2`, session `01a0561b-7d02-7830-920b-885faa3980ab`, one incident/three sources; Root reconciled helper `inc_314_sources_r8`, session `01a05a16-2c3a-7432-a472-8caa87b35e2b`, Luna/xhigh with no Fast selector exposed by the collaboration interface.
 - Root superseded historical access failures: the DarkForums URL resolves to a complete canonical thread with apparent samples, and exact VECERT/CiscoCANFT statuses both render. Personal values were not reproduced; every substantive media reference was inspected.
