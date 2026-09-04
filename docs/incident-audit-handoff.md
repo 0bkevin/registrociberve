@@ -3232,3 +3232,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 334 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 334
+
+- Accounting: **157 applied + 177 staged + 26 pending = 360**. Accepted one-incident owner `cli-334-r3`, session `01a0562d-c172-7da2-aa3d-41214839e578`, and helper `cli-334-source-r8`, session `01a05a26-5b2a-7390-ac93-57ff739eb4aa`, exact Luna/xhigh/Fast.
+- Root recovered the complete canonical forum thread and nine replies, checked its sole logo and dead LimeWire item, recovered DiarioBitcoin, rendered its exact X/thread and inspected the AI hero/X original. The forum body contains apparent records; no PII is reproduced in audit docs.
+- `docs/incident-audit-staging/row-334-MI2toi6FSKEMLPkCb8NE7.sql` passed final `ROLLBACK`; canonicalizes both sources, separates the four named accounts and invalidates 26 translations. No reviewed/production DML.
+- No duplicate/deletion. Resume row 335 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
