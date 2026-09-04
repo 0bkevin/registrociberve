@@ -6450,3 +6450,17 @@ Authenticated You.com returned the tracker, public Rio identity and a DeXpose ar
 
 - Accounting: **157 applied + 129 staged + 74 pending = 360**.
 - Resume with row 287 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 287 — `mnCvSu9BwIRwg9pLNi2io` — Devman / Flor de Aragua mismatched target claim
+
+Verdict: retain the name/data claim at low confidence with a material unresolved identity defect; no ransomware, access, exfiltration, publication or impact is confirmed. Owner `cli-287-r2`, session `01a055ff-a16e-7700-b481-da787eeadce5`, exact Luna/xhigh/Fast, reviewed only this incident/two sources; helper `cli-287-source-r8`, session `01a059fc-63e3-7722-9028-f71555431b3b`, reviewed only those sources. Root independently reconciled both exact pages, their relevant images, entity identity, translations and duplicates.
+
+1. `7tyshklOPASQra2f3Dtxd`, Ransomware.live: direct and authenticated Firecrawl copies show an entry naming Productos Lácteos Flor de Aragua CA under Devman, discovery `2025-12-16 12:49 UTC`, an actor-derived `HR data, clients data, Financial data` description, and an estimated 10 December date. Critically, it links `www.unre.com`, whose DNS enrichment is Chinese/Feishu rather than the verified Venezuelan `flordearagua.com`. The tracker disclaims accessing stolen data (`Firecrawl markdown SHA-256 12aac1f46d25e4f1f6855898a8caaa3ff23656cdcfbd748ec8c10f3d2bce5baf`). Root also inspected its full 1280×42400 Devman portal capture (`SHA-256 ff20a910d34eafe0e45d510bb8ecad5b95312cea0c07ba24564a27a999ef89f0`); it does not authenticate the target or data.
+2. `KpzKs4-at7VqCrXVDfCmu`, DeXpose: the full canonical article repeats the same claim, domain and data categories and explicitly labels the target `China` (`Firecrawl markdown SHA-256 9dfcbfaae7116ae5c2c19de3e08e5393a8f2725e2404e8f6030734093fa24743`). Its 800×600 hero card visibly repeats `www.unre.com` and `Country: China` (`SHA-256 980f3635ab49e7d64e1a80aa2ee53297b4d19c7cd99c0bba955b33f8db0ffa46`). It is derivative, not independent validation.
+
+The official company site establishes the Venezuelan legal entity and `flordearagua.com`, not an incident. Authenticated You.com produced no further corroboration. No X/Twitter source exists. The guarded [row-287 transaction](incident-audit-staging/row-287-mnCvSu9BwIRwg9pLNi2io.sql) passed full execution with final `ROLLBACK`; it uses the 16 December observation date, changes classification to `undetermined/unconfirmed_target_list_claim`, retains data categories as allegations only, clears confirmed impact and invalidates 22 graph-confirmed changed translations. Victim, actor, title and URLs are unique. No deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 287
+
+- Accounting: **157 applied + 130 staged + 73 pending = 360**.
+- Resume with row 288 using its existing exact owner/source proposals; do not duplicate its owner.

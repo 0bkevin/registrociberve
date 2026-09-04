@@ -2783,3 +2783,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Victim/actor-date/title/URLs unique. Resume row 287 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 287
+
+- Accounting: **157 applied + 130 staged + 73 pending = 360**. Accepted owner `cli-287-r2`, session `01a055ff-a16e-7700-b481-da787eeadce5`, exact Luna/xhigh/Fast, reviewed only row 287/two sources; Root reconciled helper `cli-287-source-r8`.
+- Ransomware.live names Flor de Aragua but links Chinese `www.unre.com`; DeXpose repeats the same domain and explicitly says China. Root opened both complete pages and separately inspected the tracker’s 1280×42400 portal capture and DeXpose’s 800×600 card.
+- Official company identity is Venezuelan `flordearagua.com`; no incident confirmation. Authenticated You found no extra corroboration; no X source exists.
+- `docs/incident-audit-staging/row-287-mnCvSu9BwIRwg9pLNi2io.sql` passed final `ROLLBACK`; it bounds the claim/identity defect and invalidates 22 translations. No DML/deletion.
+- Victim/actor/title/URLs unique. Resume row 288 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
