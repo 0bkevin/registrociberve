@@ -2629,3 +2629,14 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - URL/title/victim-actor-date are unique; other CPNB/HvcKMvsoneria33 rows are distinct. Resume row 272 with `inc_272_row_2025` (`01a055f9-85b1-7a50-be60-290400820a71`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 272
+
+- Accounting: **157 applied + 115 staged + 88 pending = 360**. Accepted owner `inc_272_row_2025`, session `01a055f9-85b1-7a50-be60-290400820a71`, exact Luna/xhigh/Fast, reviewed only row 272 and both sources; Root reconciled the source-helper proposal.
+- Root recovered the exact current DarkForums post, superseding both proposals' source failure. It visibly supplies author, 11 October time, 30,000/3,000 allegation, a free external link and only a generic Army emblem—not a data sample.
+- The external landing is live and names a 274.68 MB RAR, but Root did not download potentially sensitive personal material; no manifest, sample, hash, provenance or validation is exposed. Hacker Alert independently loads only as a same-claim index with a 10 October timestamp.
+- T3 navigated the forum; direct retrieval exposed both sources and the landing. Authenticated You found no incident corroboration; Firecrawl was conserved. No X source exists.
+- `docs/incident-audit-staging/row-272-560eMcWQgGkFvLRncyAXL.sql` passed complete execution with final `ROLLBACK`; it preserves both displayed dates, normalizes the data-subject group, clears content/scale/impact certainty and invalidates 27 translations. No reviewed/production DML or deletion occurred.
+- Title/victim/URLs are unique; same-actor and FANB rows are distinct. Resume row 273 with `inc_273_row_2025` (`01a055fc-15fe-70c2-82b7-4331fff53f6c`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

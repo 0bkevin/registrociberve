@@ -6189,3 +6189,22 @@ The guarded [row-271 transaction](incident-audit-staging/row-271-eK5BJtAAjsb4kUV
 
 - Accounting: **157 applied + 114 staged + 89 pending = 360**.
 - Resume with row 272 using existing owner `inc_272_row_2025` (`01a055f9-85b1-7a50-be60-290400820a71`); do not duplicate it.
+
+## Incident 272 — `560eMcWQgGkFvLRncyAXL` — HvcKMvsoneria33 / alleged Venezuelan military archive
+
+Verdict: retain the visible actor claim and live file-host landing with low incident confidence; archive contents, subjects, military provenance, counts, access, exfiltration and impact remain unverified. Owner `inc_272_row_2025`, session `01a055f9-85b1-7a50-be60-290400820a71`, exact Luna/xhigh/Fast, reviewed only this incident and both sources; helper `cli-272-source-r8` reviewed only those sources. Root independently reconciled the complete graph, every URL, linked landing, relevant media, authenticated search and duplicates.
+
+1. `be3d5Tpw5VzGu0bPwPJnc`, DarkForums: the stored `.ru` URL now returns HTTP 301 to the identical `.as` path and the exact public post loads, superseding both proposals' source failure. It shows author `HvcKMvsoneria33`, timestamp `11-10-25, 01:42 AM` without timezone and title `Free 30k Venezuelan Military Data + 3k with images, ID numbers, and emails`. The body alleges 30,000 Venezuelan military records and 3,000 records with images of uniformed personnel, IDs and emails, offered free. Its only target image is a 424×640 Venezuelan Army emblem, not an alleged-data sample (SHA-256 `6a5b1dd7580c102f787debfda802ca13290024994d9fdd9693ccb9b3f86d9e51`). The generic 225×300 author avatar is identity decoration only (SHA-256 `3442b1a78e51d9ae8e728069fe1c3cc0fe164b8ee2c95f93f35df39c5be7e152`). The complete page HTML SHA-256 is `bdcdf863589c6163bffb954051f0a5e20bd37444c888b93d25b504a2a5bc0a3c`.
+2. The post's linked AnonFilesNew URL remains live and redirects to a landing named `Data Militar Venezuela.rar`, displaying 274.68 MB and `Expires: Never` (HTML SHA-256 `f9b7519cd4d999668ff4ce891cd20f3ea0d00435ebac972fba1ff6194114cfae`). Root did not download the 274 MB archive because it may contain sensitive personal material and because downloading it would not by itself establish authenticity or origin. The landing provides no manifest, sample, file hash or chain of custody.
+3. `uOqSwT-lajPdTohhhH3mM`, Hacker Alert / Spcnet Labs: exact entry 154471 loads and shows the same title, source `Darkforums[.]st`, author, publication `10 Oct 2025`, update `2025-10-10 23:39:14`, and catalog labels `CRITICAL: Dataleak`/`Deep web`. It contains no dataset, sample, target media, hash or method; its only images are decorative UI icons. The complete page HTML SHA-256 is `50424e7c6e36171f026671e4817a90fbaf5423f1f2f5391b470f976e9e44ff2c`.
+
+The Hacker Alert time and forum time straddle 10/11 October by roughly two hours, but no timezone is stated; the audit preserves both rather than inventing a conversion. Hacker Alert indexes the same claim and is not independent confirmation. The victim is normalized from a critical government organization to a `data_subject_group`/person group because the post alleges records about personnel and names no compromised agency or system.
+
+Authenticated You.com found no corroboration of the exact claim. Firecrawl was conserved because both sources and the linked landing were directly recoverable. No X/Twitter source exists. The title, subject group and both exact URLs are unique; other HvcKMvsoneria33/FANB records concern different dates, actors, targets or posts. Root's changed-record scope contains 27 translations; unchanged relation/global victim-industry translations and the shared actor profile remain.
+
+The guarded [row-272 transaction](incident-audit-staging/row-272-560eMcWQgGkFvLRncyAXL.sql) passed complete execution with final `ROLLBACK`; it canonicalizes DarkForums, records the live landing and precise date conflict, normalizes the alleged data-subject group, bounds all content/scale/impact claims and invalidates 27 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 272
+
+- Accounting: **157 applied + 115 staged + 88 pending = 360**.
+- Resume with row 273 using existing owner `inc_273_row_2025` (`01a055fc-15fe-70c2-82b7-4331fff53f6c`); do not duplicate it.
