@@ -6111,3 +6111,22 @@ The guarded [row-267 transaction](incident-audit-staging/row-267-bGTC2o7fJirGLxW
 
 - Accounting: **157 applied + 110 staged + 93 pending = 360**.
 - Resume with row 268 using existing owner `cli-268-r2` (`01a055f3-bdaa-70d3-92f0-ae6590319ae2`); do not duplicate it.
+
+## Incident 268 — `Y30st5avYxNuYezJU1Xs-` — malconguerra2 / Cordialito apparent row sample
+
+Verdict: retain the visible claim and apparent row sample, while leaving its authenticity, Cordialito provenance, 423,000-line/110 MB scale, access, exfiltration and impact unconfirmed. Owner `cli-268-r2`, session `01a055f3-bdaa-70d3-92f0-ae6590319ae2`, exact Luna/xhigh/Fast, reviewed only this incident and its source; source helper `cli-268-source-r8` reviewed only that source. Root independently reconciled the graph, current source, all five pages, each embedded image, official site, authenticated search and duplicates.
+
+`BneUJcZ4qRoJgwtsRANy-`, DarkForums: the stored `.ru` URL now returns HTTP 301 to the identical `.as` path, which loads. This supersedes the owner/helper inaccessible-source observations. The exact page identifies `malconguerra2`, title `VENEZUELA CORDIALITO leaks betting house 423K lines` and publication `09-10-25, 01:08 AM`, correcting the stored 8 October date to 9 October. It alleges CSV, 423K lines and 110 MB and enumerates identity, contact, account and access-related fields. The supposed sample URL is login-gated; a page-three reply reports it broken. Generic reactions over five pages provide no independent validation.
+
+Root inspected every embedded image URL separately. `public-1.jpg` is a 300×60 Cordialito.la wordmark (SHA-256 `c093b50a8cc59125a21782c91ee3abc57c251a5d4d9f63a989b91291b35f27c0`). `public.jpg` is a 1366×452 promotional banner (SHA-256 `10f241e0e3c5565db7e4a0ad627c28a6ca98d38efdc0cba7c413fbdcf55d93cb`). `sample-cordialito.jpg` is a 2048×1102 apparent spreadsheet-row capture containing sensitive identity/contact/account data and apparent plaintext credentials (SHA-256 `c4a4ca6aa2f4acafc0d7451e4649fe37c4ce89fd3a70af1a8558b6d24f3c0ad2`). The audit does not reproduce any values or identities. The capture establishes publication of an apparent sample, not its authenticity, origin, completeness or representativeness.
+
+The exact source loaded in T3 Chromium, and direct HTML recovered all five pages. `cordialito.la` responds and describes Cordialito as a Venezuelan betting house, confirming target identity but not the incident. Authenticated You.com found no incident corroboration. Firecrawl was not spent because browser/direct retrieval exposed the complete public material. No X/Twitter source exists.
+
+Cordialito, domain, exact URL, normalized title and actor/date combination are unique. Root's changed-record query found 19 translations, one more than both proposals because they omitted the changed incident-attacker relation.
+
+The guarded [row-268 transaction](incident-audit-staging/row-268-Y30st5avYxNuYezJU1Xs-.sql) passed complete execution with final `ROLLBACK`; it corrects 8 to 9 October, records the apparent sample without exposing personal data, clears confirmed count/impact and invalidates 19 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 268
+
+- Accounting: **157 applied + 111 staged + 92 pending = 360**.
+- Resume with row 269 using existing owner `cli-269-r2` (`01a055f3-bdb4-7e43-9229-df92064bbb37`); do not duplicate it.

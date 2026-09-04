@@ -2588,3 +2588,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Milicia/URL are unique; possible overlap with broader FANB rows 265/300 is deferred through row 300. Resume row 268 with `cli-268-r2` (`01a055f3-bdaa-70d3-92f0-ae6590319ae2`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 268
+
+- Accounting: **157 applied + 111 staged + 92 pending = 360**. Accepted owner `cli-268-r2`, session `01a055f3-bdaa-70d3-92f0-ae6590319ae2`, exact Luna/xhigh/Fast, reviewed only row 268 and its source; Root reconciled the source-helper proposal.
+- Root proved `.ru → .as`, corrected the visible date from 8 to 9 October, recovered all five pages and inspected all three embedded images. The apparent row capture contains sensitive PII/credential material; no values are reproduced. The hidden file is reported broken.
+- T3/direct retrieval recovered the complete public source; authenticated You found no corroboration and Firecrawl was conserved. The live official site validates Cordialito identity only; no X source exists.
+- `docs/incident-audit-staging/row-268-Y30st5avYxNuYezJU1Xs-.sql` passed complete execution with final `ROLLBACK`; it bounds the samples/data/scale and invalidates Root's explicit 19 changed translations. No reviewed/production DML or deletion occurred.
+- Cordialito/domain/URL/title/actor-date are unique. Resume row 269 with `cli-269-r2` (`01a055f3-bdb4-7e43-9229-df92064bbb37`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
