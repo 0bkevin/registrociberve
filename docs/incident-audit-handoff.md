@@ -2497,3 +2497,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Montalbán and all three URLs are unique. Resume row 259 with existing owner `cli-259-r2` (`01a055f3-bd9b-7cf2-9874-8d7131980a40`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 259
+
+- Accounting: **157 applied + 102 staged + 101 pending = 360**. Accepted owner `cli-259-r2`, session `01a055f3-bd9b-7cf2-9874-8d7131980a40`, exact Luna/xhigh/Fast, reviewed only row 259 and its source; Root reconciled the source-helper proposal.
+- The owner saw the `.ru` domain as inaccessible. Root later proved it now returns 301 to the same path on `darkforums.as`, and rendered the exact complete post: notalive claims 11,381 lines, `.db` and enumerated personal-data headers, but supplies no attachment, sample, hash, origin or access evidence.
+- T3 browser, direct HTML and authenticated Firecrawl agreed. Root separately inspected the generic 1000×1000 avatar (SHA-256 `4450e97934a2fad71b9334678d38326e829ddc130a8e441293192140c599bf6e`). You/Wayback added no corroboration; no X source exists.
+- `docs/incident-audit-staging/row-259-pcsfoOIJN7m2d4mOfQzfZ.sql` passed complete execution with final `ROLLBACK`; it preserves the visible text only as an allegation, clears confirmed impact and invalidates Root's explicit 18 translations. No reviewed/production DML or deletion occurred.
+- Other government/notalive rows are distinct and the URL is unique. Resume row 260 with `cli-260-r2` (`01a055f3-bd85-7731-9324-69d98ac39a89`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

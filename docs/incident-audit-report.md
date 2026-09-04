@@ -5950,3 +5950,20 @@ The guarded [row-258 transaction](incident-audit-staging/row-258-KddkP6mISkqkJQg
 
 - Accounting: **157 applied + 101 staged + 102 pending = 360**.
 - Resume with row 259 using existing owner `cli-259-r2` (`01a055f3-bd9b-7cf2-9874-8d7131980a40`); do not duplicate it.
+
+## Incident 259 — `pcsfoOIJN7m2d4mOfQzfZ` — notalive / claimed Venezuelan-government database
+
+Verdict: retain the visible, target-specific actor claim, but do not confirm the alleged dataset, its government origin, access, exfiltration or impact. Owner `cli-259-r2`, session `01a055f3-bd9b-7cf2-9874-8d7131980a40`, exact Luna/xhigh/Fast, reviewed only this incident and its source. Root independently reconciled the complete graph, exact source and migration, all associated media, authenticated extraction/search, archives and duplicates.
+
+`Ln2-z5vZlHF_OtDkHZR6p`, DarkForums: the stored `.ru` URL currently returns HTTP 301 to the identical path at `darkforums.as`, which returns HTTP 200 and rendered completely in T3 Chromium. The exact thread is visibly by `notalive`, timestamped `20-08-25, 09:18 AM`, and claims `LÍNEAS: 11381`, `FORMATO: .db` plus headers for identity, names, birth date, occupation, telephone, geography, address and email. There is no attachment, download link, sample, hash, source system or proof of access. Root's direct HTML and authenticated Firecrawl extraction independently recovered the same page text. This supersedes the owner's earlier NXDOMAIN/inaccessible observation and demonstrates the claim, not its truth.
+
+The only post-associated image is the account's generic 1000×1000 white-X-over-eye avatar, not incident evidence; Root inspected it separately, SHA-256 `4450e97934a2fad71b9334678d38326e829ddc130a8e441293192140c599bf6e`. Wayback returned no exact capture. Authenticated You.com search found no target-specific independent corroboration. No X/Twitter source exists.
+
+The shared government victim appears in separate March and November claims, while notalive appears again for Universidad de Carabobo on 22 August; the victims, dates and source posts differ. The exact URL is unique. Root's explicit translation scope found 18 changed incident-local rows, including the attacker relation, rather than the owner's proposed 17; shared attacker/victim profiles and the unchanged victim edge remain intact.
+
+The guarded [row-259 transaction](incident-audit-staging/row-259-pcsfoOIJN7m2d4mOfQzfZ.sql) passed complete execution with final `ROLLBACK`; it preserves the visible 11,381/.db/header assertions only as actor allegations, removes confirmed data/people/system impact, and invalidates 18 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 259
+
+- Accounting: **157 applied + 102 staged + 101 pending = 360**.
+- Resume with row 260 using existing owner `cli-260-r2` (`01a055f3-bd85-7731-9324-69d98ac39a89`); do not duplicate it.
