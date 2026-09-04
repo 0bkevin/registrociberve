@@ -2691,3 +2691,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - SINCOOP/Kazu/title/URLs are unique; the later SUNACOOP record is distinct. Resume row 278 with `cli-278-r2` (`01a055ff-a095-7e42-93de-8e7fae854185`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 278
+
+- Accounting: **157 applied + 121 staged + 82 pending = 360**. Accepted owner `cli-278-r2`, session `01a055ff-a095-7e42-93de-8e7fae854185`, exact Luna/xhigh/Fast, reviewed only row 278 and all five sources; Root reconciled helper `inc_278_sources_r8`, session `01a059ec-fcb9-72a2-969a-73b0f3fc6a73`.
+- Root recovered the exact RedPacket archive, live BreachSense/BlackFog pages and media. Firecrawl authenticated access recovered the complete Scribd document, which does name Coral and labels it leaked but supplies no artifact or validation. Authenticated You found no independent incident confirmation.
+- T3 was explicitly unavailable, so Root rendered the exact FalconFeeds X card through the official embed in Playwright Chromium. Account, text, timestamp and its sole media item were visibly verified; the original image shows only three actor-portal cards. No HTTP-only X conclusion was used.
+- `docs/incident-audit-staging/row-278-zunfxYaPfhkTDjMHTM_3f.sql` passed final `ROLLBACK`; it corrects all five sources, confines the record to an unconfirmed listing and invalidates 38 changed translations. No reviewed/production DML or deletion occurred.
+- Coral/title/actor-date/four URLs are unique; the shared BlackFog roundup concerns another target. Resume row 279 with `cli-279-r2` (`01a055ff-a1fe-7bb1-8cac-58a9ec704af2`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
