@@ -2275,6 +2275,16 @@ Continue the economical one-owner/one-source-result workflow; exact X requires r
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
 
+### Latest deferred-production checkpoint: row 310
+
+- Accounting: **157 applied + 153 staged + 50 pending = 360**. Accepted exact Luna/xhigh/Fast owner `cli-310-r2`, session `01a05615-de45-7a32-a137-37ae3bbb6d43`, one incident/eight sources; Root reconciled its separate Luna/xhigh/Fast source proposal.
+- Root checked all eight stored pages and substantive images, added and rendered the exact Zavarce and VECERT posts, and opened their sole original media. El Pitazo's direct capture preserves the later CEO clarification that names/photos of approximately 30,000 drivers did leak; it supersedes the initial “attempt/no compromise” wording only on that narrow point.
+- GordonFreeman attribution, public dataset/sample, precise vector and all other data fields remain unverified. Shared RAPIKOM coverage is a distinct incident, not a duplicate.
+- `docs/incident-audit-staging/row-310-UacgPE1qSXFFVjeMZhRG0.sql` passed final `ROLLBACK`; adds two sources/two chronology events, corrects provenance and invalidates 42 translations. No DML/deletion.
+- Resume row 311 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
 ### Latest deferred-production checkpoint: row 306
 
 - Accounting: **157 applied + 149 staged + 54 pending = 360**. Accepted exact Luna/xhigh/Fast owner `inc_306_row_2026`, one incident/four sources; Root reconciled exact Luna/xhigh/Fast helper `cli-306-source-r8`, session `01a05a0b-3b31-7522-b73f-0ee2d2f05b6f`.
