@@ -7251,3 +7251,21 @@ The guarded [row-331 transaction](incident-audit-staging/row-331-5A9TrA9Q92xro0I
 - Accounting: **157 applied + 174 staged + 29 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 332 using its recovered exact owner/source proposals; do not duplicate its owner.
+
+## Incident 332 — `0c_9p24sq6-JtiM-Rxjqz` — visually preserved Payload/Meditron listing
+
+Verdict: retain a visible listing attributed to Payload, while rejecting confirmed intrusion, ransomware execution, encryption, exfiltration, data authenticity and impact. Owner `cli-332-r3`, session `01a0562d-c216-7ad0-bfa3-2f6feb926005`, and helper `cli-332-source-r8`, session `01a05a26-5af5-7331-a9d4-43d20d80b771`, were exact Luna/xhigh/Fast and each reviewed only this incident/three stored sources. Root independently recovered the tracker/index/detail pages and inspected every substantive image.
+
+1. `gf_xFh4Jp-PasBGZ5FRf-`, [Ransomware.live](https://www.ransomware.live/id/bWVkaXRyb24uY29tLnZlQHBheWxvYWQ=): complete authenticated Firecrawl (`01a06dc1-c863-7638-aabb-745643d94434`) records discovery at 18:04 UTC on 23 April, Payload, Venezuela and healthcare. Root opened the full 8200-pixel actor-portal capture and inspected it in six crops; the Meditron card visibly contains `meditron.com.ve`, 102 GB and a countdown (`bd532f73…`). The separate site logo is generic (`403d7e13…`). The tracker disclaimer says it indexes publicly visible operator/open-web information. Verdict: strongest listing provenance/medium, not technical confirmation.
+2. `TeLH0KmCBBj-yD2anjBFj`, the same [Ransomware.live URL](https://www.ransomware.live/id/bWVkaXRyb24uY29tLnZlQHBheWxvYWQ=): inspected independently and found byte-for-byte equivalent in destination/content to source 1. Verdict: duplicate context only/low; it cannot be counted as corroboration and is an approval-only retirement candidate.
+3. `ud3z4VUCMNdTR75Fpi80z`, canonicalized from the [BreachSense April index](https://www.breachsense.com/breaches/2026/april/) to its [Meditron case page](https://www.breachsense.com/breaches/meditron-data-breach/): authenticated Firecrawl recovered both (`01a06dc1-c544-7361-96c6-bc4ef5cdef50`, `01a06dc2-4159-76c1-99a8-4dca2d118b9f`). They show discovery on 24 April, Payload and 102 GB, but no actor URL, sample, hash or technical validation. Its only image (`5b848c46…`) is a generic data-breach word cloud. Verdict: independent tracker indexation/medium, not breach confirmation.
+
+Ransomware.live's FortiBleed panel and BreachSense's credential-exposure panel are separate enrichment. BreachSense explicitly says its credentials are not necessarily related to the ransomware listing; neither establishes an incident vector. The actor-claim date therefore remains unknown, while 23 April is the earliest tracker-publication date. Classification becomes an unconfirmed actor claim, and every actual-impact and severity dimension is unknown. No X source is attached.
+
+The guarded [row-332 transaction](incident-audit-staging/row-332-0c_9p24sq6-JtiM-Rxjqz.sql) passed every update and postcondition with final `ROLLBACK`; it corrects all three sources, bounds dates/classification/impact and invalidates the 37 translations matched by the current standard predicate. No reviewed/production DML occurred. No incident duplicate exists.
+
+### Deferred-production checkpoint through row 332
+
+- Accounting: **157 applied + 175 staged + 28 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 333 using its recovered exact owner/source proposals; do not duplicate its owner.

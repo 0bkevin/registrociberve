@@ -3214,3 +3214,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate. Contrapunto is an approval-only derivative-source retirement candidate. Resume row 332 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 332
+
+- Accounting: **157 applied + 175 staged + 28 pending = 360**. Accepted one-incident owner `cli-332-r3`, session `01a0562d-c216-7ad0-bfa3-2f6feb926005`, and helper `cli-332-source-r8`, session `01a05a26-5af5-7331-a9d4-43d20d80b771`, exact Luna/xhigh/Fast.
+- Root recovered the complete Ransomware.live page and both BreachSense pages through authenticated Firecrawl, inspected the full actor-portal screenshot in six crops and checked the two generic images separately. The Meditron card visibly shows the domain, 102 GB and a countdown, but no sample or technical proof.
+- `docs/incident-audit-staging/row-332-0c_9p24sq6-JtiM-Rxjqz.sql` passed final `ROLLBACK`; canonicalizes all three sources, bounds every claim/impact and invalidates 37 translations. No reviewed/production DML.
+- No incident duplicate. The second exact Ransomware.live URL is an approval-only duplicate-source retirement candidate. Resume row 333 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
