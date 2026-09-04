@@ -2275,6 +2275,15 @@ Continue the economical one-owner/one-source-result workflow; exact X requires r
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
 
+### Latest deferred-production checkpoint: row 240
+
+- Accounting: **157 applied + 83 staged + 120 pending = 360**. Accepted owner `inc_240_row_2024`, durable session `01a05687-4dee-7532-9aab-ed58efd13fc3`, exact Luna/xhigh/Fast, reviewed only row 240 and both sources.
+- Root visibly rendered the exact DarkEye X post, inspected its sole 1767×748 original, opened the complete 0.zone issue and reconciled entity identity/searches/duplicates. The image preserves a rootkik claim and apparent sample; neither source authenticates a breach or dataset.
+- `docs/incident-audit-staging/row-240-x6g47Hnsww7c61Fvzux1L.sql` passed `ROLLBACK`; it corrects 12/13 December chronology, removes confirmed leak/count/impact certainty and invalidates 27 translations. No DML occurred.
+- Victim/actor/URLs are unique; no deletion candidate. Resume row 241 with `cli-241-r2` (`01a055e8-4df9-73d3-9538-c1e2646d8a65`).
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
 ### Latest deferred-production checkpoint: row 238
 
 - Accounting: **157 applied + 81 staged + 122 pending = 360**. Accepted exact replacement owner session `01a0568d-f214-76f0-8e0f-5d96b6e3cc1e`, Luna/xhigh/Fast-priority, for only row 238; its Luna parent only transported the result and is not counted as another owner.

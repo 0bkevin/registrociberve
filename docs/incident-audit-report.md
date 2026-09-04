@@ -5594,3 +5594,19 @@ Victim, domain and URLs are unique across the inventory. The guarded [row-239 tr
 
 - Accounting: **157 applied + 82 staged + 121 pending = 360**.
 - Resume with row 240 using its existing individual Luna/xhigh/Fast owner `inc_240_row_2024`; do not duplicate the assignment.
+
+## Incident 240 — `x6g47Hnsww7c61Fvzux1L` — rootkik / Districueros el Canguro
+
+Verdict: retain a browser-verifiable monitoring post, forum screenshot and 0.zone record as an unconfirmed claim; do not treat the visible apparent sample as proof of a breach. Owner `inc_240_row_2024`, durable session `01a05687-4dee-7532-9aab-ed58efd13fc3`, exact Luna/xhigh/Fast, reviewed only this incident and its two sources. Its final text mistakenly treated an older empty result as its own ownership limitation; durable thread metadata confirms this session itself is the exact owner, and Root adjudicated its substantive proposal.
+
+1. `SXt5FMktt2gfSdPDXnQDA`, exact DarkEye X status: Root visibly rendered the complete post from DarkEye / `@darkeye_team`, Snowflake `2024-12-13T09:14:49.072Z` / 05:14:49 VET, and its sole image. The post says rootkik allegedly leaked CANGURO C.A. data and claims more than 50,000 emails, phone numbers and personal information. The 1767×748 original shows a forum-style post attributed to rootkik, dated Thursday 12 December at 18:13 and modified at 18:15, plus a small apparent personal/bank-data sample. It was separately inspected without reproducing personal values; SHA-256 `2c8b42a3947fd9b747df0c22e915ef21f278e9c5fe17c61cd31de77ec6e07b3d`. This is strong provenance for the claim and apparent sample, but does not authenticate data, victim-system provenance, access, count, fields or impact.
+2. `NI9FIaJbsqJwOiwIiGEKX`, 0.zone issue 559: the complete 13 December page rendered in T3 Chromium and a separate authenticated Firecrawl extraction returned the same target block: CANGURO C.A., Venezuela, rootkik, small sample, 50,000 and claimed email/phone/name fields. The page explicitly says 0.zone does not judge authenticity or test the five monitored events. It is secondary corroboration of claim circulation, not independent technical confirmation.
+
+Official Canguro terms separately confirm `DISTRICUEROS EL CANGURO CA`, its RIF, Venezuelan address and `cangurovenezuela.com`; they do not confirm the incident. Firecrawl extracted that page separately. Narrow You.com search found only company identity, not validation. Victim, actor and both URLs are unique across 360 incidents; no duplicate or deletion candidate exists.
+
+The guarded [row-240 transaction](incident-audit-staging/row-240-x6g47Hnsww7c61Fvzux1L.sql) passed full execution with final `ROLLBACK`. It distinguishes the 12 December forum-claim date from 13 December publication, retains only claim-level attribution and apparent-sample language, removes confirmed leak/count/impact certainty and invalidates 27 changed incident-local translations. No production/reviewed DML or deletion occurred.
+
+### Deferred-production checkpoint through row 240
+
+- Accounting: **157 applied + 83 staged + 120 pending = 360**.
+- Resume with row 241 using existing owner `cli-241-r2` (`01a055e8-4df9-73d3-9538-c1e2646d8a65`); do not duplicate it.
