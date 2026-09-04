@@ -2548,3 +2548,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - The 2017 and 2026 INCES records are distinct; URL/count are unique. Resume row 264 with `cli-264-r2` (`01a055f3-bd2b-7b93-9579-38816ccd5741`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 264
+
+- Accounting: **157 applied + 107 staged + 96 pending = 360**. Accepted owner `cli-264-r2`, session `01a055f3-bd2b-7b93-9579-38816ccd5741`, exact Luna/xhigh/Fast, reviewed only row 264 and its source; Root reconciled the source-helper proposal.
+- The exact public X Forums page confirms an `Admin WP Login` title for ipasme.gob.ve, X Forum Bot, 16 September and the WordPress-related category, but its body is sign-in gated and exposes no credential or access proof.
+- Direct browser/curl saw DNSProxy; authenticated Firecrawl recovered the public page for one credit and Jina independently matched core metadata. The sole author avatar is generic; no target attachment or X source exists. You found no corroboration.
+- `docs/incident-audit-staging/row-264-8pTQQTWU42StNDDDoTFqd.sql` passed complete execution with final `ROLLBACK`; it clears the Sep16/17 discrepancy, credential/access/impact certainty and invalidates 17 translations. No reviewed/production DML or deletion occurred.
+- IPASME/title/domain/URL are unique. Resume row 265 with `cli-265-r2` (`01a055f3-bd36-79d2-8572-7c87ddb9ffb6`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

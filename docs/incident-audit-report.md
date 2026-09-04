@@ -6037,3 +6037,20 @@ The guarded [row-263 transaction](incident-audit-staging/row-263-YAgw_eo4-h0swB4
 
 - Accounting: **157 applied + 106 staged + 97 pending = 360**.
 - Resume with row 264 using existing owner `cli-264-r2` (`01a055f3-bd2b-7b93-9579-38816ccd5741`); do not duplicate it.
+
+## Incident 264 — `8pTQQTWU42StNDDDoTFqd` — X Forum Bot / IPASME WordPress-login title
+
+Verdict: retain the exact public forum-title claim with low incident confidence; do not treat it as a visible credential, valid login, access, intrusion or impact. Owner `cli-264-r2`, session `01a055f3-bd2b-7b93-9579-38816ccd5741`, exact Luna/xhigh/Fast, reviewed only this incident and its source. Root independently reconciled the complete graph, exact page, extraction paths, associated media, authenticated search, official-domain context and duplicates.
+
+`IsCNBhRbph8jfpuSyZXrO`, X Forums: the canonical public thread is titled `WP-LOGIN www.ipasme.gob.ve - Admin WP Login`, identifies `X Forum Bot` as starter, gives 16 September 2025 as the start date, and places it under `Spamming / SMTP - Shell- Cpanel - Wordpress`. The public post body says the viewer must sign in or register; it exposes no credential, administration URL, target screenshot, login result, access evidence or incident description. Two March 2026 `good`/thanks replies are not independent validation. The forum currently describes X Forum Bot as an automated administrator account with about 499,000 messages, so it is retained as publication identity rather than treated as the attacker.
+
+Root's direct T3 browser and curl reached the current DNSProxy `One More Step` check. Authenticated Firecrawl recovered the complete public thread for one credit, including the gate, and an independent Jina exact-page retrieval matched title, author, date and category. These establish the visible metadata, not the implied credential or incident. Root separately inspected the author's generic 96×96 XF-logo avatar (SHA-256 `76291607a34048499971d4df0efbf6ed64adacbe007058164d412b7f96a5d590`); no target-specific attachment exists. Wayback timed out without a usable capture. Authenticated You.com search found official IPASME services but no independent claim confirmation. Current HTTPS connection failure is not attributed historically to the thread. No X/Twitter source exists.
+
+IPASME, the WordPress title, domain and exact URL are unique in the inventory. Root's explicit graph scope found 17 changed incident-local translations and preserves the victim-industry translation.
+
+The guarded [row-264 transaction](incident-audit-staging/row-264-8pTQQTWU42StNDDDoTFqd.sql) passed complete execution with final `ROLLBACK`; it uses 16 September as publication date, clears the erroneous 17 September chronology and all credential/access/impact certainty, treats X Forum Bot as an automated publisher, and invalidates 17 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 264
+
+- Accounting: **157 applied + 107 staged + 96 pending = 360**.
+- Resume with row 265 using existing owner `cli-265-r2` (`01a055f3-bd36-79d2-8572-7c87ddb9ffb6`); do not duplicate it.
