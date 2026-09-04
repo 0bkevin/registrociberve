@@ -3105,3 +3105,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No X source or duplicate. Resume row 320 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 320
+
+- Accounting: **157 applied + 163 staged + 40 pending = 360**. Accepted owner `inc_320_row_2026`, session `01a0561c-9187-7823-a510-e68dc6e61dfc`, exact Luna/xhigh/Fast, reviewed only row 320/six stored sources; Root reconciled exact Luna/xhigh/Fast helper `cli-320-source-r8`, session `01a05a18-5871-7251-b1a7-3b994d000948`.
+- Root recovered all six pages with authenticated Firecrawl, inspected each substantive article image, rendered five exact X posts and inspected every original. The actor's sole 65-second video was played and reviewed at seven intervals; it shows SmartOLT metrics/nodes/devices. Fibex's named infrastructure director confirmed the video and limited access/data visibility while denying core compromise, financial data or modification/deactivation privilege.
+- `docs/incident-audit-staging/row-320-6T_CEZzPTyxVobEqPg5kS.sql` passed final `ROLLBACK`; adds the exact actor source and response chronology, corrects every stored source, bounds impact and invalidates 30 translations. No DML/deletion.
+- No duplicate. Resume row 321 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
