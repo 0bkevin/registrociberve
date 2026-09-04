@@ -2681,3 +2681,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - URL/title are unique; same-victim/actor rows are distinct. Resume row 277 with `cli-277-r2` (`01a055ff-a204-77a0-b84a-a008bb70e99b`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 277
+
+- Accounting: **157 applied + 120 staged + 83 pending = 360**. Accepted owner `cli-277-r2`, session `01a055ff-a204-77a0-b84a-a008bb70e99b`, exact Luna/xhigh/Fast, reviewed only row 277 and its source; Root reconciled helper `cli-277-source-r8`, session `01a059ec-a59e-7922-8e4b-79e571dc9a42`.
+- Root recovered BreachSense and its generic Kazu wordmark, then added the materially stronger RansomLook target capture. It visibly alleges July 18, 55,050 records, 36.3 MB and USD 200/BTC-XMR but exposes no sample/file and the tracker disclaims independent verification.
+- Authenticated Firecrawl recovered the captcha-blocked CronUp daily list; authenticated You and the official SINCOOP portal supplied no incident confirmation. T3 was unavailable and no incident X source exists.
+- `docs/incident-audit-staging/row-277-GMfAVkM-T9cyrjGY_Sf4T.sql` passed final `ROLLBACK`; it fixes Nov10/Nov11 versus claimed July chronology, clears scale/impact certainty, adds RansomLook and invalidates 22 translations. No DML/deletion.
+- SINCOOP/Kazu/title/URLs are unique; the later SUNACOOP record is distinct. Resume row 278 with `cli-278-r2` (`01a055ff-a095-7e42-93de-8e7fae854185`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

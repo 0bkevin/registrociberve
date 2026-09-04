@@ -6279,3 +6279,19 @@ The guarded [row-276 transaction](incident-audit-staging/row-276-ytYUi4iVfC_IynX
 
 - Accounting: **157 applied + 119 staged + 84 pending = 360**.
 - Resume with row 277 using existing owner `cli-277-r2` (`01a055ff-a204-77a0-b84a-a008bb70e99b`); do not duplicate it.
+
+## Incident 277 — `GMfAVkM-T9cyrjGY_Sf4T` — Kazu / SINCOOP listing
+
+Verdict: retain the Kazu/SINCOOP listing and target-specific tracker capture as a low-confidence sale/leak claim. The alleged July dump, 55,050 records, 36.3 MB, USD 200 price, content, origin, access, exfiltration and impact remain unverified. Owner `cli-277-r2`, session `01a055ff-a204-77a0-b84a-a008bb70e99b`, exact Luna/xhigh/Fast, reviewed only this incident and stored source; helper `cli-277-source-r8`, session `01a059ec-a59e-7922-8e4b-79e571dc9a42`, reviewed only that source. Root independently reconciled the graph, both attached sources, each relevant image, contextual sources, authenticated search and duplicates.
+
+1. `vl-JAiuVSWoCulq7D9Bu9`, BreachSense: the exact page is live and says victim `sincoop.mpcomunas.gob.ve`, actor Kazu, discovery 11 November 2025 and leak size 36.3 MB. Its schema confirms publication/modification that day. It exposes no original Kazu URL, sample, file, count, price, hash, provenance or validation. Its sole incident-facing image is only a generic 550×423 Kazu wordmark (`SHA-256 876b48982aa2bf973016c3dc1932da8e1cdd9ae0f737e2c6769f74e13798feb5`; page HTML `3412f31c26b7182693a55dc8891d2eefb87eb09ed6591cd0e266c26bc9dfd5ff`).
+2. Added `audit-row277-ransomlook`, RansomLook: the group page records the same target on 10 November at 19:36 and preserves a 2000×1326 target-specific screenshot. It visibly alleges `Dump Date 2025-07-18`, USD 200, BTC/XMR, 36.3 MB and 55,050 records; its Samples area is only a generic icon and exposes no sample data (`SHA-256 505ae09fffcdf408206a80584d3df29654b4bcc751477753293d49170fd5e8da`; page `ead8698bbfa6bd01601746b323e144d2189bd780b5c0ba9a2c3414e5c2399c3e`). The embedded record has no original link or magnet. RansomLook explicitly says it tracks public operator claims without independent victim verification.
+
+Direct CronUp retrieval hit a captcha, so Root used one authenticated Firecrawl scrape to recover the complete 10 November feed; it lists the target and Kazu but no details or independent validation (`markdown SHA-256 fffed33ae8bad4d4aa5b1b7749ec0f525ce38e5860f23318810be0bfd39b3990`). The live official SINCOOP portal confirms the entity/function only and has no incident notice. Authenticated You returned RansomLook, HackNotice and institutional context, not independent confirmation. T3 was unavailable; no incident-specific X source exists or was accepted.
+
+The apparent July date remains a claimed dump date, not an event date. The first recovered public listing is 10 November; BreachSense follows on 11 November. The exact distinction between the old listed domain and current `sincoop.sunacoop.gob.ve` remains unresolved. The guarded [row-277 transaction](incident-audit-staging/row-277-GMfAVkM-T9cyrjGY_Sf4T.sql) passed complete execution with final `ROLLBACK`; it adds RansomLook, records its screenshot, corrects chronology/classification/impact and invalidates 22 changed translations. Shared entity/industry translations remain. SINCOOP/Kazu/title/URLs are unique; the later SUNACOOP incident is distinct. No deletion or merge occurred.
+
+### Deferred-production checkpoint through row 277
+
+- Accounting: **157 applied + 120 staged + 83 pending = 360**.
+- Resume with row 278 using existing owner `cli-278-r2` (`01a055ff-a095-7e42-93de-8e7fae854185`); do not duplicate it.
