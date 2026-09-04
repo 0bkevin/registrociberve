@@ -3241,3 +3241,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 335 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 335
+
+- Accounting: **157 applied + 178 staged + 25 pending = 360**. Accepted one-incident owner `cli-335-r3`, session `01a0562d-c22c-7a62-9904-e7aeee744ff4`, and helper `cli-335-source-r8`, session `01a05a26-5b69-7521-b871-011daa46149c`, exact Luna/xhigh/Fast; additional source proposal `inc_335_sources_r9` was reconciled but not treated as another owner.
+- Root recovered all fourteen URLs, both canonical forum pages and the exact embedded VECERT post with authenticated Firecrawl; rendered three exact X posts; inspected all six X originals, ten forum samples and every substantive article image. Apparent PII exists in the forum but is not reproduced in the repository.
+- `docs/incident-audit-staging/row-335-y3gqgb0mfajM5DddGQAF4.sql` passed final `ROLLBACK`; canonicalizes the forum, separates GordonFreeman/L4TAMFUCK3R$/Izanagi/YoSoyGroot, clears normalized counts and invalidates 104 translations. No reviewed/production DML.
+- No incident duplicate. Cashea is a separate claim. Duplicate Correo source and inaccessible HackNotice are approval-only source-retirement candidates. Resume row 336 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
