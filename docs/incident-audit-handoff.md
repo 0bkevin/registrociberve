@@ -3439,3 +3439,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 357 from its durable packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 357
+
+- Accounting: **157 applied + 200 staged + 3 pending = 360**. Accepted owner `cli-357-r2`, session `01a05648-2f02-7110-a2d5-89eeb14b566c`, and helper `cli-357-source-r8`, session `01a05a43-545a-70b3-9e17-034f986a3433`, Luna/xhigh for exactly one incident; owner recorded Fast and helper metadata does not attest it.
+- Root rendered all three exact X posts and inspected all six originals; the forum rows are deliberately blurred and not a testable sample. Root also reconciled the historically complete UNDERCODE article against its current Cloudflare gate.
+- `docs/incident-audit-staging/row-357-inces-j1nx5-data-sale-2026-06-24.sql` passed final `ROLLBACK`; canonicalizes sources, clears unsupported normalized scale/impact and invalidates 51 translations.
+- No duplicate/deletion. Resume row 358 from its durable packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

@@ -7703,3 +7703,22 @@ The guarded [row-356 transaction](incident-audit-staging/row-356-banavih-dataset
 - Accounting: **157 applied + 199 staged + 4 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 357 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 357 — `inces-j1nx5-data-sale-2026-06-24` — recoverable INCES offer claim
+
+Verdict: retain exact public circulation and screenshots of the J1NX5/INCES sale claim while rejecting a confirmed dataset, 2M-plus scale, provenance, access, exfiltration, sale or impact. Owner `cli-357-r2`, session `01a05648-2f02-7110-a2d5-89eeb14b566c`, and helper `cli-357-source-r8`, session `01a05a43-545a-70b3-9e17-034f986a3433`, were Luna/xhigh for exactly this incident; Fast was requested/recorded by the owner but is absent from durable helper metadata. Root resolved all four sources.
+
+1. `inces-j1nx5-data-sale-2026-06-24-source-1`, [VECERT exact X](https://x.com/VECERTRadar/status/2069921180123844632): official embed rendered @VECERTRadar at 23:10 on 24 June. Its sole original is a VECERT monitoring card identifying J1nx5, inces.gob.ve and that date (`125339b2…`); the post expressly calls the threat unconfirmed. Verdict: exact alert provenance/medium, not incident validation.
+2. `inces-j1nx5-data-sale-2026-06-24-source-2`, [Dark Web Informer exact X](https://x.com/DarkWebInformer/status/2069921779468894348): official embed rendered at 23:13 on 24 June. Four originals show the J1nx5 forum offer, alleged 2M-plus/CSV figures, field names and long deliberately blurred apparent rows (`f62b66e1…`, `312cf0b8…`, `a29f0306…`, `7377943d…`). Verdict: strongest recoverable actor-claim screenshot/medium, not a testable corpus.
+3. `inces-j1nx5-data-sale-2026-06-24-source-3`, [Dark Web Intelligence exact X](https://x.com/DailyDarkWeb/status/2070066619259191632): official embed rendered @DailyDarkWeb at 08:48 on 25 June. Its sole original (`d313e3d3…`) repeats the same forum offer and figures without a sample. Verdict: dependent circulation/medium.
+4. `inces-j1nx5-data-sale-2026-06-24-source-4`, [UNDERCODE NEWS](https://undercodenews.com/massive-alleged-leak-of-2m-venezuelan-inces-records-sparks-cybercrime-market-alarm-dark-web-recent-claims-video/): the historical owner/helper recovered the complete article, which repeated the claim but explicitly noted the lack of verified sample or independent confirmation. Root's retry reached Cloudflare, and the relative date observed historically does not establish an absolute publication date. Verdict: derivative limitation context/low.
+
+The field names remain qualified narrative because the apparent rows are blurred; normalized counts, categories and actual-impact flags are cleared. J1nx5 remains a low-confidence claimed actor. Root's current standard predicate matches and invalidates 51 translations.
+
+The guarded [row-357 transaction](incident-audit-staging/row-357-inces-j1nx5-data-sale-2026-06-24.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge, source-retirement or incident deletion candidate exists; the other INCES records concern distinct events.
+
+### Deferred-production checkpoint through row 357
+
+- Accounting: **157 applied + 200 staged + 3 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 358 from its recovered one-incident owner/source packets; do not duplicate its owner.
