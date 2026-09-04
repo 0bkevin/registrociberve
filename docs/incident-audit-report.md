@@ -7269,3 +7269,20 @@ The guarded [row-332 transaction](incident-audit-staging/row-332-0c_9p24sq6-JtiM
 - Accounting: **157 applied + 175 staged + 28 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 333 using its recovered exact owner/source proposals; do not duplicate its owner.
+
+## Incident 333 — `Yb_FnBUQT8m13YftC7m1L` — exact VECERT/Arr3ch0 report chain
+
+Verdict: retain the exact public OSINT reports as provenance for a claim attributed to cantpwn and GordonFreeman, not as confirmation of an IPSFANB breach. Owner `cli-333-r3`, session `01a0562d-c2e8-7c01-b11a-6eb0700d0a4e`, and helper `cli-333-source-r8`, session `01a05a26-5b33-7362-9909-5a0cac51ef40`, were exact Luna/xhigh/Fast and each reviewed only this incident/one stored source. Root independently resolved their historical browser limitation and followed the quoted original.
+
+1. `3AEwPUA9RCCMYoPqvNosL`, [Arr3ch0 exact X](https://x.com/Arr3ch0/status/2047938766468206926): authenticated Firecrawl (`01a06dcc-7a17-71b4-a368-ec95d5bf9b81`) and Twitter's official embed visibly establish `@Arr3ch0`, the complete report and 07:20 UTC on 25 April. The post attributes a purported IPSFANB database to cantpwn collaborating with GordonFreeman, repeats alleged categories and quotes VECERT. Browser capture `f31edf4a…`. Verdict: exact derivative report/medium, not independent corroboration.
+2. Staged `audit-src-ipsfa-vecert-20260904`, [VECERT Analyzer exact X](https://x.com/VECERTRadar/status/2047847626125595038): authenticated Firecrawl (`01a06dce-5110-73e8-9594-1a8c1cb6efa5`) and the official embed visibly establish `@VECERTRadar`, the full report and 01:18 UTC. It alleges approximately 40 GB, 195,104 master-data lines and biometric, identity, military, financial, family and residential categories. Root opened its sole 680×311 original (`079f6b03…`): a dark OSINT-monitoring card naming the target and actor, not a legible sample. Browser capture `08d54210…`. Verdict: earliest recoverable claim report/medium, not technical confirmation.
+
+The X posts form one dependent provenance chain. No original actor/forum publication, authenticated file, hash, chain of custody, victim response, telemetry or forensic analysis was recovered. VECERT names PACE, SAMAN and NOMINA only in recommendations to audit; this does not identify the source or vector. The 40-GB figure, 195,104 count and alleged categories remain qualified prose, and every actual-impact and severity field becomes unknown. `attacker_claimed_at` is cleared because the original actor time is absent.
+
+The guarded [row-333 transaction](incident-audit-staging/row-333-Yb_FnBUQT8m13YftC7m1L.sql) passed all updates, insertion and postconditions with final `ROLLBACK`; it adds the quoted original, corrects the stored source and invalidates 27 translations matched by the current predicate. No reviewed/production DML occurred. No duplicate or deletion candidate exists.
+
+### Deferred-production checkpoint through row 333
+
+- Accounting: **157 applied + 176 staged + 27 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references. Staged validation transiently adds one evidence row and rolls it back.
+- Resume with row 334 using its recovered exact owner/source proposals; do not duplicate its owner.

@@ -3223,3 +3223,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No incident duplicate. The second exact Ransomware.live URL is an approval-only duplicate-source retirement candidate. Resume row 333 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 333
+
+- Accounting: **157 applied + 176 staged + 27 pending = 360**. Accepted one-incident owner `cli-333-r3`, session `01a0562d-c2e8-7c01-b11a-6eb0700d0a4e`, and helper `cli-333-source-r8`, session `01a05a26-5b33-7362-9909-5a0cac51ef40`, exact Luna/xhigh/Fast.
+- Root rendered the stored Arr3ch0 X and quoted VECERT original with Twitter's official embed, recovered both full texts with authenticated Firecrawl and inspected their sole shared original separately. It is an OSINT-monitoring card, not a data sample.
+- `docs/incident-audit-staging/row-333-Yb_FnBUQT8m13YftC7m1L.sql` passed final `ROLLBACK`; adds VECERT, bounds every claim/impact and invalidates 27 translations. No reviewed/production DML.
+- No duplicate/deletion. Resume row 334 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
