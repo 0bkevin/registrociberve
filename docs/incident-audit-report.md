@@ -5314,3 +5314,24 @@ The victim and URL are unique across 360 rows. The guarded [row-223 transaction]
 
 - Accounting: **157 applied + 66 individually owner-reviewed/Root-reconciled staged + 137 pending = 360**.
 - Resume with row 224 using its already recorded one-incident owner proposal; do not assign a duplicate owner.
+## Incident 224 — `eDQ0jmgiW87yQIRqXqeRx` — Digitel
+
+Verdict: retain the target-specific @White_Hunters/Cyber Hunters publication as a low-confidence actor claim. The post says a Digitel HTTPServer/BigIP was “derribado” and its image shows external connection timeouts, but neither item establishes DDoS, malicious causality, duration, operational scope or data impact.
+
+The accepted owner was `cli-224-r2`, durable session `01a055db-20d5-7e93-8239-6cc5895bcead`, exact `gpt-5.6-luna`/xhigh/Fast. It reviewed only row 224, its full graph, all translations and both evidence records. Root independently reloaded the graph, rendered the exact X post in T3 Chromium, opened the original image, checked the archive, ran narrow authenticated Firecrawl and You.com searches, and compared all six Digitel records.
+
+Source-level results:
+
+1. `6raVhl2lM7dI5jD1olOcu` — `https://x.com/White_Hunters/status/1825376681433158088`. The exact status visibly rendered for Root with the ASTRA/Cyber Hunters display identity, account `@White_Hunters`, full text and visible time 11:38 PM on 18 August 2024; the snowflake corresponds to `2024-08-19T03:38:09Z`, or 23:38:09 VET. It names Digitel and claims its HTTPServer/BigIP was downed, but never says DDoS. Root separately opened the sole 1136×778 PNG: it shows a third-party check of `digitel.com.ve` returning connection timeouts from multiple locations, but has no visible date or sufficient methodology. SHA-256: `55dc0cc781e7867a627f139fdc9423bf9e6ececed738d83a559b543388b9c14c`. One Wayback CDX capture exists, but the 2,770-byte replay is only an unusable X migration shell, SHA-256 `e65be72455404d55c5fa7a7b705d0198fad647011a08d7f23282af9f7b2b4344`. Firecrawl found only the exact post; You.com found an actor-profile result; neither supplied independent target-specific corroboration. Retain as primary actor-claim evidence, low confidence for the underlying event.
+2. `z0aTGv9fdFXZ0YzNVyDp4` — Check Point Research, “Hacktivism’s Role in Political Conflict: The Renewed Campaign of #OpVenezuela,” Tomer Spungin, 13 August 2024. The complete article, archive and all six figures were individually inspected in the shared-source reconciliation and re-associated to this incident. The complete archive is 171,595 bytes, SHA-256 `5a177a8af1ac05a3808dbf71d5135d5561ec1f41aeaa1707a69b4a7a6894d147`. It documents the broader campaign and general DDoS claims, but does not mention Digitel and cannot corroborate this target, date, outage or method. Retain as contextual evidence only.
+
+The other five Digitel incidents concern distinct 2017, January 2024, 2025 or 2026 events and actors. The exact X URL occurs only here; the Check Point URL is shared campaign context across eleven rows. No duplicate or deletion candidate is proposed.
+
+The guarded [row-224 transaction](incident-audit-staging/row-224-eDQ0jmgiW87yQIRqXqeRx.sql) passed full execution with final `ROLLBACK`. It relinks the claim from Anonymous to Cyber Hunters, removes DDoS/impact certainty, records source/media/archive provenance and invalidates 20 changed incident-local translations. The owner proposed 19; Root's explicit precondition found the additional attacker-relation translation made stale by the relink. No reviewed/production DML or dump export occurred.
+
+### Deferred-production checkpoint through row 224
+
+- Applied/clean-restored state remains Batch 129: **157 applied + 67 individually owner-reviewed/Root-reconciled staged + 136 pending = 360**.
+- Both evidence records and the sole X original were individually reconciled. Exact X browser inspection was completed; HTTP or scraper reachability was not substituted.
+- Row 224's guarded SQL passed under `ROLLBACK`. Database counts and dump hashes remain unchanged; the full integrity and credential checks are recorded in the matching handoff checkpoint.
+- Resume with row 225 using existing owner `cli-225-r2` (`01a055db-2133-7e32-90c6-9f06b7c19057`) and its source proposal; do not create a duplicate owner.

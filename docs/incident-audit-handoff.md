@@ -2140,3 +2140,16 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 224
+
+- Accounting is **157 applied + 67 individually owner-reviewed/Root-reconciled staged + 136 pending = 360**. Accepted owner `cli-224-r2`, session `01a055db-20d5-7e93-8239-6cc5895bcead`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 224 and both sources. No redundant owner was added.
+- Root visibly rendered the exact @White_Hunters post in T3 Chromium and opened its 1136×778 original. The post says a Digitel HTTPServer/BigIP was downed and the image shows multi-location timeouts, but neither states or proves DDoS, cause, duration or operational/data impact.
+- Check Point is reputable campaign context but does not mention Digitel. Narrow authenticated Firecrawl/You searches found no independent target-specific corroboration; the sole Wayback replay is an unusable X shell.
+- `docs/incident-audit-staging/row-224-eDQ0jmgiW87yQIRqXqeRx.sql` passed complete `ROLLBACK`; it relinks Cyber Hunters, narrows classification/vector/impact and invalidates 20 translations. No DML or dump export occurred.
+- The five other Digitel records are distinct; no deletion candidate. Database counts remain 360 incidents, 1,330 evidence rows, 662 chronology rows, 261 victims, 372 victim links, 360 verifications and 6,849 translations; all seven integrity checks are zero. Reviewed/original hashes remain `c9437bf42d09beee4bd7aba2517c17df167e75f491ea288a1bab4be4ac177d7b` and `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`; the credential scan is clean.
+- Resume with row 225 using existing owner `cli-225-r2` (`01a055db-2133-7e32-90c6-9f06b7c19057`) and its source proposal. Do not duplicate the assignment.
+
+Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
