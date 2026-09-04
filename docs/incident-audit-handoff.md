@@ -2863,3 +2863,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate. Resume row 295 with its existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 295
+
+- Accounting: **157 applied + 138 staged + 65 pending = 360**. Accepted owner `cli-295-r2`, session `01a0560e-3715-7850-9619-24d93ba1f046`, exact Luna/xhigh/Fast. Helper `inc_295_sources_r8`, session `01a05a05-fe91-70c3-b75c-53c9fb5f95da`, was Luna/xhigh with Fast-selector limitation recorded.
+- Root checked all four stored pages, official Kontigo postmortem and authenticated Firecrawl versions; two material official X posts and their sole media items were browser-rendered/inspected.
+- Postmortem confirms two successful drains, OIDC/JWT/RLS details and limited email/Auth-ID access. Preserve its USDT conflict with contemporaneous USDC evidence and its contradiction of the initial “contained” Jan-8 post.
+- `docs/incident-audit-staging/row-295-NhPBnh7eLqkha_YNxgh1j.sql` passed final `ROLLBACK`; adds source/class/event and invalidates 17 translations. No DML/deletion.
+- Jan-8 is a phase, not duplicate. Resume row 296 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
