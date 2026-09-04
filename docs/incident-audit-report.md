@@ -6020,3 +6020,20 @@ The guarded [row-262 transaction](incident-audit-staging/row-262-Ux61fXwe7BKhOyV
 
 - Accounting: **157 applied + 105 staged + 98 pending = 360**.
 - Resume with row 263 using existing owner `cli-263-r2` (`01a055f3-bd73-7973-aea0-ddfc5b019f4e`); do not duplicate it.
+
+## Incident 263 — `YAgw_eo4-h0swB4zTV7no` — privilege / INCES data-dump claim
+
+Verdict: retain the visible, detailed target-specific forum claim, but do not confirm the alleged dataset, 18,888-line count, 2024 vintage, INCES provenance, access, exfiltration or impact. Owner `cli-263-r2`, session `01a055f3-bd73-7973-aea0-ddfc5b019f4e`, exact Luna/xhigh/Fast, reviewed only this incident and its source. Root independently reconciled the complete graph, current migration, both thread pages, all visible content, associated media, authenticated search, official entity context and duplicates.
+
+`nkXNiLzRguPwWOuG4RvD8`, DarkForums: the stored `.ru` URL now returns HTTP 301 to the identical path at `darkforums.as`, which returns HTTP 200 and rendered completely in T3 Chromium. The exact thread visibly identifies `privilege` and `12-09-25, 10:15 AM`; it claims an exclusive Venezuelan-government database dump targeting inces.gob.ve, 18,888 lines, year 2024 and `UNRELEASED / NEVER SEEN BEFORE`. Its public body enumerates alleged identity, contact, disability, education, employment, Código Patria, `Password` and session fields, while the title says `Hashes`. It shows no sample, file, download, file hash, source system or acquisition method. Additional content is registration/login-gated and therefore was not treated as inspected evidence. Sixteen generic replies across two pages do not independently validate the claim.
+
+The post has no target-specific attachment. Root separately inspected the author's 600×677 illustrated-bear avatar; it is generic profile art without evidentiary value (SHA-256 `7a2d804813980c845d2eac37483cf33bde423c59c417f57d63b68a48d36aba9b`). Direct 72,673-byte HTML agreed with the rendered page. Wayback returned no exact capture. Authenticated You.com search and the live official INCES site established the organization/domain but supplied no incident confirmation. Firecrawl was not spent because browser and direct HTML recovered the complete public source. No X/Twitter source exists.
+
+INCES also appears in a 2017 campaign target list and a 2026 J1NX5 sale claim; the actors, dates and alleged volumes differ. The exact URL and 18,888 figure are unique. Root's explicit graph scope found 25 changed incident-local translations and preserves only the unchanged victim-industry translation.
+
+The guarded [row-263 transaction](incident-audit-staging/row-263-YAgw_eo4-h0swB4zTV7no.sql) passed complete execution with final `ROLLBACK`; it canonicalizes the migrated source URL, distinguishes publication from an unknown incident date, preserves the count/year/fields only as allegations, clears confirmed count/impact and invalidates 25 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 263
+
+- Accounting: **157 applied + 106 staged + 97 pending = 360**.
+- Resume with row 264 using existing owner `cli-264-r2` (`01a055f3-bd2b-7b93-9579-38816ccd5741`); do not duplicate it.

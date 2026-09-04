@@ -2538,3 +2538,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Oriental/domain/URLs are unique; other The Gentlemen and BlackFog rows are distinct. Resume row 263 with `cli-263-r2` (`01a055f3-bd73-7973-aea0-ddfc5b019f4e`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 263
+
+- Accounting: **157 applied + 106 staged + 97 pending = 360**. Accepted owner `cli-263-r2`, session `01a055f3-bd73-7973-aea0-ddfc5b019f4e`, exact Luna/xhigh/Fast, reviewed only row 263 and its source; Root reconciled the source-helper ledger marker.
+- Root proved the stale `.ru` source now redirects to the identical `.as` thread and rendered both pages. The public post claims 18,888 lines/year 2024 and enumerates sensitive fields, but shows no sample/file/provenance; hidden content remains login-gated and uninspected.
+- The sole author avatar is generic and has a recorded hash. Sixteen replies add no validation. Authenticated You and the official site added no incident confirmation; no X source exists and Firecrawl was unnecessary.
+- `docs/incident-audit-staging/row-263-YAgw_eo4-h0swB4zTV7no.sql` passed complete execution with final `ROLLBACK`; it canonicalizes the source, bounds the allegation, clears confirmed count/impact and invalidates 25 translations. No reviewed/production DML or deletion occurred.
+- The 2017 and 2026 INCES records are distinct; URL/count are unique. Resume row 264 with `cli-264-r2` (`01a055f3-bd2b-7b93-9579-38816ccd5741`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
