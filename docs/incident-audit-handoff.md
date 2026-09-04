@@ -2477,3 +2477,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - 2019/2024 MPPRE and same-day CANTV are distinct. Resume row 257 with existing owner `cli-257-r2` (`01a055ef-fd2e-7911-9681-9525de980ace`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 257
+
+- Accounting: **157 applied + 100 staged + 103 pending = 360**. Accepted owner `cli-257-r2`, session `01a055ef-fd2e-7911-9681-9525de980ace`, exact Luna/xhigh/Fast, reviewed only row 257 and both sources. Two exact Luna/xhigh helpers reviewed one source each; Root reconciled rather than counting them as incident owners.
+- HookPhish's feed-based target record provides an alleged 2 August date and 9 September discovery but no underlying actor post; its summary is contaminated with Banco Activo copy. SOS names Venezuela Re only once in general victimology. Root inspected the two HookPhish target assets and all five SOS article images; none is an incident artifact.
+- Authenticated You search and the current victim site added no target-specific validation. No X source exists. Venezuela Re is unique and six The Gentlemen rows have distinct victims; Banco Activo was not added.
+- `docs/incident-audit-staging/row-257-wcAQHylD5wbWVfmaup-69.sql` passed complete execution with final `ROLLBACK`; it separates Aug2/Sep9/Sep18 dates, converts the classification to an unconfirmed target-list claim, removes technical/impact certainty and invalidates Root's explicit 17 translations. No reviewed/production DML or deletion occurred.
+- Resume row 258 with existing owner `inc_258_row_2025`; do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
