@@ -3151,3 +3151,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Resume row 325 from its recovered owner proposal; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 325
+
+- Accounting: **157 applied + 168 staged + 35 pending = 360**. Historical owner `cli-325-r3`, session `01a0562e-6e7a-78b2-a098-e0dcc32c1f7f`, exact Luna/xhigh/Fast, reviewed only row 325/two stored sources. Root filled the missing independent source gate with `row325_sources_valid`, session `01a06d8a-cd13-7ab2-bb71-dc1675398d54`, exact Luna/xhigh; current runtime metadata exposes no Fast service-tier field.
+- Root recovered all four canonical DarkForums pages and BreachHistory with authenticated Firecrawl, checked the expired TransferNow landing and dead signed forum image separately, rendered the exact VECERT and Arr3ch0 X posts, and opened VECERT's only original. The forum visibly publishes apparent personal/logistics samples, but the sample transfer expired before the post and no MRW/forensic validation exists.
+- `docs/incident-audit-staging/row-325-VXbVQQ0ZLMSuH-O4VfyAl.sql` passed final `ROLLBACK`; canonicalizes the forum, adds VECERT as a separately checked source, removes confirmed count/impact implications and invalidates 26 translations. No reviewed/production DML.
+- No duplicate or incident deletion candidate. BreachHistory is only an approval-gated optional source retirement. Resume row 326 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
