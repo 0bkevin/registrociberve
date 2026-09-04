@@ -3421,3 +3421,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 355 from its durable packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 355
+
+- Accounting: **157 applied + 198 staged + 5 pending = 360**. Accepted owner `cli-355-r2`, session `01a05646-6482-71f2-bac1-71b2747a88dd`, and helper `cli-355-source-r8`, session `01a05a43-5485-7ad2-827f-490ac45ccd09`, Luna/xhigh for exactly one incident; owner recorded Fast and helper did not attest it.
+- Root recovered the canonical 578K-character forum/apparent samples, rendered exact X and three originals, and inspected all five substantive images without reproducing PII.
+- `docs/incident-audit-staging/row-355-siverc-malconguerra2-2026-06-22.sql` passed final `ROLLBACK`; clears normalized scale/impact and invalidates 48 translations.
+- No duplicate/deletion. Resume row 356 from its durable packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

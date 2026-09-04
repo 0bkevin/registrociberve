@@ -7668,3 +7668,20 @@ The guarded [row-354 transaction](incident-audit-staging/row-354-mppsp-l4tamfuck
 - Accounting: **157 applied + 197 staged + 6 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 355 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 355 — `siverc-malconguerra2-2026-06-22` — recoverable SIVERC publication
+
+Verdict: retain the canonical malconguerra2 SIVERC publication and apparent records/documents while rejecting confirmed authenticity, 121-GB/85K scale, access, exfiltration or impact. Owner `cli-355-r2`, session `01a05646-6482-71f2-bac1-71b2747a88dd`, and helper `cli-355-source-r8`, session `01a05a43-5485-7ad2-827f-490ac45ccd09`, were Luna/xhigh for exactly this incident; the owner records Fast and the helper does not independently attest it. Root resolved both sources and every artifact.
+
+1. `source-siverc-darkforums-20260622`, [canonical DarkForums](https://darkforums.as/Thread-VENEZUELA-SIVERC-121GB-CONFIDENTIAL-DOCUMENTS-85K-HISTORY-06-21-2026): complete thread recovered from the stored `.ru` URL. Visible author/time is malconguerra2 at 06:21 on 22 June, despite 21 June in the title. It alleges 121 GB, more than 85K documents and 22,860 product histories. The body contains 13,324-character company and 560,539-character product-history blocks plus apparent personal/bank/fiscal/regulatory documents; values are not reproduced here. Root inspected the official INHRR banner (`aef703f3…`) and sensitive document collage (`e50d41be…`). Verdict: strongest claim/apparent-record provenance/medium, not corpus validation.
+2. `source-siverc-darkwebinformer-20260622`, [exact X](https://x.com/DarkWebInformer/status/2069075564615303531): official embed rendered Dark Web Informer at 15:10 on 22 June. All three originals were inspected: forum header/claim (`553ec774…`), blurred document collage (`47320086…`) and blurred JSON/count view (`8f4e1004…`). Verdict: dependent public circulation/medium.
+
+Apparent records and documents justify carefully qualified personal/payment/data categories, while normalized totals and all actual-impact flags are cleared. Root's current standard predicate matches and invalidates 48 translations.
+
+The guarded [row-355 transaction](incident-audit-staging/row-355-siverc-malconguerra2-2026-06-22.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge, source-retirement or incident deletion candidate exists.
+
+### Deferred-production checkpoint through row 355
+
+- Accounting: **157 applied + 198 staged + 5 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 356 from its recovered one-incident owner/source packets; do not duplicate its owner.
