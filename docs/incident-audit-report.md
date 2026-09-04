@@ -7091,3 +7091,20 @@ The guarded [row-322 transaction](incident-audit-staging/row-322-RtWkIdDOBivtUrZ
 - Accounting: **157 applied + 165 staged + 38 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 323 using its recovered exact owner/source proposals; do not duplicate its owner.
+
+## Incident 323 — `navzYsYJHxV_TTY4S-w4H` — VECERT-indexed BlackHexBrotherHood/CPNB claim
+
+Verdict: retain only as a low-confidence indexed target/actor claim. Owner `cli-323-r2`, session `01a05620-b3dc-72e3-9d91-76d0e38aa938`, Luna/xhigh (ledger records Fast; session telemetry exposes no service tier), reviewed only this incident/two sources. Helper `inc_323_sources_r8`, session `01a05a1a-9d78-7113-9a85-9c5402b20ef2`, Luna/xhigh with Fast selector unavailable, independently reviewed both. Root recovered both exact URLs and reconciled the graph.
+
+1. `audit-src-blackhex-vecert-20260704`, [VECERT actor graph](https://analyzer.vecert.io/graph_actor?actor=BlackHexBrotherHood): authenticated Firecrawl now returns the complete public graph (`01a06d82-bc96-778f-a7e8-fcaf0c4791f5`). It shows one tracked/visible node titled “CPNB Venezuela”, first/last presence 9 April, Venezuela and platform reconnaissance/collection labels. It exposes no original text, account, status, media, file, dataset, size or impact. Direct Chromium was blocked by Cloudflare 403 (`623c8aa8…`). Verdict: medium for VECERT indexation, low for any underlying event.
+2. `audit-src-blackhex-telegram-20260704`, [Telegram](https://t.me/BlackHexBrotherHood): authenticated Firecrawl (`01a06d82-cfef-7064-b9d0-6993c9f1593b`) and Chromium both show only a public contact page for `@BlackHexBrotherHood`. The exact browser capture (`613a4c55…`) contains no history, CPNB post, date, file or media. Historical observations conflict over availability. Verdict: identity/contact context/low; optional approval-only retirement candidate.
+
+No X/Twitter URL or incident-specific media exists. The prior description's `CPNB_LEAK.zip` and `.z01`–`.z04` details are unsupported by the recoverable evidence and are removed. Because even the actor text is unavailable, `attacker_claimed_at` and `exfiltration_claimed` become unknown; 9 April remains only the index-node date. Classification becomes `undetermined / unconfirmed_actor_claim`, and all impact/severity dimensions remain unknown. Related PNB/CPNB and BlackHex records concern different dates/claims and are not duplicates.
+
+The guarded [row-323 transaction](incident-audit-staging/row-323-navzYsYJHxV_TTY4S-w4H.sql) passed every update and postcondition with final `ROLLBACK`; it corrects both sources, removes unsupported file/data assertions and invalidates 15 incident-local translations. No evidence or incident was removed, and no reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 323
+
+- Accounting: **157 applied + 166 staged + 37 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 324 using its recovered exact owner/source proposals; do not duplicate its owner.

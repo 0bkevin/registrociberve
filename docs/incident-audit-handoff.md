@@ -3133,3 +3133,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Resume row 323 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 323
+
+- Accounting: **157 applied + 166 staged + 37 pending = 360**. Accepted owner `cli-323-r2`, session `01a05620-b3dc-72e3-9d91-76d0e38aa938`, Luna/xhigh (ledger Fast; no session service tier), one incident/two sources; Root reconciled helper `inc_323_sources_r8`, session `01a05a1a-9d78-7113-9a85-9c5402b20ef2`, Luna/xhigh with Fast selector unavailable.
+- Authenticated Firecrawl now exposes the complete VECERT graph: one node titled CPNB Venezuela dated 9 April, but no original post, file, data or impact. Chromium hit Cloudflare 403. The exact Telegram URL renders only a contact page, with no CPNB post or media.
+- `docs/incident-audit-staging/row-323-navzYsYJHxV_TTY4S-w4H.sql` passed final `ROLLBACK`; removes unsupported `CPNB_LEAK.zip`/exfiltration assertions, sets claim-only classification and invalidates 15 translations. Database remains unchanged with zero dangling references. No X or duplicate; Telegram is an optional approval-only source-retirement candidate.
+- Resume row 324 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
