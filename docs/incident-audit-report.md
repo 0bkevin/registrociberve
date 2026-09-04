@@ -5576,3 +5576,21 @@ Narrow You.com search returned the live GitLab sign-in and official MINCYT sites
 
 - Accounting: **157 applied + 81 staged + 122 pending = 360**.
 - Resume with row 239 using its existing exact Luna/xhigh/Fast one-incident owner; do not create a duplicate review.
+
+## Incident 239 — `GmGA6k4ecCgd-iqERNEr6` — Miranda Produce / Alimentos Serimar listing
+
+Verdict: retain the exact tracker-preserved LockBit listing, but not as proof that Miranda Produce or Alimentos Serimar was compromised. Owner `cli-239-r2`, session `01a055e1-022c-7e30-973f-33e5383ed29e`, exact Luna/xhigh/Fast, reviewed only this incident and its three sources. Root independently reconciled its graph, every page, linked image, contextual entity pages, archives, searches and duplicates.
+
+1. Added `audit-row239-ransomfeed-18335`, `https://ransomfeed.it/?page=post_details&id_post=18335`: Root visibly rendered exact record 18335 in T3 Chromium. It gives detection `01-11-2024 17:04:35`, `mirandaproduce.com.ve`, LockBit3, Venezuela and data published `N/D`; its preserved actor-description text names `ALIMENTOS SERIMAR C.A.` and a national producer of Greek yogurt. This is the only recovered page visibly pairing the domain and company label, but remains a derivative tracker record without artifact, sample or victim confirmation. Firecrawl separately received only the site's Cloudflare 403 page, which was not treated as proof.
+2. `qTxJD0WnrZuMNdzC3-pmG`, Hackmanac: complete 5 November article by Stefano Favarato inspected. Its exact table row says `LockBit 3.0 | Alimentos Serimar | Venezuela | 4.06`; contrary to the stored claim, it does not name the domain or provide a target artifact. Medium-quality derivative corroboration.
+3. `audit-src-serimar-breachsense-20260705`, BreachSense: complete page inspected. It lists `mirandaproduce.com.ve`, LockBit, discovery 4 November and leak size Unknown, but never names Alimentos Serimar and shows no direct claim or technical evidence. Low-quality commercial corroboration.
+4. `audit-src-serimar-ransomlook-20260705`, RansomLook: complete group page contains an exact `2024-11-01 | mirandaproduce.com.ve` row. Its linked 1280×855 PNG shows only the LockBit page header and loading/cryptocurrency spinners—no target, files, deadline or claim content; SHA-256 `eaf5ffc7aae9cb5196312fe481afd8d9446060e185feb3d5d70cf52b8553a4b2`. Low-quality derivative corroboration.
+
+The entity ambiguity is material. A narrow authenticated You.com search located a public Miranda Produce directory result titled “Alimentos Serimar” with the same yogurt-producer description; official Productos Yolo terms independently identify Alimentos Serimar as the owner/controller of Yolo while using `productosyolo.com`. The tracker text therefore could have been copied from a public directory entry and does not establish which estate was allegedly compromised. Firecrawl separately extracted all three stored pages plus two context pages; the directory later failed DNS resolution. Internet Archive was temporarily offline during Root replay, so the owner-located captures are recorded with that limitation. No X source exists.
+
+Victim, domain and URLs are unique across the inventory. The guarded [row-239 transaction](incident-audit-staging/row-239-GmGA6k4ecCgd-iqERNEr6.sql) passed complete execution with final `ROLLBACK`; it adds Ransomfeed as exact provenance, changes the classification to an unconfirmed ransomware listing, clears breach/data/impact certainty and invalidates 28 changed incident-local translations. No reviewed/production DML or deletion occurred.
+
+### Deferred-production checkpoint through row 239
+
+- Accounting: **157 applied + 82 staged + 121 pending = 360**.
+- Resume with row 240 using its existing individual Luna/xhigh/Fast owner `inc_240_row_2024`; do not duplicate the assignment.

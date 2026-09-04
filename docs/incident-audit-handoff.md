@@ -2304,3 +2304,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Counts/hashes remain unchanged and integrity/credential checks are clean. Resume row 238 with its existing exact Luna/xhigh/Fast one-incident owner; do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 239
+
+- Accounting: **157 applied + 82 staged + 121 pending = 360**. Accepted owner `cli-239-r2`, session `01a055e1-022c-7e30-973f-33e5383ed29e`, exact Luna/xhigh/Fast, reviewed only row 239 and all three attached sources.
+- Root separately inspected every stored page, the RansomLook image, contextual Miranda Produce/Yolo pages and the exact Ransomfeed record. Ransomfeed uniquely preserves the domain/company-label pairing; the public directory explains how that description could have been copied without proving compromise.
+- `docs/incident-audit-staging/row-239-GmGA6k4ecCgd-iqERNEr6.sql` passed `ROLLBACK`; it adds Ransomfeed, removes breach/ransomware/data/impact certainty and invalidates 28 translations. No DML occurred.
+- No X source exists. Internet Archive was temporarily offline during Root replay. Victim/domain/URLs are unique; no deletion candidate.
+- Resume row 240 with existing owner `inc_240_row_2024`; do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
