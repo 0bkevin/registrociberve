@@ -3124,3 +3124,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Resume row 322 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 322
+
+- Accounting: **157 applied + 165 staged + 38 pending = 360**. Accepted owner `cli-322-r2`, session `01a05620-b3bc-7cf1-9e23-e54997dd9553`, exact Luna/xhigh/Fast, one incident/two sources; Root reconciled helper `inc_322_sources_r8`, session `01a05a18-97cc-7983-9f46-e951396166ce`, Luna/xhigh with Fast selector unavailable.
+- Root recovered both pages through authenticated Firecrawl and inspected their two substantive images. The Ransomware.live screenshot preserves a purported LockBit 5.0 listing uploaded/updated 9 April, deadline 24 April and ten inactive links; its page was discovered 14 April and now estimates 2 April as attack date. These are artifact/tracker dates, not forensic dates.
+- `docs/incident-audit-staging/row-322-RtWkIdDOBivtUrZ-bt8g9.sql` passed final `ROLLBACK`; keeps a claim-only record, corrects both sources/dates/impact and invalidates 28 translations. Database remains unchanged with zero dangling references. No X, deletion or duplicate.
+- Resume row 323 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

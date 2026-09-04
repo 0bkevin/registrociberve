@@ -7074,3 +7074,20 @@ The guarded [row-321 transaction](incident-audit-staging/row-321-ZIJpwH6ybmc9xcC
 - Accounting: **157 applied + 164 staged + 39 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 322 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 322 — `RtWkIdDOBivtUrZ-bt8g9` — unverified LockBit 5.0/FONDONORMA listing
+
+Verdict: retain as a preserved actor-listing claim, not a confirmed breach. Owner `cli-322-r2`, session `01a05620-b3bc-7cf1-9e23-e54997dd9553`, exact Luna/xhigh/Fast, reviewed only this incident/two sources. Helper `inc_322_sources_r8`, session `01a05a18-97cc-7983-9f46-e951396166ce`, Luna/xhigh with the collaboration Fast selector unavailable, independently reviewed both sources. Root recovered both current pages through authenticated Firecrawl and inspected the two substantive images.
+
+1. `Aiy63xouFVjEWNpT-cF1i`, [DeXpose](https://www.dexpose.io/lockbit-5-0-strikes-venezuelan-certification-firm-fondonorma/): complete Firecrawl (`01a06d7f-2c42-7612-87f5-6ecd5d8f13fc`), publisher/intelfeeds, 15 April. It reports a 14-April LockBit 5.0 announcement and reproduces a threat to publish, but provides no actor artifact, sample, telemetry or independent breach validation. Its 800×600 editorial card (`79fcdb57…`; browser-view `e30775e7…`) only repeats target/date/country. Verdict: secondary context/medium for report existence, not the underlying compromise.
+2. `n6p6WRCE5hnEZPJagKVcF`, [Ransomware.live](https://www.ransomware.live/id/Zm9uZG9ub3JtYS5vcmcudmVAbG9ja2JpdDU=): complete Firecrawl (`01a06d7f-386b-74e8-bff0-70f2700bf0c9`) currently lists `fondonorma.org.ve` under Lockbit5, discovery 14 April 10:47 UTC and an estimated attack date of 2 April. Its full preserved 1280×1040 actor-site screenshot (`05dfc433…`; browser-view `47af4e09…`) shows upload/update 9 April, a 24-April deadline and ten inactive links. No data is visible. Verdict: strongest preserved claim provenance/medium, not intrusion or exfiltration proof.
+
+The corrected chronology separates the 9-April purported actor artifact from 14-April tracker discovery and identifies the current 2-April value as a tracker estimate, not a forensic date. The visible deadline stays in provenance rather than being promoted to a verified date-summary field. Impact remains wholly unconfirmed; only the actor's threat to publish is recorded as an exfiltration claim. No X/Twitter source exists.
+
+The guarded [row-322 transaction](incident-audit-staging/row-322-RtWkIdDOBivtUrZ-bt8g9.sql) passed all updates and postconditions with final `ROLLBACK`; it corrects both evidence records, dates and claim-only impact and invalidates 28 incident-local translations. No reviewed/production DML occurred. No duplicate or deletion candidate exists; other LockBit 5.0 records target different organizations.
+
+### Deferred-production checkpoint through row 322
+
+- Accounting: **157 applied + 165 staged + 38 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 323 using its recovered exact owner/source proposals; do not duplicate its owner.
