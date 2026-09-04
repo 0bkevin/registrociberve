@@ -5694,3 +5694,26 @@ The guarded [row-245 transaction](incident-audit-staging/row-245-ok0hkugef_sg0tJ
 
 - Accounting: **157 applied + 88 staged + 115 pending = 360**.
 - Resume with row 246 using existing owner `cli-246-r2` (`01a055e8-4da6-7a32-b117-807f98ea1377`); do not duplicate it.
+
+## Incident 246 — `qTsNEjBgSvQruOcZPuepR` — Gatito_FBI_NZ / Digitel data claim
+
+Verdict: retain the distinct actor-attributed claim and later index assertions, but remove confirmed exfiltration, record count and impact. Owner `cli-246-r2`, session `01a055e8-4da6-7a32-b117-807f98ea1377`, exact Luna/xhigh/Fast, reviewed only this incident and its seven sources. Root independently reconciled the complete graph, every source, exact X, both full-resolution copies of the forum screenshot, hidden SOCRadar row, failed forum retrieval, supplemental PDF, search and duplicates.
+
+1. `P3qgA69IQ8IiDkoOzNSZy`, Daily Dark Web: the complete 13 March article reports an approximately 7M/1 GB claim and lists fields. Its 3112×1450 original visibly preserves a forum post attributed to Gatito_FBI_NZ at 03:55 that day, saying approximately seven million 2025 phone records, listing apparent table fields and showing a publisher-obscured sample. SHA-256 `9f86683905a6742dc60f1ca34a1681b0136fd444af92a03eb15f9790c01a48fe`. This is the best claim provenance, not authentication of the sample or file.
+2. `olPpS3meektu55sf17NA0`, exact @DailyDarkWeb X: Root visibly rendered the full post and `11:01 AM · Mar 13, 2025`; Snowflake `2025-03-13T15:01:00Z`. Its sole 3112×1450 JPEG is the same forum capture (`7c806e832710c6d68748d326dbf5e228f5416ea3f2b3aa0f81be236202d75fec`). Same publisher/artifact, so it is not independent corroboration.
+3. `e5PPgO6k0qtwBUOf3YG9G`, SOCRadar: contrary to the owner's initial render limitation, Root recovered the target row from the complete live page's hidden March HTML. It gives `digitel.com.ve`, **3M**, Venezuela, Telecommunications, a field list, post date 13 March and asserted breach date 1 January. No actor, artifact or method is supplied.
+4. `UNm7YSATdZZnYfHm6yS9p`, BreachForums: the exact URL visibly returned only Cloudflare; an authenticated Firecrawl scrape exhausted all engines without content and the owner found no archive. It remains an inaccessible provenance pointer, not supporting proof.
+5. `z0nW1JXtok3y1pyuVApHS`, The Cyber Express: the complete 22 February 2024 Smartmatic article contains one paragraph about the separate Digitel/Medusa USD 5M claim. It does not corroborate 2025.
+6. `XXbc3z2uosljHi3kd6C0F`, CriptoNoticias: the complete article and NewsArticle metadata identify Jesús Herrera and publication `2024-02-12T20:24:09Z`; its subject is the separate Medusa incident. Context only.
+7. `audit-src-digitel-heroic-20260706`, HEROIC: the complete report says its index contains **2,943,640** unique records and repeats the approximately 7M claim. It provides no dataset/methodology, says both `No Passwords` and a generic `2,943,640 passwords exposed`, and has conflicting 9 April versus 8 August publication metadata. It supports only what HEROIC claims to have indexed.
+
+An authenticated You.com search found the March Saptang Labs PDF; Root inspected all 19 pages and the Digitel section. It repeats 7M/1 GB and says a SQL preview confirms listed fields, without forensic methodology or victim confirmation. The source-level numbers therefore remain deliberately separate: approximately 7M actor claim, 3M SOCRadar row and 2,943,640 HEROIC index. No incident-level confirmed count is stored.
+
+No duplicate exists among six Digitel events. The Cyber Express URL is shared with the separate Smartmatic record, where it is relevant; here it remains context explicitly marked as unrelated to 2025.
+
+The guarded [row-246 transaction](incident-audit-staging/row-246-qTsNEjBgSvQruOcZPuepR.sql) passed full execution with final `ROLLBACK`; it records all seven source results, preserves the metric/date conflicts, lowers attribution/classification/severity certainty, clears confirmed exfiltration/count/impact fields and invalidates 53 changed incident-local translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 246
+
+- Accounting: **157 applied + 89 staged + 114 pending = 360**.
+- Resume with row 247 using existing owner `cli-247-r2` (`01a055e8-4fb9-7772-91e3-921ba326db8f`); do not duplicate it.

@@ -2368,3 +2368,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No X source; three Farmatodo events are distinct. Resume row 246 with `cli-246-r2` (`01a055e8-4da6-7a32-b117-807f98ea1377`).
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 246
+
+- Accounting: **157 applied + 89 staged + 114 pending = 360**. Accepted owner `cli-246-r2`, session `01a055e8-4da6-7a32-b117-807f98ea1377`, exact Luna/xhigh/Fast, reviewed only row 246 and all seven sources.
+- Root rendered the exact X and its original, the matching article original, both unrelated 2024 context articles and HEROIC. Root also recovered SOCRadar's hidden live March row (3M), attempted the blocked forum through T3 and Firecrawl, and inspected the 19-page Saptang PDF found by authenticated You search.
+- The source metrics are deliberately unreconciled as facts: ~7M actor claim, 3M SOCRadar row, 2,943,640 HEROIC index. `docs/incident-audit-staging/row-246-qTsNEjBgSvQruOcZPuepR.sql` passed `ROLLBACK`; it removes confirmed exfiltration/count/impact and invalidates 53 translations. No DML occurred.
+- Six Digitel incidents are distinct. Resume row 247 with `cli-247-r2` (`01a055e8-4fb9-7772-91e3-921ba326db8f`).
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
