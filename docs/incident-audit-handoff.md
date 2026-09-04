@@ -2275,6 +2275,16 @@ Continue the economical one-owner/one-source-result workflow; exact X requires r
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
 
+### Latest deferred-production checkpoint: row 313
+
+- Accounting: **157 applied + 156 staged + 47 pending = 360**. Accepted exact Luna/xhigh/Fast owner `cli-313-r2`, session `01a0561b-7d71-71a3-8712-c912fd8486da`, one incident/three sources; Root reconciled exact Luna/xhigh/Fast helper `cli-313-source-r8`, session `01a05a13-b5c6-77d1-926a-7511e350e599`.
+- Root superseded both proposals' old access failures: the stored DarkForums URL resolves to a complete canonical thread whose text displays apparent personal-data samples, and the exact VECERT status renders through Twitter's official embed. Root did not reproduce personal values and inspected every substantive media reference.
+- Exact VECERT, DiarioBitcoin and CiscoCANFT posts rendered; account/text/timestamps and all visible media were inspected. Only VECERT adds material first-alert provenance; the other two are derivative.
+- `docs/incident-audit-staging/row-313-zkrb6VuxAWwoUb9IMsUYg.sql` passed final `ROLLBACK`; canonicalizes the actor post/date, adds VECERT and a publication event, bounds provenance/counts/impact and invalidates 37 translations. Database remains 360/1,330/662/6,849 with zero dangling references; no DML/deletion.
+- Resume row 314 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
 ### Latest deferred-production checkpoint: row 312
 
 - Accounting: **157 applied + 155 staged + 48 pending = 360**. Accepted exact Luna/xhigh/Fast owner `cli-312-r3`, session `01a0562e-6ed2-7832-ac05-5d919849ea05`, one incident/eight sources; Root reconciled exact Luna/xhigh/Fast helper `cli-312-source-r8`, session `01a05a13-b632-78b1-87c8-127c15b0e4e0`.
