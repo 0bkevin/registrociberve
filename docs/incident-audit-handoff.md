@@ -2661,3 +2661,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Patria/title/URLs/actor-date are unique; other same-victim and same-actor rows are distinct. Resume row 275 with `inc_275_row_2025` (`01a055ff-a1e7-74e2-9fcf-d86ccf09b981`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 275
+
+- Accounting: **157 applied + 118 staged + 85 pending = 360**. Accepted owner `cli-275-r2`, session `01a055ff-a1e7-74e2-9fcf-d86ccf09b981`, exact Luna/xhigh/Fast, reviewed only row 275 and its source; Root reconciled helper `cli-275-source-r8`, session `01a059ec-a5b7-7901-a10f-ec4599b18df8`.
+- Root proved `.ru → .as` and recovered the complete four-page DarkForums thread, superseding both proposals' source failure. The post visibly alleges 62 GB, 102,000 lines and CSV/PNG/PDF content, but the download is login-hidden and a later reply says its link is down.
+- Root inspected the emblem and five-portrait apparent sample montage separately without reproducing identities. Neither authenticates content or CPNB provenance. Authenticated You found no incident corroboration; Firecrawl was conserved. T3 was unavailable and no incident X source exists.
+- `docs/incident-audit-staging/row-275-W1NaT2JPiU9DW5LfA4FpZ.sql` passed complete execution with final `ROLLBACK`; it canonicalizes the source, distinguishes 16/18 October, qualifies all archive/content/scale/impact claims and invalidates 23 translations. No reviewed/production DML or deletion occurred.
+- Exact URL/title are unique; same-victim and same-actor rows are distinct. Resume row 276 with `cli-276-r2` (`01a055ff-a1ee-72e0-a92c-308573f28fb6`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

@@ -6245,3 +6245,20 @@ The guarded [row-274 transaction](incident-audit-staging/row-274-DyWzqbdc8diOkOb
 
 - Accounting: **157 applied + 117 staged + 86 pending = 360**.
 - Resume with row 275 using existing owner `inc_275_row_2025` (`01a055ff-a1e7-74e2-9fcf-d86ccf09b981`); do not duplicate it.
+
+## Incident 275 — `W1NaT2JPiU9DW5LfA4FpZ` — malconguerra2 / CPNB data claim
+
+Verdict: retain the visible DarkForums post as a low-confidence actor claim. The hidden archive, 62 GB, 102,000 lines, formats/content, CPNB provenance, access, exfiltration and impact remain unverified. Owner `cli-275-r2`, session `01a055ff-a1e7-74e2-9fcf-d86ccf09b981`, exact Luna/xhigh/Fast, reviewed only this incident and its source; helper `cli-275-source-r8`, session `01a059ec-a5b7-7901-a10f-ec4599b18df8`, reviewed only that source. Root independently reconciled the graph, complete thread, every substantive image, official context, authenticated search and duplicates.
+
+The stored `.ru` URL now redirects to the identical `.as` path, superseding both proposals' source failures. The public first post is visibly by `malconguerra2`, dated 18 October 2025 at 09:39 (timezone unstated), and edited one minute later. It alleges “complete information” for the CPNB, civil and public-service photos, academic and certificate PDFs, family-relationship certificates, CSV/PNG/PDF formats, 62 GB compressed and 102,000 information lines. Its download remains hidden behind registration/login. A 8 November reply says the links are down; later replies ask for the link without providing an accessible replacement. All four public pages were checked (`SHA-256 447de72e…`, `35189d3a…`, `05448973…`, `cdd405b6…`).
+
+Root separately inspected the two incident images. One is a CPNB emblem (`SHA-256 a9c52aa1522ea64b2409226f47ccbf2c45244e5526c0ba6c231100fb86953f77`); the other is a 427×412 montage of five apparent uniformed-person portraits before VISIPOL branding (`SHA-256 28c8b02c1dcb8ec6f88e34ea3f4652595fb55e81afebb6dcb7c8e0b646fea091`). No faces or identities are reproduced. The montage supports that an apparent sample was displayed, not its authenticity, origin or membership in the alleged archive.
+
+The title's `16/10/2025` is preserved as unexplained raw metadata; the observable publication/claim date is 18 October, not an attack date. Authenticated You.com returned the official CPNB site, an actor-profile page and unrelated events, with no independent incident corroboration. Firecrawl was conserved because all four forum pages and images were directly recoverable. T3 was explicitly unavailable; no attached or recovered exact incident X status exists, and the generic DarkForums footer link is not evidence.
+
+The guarded [row-275 transaction](incident-audit-staging/row-275-W1NaT2JPiU9DW5LfA4FpZ.sql) passed complete execution with final `ROLLBACK`; it canonicalizes the live source, records the apparent sample and dead-link limitation, moves all volume/content/impact assertions to claim-qualified fields and invalidates 23 changed translations. The exact source-title and victim-industry translations remain. Exact URL/title are unique; six CPNB and 22 malconguerra2 relationships concern distinct dates, threads or claims, including the later 207.5-GB row. No deletion or merge occurred.
+
+### Deferred-production checkpoint through row 275
+
+- Accounting: **157 applied + 118 staged + 85 pending = 360**.
+- Resume with row 276 using existing owner `cli-276-r2` (`01a055ff-a1ee-72e0-a92c-308573f28fb6`); do not duplicate it.
