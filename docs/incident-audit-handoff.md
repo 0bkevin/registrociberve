@@ -2640,3 +2640,14 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Title/victim/URLs are unique; same-actor and FANB rows are distinct. Resume row 273 with `inc_273_row_2025` (`01a055fc-15fe-70c2-82b7-4331fff53f6c`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 273
+
+- Accounting: **157 applied + 116 staged + 87 pending = 360**. Accepted owner `inc_273_row_2025`, session `01a055fc-15fe-70c2-82b7-4331fff53f6c`, exact Luna/xhigh/Fast, reviewed only row 273 and both stored sources; Root reconciled the source-helper proposal.
+- HookPhish and Ransomware.live now both load and rendered in T3. The latter preserves a Sinobi listing with `Encrypted`, 50 GB and data-category claims but no file or record. Root inspected all target/generic images separately.
+- Added BreachSense for its target/domain/50 GB/Venezuela record. The official site confirms Venezuelan clinic locations; this corrects the trackers' AR label but does not confirm an incident.
+- Authenticated You found an exact derivative X post. Root rendered it in T3, verified account/text/time and no post media; it repeats wrong Argentina and links a page derived from the same Ransomware.live capture. Firecrawl was conserved.
+- `docs/incident-audit-staging/row-273-4DQGugr_eqxpE6RfHOe7o.sql` passed complete execution with final `ROLLBACK`; it adds the tracker, bounds ransomware/data/financial/impact claims and invalidates 21 translations. No reviewed/production DML or deletion occurred.
+- IDB/Sinobi/title/URLs are unique. Resume row 274 with `inc_274_row_2025` (`01a055ff-40ff-7e42-9ed1-efe994ebb507`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

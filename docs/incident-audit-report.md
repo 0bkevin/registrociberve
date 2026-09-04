@@ -6208,3 +6208,22 @@ The guarded [row-272 transaction](incident-audit-staging/row-272-560eMcWQgGkFvLR
 
 - Accounting: **157 applied + 115 staged + 88 pending = 360**.
 - Resume with row 273 using existing owner `inc_273_row_2025` (`01a055fc-15fe-70c2-82b7-4331fff53f6c`); do not duplicate it.
+
+## Incident 273 — `4DQGugr_eqxpE6RfHOe7o` — Sinobi / Grupo de Clínicas IDB listing
+
+Verdict: retain the captured Sinobi listing with low incident confidence; encryption, 50 GB, files, intrusion, exfiltration, payment/loss, disruption and impact remain unverified. Owner `inc_273_row_2025`, session `01a055fc-15fe-70c2-82b7-4331fff53f6c`, exact Luna/xhigh/Fast, reviewed only this incident and both stored sources; helper `cli-273-source-r8` reviewed only those sources. Root independently reconciled the complete graph, all stored and added URLs, media, official site, exact X, authenticated search and duplicates.
+
+1. `9cRYys9f7S4-Co7nM30FP`, HookPhish / Admin: the stored URL canonicalizes to the live `www` trailing-slash page and rendered in T3. The 12 October feed-derived promotional alert names IDB Clinicas/Sinobi, gives breach/discovery times and healthcare, but incorrectly says AR and contains no actor URL, file, sample or method. Its 1080×1080 image is only a generic ransomware-alert card naming target/actor (SHA-256 `e7898b0b652ce0e7d8cb90a630eb9329692fb677393244a336dcfe45b51d464a`; page HTML `56d786b650c2dbc967e03dd7a6f2a2205ed7d7a0a48ec4c56d0afd90f9169862`).
+2. `MjdcYbgHbgV2y7PhPE8lL`, Ransomware.live: contrary to proposal-time failure, the exact page loads and rendered in T3. It records Sinobi/IDB, discovery `2025-10-12 20:43 UTC` and preserves a 1280×1900 actor-site capture. The capture visibly shows `Encrypted`, 12/10/2025, `50 Gb`, and `Financial data`/`Customer's data`, but no leaked file or record (SHA-256 `dc5b01efb1ed8569874bc9ae860f34ada673073fc32aa278e6a281ed93696126`). Its `Income 5000000 $` field is not treated as ransom, payment, loss or financial impact. The page's 1024×1024 fallback graphic is a generic Ransomware.live logo (SHA-256 `79270e29ab9b68f57b36dbc57b901390f79d320984a196cf97fd89426bd615ae`; page HTML `d57affa22310aa11ccea190878a83c74c6e0c0f8909e70d033b7775c60a4ca98`). Current HudsonRock counts are later enrichment and excluded.
+3. Added `audit-row273-breachsense`, BreachSense: the canonical live target record says Sinobi, `idbclinicas.com`, discovery 13 October, 50 GB and correctly describes a healthcare group in Venezuela. It provides no original source, sample, screenshot, chain of custody or validation method. Its 550×143 Sinobi wordmark is generic (SHA-256 `3c48a7bb90c130447968e709a13e4cd430c4010370bfacb7f6aa0befc4263227`; page HTML `8053d0b28c71bb39e5490298717862ed71f17050c936cd081fa08b83177f0296`). Credential counts checked in August 2026 are unrelated later data.
+
+The live official IDB site identifies the group and clinics in Barquisimeto, Cabudare and San Felipe, while BreachSense says Venezuela; these reject the AR/Argentina labels without confirming the incident. Authenticated You additionally surfaced exact X status `1977493461319200831`. Root rendered the specific post in T3: `Cybersecurity News Everyday` / `@TweetThreatNews`, 5:55 PM on 12 October 2025, text repeating the erroneous Argentina claim, and no post media. Its short link leads to a Hendry Adrian post that reuses the same Ransomware.live screenshot/times, supplies an alleged Sinobi onion URL and expressly disclaims verification; it is not independent evidence.
+
+All attached/research pages were directly recoverable, so Firecrawl was conserved. IDB/Sinobi, normalized title and every attached URL are unique. Root's changed-record scope contains 21 translations; unchanged victim-industry and shared Sinobi profile translations remain intact.
+
+The guarded [row-273 transaction](incident-audit-staging/row-273-4DQGugr_eqxpE6RfHOe7o.sql) passed complete execution with final `ROLLBACK`; it adds BreachSense, captures the actor image and exact X limitation, corrects Argentina to Venezuela, removes confirmed-ransomware/impact certainty and invalidates 21 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 273
+
+- Accounting: **157 applied + 116 staged + 87 pending = 360**.
+- Resume with row 274 using existing owner `inc_274_row_2025` (`01a055ff-40ff-7e42-9ed1-efe994ebb507`); do not duplicate it.
