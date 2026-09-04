@@ -2275,6 +2275,16 @@ Continue the economical one-owner/one-source-result workflow; exact X requires r
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
 
+### Latest deferred-production checkpoint: row 238
+
+- Accounting: **157 applied + 81 staged + 122 pending = 360**. Accepted exact replacement owner session `01a0568d-f214-76f0-8e0f-5d96b6e3cc1e`, Luna/xhigh/Fast-priority, for only row 238; its Luna parent only transported the result and is not counted as another owner.
+- Root successfully rendered the exact X that the owner's local browser could not. The post says “Gracias por los códigos”; three separately inspected originals show the MINCYT GitLab project list with mixed roles and a repository tree, but do not establish unauthorized access or download.
+- `docs/incident-audit-staging/row-238-iiwunlOOwoRd-OiN89pXM.sql` passed `ROLLBACK`; it removes unauthorized-access/extraction/impact certainty and invalidates 17 translations. No DML occurred.
+- The August MINCYT DDoS claim is distinct; URL/date/actor are unique; no deletion candidate. Counts/hashes and all integrity checks remain unchanged/clean.
+- Firecrawl exact-X extraction cost 30 credits; use T3 browser as the X proof and reserve Firecrawl scrapes for sources the browser cannot extract economically. Resume row 239 with its existing owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
 ### Latest deferred-production checkpoint: row 236
 
 - Accounting: **157 applied + 79 staged + 124 pending = 360**. Accepted owner `cli-236-r2`, session `01a055db-213e-7e80-afe1-dbfbcbf5b5c8`, exact Luna/xhigh/Fast; it reviewed only row 236 and its four sources.

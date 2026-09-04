@@ -5563,3 +5563,16 @@ Authenticated Firecrawl extracted each attached source separately. Narrow Firecr
 
 - Accounting: **157 applied + 80 staged + 123 pending = 360**.
 - Resume with row 238 using its existing exact Luna/xhigh/Fast one-incident owner; do not create a duplicate review.
+
+## Incident 238 — `iiwunlOOwoRd-OiN89pXM` — @yefrey_so / MINCYT GitLab
+
+Verdict: retain as a browser-verifiable claim with target-specific screenshots, not a confirmed unauthorized breach. Exact replacement owner session `01a0568d-f214-76f0-8e0f-5d96b6e3cc1e`, Luna/xhigh/Fast-priority, reviewed only this row and source; its Luna parent transported the proposal and is not counted as another owner. Root independently reconciled the full graph, post, images, visible reply, searches, archive and duplicates.
+
+`se9Gb7kBdICvlO23fiPqD`, exact @yefrey_so X status: Root visibly rendered the live post, account and `2024-10-06T20:11:34Z`. It says “Gracias por los códigos” to @Mincyt_VE and shows three originals from `controlador.mincyt.gob.ve`: a 1202×831 project list with mixed Reporter/Developer roles (`56612bc5e5c7aefe17c8e5c117d4fa157b66439eba9f97d81b67fa5427091dc1`); a 1205×829 continuation (`b622a30c02f16146ee0723b9babe2ff484be83d067fc3ce98297560be4fecd77`); and a 1209×829 SBR-frontend repository tree with branches, files and clone control (`b7b036c229f4923ee3cceb2bf0415d505a6c48eda0710f7b956777918791e566`). A visible reply disputes source access based on Reporter roles, but the images also show Developer roles and a file tree; neither side establishes authorization. The source is primary actor-controlled evidence at low incident confidence; no exact archive exists.
+
+Narrow You.com search returned the live GitLab sign-in and official MINCYT sites, not incident corroboration; Firecrawl search returned none. The exact Firecrawl X extraction confirmed text/time but consumed 30 credits, so it will not be repeated routinely where T3 browser verification is sufficient. The August MINCYT DDoS claim has another date/actor/modality; no URL/date/actor duplicate exists. The guarded [row-238 transaction](incident-audit-staging/row-238-iiwunlOOwoRd-OiN89pXM.sql) passed `ROLLBACK`; it preserves the claim/screenshots, removes unauthorized-access/download/impact certainty and invalidates 17 incident-local translations. No DML or deletion occurred.
+
+### Deferred-production checkpoint through row 238
+
+- Accounting: **157 applied + 81 staged + 122 pending = 360**.
+- Resume with row 239 using its existing exact Luna/xhigh/Fast one-incident owner; do not create a duplicate review.
