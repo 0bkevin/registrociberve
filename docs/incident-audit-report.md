@@ -6635,3 +6635,18 @@ The guarded [row-298 transaction](incident-audit-staging/row-298-3sqsQ-94sXGTy_n
 
 - Accounting: **157 applied + 141 staged + 62 pending = 360**.
 - Resume with row 299 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 299 — `ej9E2UltcECjRGdlqq_mW` — related UNES/1 TB forum claims
+
+Verdict: retain a single claim lineage and its apparent media, not a confirmed UNES compromise. Owner `cli-299-r2`, session `01a0560e-3721-7f03-8487-0b645599da73`, exact Luna/xhigh/Fast, reviewed only this incident/two stored sources; `cli-299-source-r8`, Luna/xhigh/Fast, independently reviewed them. Root reconstructed the graph, opened all evidence and added the accessible UpDap reproduction after separate media inspection.
+
+1. `Fjh9luJDcZyotfaVwEfx4`, [DarkForums canonical reference](https://darkforums.as/Thread-Document-VENEZUELA-UNES-1TB-NATIONAL-EXPERIMENTAL-UNIVERSITY-OF-SECURITY-21-01-2026): `.ru` redirects to `.as`, but both direct access and authenticated Firecrawl end at a browser challenge. Only the title/slug links UNES, 1 TB and 21 January; author/body/date/media/sample cannot be verified. Direct/Firecrawl hashes `81034c0f...` / `0ee640b4...`. Verdict: primary-reference/low, no substantive reliance.
+2. `5VzPKmWaPVU4fwWojeQpc`, [HackerAlert entry 214271](https://hackeralert.it/index.php?id=214271&page=entryDetails): complete live page/Firecrawl checked. It indexes a `27/12/2025 (selling)` UNES/1 TB entry from `Darkforums[.]st`, author `malconguerra2`; its page was published/updated 29 December. It contains no post body, sample or media. HTML/Firecrawl hashes `698e8793...` / `57966d41...`. Verdict: context/low, strongest date/lineage evidence only.
+3. `audit-row299-updap`, [UpDap reproduction](https://updap.com/Thread-VENEZUELA-UNES-1TB-NATIONAL-EXPERIMENTAL-UNIVERSITY-OF-SECURITY-21-01-2026): added after full live/Firecrawl review. The post visibly says 2 July 2026 while its title embeds 21 January; it repeats 1 TB, categories and folder counts and locks the sample behind points. Root inspected all four attachments: generic UNES logo, generic institutional montage, apparent document/data montage with visible personal data, and apparent server dashboard showing `C:\inetpub\wwwroot\admin\backup\2025-12-16` (hashes `eae80046...`, `59c06a2c...`, `4bafa408...`, `1eab5245...`). None provides chain of custody, raw files or authentication. Verdict: context/low, best accessible reproduction, not proof.
+
+Open search found no official UNES or technical confirmation; the You.com credential continued to return `Forbidden`. No X source exists. The guarded [row-299 transaction](incident-audit-staging/row-299-ej9E2UltcECjRGdlqq_mW.sql) passed all updates/insertion/postconditions with final `ROLLBACK`; it adds UpDap, reconciles the December/July publications as one likely claim lineage, changes classification/severity to unknown claim-scoped values, clears confirmed impact and invalidates 29 translations. No deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 299
+
+- Accounting: **157 applied + 142 staged + 61 pending = 360**.
+- Resume with row 300 using its existing exact owner/source proposals; do not duplicate its owner.

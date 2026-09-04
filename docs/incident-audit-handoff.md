@@ -2900,3 +2900,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Other CICPC rows are distinct. Resume row 299 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 299
+
+- Accounting: **157 applied + 142 staged + 61 pending = 360**. Accepted owner `cli-299-r2`, session `01a0560e-3721-7f03-8487-0b645599da73`, exact Luna/xhigh/Fast, reviewed only row 299/two sources; Root reconciled helper `cli-299-source-r8`.
+- DarkForums remains challenge-only; HackerAlert preserves the 27-Dec listing metadata. Root added/checked UpDap's 2-Jul reproduction and all four images, including apparent document/dashboard artifacts without chain of custody. No X; You.com returned Forbidden.
+- `docs/incident-audit-staging/row-299-ej9E2UltcECjRGdlqq_mW.sql` passed final `ROLLBACK`; adds UpDap, reconciles one claim lineage, bounds impact and invalidates 29 translations. No DML/deletion.
+- Resume row 300 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
