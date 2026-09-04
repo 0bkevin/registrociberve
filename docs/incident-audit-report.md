@@ -5519,3 +5519,17 @@ Victim/domain/URL are unique. The guarded [row-234 transaction](incident-audit-s
 
 - Accounting: **157 applied + 77 staged + 126 pending = 360**.
 - Resume with row 235 using existing owner `cli-235-r2` (`01a055db-201f-7612-9f4d-a0f05307103f`); do not duplicate it.
+
+## Incident 235 — `ndyqDVosKyKbue15tMLH5` — CANTV data claim
+
+Verdict: retain as an unverified Cyber Hunters publication, not a confirmed breach. Owner `cli-235-r2`, session `01a055db-201f-7612-9f4d-a0f05307103f`, exact Luna/xhigh/Fast, reviewed only this row and both sources. Root independently reconciled graph, sources, post, image, searches, archive and duplicates.
+
+1. `NN9cLeAwFDONG4LC9kJvJ`, exact @White_Hunters X status: Root visibly recovered the full canonical post, account and `2024-08-26T19:10:59.656Z`. Its 731×624 image says “6 MILLONES DE DATOS DE CANTV” and shows a truncated 89 KB text-file label, but no inspectable records or fields; SHA-256 `a2c82289a35c65027aaafb886791f85cecbb34474510bc71d8c13d3e427477bd`. It supports publication, not authenticity, access, count or impact.
+2. `YlavszoS6J4Ne1ggCSsDP`, Wayback: derivative reference to source 1. Root retrieved only a 2,770-byte X migration shell, SHA-256 `bd6d95ffff61d51af53abac8596f050e704ab78ffd004c5b661493c3ba0c447f`. Retain as low-confidence archive provenance, not independent corroboration.
+
+Authenticated Firecrawl found only the exact post; You.com found no incident validation. The prior 6.5M claim is unsupported—the image says 6M, while search results include a separate general subscriber statistic. Ten CANTV rows concern distinct dates/modalities; both URLs are unique. The guarded [row-235 transaction](incident-audit-staging/row-235-ndyqDVosKyKbue15tMLH5.sql) passed `ROLLBACK`; it relinks Cyber Hunters, narrows all data/impact claims and invalidates 18 translations. No DML or dump export occurred.
+
+### Deferred-production checkpoint through row 235
+
+- Accounting: **157 applied + 78 staged + 125 pending = 360**.
+- Resume with row 236 using owner `cli-236-r2` (`01a055db-213e-7e80-afe1-dbfbcbf5b5c8`).

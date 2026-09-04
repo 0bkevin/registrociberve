@@ -2265,3 +2265,12 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 - Victim/domain/URL are unique; no deletion candidate. Counts/hashes remain unchanged and integrity/credential checks are clean. Resume with row 235 owner `cli-235-r2` (`01a055db-201f-7612-9f4d-a0f05307103f`).
 
 Continue the economical one-owner/one-source-result workflow; exact X requires rendered browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 235
+
+- Accounting: **157 applied + 78 staged + 125 pending = 360**. Owner `cli-235-r2`, session `01a055db-201f-7612-9f4d-a0f05307103f`, exact Luna/xhigh/Fast, reviewed only row 235 and both sources.
+- Root rendered the exact X and inspected its 731×624 image; it claims 6M but exposes no verifiable dataset. The Wayback evidence is only a derivative 2,770-byte migration shell. Firecrawl/You found no independent validation.
+- `docs/incident-audit-staging/row-235-ndyqDVosKyKbue15tMLH5.sql` passed `ROLLBACK`; it relinks Cyber Hunters, removes 6.5M/access/fields/impact certainty and invalidates 18 translations. No DML.
+- CANTV rows are distinct; URLs unique; no deletion candidate. Resume row 236 with `cli-236-r2` (`01a055db-213e-7e80-afe1-dbfbcbf5b5c8`).
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
