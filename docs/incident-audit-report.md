@@ -5834,3 +5834,21 @@ The guarded [row-252 transaction](incident-audit-staging/row-252-7yMwfsCCQqnhIiK
 
 - Accounting: **157 applied + 95 staged + 108 pending = 360**.
 - Resume with row 253 using existing owner `cli-253-r2` (`01a055e8-4dd7-7920-8333-92f6929e8468`); do not duplicate it.
+
+## Incident 253 — `xOkfzaH2hlJhkrEkMEFh0` — J / Venezolana de Pinturas claim
+
+Verdict: retain the target-specific 70 GB claim artifact, but do not confirm the operator identity, compromise, ransomware execution, file authenticity, exfiltration, publication or impact. Owner `cli-253-r2`, session `01a055e8-4dd7-7920-8333-92f6929e8468`, exact Luna/xhigh/Fast, reviewed only this incident and its stored source. Root independently reconciled the complete graph, both resulting sources, both relevant screenshots, authenticated search and duplicate context.
+
+1. `lQw1JiD74s8V-6LN5e_Fs`, Ransomware.live: the complete target record identifies `venezolanadepinturas.com`, J, discovery at 2 June 12:15 UTC and a 9 May estimated date. T3 navigated to the exact page but snapshot/evaluate timed out; one authenticated Firecrawl credit recovered its complete main content, and Root separately inspected the raw HTML/JSON-LD. The sole 1280×958 original visibly shows an actor-style page dated 9 May, `Data: 70 Gb`, alleged personal/financial data categories and apparent listing/torrent attachment names; SHA-256 `b2301ee008b069b7bd4a74519864093fad12abda8830fb6f43b74696216b9a84`. The same image also misclassifies the paint company as watches/jewelry and asserts unvalidated revenue, reinforcing that its text is a claim rather than verified company or incident data. It exposes no file contents and does not authenticate the operator, links, provenance or compromise.
+2. Added `audit-row253-hackmanac`, Hackmanac: the complete weekly page explicitly labels its table as attacks “CLAIMED OR DISCLOSED” and contains `02/06/2025 | J | Venezuelan Paints | ... | 4.67`. It provides no domain, actor artifact, volume, file, method or technical validation. Its separate 31 May J/Daycohost row is a different target.
+
+Ransomware.live flags a duplicate because a later L Group entry reuses the same 9 May/70 GB/data-category/attachment content. Root independently inspected its sole 1280×1009 original; SHA-256 `d44ecdc24fd5c4a1fd4fe3afc2d67be04fb57051de4ea1df61c0444c0d5154b8`. The later theme/copyright change increases attribution uncertainty; it is not a second registry incident or new evidence for 2025.
+
+Authenticated narrow You.com search returned Ransomware.live, a derivative HookPhish feed and general profiles, not independent validation. The official site confirms the Venezuelan organization/domain but supplies no incident statement; its current state is not historical proof. No X/Twitter source is attached. This is the inventory's only Venezolana de Pinturas row; J/Daycohost is distinct.
+
+The guarded [row-253 transaction](incident-audit-staging/row-253-xOkfzaH2hlJhkrEkMEFh0.sql) passed full execution with final `ROLLBACK`; it adds Hackmanac and a public-disclosure chronology event, preserves the 70 GB/data/attachment text only as allegations, separates dates, lowers attribution, removes technical/impact certainty and invalidates 14 changed incident-local translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 253
+
+- Accounting: **157 applied + 96 staged + 107 pending = 360**.
+- Resume with row 254 using existing owner `inc_254_row_2025`; do not duplicate it.

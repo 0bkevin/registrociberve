@@ -2436,3 +2436,14 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Daycohost is unique; J/Venezuelan Paints is distinct. Resume row 253 with `cli-253-r2` (`01a055e8-4dd7-7920-8333-92f6929e8468`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 253
+
+- Accounting: **157 applied + 96 staged + 107 pending = 360**. Accepted owner `cli-253-r2`, session `01a055e8-4dd7-7920-8333-92f6929e8468`, exact Luna/xhigh/Fast, reviewed only row 253 and its stored source.
+- Root found and independently inspected the missed 1280×958 actor-page screenshot: it visibly claims 70 GB, three data categories and listing/torrent attachments on 9 May, but exposes no file and even misstates the company's industry. SHA-256 `b2301ee008b069b7bd4a74519864093fad12abda8830fb6f43b74696216b9a84`.
+- T3 exact navigation succeeded but page snapshot/evaluate timed out. One authenticated Firecrawl credit recovered the complete page; raw HTML/JSON-LD were also inspected. Authenticated You search returned only the same tracker and derivative feed. No X source exists.
+- The later L Group screenshot repeats the same content under different branding, increasing attribution uncertainty. Hackmanac's exact claimed-or-disclosed target row was added as a separately reconciled source.
+- `docs/incident-audit-staging/row-253-xOkfzaH2hlJhkrEkMEFh0.sql` passed `ROLLBACK`; it adds one source/event, removes technical/impact certainty and invalidates 14 translations. No DML occurred.
+- Venezolana de Pinturas is unique; J/Daycohost is distinct. Resume row 254 with existing owner `inc_254_row_2025`; do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
