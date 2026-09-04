@@ -5430,3 +5430,19 @@ FOGADE, its domain and exact URL occur only here; neighboring GhostSec rows conc
 
 - Applied state remains Batch 129: **157 applied + 72 individually owner-reviewed/Root-reconciled staged + 131 pending = 360**.
 - Resume with row 230 using existing owner `cli-230-r2` (`01a055db-217c-7dc2-931b-0ec11d543f13`); do not duplicate it.
+
+## Incident 230 — `yc5pXXP_fzHUz_L-gWMoZ` — Embassy of Venezuela in Norway
+
+Verdict: retain only as a low-confidence unavailable historical claim attributed to @Wond3rGhost/GhostSec. The post content, target and alleged cyber event could not be recovered. This is a strong deletion candidate if the registry requires recoverable incident evidence; no deletion is performed without explicit approval.
+
+The accepted owner was `cli-230-r2`, session `01a055db-217c-7dc2-931b-0ec11d543f13`, exact `gpt-5.6-luna`/xhigh/Fast. It reviewed only row 230, its complete graph, translations and sole evidence record. Root independently reloaded the graph, opened the exact X status, checked both archive forms, used narrow authenticated Firecrawl and You.com searches, and checked duplicates.
+
+Source `lhqVd0tgagRMZeVLIzi4j`, `https://x.com/Wond3rGhost/status/1825764424185151979`: Root's exact T3 Chromium render showed only “Something went wrong”, with no post text, account or media. The Snowflake dates the object to `2024-08-20T05:18:54.445Z` / 01:18:54 VET, but does not establish its content. Wayback has no exact x.com or twitter.com capture. Authenticated Firecrawl returned irrelevant current Facebook snippets; You.com returned current embassy identity and unrelated January 2025 physical-vandalism reporting. Neither corroborates this cyber claim. Retain only as an unavailable primary-claim pointer; it does not support the target, DDoS, outage, access, alteration, data exposure or impact.
+
+The embassy victim, domain and exact URL occur only in this row. No duplicate was found. The guarded [row-230 transaction](incident-audit-staging/row-230-yc5pXXP_fzHUz_L-gWMoZ.sql) passed complete execution with final `ROLLBACK`; it removes DDoS/outage/impact certainty, makes classification/vector/severity claim-safe and invalidates all 14 changed incident-local translations. No reviewed/production DML or dump export occurred.
+
+### Deferred-production checkpoint through row 230
+
+- Applied state remains Batch 129: **157 applied + 73 individually owner-reviewed/Root-reconciled staged + 130 pending = 360**.
+- The sole evidence record received its own owner review plus Root's exact browser, archive and narrow-search reconciliation.
+- Resume with row 231 using existing owner `cli-231-r2` (`01a055db-2198-7840-984a-4255a319f04c`); do not duplicate it.

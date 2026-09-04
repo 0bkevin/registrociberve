@@ -2212,3 +2212,14 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 230
+
+- Accounting is **157 applied + 73 individually owner-reviewed/Root-reconciled staged + 130 pending = 360**. Accepted owner `cli-230-r2`, session `01a055db-217c-7dc2-931b-0ec11d543f13`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 230 and its sole source.
+- Root's exact X render showed only an error with no post content/account/media. Exact archives were absent; narrow authenticated Firecrawl/You searches found no target-specific corroboration. January 2025 physical-vandalism reports are unrelated.
+- `docs/incident-audit-staging/row-230-yc5pXXP_fzHUz_L-gWMoZ.sql` passed complete `ROLLBACK`; it removes DDoS/outage/impact certainty and invalidates 14 translations. No DML occurred.
+- Victim/domain/URL are unique. Strong deletion candidate only under a recoverable-evidence policy; no deletion occurred. Database counts and dump hashes remain unchanged; all seven integrity checks are zero and the credential scan is clean. Resume with row 231 using existing owner `cli-231-r2` (`01a055db-2198-7840-984a-4255a319f04c`).
+
+Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
