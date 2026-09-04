@@ -2722,3 +2722,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Incident is unique; older El Pitazo rows are distinct. Resume row 281 with `cli-281-r2` (`01a055ff-a1e5-7ec1-9eea-41db5890cef9`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 281
+
+- Accounting: **157 applied + 124 staged + 79 pending = 360**. Accepted owner `cli-281-r2`, session `01a055ff-a1e5-7ec1-9eea-41db5890cef9`, exact Luna/xhigh/Fast, reviewed only row 281/source; Root reconciled helper `cli-281-source-r8`, session `01a059fc-636d-7170-8a23-020b4dd685cd`.
+- T3 was explicitly unavailable. Root rendered the exact X status through the official embed in Playwright Chromium; it visibly returned only `Not found`, with no account/text/time/media. HTTP/URL/search metadata was not accepted as post proof.
+- No archive or target-specific corroboration exists. Authenticated You found only profile/context/unrelated events. The inherited gob.ve/SEBIN description and SENIAT chronology cannot be verified and are bounded accordingly.
+- `docs/incident-audit-staging/row-281-92TxZfxke6BpxkvSSCdnU.sql` passed final `ROLLBACK`, clears impact certainty and invalidates 18 translations. No reviewed/production DML or deletion occurred.
+- Exact URL/title unique; generic-government and same-actor records are distinct. Conditional deletion candidate only if local artifact stays unavailable. Resume row 282 with `cli-282-r2` (`01a055ff-a1d1-7132-ba77-668453aebd52`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

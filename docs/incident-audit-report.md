@@ -6353,3 +6353,18 @@ No title/date/victim duplicate exists; the 2017, two 2018 and 2023 El Pitazo rec
 
 - Accounting: **157 applied + 123 staged + 80 pending = 360**.
 - Resume with row 281 using existing owner `cli-281-r2` (`01a055ff-a1e5-7ec1-9eea-41db5890cef9`); do not duplicate it.
+
+## Incident 281 — `92TxZfxke6BpxkvSSCdnU` — unavailable HvcKMvsoneria33 X claim
+
+Verdict: retain only as an unverified indexed claim; the exact X status, target, content, date and impact cannot be verified. Owner `cli-281-r2`, session `01a055ff-a1e5-7ec1-9eea-41db5890cef9`, exact Luna/xhigh/Fast, reviewed only this incident/source; helper `cli-281-source-r8`, session `01a059fc-636d-7170-8a23-020b4dd685cd`, reviewed only that source. Root independently reconciled the graph, exact status, archive/search results and duplicates.
+
+`2HSSwDCguhh8bmTFj1683`, exact status `1992343770801774729`: T3 was explicitly unavailable. Root used a real Playwright Chromium browser and the official X embed, which visibly rendered only `Not found`; no account, post text, timestamp or media appeared (`1280×720 screenshot SHA-256 bb5829876237dff209f061d1891cc52eb695a58a4d4efffd346c4749cad54966`; DOM `6bda7f84763d29cb229c642cc9023755026faf1966ad30d9ec254358b319853a`). HTTP, URL structure and search snippets were not accepted as proof. No Wayback copy exists.
+
+The database's inherited local description associated the missing URL ambiguously with `gob.ve` and a visual SEBIN reference, while its chronology named SENIAT. Because the underlying artifact is not present, none of those targets can be confirmed and the SENIAT wording is removed. Authenticated You.com returned the nominal profile, Telegram/context and unrelated events, not a copy or target-specific corroboration. General BlackHex/HvcKMvsoneria33 context does not substantiate this event.
+
+The exact URL and title are unique. The generic government victim appears in two other distinct dated claims, and other HvcKMvsoneria33 records have different targets, dates and artifacts. The guarded [row-281 transaction](incident-audit-staging/row-281-92TxZfxke6BpxkvSSCdnU.sql) passed complete execution with final `ROLLBACK`; it clears asserted publication/claim dates and impact, preserves 22 November only as the inherited low-confidence timeline date, corrects the target ambiguity and invalidates 18 changed translations. No reviewed/production DML, deletion or merge occurred. If the original local artifact cannot be produced, this record is a conditional deletion candidate requiring explicit approval.
+
+### Deferred-production checkpoint through row 281
+
+- Accounting: **157 applied + 124 staged + 79 pending = 360**.
+- Resume with row 282 using existing owner `cli-282-r2` (`01a055ff-a1d1-7132-ba77-668453aebd52`); do not duplicate it.
