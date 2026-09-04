@@ -7367,3 +7367,21 @@ The guarded [row-337 transaction](incident-audit-staging/row-337-kqvO4WH3hsXzWVg
 - Accounting: **157 applied + 180 staged + 23 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 338 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 338 — `sHT52nWrOjrrm_Y6wGYHT` — recoverable MDGhost/Credicard claim
+
+Verdict: retain the recoverable public allegation and its exact “under investigation” monitor post, while rejecting a confirmed Consorcio Credicard compromise, authentic dataset, five-million scale, exposed fields, exfiltration, vector or material impact. Owner `cli-338-r4`, session `01a05877-188f-7240-a46b-31a8a2c78d49`, and source helper `cli-338-source-r8`, session `01a05a26-5b67-71a1-b89c-0118b817cfa8`, each covered only this incident under Luna/xhigh; the helper reported that the Fast selector was not exposed. Root resolved all historical source, browser and media gates.
+
+1. `a6qpuwMmGR_bfCdYcMD84`, [Diario Contraste](https://www.diariocontraste.com/2026/05/alerta-en-venezuela-mas-de-cinco-millones-de-datos-bancarios-comprometidos-en-un-ciberataque-masivo/): complete 13-May agency-style article recovered through authenticated Firecrawl (`01a06dfa-325d-72d3-b9dd-f92418a42714`). It repeats the alleged actor, scale and field categories but says Credicard and regulators had not confirmed them. Its only substantive image is a generic payment-card phishing photograph (`3f9fdaff…`). Verdict: dependent secondary context/medium, not breach validation.
+2. `n7o42Qki7Dnasf1RFnT1I`, [Diario Versión Final](https://diarioversionfinal.com/tecnologia/extraoficial-hackean-mas-de-cinco-millones-de-datos-bancarios-en-venezuela/): complete 13-May article and metadata recovered (`01a06dfa-3516-744e-ae2d-41dcfef5092b`). It repeats the same monitoring claim and expressly records the absence of Credicard or state confirmation. Root individually inspected the shared generic phishing hero (`3f9fdaff…`), a POS reference photograph (`372ac1d2…`) and a generic hacker photograph (`b287dd08…`). Verdict: dependent Venezuelan media context/medium.
+3. `audit-src-mdghost-vecert-20260704`, [VECERT exact X](https://x.com/VECERTRadar/status/2054581131333488818): authenticated Firecrawl recovered the complete post (`01a06dfa-38b1-77e9-bb34-c11e6deb637a`), and Twitter's official embed visibly established `@VECERTRadar`, the claim text and 15:14 UTC on 13 May. The post labels its status “under investigation”; its body inconsistently says the actor publication date was 14 May. Root opened the sole original (`e61d7d72…`): a VECERT monitoring card with a reduced claim screenshot, not a verifiable sample. Verdict: strongest recoverable claim/circulation provenance/medium, not evidence of the dataset or compromise.
+
+The actor publication itself remains unavailable, so `attacker_claimed_at` is cleared. The classification remains a low-confidence alleged confidentiality leak, the vector and actual impact remain unknown, the structured five-million count and field arrays are cleared, and MDGhost/The BlackH4t is retained only as the monitor's low-confidence claimed attribution. Root's current standard predicate matched and invalidates 27 changed translations; the two global entity translations identified by the historical packets remain outside that predicate.
+
+The guarded [row-338 transaction](incident-audit-staging/row-338-sHT52nWrOjrrm_Y6wGYHT.sql) passed all three source updates and postconditions with final `ROLLBACK`. No reviewed/production DML occurred. No incident duplicate or deletion candidate exists; the historical X-source quarantine proposal is rejected because Root recovered the exact post and attachment.
+
+### Deferred-production checkpoint through row 338
+
+- Accounting: **157 applied + 181 staged + 22 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 339 from its recovered one-incident owner/source packets; do not duplicate its owner.

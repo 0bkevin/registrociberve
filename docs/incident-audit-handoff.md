@@ -3268,3 +3268,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 338 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 338
+
+- Accounting: **157 applied + 181 staged + 22 pending = 360**. Accepted one-incident owner `cli-338-r4`, session `01a05877-188f-7240-a46b-31a8a2c78d49`, and helper `cli-338-source-r8`, session `01a05a26-5b67-71a1-b89c-0118b817cfa8`, Luna/xhigh; the helper reported that Fast selection was unavailable.
+- Root recovered all three exact pages with authenticated Firecrawl, rendered the VECERT X through Twitter's official embed and inspected its sole original plus all four substantive article images. The post is explicitly “under investigation,” and none of the images is a verifiable data sample.
+- `docs/incident-audit-staging/row-338-sHT52nWrOjrrm_Y6wGYHT.sql` passed final `ROLLBACK`; canonicalizes every source, clears the actor date/counts/actual impact and invalidates 27 translations under the current standard predicate. No reviewed/production DML.
+- No duplicate/deletion. The historical X quarantine proposal is rejected because Root recovered the exact post. Resume row 339 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
