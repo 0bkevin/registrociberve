@@ -3259,3 +3259,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 337 from its durable owner/source packets; note that its recoverable owner is Luna/xhigh on priority after the runtime rejected Fast, and preserve that exception exactly.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 337
+
+- Accounting: **157 applied + 180 staged + 23 pending = 360**. Durable owner `cli-337-independent-20260831-01`, session `01a0589f-3ae2-7b60-b6f8-c92aebc2e545`, is Luna/xhigh on the only supported `priority` tier. Preserve the exact runtime error: `Service tier fast is not supported for model gpt-5.6-luna. Supported service tiers: priority`; the failed Fast attempt created no owner. Helper `cli-337-source-r8`, session `01a05a26-59f8-78b0-968e-7b391618c212`, was requested Luna/xhigh/Fast but does not attest tier.
+- Root recovered the canonical actor thread and all three X bodies, checked the failed ufile proof link, rendered each exact X and inspected all three originals. They show the offer text, not sample data.
+- `docs/incident-audit-staging/row-337-kqvO4WH3hsXzWVg3Pf32L.sql` passed final `ROLLBACK`; fixes the DailyDarkWeb date, bounds claim/impact and invalidates 42 translations. No reviewed/production DML.
+- No duplicate/deletion. Resume row 338 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

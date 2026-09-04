@@ -7348,3 +7348,22 @@ The guarded [row-336 transaction](incident-audit-staging/row-336-46IsQOWu3K4CIxB
 - Accounting: **157 applied + 179 staged + 24 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 337 using the recovered durable one-incident owner/source packets; do not create another review unless the documented runtime-tier exception requires user-directed replacement.
+
+## Incident 337 — `kqvO4WH3hsXzWVg3Pf32L` — recoverable BigBrother/FamilyBox offer
+
+Verdict: retain BigBrother's visible offer and three exact monitoring posts, but reject a confirmed FamilyBox breach, authentic dataset, accessible proof, normalized 1.1-million count, access, exfiltration, sale or impact. The only durable owner is `cli-337-independent-20260831-01`, session `01a0589f-3ae2-7b60-b6f8-c92aebc2e545`, Luna/xhigh on `priority`; the exact runtime error was: `Service tier fast is not supported for model gpt-5.6-luna. Supported service tiers: priority`. The rejected attempt created no owner. Source helper `cli-337-source-r8`, session `01a05a26-59f8-78b0-968e-7b391618c212`, was requested Luna/xhigh/Fast but its packet does not attest tier. Root resolved every historical browser/source gate.
+
+1. `ySkmbPF35pSb33R9l_CaX`, [canonical DarkForums](https://darkforums.as/Thread-Selling-Venezuela-1-100-000-PII-from-familybox-store--76185): complete authenticated Firecrawl (`01a06df2-fa0a-717c-ae73-8fdbe4e76671`) now exposes BigBrother's 11-May offer, claimed 1.1M rows, alleged customer/contact/address/transaction fields and a link labelled one CSV plus one JPG. The page itself has only account/site graphics. The nested ufile link returns 522 (`01a06df3-67c2-70ff-924c-20dbff388885`), so no sample was inspected. Verdict: strongest claim provenance/medium, not dataset validation.
+2. `CQMo_lwoApxKuxdrpqE5w`, [Intel and Breaches exact X](https://x.com/IBreaches/status/2053916372145684624): full text (`01a06df2-fd38-73b9-8f39-89059d7b4d07`) and official embed establish `@IBreaches` and 19:13 UTC on 11 May. Its sole original is a claim screenshot with the proof reference blurred (`04a5adaa…`); the post expressly says authenticity and extent are unverified. Verdict: circulation/uncertainty evidence, medium.
+3. `JdTHPYMHQDD1P3XkBOcrP`, [Dark Web Informer exact X](https://x.com/DarkWebInformer/status/2053893472193773616): full text (`01a06df2-fa3d-70eb-affa-af0029bbd307`) and official embed establish `@DarkWebInformer` and 17:42 UTC on 11 May. Its only original reproduces the entire offer with link/session obscured, not sample rows (`247cb655…`). Verdict: dependent claim reproduction/medium.
+4. `MUVH3huYy3ZJJBiJZZatP`, [Daily Dark Web exact X](https://x.com/DailyDarkWeb/status/2054374239512183241): full text (`01a06df2-fb6b-7420-beb5-245b5e7541bd`) and official embed correct its date from 12 to 13 May. The post expressly says authenticity, source and scope are unverified; its only original is another claim screenshot (`d33a392f…`). Verdict: circulation/uncertainty evidence, medium.
+
+FamilyBox remains the sole alleged victim; TEALCA is corporate context, not an added victim. The actor date is the visible forum publication date, while the compromise date and vector remain unknown. Claimed fields remain qualified prose, all actual-impact dimensions and structured count are cleared, and the current standard predicate invalidates 42 translations rather than the broader historical counts of 43–45.
+
+The guarded [row-337 transaction](incident-audit-staging/row-337-kqvO4WH3hsXzWVg3Pf32L.sql) passed all updates and postconditions with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate or deletion candidate exists.
+
+### Deferred-production checkpoint through row 337
+
+- Accounting: **157 applied + 180 staged + 23 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 338 from its recovered one-incident owner/source packets; do not duplicate its owner.
