@@ -2245,3 +2245,14 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 233
+
+- Accounting is **157 applied + 76 individually owner-reviewed/Root-reconciled staged + 127 pending = 360**. Accepted owner `cli-233-r2`, session `01a055db-217b-7992-8e7d-f2351d944190`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 233 and both sources.
+- Root visibly rendered the exact @White_Hunters post and inspected its 1148×783 original image, which shows undated multi-location timeouts but no DDoS or cause. The Check Point article/figures were reconciled individually as campaign context only; narrow authenticated searches found no target-specific corroboration.
+- `docs/incident-audit-staging/row-233-SSOMAOUgeC106qCQdb8oU.sql` passed complete `ROLLBACK`; it relinks Cyber Hunters, removes DDoS/confirmed-impact certainty and invalidates 27 translations. No DML occurred.
+- SAINGO/domain/X URL are unique; no deletion candidate. Database counts and dump hashes remain unchanged; all seven integrity checks are zero and the credential scan is clean. Resume with row 234 using existing owner `cli-234-r2` (`01a055db-2145-7912-8c6d-ba86f8503ddc`).
+
+Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.

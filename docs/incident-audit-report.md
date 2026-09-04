@@ -5485,3 +5485,24 @@ Victim, domain and both exact attached URLs are unique; other Army/SAINGO rows i
 - Applied state remains Batch 129: **157 applied + 75 individually owner-reviewed/Root-reconciled staged + 128 pending = 360**.
 - Both attached evidence records were independently reconciled. No deletion or merge is proposed.
 - Resume with row 233 using existing owner `cli-233-r2` (`01a055db-217b-7992-8e7d-f2351d944190`); do not duplicate it.
+
+## Incident 233 — `SSOMAOUgeC106qCQdb8oU` — SAINGO
+
+Verdict: retain with substantial corrections as a low-confidence Cyber Hunters availability claim. The exact post and its target-state image are recoverable, but neither says or proves DDoS, malicious cause, duration or independently confirmed operational impact.
+
+The accepted owner was `cli-233-r2`, session `01a055db-217b-7992-8e7d-f2351d944190`, exact `gpt-5.6-luna`/xhigh/Fast. It reviewed only row 233, its full graph, translations and both attached sources. Root independently reloaded the graph, visibly rendered the exact X post, inspected its original image, checked the exact archive, ran narrow authenticated Firecrawl/You searches, reused the already completed full Check Point article/figure reconciliation, and checked duplicates.
+
+Source-level results:
+
+1. `Ul4Igkz7OVngjESCTUWcE` — `https://x.com/White_Hunters/status/1827525884795859344`. Root's exact T3 Chromium render showed @White_Hunters / ASTRA Cyber Hunters, the full claim that the site was “en problemas,” `#TangoDown`, the malformed defanged SAINGO URL and 9:58 PM on 24 August VET; Snowflake `2024-08-25T01:58:19.381Z`. The 1148×783 original image visibly shows an external checker returning timeouts from multiple locations against `imprentanacional.gob.ve`; SHA-256 `190af47100896c3d38bf31c63b658d05e95f5edd9886ac8fe0485b6c17d401e9`. It lacks a timestamp and sufficient methodology. The post never says DDoS, and campaign tags do not prove co-actor participation. A 6 September Wayback capture is only a 2,770-byte X migration shell, SHA-256 `f6dd2bc79a41cd2a94e7332cfeca311661298846f57215fa9f948dc75a9a1ef2`. Retain as low-confidence primary claim evidence.
+2. `Q-sH-vBZlA9wSf3_D0S3P` — Check Point Research, 13 August 2024. The owner inspected it and Root's prior shared-source reconciliation had already inspected its complete article, archive and all six figures. It identifies White Hunters/Cyber Hunters and documents the broad #OpVenezuela campaign, but never names SAINGO or its domain; the figures concern other targets. Retain only as context, not corroboration.
+
+Authenticated Firecrawl found only another same-campaign X reference; You.com returned current official target pages. Neither independently corroborates the event. SAINGO, its victim/domain and exact X URL are unique; Check Point's reuse across campaign rows is contextual and not a duplicate.
+
+The guarded [row-233 transaction](incident-audit-staging/row-233-SSOMAOUgeC106qCQdb8oU.sql) passed complete execution with final `ROLLBACK`. It relinks the claim from generic Anonymous to Cyber Hunters, removes DDoS and confirmed-impact certainty, makes the vector unknown and invalidates all 27 changed incident-local translations. No reviewed/production DML or dump export occurred.
+
+### Deferred-production checkpoint through row 233
+
+- Applied state remains Batch 129: **157 applied + 76 individually owner-reviewed/Root-reconciled staged + 127 pending = 360**.
+- Both sources and the X image were individually reconciled. No deletion or merge is proposed.
+- Resume with row 234 using existing owner `cli-234-r2` (`01a055db-2145-7912-8c6d-ba86f8503ddc`); do not duplicate it.
