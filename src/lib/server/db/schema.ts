@@ -668,7 +668,7 @@ export const recordTranslations = pgTable(
 		sourceHash: text('source_hash').notNull(),
 		sourceText: text('source_text').notNull(),
 		translatedText: text('translated_text').notNull(),
-		provider: text('provider').notNull().default('generaltranslation'),
+		provider: text('provider').notNull().default('script'),
 		...timestamps
 	},
 	(table) => [

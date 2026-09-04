@@ -2,7 +2,7 @@ import type { Lang } from '$lib/ui';
 
 /**
  * Shared UI copy and enum label maps.
- * Database-backed free text is translated server-side through General Translation.
+ * Database-backed free text is translated from stored record_translations rows.
  */
 
 type Dict = {

@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS "record_translations" (
 	"source_hash" text NOT NULL,
 	"source_text" text NOT NULL,
 	"translated_text" text NOT NULL,
-	"provider" text DEFAULT 'generaltranslation' NOT NULL,
+	"provider" text DEFAULT 'script' NOT NULL,
 	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
 	CONSTRAINT "record_translations_current_key" UNIQUE("record_type","record_id","field_name","source_locale","target_locale")
