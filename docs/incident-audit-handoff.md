@@ -3295,3 +3295,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 341 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 341
+
+- Accounting: **157 applied + 184 staged + 19 pending = 360**. Accepted owner `cli-341-r2`, session `01a05637-6a8e-7993-ad1a-5cf32be2936c`, Luna/xhigh/Fast for exactly one incident; helper `inc_341_sources_r8`, session `01a05a33-447f-76a2-b660-327b1ddd7893`, Luna/xhigh, with Fast unavailable in its selector.
+- Root inspected all six sources separately, both canonical forum pages, both exact X posts and all three X originals. The forum contains apparent PII, not reproduced here. Firecrawl was invoked for every source but returned `Insufficient credits to perform this request`; browser evidence supplied the unresolved gates.
+- `docs/incident-audit-staging/row-341-W4lrlzhOG90zuhbxGMPr5.sql` passed final `ROLLBACK`; distinguishes the 15-May X circulation from the 16-May forum byline, separates GordonFreeman/L4TAMFUCK3R$, clears structured counts/actual impact and invalidates 61 translations.
+- No incident duplicate/deletion. Inaccessible HackNotice is an approval-only source-retirement candidate. Resume row 342 from its durable owner/source packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

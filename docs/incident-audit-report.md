@@ -7420,3 +7420,24 @@ The guarded [row-340 transaction](incident-audit-staging/row-340-p5tNkLSwcRYS-w5
 - Accounting: **157 applied + 183 staged + 20 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 341 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 341 — `W4lrlzhOG90zuhbxGMPr5` — recoverable Movistar publication
+
+Verdict: retain GordonFreeman's recoverable forum publication and apparent inline customer records, while rejecting confirmed provenance, 4.15-million/5,000-row scale, access, exfiltration or operational impact. Owner `cli-341-r2`, session `01a05637-6a8e-7993-ad1a-5cf32be2936c`, was Luna/xhigh/Fast for exactly this incident. Helper `inc_341_sources_r8`, session `01a05a33-447f-76a2-b660-327b1ddd7893`, was Luna/xhigh; Fast was unavailable in its selector. Root independently inspected all six evidence rows. Authenticated Firecrawl was attempted for all six, but the account returned `Insufficient credits to perform this request`; browser inspection supplied the evidence gates.
+
+1. `t2is03oGgzO_pRWolBb7g`, [canonical DarkForums](https://darkforums.as/Thread-DATABASE-MOVISTAR-VENEZUELA-2026-DB-4-15-Million-Customer-Numbers): the stored `.ru` URL redirects to the two-page `.as` thread. The visible byline is GordonFreeman at 03:44 on 16 May. It alleges 4.15 million records and a 5,000-row proof and visibly contains extensive apparent customer records; no values are reproduced here. Its signature names L4TAMFUCK3RS separately. The only substantive image is Movistar promotional art (`0912748d…`). Verdict: strongest claim/apparent-record provenance/medium, not authentication or full-corpus proof.
+2. `C1u-F33JtBMeg12lcL24m`, [VECERT exact X](https://x.com/VECERTRadar/status/2055427210127794210): official embed rendered @VECERTRadar at 23:16 on 15 May. The visible post calls the matter under investigation and an apparent continuation/expansion. Its sole original is a comparison card (`22bd5b85…`), not a sample. Verdict: circulation/context/medium.
+3. `f0SEBnBrgswkQSFLNMcZo`, [Dark Web Informer exact X](https://x.com/DarkWebInformer/status/2055414885685584213): official embed rendered @DarkWebInformer at 22:27 on 15 May. It repeats the alleged breach and 4.15-million-record claim. Both originals were inspected: a listing screenshot (`e4df6eaa…`) and a claim card whose proof rows are fully blurred (`99f07c26…`). Verdict: dependent monitoring/medium, not validation.
+4. `7fJioa7f9zrhftTCWouZ4`, [ValidMarket](https://validmarket.io/threads/movistar-venezuela-database-2026-4-15m-customer.68637/): the exact thread renders a login gate; its public index exposes only a matching title and 19-May date. Verdict: republication/listing context/low.
+5. `xSMBzI-hP9Atb34nv4nqn`, [HackNotice](https://app.hacknotice.com/hack/6a0855af578c0daf2d9e3a7c): exact app URL presents a Cloudflare verification gate, with no inspectable incident body or media. Verdict: inaccessible provenance lead/low.
+6. `movistar-kalir-20260630`, [Kalir Pulse](https://pulse.kalir.io/es/brief/movistar-venezuela-2026-db-4-15-c24a0410): complete 30-June brief repeats the 4.15-million claim and says two reposts were collapsed; it has no incident-specific media or validation. Verdict: later aggregation/low.
+
+The 15-May X timestamps and 16-May forum byline are preserved separately; the difference may reflect timezone and does not date a purported access. Apparent inline records justify `contains_personal_data=true`, but all structured counts and actual-impact flags are cleared. GordonFreeman and L4TAMFUCK3R$ are separate low-confidence claimed relations, not aliases. VECERT's visual comparison to a 2025 post does not prove reuse or common provenance. Root's standard predicate matches and invalidates 61 changed translations.
+
+The guarded [row-341 transaction](incident-audit-staging/row-341-W4lrlzhOG90zuhbxGMPr5.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge or incident deletion candidate exists; inaccessible HackNotice is an approval-only source-retirement candidate.
+
+### Deferred-production checkpoint through row 341
+
+- Accounting: **157 applied + 184 staged + 19 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 342 from its recovered one-incident owner/source packets; do not duplicate its owner.
