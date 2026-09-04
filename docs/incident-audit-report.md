@@ -6977,3 +6977,19 @@ The guarded [row-316 transaction](incident-audit-staging/row-316--9k73TT5P0vWbzE
 - Accounting: **157 applied + 159 staged + 44 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 317 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 317 — `s-PhzpICS_APwyswtsr5w` — SOCRadar/Orion/Pastas Allegri listing
+
+Verdict: retain SOCRadar's visible claimed-victim listing, but do not confirm an Orion actor publication, intrusion, ransomware execution, encryption, exfiltration, data leak or impact. Owner `cli-317-r2`, session `01a0561b-7d33-7521-865e-befa9ca5e7de`, exact Luna/xhigh/Fast, reviewed only this incident/one source; helper `cli-317-source-r8`, session `01a05a18-58c0-7142-a1d2-b642794136ff`, exact Luna/xhigh/Fast, independently reviewed the sole source. Root reconciled the complete graph and superseded their historical throttled-page limitation.
+
+1. `jBKBgEdfgqks-jl9B9lcA`, [SOCRadar canonical victim page](https://socradar.io/free-tools/ransomware-intelligence/victims/pastas-allegri-orion-529d6232): authenticated Firecrawl now recovered the complete live page (`01a06d54-62f3-74ba-b6a9-eb3b36c71a51`). It visibly names Pastas Allegri, `pastasallegri.com.ve`, Venezuela, Orion, discovery on 29 March 2026 and status `Claimed`. The displayed 85% confidence and Medium severity are tracker scores; no actor artifact, incident-specific image, file, data or technical evidence is exposed. The page's generic OpenGraph image URL returned 404 and was not used. Verdict: secondary context/low for the listing only.
+
+Official Pastas Allegri pages and a Bloomberg LEI record corroborate the Venezuelan company identity and `C.A.` suffix, not the cyber claim. No original actor publication, victim response, archive, independently verifiable artifact or target-specific corroboration was found. No exact X/Twitter source exists in the graph or was located. The complete inventory contains no Allegri duplicate; reports of physical looting in 2017 describe a distinct non-cyber event.
+
+The guarded [row-317 transaction](incident-audit-staging/row-317-s-PhzpICS_APwyswtsr5w.sql) passed all source/graph updates and postconditions with final `ROLLBACK`; it treats 29 March as SOCRadar's publication/discovery date, clears the unsupported attacker-claim date and impact certainty, and invalidates 19 incident-local translations. No reviewed or production DML occurred.
+
+### Deferred-production checkpoint through row 317
+
+- Accounting: **157 applied + 160 staged + 43 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 318 using its existing exact owner/source proposals; do not duplicate its owner.

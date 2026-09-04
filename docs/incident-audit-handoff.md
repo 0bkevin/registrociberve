@@ -3078,3 +3078,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Resume row 317 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 317
+
+- Accounting: **157 applied + 160 staged + 43 pending = 360**. Accepted owner `cli-317-r2`, session `01a0561b-7d33-7521-865e-befa9ca5e7de`, exact Luna/xhigh/Fast, reviewed only row 317/one source; Root reconciled exact Luna/xhigh/Fast helper `cli-317-source-r8`.
+- Authenticated Firecrawl now exposes the complete SOCRadar page: Pastas Allegri, Venezuela, Orion, 29 March and status Claimed. It contains no incident-specific artifact or media; platform confidence/severity scores do not prove compromise.
+- `docs/incident-audit-staging/row-317-s-PhzpICS_APwyswtsr5w.sql` passed final `ROLLBACK`; converts the record to a tracker-listing claim, clears unsupported actor date/impact and invalidates 19 translations. No DML/deletion.
+- No X source and no duplicate. Resume row 318 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
