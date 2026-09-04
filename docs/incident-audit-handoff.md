@@ -2732,3 +2732,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Exact URL/title unique; generic-government and same-actor records are distinct. Conditional deletion candidate only if local artifact stays unavailable. Resume row 282 with `cli-282-r2` (`01a055ff-a1d1-7132-ba77-668453aebd52`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 282
+
+- Accounting: **157 applied + 125 staged + 78 pending = 360**. Accepted owner `cli-282-r2`, session `01a055ff-a1d1-7132-ba77-668453aebd52`, exact Luna/xhigh/Fast, reviewed only row 282/source; Root reconciled helper `cli-282-source-r8`.
+- Root opened the live Daily Dark Web report and independently inspected its sole 1589×1987 claim image. It lists 31 alleged government payroll datasets and claimed data fields, but identifies only a generic forum `V.I.P.` account; neither artifact names HvcKMvsoneria33 or BlackHex.
+- Authenticated You returned only the same page, with no independent or official confirmation. Firecrawl was conserved because page and image were directly recoverable. No incident X source exists.
+- `docs/incident-audit-staging/row-282-bM7j28catjesPY-EESLxi.sql` passed final `ROLLBACK`; it detaches the unsupported incident-attacker relation, preserves the shared actor master/six other relations, clears confirmed impact and invalidates 30 translations. No DML/deletion.
+- Title/URL/date/multi-institution combination are unique. Resume row 283 with its existing owner/source proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

@@ -6368,3 +6368,18 @@ The exact URL and title are unique. The generic government victim appears in two
 
 - Accounting: **157 applied + 124 staged + 79 pending = 360**.
 - Resume with row 282 using existing owner `cli-282-r2` (`01a055ff-a1d1-7132-ba77-668453aebd52`); do not duplicate it.
+
+## Incident 282 — `bM7j28catjesPY-EESLxi` — unnamed 31-institution payroll-data claim
+
+Verdict: retain the detailed public claim at low confidence, but remove the unsupported HvcKMvsoneria33/BlackHex attribution and do not present the corpus, access, exfiltration, publication or impact as verified. Owner `cli-282-r2`, session `01a055ff-a1d1-7132-ba77-668453aebd52`, exact Luna/xhigh/Fast, reviewed only this incident/source; helper `cli-282-source-r8` reviewed only that source. Root independently reconciled the graph, live page, its sole incident image, authenticated search, translations and duplicates.
+
+`AFhNvfjgQGjaItfOz92eX`, Daily Dark Web: the live 26 November 2025 article says only that “a threat actor” claims the material. Its 1589×1987 embedded capture visibly shows a generic forum account labelled `V.I.P.`, enumerates PDVSA, SEBIN, CICPC, CPNB, the Presidency and other institutions, and alleges names, cédulas, positions, salaries and bonuses (`SHA-256 23a74ed52a2f9766d22d35c03cfc8fd338096ef8cf462c47e321bd828a93da45`). Neither page nor image names HvcKMvsoneria33 or BlackHex Brotherhood. No downloadable sample, hash, complete independently validated list, chain of custody, official response or independent technical confirmation is supplied.
+
+Authenticated You.com returned only the same target-specific page, not independent corroboration. Firecrawl was conserved because the exact page and image were directly recoverable. There is no X/Twitter source. The apparent forum capture is useful provenance for the claim but cannot authenticate the alleged datasets.
+
+The guarded [row-282 transaction](incident-audit-staging/row-282-bM7j28catjesPY-EESLxi.sql) passed complete execution with final `ROLLBACK`; it detaches only this incident's unsupported attacker relation while preserving the shared attacker master and its six other relations, makes the dataset-victim claim-aware, changes classification to `undetermined/unconfirmed_actor_claim`, clears confirmed impact and invalidates 30 changed translations. Title, exact URL, date and multi-institution combination are unique; other records involving the named institutions or actor are distinct. No reviewed/production DML, incident deletion or merge occurred.
+
+### Deferred-production checkpoint through row 282
+
+- Accounting: **157 applied + 125 staged + 78 pending = 360**.
+- Resume with row 283 using existing owner `cli-283-r2`; do not duplicate it.
