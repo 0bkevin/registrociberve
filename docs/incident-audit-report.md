@@ -7650,3 +7650,21 @@ The guarded [row-353 transaction](incident-audit-staging/row-353-mining-ministry
 - Accounting: **157 applied + 196 staged + 7 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 354 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 354 — `mppsp-l4tamfuck3r-2026-06-22` — recoverable MPPSP publication
+
+Verdict: retain the canonical GordonFreeman/L4TAMFUCK3R$ MPPSP publication and apparent employee portraits while rejecting confirmed authenticity, 22,900-image scale, access, exfiltration or impact. Owner `cli-354-r2`, session `01a05646-645b-7311-b689-3dadda369a04`, and helper `cli-354-source-r8`, session `01a05a43-5488-7531-9ecf-e2156a822f8d`, were Luna/xhigh for exactly this incident; the owner records Fast and the helper does not independently attest it. Root resolved every source and artifact.
+
+1. `source-mppsp-darkforums-20260622`, [canonical DarkForums](https://darkforums.as/Thread-L4TAMFUCK3R-Ministry-of-Penitentiary-Services-of-Venezuela-22-9K-Images-Data): complete thread recovered from the stored `.ru` URL. Visible author/time is GordonFreeman at 23:32 on 22 June. It alleges 22.9K employee images/data from an MPPSP registration system. Root inspected the MPPSP logo (`0c950616…`) and all seven portrait contact sheets (`6ea35a82…`, `a507c620…`, `270d3a1e…`, `b8ce294f…`, `f08c745c…`, `c4887093…`, `738000c2…`); they contain apparent portraits and filenames, but no identities are reproduced here. Verdict: strongest claim/apparent-image provenance/medium, not corpus validation.
+2. `source-mppsp-hacknotice-20260624`, [HackNotice](https://hacknotice.com/2026/06/24/l4tamfuck3r-ministry-of-penitentiary-services-of-venezuela-22-9k-images-data/): exact page renders only a Cloudflare verification gate. Verdict: inaccessible monitoring lead/low, supported claims empty.
+3. `source-mppsp-00sec-20260623`, [00SEC](https://00sec.com/darknet/RRcSRBVAR0dFSxcSRERDEUNFRBVDRkMSFkNFSkVDQkZZAwYRHRYHXhsHHh9eQ0NDQ0BB): complete Chinese report dated 23 June at 02:49 repeats the actor, ministry, count and alleged identity/employment fields. Its sole incident-specific image is a forum-claim screenshot (`57a4293c…`); remaining media is branding/QR material. Verdict: derivative context/low.
+
+The seven apparent contact sheets justify carefully qualified image/personal-data categories, while the normalized 22.9K count and every actual-impact flag are cleared. GordonFreeman and L4TAMFUCK3R$ remain separate low-confidence claimed relations. Root's current standard predicate matches and invalidates 46 translations.
+
+The guarded [row-354 transaction](incident-audit-staging/row-354-mppsp-l4tamfuck3r-2026-06-22.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge, source-retirement or incident deletion candidate exists.
+
+### Deferred-production checkpoint through row 354
+
+- Accounting: **157 applied + 197 staged + 6 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 355 from its recovered one-incident owner/source packets; do not duplicate its owner.

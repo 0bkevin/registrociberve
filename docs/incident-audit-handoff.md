@@ -3412,3 +3412,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 354 from its durable packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 354
+
+- Accounting: **157 applied + 197 staged + 6 pending = 360**. Accepted owner `cli-354-r2`, session `01a05646-645b-7311-b689-3dadda369a04`, and helper `cli-354-source-r8`, session `01a05a43-5488-7531-9ecf-e2156a822f8d`, Luna/xhigh for exactly one incident; owner recorded Fast and helper did not attest it.
+- Root recovered the canonical forum, inspected its eight images without reproducing identities, read 00SEC completely and checked the exact HackNotice gate.
+- `docs/incident-audit-staging/row-354-mppsp-l4tamfuck3r-2026-06-22.sql` passed final `ROLLBACK`; clears normalized scale/impact and invalidates 46 translations.
+- No duplicate/deletion. Resume row 355 from its durable packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
