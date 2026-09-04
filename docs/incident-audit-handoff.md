@@ -2426,3 +2426,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Shared Hackmanac/X evidence visually contains distinct EPK and BranchCore entries; no duplicate. Resume row 252 with `cli-252-r2` (`01a055e8-4f2b-7dd2-876f-704bd6673a32`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 252
+
+- Accounting: **157 applied + 95 staged + 108 pending = 360**. Accepted owner `cli-252-r2`, session `01a055e8-4f2b-7dd2-876f-704bd6673a32`, exact Luna/xhigh/Fast, reviewed only row 252 and both sources.
+- Root rendered both complete sources and independently inspected the sole 1280×927 J screenshot. It visibly preserves a 9 May Daycohost/30 GB claim and apparent listing/torrent attachment names, but no file content, provenance, access or compromise proof.
+- Root also inspected the later contextual L Group screenshot because Ransomware.live flags a duplicate. It repeats the same 9 May/30 GB content under a different theme/copyright, increasing operator-identity uncertainty without creating a second registry event.
+- Authenticated You search and the official site added no incident validation. No X source exists. `docs/incident-audit-staging/row-252-7yMwfsCCQqnhIiKY5JvdB.sql` passed `ROLLBACK`, removes technical/impact certainty and invalidates 15 translations. No DML occurred.
+- Daycohost is unique; J/Venezuelan Paints is distinct. Resume row 253 with `cli-253-r2` (`01a055e8-4dd7-7920-8333-92f6929e8468`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

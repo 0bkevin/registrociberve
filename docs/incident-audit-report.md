@@ -5816,3 +5816,21 @@ BranchCore is unique in the inventory. Hackmanac and FalconFeeds.io are legitima
 
 - Accounting: **157 applied + 94 staged + 109 pending = 360**.
 - Resume with row 252 using existing owner `cli-252-r2` (`01a055e8-4f2b-7dd2-876f-704bd6673a32`); do not duplicate it.
+
+## Incident 252 — `7yMwfsCCQqnhIiKY5JvdB` — J / Daycohost claim
+
+Verdict: retain the target-specific 30 GB claim artifact, but do not confirm the operator identity, compromise, ransomware execution, file authenticity, exfiltration, publication or impact. Owner `cli-252-r2`, session `01a055e8-4f2b-7dd2-876f-704bd6673a32`, exact Luna/xhigh/Fast, reviewed only this incident and its two sources. Root independently reconciled the complete graph, both pages, both relevant screenshots, search, official-site context and duplicates.
+
+1. `BNY1yKo078NwWcZWM3d6T`, Ransomware.live: the complete target record identifies `daycohost.com`, J, discovery at 1 June 00:56 UTC and an estimated 9 May date. Its sole 1280×927 original visibly shows an actor-style page dated 9 May, `Data: 30 Gb`, and apparent listing/torrent attachment names; SHA-256 `96480e4f04698499811084c2d2a05cabe7f474e179043c2a67f8e2bcb4affcb8`. It exposes no file contents and does not authenticate the operator, links, provenance or compromise. Current AI and Hudson Rock enrichment are unrelated to the historical claim.
+2. `DgJZjF1TSMuIFqOvDv-BF`, Hackmanac: the complete weekly page explicitly labels its table as attacks “CLAIMED OR DISCLOSED” and contains `31/05/2025 | J | Daycohost | ... | 5.58`. It provides no domain, actor artifact, volume, file, method or technical validation. Its separate 2 June J/Venezuelan Paints row is a different target.
+
+Ransomware.live currently warns that the victim is duplicated because a later L Group entry reuses the same 9 May/30 GB/attachment content. Root independently inspected that sole 1280×1000 contextual original; SHA-256 `8c12f67dfce96b6e9127ce4cd2636d60b749c4616cd1660d1aa110c80ff0ca4f`. The later theme/copyright change increases attribution uncertainty; it is not a second Daycohost incident or new evidence for the 2025 event.
+
+Authenticated narrow You.com search returned the same tracker record, a derivative feed and general group profiles, not independent validation. Daycohost's live official site confirms the Venezuelan organization/domain and has no current notice; that absence is not historical proof. No X/Twitter source is attached. Daycohost is unique in the 360-row inventory, while J/Venezuelan Paints and a later CANTV-routing matter are distinct.
+
+The guarded [row-252 transaction](incident-audit-staging/row-252-7yMwfsCCQqnhIiKY5JvdB.sql) passed full execution with final `ROLLBACK`; it preserves the 30 GB and attachment labels only as allegations, separates the three dates, lowers actor attribution, removes technical/impact certainty and invalidates 15 changed incident-local translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 252
+
+- Accounting: **157 applied + 95 staged + 108 pending = 360**.
+- Resume with row 253 using existing owner `cli-253-r2` (`01a055e8-4dd7-7920-8333-92f6929e8468`); do not duplicate it.
