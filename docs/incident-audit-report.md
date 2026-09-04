@@ -6262,3 +6262,20 @@ The guarded [row-275 transaction](incident-audit-staging/row-275-W1NaT2JPiU9DW5L
 
 - Accounting: **157 applied + 118 staged + 85 pending = 360**.
 - Resume with row 276 using existing owner `cli-276-r2` (`01a055ff-a1ee-72e0-a92c-308573f28fb6`); do not duplicate it.
+
+## Incident 276 — `ytYUi4iVfC_IynX2CYZoq` — @cheo070777 / #BlackHexBrotherHood / TSJ claim
+
+Verdict: retain the exact rendered X post and its two apparent database-query/dump images as a low-confidence claim. No access, artifact provenance, extraction, dataset, actor identity or impact is verified. Owner `cli-276-r2`, session `01a055ff-a1ee-72e0-a92c-308573f28fb6`, exact Luna/xhigh/Fast, reviewed only this incident and source; helper `cli-276-source-r8`, session `01a059ec-a69e-7972-879d-debfea6f4c58`, reviewed only that source. Root independently reconciled the full graph, exact status, each original media item, authenticated search, archive and duplicates.
+
+The T3 preview host was explicitly unavailable, so Root used a real Playwright Chromium browser with X's official embed—not curl or an HTTP status. The exact card visibly shows verified display name `cheo0607`, handle `@cheo070777`, timestamp `2025-11-05T21:23:47Z`, text naming “TSJ Venezuela” and saying it is exposed and vulnerable, the stylized `#BlackHexBrotherHood` tag, and exactly two media items. The 1280×720 browser capture has SHA-256 `b7b3cccc326ba9ca48337a37f1a999cce26303dc524bab8fd784fbf1a19466d7`.
+
+Root downloaded and visually inspected both originals. The first, 1783×2048 (`SHA-256 a989b5ae0bc79d6e3817670f219dd93092565f765038089df5f4b57be94e630a`), apparently lists judicial bodies and CSV paths beneath `historico.tsj.gob.ve/dump/TEPUY`. The second, 2048×1152 (`SHA-256 4ff25dfe5a9c8564c5ca48dab5b60405466600428c2409172e8a78c005a55880`), apparently shows a tool fetching entries from database `TEPUY`, tables including `TABLA_TIPO_ALARMA` and `AGENDA`, and reporting CSV dumps. This corrects the owner's description of the two attachments as generic metadata. The images are substantive apparent artifacts, but could be staged, historical, incomplete or unrelated and supply no downloadable output, host proof, authenticated capture or reproducible command transcript.
+
+The BlackHexBrotherHood association is hashtag-based; @cheo070777 is not shown to control that identity. The stale shared actor profile's unrelated CPNB-specific sentence is replaced with neutral source-dependent wording. Authenticated You found no incident-specific corroboration or TSJ statement; Wayback has no capture. Firecrawl was conserved because the post and both media were fully visible in browser.
+
+The guarded [row-276 transaction](incident-audit-staging/row-276-ytYUi4iVfC_IynX2CYZoq.sql) passed complete execution with final `ROLLBACK`; it records exact browser/X provenance and both media, treats the photographed dump only as a claimed extraction, clears impact certainty, fixes the copied actor profile and invalidates 15 changed translations. The victim-industry translation remains. The exact URL/title are unique; four older TSJ records and the other BlackHexBrotherHood relation are distinct. No deletion or merge occurred.
+
+### Deferred-production checkpoint through row 276
+
+- Accounting: **157 applied + 119 staged + 84 pending = 360**.
+- Resume with row 277 using existing owner `cli-277-r2` (`01a055ff-a204-77a0-b84a-a008bb70e99b`); do not duplicate it.

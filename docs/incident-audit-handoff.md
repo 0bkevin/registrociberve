@@ -2671,3 +2671,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Exact URL/title are unique; same-victim and same-actor rows are distinct. Resume row 276 with `cli-276-r2` (`01a055ff-a1ee-72e0-a92c-308573f28fb6`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 276
+
+- Accounting: **157 applied + 119 staged + 84 pending = 360**. Accepted owner `cli-276-r2`, session `01a055ff-a1ee-72e0-a92c-308573f28fb6`, exact Luna/xhigh/Fast, reviewed only row 276 and its X; Root reconciled helper `cli-276-source-r8`, session `01a059ec-a69e-7972-879d-debfea6f4c58`.
+- T3 was explicitly unavailable, so Root visibly rendered the exact X card in real Playwright Chromium through the official X embed. It verifies cheo0607/@cheo070777, exact text/time, #BlackHexBrotherHood and two media; no HTTP-only X conclusion was used.
+- Root inspected both originals. Contrary to the owner's generic-image summary, they apparently show TSJ-related CSV paths and a tool querying/dumping `TEPUY` tables. They are substantive claim artifacts but lack authentication, outputs, host proof or reproducibility.
+- Authenticated You found no corroboration and Wayback no capture; Firecrawl was conserved. `docs/incident-audit-staging/row-276-ytYUi4iVfC_IynX2CYZoq.sql` passed final `ROLLBACK`, bounds all access/data/impact claims, repairs the stale shared actor profile and invalidates 15 translations. No DML/deletion.
+- URL/title are unique; same-victim/actor rows are distinct. Resume row 277 with `cli-277-r2` (`01a055ff-a204-77a0-b84a-a008bb70e99b`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
