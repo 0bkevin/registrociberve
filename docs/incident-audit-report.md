@@ -5737,3 +5737,25 @@ The guarded [row-247 transaction](incident-audit-staging/row-247-wxNW_F-CnDGVwIo
 
 - Accounting: **157 applied + 90 staged + 113 pending = 360**.
 - Resume with row 248 using existing owner `cli-248-r2` (`01a055e8-4e26-7f51-ac1c-612625ef50fb`); do not duplicate it.
+
+## Incident 248 — `T9lpRuxr4raFg57LPuaoA` — Los Ciberandinos phishing/fraud operation
+
+Verdict: retain the authority-attributed phishing and account-fraud operation, but do not describe Banco de Venezuela or Patria infrastructure as breached. Owner `cli-248-r2`, session `01a055e8-4e26-7f51-ac1c-612625ef50fb`, exact Luna/xhigh/Fast, reviewed only this incident and its eight sources. Root independently reconciled the graph, every attached source, embedded primary posts, article image, authenticated search and duplicates.
+
+1. `ihU9paXMaKJZJEOczq528`, Diario Las Américas: complete live article by Redacción, 30 March 16:08. It reports six total detainees, more than 200 victims, phishing/mirror pages and the official-chain estimate of about US$10 million. Its separate BDV-outage section explicitly says no connection to the group was established.
+2. `IoLCNeZz-CY_Zjc3Ia0Fa`, Globovisión: complete live article, 30 March 11:16. It supports the arrests/phishing narrative and repeats the estimate, but does not technically demonstrate its malware/infiltration wording. Root separately rendered both embedded official Instagram posts: Douglas Rico's exact 28 March caption confirms phishing, mirror pages, more than 200 affected people and six detainees, while Freddy Bernal's exact reel caption establishes a 27 March press conference. Claims beyond the reel's visible caption were not inferred.
+3. `I2T1ORn7eznTJXSlHeMqB`, Primicia: complete 29 March article credited to El Pitazo/Alertas24. It repeats the same authority chain, more than 200, approximately US$10 million and phishing; it is derivative, not an independent technical confirmation.
+4. `1BTfK0Q_TcIcQJdLDGjN8`, El Informador: complete article by I. Colt with metadata `2025-03-31T20:01:39Z`. It repeats the case but overstates malware/infiltration relative to the specifically described mirror-page method.
+5. `hDAB2UiYZO0s3gbwJTNv9`, TalCual/El Pitazo: direct T3 rendering was blocked by Cloudflare; one authenticated Firecrawl credit recovered the complete page and metadata. The correct publication is 7 April, not 30 March. It usefully describes credential capture and transfers but mixes in other fraud anecdotes that are not evidence for this group.
+6. `audit-src-T9lpRuxr4raFg57LPuaoA-6`, Cactus24: complete article published 28 March at 19:45 VET and updated 20:53. It closely reproduces the CICPC account and does not name BDV, Patria or US$10 million. Its sole 600×534 image shows five adults with obscured eyes and provides no technical proof; SHA-256 `fce1cdff25a5c20cfc7a0cbbdcfa80c9aac6b920468071c510957d70ff6b08ba`.
+7. `audit-src-T9lpRuxr4raFg57LPuaoA-7`, 2001: complete article by Jheilyn Cermeño, 28 March 12:03. It attributes six detainees, months of activity, 29 formal complaints, two mayoral accounts and a possible US$10 million total to Freddy Bernal. Its system-entry/malware language has no artifact; the malformed stored claim “Maltratada y abusada” is removed.
+8. `audit-src-T9lpRuxr4raFg57LPuaoA-8`, Banco de Venezuela: complete first-party page dated 3 April. It says BDV neutralized 19,322 phishing attempts during Q1 and explains false-link credential theft, but does not name Los Ciberandinos, the six detainees, more than 200 victims or US$10 million. It is authoritative generic context, not event confirmation; the same malformed stored claim is removed.
+
+The exact Douglas Rico post is the strongest source: it confirms the organization name, method, more-than-200 threshold, six detainees and seized items. It does not substantiate the media-attributed US$10 million or a BDV/Patria infrastructure compromise. The numeric loss is therefore removed from the structured impact and retained only as a clearly attributed estimate. Banco de Venezuela and Patria are changed from infrastructure providers to indirect victims/platforms reportedly impersonated or abused. An authenticated narrow You.com search returned the same report chain and no forensic investigation. No attached X/Twitter source exists.
+
+The global inventory contains no other Los Ciberandinos record and no repeated evidence URL. The guarded [row-248 transaction](incident-audit-staging/row-248-T9lpRuxr4raFg57LPuaoA.sql) passed full execution with final `ROLLBACK`; it corrects the public date to 27 March, all eight source records, chronology, actor/victim roles, impact and verification, and invalidates 74 changed incident-local translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 248
+
+- Accounting: **157 applied + 91 staged + 112 pending = 360**.
+- Resume with row 249 using existing owner `cli-249-r2` (`01a055e8-4f32-70a1-bc95-6a0590a1a45b`); do not duplicate it.

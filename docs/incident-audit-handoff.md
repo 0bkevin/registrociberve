@@ -2386,3 +2386,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Other government rows are distinct. Resume row 248 with `cli-248-r2` (`01a055e8-4e26-7f51-ac1c-612625ef50fb`).
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 248
+
+- Accounting: **157 applied + 91 staged + 112 pending = 360**. Accepted owner `cli-248-r2`, session `01a055e8-4e26-7f51-ac1c-612625ef50fb`, exact Luna/xhigh/Fast, reviewed only row 248 and all eight attached sources.
+- Root inspected all eight sources, both embedded official Instagram posts and the Cactus image separately. Douglas Rico directly confirms phishing, mirror pages, more than 200 affected people and six detainees; it does not name BDV, Patria or US$10 million. Freddy Bernal's exact visible reel caption moves first disclosure to 27 March.
+- One authenticated Firecrawl credit recovered Cloudflare-blocked TalCual; narrow authenticated You search found the same authority-derived report chain, not forensic corroboration. No attached X source exists.
+- `docs/incident-audit-staging/row-248-T9lpRuxr4raFg57LPuaoA.sql` passed `ROLLBACK`; it keeps US$10 million only as an attributed narrative estimate, treats BDV/Patria as indirect platforms rather than breached infrastructure, corrects all source records and invalidates 74 translations. No DML occurred.
+- No duplicate or deletion candidate. Resume row 249 with `cli-249-r2` (`01a055e8-4f32-70a1-bc95-6a0590a1a45b`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
