@@ -2275,6 +2275,16 @@ Continue the economical one-owner/one-source-result workflow; exact X requires r
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
 
+### Latest deferred-production checkpoint: row 312
+
+- Accounting: **157 applied + 155 staged + 48 pending = 360**. Accepted exact Luna/xhigh/Fast owner `cli-312-r3`, session `01a0562e-6ed2-7832-ac05-5d919849ea05`, one incident/eight sources; Root reconciled exact Luna/xhigh/Fast helper `cli-312-source-r8`, session `01a05a13-b632-78b1-87c8-127c15b0e4e0`.
+- Root recovered all eight pages through authenticated Firecrawl or real Chromium and inspected all substantive media. The exact FalconFeeds status rendered with account/text/time and both original images; one visibly preserves the CEACA portal card and countdown.
+- The evidence confirms a target listing only. No files, healthcare-data claim, ransomware execution, access, exfiltration, victim statement or impact evidence exists. Tracker geography/date errors are preserved explicitly.
+- `docs/incident-audit-staging/row-312-mBbxRG7QfiiMi5_7OY6UD.sql` passed final `ROLLBACK`; corrects all sources, classification and impact, makes FalconFeeds strongest and invalidates 43 translations. No DML/deletion.
+- Resume row 313 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
 ### Latest deferred-production checkpoint: row 311
 
 - Accounting: **157 applied + 154 staged + 49 pending = 360**. Accepted exact Luna/xhigh/Fast owner `cli-311-r2`, session `01a0561b-7dd1-7c53-a3e7-35b36a8392ed`, one incident/one stored source; Root reconciled exact Luna/xhigh/Fast helper `cli-311-source-r8`, session `01a05a13-b7b4-7053-8390-b5bb1eec17ac`.
