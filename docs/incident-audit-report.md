@@ -6314,3 +6314,20 @@ Coral, the normalized title, actor/date combination and four exact URLs are uniq
 
 - Accounting: **157 applied + 121 staged + 82 pending = 360**.
 - Resume with row 279 using existing owner `cli-279-r2` (`01a055ff-a1fe-7bb1-8cac-58a9ec704af2`); do not duplicate it.
+
+## Incident 279 — `cbICNMuWzPEeKup0ZPSvQ` — miyako / unnamed Venezuelan bank access listing
+
+Verdict: retain the visible ZONE.CI access-sale listing as a low-confidence report; bank identity, access, device provenance, FortiOS compromise, CVE linkage and impact remain unverified. Owner `cli-279-r2`, session `01a055ff-a1fe-7bb1-8cac-58a9ec704af2`, exact Luna/xhigh/Fast, reviewed only this incident and source; helper `inc_279_sources_r8`, session `01a059f7-670c-7af3-b61c-95b9a182d9ec`, reviewed only that source. Root independently reconciled the graph, exact page, every embedded incident image, authenticated search and duplicates.
+
+`ROyGBJ1VbBx51wM2jivDv`, ZONE.CI: the complete page is directly accessible. It was published on 14 December at 01:16:46 but embeds a Chinese source article dated 20 November at 15:43 Beijing; the generic OG `2022-03-10` release date is rejected. Its table and target capture visibly contain a row titled only `Venezuelan Bank`, device `FortiOS`, `Firewall`, permissions `Admin + CLI`, and a relative `2 hours ago` time. No individual thread URL, absolute forum timestamp, bank identity, device identifier or artifact appears.
+
+Root inspected all four article images. Two are near-duplicate miyako profile crops (`SHA-256 1d674312f67ff8aeaef08623d079b1cacad33d700cadf277f8e83b419a18d08b` and `10edd928464b47a3d94d61c9ed8fdedb8f4caf35bfb918608fd687b4d44fd174`); one lists only other alleged targets (`5461b3258ee84e1bcc121955d43c08a47c4e10c7a1163ce3d9a742be0ba43f35`); the final 1080×336 capture contains the Venezuelan Bank row (`6a4cae58ffe26e48deaba83b1c441f13488e2bf203318e30f82a33691bd01471`). They substantiate publication of an apparent list, not the access. The page HTML SHA-256 is `7811f5e5f35ed1ee73a35e6e3b4d1b6e9888ab444a98d64c563ba658f93e5ac5`.
+
+The article explicitly says it cannot confirm that the ten claimed accesses resulted from CVE-2025-64446 and mixes the FortiWeb vulnerability with captured FortiOS wording. CISA and the Canadian Centre for Cyber Security corroborate exploitation of that FortiWeb vulnerability generally, but do not name miyako, this bank or this listing and were not attached as incident proof. Authenticated You.com returned no target-specific corroboration. Firecrawl was conserved because the exact page and all media were directly recoverable. No incident-specific X/Twitter source exists.
+
+The target, miyako relation, normalized title and exact URL are unique among all 360 records. The guarded [row-279 transaction](incident-audit-staging/row-279-cbICNMuWzPEeKup0ZPSvQ.sql) passed complete execution with final `ROLLBACK`; it distinguishes claim/report dates, removes the speculative web/CVE vector and confirmed system impact, bounds the unique attacker profile and invalidates 30 changed translations. The victim-industry relation translation remains. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 279
+
+- Accounting: **157 applied + 122 staged + 81 pending = 360**.
+- Resume with row 280 using existing owner `cli-280-r2` (`01a055ff-a2c6-7cd3-9cef-ad730be03a59`); do not duplicate it.

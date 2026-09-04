@@ -2701,3 +2701,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Coral/title/actor-date/four URLs are unique; the shared BlackFog roundup concerns another target. Resume row 279 with `cli-279-r2` (`01a055ff-a1fe-7bb1-8cac-58a9ec704af2`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 279
+
+- Accounting: **157 applied + 122 staged + 81 pending = 360**. Accepted owner `cli-279-r2`, session `01a055ff-a1fe-7bb1-8cac-58a9ec704af2`, exact Luna/xhigh/Fast, reviewed only row 279 and its source; Root reconciled helper `inc_279_sources_r8`, session `01a059f7-670c-7af3-b61c-95b9a182d9ec`.
+- Root recovered ZONE.CI directly and inspected all four article images. The target capture visibly says Venezuelan Bank/FortiOS/Admin+CLI, but supplies no bank identity, individual post URL, absolute forum time, device or technical artifact.
+- The article's FortiWeb/CVE link is expressly speculative and does not establish a vector. Authenticated You found no target-specific corroboration; Firecrawl was conserved because the exact page/media were available. No X source exists.
+- `docs/incident-audit-staging/row-279-cbICNMuWzPEeKup0ZPSvQ.sql` passed final `ROLLBACK`; it corrects dates/source/graph and invalidates 30 translations. No reviewed/production DML or deletion occurred.
+- Target/actor/title/URL are unique. Resume row 280 with `cli-280-r2` (`01a055ff-a2c6-7cd3-9cef-ad730be03a59`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
