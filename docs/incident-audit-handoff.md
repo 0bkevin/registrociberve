@@ -2742,3 +2742,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Title/URL/date/multi-institution combination are unique. Resume row 283 with its existing owner/source proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 283
+
+- Accounting: **157 applied + 126 staged + 77 pending = 360**. Accepted owner `cli-283-r2`, session `01a055ff-a1e6-7551-95af-78a4fb2267a7`, exact Luna/xhigh/Fast, reviewed only row 283; Root reconciled helper `cli-283-source-r8` and both sources.
+- Authenticated Firecrawl recovered the complete VECERT graph behind the direct 403: it contains an exact SoftVoid node `Venezuela Digitel` dated 27 November, but hides the primary post/indicators and exposes no target-specific artifact or alleged fields.
+- Root recovered the complete Segu-Info article through exact Wayback replay: it supports later SoftVoid/Chronus context only and never names Digitel. Authenticated You found no target-specific corroboration. No X source exists.
+- `docs/incident-audit-staging/row-283-FRlHWHDvBLzUZAaLbA3sY.sql` passed final `ROLLBACK`; it bounds the record to an unconfirmed tracker claim and invalidates 14 translations. No DML/deletion.
+- Victim/title/URLs unique; other Digitel rows are distinct. Resume row 284 with its existing owner/source proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

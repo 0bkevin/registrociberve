@@ -6383,3 +6383,19 @@ The guarded [row-282 transaction](incident-audit-staging/row-282-bM7j28catjesPY-
 
 - Accounting: **157 applied + 125 staged + 78 pending = 360**.
 - Resume with row 283 using existing owner `cli-283-r2`; do not duplicate it.
+
+## Incident 283 — `FRlHWHDvBLzUZAaLbA3sY` — VECERT-indexed SoftVoid/Digitel claim
+
+Verdict: retain only as a low-confidence VECERT-indexed target claim; the primary post, alleged customer fields, access, exfiltration, publication, outage and impact are not verified. Owner `cli-283-r2`, session `01a055ff-a1e6-7551-95af-78a4fb2267a7`, exact Luna/xhigh/Fast, reviewed only this incident; helper `cli-283-source-r8` reviewed its two sources. Root independently reconciled both exact pages, graph, translations, authenticated research and duplicates.
+
+1. `audit-src-softvoid-vecert-20260704`, VECERT: direct requests return 403, but authenticated Firecrawl recovered the complete public graph. Under SoftVoid it visibly lists a post node titled `Venezuela Digitel`, dated 27 November 2025 (`markdown SHA-256 8bbf7c2e8e459fe147dfe1c8cf748b33c75456c61e69af8899693cd3b3fc3828`). Telegram identity, propagation URLs and the primary post are premium-hidden. The page does not state the inherited customer fields or provide a sample or technical artifact; generic actor-level “Data Exfiltration” is not target-specific proof.
+2. `audit-src-softvoid-seguinfo-20260704`, Segu-Info: the live page returns 403 and authenticated Firecrawl did not recover it, so Root opened the complete 29 March 2026 Wayback replay. The page visibly records 28 March and names SoftVoid among aliases associated with the Chronus Team ecosystem (`decoded HTML SHA-256 600b357d57e0d9ffeb3542e6b763b847f4148777bf6c38f5c33493926cd3f826`). It is later context and never mentions Digitel.
+
+Authenticated You.com confirmed the indexed Segu-Info passage but returned no target-specific corroboration. There is no X/Twitter source. The official Digitel site establishes entity identity only. The guarded [row-283 transaction](incident-audit-staging/row-283-FRlHWHDvBLzUZAaLbA3sY.sql) passed complete execution with final `ROLLBACK`; it changes classification to `undetermined/unconfirmed_target_list_claim`, lowers attribution, clears unsupported data/impact claims and invalidates 14 changed translations while preserving canonical actor/victim and victim-industry translations.
+
+Digitel, normalized title and both exact URLs are unique. Five other Digitel records concern different dates and actors. No deletion or merge occurred; no reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 283
+
+- Accounting: **157 applied + 126 staged + 77 pending = 360**.
+- Resume with row 284 using its existing exact owner/source proposals; do not duplicate its owner.
