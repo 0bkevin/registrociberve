@@ -7631,3 +7631,22 @@ The guarded [row-352 transaction](incident-audit-staging/row-352-YG6r6aiURg85ffq
 - Accounting: **157 applied + 195 staged + 8 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 353 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 353 — `mining-ministry-l4tamfuck3r-2026-06-21` — recoverable mining-sector publication
+
+Verdict: retain the recoverable GordonFreeman/L4TAMFUCK3R$ mining-sector publication and apparent records while rejecting confirmed authenticity, 10,000-person scale, access, exfiltration or impact. Owner `cli-353-r2`, session `01a0563d-48f1-7a72-9752-2f9a0e9bdf28`, and helper `inc_353_sources_r8`, session `01a05a41-edf6-73f0-abdb-8a1b6cc1f9f6`, were Luna/xhigh for exactly this incident; the owner records Fast and the helper reports that its selector was unavailable. Root resolved every source and relevant artifact.
+
+1. `source-mining-darkforums-20260621`, [canonical DarkForums](https://darkforums.as/Thread-DATABASE-L4TAMFUCK3R-Full-DB-Ministry-of-Mining-Venezuela-CVG-CVM-SENAFIM-MINERVEN): complete thread recovered from the stored `.ru` URL. Visible author/time is GordonFreeman at 07:12 on 21 June. It alleges 10,000 contractors across eight named mining entities and contains a 38,853-character block of apparent identity, employment, location, commute and vehicle records; no values are reproduced here. Its generic sector illustration was inspected (`be421f26…`). Verdict: strongest claim/apparent-record provenance/medium, not corpus validation.
+2. `source-mining-dailydarkweb-20260621`, [exact X](https://x.com/DailyDarkWeb/status/2068684198643179778): official embed rendered Dark Web Intelligence / @DailyDarkWeb at 13:15 on 21 June. Its sole original (`bcedefe6…`) repeats the eight entities, 10K figure and alleged field list and shows a partial apparent PoC. Verdict: dependent public circulation/medium.
+3. `source-mining-gm7-20260622`, [GM7](https://www.gm7.org/archives/116620): complete Chinese bulk roundup repeats the same claim and detailed field list. Its incident image (`c56bbe11…`) includes an apparent partial sample; other images concern unrelated roundup entries. Metadata is 24 June, an embedded source line says 22 June and the incident section says 21 June. Verdict: derivative bulk context/low.
+4. `source-mining-undercode-linkedin-20260627`, [UNDERCODE exact LinkedIn](https://www.linkedin.com/posts/undercode-news_venezuela-mining-ministry-appears-in-dark-activity-7474460638447038464-1ARy): exact post metadata is 21 June, not 27 June. It expressly says the circulating alert supplies no technical evidence, stolen sample, actor identity or successful-attack confirmation. Its image is a generic title card (`7818a3a4…`); the linked article is behind Cloudflare. A separate auto-loaded related post contains the 10K detail and is not attributed to this URL. Verdict: limitation context/low.
+
+The victim remains one claimed cross-entity dataset, not eight confirmed breaches. Apparent records justify carefully qualified personal-data categories, while normalized counts and every actual-impact flag are cleared. GordonFreeman and L4TAMFUCK3R$ become separate low-confidence claimed relations. Root's current standard predicate matches and invalidates 69 translations.
+
+The guarded [row-353 transaction](incident-audit-staging/row-353-mining-ministry-l4tamfuck3r-2026-06-21.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge, source-retirement or incident deletion candidate exists.
+
+### Deferred-production checkpoint through row 353
+
+- Accounting: **157 applied + 196 staged + 7 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 354 from its recovered one-incident owner/source packets; do not duplicate its owner.

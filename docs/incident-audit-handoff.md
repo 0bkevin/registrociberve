@@ -3403,3 +3403,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No incident duplicate/deletion. Unrelated X and inaccessible HackNotice are approval-only retirement candidates. Resume row 353 from its durable packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 353
+
+- Accounting: **157 applied + 196 staged + 7 pending = 360**. Accepted owner `cli-353-r2`, session `01a0563d-48f1-7a72-9752-2f9a0e9bdf28`, and helper `inc_353_sources_r8`, session `01a05a41-edf6-73f0-abdb-8a1b6cc1f9f6`, Luna/xhigh for exactly one incident; owner recorded Fast and helper reports the selector unavailable.
+- Root recovered the canonical forum/apparent records, rendered exact X and original, read GM7 and LinkedIn fully and inspected all incident-relevant media without reproducing PII.
+- `docs/incident-audit-staging/row-353-mining-ministry-l4tamfuck3r-2026-06-21.sql` passed final `ROLLBACK`; fixes authorship/dates/source roles, clears normalized scale/impact and invalidates 69 translations.
+- No duplicate/deletion. Resume row 354 from its durable packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
