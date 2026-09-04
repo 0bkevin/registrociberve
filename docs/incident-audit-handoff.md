@@ -3068,3 +3068,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Resume row 310 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 316
+
+- Accounting: **157 applied + 159 staged + 44 pending = 360**. Accepted owner `cli-316-r2`, session `01a0561b-7d4d-7c22-bed8-228adbf1dc04`, exact Luna/xhigh/Fast, reviewed only row 316/six sources; Root reconciled exact Luna/xhigh/Fast helper `cli-316-source-r8`.
+- Root recovered all five non-X pages with authenticated Firecrawl, rendered the exact FalconFeeds X status through Twitter's official embed in Chromium and inspected every substantive image. Its target-card image confirms a public The Gentlemen listing for C.H. Express, not an intrusion or ransomware execution.
+- The visible dates conflict: FalconFeeds 26 March, CronUp 6 April, Ransomware.live/HookPhish discovery 19 April and DeXpose publication 20 April. The Ransomware.live “Duplicate Entry” label has no corresponding local duplicate.
+- `docs/incident-audit-staging/row-316--9k73TT5P0vWbzEre0PY-.sql` passed final `ROLLBACK`; corrects all six sources, bounds the claim/impact and invalidates 32 translations. HackNotice remains an approval-only source-retirement candidate. No DML/deletion.
+- Resume row 317 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

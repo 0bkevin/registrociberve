@@ -6956,3 +6956,24 @@ The guarded [row-315 transaction](incident-audit-staging/row-315-rtCGQ9FrPXuD-ZK
 - Accounting: **157 applied + 158 staged + 45 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 316 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 316 — `-9k73TT5P0vWbzEre0PY-` — The Gentlemen/C.H. Express listing
+
+Verdict: retain the visibly preserved C.H. Express target listing, but do not confirm access, ransomware execution, encryption, exfiltration, data authenticity or operational impact. Owner `cli-316-r2`, session `01a0561b-7d4d-7c22-bed8-228adbf1dc04`, exact Luna/xhigh/Fast, reviewed only this incident/six sources; helper `cli-316-source-r8`, session `01a05a18-58b8-7df2-b959-e7545ad183c0`, exact Luna/xhigh/Fast, independently reviewed every source. Root superseded their historical access/browser failures and reconciled the complete graph.
+
+1. `oC5QtV-ATtcZPjor504uR`, [Ransomware.live](https://ransomware.live/id/Q0ggRXhwcmVzc0B0aGVnZW50bGVtZW4): complete Firecrawl (`01a06d4b-38c1-7796-a633-ed801129f779`) indexes CH Express/chxpress.com.ve/Thegentlemen, discovery on 19 April and an unexplained 26 March estimate. Its only image (`79270e29…`) is generic Ransomware.live artwork. The FortiBleed and infostealer panels are separate signals. Verdict: tracker metadata/medium, not incident proof.
+2. `X81vjgAVlcHQIYOz1ItJp`, [DeXpose](https://www.dexpose.io/the-gentlemen-target-venezuelan-logistics-firm-c-h-express/): complete Firecrawl (`01a06d4b-4084-7072-8814-31fe34d1a39e`) identifies publication on 20 April and repeats a 19 April claim plus a generic threat to publish. Its sole 800×600 image (`7c07a169…`) is an editorial target card. Verdict: derivative corroboration/low.
+3. `9dKmzhlNtHSPdJ4n0MnTt`, [HookPhish](https://www.hookphish.com/blog/ransomware-group-thegentlemen-hits-ch-express/): complete Firecrawl (`01a06d4b-42c6-718c-bc77-5fb931a4dc46`) shows publication on 19 April, a feed-derived 26 March “breach” date and 19 April discovery. HookPhish explicitly says it does not verify stolen information. Its image is only the company logo. Verdict: derivative listing/date context/low.
+4. `a5LS-0x6iIRtyX1OVC4W-`, [HackNotice](https://app.hacknotice.com/hack/69c4feddde7caace194cb9ce): the exact URL now redirects to a generic sign-in page. No incident body, date, account, artifact or media is inspectable. Verdict: inaccessible provenance/low and approval-only retirement candidate.
+5. `cFlLd37y3LVW7cFmhvvCp`, [CronUp](https://www.cronup.com/feed-de-noticias-de-ciberseguridad-06-04-2026/): complete Firecrawl (`01a06d4c-0784-75ab-b11d-3be20f2b83a9`) visibly lists `06-04-2026 | CH Express | the gentlemen`. Its only 1100×720 image (`153f42e9…`) is generic feed art. Verdict: secondary publication/listing corroboration/medium, not an attack date.
+6. `eq2zyQ9Ooy3aDlLKEKzDN`, [exact FalconFeeds X status](https://x.com/FalconFeedsio/status/2037157715014017063): Root rendered `@FalconFeedsio`, `1:20 PM · Mar 26, 2026`, and the complete alert through Twitter's official embed (`a9fca82c…`). Its sole original 1600×659 image (`852d1787…`) visibly shows eleven The Gentlemen target cards, including C.H. Express/chxpress.com.ve and a countdown. It shows no files, data, access, ciphering or outage evidence. Verdict: strongest primary/medium provenance for the listing, not the underlying incident.
+
+The 26 March exact post is the best public claim date; CronUp lists 6 April, the trackers discover 19 April and DeXpose publishes 20 April. Staging records the claim date without inventing a compromise date. Ransomware.live labels its entry “Duplicate Entry,” but the complete 360-row search found no other C.H. Express record; the flag therefore does not establish a local duplicate. No official response, direct leak-site preservation with chain of custody, authenticated data/file, ransom note, technical artifact or impact evidence was found.
+
+The guarded [row-316 transaction](incident-audit-staging/row-316--9k73TT5P0vWbzEre0PY-.sql) passed all source/graph updates and postconditions with final `ROLLBACK`; it makes the browser-verified FalconFeeds post the strongest source, changes classification to an unconfirmed ransomware listing, clears unsupported impact certainty and invalidates 32 incident-local translations. No reviewed or production DML occurred.
+
+### Deferred-production checkpoint through row 316
+
+- Accounting: **157 applied + 159 staged + 44 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 317 using its existing exact owner/source proposals; do not duplicate its owner.
