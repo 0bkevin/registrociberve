@@ -3473,3 +3473,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Root read the exact IPYS PDF and printed page 18, reconciled the historically complete Aporrea derivative against its current Cloudflare gate, and resolved the current Sandy Aveledo site only for entity identity.
 - `docs/incident-audit-staging/row-360-sandy-aveledo-ddos-2023-ipys.sql` passed final `ROLLBACK`; bounds the reported outage, adds one report-date chronology and invalidates 22 translations.
 - All 360 incidents now have an accepted one-incident owner and complete source-level disposition. Apply the 203 guarded SQL files to the reviewed clone only, then perform global checks, final export and clean restore. Do not apply anything to production without explicit approval.
+
+### Final completion checkpoint
+
+- **360/360 individually audited; 0 pending.** All 203 deferred guarded transactions applied successfully to `incident_audit_reviewed`; with 157 earlier applied reviews, the reviewed clone now incorporates all accepted corrections. Production remains unchanged and no incident/source was deleted.
+- Final counts: 360 incidents, 1,411 evidence, 717 chronology, 261 victims, 372 victim links, 360 verifications and 1,191 translations. All seven integrity checks are zero.
+- Final archive `local-dumps/prod-full-dump.reviewed-in-progress.dump` is PostgreSQL 18.6 custom 1.16-0/gzip, SHA-256 `625a5bb885c75d9d07ae4f78197608a06b8fbe1efd2d8b5800c47e9db02961f6`, created 2026-09-04 21:52:25 UTC. Original SHA-256 remains `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+- Clean restore `incident_audit_final_verify` matches all 16 canonical table row counts/content hashes exactly and independently returns zero integrity failures.
+- Global duplicate audit: zero normalized-title duplicates; two within-incident duplicate-URL pairs remain approval-only source-retirement candidates; CICPC rows `v42LSGfpbVEBlqV9138Mb` and `ItKOkD4lOVEbH6puUooMj` remain a concrete semantic merge/deletion candidate. No destructive action was taken.
+- Next action, only with explicit approval: translate the reviewed-clone delta into the production deployment/migration workflow. The retained SQL files are still production-gated even though they have been applied to the reviewed clone.

@@ -7775,3 +7775,49 @@ The guarded [row-360 transaction](incident-audit-staging/row-360-sandy-aveledo-d
 - All 360 ledger rows now have one accepted individual owner review and source-level dispositions; historical runtime exceptions are recorded rather than concealed.
 - The live reviewed clone still has 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references; rows 358–360 add three chronology events only when the staged corrections are applied.
 - Next: apply all 203 guarded staged transactions to the reviewed clone only, run global duplicate/integrity checks, export, clean-restore and compare the final reviewed dump. Production remains untouched pending explicit approval.
+
+## Final audited-clone consolidation and clean restore
+
+All 360 incidents now have one accepted individual owner audit and a separate disposition for every attached evidence record. The 203 deferred transactions—exactly the staged file inventory, including rows 152–157 and excluding the six out-of-order rows already applied—were executed sequentially against `incident_audit_reviewed` with `ON_ERROR_STOP`. Every guarded precondition, update and postcondition committed successfully. Combined with the 157 earlier applied reviews, this completes the reviewed clone. No transaction was sent to production and no incident or source was deleted.
+
+Before consolidation, a recoverable uncommitted `/tmp` backup was created with SHA-256 `0f86cab5a2646c8fb42ad11104a424e14d434ba53feaecfbd749e6398825c118`. The immutable input [production dump](../local-dumps/prod-full-dump.dump) remains byte-identical at SHA-256 `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
+
+### Final reviewed state
+
+- [Reviewed archive](../local-dumps/prod-full-dump.reviewed-in-progress.dump): SHA-256 `625a5bb885c75d9d07ae4f78197608a06b8fbe1efd2d8b5800c47e9db02961f6`.
+- Archive metadata: PostgreSQL 18.6 custom format 1.16-0, gzip compression, created 2026-09-04 21:52:25 UTC from `incident_audit_reviewed`.
+- Principal counts: 360 incidents, 1,411 evidence rows, 717 chronology rows, 261 victims, 372 victim links, 360 verifications and 1,191 translations.
+- Full public-table counts: 87 attackers, 373 incident-attacker links, 717 chronology rows, 362 classifications, 360 date summaries, 1,411 evidence rows, 360 impacts, 360 severity assessments, 0 submissions, 361 vectors, 360 verifications, 372 victim links, 360 incidents, 0 correction reports, 1,191 translations and 261 victims.
+- All seven integrity results are zero: dangling classification, vector and attacker sources; orphan evidence incidents and victim links; duplicate evidence display order and chronology sequence.
+
+The archive was restored from scratch into `incident_audit_final_verify`. Every one of the 16 order-independent canonical full-row counts/hashes matches the working reviewed database exactly:
+
+| Table | Rows | Canonical MD5 |
+|---|---:|---|
+| `attackers` | 87 | `d21fc5be18104fedcc13e3bfc7606ea4` |
+| `incident_attackers` | 373 | `f29d63c1d0d4effca1897d80d6298f33` |
+| `incident_chronology_events` | 717 | `2b563fb9c67a16a6b2eda9e0525e6a8f` |
+| `incident_classifications` | 362 | `e1ed9ce7cca0a7db20c801200ed631a8` |
+| `incident_date_summaries` | 360 | `def2bc9d7bf89ac4006b53976ecb11bd` |
+| `incident_evidence_sources` | 1,411 | `8d9dfb7a72c312ad5daae71d9b130262` |
+| `incident_impacts` | 360 | `81f4ae3bb77eb1d7573a4cf04dab92ab` |
+| `incident_severity_assessments` | 360 | `533a9cf2364faefbda8233ad6ca4b8a4` |
+| `incident_submissions` | 0 | `d41d8cd98f00b204e9800998ecf8427e` |
+| `incident_vectors` | 361 | `165e57bebcc523c5b70b00098554ca58` |
+| `incident_verifications` | 360 | `3bd8756ac22b06da3a413041ee0cc34a` |
+| `incident_victims` | 372 | `b7ed27da1b5ddfa497c5c383267a12a0` |
+| `incidents` | 360 | `c01d80e95aa57d98b1a9931181209e12` |
+| `record_correction_reports` | 0 | `d41d8cd98f00b204e9800998ecf8427e` |
+| `record_translations` | 1,191 | `b507f3bb78c1de6a734e30fad23ee53a` |
+| `victims` | 261 | `677e532b2efcdf806d4ba661a5e0ea2e` |
+
+### Global duplicate reconciliation
+
+- Zero exact normalized-title groups remain.
+- Eighty-eight evidence-URL groups are reused across 345 rows. Almost all are intentionally shared campaign, annual-report or contextual sources across distinct victims. Two groups duplicate a URL within one incident: evidence `AtVec7wQk1ds-xNgdCvKs` / `jldUYQQBI9xMVvNfn67gA` on `GJsVEnOBA9CbIpL6nTfIK`, and `TeLH0KmCBBj-yD2anjBFj` / `gf_xFh4Jp-PasBGZ5FRf-` on `0c_9p24sq6-JtiM-Rxjqz`. Their individual audits already mark the redundant rows as approval-only source-retirement candidates; neither was deleted.
+- Three repeated victim/date signatures were inspected. The 28 July CANTV pair separates a GhostSec TR-069 modem claim from broader official post-election attack reporting. The 2 August AMB pair separates a generic data-publication report from an unavailable availability/DDoS claim. Those are related but distinct.
+- The 2 August CICPC rows `v42LSGfpbVEBlqV9138Mb` and `ItKOkD4lOVEbH6puUooMj` describe the same public-site outage/claim closely enough to remain a concrete semantic merge/deletion candidate. The later row's audit flagged this relationship; no merge or deletion was performed because explicit user approval is required.
+
+### Completion disposition
+
+The durable ledger has exactly 360 incident rows, zero pending assignments and no blank reviewer slot. Every review/source proposal was reconciled by Root; recorded Luna/Fast runtime exceptions were preserved rather than silently rewritten. Firecrawl was used while the supplied credits were available and its exact exhaustion error remains documented; no credential or cache entered version control. The reviewed dump is ready for a separately authorized production migration, but this audit itself leaves production unchanged.
