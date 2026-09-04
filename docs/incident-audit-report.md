@@ -6558,3 +6558,16 @@ Authenticated You.com mainly found reproductions of the communiqué and general 
 
 - Accounting: **157 applied + 136 staged + 67 pending = 360**.
 - Resume with row 294 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 294 — `I6lWDrc43DlisHCs75Nvd` — VECERT/ShinchanReal 270K-data claim
+
+Verdict: retain the browser-verified VECERT publication as provenance for an unverified alleged underground-forum offer; no victim, dataset, count, access, exfiltration or impact is confirmed. Owner `cli-294-r2`, session `01a0560e-3693-7903-a3db-ef0af5502d7f`, exact Luna/xhigh/Fast, reviewed only this incident/source. Helper `inc_294_sources_r8`, session `01a05a04-a0ac-74a0-88e8-10a0c855fc55`, used Luna/xhigh; its API exposed no Fast selector, which is recorded rather than silently substituting model or service. Root independently rebuilt the graph and cleared the browser/media gates.
+
+1. `yGOKx7WYUa6PWvSwSL_vK`, [exact X status](https://x.com/VECERTRadar/status/2007981166096220665): the direct shell was not usable, so Root rendered the specific post through Twitter's official embed. It visibly identifies VECERT Analyzer / `@VECERTRadar`, timestamp 5 January 2026 at 01:03:11 UTC, and an allegation that ShinchanReal advertised roughly 270,000 Venezuelan credit-card/PII records; its graphic labels 4 January as “Discovery Date.” Root inspected the sole original 2565×1615 image (`SHA-256 a1298aa66e41e88be50e3662db97c1701445d14963ded096695eebfb19c389a3`) and the complete embed (`47a16f21c898c168ac263aae0799f400f9a1a08940d3644e2e5bf086246bea30`). The image has no sample rows, named organization, hash or original forum URL. A Wayback capture preserves a byte-identical media file, but no page capture; authenticated Firecrawl independently extracted the same exact post. Verdict: primary/medium for VECERT's publication, low for the underlying incident.
+
+The linked analyzer endpoint stopped at Cloudflare verification and added no evidence. Authenticated You.com found no incident-specific independent or official corroboration. The guarded [row-294 transaction](incident-audit-staging/row-294-I6lWDrc43DlisHCs75Nvd.sql) passed full execution and postconditions with final `ROLLBACK`; it uses the visible publication date, removes unsupported BreachForums/Telegram/Credicard and confirmed-count/impact language, changes classification to `undetermined/unconfirmed_data_sale_claim`, and invalidates 19 changed translations while preserving victim/global profiles. No other ShinchanReal incident or normalized duplicate exists. No deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 294
+
+- Accounting: **157 applied + 137 staged + 66 pending = 360**.
+- Resume with row 295 using its existing exact owner/source proposals; do not duplicate its owner.

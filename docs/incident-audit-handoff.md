@@ -2853,3 +2853,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Related 2019 and April-2026 CORPOELEC records are distinct. Resume row 294 with existing proposals; do not duplicate its owner and render its exact X evidence before relying on it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 294
+
+- Accounting: **157 applied + 137 staged + 66 pending = 360**. Accepted owner `cli-294-r2`, session `01a0560e-3693-7903-a3db-ef0af5502d7f`, exact Luna/xhigh/Fast. Helper `inc_294_sources_r8`, session `01a05a04-a0ac-74a0-88e8-10a0c855fc55`, was Luna/xhigh with its Fast-selector limitation explicitly preserved.
+- Root browser-rendered the exact X status via Twitter's official embed and inspected its sole original 2565×1615 media item; authenticated Firecrawl reproduced the post and You.com found no independent confirmation.
+- VECERT's publication is verified, but the named alias, 270K dataset, victim, original forum offer, authenticity, access and exfiltration are not.
+- `docs/incident-audit-staging/row-294-I6lWDrc43DlisHCs75Nvd.sql` passed full final-`ROLLBACK` execution and invalidates 19 translations. No DML/deletion.
+- No duplicate. Resume row 295 with its existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
