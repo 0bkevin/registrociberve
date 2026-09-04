@@ -5299,3 +5299,18 @@ The victim and exact URL occur only once in the inventory. The guarded [row-222 
 
 - Accounting: **157 applied + 65 individually owner-reviewed/Root-reconciled staged + 138 pending = 360**.
 - Resume with row 223 using existing owner `inc_223_row_2024` (`01a055d7-cb95-7b83-88a2-12e76557ccca`) and its proposal; do not duplicate the owner.
+
+## Incident 223 — `KNAmlMPZuHYksRZgotsCg` — MINEC
+
+Verdict: retain only as an unavailable historical claim pointer attributed to @Wond3rGhost and associated in the registry with GhostSec. The post does not currently expose target text or media, and DDoS, outage, actor relationship and impact remain unverified. Conditional deletion candidate under a recoverable-evidence policy; no deletion occurred.
+
+The accepted owner `inc_223_row_2024`, session `01a055d7-cb95-7b83-88a2-12e76557ccca`, exact `gpt-5.6-luna`/xhigh/Fast, reviewed only row 223 and its sole source. Root independently rendered the exact source and reconciled archives, searches and duplicates without adding another reviewer.
+
+Source `gkLfCg5q9MoE0yP-z42QA`, `https://x.com/Wond3rGhost/status/1825234563863376308`: the owner saw the suspended-account state; Root independently saw only “Something went wrong” with no text or media. The same exact account profile was visibly suspended in the immediately preceding review. Its Snowflake dates it to `2024-08-18T18:13:25.900Z` / 14:13:25 VET. Owner archive/embed/mirror checks found no content; Root's fresh Wayback call timed out and was not wastefully repeated. Authenticated You.com and Firecrawl searches returned current MINEC identity pages only, not incident corroboration.
+
+The victim and URL are unique across 360 rows. The guarded [row-223 transaction](incident-audit-staging/row-223-KNAmlMPZuHYksRZgotsCg.sql) passed full execution with final `ROLLBACK`; it removes DDoS/attrition and impact certainty, records the unavailable source state, uses an undetermined claim/unknown vector and severity, and invalidates 22 changed incident-local translations. No DML occurred.
+
+### Deferred-production checkpoint through row 223
+
+- Accounting: **157 applied + 66 individually owner-reviewed/Root-reconciled staged + 137 pending = 360**.
+- Resume with row 224 using its already recorded one-incident owner proposal; do not assign a duplicate owner.
