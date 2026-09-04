@@ -3087,3 +3087,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No X source and no duplicate. Resume row 318 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 318
+
+- Accounting: **157 applied + 161 staged + 42 pending = 360**. Accepted owner `cli-318-r2`, session `01a0561b-7d40-7c43-9542-9db9798a77c7`, exact Luna/xhigh/Fast, reviewed only row 318/one source; Root reconciled exact Luna/xhigh/Fast helper `cli-318-source-r8`.
+- Root recovered both BreachSense's March index and canonical Dronena detail through authenticated Firecrawl. The page identifies a CoinbaseCartel listing and says Leak Size Unknown; its credential panel is expressly unrelated, and the sole image is a generic group wordmark.
+- `docs/incident-audit-staging/row-318-iG5c-PpJ63AE7o-JqR5e1.sql` passed final `ROLLBACK`; canonicalizes the evidence, fixes the discovery date/victim flags, bounds the claim and invalidates 14 translations. No DML/deletion.
+- No X source and no duplicate. Resume row 319 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

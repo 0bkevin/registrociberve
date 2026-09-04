@@ -6993,3 +6993,19 @@ The guarded [row-317 transaction](incident-audit-staging/row-317-s-PhzpICS_APwys
 - Accounting: **157 applied + 160 staged + 43 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 318 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 318 — `iG5c-PpJ63AE7o-JqR5e1` — BreachSense/CoinbaseCartel/Dronena listing
+
+Verdict: retain BreachSense's visible claimed-victim listing, but do not confirm a CoinbaseCartel publication, intrusion, exfiltration, data leak, encryption or impact. Owner `cli-318-r2`, session `01a0561b-7d40-7c43-9542-9db9798a77c7`, exact Luna/xhigh/Fast, reviewed only this incident/one source; helper `cli-318-source-r8`, session `01a05a18-58ff-7293-beee-fae8855b2437`, exact Luna/xhigh/Fast, independently reviewed the sole source. Root reconciled the complete graph.
+
+1. `_XlXR0yIkxvRJib2Sm39v`, [BreachSense canonical detail](https://www.breachsense.com/breaches/dronena-data-breach/): Root recovered both the target detail (`01a06d59-79d6-759a-b94a-e4402106baa0`) and [March index](https://www.breachsense.com/breaches/2026/march/) (`01a06d59-7c86-7698-8330-eb0f219749f3`) with authenticated Firecrawl. Both visibly identify `dronena.com`, CoinbaseCartel and discovery on 31 March. The detail states “Leak Size Unknown.” Its separate credential-exposure panel explicitly says those external breaches need not be connected to this event. The sole 550×117 image (`6406c24c…`) is a generic Coinbase Cartel wordmark. Verdict: secondary tracker context/low for the listing only.
+
+HadesWatch indexed the target on 30 March and XyberResearchLab listed Dronena on 31 March while explicitly warning that leak-site inclusion does not confirm an incident. Neither supplies a target-specific actor artifact or technical corroboration. Official Dronena pages confirm the Venezuelan private pharmaceutical distributor, not a breach; staging corrects its unsupported `essential/public_service=true` flags. No exact X/Twitter source exists. No Dronena duplicate was found; reuse of BreachSense's monthly index across victims is not event duplication.
+
+The guarded [row-318 transaction](incident-audit-staging/row-318-iG5c-PpJ63AE7o-JqR5e1.sql) passed all source/graph updates and postconditions with final `ROLLBACK`; it canonicalizes the stored monthly URL to the target detail, treats 31 March as tracker discovery rather than attacker/compromise date, clears unsupported impact certainty and invalidates 14 incident-local translations. No reviewed or production DML occurred.
+
+### Deferred-production checkpoint through row 318
+
+- Accounting: **157 applied + 161 staged + 42 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 319 using its existing exact owner/source proposals; do not duplicate its owner.
