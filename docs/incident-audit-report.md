@@ -6000,3 +6000,23 @@ The guarded [row-261 transaction](incident-audit-staging/row-261-zFDq1lOrlksdsQv
 
 - Accounting: **157 applied + 104 staged + 99 pending = 360**.
 - Resume with row 262 using existing owner `cli-262-r2` (`01a055f3-bce2-7b80-847f-2ef5a1f34d31`); do not duplicate it.
+
+## Incident 262 — `Ux61fXwe7BKhOyV819E4g` — Oriental de Seguros / The Gentlemen target list
+
+Verdict: retain the visible target-list provenance with low incident confidence; remove the inherited claims that the website became inaccessible, a leak profile proved compromise, ransomware executed or data were exfiltrated. Owner `cli-262-r2`, session `01a055f3-bce2-7b80-847f-2ef5a1f34d31`, exact Luna/xhigh/Fast, reviewed only this incident and its two stored sources. Root independently reconciled the complete graph, both pages, direct provenance, all four relevant images, authenticated search, official entity context and duplicates.
+
+1. Added `audit-row262-falconfeeds-x`, FalconFeeds.io: the exact 9 September 2025 X status rendered fully with `@FalconFeedsio`, the complete 32-target text and displayed 5:11 PM time. It explicitly includes Oriental de Seguros and uses an incorrect Peru flag. Root inspected both original images: the 770×1280 first image contains an Oriental/laoriental.com organization card and a `Data` button but no data, file or access proof (SHA-256 `3262cf48498ce51d5b0f9ffa706421f369ce067923904fd1f947cc199e901bfd`); the 1169×811 second image contains other targets and no Oriental entry (SHA-256 `4cc70f78d7ec28dd6c11db925d0176fafc34b5e1d1e4d214e4c3cd1f554ff0d6`). This is monitoring-account provenance, not an actor or victim publication.
+2. `pHL41URLnxgwWtziwd5KA`, SOCRadar: the stored slug now drops into a generic dashboard. Root found and fully rendered the current target-specific canonical page, which lists Oriental/laoriental.com/Thegentlemen, discovery 9 September, an unexplained attack date of 2 August, `Claimed`, 100% confidence, Medium severity and an inconsistent `RANSOMED` badge. Its Panama label conflicts with the Venezuelan entity and with FalconFeeds' separate Peru error. It supplies no actor post, data, file or technical finding. The URL is canonicalized while the stale slug remains in traceability.
+3. Added `audit-row262-ransomlive`, Ransomware.live: the complete exact record gives discovery `2025-09-09 15:47 UTC`, target/domain/group and another incorrect Panama label. Its linked 1280×1000 image is only a generic The Gentlemen page saying verification timed out; it does not show Oriental or data (SHA-256 `ce95bd6c83bdc3719ea401cb8b718cb507c321b9fa8c699143f23f9c67b0ad53`). Retain as low-confidence tracker context.
+4. `cli3R-Kzr7EntlzjRuZA8`, BlackFog: the stored URL redirects to the canonical `www` trailing-slash article, published 1 January 2026 and modified 26 March 2026. Its September victim list names Oriental and directly links the exact FalconFeeds status, so it is later derivative context rather than independent corroboration. Its 1200×630 ransomware-variants feature image is generic (SHA-256 `ce207b8731bd1876430a85bf12556b816cbc15a9f9632763382baeaa62af27a4`); later advertising images are unrelated.
+
+Authenticated You.com search surfaced Ransomware.live and other repetitions, not technical or victim confirmation. SUDEASEG documents identify Oriental de Seguros C.A. as a Venezuelan regulated insurer, so both foreign-country labels are rejected. The company site did not respond during review; current unavailability is not historical attack proof. No useful independent archive was found. Firecrawl was not spent because all material pages, exact X and originals were directly recoverable.
+
+Oriental, its domain and all source URLs are unique. Six other The Gentlemen records have distinct victims. The same broad BlackFog article also supports a separate Coral/Dire Wolf record, not the same event. Root's explicit graph scope found 18 changed incident-local translations.
+
+The guarded [row-262 transaction](incident-audit-staging/row-262-Ux61fXwe7BKhOyV819E4g.sql) passed complete execution with final `ROLLBACK`; it adds the direct X and Ransomware.live provenance, canonicalizes SOCRadar, uses 9 September only as public listing date, clears unsupported ransomware/data/outage claims and invalidates 18 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 262
+
+- Accounting: **157 applied + 105 staged + 98 pending = 360**.
+- Resume with row 263 using existing owner `cli-263-r2` (`01a055f3-bd73-7973-aea0-ddfc5b019f4e`); do not duplicate it.

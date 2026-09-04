@@ -2527,3 +2527,14 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - University/URL are unique; the earlier notalive government row is distinct. Resume row 262 with `cli-262-r2` (`01a055f3-bce2-7b80-847f-2ef5a1f34d31`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 262
+
+- Accounting: **157 applied + 105 staged + 98 pending = 360**. Accepted owner `cli-262-r2`, session `01a055f3-bce2-7b80-847f-2ef5a1f34d31`, exact Luna/xhigh/Fast, reviewed only row 262 and both stored sources; Root reconciled the source-helper proposal.
+- Root recovered SOCRadar's current canonical target page, the exact FalconFeeds X source linked by BlackFog, and a target-specific Ransomware.live tracker record. The foreign-country labels conflict and are rejected; SUDEASEG establishes the Venezuelan insurer identity. None proves actor control, compromise, ransomware execution, data or impact.
+- Exact X rendered fully in T3 Chromium; Root inspected both originals. Ransomware.live's linked image is only a generic verification-timeout actor page; BlackFog's feature image is generic. All four relevant images have durable SHA-256 observations in the report/SQL.
+- Authenticated You search added only derivative repetitions. Firecrawl was unnecessary because direct retrieval worked.
+- `docs/incident-audit-staging/row-262-Ux61fXwe7BKhOyV819E4g.sql` passed full execution with final `ROLLBACK`; it adds two provenance sources, canonicalizes SOCRadar, clears unsupported breach/impact certainty and invalidates 18 translations. No reviewed/production DML or deletion occurred.
+- Oriental/domain/URLs are unique; other The Gentlemen and BlackFog rows are distinct. Resume row 263 with `cli-263-r2` (`01a055f3-bd73-7973-aea0-ddfc5b019f4e`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
