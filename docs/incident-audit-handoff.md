@@ -3160,3 +3160,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate or incident deletion candidate. BreachHistory is only an approval-gated optional source retirement. Resume row 326 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 326
+
+- Accounting: **157 applied + 169 staged + 34 pending = 360**. Accepted owner `cli-326-r3`, session `01a0562e-6ec6-71c1-9610-9316b8d79c4d`, exact Luna/xhigh/Fast, reviewed only row 326/two stored sources. Source helper `inc_326_sources_r8`, transcript `01a05a24-9857-79f2-a41e-f36569b5a7fe`, reviewed those sources; its inherited metadata reports Sol and exposes no Fast selector despite the requested runtime.
+- Root recovered the canonical DarkForums thread and DiarioBitcoin with authenticated Firecrawl; inspected all ten forum images individually; rendered exact VECERT and DiarioBitcoin X posts; and opened both originals. Apparent tax/identity samples exist publicly, but the 13.8M scale, SENIAT provenance, access and impact remain unverified.
+- `docs/incident-audit-staging/row-326-IrP50tiPyqlt8YMmHyZoh.sql` passed final `ROLLBACK`; adds exact VECERT, canonicalizes both sources, bounds scale/impact and invalidates 31 translations. No reviewed/production DML.
+- No duplicate/deletion. Resume row 327 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
