@@ -6073,3 +6073,22 @@ The guarded [row-265 transaction](incident-audit-staging/row-265-rPyrjUP4sQsDUrx
 
 - Accounting: **157 applied + 108 staged + 95 pending = 360**.
 - Resume with row 266 using existing owner `cli-266-r2` (`01a055f3-bd2a-7bc0-9a6a-03a063d8e4a0`); do not duplicate it.
+
+## Incident 266 — `hmCHt9azYwsS4glqtZiNw` — HvcKMvsoneria33 / SIGDME company-data claim
+
+Verdict: retain the visible target-specific post and historical transfer metadata, but do not confirm the alleged 2,000 records, SIGDME provenance, access, exfiltration or impact. Owner `cli-266-r2`, session `01a055f3-bd2a-7bc0-9a6a-03a063d8e4a0`, exact Luna/xhigh/Fast, reviewed only this incident and its source. Root independently reconciled the complete graph, current migration, exact thread, screenshot, download metadata, account context, authenticated search and duplicates.
+
+`h3U3sUqylHXLU1wMZSW0w`, DarkForums: the stored `.ru` URL now redirects to the identical `.as` path, which loads. The exact `01-10-25, 11:47 PM` post by HvcKMvsoneria33 claims a leak from `sigdme.desarrollominero.gob.ve`, 2,000 foreign/national company records and RIF/email/phone fields. It signs itself HvcKMvsoneria33 / BlackHexBrotherHood, links Telegram and provides a WeTransfer short link. The account is now permanently banned with the displayed reason `scammer + farm rep`, a material credibility limitation.
+
+Root inspected the sole 640×304 screenshot; it shows only the SIGDME logo and login screen, not records, credentials or access (SHA-256 `ebce7dffa42d3e33ba5e7b1920d7e97a7ec915a9342c6298bc412e804d1a0fa7`). The WeTransfer short link still redirects to the historical landing page. Its OG/Next metadata identifies two files and title `Sigdme_Desarrollo_Minero_Empresas.csv`; the signed token was issued 1 October and expired 4 October 2025. No file content or hash is visible, and a forum user reported the link dead on 10 October. The author's only reply provides another Telegram contact. The exact Telegram page is contact-only. Root inspected the generic 225×300 account avatar (SHA-256 `3442b1a78e51d9ae8e728069fe1c3cc0fe164b8ee2c95f93f35df39c5be7e152`).
+
+The original SIGDME domain now redirects to the live SIGDME 2.0 service, confirming target identity but neither validating nor refuting the historical allegation. Authenticated You.com search found the official platform and Ministry context, no incident corroboration. Firecrawl was not spent because the exact forum, image and linked metadata were directly recoverable. No X/Twitter source exists.
+
+SIGDME/domain/thread are unique. HvcKMvsoneria33 appears in six other records with different targets and dates. Root's explicit changed-record scope found 21 translations, not the owner's proposed 20, and preserves shared entity translations.
+
+The guarded [row-266 transaction](incident-audit-staging/row-266-hmCHt9azYwsS4glqtZiNw.sql) passed complete execution with final `ROLLBACK`; it records exact source/transfer limitations, clears confirmed count/data/impact, and invalidates 21 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 266
+
+- Accounting: **157 applied + 109 staged + 94 pending = 360**.
+- Resume with row 267 using existing owner `cli-267-r2` (`01a055f3-bda5-7c91-bc5e-93308b8eefcf`); do not duplicate it.

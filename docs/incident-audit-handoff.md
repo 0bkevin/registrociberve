@@ -2568,3 +2568,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - The same actor/FANB's January 2026 420GB post repeats the same formats/content and is likely an update/continuation. Defer merge/deletion until row 300's independent reconciliation; no DML or deletion occurred. Resume row 266 with `cli-266-r2` (`01a055f3-bd2a-7bc0-9a6a-03a063d8e4a0`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 266
+
+- Accounting: **157 applied + 109 staged + 94 pending = 360**. Accepted owner `cli-266-r2`, session `01a055f3-bd2a-7bc0-9a6a-03a063d8e4a0`, exact Luna/xhigh/Fast, reviewed only row 266 and its source; Root reconciled the source-helper ledger marker.
+- Root proved `.ru → .as` and recovered the exact HvcKMvsoneria33 post, 2,000/RIF-email-phone claim, screenshot, WeTransfer and Telegram links. The account is currently permanently banned for `scammer + farm rep`.
+- The screenshot shows only a SIGDME login. WeTransfer metadata preserves two files and `Sigdme_Desarrollo_Minero_Empresas.csv`, but the token expired on 4 October 2025; no file/sample/hash was accessed. Official-domain and authenticated You checks add identity, not incident confirmation.
+- No X source; Firecrawl unnecessary. `docs/incident-audit-staging/row-266-hmCHt9azYwsS4glqtZiNw.sql` passed complete execution with final `ROLLBACK`, clears count/data/impact certainty and invalidates 21 translations. No DML/deletion.
+- SIGDME/URL are unique; other HvcKMvsoneria33 records have different targets/dates. Resume row 267 with `cli-267-r2` (`01a055f3-bda5-7c91-bc5e-93308b8eefcf`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
