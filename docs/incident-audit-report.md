@@ -5967,3 +5967,19 @@ The guarded [row-259 transaction](incident-audit-staging/row-259-pcsfoOIJN7m2d4m
 
 - Accounting: **157 applied + 102 staged + 101 pending = 360**.
 - Resume with row 260 using existing owner `cli-260-r2` (`01a055f3-bd85-7731-9324-69d98ac39a89`); do not duplicate it.
+
+## Incident 260 — `7kusJF8Bj2OB79vQzvp0C` — claimed IVOO customer-record sale
+
+Verdict: retain the August 2025 reporting as an unverified data-sale claim, while removing unrelated anonmoose/April 2026 contamination and all confirmed-impact certainty. Owner `cli-260-r2`, session `01a055f3-bd85-7731-9324-69d98ac39a89`, exact Luna/xhigh/Fast, reviewed only this incident and its two sources. Root independently reconciled the graph, both exact pages and archives, all relevant media, official-domain context, authenticated search and duplicates.
+
+1. `EPi-vZOyNrl1tbk3VT2Ap`, Brinztech/Threat Intel: the complete 21 August 2025 article claims a 76.5 MB IVOO database, 349,031 customers, US$500, identity/contact/account fields and hashed passwords. It does not link the original forum post, name a seller, or provide a sample, hash, source system or technical validation. Its “critical” impact and mitigation passages are analysis, not observed impact. The exact 12 October Wayback replay is HTTP 200 and materially matches. The page has no incident-specific image or actor artifact; its schema and visible media are corporate branding/backgrounds and an author avatar.
+2. `-tn07MmEjcD7UtnfbFZp0`, Privalogy/Marison Souza: the complete 25 August article repeats approximately 349,000 IVOO records and the same US$500 price, plus identities, weakly hashed passwords and profiles, without linking any evidence. This documents circulation of the claim but likely derives from the same reporting stream. The exact 15 September Wayback replay materially matches. Its sole 1536×1024 hero is a generic USA/Venezuela illustration with aircraft and ships, not incident evidence; inspected rendition SHA-256 `d346ecde57780523fc6c298a55e6ac345fd437642f9f712b7fca763f46d5e16e`.
+
+The official domain currently redirects `ivoo.com` to `www.ivoo.com` and confirms organization identity, not the incident. Authenticated You.com search found no specific independent validation. No X/Twitter source exists; no Firecrawl credit was needed because both pages rendered fully. IVOO, both source URLs and the count occur only in this row.
+
+The guarded [row-260 transaction](incident-audit-staging/row-260-7kusJF8Bj2OB79vQzvp0C.sql) passed complete execution with final `ROLLBACK`; it replaces the false 15 April 2026 anonmoose event with the 21 August reporting, sets attacker-claim date unknown, preserves 349,031/76.5 MB/US$500/fields only as allegations, clears confirmed data and people impact, normalizes the official URL and invalidates 32 incident-local translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 260
+
+- Accounting: **157 applied + 103 staged + 100 pending = 360**.
+- Resume with row 261 using existing owner `cli-261-r2` (`01a055f3-bd08-78a1-bf56-f26a5f3fa185`); do not duplicate it.

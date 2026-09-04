@@ -2507,3 +2507,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Other government/notalive rows are distinct and the URL is unique. Resume row 260 with `cli-260-r2` (`01a055f3-bd85-7731-9324-69d98ac39a89`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 260
+
+- Accounting: **157 applied + 103 staged + 100 pending = 360**. Accepted owner `cli-260-r2`, session `01a055f3-bd85-7731-9324-69d98ac39a89`, exact Luna/xhigh/Fast, reviewed only row 260 and both sources; Root reconciled the source-helper proposal.
+- Brinztech visibly claims 349,031 IVOO records, 76.5 MB and US$500; Privalogy repeats about 349,000 and the same price. Neither links the original listing or supplies a sample/hash, so the second is circulation context rather than independent technical validation. Both exact Wayback replays work.
+- Brinztech contains no incident artifact. Root inspected Privalogy's sole generic USA/Venezuela hero (SHA-256 `d346ecde57780523fc6c298a55e6ac345fd437642f9f712b7fca763f46d5e16e`). Official-domain and authenticated You checks added no incident confirmation. No X source exists; Firecrawl was unnecessary.
+- `docs/incident-audit-staging/row-260-7kusJF8Bj2OB79vQzvp0C.sql` passed complete execution with final `ROLLBACK`; it removes anonmoose/15-Apr-2026 contamination, bounds all details as allegations, clears confirmed impact and invalidates 32 translations. No reviewed/production DML or deletion occurred.
+- IVOO, the URLs and count are unique. Resume row 261 with `cli-261-r2` (`01a055f3-bd08-78a1-bf56-f26a5f3fa185`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
