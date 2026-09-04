@@ -3114,3 +3114,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate. Resume row 321 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 321
+
+- Accounting: **157 applied + 164 staged + 39 pending = 360**. Accepted owner `inc_321_row_2026_r2`, session `01a05636-ff04-7332-8535-c7c87afbb02c`, exact Luna/xhigh/Fast, one incident/eight sources; Root reconciled helper `cli-321-source-r8`, session `01a05a18-58eb-7491-9769-67da28aeb83a`, requested Luna/xhigh/Fast.
+- Root recovered all three web pages with authenticated Firecrawl, rendered all three exact X posts and inspected each original. The exact Instagram embed and both carousel items prove that source concerns July 2025; exact Facebook is unavailable.
+- Retain the April record only as an unverified Qilin listing claim. The BNC service notice cited by VenariX matches separate March context; the Instagram and VenariX URLs are already attached to the distinct July record. They and unavailable Facebook are approval-only detachment candidates; no deletion DML was staged.
+- `docs/incident-audit-staging/row-321-ZIJpwH6ybmc9xcCj7aE3s.sql` passed final `ROLLBACK`; corrects every source, bounds impact and invalidates 45 translations. Database remains 360 incidents/1,330 evidence/662 chronology/6,849 translations with zero dangling references. No reviewed/production DML.
+- Resume row 322 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
