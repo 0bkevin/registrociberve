@@ -7161,3 +7161,21 @@ The guarded [row-326 transaction](incident-audit-staging/row-326-IrP50tiPyqlt8YM
 - Accounting: **157 applied + 169 staged + 34 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references. The staged validation transiently adds one evidence source and rolls it back.
 - Resume with row 327 using its recovered exact owner/source proposals; do not duplicate its owner.
+
+## Incident 327 — `L5V1o_pVhQ9HJAgiZQbJp` — recoverable BaphyHack/SmartBuy publication
+
+Verdict: retain a public actor claim with apparent employee emails and password hashes, but do not confirm intrusion, provenance, acquisition, database completeness or actual impact. Owner `inc_327_row_2026_r2`, session `01a05637-17d1-7752-a303-6191b8ca1aa7`, exact Luna/xhigh/Fast, reviewed only this incident/two stored sources. Helper session `01a05a26-5bce-75b0-a1be-8f6a90ce5b8e`, Luna/xhigh/Fast requested, independently reviewed them. Root resolved their X-access discrepancy and independently recovered every page/artifact.
+
+1. `6wsdBvB2iZP2w81tUul6s`, [canonical DarkForums thread](https://darkforums.as/Thread-DATABASE-pepelmao-smartbuy-online-Complete-database-leak-Venezuela): authenticated Firecrawl now resolves `.ru` to the complete `.as` body (`01a06da1-119a-7213-bef8-2a93f67eb9d2`). BaphyHack is visibly the author at 11:19 on 16 April. The post displays twenty apparent employee rows with names, emails, bcrypt password hashes and administration fields, while calling the material a complete database. No personal or credential value is reproduced here. Its sole image is SmartBuy's 300×60 logo (`17048bbc…`). The download URL now redirects to an unrelated domain and returns 404 (`01a06da1-b073-739a-974a-a82db21f4e33`). Verdict: medium for the actor publication/sample categories, low for authenticity, source, completeness or acquisition.
+2. `Vzvp8wEhS7P6bWdedS1cH`, [Dark Web Informer exact X](https://x.com/DarkWebInformer/status/2044803003551551925): official embed rendered account, text and 15:40 UTC/11:40 VET on 16 April. The 1719×756 original (`9859e92b…`) is a screenshot of the same forum with its sample blurred. Verdict: medium for public circulation, not independent validation.
+3. Staged `audit-src-smartbuy-telecom360-20260904`, [Telecomunicaciones360](https://telecomunicaciones360.com/2026/04/16/dia-negro-para-venezuela-en-hackeos-vecert-filtra-ataques-a-banca-publica-instituciones-y-empresas-privadas/): authenticated Firecrawl (`01a06da1-169f-72e0-987b-516d107bbe17`) shows William Peña/16 April and attributes to VECERT a SmartBuy alert involving employee information, access passwords and suppliers. Its 800×600 hooded-person image (`101df40c…`) is generic. The article provides no sample, technical artifact or SmartBuy statement. Verdict: same-day secondary corroboration/medium for circulation only.
+
+Root sets personal-data and credential indicators true only because the public actor post visibly contains apparent names/emails and password hashes; actual confidentiality/data/person/system impacts remain unknown. No record count is asserted. Severity is provisional medium/low-confidence. No official SmartBuy statement, preserved download, chain of custody, vector or forensic validation was found.
+
+The guarded [row-327 transaction](incident-audit-staging/row-327-L5V1o_pVhQ9HJAgiZQbJp.sql) passed all updates, insert and postconditions with final `ROLLBACK`; it canonicalizes the actor page, corrects the exact X, adds independent media context and invalidates 28 incident-local translations. No reviewed/production DML occurred. Row 328 concerns Credix, while row 320 concerns Fibex SmartOLT; neither is a duplicate.
+
+### Deferred-production checkpoint through row 327
+
+- Accounting: **157 applied + 170 staged + 33 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references. The staged validation transiently adds one evidence source and rolls it back.
+- Resume with row 328 using its recovered exact owner/source proposals; do not duplicate its owner.

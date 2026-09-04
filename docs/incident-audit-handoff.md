@@ -3169,3 +3169,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 327 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 327
+
+- Accounting: **157 applied + 170 staged + 33 pending = 360**. Accepted owner `inc_327_row_2026_r2`, session `01a05637-17d1-7752-a303-6191b8ca1aa7`, exact Luna/xhigh/Fast, reviewed only row 327/two stored sources; helper session `01a05a26-5bce-75b0-a1be-8f6a90ce5b8e` independently reviewed them.
+- Root recovered the canonical DarkForums thread and Telecomunicaciones360 with authenticated Firecrawl, checked the nested dead download and every substantive image, rendered exact Dark Web Informer X and opened its original. The forum visibly publishes apparent employee emails and bcrypt hashes, but provenance/acquisition/completeness remain unverified.
+- `docs/incident-audit-staging/row-327-L5V1o_pVhQ9HJAgiZQbJp.sql` passed final `ROLLBACK`; canonicalizes both stored sources, adds the media report, bounds impact and invalidates 28 translations. No reviewed/production DML.
+- No duplicate/deletion. Resume row 328 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
