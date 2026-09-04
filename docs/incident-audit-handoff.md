@@ -2377,3 +2377,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Six Digitel incidents are distinct. Resume row 247 with `cli-247-r2` (`01a055e8-4fb9-7772-91e3-921ba326db8f`).
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 247
+
+- Accounting: **157 applied + 90 staged + 113 pending = 360**. Accepted owner `cli-247-r2`, session `01a055e8-4fb9-7772-91e3-921ba326db8f`, exact Luna/xhigh/Fast, reviewed only row 247 and all six sources.
+- Root rendered the exact VenariX X and inspected its 1122×974 original without reproducing financial details. The artifact points toward Bolipuertos while its heading says www.gob.ve, but does not establish a private/stolen document or a confirmed victim.
+- Both BreachSense views and all three campaign analyses were separately rendered; the latter establish broad Babuk2 credibility problems, not target-specific falsity. `docs/incident-audit-staging/row-247-wxNW_F-CnDGVwIoTMux9c.sql` passed `ROLLBACK` and invalidates 41 translations. No DML occurred.
+- Other government rows are distinct. Resume row 248 with `cli-248-r2` (`01a055e8-4e26-7f51-ac1c-612625ef50fb`).
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

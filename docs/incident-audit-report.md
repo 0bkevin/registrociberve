@@ -5717,3 +5717,23 @@ The guarded [row-246 transaction](incident-audit-staging/row-246-qTsNEjBgSvQruOc
 
 - Accounting: **157 applied + 89 staged + 114 pending = 360**.
 - Resume with row 247 using existing owner `cli-247-r2` (`01a055e8-4fb9-7772-91e3-921ba326db8f`); do not duplicate it.
+
+## Incident 247 — `wxNW_F-CnDGVwIoTMux9c` — disputed Babuk2 / “www.gob.ve” claim
+
+Verdict: retain the contemporaneous disputed claim and artifact, but do not identify a confirmed victim or incident. Owner `cli-247-r2`, session `01a055e8-4fb9-7772-91e3-921ba326db8f`, exact Luna/xhigh/Fast, reviewed only this incident and its six sources. Root independently reconciled its graph, every complete page, exact X and original image, targeted search and duplicates.
+
+1. `QBd1G_okXWDhbgjsO8w-U`, BreachSense detail: the complete record and Dataset JSON-LD list Government of Venezuela, `gob.ve`, Babuk, 20 March and size Unknown. Its current credential panel explicitly says that data is not necessarily connected. No actor artifact or technical proof.
+2. `rML9meiiAYJfJamRkGZyR`, BreachSense monthly index: the complete March page repeats the same target/group/date. Same database and publisher, not independent corroboration.
+3. `BGivsJ7SJ9oWt9SzoqhBk`, exact VenariX X: Root visibly rendered the full post at `2025-03-19T22:26:34Z`. It says Babuk claimed a Venezuelan government target, warns that `www.gob.ve` may not identify an existing site/entity and suggests Bolipuertos only as a possibility. Its sole 1122×974 original shows a Babuk/www.gob.ve card, an apparent Bolipuertos document and text alleging 160 GB plus employee IDs/financial information. The image was inspected without reproducing visible bank-account details; SHA-256 `4d74cbb80475165724addc9552240f21b5eccce369fd1f3fb5d08984732d0e6c`. It does not prove the document was private, new or stolen.
+4. `FKZ76sj8oK0zlDr_qKCY3`, BankInfoSecurity: complete article by Mathew J. Schwartz, actually dated 21 March, documents extensive Babuk2 overlap with earlier victims and no evidence of fresh intrusion/encryption. It does not mention this target.
+5. `-GZaKUkqge4rg0KegsmAr`, Rapid7: complete 2 April technical analysis associates Babuk2 activity with SkyWave/Bjorka and finds an advertised `babuk.exe` was LockBit 3.0. It does not identify gob.ve, Venezuela or Bolipuertos and cannot establish the specific actor link.
+6. `audit-src-babuk2-halcyon-20260706`, Halcyon: complete article is dated 18 March, not 27 March. It says Babuk2 claims lacked victim/third-party confirmation and appeared recycled, but predates and does not mention this target.
+
+Authenticated You searches found live Bolipuertos pages and public documents, but no exact public copy of the visible document or independent incident confirmation. Thus possible public/recycled provenance remains unresolved. No source validates 160 GB, a dataset, intrusion, ransomware execution, service effect or an official victim statement. Three broad-government records have different dates/actors and are not duplicates.
+
+The guarded [row-247 transaction](incident-audit-staging/row-247-wxNW_F-CnDGVwIoTMux9c.sql) passed full execution with final `ROLLBACK`; it corrects source dates and target scope, keeps the classification disputed, removes source linkage from the unknown vector, clears impact certainty and invalidates 41 changed incident-local translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 247
+
+- Accounting: **157 applied + 90 staged + 113 pending = 360**.
+- Resume with row 248 using existing owner `cli-248-r2` (`01a055e8-4e26-7f51-ac1c-612625ef50fb`); do not duplicate it.
