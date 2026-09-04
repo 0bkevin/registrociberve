@@ -3340,3 +3340,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 346 from its durable owner/source packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 346
+
+- Accounting: **157 applied + 189 staged + 14 pending = 360**. Accepted owner `cli-346-r2`, session `01a0563d-497f-7a31-aad1-1606483d3a6e`, and helper `cli-346-source-r8`, session `01a05a38-55d9-7cc1-b7d8-bba1d922db9e`, assigned Luna/xhigh/Fast for exactly one incident.
+- Root recovered the canonical full forum thread and complete Daily Tech Feed report and inspected all three substantive images. The forum includes two apparent tax-record JSON objects; no PII is reproduced in repository docs.
+- `docs/incident-audit-staging/row-346-cn6r31fd9pAfncxYnCb30.sql` passed final `ROLLBACK`; canonicalizes the forum, clears normalized 24M/30GB counts/actual impact and invalidates 29 translations.
+- No duplicate/deletion. Resume row 347 from its durable owner/source packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

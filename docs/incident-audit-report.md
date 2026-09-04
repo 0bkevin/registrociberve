@@ -7509,3 +7509,20 @@ The guarded [row-345 transaction](incident-audit-staging/row-345-VlEwvjCBWzWWVaX
 - Accounting: **157 applied + 188 staged + 15 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 346 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 346 — `cn6r31fd9pAfncxYnCb30` — recoverable SENIAT publication
+
+Verdict: retain malconguerra2's recoverable SENIAT publication and two apparent inline JSON records; reject confirmed origin, 24-million/30-GB scale, access, exfiltration or impact. Owner `cli-346-r2`, session `01a0563d-497f-7a31-aad1-1606483d3a6e`, and helper `cli-346-source-r8`, session `01a05a38-55d9-7cc1-b7d8-bba1d922db9e`, were assigned Luna/xhigh/Fast for exactly this incident. Root independently inspected both evidence rows.
+
+1. `KU2altDDbKLtlg0GyEal4`, [canonical DarkForums](https://darkforums.as/Thread-VENEZUELA-SENIAT-24-MILLION-CONFIDENTIAL-DATA-30-GB-01-06-2026): the stored `.ru` URL redirects to the complete `.as` thread. The visible byline is malconguerra2 at 21:45 on 1 June. It alleges 24 million records/30 GB for 2025–2026 and contains two extensive apparent tax-record JSON objects with identity, contact, address and business-registration fields. No values are reproduced here. Its two substantive images are generic SENIAT artwork (`7b808f45…`) and the official logo (`ea715d57…`). Verdict: strongest claim/apparent-record provenance/medium, not corpus validation.
+2. `Cac3SQs-dWQfI6dnI-JG3`, [The Daily Tech Feed](https://thedailytechfeed.com/june-02-2026-daily-cybersecurity-threat-report/): complete 2-June bulk report repeats malconguerra2, the figures, time period and alleged tax-data categories. Its repeated media asset is generic cybersecurity stock art (`fb2508d1…`). Verdict: derivative aggregation/low.
+
+Apparent records justify `contains_personal_data=true` and qualified data categories, but normalized counts and every actual-impact flag are cleared. malconguerra2 remains only the low-confidence author of the claim. Root's standard predicate matches and invalidates 29 translations.
+
+The guarded [row-346 transaction](incident-audit-staging/row-346-cn6r31fd9pAfncxYnCb30.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge, source-retirement or deletion candidate exists.
+
+### Deferred-production checkpoint through row 346
+
+- Accounting: **157 applied + 189 staged + 14 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 347 from its recovered one-incident owner/source packets; do not duplicate its owner.
