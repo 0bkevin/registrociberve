@@ -6620,3 +6620,18 @@ The INTT official portal supplied organization context but no incident confirmat
 
 - Accounting: **157 applied + 140 staged + 63 pending = 360**.
 - Resume with row 298 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 298 — `3sqsQ-94sXGTy_n3wg0Vh` — 0.zone/malconguerra2 claim concerning CICPC
+
+Verdict: retain only as a low-confidence monitoring report of an alleged data-sale claim. Owner `cli-298-r2`, session `01a0560e-36fe-7670-bac4-48fc0827f394`, exact Luna/xhigh/Fast, reviewed only this incident/one source; helper `cli-298-source-r8`, Luna/xhigh/Fast, independently reviewed that source. Root reconstructed the full graph and inspected the page, target detail and research results.
+
+1. `fTySTey_c7niZ8rHtLU9J`, [0.zone daily issue 830](https://0.zone/dailyDetails/n_nd35sBp1ppm_bbkYgZ): complete live digest and authenticated Firecrawl extraction checked. A list entry attributes to `malconguerra2` an alleged CICPC sale of 22,618,000 records/1.66 GB with name, gender and mobile-number fields. The page expressly says 0.zone does not judge or test authenticity. It does not identify an original forum/date, show a CICPC-specific image or sample, or validate provenance, access, count or exfiltration. The linked target detail currently renders only an application shell. The page's four feature images concern its Hunter Biden lead story and were excluded as unrelated. HTML/Firecrawl/detail-shell hashes are `9b12f2f2...`, `00308fce...`, and `94fb17cd...`. Verdict: security-research/low, usable only for 0.zone's publication.
+
+The stored 20 January date, BreachForums attribution and photo-folder claim have no support in the recovered source. The CICPC official profile is not an exact incident post. The supplied You.com credential was used but returned `Forbidden`; open search found no target-specific corroboration. No exact X status exists, and no HTTP/profile result was treated as post evidence.
+
+The guarded [row-298 transaction](incident-audit-staging/row-298-3sqsQ-94sXGTy_n3wg0Vh.sql) passed all changes/postconditions with final `ROLLBACK`; it changes classification to `undetermined/unconfirmed_actor_claim`, sets severity unknown, clears asserted count/data/impact and invalidates 18 incident-local translations. Other CICPC records have different dates, actors and sources. No deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 298
+
+- Accounting: **157 applied + 141 staged + 62 pending = 360**.
+- Resume with row 299 using its existing exact owner/source proposals; do not duplicate its owner.

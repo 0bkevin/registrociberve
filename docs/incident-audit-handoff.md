@@ -2891,3 +2891,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Two other INTT incidents are distinct. Resume row 298 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 298
+
+- Accounting: **157 applied + 141 staged + 62 pending = 360**. Accepted owner `cli-298-r2`, session `01a0560e-36fe-7670-bac4-48fc0827f394`, exact Luna/xhigh/Fast, reviewed only row 298/one source; Root reconciled source helper `cli-298-source-r8`.
+- Root inspected the complete 0.zone issue, authenticated Firecrawl extraction and target detail. The sole CICPC entry has no target media/original post and 0.zone disclaims authenticity; feature images concern Hunter Biden. No exact X source. You.com key returned Forbidden.
+- `docs/incident-audit-staging/row-298-3sqsQ-94sXGTy_n3wg0Vh.sql` passed final `ROLLBACK`; removes unsupported date/forum/photo/count/impact certainty and invalidates 18 translations. No DML/deletion.
+- Other CICPC rows are distinct. Resume row 299 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
