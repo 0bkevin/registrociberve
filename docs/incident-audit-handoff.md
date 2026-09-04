@@ -3178,3 +3178,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 328 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 328
+
+- Accounting: **157 applied + 171 staged + 32 pending = 360**. Accepted one-incident owner `inc_328_row_2026_r2`, session `01a05637-3349-74a3-b230-1926c26d2028`, Luna/xhigh/Fast requested; Root reconciled helper `cli-328-source-r8`, session `01a05a26-5b9a-7052-899f-45e586faf49e`, exact Luna/xhigh/Fast.
+- Root recovered all four canonical DarkForums pages and Telecomunicaciones360 with authenticated Firecrawl; rendered the exact BaphyHack X and opened all three originals; inspected the forum logo; and checked the exact www/old Reddit routes separately, which were visibly blocked.
+- `docs/incident-audit-staging/row-328-W-il9FSVwlPWd8kJoAUUm.sql` passed final `ROLLBACK`; it separates the February/+16k and April/44,548 claims, canonicalizes sources, adds media context, clears confirmed counts/impact and invalidates 34 translations. No reviewed/production DML.
+- No duplicate. Inaccessible Reddit is an approval-only source-retirement candidate. Resume row 329 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
