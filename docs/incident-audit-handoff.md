@@ -2517,3 +2517,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - IVOO, the URLs and count are unique. Resume row 261 with `cli-261-r2` (`01a055f3-bd08-78a1-bf56-f26a5f3fa185`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 261
+
+- Accounting: **157 applied + 104 staged + 99 pending = 360**. Accepted owner `cli-261-r2`, session `01a055f3-bd08-78a1-bf56-f26a5f3fa185`, exact Luna/xhigh/Fast, reviewed only row 261 and its source; Root reconciled the source-helper proposal.
+- The owner saw `.ru` as inaccessible. Root later proved its 301 migration to `darkforums.as` and read the complete exact thread: notalive claims `.txt`, 171,703 data and cédula/full-name fields, and displays nine apparent pairs, but provides no file, hash or provenance. The report does not reproduce those apparent personal details.
+- Browser/direct HTML agreed. Root separately inspected the notalive avatar and the unrelated reply avatar; neither has evidentiary value. Authenticated You and the institution portal added no confirmation; no X source exists and Firecrawl was unnecessary.
+- `docs/incident-audit-staging/row-261-zFDq1lOrlksdsQv29iOEt.sql` passed complete execution with final `ROLLBACK`; it corrects 23 to 22 August, bounds sample/count claims, clears confirmed impact and invalidates Root's explicit 21 translations. No reviewed/production DML or deletion occurred.
+- University/URL are unique; the earlier notalive government row is distinct. Resume row 262 with `cli-262-r2` (`01a055f3-bce2-7b80-847f-2ef5a1f34d31`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

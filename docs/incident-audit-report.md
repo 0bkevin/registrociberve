@@ -5983,3 +5983,20 @@ The guarded [row-260 transaction](incident-audit-staging/row-260-7kusJF8Bj2OB79v
 
 - Accounting: **157 applied + 103 staged + 100 pending = 360**.
 - Resume with row 261 using existing owner `cli-261-r2` (`01a055f3-bd08-78a1-bf56-f26a5f3fa185`); do not duplicate it.
+
+## Incident 261 — `zFDq1lOrlksdsQv29iOEt` — notalive / Universidad de Carabobo data claim
+
+Verdict: retain the visible target-specific actor claim and document its limited apparent sample, but do not confirm the alleged count, university origin, exfiltration or impact. Owner `cli-261-r2`, session `01a055f3-bd08-78a1-bf56-f26a5f3fa185`, exact Luna/xhigh/Fast, reviewed only this incident and its source. Root independently reconciled the graph, exact source/domain migration, complete content, all page media, authenticated search and duplicates.
+
+`8qht4qQUE6IeidgyAXSfs`, DarkForums: the stored `.ru` URL now returns HTTP 301 to the identical path at `darkforums.as`, which returns HTTP 200. The exact thread visibly identifies `notalive` and `22-08-25, 07:58 PM`, claims `.txt`, `Datos: 171.703`, and labels the fields as cédula and full name. It shows nine apparent identifier/name pairs in the post body but no attachment, download, hash, source system or acquisition detail. The text establishes the claim and apparent sample, not authenticity or provenance. This current evidence supersedes the owner's earlier inaccessible-source observation.
+
+Root avoided reproducing the apparent personal data in the audit documents. Browser evaluation and direct HTML independently recovered the victim label, account, count and format. The notalive post uses the same generic 1000×1000 white-X-over-eye avatar inspected for row 259 (SHA-256 `4450e97934a2fad71b9334678d38326e829ddc130a8e441293192140c599bf6e`); a later one-word reply uses an unrelated generic 350×350 anime avatar (SHA-256 `67387c315ca3894121a114a9938b88e8021fbbe35c207b82785b65b62cb950ec`). Neither is incident evidence.
+
+Wayback supplied no exact capture. Authenticated You.com search returned institutional pages but no independent incident confirmation; the main university portal timed out. No X/Twitter source exists. Universidad de Carabobo and the URL are unique; the notalive government claim two days earlier is a different victim and thread. Root found 21 changed incident-local translations, including the attacker edge, rather than the owner's proposed 20.
+
+The guarded [row-261 transaction](incident-audit-staging/row-261-zFDq1lOrlksdsQv29iOEt.sql) passed complete execution with final `ROLLBACK`; it corrects the chronology from 23 to 22 August, preserves count/format/fields only as allegations, records the apparent sample without republishing it, clears confirmed impact and invalidates 21 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 261
+
+- Accounting: **157 applied + 104 staged + 99 pending = 360**.
+- Resume with row 262 using existing owner `cli-262-r2` (`01a055f3-bce2-7b80-847f-2ef5a1f34d31`); do not duplicate it.
