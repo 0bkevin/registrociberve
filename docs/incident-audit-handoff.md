@@ -3277,3 +3277,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. The historical X quarantine proposal is rejected because Root recovered the exact post. Resume row 339 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 339
+
+- Accounting: **157 applied + 182 staged + 21 pending = 360**. Accepted owner `cli-339-r3`, session `01a0562e-6eac-7711-98c5-fe5713513d0e`, Luna/xhigh for exactly one incident. Helper `inc_339_sources_r8`, session `01a05a29-eeaa-7082-af46-83a2966f58a4`, was labelled Luna/xhigh but its actual metadata says Sol; Fast was unavailable.
+- Root recovered the canonical four-page DarkForums thread plus 35 replies, the complete Diario Versión Final page and derivative Orbi item. The forum contains apparent PII, not reproduced here; its full download is hidden. Both available substantive images were inspected, while the linked `ss.png` now returns 404.
+- `docs/incident-audit-staging/row-339-xI-WLDZtAkOK6KaI8NQG7.sql` passed final `ROLLBACK`; fixes the visible date to 14 May, canonicalizes the forum, removes Sp33dM4x from aliases, clears normalized counts/actual impact and invalidates 25 translations. No reviewed/production DML.
+- No duplicate/deletion. Resume row 340 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

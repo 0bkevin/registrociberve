@@ -7385,3 +7385,20 @@ The guarded [row-338 transaction](incident-audit-staging/row-338-sHT52nWrOjrrm_Y
 - Accounting: **157 applied + 181 staged + 22 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 339 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 339 — `xI-WLDZtAkOK6KaI8NQG7` — recoverable malconguerra2/Ridery publication
+
+Verdict: retain malconguerra2's recoverable offer and its apparent inline sample, while rejecting a confirmed Ridery breach, authentic full corpus, 11,929-record scale, source system, access, exfiltration or impact. Owner `cli-339-r3`, session `01a0562e-6eac-7711-98c5-fe5713513d0e`, was Luna/xhigh for exactly this incident. Historical helper `inc_339_sources_r8`, session `01a05a29-eeaa-7082-af46-83a2966f58a4`, was labelled Luna/xhigh but its actual session metadata says Sol and Fast was unavailable; Root independently resolved the source gates.
+
+1. `Tm9vzfb-rZNEdVVLeV12I`, [canonical DarkForums](https://darkforums.as/Thread-VENEZUELA-APP-RIDERY-12K-DRIVERS-INFORMATION-CONFIDENTIAL-13-05-2026): the stored `.ru` URL now redirects to `.as`. Authenticated Firecrawl recovered all four pages and 35 replies (`01a06e02-37d3-7529-9db3-fc7c2c996b8a`, `01a06e02-a6ca-76c5-b3f6-3bdcab37a8fd`, `01a06e02-a9db-71aa-8d86-da63708ec5e7`, `01a06e02-ad16-742c-85d3-4785f9fa4bca`). The visible byline is malconguerra2 at 02:52 on 14 May, despite 13 May in the title. The post alleges 11,929 records/4 GB in JSON/JPG, ambiguously credits Sp33dM4x and prints several apparent identity, contact, address, photo and vehicle records. No values are reproduced here. The full download remains hidden. Its marketing artwork was inspected (`7725781c…`); the referenced `ss.png` and ImgBB page now return 404 (`01a06e04-bd00-71de-85e8-4ce6ba8ba85c`). Verdict: strongest actor-claim/apparent-sample provenance/medium, not corpus validation.
+2. `cs3wTeLDcN1TQbQt-2e0G`, [Diario Versión Final](https://diarioversionfinal.com/ciudad/ridery-habria-sufrido-filtracion-de-datos-de-12-mil-conductores-en-venezuela-denuncian-en-redes-sociales/): complete 14-May article recovered (`01a06e02-3e66-708f-93d4-fda0bc1d069b`). It repeats VECERT's account of the forum allegation and expressly says Ridery had not confirmed it. The sole substantive image is a generic Ridery vehicle photograph (`2183b2fa…`). Orbi News independently confirms only later circulation of the same VECERT report (`01a06e02-41d2-734a-8a7c-0a79b9038bf6`). Verdict: dependent secondary context/medium.
+
+No exact X status is stored or accepted. The visible forum byline corrects all principal dates to 14 May. Sp33dM4x is removed from malconguerra2's aliases and retained only as an ambiguous credit in the narrative. Because the forum body visibly exposes apparent records, `contains_personal_data=true`; authenticity and provenance remain unverified, so the normalized record/person counts and all actual-impact booleans are cleared. Root's standard predicate matches and invalidates 25 changed translations while preserving global entity translations outside it.
+
+The guarded [row-339 transaction](incident-audit-staging/row-339-xI-WLDZtAkOK6KaI8NQG7.sql) passed all updates and postconditions with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge or incident deletion candidate exists; the separate March Ridery extortion simulation is not this event.
+
+### Deferred-production checkpoint through row 339
+
+- Accounting: **157 applied + 182 staged + 21 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 340 from its recovered one-incident owner/source packets; do not duplicate its owner.
