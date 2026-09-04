@@ -5678,3 +5678,19 @@ The guarded [row-244 transaction](incident-audit-staging/row-244-yC9mE1ejGFUg0IC
 
 - Accounting: **157 applied + 87 staged + 116 pending = 360**.
 - Resume with row 245 using existing owner `cli-245-r2` (`01a055e8-4edf-7ae0-b80c-bc670b4cb9b2`); do not duplicate it.
+
+## Incident 245 — `ok0hkugef_sg0tJv6QCs0` — Akira / Farmatodo listing
+
+Verdict: retain the target-specific listing as an unconfirmed Akira claim, not as proof of compromise, ransomware execution, data theft or impact. Owner `cli-245-r2`, session `01a055e8-4edf-7ae0-b80c-bc670b4cb9b2`, exact Luna/xhigh/Fast, reviewed only this incident and its source. Root independently reconciled the graph, every complete page, archive, authenticated extraction/search and duplicates.
+
+1. `1KzXh1kzuyhWk66W4pMP8`, Ransomware.live: the complete live page names `farmatodo.com`, Akira, discovery `2025-01-31 15:17 UTC`, estimated date 31 January, country code VE and the extract “Taking stock of 2024 Part 1.” JSON-LD identifies Ransomware.live as author/publisher and 31 January as publication/modification date. Root also rendered the complete 18 June 2025 Wayback replay and performed a one-credit authenticated Firecrawl extraction; both preserve the same target/group/date/extract. No actor page, file, sample or technical proof is present. Its current Hudson Rock infostealer panel is separate enrichment and is not evidence for the historical claim.
+2. Added `audit-row245-breachsense`: the complete BreachSense page and Dataset JSON-LD name Farmatodo, Akira, `farmatodo.com.ve`, 3 February 2025 and leak size Unknown. The page explicitly says its separate credential findings are not necessarily connected to the ransomware event. This is low-quality derivative corroboration, not independent confirmation.
+
+An authenticated narrow You.com search returned only the same Ransomware.live record. No X/Twitter source exists. Three Farmatodo incidents concern distinct 2017, 2024 and 2025 events; the evidence URLs are unique.
+
+The guarded [row-245 transaction](incident-audit-staging/row-245-ok0hkugef_sg0tJv6QCs0.sql) passed full execution with final `ROLLBACK`; it adds BreachSense, collapses the duplicate chronology item, changes the classification to an unconfirmed ransomware listing, clears confirmed ransomware/data/impact assertions and invalidates 20 changed incident-local translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 245
+
+- Accounting: **157 applied + 88 staged + 115 pending = 360**.
+- Resume with row 246 using existing owner `cli-246-r2` (`01a055e8-4da6-7a32-b117-807f98ea1377`); do not duplicate it.

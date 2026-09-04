@@ -2359,3 +2359,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - The exact URL is unique; five other CPNB records are distinct. Resume row 245 with `cli-245-r2` (`01a055e8-4edf-7ae0-b80c-bc670b4cb9b2`).
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 245
+
+- Accounting: **157 applied + 88 staged + 115 pending = 360**. Accepted owner `cli-245-r2`, session `01a055e8-4edf-7ae0-b80c-bc670b4cb9b2`, exact Luna/xhigh/Fast, reviewed only row 245 and its attached source.
+- Root rendered Ransomware.live and its complete 2025 Wayback replay, extracted the live page with one Firecrawl credit, and separately rendered BreachSense before adding it as low-confidence derivative corroboration. Neither exposes an actor page, file or technical proof.
+- `docs/incident-audit-staging/row-245-ok0hkugef_sg0tJv6QCs0.sql` passed `ROLLBACK`; it adds BreachSense, collapses duplicate chronology, removes ransomware/data/impact certainty and invalidates 20 translations. No DML occurred.
+- No X source; three Farmatodo events are distinct. Resume row 246 with `cli-246-r2` (`01a055e8-4da6-7a32-b117-807f98ea1377`).
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
