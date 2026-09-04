@@ -2234,3 +2234,14 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 232
+
+- Accounting is **157 applied + 75 individually owner-reviewed/Root-reconciled staged + 128 pending = 360**. Accepted owner `cli-232-r2`, session `01a055db-20f9-78c0-815c-6da8ea009408`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 232 and both attached sources.
+- Root visibly rendered the exact X post, inspected its original 956×1024 image without reproducing personal-looking values, extracted and opened the complete MEGA destination, and verified its deleted/disabled state. A 2025 replay preserves only 341.8 KB metadata. Narrow authenticated searches found no independent validation and raised unresolved possible historical-data recirculation.
+- `docs/incident-audit-staging/row-232-3v6KbObMmFodn3p-T9gK8.sql` passed final `ROLLBACK`; it makes X primary, removes asserted intrusion/authenticity/scope and invalidates 17 translations. No DML occurred.
+- Victim/domain/URLs are unique; related military rows are distinct. No deletion candidate. Database counts and dump hashes remain unchanged; all seven integrity checks are zero and the credential scan is clean. Resume with row 233 using existing owner `cli-233-r2` (`01a055db-217b-7992-8e7d-f2351d944190`).
+
+Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.

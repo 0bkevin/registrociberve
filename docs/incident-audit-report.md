@@ -5464,3 +5464,24 @@ Miraflores TV, its victim ID/domain and attached URL occur only here. The 11-Aug
 - Applied state remains Batch 129: **157 applied + 74 individually owner-reviewed/Root-reconciled staged + 129 pending = 360**.
 - The sole attached source received its own owner review plus Root's browser/image/archive/search reconciliation. No deletion or merge is proposed.
 - Resume with row 232 using its existing individual Luna owner; do not duplicate the assignment.
+
+## Incident 232 — `3v6KbObMmFodn3p-T9gK8` — CATROPAEJ
+
+Verdict: retain with substantial corrections as a traceable but unverified 2024 publication claim. The post establishes that apparent personal-data samples and a MEGA link were published; it does not prove authenticity, victim-system provenance, a new intrusion, method, completeness or scope.
+
+The accepted owner was `cli-232-r2`, session `01a055db-20f9-78c0-815c-6da8ea009408`, exact `gpt-5.6-luna`/xhigh/Fast. It reviewed only row 232, its full graph, translations and both attached sources. Root independently reloaded the graph, visibly rendered the exact X post and MEGA destination, extracted the public destination from the browser DOM, inspected the original image, checked archives, used narrow authenticated Firecrawl/You.com searches and checked duplicates.
+
+Source-level results:
+
+1. `9eBO4UTvVxgWWHmKdEH7v` — `https://x.com/AnonymousVene10/status/1827339326759543166`. The exact post visibly rendered with ANONYMOUS VENEZUELA / `@AnonymousVene10`, full claim text, `2024-08-24T13:37:00.479Z` / 09:37 VET, CATROPAEJ identity and a public MEGA destination. Its 956×1024 original image visibly contains the target/domain label and apparent sample names, email addresses and phone numbers; SHA-256 `e64ee21b9baec0ff12e08c033bdce4da7252ced9311dac40cd75282b63d8e301`. Personal-looking values and the artifact decryption key are intentionally not reproduced. The source is strong evidence of publication but actor-controlled and low quality for authenticity, acquisition or incident occurrence. No exact X archive exists. Retain as primary.
+2. `UxgKp_XLakCu5vw6VRMc7` — `https://mega.nz/file/RdVWlRpa`. Owner and Root opened the complete destination, including the fragment key recovered from the exact X DOM; MEGA visibly reports that the file cannot be accessed and may be deleted/disabled, incorrect or expired. A 5 September 2025 Wayback replay is a 2,059-byte shell whose OpenGraph metadata identifies a 341.8 KB file, but it preserves no downloadable bytes, content or provenance; replay SHA-256 `fd7aadc803beb944f49350df041d6d69ad03f89f41e11d94ffaa447b54e30f43`. Retain as corroborating provenance, not proof of a leak.
+
+Authenticated searches produced no independent validation. A commercial page published in 2025 claims a December 2016 CATROPAEJ breach with 2,451 records and July 2022 circulation, but its page contains internally contradictory metrics and no artifact suitable for comparison. A 2016 ZATAZ search snippet proved false when Root extracted the actual article body, which concerns Cyanogen and does not mention CATROPAEJ. The possibility that the 2024 post recirculated older data remains explicit uncertainty, not a finding.
+
+Victim, domain and both exact attached URLs are unique; other Army/SAINGO rows involve different targets or claims. The guarded [row-232 transaction](incident-audit-staging/row-232-3v6KbObMmFodn3p-T9gK8.sql) initially exposed and then corrected an enum-invalid evidence purpose; the final form passed full execution with `ROLLBACK`. It makes X the primary source, narrows all occurrence/impact assertions and invalidates 17 changed incident-local translations. The owner's earlier count reflected a different graph snapshot; Root's preconditioned current scope controls. No reviewed/production DML or dump export occurred.
+
+### Deferred-production checkpoint through row 232
+
+- Applied state remains Batch 129: **157 applied + 75 individually owner-reviewed/Root-reconciled staged + 128 pending = 360**.
+- Both attached evidence records were independently reconciled. No deletion or merge is proposed.
+- Resume with row 233 using existing owner `cli-233-r2` (`01a055db-217b-7992-8e7d-f2351d944190`); do not duplicate it.
