@@ -3457,3 +3457,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 359 from its durable packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 359
+
+- Accounting: **157 applied + 202 staged + 1 pending = 360**. Accepted canonical owner `cli-359-r4`, session `01a05877-1881-7cb1-9ddc-36166557692e`, Luna/xhigh/Fast for exactly one incident. Source helper `inc_359_sources_r8` persisted as Sol/xhigh because Luna/Fast selection was unavailable; its work was reconciled only as a proposal.
+- Root read the exact 37-page IPYS PDF and rendered printed page 18, rendered the full TalCual derivative and its generic image, and resolved the current Portuguesa al Día site only for entity identity.
+- `docs/incident-audit-staging/row-359-portuguesa-al-dia-ddos-2023-ipys.sql` passed final `ROLLBACK`; bounds the reported outage, adds one report-date chronology and invalidates 22 translations.
+- No duplicate/deletion. Resume row 360 from its durable packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
