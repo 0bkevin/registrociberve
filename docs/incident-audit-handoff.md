@@ -3196,3 +3196,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 330 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 330
+
+- Accounting: **157 applied + 173 staged + 30 pending = 360**. Accepted one-incident owner `cli-330-r3`, session `01a0562d-c2f0-7080-9616-3ce06e8313b7`, and helper `cli-330-source-r8`, session `01a05a26-5b45-7411-b6ca-740377ad6b7e`, exact Luna/xhigh/Fast.
+- Root fully rendered Brinztech in Chromium after Firecrawl failed, rendered both exact X URLs plus the linked thread status, and inspected the two available originals separately. Dark Web Informer's sample is entirely blurred; Cyberfeed is visibly unavailable; Brinztech found no corroborated sample/hash/listing.
+- `docs/incident-audit-staging/row-330-fHn-CfDb6wWFj3ftxdkNJ.sql` passed final `ROLLBACK`; replaces the erroneous 2024 chronology, adds the 23-April counter-assessment, bounds every claim/impact and invalidates 28 translations. No reviewed/production DML.
+- No duplicate. Cyberfeed is an approval-only source-retirement candidate. Resume row 331 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

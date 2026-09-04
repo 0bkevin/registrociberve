@@ -7216,3 +7216,21 @@ The guarded [row-329 transaction](incident-audit-staging/row-329-U6WPMk6VEh1tRm8
 - Accounting: **157 applied + 172 staged + 31 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references. The staged validation transiently adds one attacker and one relation and rolls both back.
 - Resume with row 330 using its recovered exact owner/source proposals; do not duplicate its owner.
+
+## Incident 330 — `fHn-CfDb6wWFj3ftxdkNJ` — attributed but unverified FarmaPatria claim
+
+Verdict: retain an exact public report of a claim attributed to [Mod] Tanaka, while preserving Brinztech's contrary assessment and rejecting any confirmed breach, dataset, count or impact. Owner `cli-330-r3`, session `01a0562d-c2f0-7080-9616-3ce06e8313b7`, and helper `cli-330-source-r8`, session `01a05a26-5b45-7411-b6ca-740377ad6b7e`, were exact Luna/xhigh/Fast and each reviewed only this incident/three sources. Root rechecked each URL and all available media.
+
+1. `ohzvRMWpdevqpf1a45OyL`, [Brinztech](https://www.brinztech.com/breach-alerts/brinztech-analysis-status-of-farmapatria-data-leak-claims): Firecrawl could not retrieve the exact page, but Chromium followed its `www` redirect and rendered the complete 23-April assessment (`81ac5c2c…`). Brinztech says its monitoring found no corroborated sample, file hash or active credible marketplace listing and raises possible misattribution, typo or fabrication. Its generic API/credential advice is not evidence about this incident. Verdict: direct counter-assessment/medium, not definitive proof of absence.
+2. `UnCufMc8Xsj5ywYEp9lb1`, [Cyberfeed Digest exact X](https://x.com/cyberfeeddigest/status/2046477452810097048): authenticated Firecrawl returned an empty post (`01a06db8-d763-75bd-8d2f-2528f635d6cc`) and Twitter's official embed visibly rendered `Not found` (`a4099776…`). No account card, body, timestamp or media is available. Verdict: inaccessible/provenance only; approval-only retirement candidate.
+3. `pPnCspywCjGovO1_9mJAu`, [Dark Web Informer exact X](https://x.com/DarkWebInformer/status/2046368282026897463): authenticated Firecrawl (`01a06db8-d97a-722e-aa07-d322c9acf3f8`) and official embed visibly establish `@DarkWebInformer`, 23:19 UTC on 20 April, FarmaPatria, three million alleged JSON records and attribution to [Mod] Tanaka. The linked promotional thread status was also rendered. Both originals were opened separately: a forum/account/title composite with blurred sample (`75fdc862…`) and its fully blurred continuation (`a0e575ea…`). They substantiate the report's existence and wording, not one data value, source or record. Verdict: strongest public-claim provenance/medium, not technical confirmation.
+
+The erroneous 3-November-2024 chronology is replaced by the exact 20-April-2026 report date; the original actor-post time remains unknown. A new 23-April chronology entry records Brinztech's non-corroboration. The alleged fields and three-million figure stay only in qualified narrative because every sample is blurred. Classification, severity and actual impact become unknown/low-confidence; no API or GitHub exposure is inferred.
+
+The guarded [row-330 transaction](incident-audit-staging/row-330-fHn-CfDb6wWFj3ftxdkNJ.sql) passed every update, insertion and postcondition with final `ROLLBACK`; it corrects all three sources and dates, adds the counter-assessment chronology and invalidates 28 incident-local translations. No reviewed/production DML occurred. No duplicate exists.
+
+### Deferred-production checkpoint through row 330
+
+- Accounting: **157 applied + 173 staged + 30 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references. The staged validation transiently adds one chronology event and rolls it back.
+- Resume with row 331 using its recovered exact owner/source proposals; do not duplicate its owner.
