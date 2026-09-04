@@ -3385,3 +3385,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. The unrelated IDK context source is an approval-only retirement candidate. Resume row 351 from its durable packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 351
+
+- Accounting: **157 applied + 194 staged + 9 pending = 360**. Accepted owner `cli-351-r2`, session `01a0563d-476b-7cd3-b968-c13d16061709`, and helper `cli-351-source-r8`, session `01a05a38-55e7-73f1-bbf6-7423dc3ae93e`, Luna/xhigh for exactly one incident; owner recorded Fast and helper did not independently attest it.
+- Root rendered the exact X claim and all four originals, documenting apparent PII without reproducing it, and read the complete official SAMATH/Heres context article and media.
+- `docs/incident-audit-staging/row-351-8c78HnmxiRUBx5-hUevvP.sql` passed final `ROLLBACK`; fixes the incorrect 2025 chronology, bounds all counts/impact and invalidates 29 translations.
+- No duplicate/deletion. Resume row 352 from its durable packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

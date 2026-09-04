@@ -7595,3 +7595,20 @@ The guarded [row-350 transaction](incident-audit-staging/row-350-tu67M26YKuaan8P
 - Accounting: **157 applied + 193 staged + 10 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 351 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 351 — `8c78HnmxiRUBx5-hUevvP` — SAMATH Heres claim and apparent samples
+
+Verdict: retain the exact HvckMvSoneria33 claim and apparent SAMATH/Heres samples while rejecting confirmed authenticity, counts, access, exfiltration or impact. Owner `cli-351-r2`, session `01a0563d-476b-7cd3-b968-c13d16061709`, and helper `cli-351-source-r8`, session `01a05a38-55e7-73f1-bbf6-7423dc3ae93e`, were Luna/xhigh for exactly this incident; the owner records Fast and the helper does not independently attest it. Root inspected both sources and every original.
+
+1. `samath-bhb-x-2066171553574785415`, [exact X](https://x.com/BlackHexBrother/status/2066171553574785415): official embed rendered HvckMvSoneria33 / @BlackHexBrother at 14:51 on 14 June. It claims compromise of the tax-administration system of Bolívar state at the Heres mayoralty and alleges 68.5K users, 52K vehicle records and 129K tax-payment records. All four originals were inspected: generic SAMAT art (`aab2bbdc…`) and three screenshots containing apparent customer/contact (`e4cdaaf1…`), tax-payment (`e757f15f…`) and vehicle (`605a1418…`) records. No values are reproduced here. Verdict: strongest actor-claim/apparent-sample provenance/medium, not corpus validation.
+2. `ev-samath-heres-context-2026-07-05`, [official Heres article](https://www.alcaldiadeheres.gob.ve/noticias/samath-heres-dio-inicio-a-la-actualizacion-del-registro-unico-de-contribuyentes): complete page is dated 6 November 2018 and says SAMATH Heres created samath.gob.ve for taxpayer registration and online municipal tax procedures. Its two image URLs resolve to the same official photograph (`1ec3fb44…`). Verdict: high-quality institutional context for the SAMATH mapping, not confirmation of the 2026 claim.
+
+The incorrect 18-November-2025 chronology is replaced with the exact 14-June-2026 publication. Apparent samples justify carefully qualified personal/payment/vehicle categories, but normalized counts and all actual-impact flags are cleared. The actor-name spelling follows the visible account; the shared actor entity remains untouched. Root's current standard predicate matches and invalidates 29 translations.
+
+The guarded [row-351 transaction](incident-audit-staging/row-351-8c78HnmxiRUBx5-hUevvP.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge, source-retirement or incident deletion candidate exists.
+
+### Deferred-production checkpoint through row 351
+
+- Accounting: **157 applied + 194 staged + 9 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 352 from its recovered one-incident owner/source packets; do not duplicate its owner.
