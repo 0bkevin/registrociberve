@@ -2843,3 +2843,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No URL or victim/date duplicate. Resume row 293 with existing proposals; do not duplicate its owner. Row 293 has exact X links in its research packet, so render each specific post and inspect all media before relying on it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 293
+
+- Accounting: **157 applied + 136 staged + 67 pending = 360**. Accepted owner `inc_293_row_2026`, session `01a0560c-b458-77d2-9795-512ed87cb900`, exact Luna/xhigh/Fast; Root reconciled helper `cli-293-source-r8`, session `01a05a01-3286-7863-bd49-a5d2762f8f47`.
+- Root opened all four stored pages and authenticated Firecrawl versions, used You.com, and browser-rendered four exact research-only X posts through the official embed. Each post contained one media item; all four were inspected and hashed.
+- Electrical interruption and physical substation damage are supported. Cyber/ICS causation, direct USCYBERCOM responsibility and a citywide/national blackout remain unconfirmed.
+- `docs/incident-audit-staging/row-293-esZJ-HeGTrF-4CoKzRqjS.sql` passed full final-`ROLLBACK` execution and invalidates 17 translations. No DML/deletion.
+- Related 2019 and April-2026 CORPOELEC records are distinct. Resume row 294 with existing proposals; do not duplicate its owner and render its exact X evidence before relying on it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
