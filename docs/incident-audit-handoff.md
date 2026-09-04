@@ -3358,3 +3358,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 348 from its durable owner/source packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 348
+
+- Accounting: **157 applied + 191 staged + 12 pending = 360**. Accepted owner `cli-348-r2`, session `01a0563d-482e-7973-a0cb-619cbe42a46c`, and helper `cli-348-source-r8`, session `01a05a38-5635-7de3-92d8-9bcc5186cf13`, Luna/xhigh for exactly one incident; owner recorded Fast, helper tier unverified.
+- Root recovered the canonical full forum thread, corrected the date to 7 June and inspected its media. The thread contains a very large apparent subscriber-record block; no PII is reproduced in repository docs.
+- `docs/incident-audit-staging/row-348-Wsjt1BbW2PvA7Ck3Ue65K.sql` passed final `ROLLBACK`; separates GordonFreeman/L4TAMFUCK3R$, clears normalized counts/actual impact and invalidates 22 translations.
+- No duplicate/deletion. Resume row 349 from its durable owner/source packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

@@ -7544,3 +7544,19 @@ The guarded [row-347 transaction](incident-audit-staging/row-347-0C95VXPGeZUF9-K
 - Accounting: **157 applied + 190 staged + 13 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 348 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 348 — `Wsjt1BbW2PvA7Ck3Ue65K` — recoverable Digitel publication
+
+Verdict: retain the recoverable GordonFreeman/L4TAMFUCK3R$ Digitel publication and apparent inline subscriber records; reject confirmed origin, 394,000-record scale, access, exfiltration or impact. Owner `cli-348-r2`, session `01a0563d-482e-7973-a0cb-619cbe42a46c`, and helper `cli-348-source-r8`, session `01a05a38-5635-7de3-92d8-9bcc5186cf13`, were Luna/xhigh for exactly this incident; the owner recorded Fast while the helper did not independently attest it.
+
+The sole evidence, `uRxZwAQKcIJpkZTnsgFKM`, [canonical DarkForums](https://darkforums.as/Thread-DATABASE-L4TAMFUCK3R-BD-DIGITEL-2026-VENEZUELA-394K-USERS-DATA), is now fully recoverable: the stored `.ru` URL redirects to `.as`; visible author/time is GordonFreeman at 03:58 on 7 June, correcting the inherited 6-June date. The title is labelled `[L4TAMFUCK3R$]` and alleges 394K users. The body includes a more-than-111,000-character apparent subscriber-record block with identity, contact, line, plan and balance fields. No values are reproduced here. Its substantive image is generic Digitel LTE promotional art (`9f659556…`). Verdict: strongest claim/apparent-record provenance/medium, not corpus validation.
+
+Apparent records justify `contains_personal_data=true` and qualified data categories, but normalized counts and actual-impact flags are cleared. GordonFreeman and L4TAMFUCK3R$ become separate low-confidence claimed relations, not aliases. Root's standard predicate matches and invalidates 22 translations.
+
+The guarded [row-348 transaction](incident-audit-staging/row-348-Wsjt1BbW2PvA7Ck3Ue65K.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. Six Digitel records describe distinct dates/actors/surfaces; no duplicate, merge, source-retirement or deletion candidate exists.
+
+### Deferred-production checkpoint through row 348
+
+- Accounting: **157 applied + 191 staged + 12 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 349 from its recovered one-incident owner/source packets; do not duplicate its owner.
