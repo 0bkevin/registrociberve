@@ -6399,3 +6399,18 @@ Digitel, normalized title and both exact URLs are unique. Five other Digitel rec
 
 - Accounting: **157 applied + 126 staged + 77 pending = 360**.
 - Resume with row 284 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 284 — `h_NN8qpojaznBv2BaSF-Q` — unrecoverable LeakBase “14 M Venezuela” listing
+
+Verdict: conditional deletion candidate because no incident content beyond a descriptive URL slug is recoverable; retain only as explicitly unverified until deletion is authorized. Owner `cli-284-r2`, session `01a055ff-a1f0-7a62-83f2-71488a586266`, exact Luna/xhigh/Fast, reviewed only this incident/source; helper `cli-284-source-r8`, session `01a059fc-62a2-7393-8a23-590fc9d637a4`, reviewed only that source. Root independently reconciled the exact URL, current page, official takedown record, archives, translations and duplicates.
+
+`2UQdygrRVkCUZj4LGbF3W`, exact LeakBase URL: direct access and authenticated Firecrawl both return only the law-enforcement seizure banner. The 3.8-MB current HTML is identical in incident substance across LeakBase URLs and contains no original post (`exact-page SHA-256 dcaa9185bf587120acf88cb2dc8270d945f68d1ee62e3d0a3b7bcaf2e881a3cc`). No pre-seizure capture of this thread was recovered. The path text `14-m-venezuela-citizen-full-data` suggests a listing label only; it does not establish author, publication date, 14-million count, data fields, corpus, origin, access, exfiltration or impact.
+
+Root added the official 4 March 2026 DOJ release solely as context. It confirms that LeakBase and two domains were shut down on 3–4 March and that forum posts were secured, but does not mention or validate this Venezuelan claim. Authenticated You.com found no target-specific corroboration. No X/Twitter source exists.
+
+The guarded [row-284 transaction](incident-audit-staging/row-284-h_NN8qpojaznBv2BaSF-Q.sql) passed complete execution with final `ROLLBACK`; it adds the DOJ context record, clears the inherited 14-million/data/impact certainty, preserves 12 December only as an inherited low-confidence record date, classifies the entry as `undetermined/unconfirmed_forum_listing` and invalidates 18 translations. Slug, title, dataset-victim and exact URL are unique. No deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 284
+
+- Accounting: **157 applied + 127 staged + 76 pending = 360**.
+- Resume with row 285 using its existing exact owner/source proposals; do not duplicate its owner.

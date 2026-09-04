@@ -2752,3 +2752,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Victim/title/URLs unique; other Digitel rows are distinct. Resume row 284 with its existing owner/source proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 284
+
+- Accounting: **157 applied + 127 staged + 76 pending = 360**. Accepted owner `cli-284-r2`, session `01a055ff-a1f0-7a62-83f2-71488a586266`, exact Luna/xhigh/Fast, reviewed only row 284/source; Root reconciled helper `cli-284-source-r8`.
+- Direct and authenticated Firecrawl inspection of the exact LeakBase URL returned only the seizure banner; no pre-seizure thread capture was recovered. The slug alone cannot prove author/date/count/fields/corpus/origin or impact.
+- Root checked and staged the official DOJ takedown release as context only. Authenticated You found no target-specific corroboration; no X source exists.
+- `docs/incident-audit-staging/row-284-h_NN8qpojaznBv2BaSF-Q.sql` passed final `ROLLBACK`; it adds DOJ context, clears asserted 14M/data/impact claims and invalidates 18 translations. No DML/deletion.
+- Unique URL/slug/dataset. Conditional deletion candidate pending explicit approval. Resume row 285 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
