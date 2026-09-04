@@ -5896,3 +5896,22 @@ The guarded [row-255 transaction](incident-audit-staging/row-255-W0C0xpPx9zGgWKj
 
 - Accounting: **157 applied + 98 staged + 105 pending = 360**.
 - Resume with row 256 using existing owner `inc_256_row_2025`; do not duplicate it.
+
+## Incident 256 — `bI76alojvvyLk_tcPhHe_` — VenariX/CyberTeam MPPRE claim
+
+Verdict: retain the real VenariX publication as an unconfirmed third-party assertion, but remove the stored defacement/compromise and impact certainty. Owner `inc_256_row_2025`, session `01a055ed-b0dc-7071-9b04-321179865bca`, exact Luna/xhigh/Fast, reviewed only this incident and its source. Root independently reconciled the graph, exact post, sole original, alleged PDF destination, official-site context, authenticated search, archives and duplicates.
+
+`vly8iob90Fuf6M27AisJc`, exact VenariX en Español X `1944810871940862312`, fully rendered for Root with the complete verified account, post text and `1:26 PM · Jul 14, 2025` timestamp. This supersedes the stale stored HTTP-402 limitation; HTTP was not used as proof. The text says MPPRE/@CancilleriaVE “también fue hackeado por CyberTeam” but does not show a CyberTeam post, technique, altered content, data or file. Its only 1894×908 original is a Chrome screenshot of `mppre.gob.ve` ending in `ERR_CONNECTION_TIMED_OUT`; SHA-256 `d0d0daeebc432c9e3e26a98f82aa61392bbaa24c3675249d3aa8e47ffb07aeba`. It is not a defacement artifact and cannot distinguish attack from ordinary reachability failure.
+
+Root opened the separately alleged `https://regong.mppre.gob.ve/regong/31_poder.pdf`: T3 followed it to `sgipve-admin.mppre.gob.ve/regong/31_poder.pdf` and ended on a Chrome/DNS error. That documents current inaccessibility, not historical content, access or compromise. Nearby MPPRE pages published normal diplomatic news; absence of an incident statement weakly limits corroboration but does not disprove a transient event.
+
+Authenticated narrow You.com search returned official portals and general Venezuelan cyber context, not this MPPRE claim. No original CyberTeam post, MPPRE confirmation, forensic report or Wayback capture was recovered. Firecrawl was unnecessary because the exact X rendered completely.
+
+The MPPRE graph contains distinct 2019 embassy-portal, 2024 Anonymous and current 2025 CyberTeam-attributed rows. The CANTV/CyberTeam post 27 minutes earlier on the same date targets another entity; it may be campaign context but is not a duplicate. Root's explicit graph query found 16 changed incident-local translations, including the attacker edge, rather than the owner's proposed 15.
+
+The guarded [row-256 transaction](incident-audit-staging/row-256-bI76alojvvyLk_tcPhHe_.sql) passed full execution with final `ROLLBACK`; it changes the actor relation to secondary attribution, makes the primary classification an unconfirmed third-party claim, clears technical/impact certainty and invalidates 16 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 256
+
+- Accounting: **157 applied + 99 staged + 104 pending = 360**.
+- Resume with row 257 using existing owner `cli-257-r2` (`01a055ef-fd2e-7911-9681-9525de980ace`); do not duplicate it.

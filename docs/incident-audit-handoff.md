@@ -2467,3 +2467,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Other CANTV records and same-day MPPRE are distinct. Resume row 256 with existing owner `inc_256_row_2025`; do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 256
+
+- Accounting: **157 applied + 99 staged + 104 pending = 360**. Accepted owner `inc_256_row_2025`, session `01a055ed-b0dc-7071-9b04-321179865bca`, exact Luna/xhigh/Fast, reviewed only row 256 and its source; Root reconciled the existing source-helper proposal.
+- Root fully rendered the exact VenariX X and inspected its sole 1894×908 original. The post attributes a hack to CyberTeam, while the image shows only `ERR_CONNECTION_TIMED_OUT`; it does not show defacement, access or a file. The stale HTTP-402 evidence note is superseded.
+- The alleged regong PDF now redirects to an `sgipve-admin` host that ends in a browser/DNS error. This establishes only current inaccessibility. Authenticated You search, nearby official pages and archive checks added no target-specific confirmation. Firecrawl was unnecessary.
+- `docs/incident-audit-staging/row-256-bI76alojvvyLk_tcPhHe_.sql` passed complete execution with final `ROLLBACK`; it records secondary attribution, clears defacement/impact certainty and invalidates Root's explicit 16-translation scope. No reviewed/production DML or deletion occurred.
+- 2019/2024 MPPRE and same-day CANTV are distinct. Resume row 257 with existing owner `cli-257-r2` (`01a055ef-fd2e-7911-9681-9525de980ace`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
