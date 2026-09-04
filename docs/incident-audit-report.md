@@ -7473,3 +7473,21 @@ The guarded [row-343 transaction](incident-audit-staging/row-343-8_1kCyIXV34fmss
 - Accounting: **157 applied + 186 staged + 17 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 344 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 344 — `UpCW6dKPxgo5ReCZa_sNa` — vestado51.com privacy warnings
+
+Verdict: retain recoverable privacy/security-exposure warnings about vestado51.com; reject confirmed Proxy99 activity, 47,000-person scope, IP/geolocation exposure, technical cause, exfiltration or impact. Owner `cli-344-r2`, session `01a0563d-4854-7cb0-8f68-932c262fc3b5`, was Luna/xhigh/Fast for exactly this incident. Helper `cli-344-source-r8`, session `01a05a38-58b5-78f0-a7cc-4f6862dae6a3`, was Luna/xhigh without Fast attestation. Root independently rendered all three sources and inspected their media.
+
+1. `AoafrBN_HPBUvX7hOyxQx`, [early @ggangix warning](https://x.com/ggangix/status/2057077505652113722): exact official embed shows Giuseppe Gangi at 12:34 on 20 May, not 21 May. He says anyone can see information from participants and calls it an unnecessary privacy risk. No attachment or exact fields/sample. Verdict: earliest recoverable direct warning/medium.
+2. `3mqqtpbVyp5E3P1A69nDw`, [later @ggangix report](https://x.com/ggangix/status/2059595154533601774): exact embed shows 11:18 on 27 May. Gangi says IPs of 47,000 participants were apparently leaked and quotes VECERT. The visible quoted alert attributes a claim to Proxy99 while explicitly stating `NO PII VISIBLE, IP DETAILS UNCONFIRMED`. Its sole original is a monitoring card (`67f15d42…`), not a sample. Verdict: qualified circulation/medium, not validation.
+3. `SZeO3fFC8KEZsHEUZVV1W`, [exact Threads post](https://www.threads.com/@frontera__/post/DZA3luolMtv): publicly rendered with a 31-May date. @frontera__ alleges anonymous pages expose registered supporters; Gangi describes a self-test in which the site allegedly published his exact location. Root inspected the complete text and sampled the primary 85-second video across its duration (`bb878b3a…` cover). An auto-loaded second related video was also inspected and excluded as unrelated. The post contains no preserved technical capture of the location result or population-wide corpus. Verdict: later individual-test narrative/medium, not the 47,000 claim.
+
+The primary date becomes 20 May. This is framed as possible public information exposure, not actor exfiltration; attacker date remains null. Qualified apparent data categories remain narrative/arrays, while the normalized count and all actual-impact flags are cleared. Root's standard predicate matches and invalidates 34 translations.
+
+The guarded [row-344 transaction](incident-audit-staging/row-344-UpCW6dKPxgo5ReCZa_sNa.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge, source-retirement or deletion candidate exists.
+
+### Deferred-production checkpoint through row 344
+
+- Accounting: **157 applied + 187 staged + 16 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 345 from its recovered one-incident owner/source packets; do not duplicate its owner.

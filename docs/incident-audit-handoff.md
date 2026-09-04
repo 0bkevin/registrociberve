@@ -3322,3 +3322,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 344 from its durable owner/source packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 344
+
+- Accounting: **157 applied + 187 staged + 16 pending = 360**. Accepted owner `cli-344-r2`, session `01a0563d-4854-7cb0-8f68-932c262fc3b5`, Luna/xhigh/Fast for exactly one incident; helper `cli-344-source-r8`, session `01a05a38-58b5-78f0-a7cc-4f6862dae6a3`, was Luna/xhigh without Fast attestation.
+- Root rendered both exact X posts and the complete Threads post. The dates correct to 20, 27 and 31 May. One X monitoring card, the full 85-second primary Threads video and an auto-loaded unrelated video were inspected; none supplies a testable dataset sample.
+- `docs/incident-audit-staging/row-344-UpCW6dKPxgo5ReCZa_sNa.sql` passed final `ROLLBACK`; reframes possible public exposure rather than actor exfiltration, clears the normalized 47k count/impact and invalidates 34 translations.
+- No duplicate/deletion. Resume row 345 from its durable owner/source packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
