@@ -2198,6 +2198,17 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 - Strong merge/deletion candidate with `hAsK2KN8_jZWSVyXbT7bv`; preserve Telegram provenance before any user-approved consolidation. Database counts and dump hashes remain unchanged; all seven integrity checks are zero and the credential scan is clean.
 - Resume with row 229 using existing owner `cli-229-r2` (`01a055db-2168-7d32-a4fb-0ff57bafa678`) and its proposal; do not duplicate it.
 
+Continue the economical one-owner/one-source-result workflow. Exact X still requires rendered browser inspection; use narrow Firecrawl/You.com calls and shared-source reuse.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 229
+
+- Accounting is **157 applied + 72 individually owner-reviewed/Root-reconciled staged + 131 pending = 360**. Accepted owner `cli-229-r2`, session `01a055db-2168-7d32-a4fb-0ff57bafa678`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 229 and its sole source.
+- Root's exact X render showed only an error with no post content/account/media. Exact archives and narrow authenticated searches produced no FOGADE corroboration.
+- `docs/incident-audit-staging/row-229-uiFaHtrkgPxXBq-hKf0Cf.sql` passed `ROLLBACK`; it removes DDoS/outage/impact certainty and invalidates 15 translations. No DML occurred.
+- Victim/domain/URL are unique. Database counts and dump hashes remain unchanged; all seven integrity checks are zero and the credential scan is clean. Resume with row 230 using existing owner `cli-230-r2` (`01a055db-217c-7dc2-931b-0ec11d543f13`).
+
 Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.

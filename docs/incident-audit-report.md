@@ -5415,3 +5415,18 @@ The guarded [row-228 transaction](incident-audit-staging/row-228-IVfFcoFxxwxCkZ9
 
 - Applied state remains Batch 129: **157 applied + 71 individually owner-reviewed/Root-reconciled staged + 132 pending = 360**.
 - Resume with row 229 using existing owner `cli-229-r2` (`01a055db-2168-7d32-a4fb-0ff57bafa678`); do not duplicate it.
+
+## Incident 229 — `uiFaHtrkgPxXBq-hKf0Cf` — FOGADE
+
+Verdict: retain the unique exact-status pointer as an unavailable historical claim attributed to @Wond3rGhost/GhostSec; remove the unsupported DDoS, outage and impact assertions.
+
+The accepted owner was `cli-229-r2`, session `01a055db-2168-7d32-a4fb-0ff57bafa678`, exact `gpt-5.6-luna`/xhigh/Fast. It reviewed only row 229 and its sole source. Root independently reloaded the graph, opened the exact status in T3 Chromium, checked both archive forms, ran narrow authenticated Firecrawl/You searches and checked duplicates.
+
+Source `DkH8T7Zd-VZ8JdfrhlHvv`, `https://x.com/Wond3rGhost/status/1825773603494965389`: the owner saw an authorization denial; Root saw only “Something went wrong”, with no post text, author or media. The Snowflake dates the object to `2024-08-20T05:55:22.963Z` / 01:55:22 VET but does not recover content. Wayback has no exact x.com or twitter.com capture. Firecrawl returned no result; You.com returned only general GhostSec material, not FOGADE corroboration. Retain only as unavailable claim provenance, low confidence.
+
+FOGADE, its domain and exact URL occur only here; neighboring GhostSec rows concern other victims. No duplicate or deletion is proposed. The guarded [row-229 transaction](incident-audit-staging/row-229-uiFaHtrkgPxXBq-hKf0Cf.sql) passed full execution with final `ROLLBACK`; it makes classification/vector/severity claim-safe, clears unsupported impact certainty and invalidates 15 changed incident-local translations. No reviewed/production DML or dump export occurred.
+
+### Deferred-production checkpoint through row 229
+
+- Applied state remains Batch 129: **157 applied + 72 individually owner-reviewed/Root-reconciled staged + 131 pending = 360**.
+- Resume with row 230 using existing owner `cli-230-r2` (`01a055db-217c-7dc2-931b-0ec11d543f13`); do not duplicate it.
