@@ -2949,3 +2949,14 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - X status `2021794473026400522` is incorrectly reused by pending row 352 and must be corrected there. No Bancrecer duplicate. Resume row 304 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 304
+
+- Accounting: **157 applied + 147 staged + 56 pending = 360**. Accepted exact Luna/xhigh/Fast owner `inc_304_row_2026`, one incident/16 sources; Root reconciled exact Luna/xhigh/Fast source helper `cli-304-source-r8`.
+- Root recovered all 16 exact URLs individually with authenticated Firecrawl. Contrary to the proposals' earlier access failures, both DarkForums `.ru` URLs now resolved to complete `.as` pages; Root inspected their actor-controlled text, apparent samples and substantive media without testing or reproducing personal/banking values.
+- Cashea's official report confirms Merchant Web exfiltration and the technical window/vector. The 46.5 GB/79,006,942-record figure remains an actor claim. The 8-May page is a repost/update, not a separate incident.
+- Exact VECERT and Cashea X statuses were visibly rendered through Twitter's official embed in Chromium; account/text/time and the sole original media on each were inspected. They prove the public alert/statement, not dataset scale.
+- `docs/incident-audit-staging/row-304-nx4NOkggZBo1YjurOQKWj.sql` passed final `ROLLBACK`, updates all 16 source records and invalidates 79 translations. Database remains 360 incidents/1,330 evidence/662 chronology/6,849 translations with zero dangling references. No DML/deletion.
+- Resume row 305 with its existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
