@@ -5357,3 +5357,20 @@ The guarded [row-225 transaction](incident-audit-staging/row-225-h5WDJHHBBnm67pk
 - Applied state remains Batch 129: **157 applied + 68 individually owner-reviewed/Root-reconciled staged + 135 pending = 360**.
 - All three sources were individually reconciled and both exact X statuses received real-browser inspection.
 - Resume with row 226 using existing owner `cli-226-r2` (`01a055db-21a5-7491-95d7-6c0c263bde02`); do not duplicate the owner.
+
+## Incident 226 — `l9deo1Sf7m8ljyQ4EThxy` — Prensa Presidencial
+
+Verdict: retain the unique exact-status pointer as an unavailable historical claim attributed to @Wond3rGhost/GhostSec, while removing the unsupported DDoS, outage and impact assertions. The underlying post, target text and media cannot currently be recovered.
+
+The accepted owner was `cli-226-r2`, durable session `01a055db-21a5-7491-95d7-6c0c263bde02`, exact `gpt-5.6-luna`/xhigh/Fast. It reviewed only row 226, its full graph, all translations and its sole evidence source. Root independently opened the exact X URL, checked both archive forms, ran narrow authenticated Firecrawl and You.com searches, reloaded the graph and checked victim/URL duplicates.
+
+Source `I2-Iw4vrlwF8HrPoFbhGx`, `https://x.com/Wond3rGhost/status/1825232923471274355`: Root's exact T3 Chromium render showed only “Something went wrong”, with no post text, author or media. The Snowflake dates the object to `2024-08-18T18:06:54.800Z` / 14:06:54 VET but cannot establish its content. Wayback returned no capture for the exact x.com or twitter.com URL. Authenticated Firecrawl returned no result; You.com returned only the current official-domain identity. The owner separately inspected broad official and press campaign sources; none named this exact domain or tied it to Wond3rGhost. Retain only as unavailable claim provenance, low confidence.
+
+The current official site supports victim/domain identity only, not the 2024 claim. The victim, domain and X URL occur only here. Generic Presidency and other campaign rows use distinct domains, dates or claims and are not duplicates. No deletion is proposed.
+
+The guarded [row-226 transaction](incident-audit-staging/row-226-l9deo1Sf7m8ljyQ4EThxy.sql) passed full execution with final `ROLLBACK`. It changes the classification/vector/severity to unknown claim-safe values, explicitly clears unsupported impact certainty and invalidates all 23 changed incident-local translations. No reviewed/production DML or dump export occurred.
+
+### Deferred-production checkpoint through row 226
+
+- Applied state remains Batch 129: **157 applied + 69 individually owner-reviewed/Root-reconciled staged + 134 pending = 360**.
+- The only attached source received exact browser, archive and search reconciliation. Resume with row 227 using existing owner `cli-227-r2` (`01a055db-205a-7520-a0da-5f2a71a648d4`); do not duplicate it.

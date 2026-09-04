@@ -2162,6 +2162,18 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 - Victim, domain and URLs are unique; no deletion candidate. Database counts and dump hashes remain unchanged; all seven integrity checks are zero and the credential scan is clean.
 - Resume with row 226 using existing owner `cli-226-r2` (`01a055db-21a5-7491-95d7-6c0c263bde02`) and its proposal; do not duplicate it.
 
+Continue the economical one-owner/one-source-result workflow. Exact X still requires rendered browser inspection; use narrow Firecrawl/You.com calls and shared-source reuse.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 226
+
+- Accounting is **157 applied + 69 individually owner-reviewed/Root-reconciled staged + 134 pending = 360**. Accepted owner `cli-226-r2`, session `01a055db-21a5-7491-95d7-6c0c263bde02`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 226 and its sole source.
+- Root's exact X render showed only an error with no post text/account/media. Wayback had no capture; narrow authenticated Firecrawl/You searches found no target-specific corroboration. Broad campaign reports do not name this exact domain.
+- `docs/incident-audit-staging/row-226-l9deo1Sf7m8ljyQ4EThxy.sql` passed complete `ROLLBACK`; it removes DDoS/outage/impact certainty and invalidates 23 translations. No DML or dump export occurred.
+- Victim, domain and URL are unique; generic Presidency rows are distinct. Database counts and dump hashes remain unchanged; all seven integrity checks are zero and the credential scan is clean.
+- Resume with row 227 using existing owner `cli-227-r2` (`01a055db-205a-7520-a0da-5f2a71a648d4`) and its proposal; do not duplicate it.
+
 Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
