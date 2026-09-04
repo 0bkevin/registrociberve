@@ -7234,3 +7234,20 @@ The guarded [row-330 transaction](incident-audit-staging/row-330-fHn-CfDb6wWFj3f
 - Accounting: **157 applied + 173 staged + 30 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references. The staged validation transiently adds one chronology event and rolls it back.
 - Resume with row 331 using its recovered exact owner/source proposals; do not duplicate its owner.
+
+## Incident 331 — `5A9TrA9Q92xro0IHpIgrH` — media-preserved GordonFreeman/PDVSA claim
+
+Verdict: retain a visible media report and its forum screenshots as provenance for a claim attributed to GordonFreeman, not as confirmation of a PDVSA breach. Owner `cli-331-r3`, session `01a0562d-c24d-7010-8f86-df0aaa4d028a`, and helper `cli-331-source-r8`, session `01a05a26-5ac1-7470-9680-8b5cc3abf1fa`, were exact Luna/xhigh/Fast and each reviewed only this incident/two sources. Root recovered both complete pages and inspected every substantive image.
+
+1. `CW24xoUHtuSyifrdevi79`, [La Patilla](https://lapatilla.com/2026/04/22/hackers-filtran-datos-de-empleados-de-pdvsa-y-exponen-posible-falla-critica-en-su-sistema/): authenticated Firecrawl (`01a06dbd-95c7-75b7-9b3b-2dd999f13f01`) shows La Patilla/22 April at 1:07 p.m. It reports approximately 10,000 alleged employee records and identity/contact/account-reset fields, and says the actor alleged an unspecified critical vulnerability in a Venezuelan state entity. Root opened all three substantive images: a PDVSA headquarters photo whose caption concerns a different cyberattack statement (`c86563a5…`), a GordonFreeman/forum/title composite (`4401fd78…`) and a claim-text/fully blurred PoC composite (`831f1f07…`). Verdict: strongest claim provenance/medium, not validation of one record, system, vulnerability or count.
+2. `kVRCR48Fcm6_wBY6bFQ25`, [Contrapunto](https://contrapunto.com/nacional/hacker-habria-filtrado-datos-de-empleados-de-pdvsa/): complete authenticated Firecrawl (`01a06dbd-9813-762b-ac7f-1c722177baf7`) gives 22 April—not the stored 19 May—and explicitly says `Tomado de La Patilla`. Its only incident image (`e17b8b92…`) is a generic hacker/PDVSA illustration. Verdict: dependent republication/low; approval-only retirement candidate.
+
+No exact X permalink is attached, and Root did not infer one from the `X2Twitter` image filenames. The forum image says only “13 minutes ago,” so `attacker_claimed_at` remains unknown while 22 April is retained as the visible article date. Classification becomes an unconfirmed actor claim; every actual-impact and severity dimension is unknown. The claimed critical vulnerability, state source system, fields and approximately 10,000 records remain qualified narrative only.
+
+The guarded [row-331 transaction](incident-audit-staging/row-331-5A9TrA9Q92xro0IHpIgrH.sql) passed all updates and postconditions with final `ROLLBACK`; it corrects both sources, Contrapunto's date, classification, impact and 24 incident-local translations. No reviewed/production DML occurred. No same-event duplicate exists.
+
+### Deferred-production checkpoint through row 331
+
+- Accounting: **157 applied + 174 staged + 29 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 332 using its recovered exact owner/source proposals; do not duplicate its owner.

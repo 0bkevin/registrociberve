@@ -3205,3 +3205,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate. Cyberfeed is an approval-only source-retirement candidate. Resume row 331 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 331
+
+- Accounting: **157 applied + 174 staged + 29 pending = 360**. Accepted one-incident owner `cli-331-r3`, session `01a0562d-c24d-7010-8f86-df0aaa4d028a`, and helper `cli-331-source-r8`, session `01a05a26-5ac1-7470-9680-8b5cc3abf1fa`, exact Luna/xhigh/Fast.
+- Root recovered both articles through authenticated Firecrawl and inspected all four substantive images separately. La Patilla's forum/claim screenshots establish what was reported but the PoC is fully blurred; Contrapunto is explicitly copied from La Patilla.
+- `docs/incident-audit-staging/row-331-5A9TrA9Q92xro0IHpIgrH.sql` passed final `ROLLBACK`; corrects the derivative source's date, bounds every claim/impact and invalidates 24 translations. No reviewed/production DML.
+- No duplicate. Contrapunto is an approval-only derivative-source retirement candidate. Resume row 332 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
