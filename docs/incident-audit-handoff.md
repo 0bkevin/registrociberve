@@ -2487,3 +2487,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Resume row 258 with existing owner `inc_258_row_2025`; do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 258
+
+- Accounting: **157 applied + 101 staged + 102 pending = 360**. Accepted owner `inc_258_row_2025`, session `01a055f2-03ed-7451-8692-a9e5b26e8f3e`, exact Luna/xhigh/Fast, reviewed only row 258 and all three sources; Root reconciled the source-helper proposal.
+- Root rendered the full official Instagram communiqué, the complete Notitarde article and the exact Facebook syndication. The first-party statement supports a reported cyberattack and stolen municipal funds, but supplies no exact incident date, bank, amount, transaction, vector, actor, recovery or outcome. Facebook adds no independent evidence.
+- Root inspected the complete 1280×1600 communiqué and the sole 2560×1920 Notitarde photograph. Authenticated You search added no bank/Fiscalía confirmation. No X source exists; Firecrawl was unnecessary.
+- `docs/incident-audit-staging/row-258-KddkP6mISkqkJQgIZhvs3.sql` passed complete execution with final `ROLLBACK`; it bounds dates/claims, clears unsupported technical and service-impact certainty and invalidates Root's explicit 18 translations. No reviewed/production DML or deletion occurred.
+- Montalbán and all three URLs are unique. Resume row 259 with existing owner `cli-259-r2` (`01a055f3-bd9b-7cf2-9874-8d7131980a40`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

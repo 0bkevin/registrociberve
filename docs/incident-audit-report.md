@@ -5933,3 +5933,20 @@ The guarded [row-257 transaction](incident-audit-staging/row-257-wcAQHylD5wbWVfm
 
 - Accounting: **157 applied + 100 staged + 103 pending = 360**.
 - Resume with row 258 using existing owner `inc_258_row_2025`; do not duplicate it.
+
+## Incident 258 — `KddkP6mISkqkJQgIZhvs3` — Alcaldía de Montalbán bank-account report
+
+Verdict: retain the municipality's first-party report of a cyberattack and stolen funds, while leaving the exact incident date, bank, amount, transactions, mechanism, actor, recovery and prosecutor outcome unknown. Owner `inc_258_row_2025`, session `01a055f2-03ed-7451-8692-a9e5b26e8f3e`, exact Luna/xhigh/Fast, reviewed only this incident and its three sources. Root independently reconciled the graph, every exact page and relevant image, authenticated search and duplicates.
+
+1. `6u7X3W6LnUj9qh62VZuIw`, Notitarde: the complete 19 August 2025 article attributes the account and fund-loss statements to mayor José Alí Soto, and reports security measures, authority notification, a state-prosecutor investigation and recovery efforts. It names no bank, amount, transaction, vector, actor, evidence or outcome and substantively reproduces the municipal statement. Its sole relevant 2560×1920 mayor photograph has no technical value; SHA-256 `d5649f1651f9866974f170cf9a62bbb2bb9d7c0f42f230fb34216a9ce1f7a6f6`.
+2. `fCWFBrhph2hocKhVcuTT1`, exact official Instagram: the municipal account, caption and 19 August date rendered fully. Root recovered and read the complete 1280×1600 communiqué, which says the official bank account was victim of a cyberattack “en días recientes,” municipal resources were stolen, controls and notifications were activated, and the Fiscalía del Estado was investigating while the municipality cooperated to recover funds. It supplies none of the missing transaction or technical details. SHA-256 `ecd74c2ece92805a302e265b463c1b712452309e65f414d863dd691b2e4459ff`.
+3. `Y2HrlvLClnN7hjxu8FqhI`, exact Web.Notitarde Facebook: the page identity, 20 August date and link/title rendered fully, with no attached media or incremental evidence. It is same-publisher syndication rather than independent corroboration.
+
+Authenticated You.com search found no bank, Fiscalía or technical confirmation. Firecrawl was unnecessary because all three exact sources rendered. There is no X/Twitter source. Montalbán, the victim and all three URLs are unique in the 360-row graph. Root's explicit scope found 18 changed incident-local translations.
+
+The guarded [row-258 transaction](incident-audit-staging/row-258-KddkP6mISkqkJQgIZhvs3.sql) passed complete execution with final `ROLLBACK`; it makes 19 August the disclosure/official-statement date rather than an exact attack date, preserves the financial loss as a victim report, clears unsupported technical and service-impact certainty, and invalidates 18 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 258
+
+- Accounting: **157 applied + 101 staged + 102 pending = 360**.
+- Resume with row 259 using existing owner `cli-259-r2` (`01a055f3-bd9b-7cf2-9874-8d7131980a40`); do not duplicate it.
