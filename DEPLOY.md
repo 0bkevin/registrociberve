@@ -100,18 +100,35 @@ The app checks database connectivity in this order:
 2. `platform.env.DATABASE_URL`
 3. process/runtime `DATABASE_URL`
 
-Optional translation variables:
+Translation is database-backed at runtime. The app reads stored rows from
+`record_translations`; external translation providers are used only by admin
+scripts.
+
+Optional admin script variables:
 
 ```txt
-GT_API_KEY=
-GT_DEV_API_KEY=
-GT_PROJECT_ID=
-GT_SOURCE_LOCALE=es
-GT_TARGET_LOCALES=en
-GT_RUNTIME_FALLBACK=off
+TRANSLATION_PROVIDER=openai
+TRANSLATION_SOURCE_LOCALE=es
+TRANSLATION_TARGET_LOCALES=en
+OPENAI_API_KEY=
+OPENAI_TRANSLATION_MODEL=gpt-5.4-mini
+
+# Optional Google provider:
+GOOGLE_TRANSLATE_API_KEY=
+
+# Optional DeepL provider:
+DEEPL_API_KEY=
+DEEPL_API_URL=https://api-free.deepl.com
+DEEPL_DEFAULT_EN_TARGET=EN-US
+
+# Optional self-hosted provider:
+LIBRETRANSLATE_URL=
+LIBRETRANSLATE_API_KEY=
 ```
 
-Leave `GT_RUNTIME_FALLBACK=off` unless runtime translation calls are intentionally enabled.
+Run `bun run translate:db:to-es` and `bun run translate:db:en` with an admin or
+migration `DATABASE_URL`, because those scripts update registry records and
+upsert rows into `record_translations`.
 
 ### Database requirements
 
@@ -286,7 +303,6 @@ GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO registrociberve_app;
 
 GRANT INSERT ON incident_submissions TO registrociberve_app;
 GRANT INSERT ON record_correction_reports TO registrociberve_app;
-GRANT INSERT, UPDATE ON record_translations TO registrociberve_app;
 
 ALTER DEFAULT PRIVILEGES IN SCHEMA public
 GRANT SELECT ON TABLES TO registrociberve_app;

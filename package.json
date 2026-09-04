@@ -24,6 +24,8 @@
 		"db:studio": "drizzle-kit studio",
 		"db:push": "drizzle-kit push",
 		"translate:db": "bun run scripts/translate-db.ts",
+		"translate:db:en": "bun run scripts/translate-db.ts --mode store --source es --targets en",
+		"translate:db:to-es": "bun run scripts/translate-db.ts --mode update-source --target es",
 		"cf:dev": "sh scripts/with-cloudflare-local-env.sh wrangler dev .svelte-kit/cloudflare/_worker.js",
 		"deploy": "bun run build && wrangler deploy --keep-vars"
 	},
@@ -57,7 +59,6 @@
 	"dependencies": {
 		"drizzle-orm": "^0.45.2",
 		"echarts": "6.1.0",
-		"generaltranslation": "^9.0.0",
 		"nanoid": "5.1.16",
 		"postgres": "^3.4.9",
 		"qrcode": "^1.5.4",

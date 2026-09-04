@@ -67,7 +67,13 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO registrociberve_app;
 
 GRANT INSERT ON incident_submissions TO registrociberve_app;
 GRANT INSERT ON record_correction_reports TO registrociberve_app;
-GRANT INSERT, UPDATE ON record_translations TO registrociberve_app;
+```
+
+Run translation maintenance scripts with the admin URL, not the app role:
+
+```sh
+DATABASE_URL='postgres://<admin_user>:<strong_admin_password>@pg-registrociberve-prod.postgres.database.azure.com:5432/registrociberve?sslmode=require' \
+	bun run translate:db:en
 ```
 
 Run migrations with the admin URL:
