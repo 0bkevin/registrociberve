@@ -6479,3 +6479,18 @@ No X/Twitter source exists. Authenticated You.com returned actor-profile context
 
 - Accounting: **157 applied + 131 staged + 72 pending = 360**.
 - Resume with row 289 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 289 — `5mbobIucocoJPCmJpQyus` — LockBit 5.0 / Construtodo target card
+
+Verdict: retain the visible actor-branded target card at low incident confidence; intrusion, ransomware execution, encryption, files, exfiltration and impact remain unverified. Owner `cli-289-r2`, session `01a05608-6f6f-70d3-a9ac-76d1e671110f`, exact Luna/xhigh/Fast, reviewed only this incident/three sources; helper `cli-289-source-r8`, session `01a059fc-63b0-7240-a5fc-15550f22f93e`, reviewed only those sources. Root independently reconciled all pages, media, dates, identity, graph, translations and duplicates.
+
+1. `EuDuVvJrsSKE1_THDtqgp`, Ransomware.live: the complete live tracker and authenticated Firecrawl copy list `grupoconstrutodo.com` under Lockbit5, discovered 26 December at 15:20 UTC. Root separately inspected its sole 2611×1000 preserved leak-site screenshot (`SHA-256 a89c5425f15f38b274089b02105eef882890c73221723321b9f0297ebdb9208e`): it visibly shows the LockBit 5.0 branding, domain, public company text, upload/update time 25 December at 16:55:31 UTC and deadline 15 January 2026. It shows no files, sample, volume, demand or technical detail. The tracker disclaims acquiring or validating stolen content and labels Mexico, conflicting with the official Venezuelan company site and other sources.
+2. `k8KynL3k8g0SxR0fey8dS`, BreachSense: the complete page calls the domain a LockBit breach, labels Venezuela and 29 December, but explicitly says leak size unknown. Its credential-exposure section says the unrelated historic accounts are not necessarily connected. Its only image is a generic LockBit 3.0 logo, not incident evidence (`SHA-256 5290ab89131c5c8f18cb7dd190e7b41d19ff2cb52e72b3575daf9c76e34ecda3`).
+3. `2b2klijj3S5U_lief1z9p`, DeXpose: the full 27 December article repeats the actor, target and Venezuela claim. It calls the attack successful and asserts a threat to release sensitive information without a primary URL, files or technical support. Its sole 800×600 media item is a DeXpose-branded alert card rather than actor evidence (`SHA-256 8058838085ff8cdb73cf2b4285df3c019564db6895930287d67ed85ee51fcbbd`).
+
+Authenticated You.com and open search found Ransomfeed, RansomLook, SOCRadar and other derivative listings; these corroborate circulation of the same list entry, not the underlying event. The official victim site establishes its Venezuela identity, not an incident. No X/Twitter source exists. The guarded [row-289 transaction](incident-audit-staging/row-289-5mbobIucocoJPCmJpQyus.sql) passed full execution with final `ROLLBACK`; it uses the visible 25 December actor-card date and 15 January deadline, changes classification to `undetermined/unconfirmed_target_list_claim`, clears unsupported impact certainty and invalidates 25 graph-confirmed changed translations while preserving canonical profiles/industry. Row 290 TEALCA belongs to the same posting batch but is a distinct victim; exact title, victim and URLs are unique. No deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 289
+
+- Accounting: **157 applied + 132 staged + 71 pending = 360**.
+- Resume with row 290 using its existing exact owner/source proposals; do not duplicate its owner.
