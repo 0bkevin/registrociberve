@@ -2447,3 +2447,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Venezolana de Pinturas is unique; J/Daycohost is distinct. Resume row 254 with existing owner `inc_254_row_2025`; do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 254
+
+- Accounting: **157 applied + 97 staged + 106 pending = 360**. Accepted owner `inc_254_row_2025`, session `01a055e9-85a0-7431-9ad2-b5986fa0a1b2`, exact Luna/xhigh/Fast, reviewed only row 254 and all six attached sources. Existing source-helper findings and one additional exact Luna/xhigh PDF-only source review were reconciled by Root.
+- Root rendered the exact x01x00 and VenariX 2025 X posts, both complete contemporaneous Instagram records and every original image. The two cited exact BNC X posts currently return `Not found` in the official embed; their content is preserved by the article, one-page BNC communiqué copy and Instagram carousel. HTTP was not treated as X proof.
+- The BNC outage is confirmed; Qilin and US$8 million remain anonymous-source allegations. Three attached April 2026 social links belong to the separate second BNC episode and are removed only from this 2025 row. The April 2026 incident itself remains intact and distinct.
+- Authenticated You search added no independent attribution evidence. No extra Firecrawl credit was spent because the relevant pages rendered. `docs/incident-audit-staging/row-254-AdGPxFaW1lzp3ODk2XZFQ.sql` passed complete execution with final `ROLLBACK`; it replaces three sources with three stronger provenance records, adds three chronology events and invalidates 30 translations. No reviewed/production DML or incident deletion occurred.
+- Resume row 255 with existing owner `inc_255_row_2025`; do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
