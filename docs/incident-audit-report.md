@@ -7009,3 +7009,21 @@ The guarded [row-318 transaction](incident-audit-staging/row-318-iG5c-PpJ63AE7o-
 - Accounting: **157 applied + 161 staged + 42 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 319 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 319 — `c-pMalXMyanDpySaZtJXj` — malconguerra2/Venezuelan raffle-platform publication
+
+Verdict: retain the visible actor publication and apparent samples, but do not confirm their provenance, the alleged 15 GB/26,588,178-record scale, access, exfiltration, affected people, CONALOT involvement or impact. Owner `inc_319_row_2026`, session `01a0561b-cae9-7102-94e1-3f758da31685`, exact Luna/xhigh/Fast, reviewed only this incident/one source. Helper `cli-319-source-r8`, session `01a05a18-586b-7002-be0f-188ea0f47075`, exact Luna/xhigh/Fast, independently reviewed the source. Root superseded their prior access limitation and reconciled the complete graph.
+
+1. `KbjukYY2l3QMYakI-4mcl`, [canonical DarkForums thread](https://darkforums.as/Thread-Document-RAFFLES-VENEZUELA-26-MILLIONS-CONFIDENTIAL-DATA-03-04-2026): the stored `.ru` URL now redirects to a fully visible `.as` thread by `malconguerra2`, posted 4 April at 03:52 and modified at 07:52. Root recovered pages 1–3 with authenticated Firecrawl (`01a06d5d-2ee2-722c-84f2-2bcc7b726f82`, `01a06d5d-abd4-779f-b879-e0f3e42e52c7`, `01a06d5d-b3ed-7678-a634-7d6af412ac69`). The post displays apparent JSON samples for raffle purchases/payments and alleges 15 GB, 25,715,841 raffle records plus 872,337 payment records. Personal values are not reproduced in the audit. Its only substantive 1434×2001 image (`671e47ff…`) is a promotional collage naming six raffle brands/platforms; it contains no dataset or technical artifact. Verdict: primary/medium for the publication and apparent samples as displayed, not for authenticity, provenance, counts or compromise.
+
+The embedded [TransferNow sample](https://www.transfernow.net/dl/20260316ipkvVgf4) was checked separately with authenticated Firecrawl (`01a06d5d-b0da-76e3-b210-55ff7742a2e8`). It says the transfer expired on 23 March at 17:49—before the visible 4 April post—and users replied on 5 and 10 April that the link did not work. No file was available for authentication. This material limitation is preserved in the source result.
+
+The 4 April timestamp is the visible publication/claim date; 3 April appears only inside the thread title/body and is not treated as a compromise date. No victim statement, authenticated sample/custody chain, technical access artifact or independent validation was found. The record remains one grouped claim rather than six incidents because the publication does not establish separate infrastructure, legal ownership or independently affected systems. No duplicate or deletion candidate exists, and there is no exact X/Twitter source.
+
+The guarded [row-319 transaction](incident-audit-staging/row-319-c-pMalXMyanDpySaZtJXj.sql) passed all source/graph updates and postconditions with final `ROLLBACK`; it canonicalizes the forum URL/date, clears unsupported structured counts and impact certainty, and invalidates 25 incident-local translations. No reviewed or production DML occurred.
+
+### Deferred-production checkpoint through row 319
+
+- Accounting: **157 applied + 162 staged + 41 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 320 using its existing exact owner/source proposals; do not duplicate its owner.

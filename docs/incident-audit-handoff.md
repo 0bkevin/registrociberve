@@ -3096,3 +3096,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No X source and no duplicate. Resume row 319 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 319
+
+- Accounting: **157 applied + 162 staged + 41 pending = 360**. Accepted owner `inc_319_row_2026`, session `01a0561b-cae9-7102-94e1-3f758da31685`, exact Luna/xhigh/Fast, reviewed only row 319/one source; Root reconciled exact Luna/xhigh/Fast helper `cli-319-source-r8`, session `01a05a18-586b-7002-be0f-188ea0f47075`.
+- Root recovered all three DarkForums pages and the embedded TransferNow landing page with authenticated Firecrawl and inspected the sole substantive image. The visible forum publication contains apparent samples; its sample link expired before the post and later replies say it was unavailable.
+- `docs/incident-audit-staging/row-319-c-pMalXMyanDpySaZtJXj.sql` passed final `ROLLBACK`; canonicalizes the source/date, bounds the claim/impact and invalidates 25 translations. No DML/deletion.
+- No X source or duplicate. Resume row 320 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
