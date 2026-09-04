@@ -3187,3 +3187,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate. Inaccessible Reddit is an approval-only source-retirement candidate. Resume row 329 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 329
+
+- Accounting: **157 applied + 172 staged + 31 pending = 360**. Accepted one-incident owner `cli-329-r3`, session `01a0562d-c28c-7782-8027-738945d0ebe3`, and source helper `cli-329-source-r8`, session `01a05a26-5b5e-7612-8445-990bdfd68a72`, exact Luna/xhigh/Fast.
+- Root recovered all three exact pages with authenticated Firecrawl; rendered the Dark Web Informer post plus both thread statuses; inspected all six originals separately; and inspected ASEC/HackNotice page media. The only recoverable detailed material is blurred claim imagery, not a raw or technical artifact.
+- `docs/incident-audit-staging/row-329-U6WPMk6VEh1tRm8iDLgiE.sql` passed final `ROLLBACK`; fixes the public date to 18 April, bounds the claim/impact, separates Shukaku_Daemon from GordonFreeman's aliases and invalidates 26 translations. No reviewed/production DML.
+- No duplicate/deletion. Resume row 330 from its recovered owner/source packet; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
