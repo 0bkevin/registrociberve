@@ -6130,3 +6130,22 @@ The guarded [row-268 transaction](incident-audit-staging/row-268-Y30st5avYxNuYez
 
 - Accounting: **157 applied + 111 staged + 92 pending = 360**.
 - Resume with row 269 using existing owner `cli-269-r2` (`01a055f3-bdb4-7e43-9229-df92064bbb37`); do not duplicate it.
+
+## Incident 269 — `aNllpBe1_T6ztaV7wCyzg` — iDaddy / KFC Venezuela secondary listing records
+
+Verdict: retain three secondary records of the sale claim and apparent samples; the original listing, authenticity, KFC provenance, 1,067,291-row/405 MB scale, access, exfiltration and impact remain unverified. Owner `cli-269-r2`, session `01a055f3-bdb4-7e43-9229-df92064bbb37`, exact Luna/xhigh/Fast, reviewed only this incident and its two sources; helper `cli-269-source-r8` reviewed only those sources and proposed Cyber Security News. Root independently reconciled all three pages, relevant media, official-site/search context and duplicates.
+
+1. Added `audit-row269-csn`, Cyber Security News / Guru Baran, 9 October 2025 14:00:30 UTC: the article reports an iDaddy sale dated 8 October, 405 MB CSV, exactly 1,067,291 rows and enumerated customer/order/store fields. Direct HTTP met a SiteGround challenge; authenticated Firecrawl recovered the complete page and metadata for one credit. Root inspected both target images: a darkened 1600×900 listing/sample composite (SHA-256 `7cbcb619e0c5a529314d0b94df95babe22b8615186159cc889c0c31186d9e359`) and a 1398×936 redacted composite that visibly preserves the iDaddy listing, volume/count, field list and apparent sample (SHA-256 `3898c937ee3494c8218c0494922f6c565e2f3a355c705e0983f31d310d12f81a`). The article says the sample proves authenticity but supplies no reproducible method, original URL, file or hash.
+2. `yeeKSlr3Ac_09EiC_g9pd`, DarknetSearch / Cyber Analyst, 10 October: the canonical trailing-slash page now loads directly and in T3 Chromium. It attributes the same listing to iDaddy/Darkforums.st and says Kaduu found it on 8 October. Root inspected its generic 1024×1024 feature image (SHA-256 `e82a5ab29f3af9e0730ecad14d8b23138bfd8687a5c53fc1c7cdcf2499c09f9b`), a 1726×651 captured listing with the alleged 405 MB/count/fields but only a relative `Yesterday` time and no original URL (SHA-256 `9a3d8256c6b354c1762467cb7463b5991a13cefdda4b1800213d43555d90615f`), and a 1486×244 apparent unredacted sample (SHA-256 `fd2d80e05b8cdfdfbb3df6c62e6df8e7dc6cbe1637fd002fd739c0c4c5f4a71b`). No personal values are reproduced. DarknetSearch markets its own monitoring service and asserts authenticity without publishing a chain of custody or method.
+3. `amJugYO_ndW6edZmZk7IJ`, HackerAlert / Spcnet Labs: contrary to the proposals' earlier 403 observation, exact entry 152294 now returns HTTP 200 and renders in T3. It preserves only title `KFC Venezuela Customer & Order Database Leak`, source `Darkforums.st`, author `iDaddy`, publication 9 October, update `2025-10-09 04:53:28`, and generic `CRITICAL: Dataleak`/`Deep web` labels. It has no count, volume, fields, sample, original URL or methodology and no target-specific media.
+
+All three derive from the same alleged listing and are not three independent breach confirmations. The listing itself was not recovered. The preserved screenshots support 8 October only as the actor's claimed leak/listing date; 9 October remains the earliest recovered public report. The live official KFC Venezuela site confirms target identity only. Authenticated You surfaced DarknetSearch, GBHackers, CSN and a verbatim syndication, not victim/forensic confirmation. No exact X/Twitter evidence URL exists.
+
+KFC, iDaddy, both stored URLs and actor/date combination are unique. Root's explicit changed-record scope contains 27 translations; shared victim and canonical-attacker translations remain intact.
+
+The guarded [row-269 transaction](incident-audit-staging/row-269-aNllpBe1_T6ztaV7wCyzg.sql) passed complete execution with final `ROLLBACK`; it adds the early CSN provenance, records each source/media limitation, clears confirmed count/impact and invalidates 27 translations. No reviewed/production DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 269
+
+- Accounting: **157 applied + 112 staged + 91 pending = 360**.
+- Resume with row 270 using existing owner `cli-270-r2` (`01a055f3-bdae-7c41-a52e-26d865d36e05`); do not duplicate it.

@@ -2598,3 +2598,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Cordialito/domain/URL/title/actor-date are unique. Resume row 269 with `cli-269-r2` (`01a055f3-bdb4-7e43-9229-df92064bbb37`); do not duplicate it.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 269
+
+- Accounting: **157 applied + 112 staged + 91 pending = 360**. Accepted owner `cli-269-r2`, session `01a055f3-bdb4-7e43-9229-df92064bbb37`, exact Luna/xhigh/Fast, reviewed only row 269 and both stored sources; Root reconciled the source-helper proposal and accepted its CSN addition only as secondary provenance.
+- DarknetSearch and HackerAlert now both load, superseding earlier accessibility findings. Root inspected all three relevant DarknetSearch images; the listing/sample captures are apparent evidence but lack the original URL, file, hashes or chain of custody. HackerAlert is a sparse index.
+- Authenticated Firecrawl used one credit to recover the early CSN article through its captcha; Root inspected both images. Authenticated You found dependent repetitions only. No personal values are reproduced and no exact X source exists.
+- `docs/incident-audit-staging/row-269-aNllpBe1_T6ztaV7wCyzg.sql` passed complete execution with final `ROLLBACK`; it adds CSN, distinguishes claimed 8 October from public 9 October, clears count/impact certainty and invalidates 27 translations. No reviewed/production DML or deletion occurred.
+- KFC/iDaddy/URLs/actor-date are unique. Resume row 270 with `cli-270-r2` (`01a055f3-bdae-7c41-a52e-26d865d36e05`); do not duplicate it.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
