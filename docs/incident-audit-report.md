@@ -7108,3 +7108,20 @@ The guarded [row-323 transaction](incident-audit-staging/row-323-navzYsYJHxV_TTY
 - Accounting: **157 applied + 166 staged + 37 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 324 using its recovered exact owner/source proposals; do not duplicate its owner.
+
+## Incident 324 — `4nlch1dTjv2LHI_Pb_srO` — unverified SEN/CORPOELEC SCADA claim
+
+Verdict: retain the recoverable public claim while rejecting every asserted technical outcome as unverified. Owner session `01a0562e-6e52-7a12-a96c-15ad4759dc42`, gpt-5.6-luna/xhigh/Fast requested, reviewed only this incident/two sources. Helper `inc_324_sources_r8`, session `01a05a22-d2d4-7913-ae92-d630b85185a6`, Luna/xhigh/Fast requested though inherited metadata does not prove its model/tier, independently reviewed both. Root recovered the sources and media directly.
+
+1. `MmQWjPVmcHMQNFEuTbXMe`, [canonical DarkForums thread](https://darkforums.as/Thread-Document-National-Electric-System-SEN-CORPOELEC-Venezuela-2026): contrary to the proposal's access failure, authenticated Firecrawl now resolves `.ru` to the complete two-page `.as` thread (`01a06d86-3252-73c5-ab15-0ca7afedcf2d`). GordonFreeman posted at 09:50 on 14 April and names Shukaku_Daemon. The text alleges persistence, SCADA control, IEC 104/DNP3/PLC manipulation, destructive payload capability, lateral movement and exfiltration. Its two originals are only a Gemini-generated CORPOELEC logo (`6b129c19…`) and an electrical-grid schematic (`3aa9003b…`); neither shows system access. Replies supply reactions/skepticism, not validation. Verdict: primary actor-claim provenance/medium, technical truth unverified.
+2. `xvLlFPSZOA6oJBs15EV7F`, [Dark Web Informer exact X](https://x.com/DarkWebInformer/status/2044058810457719091): authenticated Firecrawl (`01a06d86-3f87-734f-ae31-060675f7ba65`) and Twitter official embed render `@DarkWebInformer`, 14:22:51 UTC on 14 April. The post labels the story a “claim” and reproduces its assertions. Its two 1728×666 images are a blurred forum collage (`73e84db8…`) and a claim-text graphic (`aa1de553…`), not technical artifacts. Browser capture `47120d4c…`. Verdict: secondary amplification/medium for public circulation only.
+
+Root added Shukaku_Daemon as a separate `claimed_actor` at low confidence because the primary thread expressly names the username; this does not assert identity, alias equivalence or verified activity. Classification becomes `undetermined / unconfirmed_actor_claim`. The claimed exfiltration remains attributed prose; affected systems/data and every actual-impact field are unknown. No outage, manipulation or critical-service effect is inferred from the hypothetical scenario.
+
+The guarded [row-324 transaction](incident-audit-staging/row-324-4nlch1dTjv2LHI_Pb_srO.sql) passed all updates, inserts and postconditions with final `ROLLBACK`; it canonicalizes both sources, adds the low-confidence co-claimant, bounds impact and invalidates 28 incident-local translations. No reviewed/production DML occurred. The 2019 and January 2026 SEN records and other GordonFreeman targets are distinct, not duplicates.
+
+### Deferred-production checkpoint through row 324
+
+- Accounting: **157 applied + 167 staged + 36 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations, with zero dangling evidence/classification/vector/attacker source references. The staged-only validation transiently adds one attacker and relation and rolls both back.
+- Resume with row 325 using its recovered exact owner proposal; do not duplicate its owner.

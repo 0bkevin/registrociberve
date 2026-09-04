@@ -3142,3 +3142,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Resume row 324 from its recovered owner/source packet; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 324
+
+- Accounting: **157 applied + 167 staged + 36 pending = 360**. Accepted exact one-incident owner session `01a0562e-6e52-7a12-a96c-15ad4759dc42`, gpt-5.6-luna/xhigh/Fast requested; Root reconciled source helper `inc_324_sources_r8`, session `01a05a22-d2d4-7913-ae92-d630b85185a6`.
+- Authenticated Firecrawl now exposes the complete canonical two-page DarkForums thread. Root inspected its two originals, rendered the exact Dark Web Informer X account/text/time and opened both X originals. All four images reproduce a logo/map/post text, not access or telemetry.
+- `docs/incident-audit-staging/row-324-4nlch1dTjv2LHI_Pb_srO.sql` passed final `ROLLBACK`; preserves the claim, adds Shukaku_Daemon only as a separate low-confidence co-claimant, rejects SCADA/OT/exfiltration/outage outcomes and invalidates 28 translations. Database remains unchanged with zero dangling references. No duplicate/deletion.
+- Resume row 325 from its recovered owner proposal; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
