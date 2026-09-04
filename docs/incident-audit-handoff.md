@@ -2153,3 +2153,15 @@ Do not apply staged SQL directly to production. Consolidate later against a clea
 Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
 
 Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.
+
+### Latest deferred-production checkpoint: row 225
+
+- Accounting is **157 applied + 68 individually owner-reviewed/Root-reconciled staged + 135 pending = 360**. Accepted owner `cli-225-r2`, session `01a055db-2133-7e32-90c6-9f06b7c19057`, exact `gpt-5.6-luna`/xhigh/Fast; it reviewed only row 225 and all three sources.
+- Root saw no content at the exact @Wond3rGhost status and visibly rendered the exact VenariX post naming GhostSec and SEDATEZ without DDoS or impact details. The complete Hackmanac table instead lists SEDATEZ under Velvet team in January 2025, a distinct possible claim.
+- `docs/incident-audit-staging/row-225-h5WDJHHBBnm67pkYOUoEW.sql` passed complete `ROLLBACK`; it removes DDoS/outage certainty and invalidates 27 incident-local translations. No DML or dump export occurred.
+- Victim, domain and URLs are unique; no deletion candidate. Database counts and dump hashes remain unchanged; all seven integrity checks are zero and the credential scan is clean.
+- Resume with row 226 using existing owner `cli-226-r2` (`01a055db-21a5-7491-95d7-6c0c263bde02`) and its proposal; do not duplicate it.
+
+Continue the economical one-owner/one-source-result workflow and manage the actual four-slot runtime without duplicating completed owners. Use narrow Firecrawl/You.com discovery; exact X requires rendered browser inspection.
+
+Do not apply staged SQL directly to production. Consolidate later against a clean clone of the then-current authoritative dump and obtain separate authorization for production deployment.

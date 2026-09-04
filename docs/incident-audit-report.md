@@ -5335,3 +5335,25 @@ The guarded [row-224 transaction](incident-audit-staging/row-224-eDQ0jmgiW87yQIR
 - Both evidence records and the sole X original were individually reconciled. Exact X browser inspection was completed; HTTP or scraper reachability was not substituted.
 - Row 224's guarded SQL passed under `ROLLBACK`. Database counts and dump hashes remain unchanged; the full integrity and credential checks are recorded in the matching handoff checkpoint.
 - Resume with row 225 using existing owner `cli-225-r2` (`01a055db-2133-7e32-90c6-9f06b7c19057`) and its source proposal; do not create a duplicate owner.
+
+## Incident 225 — `h5WDJHHBBnm67pkYOUoEW` — SEDATEZ
+
+Verdict: retain only as a low-confidence public claim associated with GhostSec. The exact @Wond3rGhost post is unavailable; the recoverable VenariX post names GhostSec and SEDATEZ but says only that the entity was “hackeada”. No source establishes DDoS, outage, duration, technique, access, data exposure or material impact.
+
+The accepted owner was `cli-225-r2`, session `01a055db-2133-7e32-90c6-9f06b7c19057`, exact `gpt-5.6-luna`/xhigh/Fast. It reviewed only row 225, the full graph, translations and all three evidence records. Root independently rendered both exact X statuses, recovered the complete Hackmanac body with one authenticated Firecrawl request, checked exact archives, ran one narrow authenticated You.com query and checked duplicates.
+
+Source-level results:
+
+1. `uOlgfCTb9RK2PkYsq4Qlr` — `https://x.com/Wond3rGhost/status/1825230746753061159`. Owner and Root opened the exact status; Root saw only an X error with no text, account or media. The Snowflake dates the object to `2024-08-18T17:58:15.830Z` / 13:58:15 VET, but does not recover its content. Wayback has no exact capture, and the account was independently observed suspended in adjacent reviews. Retain only as an unavailable primary-claim pointer; it does not support DDoS or impact.
+2. `rfe08gmzrJhywF1yAqpaq` — `https://x.com/_venarixES_/status/1825866333575151696`. The exact post visibly rendered for owner and Root with author VenariX en Español / `@_venarixES_`, full text and visible time 8:03 AM on 20 August; Snowflake `2024-08-20T12:03:51.537Z`. It names GhostSec, SEDATEZ and `@sedatez_GBZ`, but supplies no DDoS, availability, duration, method, access or data claim. No attachment or exact Wayback capture exists. Retain as low-confidence target-specific corroboration that a claim circulated, not corroboration of occurrence.
+3. `Vz-iIDvzEY4iplIYEhkgD` — `https://hackmanac.com/news/hack-tuesday-week-15-21-january-2025`. Root's authenticated Firecrawl extraction returned the complete 22,635-character page and a table row listing “Velvet team” and SEDATEZ in Venezuela. Metadata dates the page to 21 January 2025 and its scope to 15–21 January. This is another actor and period, not corroboration of the August 2024 GhostSec claim. Retain only as conflicting/distinguishing context.
+
+Authenticated You.com searching found GhostSec identity material but no independent SEDATEZ incident report. SEDATEZ, its domain and all three URLs occur only in this row. The January 2025 listing may represent a distinct later claim and should not be merged into the August record. No duplicate or deletion is proposed.
+
+The guarded [row-225 transaction](incident-audit-staging/row-225-h5WDJHHBBnm67pkYOUoEW.sql) passed complete execution with final `ROLLBACK`. It removes DDoS/outage certainty, makes classification and vector claim-safe, changes the strongest recoverable source to VenariX, distinguishes the January listing and invalidates 27 changed incident-local translations. The owner estimated 25; Root's explicit graph scope found 27. No reviewed/production DML or dump export occurred.
+
+### Deferred-production checkpoint through row 225
+
+- Applied state remains Batch 129: **157 applied + 68 individually owner-reviewed/Root-reconciled staged + 135 pending = 360**.
+- All three sources were individually reconciled and both exact X statuses received real-browser inspection.
+- Resume with row 226 using existing owner `cli-226-r2` (`01a055db-21a5-7491-95d7-6c0c263bde02`); do not duplicate the owner.
