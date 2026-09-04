@@ -2332,3 +2332,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No X source. Tiendas Macuto is a distinct Brain Cipher row; victim/URLs unique. Resume row 242 with `cli-242-r2` (`01a055e8-4e8a-7760-9899-cf5f8cf769c3`).
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 242
+
+- Accounting: **157 applied + 85 staged + 118 pending = 360**. Accepted owner `cli-242-r2`, session `01a055e8-4e8a-7760-9899-cf5f8cf769c3`, exact Luna/xhigh/Fast, reviewed only row 242 and all three sources.
+- Root recovered all three complete pages separately. RedPacket's target details are an automated AI summary with no visible files or primary Onion link; BreachSense says size Unknown; Hackmanac supplies only a claims table.
+- `docs/incident-audit-staging/row-242-sgf5Vxt1KYeSkhSxSgcue.sql` passed `ROLLBACK`; it removes ransomware/data/impact certainty and invalidates 34 translations. No DML occurred.
+- No X source; victim/actor/URLs unique; no deletion candidate. Resume row 243 with `cli-243-r2` (`01a055e8-4efd-7e80-ad90-f4988db6a1bf`).
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

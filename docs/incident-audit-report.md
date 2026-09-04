@@ -5627,3 +5627,20 @@ The guarded [row-241 transaction](incident-audit-staging/row-241-yDe8rVkO47Pc8XP
 
 - Accounting: **157 applied + 84 staged + 119 pending = 360**.
 - Resume with row 242 using existing owner `cli-242-r2` (`01a055e8-4e8a-7760-9899-cf5f8cf769c3`); do not duplicate it.
+
+## Incident 242 — `sgf5Vxt1KYeSkhSxSgcue` — FunkSec / La Mundial de Seguros
+
+Verdict: retain a repeated FunkSec target listing, but preserve specific data-field assertions only as an automated AI-summary allegation. Owner `cli-242-r2`, session `01a055e8-4e8a-7760-9899-cf5f8cf769c3`, exact Luna/xhigh/Fast, reviewed only this incident and all three sources. Root independently reconciled every complete page, metadata, referenced images, searches and duplicates.
+
+1. `audit-src-lamundial-redpacket-20260705`, RedPacket: authenticated Firecrawl recovered the complete page that had shown the owner a human check. Metadata identifies `admin` and `2024-12-13T16:02:11Z`. The page names FunkSec and `lamundialdeseguros.com`, says it is fully automated/redacted while scraped from the FunkSec Onion blog, and disclaims obtaining or hosting files. Claims about a database, names, emails, phones, password hashes and download links appear only in an explicitly AI-generated summary; none of those artifacts is visible. Its generic image URL also returned human-check HTML. Retain as the closest claim provenance, low confidence.
+2. `audit-src-lamundial-breachsense-20260705`, BreachSense: complete page lists the domain, Funksec, discovery 14 December and leak size Unknown. It explicitly says later external-breach/infostealer credential counts are not necessarily connected to this event. Low-quality derivative corroboration.
+3. `0Gye6F6wvR1bg74GnAWfY`, Hackmanac: complete article by Stefano Favarato, published `2024-12-17T23:55:53+04:00`, has an exact claims-or-disclosure table row for FunkSec, La Mundial de Seguros, Venezuela and ESIX 4.25. It provides no domain, actor artifact, victim statement or technical proof. Four report-figure URLs are broad weekly statistics, not target evidence; direct retrieval returned human-check HTML. Medium-quality corroboration of listing circulation.
+
+All three stored pages were scraped separately with one Firecrawl credit each. You.com found Halcyon and Ransomware.live; the Halcyon target path extracted only the current general database and no La Mundial record, so it was rejected. No X/Twitter source exists. Victim, actor and URLs are unique; no duplicate or deletion candidate exists.
+
+The guarded [row-242 transaction](incident-audit-staging/row-242-sgf5Vxt1KYeSkhSxSgcue.sql) passed full `ROLLBACK`; it makes RedPacket the primary claim provenance, marks the event as an unconfirmed ransomware listing, removes confirmed data/impact assertions and invalidates 34 changed incident-local translations. No DML, deletion or merge occurred.
+
+### Deferred-production checkpoint through row 242
+
+- Accounting: **157 applied + 85 staged + 118 pending = 360**.
+- Resume with row 243 using existing owner `cli-243-r2` (`01a055e8-4efd-7e80-ad90-f4988db6a1bf`); do not duplicate it.
