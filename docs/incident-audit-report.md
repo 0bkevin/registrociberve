@@ -7757,3 +7757,21 @@ The guarded [row-359 transaction](incident-audit-staging/row-359-portuguesa-al-d
 - Accounting: **157 applied + 202 staged + 1 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references; rows 358–359 each add one staged chronology event.
 - Resume with row 360 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 360 — `sandy-aveledo-ddos-2023-ipys` — IPYS-reported 2023 DDoS outage
+
+Verdict: retain IPYS's report that the site of journalist Sandy Aveledo was offline after a DDoS during 2023, while leaving the incident date, duration, traffic telemetry, actor, recovery and any wider impact unknown. Canonical owner `cli-360-r4`, session `01a05877-18af-7c62-a85e-49aa5e6c1e32`, was Luna/xhigh/Fast for exactly this incident. Source helper `inc_360_sources_r8` persisted as Sol/xhigh because its Luna/Fast selector was unavailable; that runtime discrepancy is preserved and its work is treated only as a source proposal. Root resolved both evidence records.
+
+1. `audit-src-sandy-aveledo-ddos-2023-ipys-1`, [IPYS PDF](https://ipysvenezuela.org/wp-content/uploads/2024/05/IPYS_ReporteDerechosDigitales-2023.pdf): exact 37-page report downloaded and read (`defec868…`). Printed page 18 (`8c4dfcf1…`) names the site of Sandy Aveledo among five portals offline after DDoS attacks in 2023, but gives no target-specific date, duration, domain, telemetry, actor or recovery. An [Arquivo.pt capture](https://arquivo.pt/wayback/20241023162522/https://ipysvenezuela.org/wp-content/uploads/2024/05/IPYS_ReporteDerechosDigitales-2023.pdf) preserves it. Verdict: primary institutional reporting/medium, not independent telemetry.
+2. `audit-src-sandy-aveledo-ddos-2023-ipys-2`, [Aporrea](https://www.aporrea.org/medios/n393024.html): the historical owner/helper recovered the complete derivative article, titled “IPYS Venezuela: 46 portales web fueron bloqueados por proveedoras de internet en 2023, entre ellos Aporrea,” at 06:45 on 18 May 2024. It cites TalCual/IPYS and adds no Sandy-specific detail; its image is generic. Root's retry reached Cloudflare. Verdict: derivative circulation context/low.
+
+The current [Sandy Aveledo site](https://sandyaveledo.net/) rendered and resolves the entity/domain only; it is not historical incident proof. The reported outage supports availability/service-disruption fields, while all data, confidentiality, duration and attribution fields remain unknown. Root's standard predicate matches and invalidates 22 translations.
+
+The guarded [row-360 transaction](incident-audit-staging/row-360-sandy-aveledo-ddos-2023-ipys.sql) passed every update and postcondition with final `ROLLBACK`; it adds a chronology event explicitly dated to the report rather than the attack. No reviewed/production DML occurred. There is no duplicate, merge, source-retirement or deletion candidate; the other named portals are distinct targets.
+
+### Individual-review completion checkpoint through row 360
+
+- Accounting: **157 applied + 203 staged + 0 pending = 360**.
+- All 360 ledger rows now have one accepted individual owner review and source-level dispositions; historical runtime exceptions are recorded rather than concealed.
+- The live reviewed clone still has 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references; rows 358–360 add three chronology events only when the staged corrections are applied.
+- Next: apply all 203 guarded staged transactions to the reviewed clone only, run global duplicate/integrity checks, export, clean-restore and compare the final reviewed dump. Production remains untouched pending explicit approval.

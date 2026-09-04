@@ -3466,3 +3466,10 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 360 from its durable packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Individual-review completion checkpoint: row 360
+
+- Accounting: **157 applied + 203 staged + 0 pending = 360**. Accepted canonical owner `cli-360-r4`, session `01a05877-18af-7c62-a85e-49aa5e6c1e32`, Luna/xhigh/Fast for exactly one incident. Source helper `inc_360_sources_r8` persisted as Sol/xhigh because Luna/Fast selection was unavailable; its work was reconciled only as a proposal.
+- Root read the exact IPYS PDF and printed page 18, reconciled the historically complete Aporrea derivative against its current Cloudflare gate, and resolved the current Sandy Aveledo site only for entity identity.
+- `docs/incident-audit-staging/row-360-sandy-aveledo-ddos-2023-ipys.sql` passed final `ROLLBACK`; bounds the reported outage, adds one report-date chronology and invalidates 22 translations.
+- All 360 incidents now have an accepted one-incident owner and complete source-level disposition. Apply the 203 guarded SQL files to the reviewed clone only, then perform global checks, final export and clean restore. Do not apply anything to production without explicit approval.
