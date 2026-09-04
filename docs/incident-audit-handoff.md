@@ -3430,3 +3430,12 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - No duplicate/deletion. Resume row 356 from its durable packets; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 356
+
+- Accounting: **157 applied + 199 staged + 4 pending = 360**. Accepted owner `cli-356-r2`, session `01a05648-2ef8-79a1-b3e7-815e1badfef3`, and helper `cli-356-source-r8`, session `01a05a43-549c-7a62-852a-5a66a585ef1d`, Luna/xhigh for exactly one incident; owner recorded Fast and helper reports selector unavailable.
+- Root rendered both exact X posts and all three originals and checked the HackNotice gate. The images preserve an offer and category claims, not a testable sample.
+- `docs/incident-audit-staging/row-356-banavih-dataset-sale-2026-06-23.sql` passed final `ROLLBACK`; corrects actor/source roles, clears unsupported impact and invalidates 52 translations.
+- No duplicate/deletion. Resume row 357 from its durable packets; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.

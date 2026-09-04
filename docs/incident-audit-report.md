@@ -7685,3 +7685,21 @@ The guarded [row-355 transaction](incident-audit-staging/row-355-siverc-malcongu
 - Accounting: **157 applied + 198 staged + 5 pending = 360**.
 - Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
 - Resume with row 356 from its recovered one-incident owner/source packets; do not duplicate its owner.
+
+## Incident 356 — `banavih-dataset-sale-2026-06-23` — recoverable BANAVIH offer claim
+
+Verdict: retain exact public circulation of the cantpwn/L4TAMFUCK3R$ BANAVIH sale claim while rejecting a confirmed dataset, 54K-folder/5.8-GB scale, contents, access, sale or impact. Owner `cli-356-r2`, session `01a05648-2ef8-79a1-b3e7-815e1badfef3`, and helper `cli-356-source-r8`, session `01a05a43-549c-7a62-852a-5a66a585ef1d`, were Luna/xhigh for exactly this incident; the owner records Fast and the helper reports the selector unavailable. Root resolved all three sources.
+
+1. `banavih-dataset-sale-2026-06-23-source-1`, [Dark Web Informer exact X](https://x.com/DarkWebInformer/status/2069549186517766625): official embed rendered at 22:32 on 23 June. Its two originals show cantpwn offering approximately 54K folders/5.8 GB for 100 USD under L4TAMFUCK3R$, naming GordonFreeman and another member (`73b55e9a…`), and a list of alleged personal, credit, property and administrative categories without a testable sample (`a731ed9a…`). Verdict: strongest recoverable offer/circulation provenance/medium, not dataset validation.
+2. `banavih-dataset-sale-2026-06-23-source-2`, [Dark Web Intelligence exact X](https://x.com/DailyDarkWeb/status/2069653653091205361): official embed rendered @DailyDarkWeb at 05:27 on 24 June. Its sole dependent forum screenshot (`0fa5afce…`) repeats the offer/figures; handles are partly obscured. Verdict: dependent circulation/medium.
+3. `banavih-hacknotice-20260624`, [HackNotice](https://app.hacknotice.com/hack/6a3bbf59578c0daf2d97eb6a): exact page renders only a Cloudflare verification gate. Verdict: inaccessible monitoring lead/low, supported claims empty.
+
+cantpwn is the screenshot's visible author; L4TAMFUCK3R$ is a low-confidence claimed group and GordonFreeman only a mentioned participant. No actual dataset sample was recovered, so claimed data categories stay in narrative and normalized arrays/counts/impact are cleared. Root's current standard predicate matches and invalidates 52 translations.
+
+The guarded [row-356 transaction](incident-audit-staging/row-356-banavih-dataset-sale-2026-06-23.sql) passed every update and postcondition with final `ROLLBACK`. No reviewed/production DML occurred. No duplicate, merge, source-retirement or incident deletion candidate exists; the 2024 BANAVIH DDoS claim is a distinct event.
+
+### Deferred-production checkpoint through row 356
+
+- Accounting: **157 applied + 199 staged + 4 pending = 360**.
+- Database integrity remains 360 incidents, 1,330 evidence rows, 662 chronology rows and 6,849 translations with zero dangling evidence/classification/vector/attacker source references.
+- Resume with row 357 from its recovered one-incident owner/source packets; do not duplicate its owner.
