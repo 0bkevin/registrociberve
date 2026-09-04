@@ -6650,3 +6650,20 @@ Open search found no official UNES or technical confirmation; the You.com creden
 
 - Accounting: **157 applied + 142 staged + 61 pending = 360**.
 - Resume with row 300 using its existing exact owner/source proposals; do not duplicate its owner.
+
+## Incident 300 — `XkeMKxe-WacUJAUTbJGry` — malconguerra2/FANB 420 GB claim
+
+Verdict: retain the recovered DarkForums publication and apparent samples as provenance for a public claim, not as confirmation that the material is authentic, originated with the FANB, totals 420 GB or resulted from unauthorized access/exfiltration. Owner `cli-300-r2`, session `01a0560e-37a1-7dc0-aeee-a821fb4bf0be`, exact Luna/xhigh/Fast, reviewed only this incident/one source. Source helper `cli-300-source-r8`, Luna/xhigh/Fast, independently reviewed the source. Root reconstructed the graph, superseded both proposals' prior access failure, inspected the source and every linked media item, and reconciled the result.
+
+1. `1v7nzDj-KL2C29n6DuT38`, [canonical DarkForums thread](https://darkforums.as/Thread-Document-VENEZUELA-ARMED-FORCES-MASSIVE-420GB-23-01-2026): the stored `.ru` URL redirects to `.as`; Root recovered the full thread directly and with authenticated Firecrawl. The primary post visibly identifies `malconguerra2`, displays `23-01-26 08:16 PM` (modified 10:27 PM), names six FANB components and alleges 140 GB compressed/about 420 GB uncompressed/351,309 main folders. It includes extensive sample-like structured personal/military data, two images and a Files.fm video link. Direct-thread/Firecrawl hashes are `5075f81f...` / `7f8c1093...`. Verdict: primary/medium for the exact publication, author, time and claims; low for the underlying alleged incident because no chain of custody or independent authentication exists.
+
+Media/source-level audit: the 1023×706 `SAMPLE-ARMY-VE.png` (`f7f6b79...`) is a montage of military portraits; the 1541×1247 `ARMY-SOL.png` (`a0d54714...`) displays apparent portraits, signatures and fingerprints. Both were opened and inspected separately. Visible personal data were not reproduced. The Files.fm link returned 403 directly, while authenticated Firecrawl recovered an HTTP-200 landing page naming `36b54807-9a70-48f2-a0f0-4a6694875d07.mp4` (`43c785b4...`); the video content itself was not renderable and is not credited as proof.
+
+The public post and visible material elevate this above a title-only reference, but still do not validate dataset provenance, scale, acquisition, exfiltration, affected population or operational effect. The separate 2025 FANB/malconguerra2 row has a different date, title and URL and is not mergeable on present evidence. Open research found no official or technical confirmation; You.com returned `Forbidden`. No exact X/Twitter source exists.
+
+The guarded [row-300 transaction](incident-audit-staging/row-300-XkeMKxe-WacUJAUTbJGry.sql) passed all changes and postconditions with final `ROLLBACK`. It canonicalizes the forum URL, narrows the title/description and impact to claim-scoped language, retains low-confidence leak classification because the recovered post visibly presents apparent samples, sets severity/actual impacts unknown, and invalidates 18 incident-local translations. No deletion, merge or reviewed/production DML occurred.
+
+### Deferred-production checkpoint through row 300
+
+- Accounting: **157 applied + 143 staged + 60 pending = 360**.
+- Resume with row 301 using its existing exact owner/source proposals; do not duplicate its owner.

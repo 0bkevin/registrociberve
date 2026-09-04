@@ -2909,3 +2909,13 @@ Continue one-owner/one-source-result reconciliation; exact X requires browser in
 - Resume row 300 with existing proposals; do not duplicate its owner.
 
 Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
+
+### Latest deferred-production checkpoint: row 300
+
+- Accounting: **157 applied + 143 staged + 60 pending = 360**. Accepted owner `cli-300-r2`, session `01a0560e-37a1-7dc0-aeee-a821fb4bf0be`, exact Luna/xhigh/Fast, reviewed only row 300/one source; Root reconciled separately assigned Luna/xhigh/Fast source helper `cli-300-source-r8`.
+- Root superseded the old access failure by recovering the full canonical DarkForums thread directly and with authenticated Firecrawl. Both embedded images and the Files.fm video landing page were inspected separately; the video body remained unrenderable. Apparent personal/biometric material was not reproduced.
+- The exact post/author/time/claims are verified as publication facts. Dataset provenance, authenticity, 420 GB/351,309-folder scale, access, exfiltration, affected persons and impact remain unconfirmed. No X source; You.com returned `Forbidden`.
+- `docs/incident-audit-staging/row-300-XkeMKxe-WacUJAUTbJGry.sql` passed final `ROLLBACK`; canonicalizes `.ru` to `.as`, bounds claims/impact and invalidates 18 translations. No DML/deletion.
+- The separate 2025 FANB/malconguerra2 record differs in date/title/URL and is not a supported duplicate. Resume row 301 with existing proposals; do not duplicate its owner.
+
+Continue one-owner/one-source-result reconciliation; exact X requires browser inspection. Do not apply staged SQL directly to production.
