@@ -4,6 +4,10 @@ Registro público de incidentes de ciberseguridad relacionados con Venezuela. La
 aplicación usa SvelteKit, TypeScript, Tailwind CSS, PostgreSQL para desarrollo y
 Appwrite para producción.
 
+Bun is the only supported package manager for this repository. Keep the
+committed `bun.lock` in sync and use `bun install`, `bun run ...`, and `bunx ...`
+for project commands.
+
 ## Developing
 
 Install dependencies with Bun, then start a development server:

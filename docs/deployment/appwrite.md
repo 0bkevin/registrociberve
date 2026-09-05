@@ -54,12 +54,14 @@ Authenticate the Appwrite CLI, select project `6a9a7e24002d7090b4bd`, then run:
 
 ```sh
 bun install --frozen-lockfile
+bun run build
 bun run deploy
 ```
 
-The command runs Svelte checks, builds locally, packages the snapshot with the
-source, creates an Appwrite deployment, and activates it only after a successful
-build.
+The Appwrite Site build uses the same Bun-only install and build commands shown
+above. `bun run deploy` additionally runs the Svelte checks, packages the
+snapshot with the source, creates an Appwrite deployment, and activates it only
+after a successful build.
 
 Required Site variables:
 
