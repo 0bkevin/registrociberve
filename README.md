@@ -1,22 +1,8 @@
-# sv
+# Registro CiberVE
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
-
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
-
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-bun x sv@0.15.2 create --template minimal --types ts --add tailwindcss="plugins:none" --install bun .
-```
+Registro público de incidentes de ciberseguridad relacionados con Venezuela. La
+aplicación usa SvelteKit, TypeScript, Tailwind CSS, PostgreSQL para desarrollo y
+Appwrite para producción.
 
 ## Developing
 
@@ -63,16 +49,16 @@ bun run build
 
 You can preview the production build with `bun run preview`.
 
-## Deployment
+## Production deployment
 
-This app is configured for Cloudflare Workers with Azure PostgreSQL through
-Cloudflare Hyperdrive.
+Production runs as an SSR Appwrite Site. Its read-only PostgreSQL snapshot is
+embedded with PGlite, while new incident submissions and correction reports are
+written privately to Appwrite TablesDB. The source dump and runtime snapshot are
+stored in an encrypted Appwrite Storage bucket.
 
 ```sh
-bun run build
-bun run cf:dev
+bun run deploy
 ```
 
-See [docs/deployment/cloudflare-azure-postgres.md](docs/deployment/cloudflare-azure-postgres.md)
-for Azure B2s provisioning, Hyperdrive, Turnstile, Cloudflare WAF, and budget
-alerts.
+See [docs/deployment/appwrite.md](docs/deployment/appwrite.md) for the resource
+IDs, snapshot refresh procedure, validation checklist, and cost controls.

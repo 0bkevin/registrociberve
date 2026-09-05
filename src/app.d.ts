@@ -1,6 +1,5 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces
-import type { IncomingRequestCfProperties } from '@cloudflare/workers-types';
 import type { Lang, Theme } from '$lib/ui';
 
 declare global {
@@ -21,13 +20,12 @@ declare global {
 			};
 			env?: {
 				DATABASE_URL?: string;
-				HYPERDRIVE?: {
-					connectionString: string;
-				};
 				TURNSTILE_SECRET_KEY?: string;
 				TURNSTILE_ALLOWED_HOSTNAMES?: string;
 			};
-			cf?: IncomingRequestCfProperties;
+			cf?: {
+				country?: string;
+			};
 		}
 	}
 }
