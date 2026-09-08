@@ -8,6 +8,8 @@ if [ ! -f src/lib/server/db/snapshot.generated.ts ]; then
 fi
 
 mkdir -p .tmp
+# Retained local audit artifacts (or a merged archive PR) are not build inputs.
+# Keep docs/incident-registry-counts.json for snapshot validation.
 tar \
 	--exclude='./node_modules' \
 	--exclude='./.git' \
@@ -19,6 +21,13 @@ tar \
 	--exclude='*.dump' \
 	--exclude='registrociberve*.sql' \
 	--exclude='./local-dumps' \
+	--exclude='./docs/incident-audit-*' \
+	--exclude='./docs/incident-discovery-*' \
+	--exclude='./scripts/data-audits' \
+	--exclude='./.antigravitycli' \
+	--exclude='./.firecrawl' \
+	--exclude='./.agents' \
+	--exclude='./.impeccable' \
 	-czf .tmp/appwrite-source.tar.gz .
 
 echo "Wrote .tmp/appwrite-source.tar.gz"

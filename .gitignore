@@ -17,6 +17,11 @@ src/lib/server/db/snapshot.generated.ts
 skills-lock.json
 scripts/data-audits
 
+# Audit artifacts are preserved in the separate incident-audit-archive PR.
+/docs/incident-audit-*
+/docs/incident-discovery-*/
+/local-dumps/
+
 # OS
 .DS_Store
 Thumbs.db

@@ -55,6 +55,13 @@ the explicit reviewed counts and inclusion totals, not the old pre-audit counts.
 The generated TypeScript snapshot is deliberately ignored by Git. The manual
 packaging script includes it in the deployment archive.
 
+Audit/research records and source/checkpoint dumps are maintained in a separate
+archive PR, linked from the registry inclusion handoff. The packaging script
+excludes them even when local copies remain or the archive PR has been merged.
+It also excludes local research tools/caches, but retains the reviewed count
+manifest needed for snapshot validation. Release SQL is not executed merely
+because it is present in the source upload; data preparation is a separate step.
+
 ## Deploying
 
 Authenticate the Appwrite CLI, select project `6a9a7e24002d7090b4bd`, then run:

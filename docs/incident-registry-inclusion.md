@@ -35,7 +35,7 @@ For new research leads, keep the excluded review packet without inserting an
 otherwise unrelated incident merely to assign it a status.
 
 This rule supersedes the earlier complaint-process-abuse admission rationale.
-The [recent discovery decisions](incident-discovery-2026/README.md) now exclude
+The [recent discovery decisions](https://github.com/0bkevin/registrociberve/blob/bcf963508fc75f3ee84e616ee39649686f6981ae/docs/incident-discovery-2026/README.md) now exclude
 the three 2026 media suspension proposals. Existing audit row 109,
 `qpev-false-copyright-restriction-2023-03-04`, is flagged for a follow-up
 `excluded` / `outside_scope` disposition: its accepted audit documents editorial
@@ -107,7 +107,7 @@ of the incident totals. Raw database backups intentionally contain all records.
 `origin/main` was fetched during implementation. Its two newer commits are
 `e0739d1` (Appwrite/PGlite deployment) and `fe8e261` (Bun-only tooling). These
 changes are incorporated into this branch. Main removed the tracked original
-dump, rather than adding a newer dump; this audit branch deliberately retains
+dump, rather than adding a newer dump; the separate audit archive now retains
 the immutable original as explicitly required by the user. No Appwrite account,
 archive table, Storage file, Site deployment or production DNS was modified.
 
@@ -141,6 +141,22 @@ and deploy that snapshot with this application release. Updating Appwrite's
    lacking the inclusion view.
 
 ## Durable artifacts and verification
+
+The audit ledger, report, handoff, historical correction SQL, research packets,
+and three dumps are preserved in the separate
+[`t3code/incident-audit-archive` PR #4](https://github.com/0bkevin/registrociberve/pull/4),
+at [archive commit `bcf9635`](https://github.com/0bkevin/registrociberve/commit/bcf963508fc75f3ee84e616ee39649686f6981ae).
+They are not part of the application PR or its deployment upload. Local copies
+may remain ignored for release preparation. In a fresh application checkout,
+obtain the required dump from that pinned archive commit, verify its SHA-256
+below, and restore only into an explicitly selected local preparation database.
+Do not overwrite the immutable original or replay historical audit SQL on the
+scoped dump. Merging either PR does not import data or deploy a new snapshot.
+
+The application PR retains migration 0010, the initial decision mapping, the
+count manifest, validation scripts, and these release instructions. The initial
+mapping and scoped dump still require the admission-rule reconciliation noted
+above before a data-changing release; splitting the PRs does not resolve it.
 
 | Artifact | SHA-256 |
 |---|---|
