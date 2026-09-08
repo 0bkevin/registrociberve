@@ -4,33 +4,44 @@ Implemented 2026-09-07–08 on `t3code/review-incident-registries`. Production h
 not been changed. This is an editorial disposition of existing audited records,
 not another incident/source research pass. All 360 individual audits remain complete.
 
-## Release hold — duplicate counting and incident granularity
+## Current prepared checkpoint — atomicity findings addressed
 
-The subsequent 2026-09-08 check found remaining multi-episode records and
-campaign summaries counted alongside individual cases. The current prepared
-dump is **not cleared as a unique, single-event incident inventory**. Completion
-of the historical source audit and clean-restore checks does not certify that
-new editorial requirement.
+The 30 originally flagged records now have explicit non-counting dispositions.
+A final comparison also moved an unrecoverable AMB web claim to pending.
+Six preserved aggregate parents produced 16 individually reviewed children
+(11 included, 5 pending). No original record or evidence was deleted.
 
-See the separate audit PR's
-[Root review](https://github.com/0bkevin/registrociberve/blob/30eface31003aefab56b58c4d1ecaa270716336e/docs/incident-discovery-2026/atomicity-review-20260908.md)
-and [30-ID hold manifest](https://github.com/0bkevin/registrociberve/blob/30eface31003aefab56b58c4d1ecaa270716336e/docs/incident-discovery-2026/atomicity-holds-20260908.json).
-These are a mix of supported split proposals, aggregate overlap and unresolved
-identity questions, **not 30 proven duplicates or applied exclusions**.
+**Latest local data: 376 records, 1,470 sources, 1,311 translations;
+314 included, 32 pending, 30 excluded/context.** Public scope: 314 incidents,
+1,199 sources, 596 chronology events, 231 victims and 76 actors.
 
-Each counted record must represent one underlying event. Keep disclosure,
-recovery and later publication as phases when the evidence supports continuity;
-do not split by article, date, platform or victim alone. Campaign summaries must
-not add to their children's incident counts. A later leak post does not by
-itself prove a new breach. Preserve ambiguous claims and all provenance without
-forcing a merge or inventing member incidents from aggregate statistics.
+See the separate audit PR's [resolution and ownership ledger](https://github.com/0bkevin/registrociberve/blob/c9277395969d99513d828c1a250d369b0728020b/docs/incident-discovery-2026/atomicity-resolution-20260908.md)
+and [Root-approved child/source allocations](https://github.com/0bkevin/registrociberve/blob/c9277395969d99513d828c1a250d369b0728020b/docs/incident-discovery-2026/atomicity-approved-children-20260908.json).
+The historical 30-ID hold remains preserved there; the new dispositions supersede
+its not-applied state. Pending claims are not declared false or merged without
+evidence. Known campaign/child overlaps no longer add to the incident count.
 
-No local data, source, status, snapshot or dump changed in this check: totals
-remain 332 included / 13 pending / 15 excluded. The preparation instructions below
-remain useful for local inspection, **not permission or readiness to release**.
-Resolve the holds and validate the resulting records/counts before a separately
-authorized release. This is an editorial release gate, not a new automated CI
-check or schema feature. No production change or deployment was performed.
+Count one underlying event per included record. Disclosure, recovery and later
+publication are phases when continuity is supported, not automatic new attacks.
+Do not split by article, date, platform or victim alone, manufacture member
+incidents from campaign totals, or infer a new breach from a later leak post.
+
+Each child had its own Luna/xhigh owner and Root reconciliation. Source claims
+are child-specific; historical browser/access metadata remains unchanged.
+No blanket fresh-X verification or new forensic certification of unflagged
+records is claimed. Dates, context-only follow-ups, actor attribution and
+reported versus established effects remain explicitly qualified.
+
+The local transaction passed rollback rehearsal, repeat-application rejection,
+all-row preservation checks, source/foreign-key checks and a clean restore
+matching all 16 tables and 13 registry views. The original and previous reviewed
+dumps remain unchanged. Reason labels pass in both languages; full
+`bun run check` remains blocked by the existing invalid tinyglobby package.
+
+**No production write, deployment or snapshot replacement.** Production
+currency, snapshot integration, full app validation and explicit release
+authorization remain separate gates. Historical counts and checkpoint
+instructions below do not override this latest dataset.
 
 ## Current admission rule — user clarification, 2026-09-08
 
@@ -62,6 +73,9 @@ Use the existing decision fields; no new enum or schema migration is needed:
 | Standalone ISP censorship/access filtering | `excluded` | `outside_scope` |
 | Explicit editorial non-admission of an unsupported claim (2019 blackout) | `excluded` | `insufficient_evidence` |
 | Same underlying event already represented by another retained record | `excluded` | `duplicate_record` |
+| Multi-event campaign/series retained only as context | `excluded` | `aggregate_record` |
+| Possible repeat publication or duplicate relationship unresolved | `pending_verification` | `possible_duplicate` |
+| Evidence does not delimit a single event | `pending_verification` | `event_identity_unresolved` |
 
 Record the actual boundary and evidence limitations in `registry_reason`, with
 the decision maker/date. Scope exclusion is not a finding that the event was
@@ -123,8 +137,8 @@ replacement was performed.** The five-record review is complete, but production
 currency and new discovery admissions are separate release tasks. The default
 `docs/incident-registry-counts.json`, existing generated snapshot and original
 fixture checks still describe the initial 352/2/6 dataset. For a future
-authorized release, restore the final follow-up dump below,
-then use/review `followups-counts-20260908.json` through
+authorized release, restore the latest atomicity-corrected dump below,
+then use/review the latest `atomicity-counts-20260908.json` through
 `PGLITE_EXPECTED_COUNTS` and reconcile release fixture expectations with the new
 snapshot. The initial, scope-follow-up and adversarial manifests are historical;
 none matches the latest dataset. Do not replay local-only SQL on production.
@@ -144,7 +158,7 @@ previously missed images are now documented. SAIME's target-list image was
 also restored to the evidence assessment. Palpitar is narrowed to reported
 account hacks, with Meta suspension and ISP filtering labeled outside scope.
 
-Latest prepared data: **360 incidents, 1,411 sources, 1,227 translations;
+Earlier shortlist checkpoint: **360 incidents, 1,411 sources, 1,227 translations;
 332 included, 13 pending and 15 excluded**. Public scope: 332 incidents,
 1,307 sources, 655 chronology events, 247 linked victims and 80 linked actors.
 All prior source rows, relationships and translations are preserved. All 46
@@ -227,29 +241,27 @@ dump, rather than adding a newer dump; the separate audit archive now retains
 the immutable original as explicitly required by the user. No Appwrite account,
 archive table, Storage file, Site deployment or production DNS was modified.
 
-The latest local dataset is the **complete final follow-up dump**, available
-with its ledger, manifests and checks at
-[archive commit `f6d6f7b`](https://github.com/0bkevin/registrociberve/commit/f6d6f7b56af326a60564f8fe4f9f8a0567790ab0).
+The latest local dataset is the **complete atomicity-corrected dump**, with
+its ledger, manifests and checks at
+[archive commit `c927739`](https://github.com/0bkevin/registrociberve/commit/c9277395969d99513d828c1a250d369b0728020b).
 
-1. Obtain `local-dumps/prod-full-dump.followups-final-20260908.dump` and
-   verify its SHA-256 against the table below.
-2. Restore into an **empty local preparation database** named
-   `incident_registry_scope_followup_20260908_test`. Never replace an existing
-   database. The dump already contains migration 0010 and all accepted local
-   corrections; do not replay the decision SQL or any historical delta.
-3. Obtain `check-followups.ts` and all four JSON manifests (`followups-decisions-20260908.json`,
-   `followups-content-changes-20260908.json`, `followups-counts-20260908.json`
-   and `followups-canonical-hashes-20260908.json`) from
-   `docs/incident-discovery-2026/` in that archive. In the audit Docker
-   environment, run
-   `FOLLOWUPS_FINAL_ONLY=1 bun run docs/incident-discovery-2026/check-followups.ts`.
-   This read-only mode checks the final data against the 29 published hashes,
-   current translations, counts and evidence integrity without a baseline clone.
-   The default mode additionally compares against the preserved pre-batch clone.
-4. Expect 360 incidents, 1,411 sources, 1,227 translations and statuses
-   **332/13/15**. Use `followups-counts-20260908.json`, not an older manifest.
-5. Rebuild and validate the application snapshot from this prepared data only
-   as part of a separately authorized release. No production write is implied.
+1. Obtain `local-dumps/prod-full-dump.atomicity-final-20260908.dump` and
+   verify SHA-256 `826c359d6debb59e85dbe156cb572ddb37ffd0168f6974a3746e9df8c8609f7c`.
+2. Restore into a **new/empty local preparation database** named
+   `incident_registry_atomicity_20260908_test`. Never overwrite an existing
+   database. The full dump includes all accepted corrections and migration 0010;
+   do not replay historical deltas or the initial decision mapping.
+3. Obtain `atomicity-db.ts`, `check-atomicity.ts`,
+   `atomicity-operations-20260908.json`, `atomicity-counts-20260908.json`,
+   `atomicity-canonical-hashes-20260908.json` and the historical
+   `atomicity-holds-20260908.json` from the archive's
+   `docs/incident-discovery-2026/`. Run
+   `ATOMICITY_FINAL_ONLY=1 bun run docs/incident-discovery-2026/check-atomicity.ts`.
+   This read-only mode needs no baseline clone and checks all 29 final hashes.
+4. Expect 376 records, 1,470 sources, 1,311 translations and statuses
+   **314/32/30**. Use `atomicity-counts-20260908.json`, not earlier fixtures.
+5. Rebuild/validate the application snapshot only in a separately authorized
+   release. No production write is implied.
 
 The archive also preserves the earlier scope-follow-up dump and the three
 ordered blackout, adversarial and fifteen-record SQL deltas as an audit trail.
@@ -273,7 +285,7 @@ and deploy that snapshot with this application release. Updating Appwrite's
 2. Set `PGLITE_SOURCE_SQL` to that export and run
    `bun run scripts/build-pglite-snapshot.ts`. For the latest prepared dataset,
    explicitly set `PGLITE_EXPECTED_COUNTS` to the obtained archive file
-   `docs/incident-discovery-2026/followups-counts-20260908.json`.
+   `docs/incident-discovery-2026/atomicity-counts-20260908.json`.
    The default `docs/incident-registry-counts.json` is only the initial fixture.
 3. Validate the resulting snapshot and application locally. The generated
    `snapshot.generated.ts` remains ignored; it is included in deployment packaging.
@@ -295,7 +307,7 @@ at [archive commit `bcf9635`](https://github.com/0bkevin/registrociberve/commit/
 They are not part of the application PR or its deployment upload. Local copies
 may remain ignored for release preparation. That original archive commit is
 historical, not the latest preparation input. In a fresh application checkout,
-obtain the final follow-up dump and validation manifests using the preparation
+obtain the latest atomicity-corrected dump and validation manifests using the preparation
 steps above, verify its SHA-256, and restore only into the named local DB.
 Do not overwrite the immutable original or replay historical audit SQL on the
 scoped dump. Merging either PR does not import data or deploy a new snapshot.
@@ -313,7 +325,8 @@ earlier dump artifacts and the initial decision mapping remain unchanged.
 | Previous `local-dumps/prod-full-dump.reviewed-in-progress.dump` | `625a5bb885c75d9d07ae4f78197608a06b8fbe1efd2d8b5800c47e9db02961f6` |
 | Historical initial scoped `local-dumps/prod-full-dump.registry-scoped.dump` | `24b028c57ef85693d71a7a53bf4bcdbbd6433e0597440a8dd1fe7896bb562323` |
 | Historical pre-amendment `local-dumps/prod-full-dump.scope-followup-20260908.dump` | `d61596784ab636db2b138f2f3fa6ee73c2f7c6a9b051b1db66498b7ff80458ce` |
-| Latest complete `local-dumps/prod-full-dump.followups-final-20260908.dump` | `4d7b4a275e19eece1e892276a355b753545c7bd37a1acf71a60bcdf0a3a46801` |
+| Historical complete `local-dumps/prod-full-dump.followups-final-20260908.dump` | `4d7b4a275e19eece1e892276a355b753545c7bd37a1acf71a60bcdf0a3a46801` |
+| Latest complete `local-dumps/prod-full-dump.atomicity-final-20260908.dump` | `826c359d6debb59e85dbe156cb572ddb37ffd0168f6974a3746e9df8c8609f7c` |
 | Historical initial PGlite archive (rebuild required, not committed) | `96ab082c2d4604f28a9d367f8f2448f1d98f9aebcd49d6a54fcfcaaa91408246` |
 
 Initial scoped totals (before the follow-up above): 360 incidents, 1,411 sources, 717 chronology events, 261 victims,
