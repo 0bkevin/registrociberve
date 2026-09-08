@@ -6,7 +6,9 @@ New user-provided CTI leads are tracked in
 [the VECERT follow-up](incident-discovery-2026/vecert-followup.md), separately
 from the earlier ten-candidate discovery. Six Venezuelan claims each have a
 dedicated Luna/xhigh owner; source findings and Root's final reconciliation
-govern admission. These are research proposals, not database writes. In
+govern admission. All six reviews are now reconciled: **two pending-verification
+proposals (Culture, CPNB) and four holds (Patria, INCES, SAIME, Credix)**. These
+are research dispositions, not database writes or confirmed breaches. In
 particular, the existing June INCES alert shows report **7947**, not the user's
 **9839**: no exact duplicate mapping is approved. VECERT's `/forums` page is
 currently blocked by a security challenge, so live country/date-filter coverage

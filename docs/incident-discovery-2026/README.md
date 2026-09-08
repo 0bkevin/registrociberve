@@ -1,8 +1,9 @@
 # Recent-incident discovery and admission review
 
-Supplemental user-provided Culture/CPNB leads are tracked separately in
-[the VECERT follow-up](vecert-followup.md). They do not change the ten-candidate
-discovery totals below until separately reviewed and reconciled.
+Six supplemental user-provided Venezuelan CTI leads are reviewed separately in
+[the VECERT follow-up](vecert-followup.md): two pending-verification admission
+proposals and four research holds, with no database changes. These do not change
+the original ten-candidate discovery totals below.
 
 Started 2026-09-08. Search window: **2026-01-08 through 2026-09-08** (approximately
 the last eight months). Event dates and publication/discovery dates are recorded
@@ -122,7 +123,9 @@ actually happened.
 
 - CPNB/Cutzinger September signal: unavailable exact X post and unresolved
   relationship to existing police-data claims. Watchlist only, not a completed
-  individual incident review.
+  individual incident review **in this original pass**. The subsequent
+  [individual follow-up](review-cpnb-cutzinger.md) recovered both exact X posts
+  and now recommends pending verification; no underlying breach is confirmed.
 - “State Ports Authority” August signal: formal victim identity and original
   evidence missing. Do not guess Bolipuertos. Watchlist only.
 - Influence-only August campaign: scope-screened out below; no proven system,

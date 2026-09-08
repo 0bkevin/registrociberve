@@ -22,7 +22,7 @@ claims require their own evidence and explicit uncertainty.
 | Patria / GordonFreeman / claimed 30,045,854 records and 14.3 GB | `/root/review_patria_gordon`, `gpt-5.6-luna` / `xhigh` | `review-patria-gordon.md` | Complete; Root holds, original source missing and prior-claim relationship unresolved |
 | INCES / Jinx5 / VECERT case 9839 | `/root/review_inces_9839`, `gpt-5.6-luna` / `xhigh` | `review-inces-9839.md` | Complete; Root holds possible duplicate: existing alert shows case 7947, not 9839 |
 | SAIME / malconguerra2 / claimed 935,791 foreign-citizen records, August 5 | `/root/review_saime_august`, `gpt-5.6-luna` / `xhigh` | `review-saime-august.md` | Complete; Root holds, detailed original source and prior-claim relationship missing |
-| Credix / masked actor W****W / claimed 40,000 records, July 29 | `/root/review_credix_july`, `gpt-5.6-luna` / `xhigh` | `review-credix-july.md` | Assigned after a slot was admitted; Root review pending |
+| Credix / masked actor W****W / claimed 40,000 records, July 29 | `/root/review_credix_july`, `gpt-5.6-luna` / `xhigh` | `review-credix-july.md` | Complete; Root holds, original source missing and prior-claim relationship unresolved |
 
 Exactly one incident per owner; no source helpers or broad discovery wave.
 Fast was requested but the collaboration interface exposes no service-tier
@@ -129,3 +129,52 @@ live forum index is **not completed because that page is inaccessible here**.
 No new database row, update, snapshot, dump or production write is authorized
 by this follow-up. A completed review can recommend pending verification or a
 hold without admitting a claim as a confirmed breach.
+
+## Final Root dispositions — six individual reviews complete
+
+**Two pending-verification admission proposals; four research holds. Zero new
+confirmed incidents, inserts, merges or deletions.** The latest Root
+reconciliation in each packet overrides its owner's differing recommendation.
+All six owners finished; no research worker remains to be reconciled. A complete
+review documents inaccessible sources and unresolved facts; it does not make
+those sources verified or the underlying claim true.
+
+| Candidate | Final disposition | Basis and remaining gap | Review |
+|---|---|---|---|
+| Culture / malconguerra2 | Propose `pending_verification` / `insufficient_evidence` | Sep 7 exact X and report 10786 image inspected; no portrait matrix visible, original forum or confirmed origin | [Culture](review-culture.md) |
+| CPNB / cutzinger | Propose `pending_verification` / `insufficient_evidence` | Exact VECERT and Daily Dark Web posts inspected; no original forum, data validation or resolved relationship to older police claims | [CPNB](review-cpnb-cutzinger.md) |
+| Patria / GordonFreeman | HOLD | Original alert and date missing; roughly 30M-record 2025 claim is a concrete comparison, not a confirmed duplicate | [Patria](review-patria-gordon.md) |
+| INCES / case 9839 | HOLD / possible duplicate | Existing June 24 X image is report **7947**, not 9839; same entity/actor alone cannot establish case mapping | [INCES](review-inces-9839.md) |
+| SAIME / claimed Aug 5 alert | HOLD | Aug 6 secondary brief mentions SAIME/malconguerra2, but detailed alert/figures and relation to Hecatombe remain unresolved | [SAIME](review-saime-august.md) |
+| Credix / claimed July 29 alert | HOLD / possible duplicate | July original missing; 40k versus earlier 44,548 rows and masked alias do not prove either sameness or a new attack | [Credix](review-credix-july.md) |
+
+`HOLD` is a research disposition, not a new database enum. It neither creates
+an incident nor changes the status of a previous one. No held claim should be
+automatically appended to an existing record; recover its source and reconcile
+the relationship first. Copies, independent publishers and monitor labels do
+not automatically constitute independent corroboration of an intrusion.
+
+The two admissible **proposals** remain outside main-incident totals until a
+separately authorized import. Preserve claimed counts/volumes in attributed
+narrative only, source-publication dates separately from attack dates, and
+unknown severity/vector/actual impact. Use the corrected schema mappings in
+the Root sections, not the owners' conceptual “schema-ready” labels verbatim.
+
+### Verification and handoff
+
+Documentation checks cover six distinct accepted owner assignments, six packet
+links with final Root reconciliation, the two/four disposition accounting and
+`git diff --check`. Read-only final counts remain **360 incidents / 1,411 sources;
+352 included, two pending, six excluded**. No audit DML or change to the original
+or reviewed dumps, count manifest, app, embedded snapshot or production was made.
+No paid API setup, leaked files, personal-data exports or browser caches were
+committed. No application build or dump/restore is needed for these documentation
+changes. The original 360-review audit and earlier ten-candidate discovery retain
+their own completed histories and counts.
+
+To resolve holds, the useful missing inputs are the original Patria, SAIME and
+Credix alert permalinks and the public INCES #9839 detail/source, or a non-sensitive
+public VECERT metadata export containing exact URLs and dates. Do not request or
+import the advertised datasets, personal records or credentials. Live forum
+country/date filtering remains unavailable in this environment; the bounded
+fallback is documented above, not presented as exhaustive coverage.
