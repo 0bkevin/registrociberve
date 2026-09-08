@@ -39,6 +39,7 @@ export function registryReasonLabel(code: string, lang: Lang) {
 		awaiting_review: ['Pendiente de revisión editorial', 'Awaiting editorial review'],
 		registry_criteria_met: ['Cumple los criterios del registro', 'Meets registry criteria'],
 		insufficient_evidence: ['Evidencia insuficiente', 'Insufficient evidence'],
+		duplicate_record: ['Registro duplicado', 'Duplicate record'],
 		debunked_claim: ['Reclamo desmentido', 'Debunked claim'],
 		no_incident_described: ['No describe un incidente', 'No incident described'],
 		maintenance_notice: ['Aviso de mantenimiento sin evidencia de incidente', 'Maintenance notice without incident evidence'],

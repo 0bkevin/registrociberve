@@ -33,6 +33,7 @@ Use the existing decision fields; no new enum or schema migration is needed:
 | Policy/copyright/moderation-only event, with no separately supported attack | `excluded` | `outside_scope` |
 | Standalone ISP censorship/access filtering | `excluded` | `outside_scope` |
 | Explicit editorial non-admission of an unsupported claim (2019 blackout) | `excluded` | `insufficient_evidence` |
+| Same underlying event already represented by another retained record | `excluded` | `duplicate_record` |
 
 Record the actual boundary and evidence limitations in `registry_reason`, with
 the decision maker/date. Scope exclusion is not a finding that the event was
@@ -85,8 +86,8 @@ The historical dump/manifest retain their pre-amendment counts.
 The accepted adversarial precision correction further narrows the media title
 and reason and records the Cloudflare BGP chart/prose discrepancy in the incident,
 source and verification metadata. It adds three English translations while
-preserving all old translations: the latest total is **1,207 translations**.
-Statuses remain **347/3/10**. The current manifest is
+preserving all old translations: that checkpoint has **1,207 translations**.
+At that checkpoint statuses remained **347/3/10**. Its historical manifest is
 `docs/incident-discovery-2026/adversarial-counts-20260908.json` in archive PR #4.
 
 **No production write, deployment, new incident import, or application snapshot
@@ -94,11 +95,44 @@ replacement was performed.** The five-record review is complete, but production
 currency and new discovery admissions are separate release tasks. The default
 `docs/incident-registry-counts.json`, existing generated snapshot and original
 fixture checks still describe the initial 352/2/6 dataset. For a future
-authorized release, first prepare the full dump-plus-two-deltas dataset below,
-then use/review `adversarial-counts-20260908.json` through
+authorized release, restore the final follow-up dump below,
+then use/review `followups-counts-20260908.json` through
 `PGLITE_EXPECTED_COUNTS` and reconcile release fixture expectations with the new
-snapshot. The initial and `scope-counts-20260908.json` manifests are historical;
-neither matches the latest dataset. Do not replay local-only SQL on production.
+snapshot. The initial, scope-follow-up and adversarial manifests are historical;
+none matches the latest dataset. Do not replay local-only SQL on production.
+
+## Completed fifteen-record shortlist follow-up, 2026-09-08
+
+All fifteen flagged records received one dedicated Luna/xhigh follow-up owner,
+with independent Root adjudication and one local correction transaction. The
+[final ledger and individual source findings](https://github.com/0bkevin/registrociberve/blob/f6d6f7b56af326a60564f8fe4f9f8a0567790ab0/docs/incident-discovery-2026/followups-ledger-20260908.md)
+close this queue: ten moved to pending verification, five to excluded.
+
+The excluded records are the duplicate Presidency and CICPC entries, the
+BANFANB domain-only post, the unrecoverable Movistar X lead and the LeakBase
+metadata-only URL. Exclusion is not deletion or a finding of falsity. The
+PSUV site claim remains separate from its database-extraction report; its
+previously missed images are now documented. SAIME's target-list image was
+also restored to the evidence assessment. Palpitar is narrowed to reported
+account hacks, with Meta suspension and ISP filtering labeled outside scope.
+
+Latest prepared data: **360 incidents, 1,411 sources, 1,227 translations;
+332 included, 13 pending and 15 excluded**. Public scope: 332 incidents,
+1,307 sources, 655 chronology events, 247 linked victims and 80 linked actors.
+All prior source rows, relationships and translations are preserved. All 46
+attached sources have separate follow-up dispositions, distinguishing fresh
+checks from historical audits and unavailable evidence; no blanket fresh-X
+verification is claimed.
+
+The guarded rollback rehearsal, application, repeat-application rejection,
+read-only preservation/integrity checks and one final clean restore passed.
+All 16 tables and 13 registry views match canonical hashes. This closes the
+shortlist, not a new certification of every unflagged record. No deployment,
+production write, new incident import or snapshot replacement occurred.
+Bilingual reason-label assertions pass; full `bun run check` is blocked by
+the pre-existing zero-byte `node_modules/tinyglobby/package.json`.
+Production currency, snapshot integration and full application validation
+remain release gates.
 
 ## Data model and initial decisions
 
@@ -165,30 +199,34 @@ dump, rather than adding a newer dump; the separate audit archive now retains
 the immutable original as explicitly required by the user. No Appwrite account,
 archive table, Storage file, Site deployment or production DNS was modified.
 
-The latest local dataset is **a preserved dump plus two ordered SQL deltas**,
-not the dump alone. Obtain all artifacts from
-[archive commit `6dc5aaa`](https://github.com/0bkevin/registrociberve/commit/6dc5aaa85be48553a4c48d4d5e0926351e48a943)
-and follow its
-[precision-correction instructions](https://github.com/0bkevin/registrociberve/blob/6dc5aaa85be48553a4c48d4d5e0926351e48a943/docs/incident-discovery-2026/adversarial-corrections-20260908.md):
+The latest local dataset is the **complete final follow-up dump**, available
+with its ledger, manifests and checks at
+[archive commit `f6d6f7b`](https://github.com/0bkevin/registrociberve/commit/f6d6f7b56af326a60564f8fe4f9f8a0567790ab0).
 
-1. Verify the SHA-256 below for `prod-full-dump.scope-followup-20260908.dump`
-   (checkpoint `73d592a`, still 347/4/9 with 1,204 translations).
+1. Obtain `local-dumps/prod-full-dump.followups-final-20260908.dump` and
+   verify its SHA-256 against the table below.
 2. Restore into an **empty local preparation database** named
-   `incident_registry_scope_followup_20260908_test`. Never replace an existing DB.
-3. Apply `blackout-exclusion-20260908.sql`, then
-   `adversarial-corrections-20260908.sql`, using `psql -v ON_ERROR_STOP=1`.
-   These scripts deliberately reject other database names and repeated application.
-4. Run `bun run docs/incident-discovery-2026/check-adversarial-corrections.ts`.
-   Expect 360 incidents, 1,411 sources, 1,207 translations and statuses 347/3/10.
-5. Use `adversarial-counts-20260908.json` for this prepared dataset. Do not use the
-   older manifest or run either earlier checkpoint check against these new totals.
+   `incident_registry_scope_followup_20260908_test`. Never replace an existing
+   database. The dump already contains migration 0010 and all accepted local
+   corrections; do not replay the decision SQL or any historical delta.
+3. Obtain `check-followups.ts` and all four JSON manifests (`followups-decisions-20260908.json`,
+   `followups-content-changes-20260908.json`, `followups-counts-20260908.json`
+   and `followups-canonical-hashes-20260908.json`) from
+   `docs/incident-discovery-2026/` in that archive. In the audit Docker
+   environment, run
+   `FOLLOWUPS_FINAL_ONLY=1 bun run docs/incident-discovery-2026/check-followups.ts`.
+   This read-only mode checks the final data against the 29 published hashes,
+   current translations, counts and evidence integrity without a baseline clone.
+   The default mode additionally compares against the preserved pre-batch clone.
+4. Expect 360 incidents, 1,411 sources, 1,227 translations and statuses
+   **332/13/15**. Use `followups-counts-20260908.json`, not an older manifest.
+5. Rebuild and validate the application snapshot from this prepared data only
+   as part of a separately authorized release. No production write is implied.
 
-A separate lightweight Luna screen of the other 355 records flagged 15 existing
-included records for individual scope/duplicate follow-up. See the pinned
-[screening queue](https://github.com/0bkevin/registrociberve/blob/6dc5aaa85be48553a4c48d4d5e0926351e48a943/docs/incident-discovery-2026/remaining-records-screen-20260908.md).
-None was automatically reclassified. This queue, production currency, snapshot
-integration and application validation remain release gates; the current count
-manifest describes prepared data, not certification that every record meets scope.
+The archive also preserves the earlier scope-follow-up dump and the three
+ordered blackout, adversarial and fifteen-record SQL deltas as an audit trail.
+The latest delta is local-name/content guarded and rejects repeat application.
+Do not apply any delta to the final dump or directly to production.
 
 For the initial PostgreSQL dataset, restore the initial scoped checkpoint into an empty database. It
 already contains migration 0010 and the decisions: do not replay them. To upgrade
@@ -207,7 +245,7 @@ and deploy that snapshot with this application release. Updating Appwrite's
 2. Set `PGLITE_SOURCE_SQL` to that export and run
    `bun run scripts/build-pglite-snapshot.ts`. For the latest prepared dataset,
    explicitly set `PGLITE_EXPECTED_COUNTS` to the obtained archive file
-   `docs/incident-discovery-2026/adversarial-counts-20260908.json`.
+   `docs/incident-discovery-2026/followups-counts-20260908.json`.
    The default `docs/incident-registry-counts.json` is only the initial fixture.
 3. Validate the resulting snapshot and application locally. The generated
    `snapshot.generated.ts` remains ignored; it is included in deployment packaging.
@@ -229,8 +267,8 @@ at [archive commit `bcf9635`](https://github.com/0bkevin/registrociberve/commit/
 They are not part of the application PR or its deployment upload. Local copies
 may remain ignored for release preparation. That original archive commit is
 historical, not the latest preparation input. In a fresh application checkout,
-obtain the follow-up dump and both deltas using the ordered preparation steps
-above, verify the dump SHA-256 below, and restore only into the named local DB.
+obtain the final follow-up dump and validation manifests using the preparation
+steps above, verify its SHA-256, and restore only into the named local DB.
 Do not overwrite the immutable original or replay historical audit SQL on the
 scoped dump. Merging either PR does not import data or deploy a new snapshot.
 
@@ -245,9 +283,10 @@ earlier dump artifacts and the initial decision mapping remain unchanged.
 |---|---|
 | Immutable `local-dumps/prod-full-dump.dump` | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` |
 | Previous `local-dumps/prod-full-dump.reviewed-in-progress.dump` | `625a5bb885c75d9d07ae4f78197608a06b8fbe1efd2d8b5800c47e9db02961f6` |
-| New `local-dumps/prod-full-dump.registry-scoped.dump` | `24b028c57ef85693d71a7a53bf4bcdbbd6433e0597440a8dd1fe7896bb562323` |
-| Base for latest local data (requires both deltas): `local-dumps/prod-full-dump.scope-followup-20260908.dump` | `d61596784ab636db2b138f2f3fa6ee73c2f7c6a9b051b1db66498b7ff80458ce` |
-| Generated local PGlite archive (rebuildable, not committed) | `96ab082c2d4604f28a9d367f8f2448f1d98f9aebcd49d6a54fcfcaaa91408246` |
+| Historical initial scoped `local-dumps/prod-full-dump.registry-scoped.dump` | `24b028c57ef85693d71a7a53bf4bcdbbd6433e0597440a8dd1fe7896bb562323` |
+| Historical pre-amendment `local-dumps/prod-full-dump.scope-followup-20260908.dump` | `d61596784ab636db2b138f2f3fa6ee73c2f7c6a9b051b1db66498b7ff80458ce` |
+| Latest complete `local-dumps/prod-full-dump.followups-final-20260908.dump` | `4d7b4a275e19eece1e892276a355b753545c7bd37a1acf71a60bcdf0a3a46801` |
+| Historical initial PGlite archive (rebuild required, not committed) | `96ab082c2d4604f28a9d367f8f2448f1d98f9aebcd49d6a54fcfcaaa91408246` |
 
 Initial scoped totals (before the follow-up above): 360 incidents, 1,411 sources, 717 chronology events, 261 victims,
 87 actors, 1,199 translations. Public included scope: 352 incidents, 1,389 sources,
@@ -255,7 +294,7 @@ Initial scoped totals (before the follow-up above): 360 incidents, 1,411 sources
 six excluded and two pending records, with their 22 evidence rows preserved.
 
 Historical application/initial-fixture validation commands (not a sign-off for
-the current dump-plus-deltas dataset):
+the current final follow-up dataset):
 
 - `bun run check` and `bun run build`.
 - `REGISTRY_TEST_DATABASE_URL=... bun run scripts/check-registry.ts` against both
