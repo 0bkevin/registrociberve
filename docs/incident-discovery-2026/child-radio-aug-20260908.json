@@ -1,0 +1,42 @@
+{
+	"id": "radio-fe-alegria-whatsapp-impersonation-2023-08-14",
+	"parent_id": "rdn-whatsapp-phishing-2023-07-21",
+	"victim_id": "victim-radio-fe-alegria-noticias",
+	"title_es": "Radio Fe y Alegría Noticias reportó llamadas de suplantación para solicitar códigos (14 de agosto de 2023)",
+	"title_en": "Radio Fe y Alegría Noticias reported impersonation calls seeking codes (14 August 2023)",
+	"description_es": "El 14 de agosto de 2023, según la síntesis de IPYS, Radio Fe y Alegría Noticias reportó intentos en los que personas desconocidas usaban la identidad del medio para llamar por WhatsApp y solicitar códigos o información. La fecha corresponde al reporte o alerta del intento, no a una fecha medida del primer contacto. La evidencia respalda un intento reportado de phishing y suplantación de identidad (impersonation_spoofing), pero no confirma entrega de códigos, toma de cuentas, compromiso técnico, exposición de datos, interrupción, pérdida financiera, cantidad de destinatarios ni operador. El artículo first-party de Radio del 8 de septiembre documenta recurrencia posterior, uso del logo y una negación oficial; es contexto de recurrencia, no prueba del corte del 14 de agosto, de éxito ni de una operación común. El post posterior de IPYS también pertenece a la misma familia y aporta contexto de fecha/procedencia, no prueba independiente del 14 de agosto.",
+	"description_en": "On 14 August 2023, according to IPYS's synthesis, Radio Fe y Alegría Noticias reported attempts in which unknown persons used the outlet's identity to call people on WhatsApp and request codes or information. The date is the report or warning date for the attempt, not a measured first-contact date. The evidence supports a reported phishing and identity-impersonation attempt (impersonation_spoofing), but does not establish code delivery, account takeover, technical compromise, data exposure, disruption, financial loss, recipient count or an operator. Radio's first-party 8 September article documents later recurrence, logo use and an official denial; it is recurrence context, not proof of the 14 August slice, success or a common operation. IPYS's later post is also from the same source family and supplies date/provenance context, not independent proof of 14 August.",
+	"status": "included",
+	"reason_es": "registry_criteria_met: reporte específico y fechado de intentos de actividad maliciosa dirigidos a usuarios mediante suplantación de Radio Fe y Alegría Noticias en WhatsApp para solicitar códigos o información. Se registra el intento reportado, sin confirmar entrega, toma de cuentas, acceso técnico, datos afectados, pérdida financiera u operador; la fecha es de reporte o alerta y el inicio real permanece desconocido.",
+	"reason_en": "registry_criteria_met: specific dated report of malicious attempts directed at users through impersonation of Radio Fe y Alegría Noticias on WhatsApp to request codes or information. The reported attempt is recorded without establishing delivery, account takeover, technical access, affected data, financial loss or an operator; the date is a report or warning date and the actual onset remains unknown.",
+	"date": "2023-08-14",
+	"report_date": "2023-08-14",
+	"official_date": null,
+	"date_confidence": "medium",
+	"category": "fraud",
+	"subcategory": "phishing",
+	"class_source_id": "audit-src-rdn-whatsapp-phishing-2023-07-21-1",
+	"impact_es": "Intentos reportados dirigidos a usuarios o audiencia de Radio Fe y Alegría Noticias por WhatsApp, usando la identidad del medio para pedir códigos o información. No se confirma entrega de códigos, toma de cuentas, acceso a sistemas, datos obtenidos o expuestos, interrupción, pérdida financiera, cantidad de destinatarios ni éxito del engaño; el actor permanece desconocido.",
+	"official": false,
+	"sources": [
+		{
+			"id": "audit-src-rdn-whatsapp-phishing-2023-07-21-1",
+			"claim": "La síntesis de IPYS/Voces del Sur indica que Radio Fe y Alegría Noticias reportó llamadas del 14 de agosto en las que se usaba la identidad del medio para solicitar códigos o información por WhatsApp.",
+			"purpose": "primary",
+			"limits": "Es una síntesis retrospectiva primaria-adyacente, no una medición técnica ni una confirmación independiente del corte de Radio. Su lenguaje general sobre pérdida de cuentas es contexto del modus operandi y no un resultado de este caso; no establece entrega de códigos, toma de cuentas, compromiso técnico, datos, destinatarios, duración, operador u operación común. La página, posts e imágenes fueron inspeccionados en la auditoría histórica del 1 de septiembre de 2026; no se reclama acceso fresco ni repetición de investigación."
+		},
+		{
+			"id": "audit-row122-ipys-x-1691953755669901803",
+			"claim": "El post exacto de IPYS del 16 de agosto de 2023 nombra a Radio Fe y Alegría entre los medios que denunciaron suplantación por WhatsApp por personas desconocidas.",
+			"purpose": "context",
+			"limits": "Es la misma familia de fuente IPYS y aporta contexto de procedencia y fecha de la publicación posterior, pero no prueba el 14 de agosto ni constituye corroboración independiente. No demuestra llamadas exitosas, entrega de códigos, toma de cuentas, acceso técnico, datos, cantidad de usuarios u operador. La tarjeta y sus imágenes fueron inspeccionadas históricamente el 1 de septiembre de 2026; no se usa una comprobación nueva."
+		},
+		{
+			"id": "audit-row122-radio-20230908",
+			"claim": "El artículo first-party de Radio Fe y Alegría del 8 de septiembre informa de nuevos reportes de llamadas que solicitaban códigos de WhatsApp, uso del logo de la red y la negación oficial del medio.",
+			"purpose": "context",
+			"limits": "Es una publicación posterior sobre recurrencia y contexto operativo; no prueba que las llamadas del 14 de agosto tuvieran éxito ni que fueran la misma operación. No establece entrega de códigos, toma de cuentas, compromiso técnico, datos, destinatarios u operador. La página y sus imágenes fueron inspeccionadas en la auditoría histórica el 1 de septiembre de 2026; no se reclama acceso fresco."
+		}
+	],
+	"owner_packet": "docs/incident-discovery-2026/child-radio-aug-20260908.md"
+}

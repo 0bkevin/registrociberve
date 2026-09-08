@@ -1,0 +1,42 @@
+{
+	"id": "qpev-whatsapp-impersonation-2023-08-16",
+	"parent_id": "rdn-whatsapp-phishing-2023-07-21",
+	"victim_id": "victim-qpev",
+	"title_es": "QPEV alertó sobre un perfil que usaba su identidad para llamar a usuarios (16 de agosto de 2023)",
+	"title_en": "QPEV warned about a profile using its identity to call users (16 August 2023)",
+	"description_es": "El 16 de agosto de 2023, Qué Pasa En Venezuela (QPEV) alertó que un número o perfil no afiliado usaba la identidad del medio y llamaba a usuarios, y pidió tomar precauciones. La evidencia documenta un intento reportado de phishing y suplantación de identidad, pero el post exacto no muestra entrega de códigos, toma de cuentas ni acceso técnico; tampoco establece datos obtenidos o expuestos, interrupción, pérdida financiera, número de destinatarios ni operador. El timestamp de la alerta de primera parte es 15:34:09 UTC y fecha la advertencia pública, no el inicio medido de las llamadas.",
+	"description_en": "On 16 August 2023, Qué Pasa En Venezuela (QPEV) warned that an unaffiliated number or profile was using the outlet's identity to call users and urged precautions. The evidence documents a reported phishing and identity-impersonation attempt, but the exact post does not show code delivery, account takeover or technical access; it also does not establish data obtained or exposed, disruption, financial loss, recipient count or an operator. The first-party warning timestamp is 15:34:09 UTC and dates the public warning, not a measured start of the calls.",
+	"status": "included",
+	"reason_es": "registry_criteria_met: alerta oficial, específica y fechada de QPEV sobre un número/perfil no afiliado que usaba su identidad para llamar a usuarios. Se incluye como intento calificado de phishing y suplantación; no se infieren códigos entregados, toma de cuentas, acceso técnico, datos afectados, pérdida financiera ni operador.",
+	"reason_en": "registry_criteria_met: specific dated official QPEV warning that an unaffiliated number/profile used its identity to call users. It is included as a qualified phishing and impersonation attempt; code delivery, account takeover, technical access, affected data, financial loss and an operator are not inferred.",
+	"date": "2023-08-16",
+	"report_date": "2023-08-16",
+	"official_date": "2023-08-16",
+	"date_confidence": "high",
+	"category": "fraud",
+	"subcategory": "phishing",
+	"class_source_id": "audit-row122-qpev-x-1691835745034523006",
+	"impact_es": "Usuarios/audiencia fueron objetivo de llamadas que usaban la identidad de QPEV, según la alerta de primera parte. No se confirma entrega de códigos, toma de cuentas, acceso técnico, datos obtenidos o expuestos, interrupción, conteo de destinatarios, pérdida financiera, operador ni éxito del engaño.",
+	"official": true,
+	"sources": [
+		{
+			"id": "audit-row122-qpev-x-1691835745034523006",
+			"claim": "El post exacto de QPEV del 16 de agosto de 2023, con timestamp 15:34:09 UTC, advierte que un número/perfil no afiliado usaba la identidad del medio y estaba llamando a usuarios, y pide tomar precauciones.",
+			"purpose": "primary",
+			"limits": "La frase sobre llamar para hackear expresa propósito advertido, no prueba código entregado, toma de cuenta, acceso técnico, datos, conteo de usuarios ni operador. La tarjeta, texto, timestamp y captura del perfil de WhatsApp fueron inspeccionados en la auditoría histórica del 1 de septiembre de 2026; no se reclama acceso fresco."
+		},
+		{
+			"id": "audit-src-rdn-whatsapp-phishing-2023-07-21-1",
+			"claim": "La síntesis retrospectiva de IPYS/Voces del Sur identifica el aviso de QPEV del 16 de agosto y describe a personas desconocidas usando identidades de medios para solicitar códigos o información por WhatsApp.",
+			"purpose": "corroborating",
+			"limits": "Es una síntesis dependiente de reportes de víctimas, no corroboración técnica independiente. El lenguaje general sobre pérdida de cuentas es contexto de modus operandi y no resultado de QPEV; no establece entrega de códigos, takeover, acceso, datos, destinatarios ni actor. La inspección es la auditoría histórica del 1 de septiembre de 2026."
+		},
+		{
+			"id": "audit-row122-ipys-x-1691953755669901803",
+			"claim": "El post exacto de IPYS del 16 de agosto de 2023 nombra a QPEV entre los medios que reportaron suplantación por WhatsApp por personas desconocidas.",
+			"purpose": "context",
+			"limits": "Pertenece a la misma familia IPYS y su timestamp 23:23:04 UTC aporta procedencia del nombramiento, no una fecha anterior de llamadas ni confirmación independiente. No demuestra códigos entregados, toma de cuenta, acceso técnico, datos, cantidad de usuarios ni operador; fue inspeccionado históricamente, no nuevamente aquí."
+		}
+	],
+	"owner_packet": "docs/incident-discovery-2026/child-qpev-aug-20260908.md"
+}

@@ -1,0 +1,713 @@
+[
+  {
+    "file": "child-cofavic-dec-20260908.json",
+    "owner": "/root/child_cofavic_dec",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the individual child proposal and each allocated source claim/limitation with the preserved parent graph. Historical browser/source audit carried forward, no fresh availability claim. Parent and all original sources retained outside counting; only child-scoped claims copied. No aggregate actor or severity inherited.",
+    "overrides": {
+      "sources": [
+        {
+          "id": "HxhqfQQJHdDKuG1goV4nY",
+          "claim": "FLD informó retrospectivamente de un ataque similar contra COFAVIC el 20 de diciembre de 2016; calificó como creencia la posible represalia.",
+          "purpose": "primary",
+          "limits": "Sin comprobación técnica independiente del método, actor o impacto; la inspección de la URL es la auditoría histórica conservada."
+        },
+        {
+          "id": "JOVnywyXDZhpxPwwMmPe0",
+          "claim": "Versión inglesa del mismo relato retrospectivo de FLD sobre el 20 de diciembre de 2016.",
+          "purpose": "context",
+          "limits": "Traducción paralela, no corroboración independiente; prevalece el motivo cauteloso de la versión española."
+        }
+      ],
+      "reason_es": "Alegación retrospectiva fechada en una única familia de fuentes institucionales; faltan corroboración contemporánea y evidencia del efecto técnico. Las dos versiones lingüísticas no son confirmaciones independientes.",
+      "reason_en": "Dated retrospective allegation from one institutional source family; contemporary corroboration and evidence of technical effects are missing. The two language versions are not independent confirmations.",
+      "events": [
+        {
+          "date": "2016-12-20",
+          "type": "claim",
+          "description": "FLD registró retrospectivamente el presunto ataque del 20 de diciembre.",
+          "raw": "Fecha del episodio según FLD, publicada 29 de marzo de 2017; inicio técnico desconocido."
+        },
+        {
+          "date": "2017-03-29",
+          "type": "disclosure",
+          "description": "FLD publicó el relato retrospectivo del episodio de diciembre.",
+          "raw": "Fecha de publicación, no segundo ataque."
+        }
+      ]
+    }
+  },
+  {
+    "file": "child-cofavic-mar-20260908.json",
+    "owner": "/root/child_cofavic_mar",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the individual child proposal and each allocated source claim/limitation with the preserved parent graph. Historical browser/source audit carried forward, no fresh availability claim. Parent and all original sources retained outside counting; only child-scoped claims copied. No aggregate actor or severity inherited.",
+    "overrides": {
+      "sources": [
+        {
+          "id": "audit-src-cofavic-x-843907585304616960",
+          "claim": "COFAVIC reportó el 20 de marzo la inhabilitación temporal de su portal y trabajos de restauración.",
+          "purpose": "primary",
+          "limits": "Sin comprobación técnica independiente del método, actor o impacto; la inspección de la URL es la auditoría histórica conservada."
+        },
+        {
+          "id": "HxhqfQQJHdDKuG1goV4nY",
+          "claim": "FLD reportó pérdida de acceso al portal el 20 de marzo y recuperación administrativa tras unas cuatro horas.",
+          "purpose": "corroborating",
+          "limits": "Cuatro horas de recuperación administrativa, no medición de caída pública; excluir el episodio de diciembre."
+        },
+        {
+          "id": "JOVnywyXDZhpxPwwMmPe0",
+          "claim": "Versión inglesa del mismo relato de FLD sobre la pérdida y recuperación del acceso administrativo en marzo.",
+          "purpose": "context",
+          "limits": "Misma fuente institucional traducida; no confirmación independiente."
+        },
+        {
+          "id": "kkGf9hX6d_TlPDrjRnzKL",
+          "claim": "El cuerpo reproduce el aviso de COFAVIC del 20 de marzo y la inhabilitación temporal.",
+          "purpose": "corroborating",
+          "limits": "La fecha visible 15 de marzo precede al aviso citado: anomalía de publicación, no fecha del incidente."
+        },
+        {
+          "id": "audit-src-cofavic-joint-2017-03-21",
+          "claim": "Nueve ONG reportaron el 21 de marzo la suspensión durante varias horas del portal atacado el día anterior y su retorno.",
+          "purpose": "corroborating",
+          "limits": "Sin telemetría ni duración exacta; resguardar información no demuestra ausencia de exposición."
+        }
+      ],
+      "reason_es": "Episodio de marzo delimitado por la declaración de la víctima y una comunicación contemporánea de ONG. Se incluye el reporte de inhabilitación, no una confirmación técnica del método, actor o duración.",
+      "reason_en": "March episode bounded by the victim statement and a contemporary NGO communication. The reported unavailability is included, not technical confirmation of method, actor or duration.",
+      "events": [
+        {
+          "date": "2017-03-20",
+          "type": "claim",
+          "description": "COFAVIC reportó la inhabilitación temporal del portal y su restauración.",
+          "raw": "2017-03-20T19:30:22Z / 15:30 VET; fecha del reporte, no inicio técnico."
+        },
+        {
+          "date": "2017-03-20",
+          "type": "remediation",
+          "description": "Según FLD, se recuperó el acceso administrativo tras aproximadamente cuatro horas; no es tiempo medido de caída pública.",
+          "raw": "Recuperación administrativa reportada retrospectivamente; hora exacta no establecida."
+        }
+      ]
+    }
+  },
+  {
+    "file": "child-conviasa-aug2-20260908.json",
+    "owner": "/root/child_conviasa_aug2",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the individual child proposal and each allocated source claim/limitation with the preserved parent graph. Historical browser/source audit carried forward, no fresh availability claim. Parent and all original sources retained outside counting; only child-scoped claims copied. No aggregate actor or severity inherited.",
+    "overrides": {
+      "sources": [
+        {
+          "id": "rsq5Nm8u7bbeRPqrRFs56",
+          "claim": "Reproduce la atribución ministerial a Anonymous y la afirmación de resguardo de información del primer reporte del 2 de agosto.",
+          "purpose": "primary",
+          "limits": "Sin comprobación técnica independiente del método, actor o impacto; la inspección de la URL es la auditoría histórica conservada."
+        },
+        {
+          "id": "Kevz2WRQsDmriO2kEi-5L",
+          "claim": "Copia de EFE de la denuncia oficial inicial de Conviasa.",
+          "purpose": "corroborating",
+          "limits": "Misma declaración, no observación técnica independiente; conservar archivo y fechas históricas."
+        },
+        {
+          "id": "audit-row159-aviacionline-20240803",
+          "claim": "Aviacionline citó usuarios que observaron el portal caído en la tarde del 2 de agosto.",
+          "purpose": "corroborating",
+          "limits": "Usuarios no identificados; sin sondas ni duración o causalidad medida."
+        },
+        {
+          "id": "TSnBPNrUGkQvFxZ_QwZfk",
+          "claim": "Mención contextual de la denuncia ministerial inicial de Conviasa.",
+          "purpose": "context",
+          "limits": "La caída específica del otro objetivo del artículo no se atribuye a Conviasa."
+        },
+        {
+          "id": "OL-nNpBhi29JThpcb16U9",
+          "claim": "",
+          "purpose": "context",
+          "limits": "Cuerpo y archivo no recuperados; conserva solo procedencia, ningún contenido verificado."
+        },
+        {
+          "id": "bc1ca1333cc5f638cbd1a",
+          "claim": "Repetición contextual de la denuncia inicial de Conviasa en una lista de campaña.",
+          "purpose": "context",
+          "limits": "La lista de 325 sitios no prueba el mecanismo ni impacto de Conviasa."
+        }
+      ],
+      "reason_es": "Reporte oficial de un objetivo concreto y observación de disponibilidad de la tarde del 2 de agosto. Se mantiene el carácter presunto, sin atribución técnica ni efectos operativos inferidos.",
+      "reason_en": "Official report concerning a specific target and an availability observation from the afternoon of 2 August. Retained as alleged, without technical attribution or inferred operational effects."
+    }
+  },
+  {
+    "file": "child-conviasa-aug11-20260908.json",
+    "owner": "/root/child_conviasa_aug11",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the individual child proposal and each allocated source claim/limitation with the preserved parent graph. Historical browser/source audit carried forward, no fresh availability claim. Parent and all original sources retained outside counting; only child-scoped claims copied. No aggregate actor or severity inherited. Root corrected same-day wording and attacker_claimed_at to 10-August VET, preserving 11-August UTC raw timestamp and official-report anchor. Actor-controlled timeout is not independently measured impact; aggregate actor aliases are not inherited.",
+    "overrides": {
+      "sources": [
+        {
+          "id": "8ICFHCJqdlxtuzzeADeDp",
+          "claim": "Reporta la denuncia ministerial del 11 de agosto de un nuevo ataque contra el portal de Conviasa y que fue neutralizado.",
+          "purpose": "corroborating",
+          "limits": "Una sola línea de declaración oficial; la página exacta no está disponible y no aporta telemetría, mecanismo, duración ni atribución técnica. El contenido sobre otros sistemas de transporte queda fuera de este hijo."
+        },
+        {
+          "id": "xfrY-R-uSPe_8k_m4cpQh",
+          "claim": "La publicación exacta de @White_Hunters del 2024-08-11T00:42:36Z afirma que el portal estaba caído y su imagen Check-Host de 1144×768 nombra www.conviasa.aero y muestra timeouts.",
+          "purpose": "primary",
+          "limits": "La hora equivalente es 2024-08-10T20:42:36 VET. La imagen controlada por el actor carece de hora visible de captura, telemetría cruda y reporte permanente reproducible; no prueba DDoS, causalidad, duración ni impacto operativo."
+        },
+        {
+          "id": "Iia-a2v48UJICHsU3UlN_",
+          "claim": "Reporta la declaración ministerial del 11 de agosto de que el portal de Conviasa sufrió un ataque nuevo y que fue neutralizado.",
+          "purpose": "corroborating",
+          "limits": "Es una reproducción secundaria de la misma denuncia gubernamental, sin medición independiente. Las referencias ajenas al episodio del portal quedan excluidas de este hijo."
+        },
+        {
+          "id": "Al_U2ME0KUNXLxkOFCb84",
+          "claim": "Reporta la denuncia del 11 de agosto sobre Conviasa y una declaración de recuperación del 21 de agosto, publicada el 22; la segunda es contexto de recuperación de este mismo hijo.",
+          "purpose": "context",
+          "limits": "Fuente traducida y derivada; la recuperación no es un ataque adicional. La mayor parte del artículo trata un reclamo distinto sobre ASTRA/CNE y no se asigna a Conviasa."
+        }
+      ],
+      "reason_es": "reporte oficial calificado y reclamo específico de disponibilidad contra un portal identificado; alcance técnico no confirmado.",
+      "reason_en": "qualified official report and target-specific availability claim against an identified portal; technical scope unconfirmed.",
+      "description_es": "El 11 de agosto de 2024, Últimas Noticias reportó que el ministro de Transporte y presidente de Conviasa, Ramón Velásquez Araguayán, denunció un nuevo presunto ataque contra el portal público de Conviasa y afirmó que había sido neutralizado. El 10 de agosto a las 20:42:36 VET (11 de agosto a las 00:42:36 UTC), @White_Hunters afirmó haber derribado www.conviasa.aero y adjuntó una captura Check-Host con timeouts. El 21 de agosto, una nota publicada el 22 informó que Conviasa se había recuperado; es una actualización de recuperación, no un ataque adicional. La evidencia respalda un reporte oficial y un reclamo de actor sobre disponibilidad, pero no confirma DDoS, duración, causa, acceso o pérdida de datos, afectación de vuelos o reservas, sistemas internos ni atribución técnica.",
+      "description_en": "On 11 August 2024, Últimas Noticias reported that Venezuela's transport minister and Conviasa president, Ramón Velásquez Araguayán, denounced a new alleged attack against Conviasa's public portal and said it had been neutralized. On 10 August at 20:42:36 VET (11 August at 00:42:36 UTC), @White_Hunters claimed to have taken down www.conviasa.aero and attached a Check-Host screenshot showing timeouts. On 21 August, a report published on the 22nd said Conviasa had recovered; this is a recovery update, not an additional attack. The evidence supports an official report and an actor availability claim, but does not confirm DDoS, duration, cause, data access or loss, flight or reservation impact, internal systems impact, or technical attribution.",
+      "attacker_date": "2024-08-10",
+      "events": [
+        {
+          "date": "2024-08-10",
+          "type": "claim",
+          "description": "@White_Hunters difundió un reclamo de caída del portal con una captura de timeouts.",
+          "raw": "2024-08-11T00:42:36Z = 2024-08-10T20:42:36 VET; sin hora de captura ni causalidad demostrada."
+        },
+        {
+          "date": "2024-08-11",
+          "type": "disclosure",
+          "description": "El ministro denunció un nuevo ataque contra el portal y dijo que fue neutralizado.",
+          "raw": "Fecha de la declaración reportada; no se conoce el inicio técnico."
+        },
+        {
+          "date": "2024-08-21",
+          "type": "update",
+          "description": "Una nota publicada el 22 de agosto recogió una declaración de recuperación de Conviasa del 21.",
+          "raw": "Actualización de recuperación reportada, no nueva intrusión ni duración medida."
+        }
+      ]
+    }
+  },
+  {
+    "file": "child-palpitar-dec15-20260908.json",
+    "owner": "/root/child_palpitar_dec15",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the individual child proposal and each allocated source claim/limitation with the preserved parent graph. Historical browser/source audit carried forward, no fresh availability claim. Parent and all original sources retained outside counting; only child-scoped claims copied. No aggregate actor or severity inherited. Root rejects equating included status with forensic confirmation: pending here concerns unresolved unauthorized-access versus removal/policy causation. No blanket forensic requirement. The 15-December X post is a replacement-channel warning, not an explicit hack report; first allocated explicit attack report is IPYS 29 December. Keep reported event date15December distinct.",
+    "overrides": {
+      "sources": [
+        {
+          "id": "_pVmJzgTqSFFuQFkgtxvv",
+          "claim": "La entrevista de Espacio Público informó retrospectivamente que una cuenta de Palpitar Merideño fue convertida en “Palpitar Trujillano 1” y que esa primera cuenta alternativa fue reportada como hackeada y eliminada el 15 de diciembre de 2022; IPYS aporta la forma exacta del handle @palpitartrujillano1.",
+          "purpose": "primary",
+          "limits": "Relato de la víctima recogido por una fuente periodística: no aporta logs de Meta, inicio de sesión, método, credenciales, artefacto forense, actor, datos accedidos o causa común. La comprobación de atomicidad no es una nueva auditoría de las ocho fuentes."
+        },
+        {
+          "id": "yBtkswIQ__YONf8FByYS0",
+          "claim": "El apartado de Palpitar del alerta de IPYS Venezuela nombra @palpitartrujillano1 dentro de la secuencia de cuentas reportadas como eliminadas o hackeadas en diciembre de 2022, correspondiente al episodio del 15 de diciembre.",
+          "purpose": "primary",
+          "limits": "IPYS reporta la denuncia y no es Meta, el proveedor de la cuenta ni una fuente de telemetría; no prueba acceso, método, credenciales, actor, datos o una causa común. Su sección sobre Noticia y Punto y bloqueo DNS no es evidencia de este hijo."
+        },
+        {
+          "id": "audit-row105-palpitar-x-1603560741398880256",
+          "claim": "El post de primera parte de Palpitar Trujillano del 15 de diciembre de 2022 dirige a @palpitartrujillanooficial, documentando el canal de reemplazo posterior a la pérdida reportada de @palpitartrujillano1.",
+          "purpose": "timeline",
+          "limits": "El post y su material adjunto documentan aftermath/reemplazo, no demuestran por sí solos el hackeo, la eliminación, un inicio de sesión no autorizado, el mecanismo, credenciales, actor o datos. La revisión visual corresponde a la auditoría histórica del 1 de septiembre de 2026; no se hace una afirmación de acceso fresco."
+        }
+      ],
+      "reason_es": "Alegación delimitada de pérdida de cuenta reportada por Palpitar. No se ha distinguido suficientemente una toma de cuenta de una eliminación o aplicación de política de plataforma. Se conserva pendiente sin afirmar falsedad ni exigir que todo incidente incluido tenga peritaje técnico.",
+      "reason_en": "Bounded account-loss allegation reported by Palpitar. Account takeover has not been sufficiently distinguished from removal or platform-policy enforcement. Retained pending without declaring it false or requiring every included incident to have forensic evidence.",
+      "report_date": "2022-12-29"
+    }
+  },
+  {
+    "file": "child-palpitar-dec20-20260908.json",
+    "owner": "/root/child_palpitar_dec20",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the individual child proposal and each allocated source claim/limitation with the preserved parent graph. Historical browser/source audit carried forward, no fresh availability claim. Parent and all original sources retained outside counting; only child-scoped claims copied. No aggregate actor or severity inherited. Root rejects equating included status with forensic confirmation: pending here concerns unresolved unauthorized-access versus removal/policy causation. No blanket forensic requirement.",
+    "overrides": {
+      "sources": [
+        {
+          "id": "_pVmJzgTqSFFuQFkgtxvv",
+          "claim": "La entrevista de Espacio Público relata que Palpitar reportó como hackeada la cuenta de reemplazo correspondiente al 20 de diciembre y documenta la secuencia de cuentas alternativas.",
+          "purpose": "primary",
+          "limits": "Entrevista de la víctima y cronología, no registros de Meta, prueba forense, método, credenciales, actor común, acceso a datos o confirmación técnica. Solo se asigna el segmento del 20 de diciembre; los hechos del 10, 15 y 25 de diciembre quedan fuera."
+        },
+        {
+          "id": "yBtkswIQ__YONf8FByYS0",
+          "claim": "La sección de Palpitar en la alerta de IPYS reporta la alegación del 20 de diciembre contra el canal/cuenta @PalpitarTrujillanoOficial dentro de la secuencia de cuentas alternativas.",
+          "purpose": "primary",
+          "limits": "IPYS transmite la alegación y no aporta login, método, telemetría, credenciales, actor, impacto de datos o causa común. Solo se usa el segmento Palpitar del 20 de diciembre; no se asignan la suspensión del 10, las cuentas del 15/25 ni la sección de Noticia y Punto/ISP."
+        },
+        {
+          "id": "audit-row105-palpitar-x-1605343924419182593",
+          "claim": "La publicación de primera parte de Palpitar del 20 de diciembre caracteriza el hecho como el tercer ataque en diez días y el comunicado adjunto reporta que el canal de Instagram fue temporalmente silenciado.",
+          "purpose": "primary",
+          "limits": "Comunicado de la víctima, no logs de Meta ni prueba de acceso no autorizado, método, robo de credenciales, actor común, acceso interno o datos. La inspección exacta de texto y comunicado fue histórica (2026-09-01 UTC); no se afirma disponibilidad actual."
+        }
+      ],
+      "reason_es": "Alegación delimitada de pérdida de cuenta reportada por Palpitar. No se ha distinguido suficientemente una toma de cuenta de una eliminación o aplicación de política de plataforma. Se conserva pendiente sin afirmar falsedad ni exigir que todo incidente incluido tenga peritaje técnico.",
+      "reason_en": "Bounded account-loss allegation reported by Palpitar. Account takeover has not been sufficiently distinguished from removal or platform-policy enforcement. Retained pending without declaring it false or requiring every included incident to have forensic evidence."
+    }
+  },
+  {
+    "file": "child-palpitar-dec25-20260908.json",
+    "owner": "/root/child_palpitar_dec25",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the individual child proposal and each allocated source claim/limitation with the preserved parent graph. Historical browser/source audit carried forward, no fresh availability claim. Parent and all original sources retained outside counting; only child-scoped claims copied. No aggregate actor or severity inherited. Root rejects equating included status with forensic confirmation: pending here concerns unresolved unauthorized-access versus removal/policy causation. No blanket forensic requirement.",
+    "overrides": {
+      "sources": [
+        {
+          "id": "_pVmJzgTqSFFuQFkgtxvv",
+          "claim": "La entrevista de Espacio Público informa retrospectivamente que la última cuenta de Instagram creada por Palpitar Trujillano fue reportada como hackeada y retirada de las búsquedas el 25 de diciembre de 2022, dentro de la secuencia de pérdidas de cuentas alternativas.",
+          "purpose": "primary",
+          "limits": "Relato de la víctima recogido por una fuente periodística: no aporta logs de Meta, inicio de sesión, método, credenciales, artefacto forense, actor, datos accedidos o causa común. Solo se asigna el segmento del 25 de diciembre; la entrevista también menciona otros eventos que quedan fuera de este hijo. La reapertura del 2026-09-08 fue una comprobación de atomicidad, no una nueva auditoría de las ocho fuentes."
+        },
+        {
+          "id": "yBtkswIQ__YONf8FByYS0",
+          "claim": "El apartado de Palpitar en la alerta de IPYS Venezuela reporta la alegación del 25 de diciembre contra @palpitartrujillanoficial, identificada como la última cuenta creada por el medio y como parte de la secuencia de cuentas reportadas como eliminadas o hackeadas.",
+          "purpose": "primary",
+          "limits": "IPYS transmite la alegación institucional y no es Meta, el proveedor de la cuenta ni una fuente de telemetría; no prueba acceso, método, credenciales, actor, datos o una causa común. Solo se usa el segmento Palpitar del 25 de diciembre. La sección de Noticia y Punto y posible bloqueo DNS no es evidencia de este hijo."
+        },
+        {
+          "id": "audit-row105-palpitar-x-1607472675877707779",
+          "claim": "El comunicado oficial publicado por Palpitar Trujillano el 26 de diciembre de 2022 reporta que @palpitartrujillanoficial fue hackeada y retirada de las búsquedas el 25 de diciembre, y señala que otros canales de publicación permanecían activos.",
+          "purpose": "primary",
+          "limits": "Comunicado formal de la víctima: establece lo que Palpitar reportó, no acceso técnico, inicio de sesión no autorizado, credenciales comprometidas, confirmación de Meta, autoría común, compromiso interno ni exfiltración. La publicación, texto y comunicado adjunto fueron inspeccionados históricamente en Chromium el 2026-09-01 UTC; no se afirma disponibilidad actual ni una comprobación nueva."
+        }
+      ],
+      "reason_es": "Alegación delimitada de pérdida de cuenta reportada por Palpitar. No se ha distinguido suficientemente una toma de cuenta de una eliminación o aplicación de política de plataforma. Se conserva pendiente sin afirmar falsedad ni exigir que todo incidente incluido tenga peritaje técnico.",
+      "reason_en": "Bounded account-loss allegation reported by Palpitar. Account takeover has not been sufficiently distinguished from removal or platform-policy enforcement. Retained pending without declaring it false or requiring every included incident to have forensic evidence.",
+      "events": [
+        {
+          "date": "2022-12-25",
+          "type": "claim",
+          "description": "Según el comunicado posterior, Palpitar perdió la cuenta @palpitartrujillanoficial el 25 de diciembre.",
+          "raw": "Fecha reportada del hecho, no login técnico medido."
+        },
+        {
+          "date": "2022-12-26",
+          "type": "disclosure",
+          "description": "Palpitar publicó el comunicado que denunció hackeo y retirada de búsquedas de la cuenta.",
+          "raw": "2022-12-26T20:25:25Z; denuncia del día anterior, no nuevo ataque."
+        }
+      ]
+    }
+  },
+  {
+    "file": "child-noticiero-2019-20260908.json",
+    "owner": "/root/child_noticiero_2019",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the individual child proposal and each allocated source claim/limitation with the preserved parent graph. Historical browser/source audit carried forward, no fresh availability claim. Parent and all original sources retained outside counting; only child-scoped claims copied. No aggregate actor or severity inherited. Root corrected wording that could date the interview to August; interview publication is October5. New victim website/domain remain null rather than inventing unverified identity metadata.",
+    "overrides": {
+      "sources": [
+        {
+          "id": "audit-row85-cronica-20191005",
+          "claim": "La entrevista publicada el 5 de octubre de 2019 recoge que el director de Noticiero Digital describió el último DDoS del 30 de agosto al 3 de septiembre: unos 50 millones de solicitudes en un día, saturación de la base de datos y casi cinco días de inaccesibilidad.",
+          "purpose": "primary",
+          "limits": "Relato de entrevista y periodismo contemporáneo: no aporta telemetría cruda, medición reproducible, protocolo, infraestructura, hora exacta de recuperación, evidencia forense, impacto de datos ni atribución técnica. Los demás medios y la alegación anónima CANTV–CEOFANB del artículo quedan fuera de este hijo."
+        },
+        {
+          "id": "EJt9N3NpOnt-I2uqsjJ4M",
+          "claim": "Freedom House nombra a Noticiero Digital entre los medios reportados como víctimas de DDoS durante su período de cobertura del 1 de junio de 2019 al 31 de mayo de 2020.",
+          "purpose": "context",
+          "limits": "Contexto institucional dependiente: no fecha de manera independiente el episodio del 30 de agosto, no verifica la cifra de solicitudes ni aporta telemetría. El período de cobertura no es una fecha de incidente y no se asigna su hipótesis militar a este hijo."
+        }
+      ],
+      "reason_es": "entrevista del director de Noticiero Digital reportada por Crónica Uno identifica actividad maliciosa contra un portal nombrado y un impacto concreto de disponibilidad; volumen, técnica DDoS y atribución permanecen sin confirmación técnica.",
+      "reason_en": "a Crónica Uno report of the Noticiero Digital director’s interview identifies malicious activity against a named portal and a concrete availability impact; volume, DDoS technique and attribution remain technically unconfirmed.",
+      "description_es": "En una entrevista publicada el 5 de octubre de 2019, el director de Noticiero Digital situó el último DDoS entre el 30 de agosto y el 3 de septiembre y dijo que elevó las solicitudes a unos 50 millones en un día, saturó la base de datos y dejó la página inaccesible casi cinco días. El relato de entrevista respalda un episodio reportado de indisponibilidad contra el portal, pero no publica telemetría cruda ni confirma de manera independiente el volumen, la técnica DDoS, el actor, el acceso interno, la exposición o pérdida de datos, ni una campaña común. El 5 de octubre es la publicación de Crónica Uno, no el inicio del ataque.",
+      "description_en": "In an interview published on 5 October 2019, Noticiero Digital’s director dated the latest DDoS to 30 August–3 September and said it raised requests to about 50 million in one day, saturated the database and left the page inaccessible for almost five days. The interview account supports a reported availability episode against the portal, but it publishes no raw telemetry and does not independently confirm the volume, DDoS technique, actor, internal access, data exposure or loss, or a common campaign. 5 October is Crónica Uno’s publication date, not the attack start.",
+      "availability_reported": true,
+      "events": [
+        {
+          "date": "2019-08-30",
+          "type": "claim",
+          "description": "El director situó el inicio del episodio reportado el 30 de agosto.",
+          "raw": "Fecha retrospectiva del intervalo reportado; no telemetría."
+        },
+        {
+          "date": "2019-09-03",
+          "type": "update",
+          "description": "Según el director, terminó el intervalo de casi cinco días de inaccesibilidad.",
+          "raw": "Extremo del intervalo reportado, no hora medida de recuperación."
+        },
+        {
+          "date": "2019-10-05",
+          "type": "disclosure",
+          "description": "Crónica Uno publicó la entrevista sobre este episodio.",
+          "raw": "Fecha de publicación, no otro ataque."
+        }
+      ]
+    }
+  },
+  {
+    "file": "child-cnve-2019-20260908.json",
+    "owner": "/root/child_cnve_2019",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the individual child proposal and each allocated source claim/limitation with the preserved parent graph. Historical browser/source audit carried forward, no fresh availability claim. Parent and all original sources retained outside counting; only child-scoped claims copied. No aggregate actor or severity inherited. Root uses broader availability classification from primary SNTP report; DDoS remains source-qualified context. Dependent/partial are normalized to valid corroborating/context purposes. New victim name CNVE24 only, domain/website null.",
+    "overrides": {
+      "sources": [
+        {
+          "id": "audit-row85-sntp-x-20190914",
+          "claim": "La tarjeta exacta de SNTP del 14 de septiembre de 2019 informa que CNVE24 llevaba más de doce horas bajo ataques cibernéticos y que había reportado más de mil ataques contra su plataforma.",
+          "purpose": "primary",
+          "limits": "Reporte institucional sin adjuntos, logs ni telemetría. La publicación es una observación/report date, no el inicio; 'más de mil ataques' no prueba mil ataques individuales ni campañas separadas, y no establece mecanismo, duración total, actor o datos afectados. La inspección exacta corresponde a la auditoría histórica del 31 de agosto de 2026; no se presenta una nueva afirmación de X."
+        },
+        {
+          "id": "audit-row85-redesayuda-20200821",
+          "claim": "Las páginas 39–40 de RedesAyuda preservan el reporte como más de mil solicitudes simultáneas contra CNVE24 y pérdida temporal de acceso.",
+          "purpose": "corroborating",
+          "limits": "Informe anual posterior dependiente de SNTP para este episodio; no aporta telemetría independiente, duración, inicio ni recuperación. Solicitudes simultáneas no equivale a mil ataques individuales. Sus referencias al DDoS de El Pitazo pertenecen a otro hijo; las páginas fueron inspeccionadas en la auditoría histórica, no nuevamente aquí."
+        },
+        {
+          "id": "audit-row85-cronica-20191005",
+          "claim": "La síntesis contemporánea de Crónica Uno reproduce la referencia a CNVE24 dentro de ataques DDoS contra medios y aporta contexto parcial para la etiqueta de mecanismo reportado.",
+          "purpose": "context",
+          "limits": "No publica logs, medición, inicio, duración total ni recuperación específicos de CNVE24. La alegación de coordinación CANTV–CEOFANB depende de fuentes anónimas y no se asigna al hijo; no se infiere actor, campaña o responsabilidad común. Fecha e inspección son de la auditoría histórica del 31 de agosto de 2026."
+        },
+        {
+          "id": "EJt9N3NpOnt-I2uqsjJ4M",
+          "claim": "Freedom House nombra CNVE24 en C8 y resume más de mil ataques durante más de doce horas en septiembre de 2019.",
+          "purpose": "context",
+          "limits": "Síntesis institucional dependiente del reportaje subyacente, sin telemetría independiente. El período de cobertura y la fecha de publicación no son el inicio del episodio; no establece ataques individuales, campaña común, actor o datos. Los enlaces X del informe pertenecen a otras secciones."
+        }
+      ],
+      "reason_es": "reporte institucional específico y fechado sobre ataques y pérdida temporal de disponibilidad de una plataforma identificada. El 14 de septiembre es la fecha de publicación/observación y el inicio permanece desconocido. La inclusión es calificada: no hay telemetría ni prueba de mil ataques individuales, DDoS forense, actor, campaña, acceso o datos afectados.",
+      "reason_en": "specific dated institutional report of attacks and temporary availability loss affecting an identified platform. 14 September is the publication/observation date and onset remains unknown. Inclusion is qualified: there is no telemetry or proof of one thousand individual attacks, forensic DDoS, actor, campaign, access or affected data.",
+      "subcategory": "website_outage_or_take_down",
+      "class_source_id": "audit-row85-sntp-x-20190914",
+      "availability_reported": true
+    }
+  },
+  {
+    "file": "child-pitazo-2019-20260908.json",
+    "owner": "/root/child_pitazo_2019",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the individual child proposal and each allocated source claim/limitation with the preserved parent graph. Historical browser/source audit carried forward, no fresh availability claim. Parent and all original sources retained outside counting; only child-scoped claims copied. No aggregate actor or severity inherited.",
+    "overrides": {
+      "sources": [
+        {
+          "id": "audit-row85-voces-20191002",
+          "claim": "El informe de IPYS/Voces del Sur del 2 de octubre de 2019 reporta un DDoS contra elpitazo.net entre el 30 de septiembre y el 2 de octubre; César Batiz dijo que consumió recursos del servidor, dejó la página fuera de línea dos días y que origen y razón eran desconocidos.",
+          "purpose": "primary",
+          "limits": "Informe institucional basado en entrevista, sin logs, telemetría, medición independiente, protocolo, causa reproducible, hora exacta de inicio o recuperación, actor, acceso interno o impacto de datos. La imagen genérica de El Pitazo no es evidencia técnica. La inspección completa pertenece a la auditoría histórica del 31 de agosto de 2026; no se presenta una comprobación nueva."
+        },
+        {
+          "id": "audit-row85-redesayuda-20200821",
+          "claim": "Las páginas 39–40 del informe anual de RedesAyuda preservan la cadena de IPYS sobre el DDoS de El Pitazo del 30 de septiembre al 2 de octubre de 2019 y describen una pérdida temporal de acceso.",
+          "purpose": "corroborating",
+          "limits": "Informe anual posterior dependiente de IPYS para este episodio; no aporta telemetría independiente, causa, duración más precisa, actor ni datos afectados. La cadena de citación no prueba un segundo evento. PDF, metadatos y páginas relevantes fueron inspeccionados históricamente el 31 de agosto de 2026; no se repitió la investigación."
+        }
+      ],
+      "reason_es": "reporte institucional específico de actividad maliciosa contra un portal identificado y de indisponibilidad concreta entre el 30 de septiembre y el 2 de octubre de 2019. El DDoS, la causa técnica, el actor y los datos afectados permanecen sin confirmación independiente.",
+      "reason_en": "specific institutional report of malicious activity against an identified portal and concrete unavailability between 30 September and 2 October 2019. The DDoS, technical cause, actor and affected data remain independently unconfirmed.",
+      "availability_reported": true,
+      "events": [
+        {
+          "date": "2019-09-30",
+          "type": "claim",
+          "description": "IPYS sitúa el comienzo del episodio de indisponibilidad reportado por El Pitazo.",
+          "raw": "Inicio reportado retrospectivamente; sin hora medida."
+        },
+        {
+          "date": "2019-10-02",
+          "type": "disclosure",
+          "description": "IPYS publicó el reporte de dos días fuera de línea hasta el 2 de octubre.",
+          "raw": "Publicación y extremo reportado del intervalo; no segundo incidente."
+        }
+      ]
+    }
+  },
+  {
+    "file": "child-rdn-july-20260908.json",
+    "owner": "/root/child_rdn_july",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the individual child proposal and each allocated source claim/limitation with the preserved parent graph. Historical browser/source audit carried forward, no fresh availability claim. Parent and all original sources retained outside counting; only child-scoped claims copied. No aggregate actor or severity inherited. Brand marked indirect_victim: the audience was targeted, not a proven compromise of the media organization. One dated warning episode, not one count per call or recipient.",
+    "overrides": {
+      "sources": [
+        {
+          "id": "audit-src-rdn-whatsapp-phishing-2023-07-21-1",
+          "claim": "La síntesis retrospectiva de IPYS/Voces del Sur identifica el aviso de RDN del 21 de julio de 2023 y describe intentos de personas desconocidas que usaban identidades de medios para solicitar información o códigos por WhatsApp.",
+          "purpose": "primary",
+          "limits": "Fuente de síntesis primaria/adyacente, no telemetría ni confirmación técnica. Su lenguaje general sobre pérdida de cuentas es contexto del modus operandi y no un resultado de RDN; no establece entrega de códigos, toma de cuentas, acceso, datos, destinatarios, duración, operador o éxito. La inspección corresponde a la auditoría histórica del 1 de septiembre de 2026; no se reclama acceso fresco."
+        },
+        {
+          "id": "audit-row122-ipys-x-1691953755669901803",
+          "claim": "El post exacto de IPYS del 16 de agosto de 2023 nombra a RDN entre los medios que reportaron suplantación por WhatsApp por personas desconocidas.",
+          "purpose": "context",
+          "limits": "La publicación posterior no fecha el intento de RDN del 21 de julio ni demuestra llamadas/mensajes exitosos, entrega de códigos, takeover, acceso técnico, datos, cantidad de usuarios u operador. Es la misma familia de IPYS y no corroboración independiente; tarjeta e imágenes fueron inspeccionadas en la auditoría histórica, no nuevamente aquí."
+        }
+      ],
+      "reason_es": "reporte específico y fechado de un intento de actividad maliciosa contra usuarios/audiencia mediante suplantación de RDN en WhatsApp para solicitar datos o códigos. La inclusión es calificada y no confirma entrega de códigos, toma de cuentas, acceso técnico, datos afectados, pérdida financiera ni un operador; la fecha es de alerta/reporte y el inicio real permanece desconocido.",
+      "reason_en": "specific dated report of a malicious attempt against users/an audience using RDN's identity on WhatsApp to request data or codes. Inclusion is qualified and does not establish code delivery, account takeover, technical access, affected data, financial loss or an operator; the date is the warning/report date and the actual onset remains unknown.",
+      "vector": "impersonation_spoofing",
+      "vector_detail": "Uso no autorizado de la identidad del medio en llamadas o perfiles de WhatsApp para engañar a su audiencia; no toma de cuentas demostrada.",
+      "victim_role": "indirect_victim"
+    }
+  },
+  {
+    "file": "child-correo-aug-20260908.json",
+    "owner": "/root/child_correo_aug",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the individual child proposal and each allocated source claim/limitation with the preserved parent graph. Historical browser/source audit carried forward, no fresh availability claim. Parent and all original sources retained outside counting; only child-scoped claims copied. No aggregate actor or severity inherited. Brand marked indirect_victim: the audience was targeted, not a proven compromise of the media organization. One dated warning episode, not one count per call or recipient.",
+    "overrides": {
+      "sources": [
+        {
+          "id": "audit-row122-correo-20230815",
+          "claim": "La fuente de primera parte informa que integrantes de grupos de WhatsApp de Correo del Caroní reportaron llamadas del 14 de agosto que suplantaban al medio y solicitaban confirmar un código; el medio negó que los números fueran de su equipo y publicó su contacto oficial.",
+          "purpose": "primary",
+          "limits": "No reporta entrega de códigos, pérdida de cuenta, acceso técnico, fuga de datos, identidad de los llamantes ni operación común. La publicación se mostró el 15 de agosto a las 20:00 hora local y su metadata estructurada indica 16 de agosto 00:00:32 UTC; esos datos son de publicación, no de la fecha de las llamadas."
+        },
+        {
+          "id": "audit-src-rdn-whatsapp-phishing-2023-07-21-1",
+          "claim": "La síntesis de IPYS/Voces del Sur fecha al 14 de agosto los reportes de Correo y describe solicitudes de códigos o información.",
+          "purpose": "corroborating",
+          "limits": "Síntesis dependiente de reportes de víctimas, sin corroboración técnica independiente. El lenguaje general sobre pérdida de cuentas es contexto de modus operandi y no prueba entrega, toma de cuenta, acceso, impacto de datos, identidad del llamante ni una operación común."
+        },
+        {
+          "id": "audit-row122-ipys-x-1691953755669901803",
+          "claim": "La publicación exacta de IPYS del 16 de agosto nombra a Correo del Caroní entre los medios que reportaron suplantación por WhatsApp por personas desconocidas.",
+          "purpose": "context",
+          "limits": "Es la misma familia de fuente IPYS y su fecha del 16 de agosto aporta contexto/procedencia del nombramiento, no la fecha exacta de las llamadas de Correo ni corroboración independiente. No establece entrega de códigos, toma de cuenta, acceso técnico, impacto de datos ni operador; la publicación y sus imágenes fueron inspeccionadas históricamente."
+        }
+      ],
+      "reason_es": "reporte de primera parte específico y fechado de llamadas que suplantaban a Correo del Caroní y solicitaban confirmación de código. Se registra como intento reportado; no se infiere entrega, toma de cuenta, acceso técnico, impacto de datos, pérdida financiera ni operador.",
+      "reason_en": "specific dated first-party report of calls impersonating Correo del Caroní and requesting code confirmation. It is recorded as a reported attempt; code delivery, account takeover, technical access, data impact, financial loss and an operator are not inferred.",
+      "vector": "impersonation_spoofing",
+      "vector_detail": "Uso no autorizado de la identidad del medio en llamadas o perfiles de WhatsApp para engañar a su audiencia; no toma de cuentas demostrada.",
+      "victim_role": "indirect_victim"
+    }
+  },
+  {
+    "file": "child-radio-aug-20260908.json",
+    "owner": "/root/child_radio_aug",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the individual child proposal and each allocated source claim/limitation with the preserved parent graph. Historical browser/source audit carried forward, no fresh availability claim. Parent and all original sources retained outside counting; only child-scoped claims copied. No aggregate actor or severity inherited. Brand marked indirect_victim: the audience was targeted, not a proven compromise of the media organization. One dated warning episode, not one count per call or recipient.",
+    "overrides": {
+      "sources": [
+        {
+          "id": "audit-src-rdn-whatsapp-phishing-2023-07-21-1",
+          "claim": "La síntesis de IPYS/Voces del Sur indica que Radio Fe y Alegría Noticias reportó llamadas del 14 de agosto en las que se usaba la identidad del medio para solicitar códigos o información por WhatsApp.",
+          "purpose": "primary",
+          "limits": "Es una síntesis retrospectiva primaria-adyacente, no una medición técnica ni una confirmación independiente del corte de Radio. Su lenguaje general sobre pérdida de cuentas es contexto del modus operandi y no un resultado de este caso; no establece entrega de códigos, toma de cuentas, compromiso técnico, datos, destinatarios, duración, operador u operación común. La página, posts e imágenes fueron inspeccionados en la auditoría histórica del 1 de septiembre de 2026; no se reclama acceso fresco ni repetición de investigación."
+        },
+        {
+          "id": "audit-row122-ipys-x-1691953755669901803",
+          "claim": "El post exacto de IPYS del 16 de agosto de 2023 nombra a Radio Fe y Alegría entre los medios que denunciaron suplantación por WhatsApp por personas desconocidas.",
+          "purpose": "context",
+          "limits": "Es la misma familia de fuente IPYS y aporta contexto de procedencia y fecha de la publicación posterior, pero no prueba el 14 de agosto ni constituye corroboración independiente. No demuestra llamadas exitosas, entrega de códigos, toma de cuentas, acceso técnico, datos, cantidad de usuarios u operador. La tarjeta y sus imágenes fueron inspeccionadas históricamente el 1 de septiembre de 2026; no se usa una comprobación nueva."
+        },
+        {
+          "id": "audit-row122-radio-20230908",
+          "claim": "Contexto fuera del episodio de agosto: Radio publicó el 8 de septiembre otra advertencia sobre llamadas que usaban su logo y solicitaban códigos. La relación operacional no está establecida.",
+          "purpose": "context",
+          "limits": "Es una publicación posterior sobre recurrencia y contexto operativo; no prueba que las llamadas del 14 de agosto tuvieran éxito ni que fueran la misma operación. No establece entrega de códigos, toma de cuentas, compromiso técnico, datos, destinatarios u operador. La página y sus imágenes fueron inspeccionadas en la auditoría histórica el 1 de septiembre de 2026; no se reclama acceso fresco."
+        }
+      ],
+      "reason_es": "reporte específico y fechado de intentos de actividad maliciosa dirigidos a usuarios mediante suplantación de Radio Fe y Alegría Noticias en WhatsApp para solicitar códigos o información. Se registra el intento reportado, sin confirmar entrega, toma de cuentas, acceso técnico, datos afectados, pérdida financiera u operador; la fecha es de reporte o alerta y el inicio real permanece desconocido.",
+      "reason_en": "specific dated report of malicious attempts directed at users through impersonation of Radio Fe y Alegría Noticias on WhatsApp to request codes or information. The reported attempt is recorded without establishing delivery, account takeover, technical access, affected data, financial loss or an operator; the date is a report or warning date and the actual onset remains unknown.",
+      "vector": "impersonation_spoofing",
+      "vector_detail": "Uso no autorizado de la identidad del medio en llamadas o perfiles de WhatsApp para engañar a su audiencia; no toma de cuentas demostrada.",
+      "victim_role": "indirect_victim",
+      "description_es": "El 14 de agosto de 2023, según la síntesis de IPYS, Radio Fe y Alegría Noticias reportó intentos en los que personas desconocidas usaban la identidad del medio para llamar por WhatsApp y solicitar códigos o información. La fecha corresponde al reporte o alerta del intento, no a una fecha medida del primer contacto. La evidencia respalda un intento reportado de phishing y suplantación de identidad, pero no confirma entrega de códigos, toma de cuentas, compromiso técnico, exposición de datos, interrupción, pérdida financiera, cantidad de destinatarios ni operador. El artículo de primera parte de Radio del 8 de septiembre documenta recurrencia posterior, uso del logo y una negación oficial; es contexto posterior, no prueba del episodio reportado el 14 de agosto, de éxito ni de una operación común. El post posterior de IPYS también pertenece a la misma familia y aporta contexto de fecha/procedencia, no prueba independiente del 14 de agosto."
+    }
+  },
+  {
+    "file": "child-qpev-aug-20260908.json",
+    "owner": "/root/child_qpev_aug",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the individual child proposal and each allocated source claim/limitation with the preserved parent graph. Historical browser/source audit carried forward, no fresh availability claim. Parent and all original sources retained outside counting; only child-scoped claims copied. No aggregate actor or severity inherited. Brand marked indirect_victim: the audience was targeted, not a proven compromise of the media organization. One dated warning episode, not one count per call or recipient.",
+    "overrides": {
+      "sources": [
+        {
+          "id": "audit-row122-qpev-x-1691835745034523006",
+          "claim": "El post exacto de QPEV del 16 de agosto de 2023, con timestamp 15:34:09 UTC, advierte que un número/perfil no afiliado usaba la identidad del medio y estaba llamando a usuarios, y pide tomar precauciones.",
+          "purpose": "primary",
+          "limits": "La frase sobre llamar para hackear expresa propósito advertido, no prueba código entregado, toma de cuenta, acceso técnico, datos, conteo de usuarios ni operador. La tarjeta, texto, timestamp y captura del perfil de WhatsApp fueron inspeccionados en la auditoría histórica del 1 de septiembre de 2026; no se reclama acceso fresco."
+        },
+        {
+          "id": "audit-src-rdn-whatsapp-phishing-2023-07-21-1",
+          "claim": "La síntesis retrospectiva de IPYS/Voces del Sur identifica el aviso de QPEV del 16 de agosto y describe a personas desconocidas usando identidades de medios para solicitar códigos o información por WhatsApp.",
+          "purpose": "corroborating",
+          "limits": "Es una síntesis dependiente de reportes de víctimas, no corroboración técnica independiente. El lenguaje general sobre pérdida de cuentas es contexto de modus operandi y no resultado de QPEV; no establece entrega de códigos, takeover, acceso, datos, destinatarios ni actor. La inspección es la auditoría histórica del 1 de septiembre de 2026."
+        },
+        {
+          "id": "audit-row122-ipys-x-1691953755669901803",
+          "claim": "El post exacto de IPYS del 16 de agosto de 2023 nombra a QPEV entre los medios que reportaron suplantación por WhatsApp por personas desconocidas.",
+          "purpose": "context",
+          "limits": "Pertenece a la misma familia IPYS y su timestamp 23:23:04 UTC aporta procedencia del nombramiento, no una fecha anterior de llamadas ni confirmación independiente. No demuestra códigos entregados, toma de cuenta, acceso técnico, datos, cantidad de usuarios ni operador; fue inspeccionado históricamente, no nuevamente aquí."
+        }
+      ],
+      "reason_es": "alerta oficial, específica y fechada de QPEV sobre un número/perfil no afiliado que usaba su identidad para llamar a usuarios. Se incluye como intento calificado de phishing y suplantación; no se infieren códigos entregados, toma de cuentas, acceso técnico, datos afectados, pérdida financiera ni operador.",
+      "reason_en": "specific dated official QPEV warning that an unaffiliated number/profile used its identity to call users. It is included as a qualified phishing and impersonation attempt; code delivery, account takeover, technical access, affected data, financial loss and an operator are not inferred.",
+      "vector": "impersonation_spoofing",
+      "vector_detail": "Uso no autorizado de la identidad del medio en llamadas o perfiles de WhatsApp para engañar a su audiencia; no toma de cuentas demostrada.",
+      "victim_role": "indirect_victim"
+    }
+  },
+  {
+    "file": "child-porlamar-20260908.json",
+    "owner": "/root/child_porlamar_2021",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the one-child proposal with all allocated source claims, original publication metadata and IAIM/Porlamar boundaries. Original evidence and prior graph preserved; historical visual audits reused explicitly, no fresh browser verification. Root corrected occurrence/report wording: first allocated Porlamar report8July, claimed occurrence6July; removed unnecessary accused-person names from new child narrative while preserving all original source text/provenance and judicial followup.",
+    "overrides": {
+      "reason_es": "reporte contemporáneo y específico de una alteración de contenido en pantallas de información de vuelos de BAER/Santiago Mariño de Porlamar, con seguimiento judicial publicado el 8 de julio y seguimiento posterior. Se registra como alegación reportada; no se confirman acceso técnico, método, autoría, culpabilidad, duración, afectación de vuelos, datos, credenciales ni interrupción.",
+      "reason_en": "contemporaneous, target-specific reporting of a content alteration on BAER/Santiago Mariño flight-information screens, with judicial follow-up published on 8 July and later follow-up. It is recorded as a reported allegation; technical access, method, authorship, guilt, duration, flight impact, data, credentials and disruption are not established.",
+      "description_es": "Según reportes publicados el 8 de julio de 2021, el día 6 se habría alterado el contenido de pantallas de información de vuelos del aeropuerto Santiago Mariño de Porlamar, operado por BAER, para mostrar mensajes políticos. La prensa reportó detenciones y una orden de aprehensión basándose en fuentes judiciales no identificadas; Efecto Cocuyo informó en diciembre de la liberación de tres acusados con condiciones distintas. Las acusaciones y liberaciones no establecen autoría o culpabilidad. Las fuentes no publican logs ni autentican independientemente las imágenes, el método, acceso, duración o afectación de vuelos, datos o credenciales. El reclamo y la negación sobre Maiquetía no se trasladan a este episodio.",
+      "description_en": "Reports published on 8 July 2021 said flight-information screens at BAER-operated Santiago Mariño airport in Porlamar had allegedly been altered on 6 July to display political messages. The press reported detentions and an arrest warrant based on unnamed judicial sources; Efecto Cocuyo reported the release of three accused people under different conditions in December. Accusations and releases do not establish authorship or guilt. Sources publish no logs or independent authentication of the images, method, access, duration or impact on flights, data or credentials. The Maiquetía allegation and denial are not transferred to this episode.",
+      "events": [
+        {
+          "date": "2021-07-06",
+          "type": "claim",
+          "description": "Los reportes posteriores sitúan la alegada alteración de pantallas de Porlamar el 6 de julio.",
+          "raw": "Fecha de ocurrencia reportada, no publicación ni hora medida."
+        },
+        {
+          "date": "2021-07-08",
+          "type": "disclosure",
+          "description": "Se publicaron los reportes específicos sobre pantallas de Porlamar y el seguimiento judicial alegado.",
+          "raw": "Primeras fuentes específicas conservadas; el post del 7 de julio solo trata Maiquetía."
+        },
+        {
+          "date": "2021-12-11",
+          "type": "update",
+          "description": "Efecto Cocuyo informó de la liberación de tres acusados con condiciones distintas; no determina culpabilidad ni causa técnica.",
+          "raw": "Seguimiento judicial publicado en diciembre, no otro incidente."
+        }
+      ],
+      "sources": [
+        {
+          "id": "bs_iZgqsmuQ1TpQRCp2rj",
+          "claim": "El artículo de El Diario, visible el 8 de julio de 2021, reporta una alteración de pantallas en Porlamar el 6 de julio y recoge el seguimiento judicial de la detención de Humberto Félix Aviso Salazar y la orden contra Gerardo José Gil Dam.",
+          "purpose": "primary",
+          "limits": "Es una síntesis periodística secundaria que agrega reportes del Observatorio, mensajes reenviados, una reivindicación y una fuente judicial; su conclusión es corroboración a nivel de reporte. No publica logs ni autentica la procedencia de la imagen, y no demuestra método, acceso, autoría, culpabilidad, duración, vuelos, datos o interrupción. La página y sus imágenes fueron inspeccionadas en la auditoría histórica del 1 de septiembre de 2026; no se reclama una comprobación nueva."
+        },
+        {
+          "id": "audit-row91-ultimasnoticias-20210708",
+          "claim": "La página 16 del PDF impreso de Últimas Noticias del 8 de julio de 2021 informa, citando fuentes judiciales no identificadas, la detención por SEBIN de Humberto Félix Aviso Salazar por presunta participación en la alteración de pantallas de Porlamar y una orden de aprehensión contra Gerardo José Gil Dam.",
+          "purpose": "corroborating",
+          "limits": "El PDF reporta una acusación y una orden, no un expediente público, sentencia, análisis forense o registro técnico. No prueba que una persona detenida causara la alteración, su culpabilidad, la identidad de TeamHDP, método, duración, afectación de vuelos, datos o interrupción. La mención de Maiquetía es un caso similar y no se transfiere a este hijo. El PDF completo y la página 16 fueron inspeccionados históricamente el 1 de septiembre de 2026."
+        },
+        {
+          "id": "xkJUkJ4KqBmGAQodylvnZ",
+          "claim": "El Carabobeño, visible el 8 de julio de 2021, individualiza Porlamar y reporta que SEBIN detuvo a Humberto Félix Aviso Salazar por la presunta intervención de las pantallas de información de vuelos de Santiago Mariño y que existía una orden contra Gerardo José Gil Dam.",
+          "purpose": "corroborating",
+          "limits": "Es un reporte secundario basado en fuentes judiciales; no prueba que el detenido causara la alteración, culpabilidad, acceso técnico, método, autoría, duración, afectación de vuelos, datos o interrupción. El artículo muestra una imagen alegada sin procedencia independiente; el seguimiento posterior informa la liberación de tres acusados. La página y su imagen fueron inspeccionadas en la auditoría histórica del 1 de septiembre de 2026."
+        },
+        {
+          "id": "audit-row91-efectococuyo-release-20211211",
+          "claim": "Efecto Cocuyo, visible el 11 de diciembre de 2021, informa la liberación de Humberto Aviño, César Boada y Auremys Graterol en el caso de las pantallas de Porlamar; describe libertad plena para dos y régimen de presentación para Aviño.",
+          "purpose": "timeline",
+          "limits": "Es seguimiento judicial secundario y no reproduce una sentencia ni evidencia técnica; la liberación y sus condiciones no resuelven la ocurrencia, identidad del operador, autoría, culpabilidad, método, duración, vuelos, datos o interrupción. La variación de nombres entre reportes se conserva como aparece en la fuente y no se usa para afirmar identidad adicional. La página y su imagen fueron inspeccionadas históricamente el 1 de septiembre de 2026."
+        },
+        {
+          "id": "audit-row91-radiofe-denial-20210708",
+          "claim": "La nota menciona la detención reportada en Porlamar como contexto; no aporta observación técnica adicional de ese aeropuerto.",
+          "purpose": "context",
+          "limits": "La mención de Porlamar es contextual dentro de una nota centrada en Maiquetía; no aporta una observación directa, fuente judicial adicional, imagen autenticada, logs o resolución técnica. No prueba método, acceso, autoría, culpabilidad, duración, vuelos, datos o interrupción. La página y los elementos expuestos fueron inspeccionados históricamente el 1 de septiembre de 2026."
+        },
+        {
+          "id": "8__fSmXZbAM7DCVwP2PTo",
+          "claim": "Mención contextual de una alteración similar reportada en Porlamar; no corrobora independientemente el hecho.",
+          "purpose": "context",
+          "limits": "Es cobertura sindicada de la misma cadena de El Nacional/Observatorio y omite la negación posterior de IAIM; no aporta una fuente técnica o judicial independiente ni autentica imagen, lugar, acceso, autoría, duración, vuelos, datos o interrupción. Su fecha del 9 de julio no adelanta la fecha pública del hijo. La página y su imagen fueron inspeccionadas históricamente el 1 de septiembre de 2026."
+        }
+      ]
+    }
+  },
+  {
+    "file": "child-maiquetia-2021-20260908.json",
+    "owner": "/root/child_maiquetia_2021",
+    "root_verdict": "accepted_with_corrections",
+    "root_notes": "Root independently compared the one-child proposal with all allocated source claims, original publication metadata and IAIM/Porlamar boundaries. Original evidence and prior graph preserved; historical visual audits reused explicitly, no fresh browser verification. Root corrects occurrence versus publication and explicitly distinguishes8JulyUTC/7JulyVET. Unavailable TeamHDP URL gets no positive supported_claims; third-party claim remains in La Nación. IAIM denial is not technical disproof. No parent TeamHDP attribution inherited.",
+    "overrides": {
+      "reason_es": "existe una alegación contemporánea específica sobre Maiquetía y una respuesta oficial de IAIM, pero las fuentes están en conflicto y no hay autenticación independiente de la imagen, registros técnicos, método ni impacto operativo. Se conserva como reclamo pendiente, no como alteración confirmada.",
+      "reason_en": "a specific contemporaneous Maiquetía allegation and an official IAIM response exist, but the sources conflict and there is no independent authentication of the image, technical records, method or operational impact. It is retained as a pending claim, not a confirmed alteration.",
+      "description_es": "Notas contemporáneas atribuyeron a una pantalla de vuelos del aeropuerto Simón Bolívar de Maiquetía mensajes políticos presuntamente mostrados el 6 de julio de 2021. ObservatorioFN difundió la alegación el 7 y dijo haberla verificado con organismos de seguridad no identificados. IAIM negó el hackeo y afirmó que la imagen viral no correspondía a su sistema; adjuntó fotografías de pantallas SINIV operativas la noche del 7. Sus publicaciones son del 8 de julio en UTC, todavía 7 de julio en Venezuela. La negación y las fotos documentan la posición oficial y las pantallas fotografiadas, no prueban retrospectivamente ausencia de toda alteración. La procedencia de la imagen, método, acceso, autoría, duración, cambios de itinerario y efectos en vuelos o datos siguen sin confirmación independiente. No se incorpora el caso judicial de Porlamar.",
+      "description_en": "Contemporary reports attributed political messages allegedly shown on 6 July 2021 to a flight-information screen at Simón Bolívar airport in Maiquetía. ObservatorioFN circulated the allegation on 7 July and said it had verified it with unnamed security bodies. IAIM denied a hack and said the viral image did not belong to its system, attaching photos of SINIV screens operating on the night of 7 July. Its posts are dated 8 July UTC, still 7 July in Venezuela. The denial and photos establish the official position and the photographed screens’ condition, not retrospective proof that no alteration occurred. Image provenance, method, access, authorship, duration, itinerary changes and flight or data effects remain independently unconfirmed. The Porlamar judicial case is not included.",
+      "sources": [
+        {
+          "id": "bs_iZgqsmuQ1TpQRCp2rj",
+          "claim": "El Diario reproduce la alegación de alteración de una pantalla en Maiquetía y la publicación de ObservatorioFN; sus pasajes de Porlamar quedan fuera del hijo.",
+          "purpose": "corroborating",
+          "limits": "Síntesis periodística contemporánea que agrega reclamos, imagen y fuentes de terceros; no aporta logs, método ni procedencia autenticada de la imagen. Su mención de Porlamar no se transfiere a este hijo. La inspección y las imágenes corresponden a la auditoría histórica de Batch 89, no a acceso fresco."
+        },
+        {
+          "id": "audit-row91-x-ovfn-1412879092102230016",
+          "claim": "La tarjeta exacta visible de @ObservatorioFN, publicada el 7 de julio de 2021, afirma que una pantalla de información de vuelos de Maiquetía mostró «Maduro-Dictador» y «DEA» y que el hecho fue verificado con organismos de seguridad aeroportuaria.",
+          "purpose": "primary",
+          "limits": "La cuenta no identifica al personal consultado, no autentica la ubicación de la imagen ni publica logs; IAIM contradice la atribución de la imagen a su sistema. El timestamp visible se conserva históricamente y no se usa como hora probada de ocurrencia."
+        },
+        {
+          "id": "audit-row91-x-iaim-denial-1412983624652238848",
+          "claim": "La tarjeta oficial exacta de IAIM, visible el 8 de julio de 2021, niega que las pantallas de vuelos de su terminal estuvieran hackeadas y afirma que la imagen viral no correspondía a su sistema de información de vuelos; adjunta material marcado como falso y fotografías de pantallas SINIV.",
+          "purpose": "contradiction",
+          "limits": "Es evidencia primaria de la posición oficial de IAIM y del estado de las pantallas fotografiadas, pero no demuestra por sí sola que ninguna pantalla pudiera haber sido alterada antes. Las horas visibles de tarjeta/fotografía pueden ser locales; se mantienen como fechas UTC del expediente con incertidumbre de zona horaria."
+        },
+        {
+          "id": "audit-row91-x-iaim-operational-1412984181215334402",
+          "claim": "La tarjeta oficial exacta de IAIM, visible el 8 de julio de 2021, declara que las pantallas de información de vuelos estaban totalmente operativas y las cuatro fotografías muestran pantallas SINIV en funcionamiento a última hora del 7 de julio.",
+          "purpose": "contradiction",
+          "limits": "Las fotografías sólo establecen el estado aproximado de esas pantallas entre las 23:13 y 23:25 del 7 de julio; no prueban operación continua durante todo el 6–7 de julio, ausencia de otro dispositivo alterado ni inexistencia del reclamo. Hallazgo de la auditoría histórica, no verificación nueva."
+        },
+        {
+          "id": "audit-row91-x-teamhdp-1412448770860724229",
+          "claim": "",
+          "purpose": "context",
+          "limits": "Exact post and original attachment unavailable. Retained solely as a provenance pointer; third-party reporting of the claim belongs to the allocated La Nación source, not verified content of this URL.",
+          "verdict": "unavailable_provenance_only"
+        },
+        {
+          "id": "audit-row91-radiofe-denial-20210708",
+          "claim": "Radio Fe y Alegría Noticias documenta el conflicto directo entre la alegación de ObservatorioFN y la negación oficial de IAIM, y trata Porlamar como un evento similar separado.",
+          "purpose": "corroborating",
+          "limits": "Enmarca correctamente ambas posiciones, pero depende de las publicaciones y no resuelve técnicamente la autenticidad de la imagen, la ocurrencia, el método o el impacto. La página fue inspeccionada en la auditoría histórica de Batch 89."
+        },
+        {
+          "id": "8MT12tzLXaZZZzwVrntGc",
+          "claim": "La Nación reporta que una pantalla de información de vuelos de Maiquetía habría mostrado el mensaje, reproduce el URL/texto del reclamo de TeamHDP y la publicación de ObservatorioFN, e incorpora un mensaje interno no producido sobre sabotaje por Internet.",
+          "purpose": "corroborating",
+          "limits": "Cobertura basada en testigos y redes; no autentica lugar, acceso, operador, duración ni impacto y no aporta el mensaje interno como evidencia producida. La negación posterior de IAIM debe permanecer asociada."
+        },
+        {
+          "id": "8__fSmXZbAM7DCVwP2PTo",
+          "claim": "El Tiempo/El Nacional-GDA repite que las pantallas de Maiquetía habrían mostrado el mensaje durante minutos y menciona un caso similar en Porlamar.",
+          "purpose": "corroborating",
+          "limits": "Cobertura sindicada de la misma cadena ObservatorioFN/medios; no expone la tarjeta original, análisis forense, autenticación independiente de la imagen ni impacto operativo y omite la negación de IAIM. La duración «minutos» es una alegación, no una medición."
+        }
+      ],
+      "events": [
+        {
+          "date": "2021-07-06",
+          "type": "claim",
+          "description": "Fecha alegada de la alteración de una pantalla atribuida a Maiquetía por publicaciones posteriores.",
+          "raw": "Fecha retrospectiva alegada, no autenticación de hora o lugar."
+        },
+        {
+          "date": "2021-07-07",
+          "type": "disclosure",
+          "description": "ObservatorioFN difundió el reclamo y dijo que organismos de seguridad lo habían verificado.",
+          "raw": "Post1412879092102230016: 2021-07-07T21:00 UTC; no fecha de captura autenticada."
+        },
+        {
+          "date": "2021-07-08",
+          "type": "update",
+          "description": "IAIM negó el hackeo, rechazó que la imagen viral fuera de su sistema y mostró pantallas SINIV operativas la noche del7.",
+          "raw": "Calendario UTC: posts1412983624652238848 y1412984181215334402, 8July03:55/03:57UTC =7July23:55/23:57VET. Fotos no prueban continuidad."
+        }
+      ]
+    }
+  }
+]

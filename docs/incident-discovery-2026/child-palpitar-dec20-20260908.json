@@ -1,0 +1,42 @@
+{
+	"id": "palpitar-instagram-claim-2022-12-20",
+	"parent_id": "zyDNUoQJEOExpIjuG2rSY",
+	"victim_id": "fM1ULVP7vZ8I04b-OUZ6C",
+	"title_es": "Palpitar Trujillano reportó un presunto ataque contra @PalpitarTrujillanoOficial en Instagram (20 de diciembre de 2022)",
+	"title_en": "Palpitar Trujillano reported an alleged attack against @PalpitarTrujillanoOficial on Instagram (20 December 2022)",
+	"description_es": "El 20 de diciembre de 2022, Palpitar Trujillano reportó que su canal de Instagram @PalpitarTrujillanoOficial había sido temporalmente silenciado y caracterizó el hecho como el tercer ataque contra sus cuentas en diez días. Espacio Público e IPYS documentaron la denuncia y la secuencia de cuentas alternativas. Estas fuentes no establecen un inicio de sesión no autorizado, método de acceso, credenciales comprometidas, confirmación de Meta, acceso o exposición de datos, duración de la indisponibilidad ni identidad de un responsable.",
+	"description_en": "On 20 December 2022, Palpitar Trujillano reported that its Instagram channel @PalpitarTrujillanoOficial had been temporarily silenced and characterized the event as the third attack against its accounts in ten days. Espacio Público and IPYS documented the allegation and the sequence of alternative accounts. These sources do not establish an unauthorized login, access method, compromised credentials, Meta confirmation, access to or exposure of data, duration of unavailability, or the identity of a responsible party.",
+	"status": "pending_verification",
+	"reason_es": "insufficient_evidence: la publicación y el comunicado de primera parte, junto con Espacio Público e IPYS, documentan una alegación concreta sobre @PalpitarTrujillanoOficial el 20 de diciembre, pero no establecen acceso no autorizado, método, credenciales comprometidas, telemetría de Meta, impacto sobre datos ni responsable. La suspensión de Meta del 10 de diciembre, las alegaciones del 15 y 25 de diciembre y el posible bloqueo DNS de Noticia y Punto son contexto separado y fuera de este hijo.",
+	"reason_en": "insufficient_evidence: the first-party post and communiqué, together with Espacio Público and IPYS, document a specific allegation concerning @PalpitarTrujillanoOficial on 20 December, but do not establish unauthorized access, method, compromised credentials, Meta telemetry, data impact, or a responsible party. Meta’s 10-December suspension, the 15- and 25-December allegations, and the possible Noticia y Punto DNS blocking are separate context outside this child.",
+	"date": "2022-12-20",
+	"report_date": "2022-12-20",
+	"official_date": "2022-12-20",
+	"date_confidence": "medium",
+	"category": "intrusions",
+	"subcategory": "unprivileged_account_compromise",
+	"class_source_id": "audit-row105-palpitar-x-1605343924419182593",
+	"impact_es": "Pérdida o silenciamiento temporal reportado del canal/cuenta de Instagram @PalpitarTrujillanoOficial; no hay duración o medición independiente. Confidencialidad, integridad, datos, credenciales, sistemas internos y pérdidas financieras permanecen desconocidos.",
+	"official": true,
+	"sources": [
+		{
+			"id": "_pVmJzgTqSFFuQFkgtxvv",
+			"claim": "La entrevista de Espacio Público relata que Palpitar reportó como hackeada la cuenta de reemplazo correspondiente al 20 de diciembre y documenta la secuencia de cuentas alternativas.",
+			"purpose": "primary",
+			"limits": "Entrevista de la víctima y cronología, no registros de Meta, prueba forense, método, credenciales, actor común, acceso a datos o confirmación técnica. Solo se asigna el segmento del 20 de diciembre; los hechos del 10, 15 y 25 de diciembre quedan fuera."
+		},
+		{
+			"id": "yBtkswIQ__YONf8FByYS0",
+			"claim": "La sección de Palpitar en la alerta de IPYS reporta la alegación del 20 de diciembre contra el canal/cuenta @PalpitarTrujillanoOficial dentro de la secuencia de cuentas alternativas.",
+			"purpose": "primary",
+			"limits": "IPYS transmite la alegación y no aporta login, método, telemetría, credenciales, actor, impacto de datos o causa común. Solo se usa el segmento Palpitar del 20 de diciembre; no se asignan la suspensión del 10, las cuentas del 15/25 ni la sección de Noticia y Punto/ISP."
+		},
+		{
+			"id": "audit-row105-palpitar-x-1605343924419182593",
+			"claim": "La publicación de primera parte de Palpitar del 20 de diciembre caracteriza el hecho como el tercer ataque en diez días y el comunicado adjunto reporta que el canal de Instagram fue temporalmente silenciado.",
+			"purpose": "primary",
+			"limits": "Comunicado de la víctima, no logs de Meta ni prueba de acceso no autorizado, método, robo de credenciales, actor común, acceso interno o datos. La inspección exacta de texto y comunicado fue histórica (2026-09-01 UTC); no se afirma disponibilidad actual."
+		}
+	],
+	"owner_packet": "docs/incident-discovery-2026/child-palpitar-dec20-20260908.md"
+}

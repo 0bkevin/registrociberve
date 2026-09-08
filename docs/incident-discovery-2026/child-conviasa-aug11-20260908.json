@@ -1,0 +1,48 @@
+{
+	"id": "conviasa-portal-claim-2024-08-11",
+	"parent_id": "ouYF7Tgq8eNV7ELw2xNY7",
+	"victim_id": "FUg9wssg_sJRY05J61XmR",
+	"title_es": "Conviasa denunció un nuevo presunto ataque contra su portal el 11 de agosto de 2024; alcance técnico no confirmado",
+	"title_en": "Conviasa reported a new alleged attack against its portal on 11 August 2024; technical scope unconfirmed",
+	"description_es": "El 11 de agosto de 2024, Últimas Noticias reportó que el ministro de Transporte y presidente de Conviasa, Ramón Velásquez Araguayán, denunció un nuevo presunto ataque contra el portal público de Conviasa y afirmó que había sido neutralizado. Ese mismo día, @White_Hunters afirmó haber derribado www.conviasa.aero y adjuntó una captura Check-Host con timeouts. El 21 de agosto, una nota publicada el 22 informó que Conviasa se había recuperado; es una actualización de recuperación, no un ataque adicional. La evidencia respalda un reporte oficial y un reclamo de actor sobre disponibilidad, pero no confirma DDoS, duración, causa, acceso o pérdida de datos, afectación de vuelos o reservas, sistemas internos ni atribución técnica.",
+	"description_en": "On 11 August 2024, Últimas Noticias reported that Venezuela's transport minister and Conviasa president, Ramón Velásquez Araguayán, denounced a new alleged attack against Conviasa's public portal and said it had been neutralized. That day, @White_Hunters claimed to have taken down www.conviasa.aero and attached a Check-Host screenshot showing timeouts. On 21 August, a report published on the 22nd said Conviasa had recovered; this is a recovery update, not an additional attack. The evidence supports an official report and an actor availability claim, but does not confirm DDoS, duration, cause, data access or loss, flight or reservation impact, internal systems impact, or technical attribution.",
+	"status": "included",
+	"reason_es": "registry_criteria_met: reporte oficial calificado y reclamo específico de disponibilidad contra un portal identificado; alcance técnico no confirmado.",
+	"reason_en": "registry_criteria_met: qualified official report and target-specific availability claim against an identified portal; technical scope unconfirmed.",
+	"date": "2024-08-11",
+	"report_date": "2024-08-11",
+	"official_date": "2024-08-11",
+	"date_confidence": "medium",
+	"category": "availability",
+	"subcategory": "website_outage_or_take_down",
+	"class_source_id": "xfrY-R-uSPe_8k_m4cpQh",
+	"impact_es": "Indisponibilidad puntual reportada/reclamada del portal público www.conviasa.aero; sin duración conocida. Se conserva únicamente como impacto acotado de disponibilidad del sitio. No hay impacto confirmado en vuelos, reservas, usuarios, sistemas internos, finanzas, confidencialidad, integridad, pérdida, exfiltración o exposición de datos.",
+	"official": true,
+	"sources": [
+		{
+			"id": "8ICFHCJqdlxtuzzeADeDp",
+			"claim": "Reporta la denuncia ministerial del 11 de agosto de un nuevo ataque contra el portal de Conviasa y que fue neutralizado.",
+			"purpose": "corroborating",
+			"limits": "Una sola línea de declaración oficial; la página exacta no está disponible y no aporta telemetría, mecanismo, duración ni atribución técnica. El contenido sobre otros sistemas de transporte queda fuera de este hijo."
+		},
+		{
+			"id": "xfrY-R-uSPe_8k_m4cpQh",
+			"claim": "La publicación exacta de @White_Hunters del 2024-08-11T00:42:36Z afirma que el portal estaba caído y su imagen Check-Host de 1144×768 nombra www.conviasa.aero y muestra timeouts.",
+			"purpose": "primary",
+			"limits": "La hora equivalente es 2024-08-10T20:42:36 VET. La imagen controlada por el actor carece de hora visible de captura, telemetría cruda y reporte permanente reproducible; no prueba DDoS, causalidad, duración ni impacto operativo."
+		},
+		{
+			"id": "Iia-a2v48UJICHsU3UlN_",
+			"claim": "Reporta la declaración ministerial del 11 de agosto de que el portal de Conviasa sufrió un ataque nuevo y que fue neutralizado.",
+			"purpose": "corroborating",
+			"limits": "Es una reproducción secundaria de la misma denuncia gubernamental, sin medición independiente. Las referencias ajenas al episodio del portal quedan excluidas de este hijo."
+		},
+		{
+			"id": "Al_U2ME0KUNXLxkOFCb84",
+			"claim": "Reporta la denuncia del 11 de agosto sobre Conviasa y una declaración de recuperación del 21 de agosto, publicada el 22; la segunda es contexto de recuperación de este mismo hijo.",
+			"purpose": "context",
+			"limits": "Fuente traducida y derivada; la recuperación no es un ataque adicional. La mayor parte del artículo trata un reclamo distinto sobre ASTRA/CNE y no se asigna a Conviasa."
+		}
+	],
+	"owner_packet": "docs/incident-discovery-2026/child-conviasa-aug11-20260908.md"
+}

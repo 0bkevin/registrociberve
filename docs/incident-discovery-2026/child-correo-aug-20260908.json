@@ -1,0 +1,44 @@
+{
+	"id": "correo-caroni-whatsapp-impersonation-2023-08-14",
+	"parent_id": "rdn-whatsapp-phishing-2023-07-21",
+	"victim_id": "victim-correo-del-caroni",
+	"title_es": "Correo del Caroní reportó llamadas de suplantación que solicitaron confirmación de código (14 de agosto de 2023)",
+	"title_en": "Correo del Caroní reported impersonation calls requesting code confirmation (14 August 2023)",
+	"description_es": "El 14 de agosto de 2023, integrantes de grupos de WhatsApp de Correo del Caroní reportaron llamadas que suplantaban al medio y solicitaban confirmar un código. El medio negó que los números pertenecieran a su equipo y publicó un número oficial de contacto. La evidencia documenta un intento reportado de phishing y suplantación, pero no confirma que algún código fuera entregado, que una cuenta fuera tomada, que hubiera acceso técnico, fuga de datos, interrupción, pérdida financiera o identidad del responsable. El artículo de primera parte fue publicado el 15 de agosto en hora local (16 de agosto en UTC); esa fecha no sustituye la fecha reportada de las llamadas.",
+	"description_en": "On 14 August 2023, members of Correo del Caroní WhatsApp groups reported calls impersonating the outlet and requesting confirmation of a code. The outlet denied that the numbers belonged to its team and published an official contact number. The evidence documents a reported phishing and impersonation attempt, but does not confirm that any code was delivered, an account was taken, technical access occurred, data were exposed, service was interrupted, money was lost, or who was responsible. The first-party article was published on 15 August local time (16 August in UTC); that publication date does not replace the reported call date.",
+	"status": "included",
+	"reason_es": "registry_criteria_met: reporte de primera parte específico y fechado de llamadas que suplantaban a Correo del Caroní y solicitaban confirmación de código. Se registra como intento reportado; no se infiere entrega, toma de cuenta, acceso técnico, impacto de datos, pérdida financiera ni operador.",
+	"reason_en": "registry_criteria_met: specific dated first-party report of calls impersonating Correo del Caroní and requesting code confirmation. It is recorded as a reported attempt; code delivery, account takeover, technical access, data impact, financial loss and an operator are not inferred.",
+	"date": "2023-08-14",
+	"report_date": "2023-08-15",
+	"official_date": "2023-08-15",
+	"date_confidence": "medium",
+	"category": "fraud",
+	"subcategory": "phishing",
+	"vector": "impersonation_spoofing",
+	"vector_detail": "Suplantación de la identidad de Correo del Caroní en llamadas de WhatsApp para solicitar confirmación de un código.",
+	"class_source_id": "audit-row122-correo-20230815",
+	"impact_es": "Intento reportado de ingeniería social dirigido a integrantes de grupos de WhatsApp. No se confirma entrega de códigos, toma de cuenta, acceso técnico, fuga o exposición de datos, interrupción, conteo único de destinatarios, pérdida financiera ni identidad del responsable.",
+	"official": true,
+	"sources": [
+		{
+			"id": "audit-row122-correo-20230815",
+			"claim": "La fuente de primera parte informa que integrantes de grupos de WhatsApp de Correo del Caroní reportaron llamadas del 14 de agosto que suplantaban al medio y solicitaban confirmar un código; el medio negó que los números fueran de su equipo y publicó su contacto oficial.",
+			"purpose": "primary",
+			"limits": "No reporta entrega de códigos, pérdida de cuenta, acceso técnico, fuga de datos, identidad de los llamantes ni operación común. La publicación se mostró el 15 de agosto a las 20:00 hora local y su metadata estructurada indica 16 de agosto 00:00:32 UTC; esos datos son de publicación, no de la fecha de las llamadas."
+		},
+		{
+			"id": "audit-src-rdn-whatsapp-phishing-2023-07-21-1",
+			"claim": "La síntesis de IPYS/Voces del Sur fecha al 14 de agosto los reportes de Correo y describe solicitudes de códigos o información.",
+			"purpose": "dependent",
+			"limits": "Síntesis dependiente de reportes de víctimas, sin corroboración técnica independiente. El lenguaje general sobre pérdida de cuentas es contexto de modus operandi y no prueba entrega, toma de cuenta, acceso, impacto de datos, identidad del llamante ni una operación común."
+		},
+		{
+			"id": "audit-row122-ipys-x-1691953755669901803",
+			"claim": "La publicación exacta de IPYS del 16 de agosto nombra a Correo del Caroní entre los medios que reportaron suplantación por WhatsApp por personas desconocidas.",
+			"purpose": "context",
+			"limits": "Es la misma familia de fuente IPYS y su fecha del 16 de agosto aporta contexto/procedencia del nombramiento, no la fecha exacta de las llamadas de Correo ni corroboración independiente. No establece entrega de códigos, toma de cuenta, acceso técnico, impacto de datos ni operador; la publicación y sus imágenes fueron inspeccionadas históricamente."
+		}
+	],
+	"owner_packet": "docs/incident-discovery-2026/child-correo-aug-20260908.md"
+}

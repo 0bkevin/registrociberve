@@ -1,0 +1,36 @@
+{
+	"id": "rdn-whatsapp-impersonation-2023-07-21",
+	"parent_id": "rdn-whatsapp-phishing-2023-07-21",
+	"victim_id": "victim-rdn-venezuela",
+	"title_es": "RDN reportó intentos de suplantación por WhatsApp para pedir datos o códigos (21 de julio de 2023)",
+	"title_en": "RDN reported WhatsApp impersonation attempts seeking data or codes (21 July 2023)",
+	"description_es": "El 21 de julio de 2023, RDN reportó intentos en los que personas desconocidas usaban la identidad del medio para contactar a usuarios por WhatsApp y solicitar datos o códigos. La fecha es la de la alerta pública/reporte del intento, no una fecha medida de la primera llamada o mensaje. La evidencia respalda un intento reportado de phishing y suplantación de identidad, pero no confirma entrega de códigos, toma de cuentas, acceso técnico, fuga o exposición de datos, interrupción, pérdida financiera, número de destinatarios ni operador. El post posterior de IPYS nombra a RDN entre los medios afectados, pero no fecha este corte y pertenece a la misma familia de fuente; los cortes de Correo del Caroní, Radio Fe y Alegría Noticias y QPEV son otros hijos del registro agregado.",
+	"description_en": "On 21 July 2023, RDN reported attempts in which unknown persons used the outlet's identity to contact WhatsApp users and request data or codes. The date is the public-warning/report date for the attempt, not a measured first-call or first-message date. The evidence supports a reported phishing and identity-impersonation attempt, but does not establish code delivery, account takeover, technical access, data leakage or exposure, disruption, financial loss, recipient count or an operator. IPYS's later post names RDN among the affected media but does not date this slice and belongs to the same source family; the Correo del Caroní, Radio Fe y Alegría Noticias and QPEV slices are other children of the aggregate record.",
+	"status": "included",
+	"reason_es": "registry_criteria_met: reporte específico y fechado de un intento de actividad maliciosa contra usuarios/audiencia mediante suplantación de RDN en WhatsApp para solicitar datos o códigos. La inclusión es calificada y no confirma entrega de códigos, toma de cuentas, acceso técnico, datos afectados, pérdida financiera ni un operador; la fecha es de alerta/reporte y el inicio real permanece desconocido.",
+	"reason_en": "registry_criteria_met: specific dated report of a malicious attempt against users/an audience using RDN's identity on WhatsApp to request data or codes. Inclusion is qualified and does not establish code delivery, account takeover, technical access, affected data, financial loss or an operator; the date is the warning/report date and the actual onset remains unknown.",
+	"date": "2023-07-21",
+	"report_date": "2023-07-21",
+	"official_date": null,
+	"date_confidence": "medium",
+	"category": "fraud",
+	"subcategory": "phishing",
+	"class_source_id": "audit-src-rdn-whatsapp-phishing-2023-07-21-1",
+	"impact_es": "Intentos reportados dirigidos a usuarios/audiencia por WhatsApp usando la identidad de RDN para pedir datos o códigos. No se confirma entrega de códigos, toma de cuenta, acceso a sistemas, datos obtenidos o expuestos, interrupción, pérdida financiera, número de destinatarios ni éxito del engaño; el actor permanece desconocido.",
+	"official": false,
+	"sources": [
+		{
+			"id": "audit-src-rdn-whatsapp-phishing-2023-07-21-1",
+			"claim": "La síntesis retrospectiva de IPYS/Voces del Sur identifica el aviso de RDN del 21 de julio de 2023 y describe intentos de personas desconocidas que usaban identidades de medios para solicitar información o códigos por WhatsApp.",
+			"purpose": "primary",
+			"limits": "Fuente de síntesis primaria/adyacente, no telemetría ni confirmación técnica. Su lenguaje general sobre pérdida de cuentas es contexto del modus operandi y no un resultado de RDN; no establece entrega de códigos, toma de cuentas, acceso, datos, destinatarios, duración, operador o éxito. La inspección corresponde a la auditoría histórica del 1 de septiembre de 2026; no se reclama acceso fresco."
+		},
+		{
+			"id": "audit-row122-ipys-x-1691953755669901803",
+			"claim": "El post exacto de IPYS del 16 de agosto de 2023 nombra a RDN entre los medios que reportaron suplantación por WhatsApp por personas desconocidas.",
+			"purpose": "context",
+			"limits": "La publicación posterior no fecha el intento de RDN del 21 de julio ni demuestra llamadas/mensajes exitosos, entrega de códigos, takeover, acceso técnico, datos, cantidad de usuarios u operador. Es la misma familia de IPYS y no corroboración independiente; tarjeta e imágenes fueron inspeccionadas en la auditoría histórica, no nuevamente aquí."
+		}
+	],
+	"owner_packet": "docs/incident-discovery-2026/child-rdn-july-20260908.md"
+}

@@ -1,5 +1,41 @@
 # Production incident registry audit handoff
 
+## Current checkpoint — atomicity corrections applied, 2026-09-08
+
+This section supersedes all earlier current/latest counts and the historical
+not-applied hold below. All30 original findings now have explicit non-counting
+dispositions; the final check also moved the unrecoverable AMB claim to pending.
+Six preserved aggregates produced16 individually owned Luna/xhigh children,
+with Root reconciliation of every child/source allocation. No physical deletion.
+
+**376 records /1,470 sources /1,311 translations:314 included,32 pending,
+30 excluded/context.** Public scope:314 incidents,1,199 sources,596 chronology
+events,231 victims,76 actors. All prior rows/provenance remain. Historical
+source/browser audits were carried forward; no blanket fresh-X check is claimed.
+The runtime allowed3 workers plus Root; no Fast service-tier selector was exposed.
+
+See [the complete resolution and ownership ledger](incident-discovery-2026/atomicity-resolution-20260908.md),
+[explicit decisions](incident-discovery-2026/atomicity-decisions-20260908.json),
+[Root-approved children](incident-discovery-2026/atomicity-approved-children-20260908.json)
+and [per-source operation ledger](incident-discovery-2026/atomicity-operations-20260908.json).
+The original360 individual audits remain complete; the16 child reviews are
+additional scoped reviews, not a repetition of every live source audit.
+
+Latest full dump: `local-dumps/prod-full-dump.atomicity-final-20260908.dump`.
+SHA-256: `826c359d6debb59e85dbe156cb572ddb37ffd0168f6974a3746e9df8c8609f7c`.
+Working DB: `incident_registry_atomicity_20260908_test`; prior verified DB and
+dump remain unchanged. Full rollback rehearsal, repeat rejection, preservation,
+source integrity, all29 clean-restore hashes and final-only validation pass.
+Use `atomicity-counts-20260908.json` and `check-atomicity.ts`, not older fixtures.
+
+Known aggregate/overlap findings are handled for publication; pending claims
+remain factually unresolved. No universal duplicate-free guarantee for unflagged
+records is inferred from automated candidate checks. Production currency,
+snapshot integration, full app validation and explicit release authorization
+remain gates. `bun run check` is still blocked by the pre-existing invalid
+tinyglobby package. **No production write, deployment or snapshot replacement.**
+
+
 ## Latest requirement — atomic incidents and no duplicate counting, 2026-09-08
 
 **Not cleared for release.** The new single-event-per-record check found

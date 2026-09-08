@@ -1,0 +1,95 @@
+[
+  {
+    "table": "incidents",
+    "key": "id",
+    "id": "z1UOTv9AWk0dA6BlG_-sY",
+    "values": {
+      "title": "Reclamo de Anonymous sobre un dominio atribuido al MPPRIJP el 2 de agosto de 2024; objetivo no confirmado",
+      "description": "El 2 de agosto de 2024, @YourAnonTV afirmó haber derribado los sitios de Interior y Justicia y Relaciones Exteriores. Para Interior, el texto usa mmprij.gob.ve y las imágenes www.mpprij.gob.ve, dominios que no coinciden con el dominio canónico mpprijp.gob.ve; las capturas sólo muestran timeouts controlados por el reclamante. Como contexto no asignado a este incidente, El Diario informó el 19 de agosto que usuarios reportaban desde aproximadamente el 4 de agosto la indisponibilidad de certificacioninternacional.mijp.gob.ve, servicio de antecedentes penales, y mostró un timeout, pero señaló que no había explicación oficial. No hay evidencia que conecte causalmente la alegación y esa observación de indisponibilidad ni que pruebe DDoS, acceso interno o fuga de datos."
+    },
+    "english": {
+      "title": "Anonymous claim about a domain attributed to MPPRIJP on 2 August 2024; target unconfirmed",
+      "description": "On 2 August 2024, @YourAnonTV claimed to have taken down Interior/Justice and Foreign Affairs websites. For Interior, the text uses mmprij.gob.ve and images show www.mpprij.gob.ve, neither matching canonical mpprijp.gob.ve; screenshots only show claimant-controlled timeouts. As context not assigned to this incident, El Diario reported on 19 August that users had observed criminal-record service certificacioninternacional.mijp.gob.ve unavailable since approximately 4 August, without an official explanation. No evidence links that observation to the allegation or establishes DDoS, internal access or data leakage."
+    }
+  },
+  {
+    "table": "incident_chronology_events",
+    "key": "id",
+    "id": "audit-row160-criminal-records-outage-20240804",
+    "values": {
+      "event_type": "other",
+      "description": "Contexto no asignado a este incidente: Usuarios reportaron indisponible certificacioninternacional.mijp.gob.ve desde aproximadamente el 4 de agosto. El Diario publicó una captura de timeout; no estableció causa ni relación con el reclamo previo."
+    }
+  },
+  {
+    "table": "incidents",
+    "key": "id",
+    "id": "4XKtXAr3gHUFGizbrZLXs",
+    "values": {
+      "title": "MS BOTNET Cyberhunter reclamó una caída de www.minhvi.gob.ve el 10 de agosto de 2024; causa no confirmada",
+      "description": "El 10 de agosto de 2024 a las 21:22 VET, @mstrbotnet/MS BOTNET Cyberhunter publicó un reclamo #DOWN con el dominio deformado como minhvi.)gob).ve. De sus cuatro imágenes, una muestra Check-Host con timeouts para el dominio correcto www.minhvi.gob.ve:80; las otras son arte genérico, un error DNS de CNTI y una consulta IP. Como contexto no asignado a este incidente, el 11 de agosto a las 20:04 VET publicó otro mensaje con el dominio tipográfico minvih.gob.ve: una imagen muestra el sitio no relacionado laiguana.tv con 403 y otra un timeout del dominio mal escrito. Las tarjetas exactas prueban los reclamos y las capturas difundidas por el actor, pero no demuestran DDoS, interrupción causada, duración, acceso, datos comprometidos ni afectación de servicios de vivienda. No se halló confirmación oficial o medición independiente contemporánea."
+    },
+    "english": {
+      "title": "MS BOTNET Cyberhunter claimed www.minhvi.gob.ve was down on 10 August 2024; cause unconfirmed",
+      "description": "On 10 August 2024 at 21:22 VET, @mstrbotnet/MS BOTNET Cyberhunter posted a #DOWN claim with a malformed MINHVI domain. One of four images shows Check-Host timeouts for correct www.minhvi.gob.ve:80; the others show generic artwork, a CNTI DNS error and an IP lookup. As context outside this incident, the 11 August post uses misspelled minvih.gob.ve and images of unrelated laiguana.tv and the misspelled domain. The exact cards establish claims and actor-controlled screenshots, not DDoS, caused disruption, duration, access, compromised data or housing-service effects. No official confirmation or contemporary independent measurement was found."
+    }
+  },
+  {
+    "table": "incident_chronology_events",
+    "key": "id",
+    "id": "audit-row195-followup-1822786133572423828",
+    "values": {
+      "event_type": "other",
+      "description": "Contexto no asignado a este incidente: @mstrbotnet publicó un segundo mensaje usando el dominio tipográfico minvih.gob.ve. Sus imágenes muestran laiguana.tv y el dominio mal escrito, no una medición del dominio oficial."
+    }
+  },
+  {
+    "table": "incidents",
+    "key": "id",
+    "id": "ZIJpwH6ybmc9xcCj7aE3s",
+    "values": {
+      "description": "El 7 de abril de 2026, cuentas de inteligencia de amenazas difundieron una tarjeta atribuida al portal de filtración de Qilin que nombraba a Banco Nacional de Crédito, C.A., Banco Universal (BNC) y mostraba la indicación “13 photos”. DeXpose también reportó una amenaza de publicar datos. La evidencia revisada acredita la existencia del reclamo público, pero no demuestra intrusión, ejecución de ransomware, cifrado, exfiltración, autenticidad o contenido de muestras, interrupción ni una exigencia de 8 millones de dólares en este episodio. El aviso de incidencia de plataforma citado por VenariX reproduce un texto reportado el 20 de marzo de 2026, y la fuente de Instagram describe la interrupción reportada en julio de 2025; ninguna corrobora el reclamo de abril. No se encontró confirmación o negación pública de BNC sobre este reclamo. La relación entre las publicaciones de 2025 y 2026 no está resuelta: fechas diferentes no prueban compromisos distintos."
+    },
+    "english": {
+      "description": "On 7 April 2026, threat-intelligence accounts circulated a card attributed to Qilin’s leak portal naming Banco Nacional de Crédito (BNC) and displaying “13 photos”. DeXpose also reported a threat to publish data. Reviewed evidence establishes a public claim, not intrusion, ransomware execution, encryption, exfiltration, sample authenticity, disruption or an eight-million-dollar demand for this claim. The platform notice used by VenariX repeats text reported on 20 March 2026; the Instagram source concerns the outage reported in July 2025. Neither corroborates April’s claim. No public BNC confirmation or denial of this claim was found. The relationship between the 2025 and 2026 publications remains unresolved: different dates do not prove distinct compromises."
+    }
+  },
+  {
+    "table": "incident_evidence_sources",
+    "key": "id",
+    "id": "3nKxD9O3pD47L1ZMtqoIi",
+    "values": {
+      "supported_claims": [
+        "article concerns the April 2026 BNC listing claim",
+        "retrospectively repeats a July 2025 Qilin/USD 8 million narrative",
+        "later paragraph attributes the 2025 claim to VenariX rather than a victim or actor statement"
+      ],
+      "uncertainty_explanation": "Published nine months later for the April 2026 publication and not independent confirmation of the 2025 attribution. The relationship between the 2025 and 2026 publications remains unresolved; neither separate intrusions nor dataset identity is established."
+    }
+  },
+  {
+    "table": "incident_evidence_sources",
+    "key": "id",
+    "id": "twIgLNsJdlx3rDFTRRlND",
+    "values": {
+      "supported_claims": [
+        "the post documents partial restoration after the outage reported in July 2025",
+        "the caption explicitly says BNC had not confirmed ransomware"
+      ],
+      "uncertainty_explanation": "This source concerns July 2025, not the April 2026 listing claim. The relationship between the 2025 and 2026 publications remains unresolved; neither separate intrusions nor dataset identity is established."
+    }
+  },
+  {
+    "table": "incident_evidence_sources",
+    "key": "id",
+    "id": "MLbaXUqKW7mK6CcX1IGFJ",
+    "values": {
+      "supported_claims": [
+        "VenariX said BNC may have suffered another Qilin attack",
+        "its embedded claim cites anonymous sources and an alleged 8-million-dollar demand",
+        "its image shows a Qilin-style BNC listing with 13 photos and pixelated lower thumbnails"
+      ],
+      "uncertainty_explanation": "Uses conditional language and anonymous sourcing. The alleged 8-million-dollar amount is also associated with the July 2025 report and is not independently established for April 2026. The relationship between the 2025 and 2026 publications remains unresolved; neither separate intrusions nor dataset identity is established."
+    }
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "official_date": null,
+  "date_confidence": "low",
+  "category": "undetermined",
+  "subcategory": "unconfirmed_retrospective_attack_claim",
+  "official": false,
+  "id": "cofavic-web-attack-2016-12-20",
+  "parent_id": "Fa_h1SB76ewehMBM1payZ",
+  "victim_id": "Yz4N0BjBXaELYh0K6-Xyx",
+  "title_es": "Front Line Defenders registró un presunto ataque contra el sitio de COFAVIC el 20 de diciembre de 2016",
+  "title_en": "Front Line Defenders recorded an alleged attack on COFAVIC’s website on 20 December 2016",
+  "description_es": "Front Line Defenders informó retrospectivamente de un ataque similar contra el sitio de COFAVIC el 20 de diciembre de 2016. La página, publicada el 29 de marzo de 2017, señaló como creencia que pudo ser una represalia por un informe del 9 de diciembre. No se encontró una fuente primaria contemporánea independiente ni evidencia pública del método, actor, duración, disponibilidad pública, acceso interno o impacto sobre datos. La recuperación del acceso administrativo en unas cuatro horas corresponde a marzo de 2017, no a este episodio.",
+  "description_en": "Front Line Defenders retrospectively reported a similar attack against COFAVIC’s website on 20 December 2016. Its page, published on 29 March 2017, qualified possible retaliation for a 9 December report as a belief. No independent contemporary primary source or public evidence of method, actor, duration, availability, internal access or data impact was found. The roughly four-hour administrative-access recovery belongs to March 2017, not this episode.",
+  "status": "pending_verification",
+  "reason_es": "Alegación retrospectiva fechada en una única familia de fuentes institucionales; faltan corroboración contemporánea y evidencia del efecto técnico. Las dos versiones lingüísticas no son confirmaciones independientes.",
+  "reason_en": "Dated retrospective allegation from one institutional source family; contemporary corroboration and evidence of technical effects are missing. The two language versions are not independent confirmations.",
+  "date": "2016-12-20",
+  "report_date": "2017-03-29",
+  "class_source_id": "HxhqfQQJHdDKuG1goV4nY",
+  "impact_es": "Impacto de diciembre no establecido. No heredar de marzo la pérdida de acceso administrativo, la indisponibilidad o las cuatro horas de recuperación. Los campos nulos y service_disrupted=false significan no establecido, no ausencia demostrada.",
+  "sources": [
+    {
+      "id": "HxhqfQQJHdDKuG1goV4nY",
+      "claim": "FLD informó retrospectivamente de un ataque similar contra COFAVIC el 20 de diciembre de 2016; calificó como creencia la posible represalia.",
+      "purpose": "primary",
+      "limits": "Sin comprobación técnica independiente del método, actor o impacto; la inspección de la URL es la auditoría histórica conservada."
+    },
+    {
+      "id": "JOVnywyXDZhpxPwwMmPe0",
+      "claim": "Versión inglesa del mismo relato retrospectivo de FLD sobre el 20 de diciembre de 2016.",
+      "purpose": "context",
+      "limits": "Traducción paralela, no corroboración independiente; prevalece el motivo cauteloso de la versión española."
+    }
+  ],
+  "owner_packet": "docs/incident-discovery-2026/child-cofavic-dec-20260908.md"
+}

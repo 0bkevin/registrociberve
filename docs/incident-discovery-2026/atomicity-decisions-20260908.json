@@ -1,0 +1,281 @@
+[
+  {
+    "id": "Fa_h1SB76ewehMBM1payZ",
+    "label": "COFAVIC, 2016/2017",
+    "status": "excluded",
+    "code": "aggregate_record",
+    "reason": "Resumen de dos episodios de COFAVIC en diciembre de 2016 y marzo de 2017. Se conserva como contexto y procedencia, fuera del conteo; cada episodio tiene un registro hijo con evidencia delimitada.",
+    "reason_en": "Summary of two COFAVIC episodes in December 2016 and March 2017. Preserved as non-counting context and provenance; each episode has a child record with scoped evidence.",
+    "prior_status": "included"
+  },
+  {
+    "id": "ouYF7Tgq8eNV7ELw2xNY7",
+    "label": "Conviasa, August 2024",
+    "status": "excluded",
+    "code": "aggregate_record",
+    "reason": "Resumen de las denuncias de Conviasa del 2 y 11 de agosto de 2024. Se conserva fuera del conteo; la recuperación posterior es una fase, no un tercer ataque.",
+    "reason_en": "Summary of Conviasa reports on 2 and 11 August 2024. Preserved outside the count; later recovery is a phase, not a third attack.",
+    "prior_status": "included"
+  },
+  {
+    "id": "zyDNUoQJEOExpIjuG2rSY",
+    "label": "Palpitar, December 2022",
+    "status": "excluded",
+    "code": "aggregate_record",
+    "reason": "Resumen de tres denuncias fechadas de Palpitar en diciembre de 2022, separadas en registros pendientes. La suspensión de Meta y el filtrado de otro medio no se admiten como ataques.",
+    "reason_en": "Summary of three dated Palpitar allegations in December 2022, separated into pending records. Meta suspension and filtering of another outlet are not admitted as attacks.",
+    "prior_status": "pending_verification"
+  },
+  {
+    "id": "5TNJ_DuGmxQY47w57QT0Q",
+    "label": "Freedom House media aggregate, 2019/2020",
+    "status": "excluded",
+    "code": "aggregate_record",
+    "reason": "Informe agregado sobre varios medios y episodios. Solo los tres episodios con identidad y fecha delimitables se separan; las menciones de julio y los ataques sin fecha quedan como contexto no contabilizado.",
+    "reason_en": "Aggregate report covering multiple outlets and episodes. Only three episodes with identifiable boundaries and dates are separated; July references and undated attacks remain non-counting context.",
+    "prior_status": "included"
+  },
+  {
+    "id": "rdn-whatsapp-phishing-2023-07-21",
+    "label": "Four media WhatsApp alerts, 2023",
+    "status": "excluded",
+    "code": "aggregate_record",
+    "reason": "Agrupa alertas de suplantación de cuatro medios en fechas distintas. Se conserva fuera del conteo y se crean cuatro registros de intentos reportados, sin inferir cuentas tomadas ni una operación común.",
+    "reason_en": "Groups impersonation warnings from four outlets on different dates. Preserved outside the count with four reported-attempt records; no account takeovers or common operation inferred.",
+    "prior_status": "included"
+  },
+  {
+    "id": "tCJ7XuydwX_ysN_I_Eg8c",
+    "label": "N33 campaign, 2011/2012",
+    "status": "excluded",
+    "code": "aggregate_record",
+    "reason": "Síntesis de múltiples acciones atribuidas a N33 en 2011–2012, no un incidente único. No sumar la campaña a los episodios individuales ni convertir sus estadísticas en nuevos ataques.",
+    "reason_en": "Summary of multiple actions attributed to N33 in 2011–2012, not one incident. Do not count the campaign alongside individual episodes or create attacks from its statistics.",
+    "prior_status": "included"
+  },
+  {
+    "id": "tAywzFCALYrs94_kFuqHZ",
+    "label": "#OpVenezuela, 2014",
+    "status": "excluded",
+    "code": "aggregate_record",
+    "reason": "Resumen de #OpVenezuela de 2014 con varios objetivos y acciones; no demuestra un único compromiso. Se conserva con sus fuentes como contexto, sin generar incidentes por cada dominio citado.",
+    "reason_en": "Summary of the 2014 #OpVenezuela campaign with multiple targets and actions, not evidence of one compromise. Sources are retained as context without creating an incident per listed domain.",
+    "prior_status": "included"
+  },
+  {
+    "id": "_Sv247H41DZLCE3n6F8l6",
+    "label": "Packrat regional campaign",
+    "status": "excluded",
+    "code": "aggregate_record",
+    "reason": "Investigación de una campaña regional Packrat, no un único incidente venezolano con víctima y fecha delimitadas. Se conserva como contexto no contabilizado; no se infieren casos de la lista de objetivos.",
+    "reason_en": "Research on the regional Packrat campaign, not one bounded Venezuelan incident. Preserved as non-counting context; target lists are not used to infer individual cases.",
+    "prior_status": "included"
+  },
+  {
+    "id": "vnNnWMyZEUs-2cdl6WPkO",
+    "label": "Bandidos/Bandook campaign",
+    "status": "excluded",
+    "code": "aggregate_record",
+    "reason": "Informe sobre la campaña Bandidos/Bandook y múltiples víctimas. Sus muestras y estadísticas describen una operación, no un evento único que deba sumarse al registro principal.",
+    "reason_en": "Report on the Bandidos/Bandook campaign and multiple victims. Samples and statistics describe an operation, not one event to add to the main count.",
+    "prior_status": "included"
+  },
+  {
+    "id": "A01ZZ1ybmAzWdvwCA1GjZ",
+    "label": "GlorySec 50-site claim",
+    "status": "excluded",
+    "code": "aggregate_record",
+    "reason": "Reivindicación agrupada de GlorySec sobre decenas de sitios. Incluye contexto que se solapa con TuTicket (2bhI3LRJ6nTy07BbhPWuI); conservar el agregado fuera del conteo evita sumar campaña y caso individual.",
+    "reason_en": "Grouped GlorySec claim concerning dozens of sites. Context overlaps TuTicket (2bhI3LRJ6nTy07BbhPWuI); excluding the aggregate from counts avoids counting both campaign and individual case.",
+    "prior_status": "included"
+  },
+  {
+    "id": "LAnRXIoRdrXP4aAWAreyh",
+    "label": "GlorySec 100-company USB claim",
+    "status": "excluded",
+    "code": "aggregate_record",
+    "reason": "Reivindicación agregada de dispositivos USB y numerosas empresas; se solapa con el caso de King Bike (YvNY4Ytg7xzP5-S27OeHl). Las cifras del actor no permiten crear incidentes independientes.",
+    "reason_en": "Aggregate claim about USB devices and numerous companies, overlapping King Bike (YvNY4Ytg7xzP5-S27OeHl). Actor-supplied figures do not establish independent incidents.",
+    "prior_status": "included"
+  },
+  {
+    "id": "T9lpRuxr4raFg57LPuaoA",
+    "label": "Los Ciberandinos phishing operation",
+    "status": "excluded",
+    "code": "aggregate_record",
+    "reason": "La operación Los Ciberandinos resume múltiples fraudes o intentos sin límites individuales verificables. Se conserva como contexto de la operación, no como un incidente adicional.",
+    "reason_en": "The Los Ciberandinos operation summarizes multiple frauds or attempts without verifiable individual boundaries. Retained as operational context, not an additional incident.",
+    "prior_status": "included"
+  },
+  {
+    "id": "n33-luis-carlos-diaz-twitter-2011-09",
+    "label": "Luis Carlos Diaz repeated N33 intrusions",
+    "status": "excluded",
+    "code": "aggregate_record",
+    "reason": "El relato describe intrusiones reiteradas atribuidas a N33 contra Luis Carlos Díaz, no un episodio único delimitado. Se conserva como serie no contabilizada; no se crean ataques por cada mención.",
+    "reason_en": "The account describes repeated intrusions attributed to N33 against Luis Carlos Díaz, not one bounded episode. Retained as a non-counting series; mentions do not generate new attacks.",
+    "prior_status": "included"
+  },
+  {
+    "id": "MrCwXMMNRaaUBHlX8KWno",
+    "label": "CONATEL portal reports",
+    "status": "pending_verification",
+    "code": "event_identity_unresolved",
+    "reason": "Las observaciones del 2, 4 y 13 de agosto sobre CONATEL y CONATEL en Línea no demuestran continuidad ni ataques independientes. Se preservan como alegaciones pendientes sin dividir por fecha o dominio.",
+    "reason_en": "Observations on 2, 4 and 13 August concerning CONATEL and CONATEL en Línea establish neither continuity nor independent attacks. Preserved pending without splitting by date or domain.",
+    "prior_status": "included"
+  },
+  {
+    "id": "z1UOTv9AWk0dA6BlG_-sY",
+    "label": "MPPRIJP claim and criminal-records outage",
+    "status": "pending_verification",
+    "code": "insufficient_evidence",
+    "reason": "Se delimita la alegación de dominio del 2 de agosto de 2024; la interrupción de antecedentes penales del 4 de agosto es contexto sin causalidad demostrada. Las variantes del dominio y la falta de evidencia impiden confirmar el objetivo y el ataque.",
+    "reason_en": "Narrowed to the 2 August 2024 domain allegation; the 4 August criminal-record service outage is context without established causation. Domain variants and missing evidence prevent confirmation of the target or attack.",
+    "prior_status": "included"
+  },
+  {
+    "id": "kntYvGJCHQ9uzqYrbLQaB",
+    "label": "Porlamar and Maiquetia screens",
+    "status": "excluded",
+    "code": "aggregate_record",
+    "reason": "Resumen de dos aeropuertos: Porlamar y Maiquetía. Se conserva fuera del conteo; la denuncia y respuesta de Maiquetía no se trasladan a Porlamar, ni sus detenciones prueban el otro caso.",
+    "reason_en": "Summary of two airports: Porlamar and Maiquetía. Preserved outside the count; Maiquetía's allegation and response are not transferred to Porlamar, nor do its detentions prove the other case.",
+    "prior_status": "included"
+  },
+  {
+    "id": "y3gqgb0mfajM5DddGQAF4",
+    "label": "Hecatombe SAIME/SAREN/border claim",
+    "status": "pending_verification",
+    "code": "event_identity_unresolved",
+    "reason": "Hecatombe agrupa presuntas afectaciones de SAIME, SAREN y control fronterizo. Una publicación con varios objetivos no acredita un único compromiso ni permite separar intrusiones verificadas.",
+    "reason_en": "Hecatombe groups alleged effects on SAIME, SAREN and border control. One multi-target publication establishes neither one compromise nor separable verified intrusions.",
+    "prior_status": "included"
+  },
+  {
+    "id": "bM7j28catjesPY-EESLxi",
+    "label": "31-institution payroll claim",
+    "status": "pending_verification",
+    "code": "event_identity_unresolved",
+    "reason": "Una oferta de nóminas de 31 instituciones es una publicación agrupada, no prueba de 31 intrusiones ni de un compromiso común. Origen, autenticidad y límites del evento siguen sin resolver.",
+    "reason_en": "An offer of payrolls from 31 institutions is a grouped publication, not proof of 31 intrusions or one common compromise. Origin, authenticity and event boundaries remain unresolved.",
+    "prior_status": "included"
+  },
+  {
+    "id": "tu67M26YKuaan8PUYVc5t",
+    "label": "Education/Defense/Health payroll claim",
+    "status": "pending_verification",
+    "code": "event_identity_unresolved",
+    "reason": "La publicación agrupa nóminas de Educación, Defensa y Salud. No se conoce si provienen de una extracción común, varios eventos o material reutilizado; no se crean tres incidentes por la lista de entidades.",
+    "reason_en": "The publication groups Education, Defense and Health payrolls. A common extraction, separate events or reused material cannot be distinguished; the entity list does not generate three incidents.",
+    "prior_status": "included"
+  },
+  {
+    "id": "rPyrjUP4sQsDUrxICc576",
+    "label": "FANB400GB September2025",
+    "status": "pending_verification",
+    "code": "possible_duplicate",
+    "reason": "La reivindicación FANB de 400 GB podría solaparse con XkeMKxe-WacUJAUTbJGry y bGTC2o7fJirGLxWk_LbO4. No hay comparación verificable del corpus ni prueba de intrusiones distintas; se conserva pendiente, sin fusionar ni contabilizar.",
+    "reason_en": "The 400 GB FANB claim may overlap XkeMKxe-WacUJAUTbJGry and bGTC2o7fJirGLxWk_LbO4. No verifiable corpus comparison or distinct intrusions established; retained pending without merging or counting.",
+    "prior_status": "included"
+  },
+  {
+    "id": "XkeMKxe-WacUJAUTbJGry",
+    "label": "FANB420GB January2026",
+    "status": "pending_verification",
+    "code": "possible_duplicate",
+    "reason": "La reivindicación FANB de 420 GB podría reutilizar material de rPyrjUP4sQsDUrxICc576 o bGTC2o7fJirGLxWk_LbO4. Una nueva fecha de publicación y otra cifra no prueban otra intrusión; no se fusiona sin evidencia del corpus.",
+    "reason_en": "The 420 GB FANB claim may reuse material from rPyrjUP4sQsDUrxICc576 or bGTC2o7fJirGLxWk_LbO4. A new post date and size do not prove another intrusion; no merge without corpus evidence.",
+    "prior_status": "included"
+  },
+  {
+    "id": "bGTC2o7fJirGLxWk_LbO4",
+    "label": "Milicia October2025",
+    "status": "pending_verification",
+    "code": "possible_duplicate",
+    "reason": "La publicación de Milicia puede solaparse con los reclamos FANB rPyrjUP4sQsDUrxICc576 y XkeMKxe-WacUJAUTbJGry. Identidad del conjunto, origen y separación de los eventos no están probados.",
+    "reason_en": "The Milicia publication may overlap FANB claims rPyrjUP4sQsDUrxICc576 and XkeMKxe-WacUJAUTbJGry. Dataset identity, origin and separation of events remain unproven.",
+    "prior_status": "included"
+  },
+  {
+    "id": "QiWTnt3SIbbREle1aoa5r",
+    "label": "VTV August2024",
+    "status": "pending_verification",
+    "code": "event_identity_unresolved",
+    "reason": "La pregunta y captura del 1 de agosto y la indisponibilidad del 8 de agosto de VTV no prueban una misma causa ni dos ataques separados. Se conservan como observaciones pendientes, sin atribuir la caída automáticamente a un tercero.",
+    "reason_en": "VTV's 1 August question/screenshot and 8 August unavailability establish neither common cause nor two separate attacks. Retained pending without automatically attributing the outage to a third party.",
+    "prior_status": "included"
+  },
+  {
+    "id": "4XKtXAr3gHUFGizbrZLXs",
+    "label": "MINHVI10/11August2024",
+    "status": "pending_verification",
+    "code": "insufficient_evidence",
+    "reason": "Se limita al reclamo del 10 de agosto contra www.minhvi.gob.ve. El post del 11 de agosto usa otro dominio y una imagen ajena; queda como contexto y no como segundo ataque. El timeout no demuestra por sí solo causa maliciosa.",
+    "reason_en": "Limited to the 10 August claim against www.minhvi.gob.ve. The 11 August post uses a different domain and unrelated image; retained as context, not a second attack. A timeout alone does not prove malicious causation.",
+    "prior_status": "included"
+  },
+  {
+    "id": "jij-WkePpLZNm6fcbuDmE",
+    "label": "CANTV postelection official claims",
+    "status": "pending_verification",
+    "code": "event_identity_unresolved",
+    "reason": "Las declaraciones de CANTV del 9–11 de agosto no delimitan un evento único. La telemetría del 29 de julio de un operador no identificado no se puede atribuir a CANTV; se conserva pendiente sin unir esas observaciones.",
+    "reason_en": "CANTV statements on 9–11 August do not delimit one event. Telemetry for an unnamed operator on 29 July cannot be attributed to CANTV; retained pending without joining those observations.",
+    "prior_status": "included"
+  },
+  {
+    "id": "7jYdB8McRD6ph_fz_jilY",
+    "label": "BCV aggregate August2024",
+    "status": "pending_verification",
+    "code": "event_identity_unresolved",
+    "reason": "La mención del BCV en una lista de instituciones atacadas no delimita fecha, sistema, método o impacto de un evento concreto. Se conserva la declaración como reclamo pendiente, no como incidente contable.",
+    "reason_en": "Mention of BCV in a list of attacked institutions does not delimit a concrete event's date, system, method or impact. The statement remains a pending claim, not a counted incident.",
+    "prior_status": "pending_verification"
+  },
+  {
+    "id": "el-pitazo-whatsapp-phishing-2023-05-26",
+    "label": "El Pitazo WhatsApp attempts2023",
+    "status": "excluded",
+    "code": "aggregate_record",
+    "reason": "Resumen de varios contactos de suplantación entre el 26 de mayo y el 6 de junio de 2023. No se conoce un número único de destinatarios ni límites entre intentos; se conserva como serie no contabilizada sin inventar cuentas comprometidas.",
+    "reason_en": "Summary of multiple impersonation contacts between 26 May and 6 June 2023. Unique recipient count and boundaries between attempts are unknown; retained as a non-counting series without inventing compromised accounts.",
+    "prior_status": "included"
+  },
+  {
+    "id": "lEYcKC9qiUkcrX7Fg-uky",
+    "label": "CFG15/16August2024",
+    "status": "pending_verification",
+    "code": "event_identity_unresolved",
+    "reason": "La declaración del CFG menciona ataques los días 15 y 16 de agosto, pero no establece continuidad, cese ni mecanismos separados. No se divide automáticamente en dos ni se contabiliza como un evento confirmado.",
+    "reason_en": "The CFG statement mentions attacks on 15 and 16 August but establishes neither continuity, cessation nor separate mechanisms. It is not automatically split in two or counted as a confirmed event.",
+    "prior_status": "included"
+  },
+  {
+    "id": "AdGPxFaW1lzp3ODk2XZFQ",
+    "label": "BNCJuly2025 outage/ransomware allegation",
+    "status": "pending_verification",
+    "code": "possible_duplicate",
+    "reason": "La interrupción de julio de 2025 está documentada, pero su causa maliciosa y atribución a Qilin no están confirmadas. La relación con ZIJpwH6ybmc9xcCj7aE3s sigue abierta; fechas de reporte distintas no prueban intrusiones distintas.",
+    "reason_en": "The July 2025 outage is documented, but malicious cause and Qilin attribution are unconfirmed. Its relationship with ZIJpwH6ybmc9xcCj7aE3s remains unresolved; different report dates do not prove distinct intrusions.",
+    "prior_status": "included"
+  },
+  {
+    "id": "ZIJpwH6ybmc9xcCj7aE3s",
+    "label": "BNCQilinApril2026 listing",
+    "status": "pending_verification",
+    "code": "possible_duplicate",
+    "reason": "La tarjeta atribuida a Qilin en abril de 2026 acredita un reclamo, no un nuevo compromiso. No se ha determinado su relación con AdGPxFaW1lzp3ODk2XZFQ; no se heredan la interrupción de 2025 ni la cifra de rescate.",
+    "reason_en": "The card attributed to Qilin in April 2026 documents a claim, not a new compromise. Its relationship with AdGPxFaW1lzp3ODk2XZFQ is unresolved; the 2025 outage and ransom figure are not inherited.",
+    "prior_status": "included"
+  },
+  {
+    "id": "Fa9VLCaHV-Kxy55gRytle",
+    "label": "AMB unrecoverable2August claim; additional final-count finding",
+    "status": "pending_verification",
+    "code": "insufficient_evidence",
+    "reason": "El permalink del 2 de agosto no tiene texto, cuenta, medios ni archivo recuperables. Las publicaciones del 5 de agosto no prueban ese evento anterior ni deben unirse al reporte de datos 38mBgBtIPdLiMlBsVbFBR. Se conserva pendiente, sin fusionar ni contabilizar.",
+    "reason_en": "The 2 August permalink has no recoverable text, visible account, media or archive. The 5 August publications do not establish that earlier event and must not be joined to data report38mBgBtIPdLiMlBsVbFBR. Retained pending without merging or counting.",
+    "prior_status": "included"
+  }
+]

@@ -1,0 +1,61 @@
+{
+  "official_date": "2024-08-02",
+  "date_confidence": "medium",
+  "category": "availability",
+  "subcategory": "website_outage_or_take_down",
+  "official": true,
+  "id": "conviasa-portal-claim-2024-08-02",
+  "parent_id": "ouYF7Tgq8eNV7ELw2xNY7",
+  "victim_id": "FUg9wssg_sJRY05J61XmR",
+  "title_es": "Conviasa reportó un presunto ataque contra su portal el 2 de agosto de 2024",
+  "title_en": "Conviasa reported an alleged attack against its portal on 2 August 2024",
+  "description_es": "El 2 de agosto de 2024, la prensa reportó que el ministro de Transporte y presidente de Conviasa atribuyó a Anonymous un presunto ataque contra el portal y dijo que la información fue resguardada. Aviacionline informó que varios usuarios observaron el portal caído durante la tarde del 2 de agosto. Son una declaración oficial reproducida por prensa y observaciones puntuales de disponibilidad, no confirmación de DDoS, causa, duración, acceso a bases de datos, filtración, interrupción de vuelos o reservas, impacto interno ni atribución técnica. Los reportes posteriores no forman otro episodio dentro de este registro.",
+  "description_en": "On 2 August 2024, press reports said the Transport minister and Conviasa president attributed an alleged portal attack to Anonymous and said information was safeguarded. Aviacionline reported that several users observed the portal down that afternoon. These are a press-carried official statement and point-in-time availability observations, not confirmation of DDoS, cause, duration, database access, leakage, flight or booking disruption, internal impact or technical attribution. Later reports are outside this record’s episode.",
+  "status": "included",
+  "reason_es": "Reporte oficial de un objetivo concreto y observación de disponibilidad de la tarde del 2 de agosto. Se mantiene el carácter presunto, sin atribución técnica ni efectos operativos inferidos.",
+  "reason_en": "Official report concerning a specific target and an availability observation from the afternoon of 2 August. Retained as alleged, without technical attribution or inferred operational effects.",
+  "date": "2024-08-02",
+  "report_date": "2024-08-02",
+  "class_source_id": "audit-row159-aviacionline-20240803",
+  "impact_es": "Indisponibilidad puntual del portal reportada por usuarios citados por Aviacionline. Sin duración medida ni prueba de efectos en vuelos, reservas, datos o sistemas internos.",
+  "availability_reported": true,
+  "sources": [
+    {
+      "id": "rsq5Nm8u7bbeRPqrRFs56",
+      "claim": "Reproduce la atribución ministerial a Anonymous y la afirmación de resguardo de información del primer reporte del 2 de agosto.",
+      "purpose": "primary",
+      "limits": "Sin comprobación técnica independiente del método, actor o impacto; la inspección de la URL es la auditoría histórica conservada."
+    },
+    {
+      "id": "Kevz2WRQsDmriO2kEi-5L",
+      "claim": "Copia de EFE de la denuncia oficial inicial de Conviasa.",
+      "purpose": "corroborating",
+      "limits": "Misma declaración, no observación técnica independiente; conservar archivo y fechas históricas."
+    },
+    {
+      "id": "audit-row159-aviacionline-20240803",
+      "claim": "Aviacionline citó usuarios que observaron el portal caído en la tarde del 2 de agosto.",
+      "purpose": "corroborating",
+      "limits": "Usuarios no identificados; sin sondas ni duración o causalidad medida."
+    },
+    {
+      "id": "TSnBPNrUGkQvFxZ_QwZfk",
+      "claim": "Mención contextual de la denuncia ministerial inicial de Conviasa.",
+      "purpose": "context",
+      "limits": "La caída específica del otro objetivo del artículo no se atribuye a Conviasa."
+    },
+    {
+      "id": "OL-nNpBhi29JThpcb16U9",
+      "claim": "",
+      "purpose": "context",
+      "limits": "Cuerpo y archivo no recuperados; conserva solo procedencia, ningún contenido verificado."
+    },
+    {
+      "id": "bc1ca1333cc5f638cbd1a",
+      "claim": "Repetición contextual de la denuncia inicial de Conviasa en una lista de campaña.",
+      "purpose": "context",
+      "limits": "La lista de 325 sitios no prueba el mecanismo ni impacto de Conviasa."
+    }
+  ],
+  "owner_packet": "docs/incident-discovery-2026/child-conviasa-aug2-20260908.md"
+}

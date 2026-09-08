@@ -1,0 +1,48 @@
+{
+	"id": "cnve24-attack-report-2019-09-14",
+	"parent_id": "5TNJ_DuGmxQY47w57QT0Q",
+	"victim_id": "atomic-victim-cnve24",
+	"title_es": "CNVE24 reportó más de 12 horas de ataques contra su plataforma (14 de septiembre de 2019; inicio no resuelto)",
+	"title_en": "CNVE24 reported more than 12 hours of attacks against its platform (14 September 2019; onset unresolved)",
+	"description_es": "El 14 de septiembre de 2019, la cuenta institucional del SNTP publicó que CNVE24 llevaba más de doce horas bajo ataques cibernéticos y que había reportado más de mil ataques contra su plataforma. RedesAyuda preservó la misma cadena como más de mil solicitudes simultáneas y pérdida temporal de acceso. La fecha es de publicación/observación, no un inicio probado: el comienzo del episodio queda sin resolver. Las cifras son afirmaciones atribuidas y no prueban mil ataques individuales, campañas separadas ni telemetría; no hay registros, causa, actor, datos afectados, acceso interno ni duración total verificados. Crónica Uno y Freedom House aportan síntesis parcial y contexto dependiente, sin evidencia técnica adicional ni atribución común.",
+	"description_en": "On 14 September 2019, SNTP's institutional account published that CNVE24 had been under cyberattacks for more than twelve hours and had reported more than one thousand attacks against its platform. RedesAyuda preserved the same chain as more than one thousand simultaneous requests and temporary loss of access. The date is a publication/observation date, not a proven onset: the episode's beginning remains unresolved. The figures are attributed claims and do not establish one thousand individual attacks, separate campaigns or telemetry; no records, cause, actor, affected data, internal access or total duration are verified. Crónica Uno and Freedom House provide partial synthesis and dependent context, without additional technical evidence or common attribution.",
+	"status": "included",
+	"reason_es": "registry_criteria_met: reporte institucional específico y fechado sobre ataques y pérdida temporal de disponibilidad de una plataforma identificada. El 14 de septiembre es la fecha de publicación/observación y el inicio permanece desconocido. La inclusión es calificada: no hay telemetría ni prueba de mil ataques individuales, DDoS forense, actor, campaña, acceso o datos afectados.",
+	"reason_en": "registry_criteria_met: specific dated institutional report of attacks and temporary availability loss affecting an identified platform. 14 September is the publication/observation date and onset remains unknown. Inclusion is qualified: there is no telemetry or proof of one thousand individual attacks, forensic DDoS, actor, campaign, access or affected data.",
+	"date": "2019-09-14",
+	"report_date": "2019-09-14",
+	"official_date": null,
+	"date_confidence": "medium",
+	"category": "availability",
+	"subcategory": "distributed_denial_of_service",
+	"class_source_id": "audit-row85-cronica-20191005",
+	"impact_es": "Pérdida temporal de acceso a la plataforma de CNVE24 reportada por SNTP y RedesAyuda. No se conoce la duración total, el inicio, la recuperación, una medición independiente ni el volumen real. Confidencialidad, integridad, credenciales, acceso interno, datos, personas, finanzas, exfiltración y exposición permanecen desconocidos o no establecidos; la cifra de más de mil no se trata como mil ataques individuales.",
+	"official": false,
+	"sources": [
+		{
+			"id": "audit-row85-sntp-x-20190914",
+			"claim": "La tarjeta exacta de SNTP del 14 de septiembre de 2019 informa que CNVE24 llevaba más de doce horas bajo ataques cibernéticos y que había reportado más de mil ataques contra su plataforma.",
+			"purpose": "primary",
+			"limits": "Reporte institucional sin adjuntos, logs ni telemetría. La publicación es una observación/report date, no el inicio; 'más de mil ataques' no prueba mil ataques individuales ni campañas separadas, y no establece mecanismo, duración total, actor o datos afectados. La inspección exacta corresponde a la auditoría histórica del 31 de agosto de 2026; no se presenta una nueva afirmación de X."
+		},
+		{
+			"id": "audit-row85-redesayuda-20200821",
+			"claim": "Las páginas 39–40 de RedesAyuda preservan el reporte como más de mil solicitudes simultáneas contra CNVE24 y pérdida temporal de acceso.",
+			"purpose": "dependent",
+			"limits": "Informe anual posterior dependiente de SNTP para este episodio; no aporta telemetría independiente, duración, inicio ni recuperación. Solicitudes simultáneas no equivale a mil ataques individuales. Sus referencias al DDoS de El Pitazo pertenecen a otro hijo; las páginas fueron inspeccionadas en la auditoría histórica, no nuevamente aquí."
+		},
+		{
+			"id": "audit-row85-cronica-20191005",
+			"claim": "La síntesis contemporánea de Crónica Uno reproduce la referencia a CNVE24 dentro de ataques DDoS contra medios y aporta contexto parcial para la etiqueta de mecanismo reportado.",
+			"purpose": "partial",
+			"limits": "No publica logs, medición, inicio, duración total ni recuperación específicos de CNVE24. La alegación de coordinación CANTV–CEOFANB depende de fuentes anónimas y no se asigna al hijo; no se infiere actor, campaña o responsabilidad común. Fecha e inspección son de la auditoría histórica del 31 de agosto de 2026."
+		},
+		{
+			"id": "EJt9N3NpOnt-I2uqsjJ4M",
+			"claim": "Freedom House nombra CNVE24 en C8 y resume más de mil ataques durante más de doce horas en septiembre de 2019.",
+			"purpose": "context",
+			"limits": "Síntesis institucional dependiente del reportaje subyacente, sin telemetría independiente. El período de cobertura y la fecha de publicación no son el inicio del episodio; no establece ataques individuales, campaña común, actor o datos. Los enlaces X del informe pertenecen a otras secciones."
+		}
+	],
+	"owner_packet": "docs/incident-discovery-2026/child-cnve-2019-20260908.md"
+}
