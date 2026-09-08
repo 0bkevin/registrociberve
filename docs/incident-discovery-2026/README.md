@@ -24,13 +24,17 @@ Fast attestation is asserted. No other worker model is substituted.
 | discover_public | Government, public services, telecom and infrastructure discovery | public-leads.md | Discovery complete; three leads and two watchlist signals |
 | discover_private | Private companies, banking, retail, ransomware/exposure discovery | private-leads.md | Discovery complete; three leads |
 | discover_civil | Media, civil society, education, health and account-compromise discovery | civil-leads.md | Discovery complete; five leads |
-| review_piramide | One incident: Pirámide Seguros / Gunra claim | review-piramide.md | Individual review running |
-| review_patria | One incident: Sistema Patria profile misuse / May 2026 | review-patria.md | Individual review running |
-| review_vpitv | One incident: VPITV broadcast takeover / July 2026 | review-vpitv.md | Individual review running |
+| review_piramide | One incident: Pirámide Seguros / Gunra claim | review-piramide.md | Root reviewed; propose pending verification |
+| review_patria | One incident: Sistema Patria profile misuse / May 2026 | review-patria.md | Root reviewed; propose inclusion with explicit police attribution |
+| review_vpitv | One incident: VPITV broadcast takeover / July 2026 | review-vpitv.md | Root reviewed; propose inclusion as victim-reported event |
+| review_inh | One incident: INH server outage / April 2026 | review-inh.md | Root reviewed; propose inclusion; technical cause remains attributed |
+| review_venelectronics | One incident: Venelectronics / LockBit 5 claim | review-venelectronics.md | Root reviewed; propose pending verification |
+| review_occidental | One candidate: La Occidental / Gunra September listing | review-occidental.md | Individual review running |
+| review_armando | One incident: Armando.info suspension reported May 6 | review-armando.md | Individual review running |
+| review_pitazo | One incident: El Pitazo Instagram suspension May 25 | review-pitazo.md | Individual review running |
 
 Remaining individual-review queue (not assigned concurrently to multiple
-owners): INH April 19; Venelectronics; La Occidental; Armando.info May 6;
-El Pitazo May 25; El Nacional July 26; unnamed El Vigía company/August police
+owners): El Nacional July 26; unnamed El Vigía company/August police
 report. In-scope named-victim leads are prioritized. Watchlist-only signals and
 scope rejections do not count as completed incident reviews or accepted additions.
 
