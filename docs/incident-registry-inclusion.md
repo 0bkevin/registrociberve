@@ -19,6 +19,11 @@ someone alleges malicious reporting or censorship. They do not become cyber
 incidents merely because a third party submitted the complaints. A separately
 documented unauthorized access/attack must be reviewed on its own merits.
 
+Standalone ISP censorship/access filtering is also outside the editorial scope.
+This does not mean censorship is harmless or necessarily unintentional, and
+absence of intrusion alone does not disqualify a deliberate availability attack.
+Keep separately supported DDoS and other attacks distinct from access filtering.
+
 Use the existing decision fields; no new enum or schema migration is needed:
 
 | Scope and evidence | `registry_status` | `registry_reason_code` |
@@ -26,6 +31,8 @@ Use the existing decision fields; no new enum or schema migration is needed:
 | In-scope third-party attack/activity with sufficient reviewed support | `included` | Specific documented admission reason |
 | Specific alleged in-scope attack, but insufficient supporting evidence | `pending_verification` | `insufficient_evidence` |
 | Policy/copyright/moderation-only event, with no separately supported attack | `excluded` | `outside_scope` |
+| Standalone ISP censorship/access filtering | `excluded` | `outside_scope` |
+| Explicit editorial non-admission of an unsupported claim (2019 blackout) | `excluded` | `insufficient_evidence` |
 
 Record the actual boundary and evidence limitations in `registry_reason`, with
 the decision maker/date. Scope exclusion is not a finding that the event was
@@ -54,7 +61,7 @@ are preserved in archive PR #4.
 | Record | New local disposition |
 |---|---|
 | QPEV / El Nacional false-copyright restriction, 2023 | Excluded: copyright-process abuse, no separately supported attack |
-| El Pitazo / Armando.info ISP filtering, 2018 | Excluded: access filtering/censorship, not the separate DDoS events |
+| El Pitazo / Armando.info reported blocking and access anomalies, 2018 | Excluded by editorial scope: standalone ISP filtering; intentional blocking of Armando.info remains unresolved |
 | CANTV BGP route leak, 2026 | Excluded: measured anomaly, probable accidental routing cause |
 | Movilnet GSM interruption / fiber cuts, 2017 | Pending verification: specific official cyberattack allegation without sufficient technical evidence |
 | National blackout, 2019 | Excluded by subsequent explicit user decision: insufficient evidence of a third-party cyberattack |
@@ -73,18 +80,25 @@ The archive's `blackout-exclusion-20260908.sql` and accompanying review note
 preserve this one-record amendment on top of the unchanged follow-up dump.
 Its English decision explanation was updated too. This is an editorial exclusion,
 not a finding that deliberate fabrication or a definitive outage cause is proven.
-The historical dump/manifest retain their pre-amendment counts; a future release
-must incorporate this delta and updated status expectations as well.
+The historical dump/manifest retain their pre-amendment counts.
+
+The accepted adversarial precision correction further narrows the media title
+and reason and records the Cloudflare BGP chart/prose discrepancy in the incident,
+source and verification metadata. It adds three English translations while
+preserving all old translations: the latest total is **1,207 translations**.
+Statuses remain **347/3/10**. The current manifest is
+`docs/incident-discovery-2026/adversarial-counts-20260908.json` in archive PR #4.
 
 **No production write, deployment, new incident import, or application snapshot
 replacement was performed.** The five-record review is complete, but production
 currency and new discovery admissions are separate release tasks. The default
 `docs/incident-registry-counts.json`, existing generated snapshot and original
 fixture checks still describe the initial 352/2/6 dataset. For a future
-authorized release from the follow-up dump, use/review its accompanying
-`scope-counts-20260908.json` through `PGLITE_EXPECTED_COUNTS` and reconcile release
-fixture expectations with the new snapshot. Do not use the initial manifest
-against the newer dump or replay the local-only follow-up SQL on production.
+authorized release, first prepare the full dump-plus-two-deltas dataset below,
+then use/review `adversarial-counts-20260908.json` through
+`PGLITE_EXPECTED_COUNTS` and reconcile release fixture expectations with the new
+snapshot. The initial and `scope-counts-20260908.json` manifests are historical;
+neither matches the latest dataset. Do not replay local-only SQL on production.
 
 ## Data model and initial decisions
 
@@ -151,9 +165,30 @@ dump, rather than adding a newer dump; the separate audit archive now retains
 the immutable original as explicitly required by the user. No Appwrite account,
 archive table, Storage file, Site deployment or production DNS was modified.
 
-For the latest local data, obtain the follow-up dump and manifest from archive
-commit `73d592a` below; it already contains the five scope decisions and source
-repair. Restore it only into an explicitly chosen local preparation database.
+The latest local dataset is **a preserved dump plus two ordered SQL deltas**,
+not the dump alone. Obtain all artifacts from
+[archive commit `6dc5aaa`](https://github.com/0bkevin/registrociberve/commit/6dc5aaa85be48553a4c48d4d5e0926351e48a943)
+and follow its
+[precision-correction instructions](https://github.com/0bkevin/registrociberve/blob/6dc5aaa85be48553a4c48d4d5e0926351e48a943/docs/incident-discovery-2026/adversarial-corrections-20260908.md):
+
+1. Verify the SHA-256 below for `prod-full-dump.scope-followup-20260908.dump`
+   (checkpoint `73d592a`, still 347/4/9 with 1,204 translations).
+2. Restore into an **empty local preparation database** named
+   `incident_registry_scope_followup_20260908_test`. Never replace an existing DB.
+3. Apply `blackout-exclusion-20260908.sql`, then
+   `adversarial-corrections-20260908.sql`, using `psql -v ON_ERROR_STOP=1`.
+   These scripts deliberately reject other database names and repeated application.
+4. Run `bun run docs/incident-discovery-2026/check-adversarial-corrections.ts`.
+   Expect 360 incidents, 1,411 sources, 1,207 translations and statuses 347/3/10.
+5. Use `adversarial-counts-20260908.json` for this prepared dataset. Do not use the
+   older manifest or run either earlier checkpoint check against these new totals.
+
+A separate lightweight Luna screen of the other 355 records flagged 15 existing
+included records for individual scope/duplicate follow-up. See the pinned
+[screening queue](https://github.com/0bkevin/registrociberve/blob/6dc5aaa85be48553a4c48d4d5e0926351e48a943/docs/incident-discovery-2026/remaining-records-screen-20260908.md).
+None was automatically reclassified. This queue, production currency, snapshot
+integration and application validation remain release gates; the current count
+manifest describes prepared data, not certification that every record meets scope.
 
 For the initial PostgreSQL dataset, restore the initial scoped checkpoint into an empty database. It
 already contains migration 0010 and the decisions: do not replay them. To upgrade
@@ -170,9 +205,10 @@ and deploy that snapshot with this application release. Updating Appwrite's
 1. Export the scoped database as plain SQL using `pg_dump --inserts --no-owner
    --no-acl` (include schema and data, not only data).
 2. Set `PGLITE_SOURCE_SQL` to that export and run
-   `bun run scripts/build-pglite-snapshot.ts`. Its default reviewed count manifest
-   is `docs/incident-registry-counts.json`; a future reviewed dataset can specify
-   a replacement through `PGLITE_EXPECTED_COUNTS`.
+   `bun run scripts/build-pglite-snapshot.ts`. For the latest prepared dataset,
+   explicitly set `PGLITE_EXPECTED_COUNTS` to the obtained archive file
+   `docs/incident-discovery-2026/adversarial-counts-20260908.json`.
+   The default `docs/incident-registry-counts.json` is only the initial fixture.
 3. Validate the resulting snapshot and application locally. The generated
    `snapshot.generated.ts` remains ignored; it is included in deployment packaging.
 4. In a separately authorized production release, upload the new source dump and
@@ -191,9 +227,10 @@ and three dumps are preserved in the separate
 [`t3code/incident-audit-archive` PR #4](https://github.com/0bkevin/registrociberve/pull/4),
 at [archive commit `bcf9635`](https://github.com/0bkevin/registrociberve/commit/bcf963508fc75f3ee84e616ee39649686f6981ae).
 They are not part of the application PR or its deployment upload. Local copies
-may remain ignored for release preparation. In a fresh application checkout,
-obtain the required dump from that pinned archive commit, verify its SHA-256
-below, and restore only into an explicitly selected local preparation database.
+may remain ignored for release preparation. That original archive commit is
+historical, not the latest preparation input. In a fresh application checkout,
+obtain the follow-up dump and both deltas using the ordered preparation steps
+above, verify the dump SHA-256 below, and restore only into the named local DB.
 Do not overwrite the immutable original or replay historical audit SQL on the
 scoped dump. Merging either PR does not import data or deploy a new snapshot.
 
@@ -209,7 +246,7 @@ earlier dump artifacts and the initial decision mapping remain unchanged.
 | Immutable `local-dumps/prod-full-dump.dump` | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` |
 | Previous `local-dumps/prod-full-dump.reviewed-in-progress.dump` | `625a5bb885c75d9d07ae4f78197608a06b8fbe1efd2d8b5800c47e9db02961f6` |
 | New `local-dumps/prod-full-dump.registry-scoped.dump` | `24b028c57ef85693d71a7a53bf4bcdbbd6433e0597440a8dd1fe7896bb562323` |
-| Latest local `local-dumps/prod-full-dump.scope-followup-20260908.dump` | `d61596784ab636db2b138f2f3fa6ee73c2f7c6a9b051b1db66498b7ff80458ce` |
+| Base for latest local data (requires both deltas): `local-dumps/prod-full-dump.scope-followup-20260908.dump` | `d61596784ab636db2b138f2f3fa6ee73c2f7c6a9b051b1db66498b7ff80458ce` |
 | Generated local PGlite archive (rebuildable, not committed) | `96ab082c2d4604f28a9d367f8f2448f1d98f9aebcd49d6a54fcfcaaa91408246` |
 
 Initial scoped totals (before the follow-up above): 360 incidents, 1,411 sources, 717 chronology events, 261 victims,
@@ -217,7 +254,8 @@ Initial scoped totals (before the follow-up above): 360 incidents, 1,411 sources
 701 chronology events, 255 linked victims, 81 linked actors. Separate section:
 six excluded and two pending records, with their 22 evidence rows preserved.
 
-Validation commands:
+Historical application/initial-fixture validation commands (not a sign-off for
+the current dump-plus-deltas dataset):
 
 - `bun run check` and `bun run build`.
 - `REGISTRY_TEST_DATABASE_URL=... bun run scripts/check-registry.ts` against both
