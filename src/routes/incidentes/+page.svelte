@@ -14,6 +14,7 @@
 
 	import NewIncidentReportDialog from '$lib/components/NewIncidentReportDialog.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
+	import { registryCopy } from '$lib/registry';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, formatDate, orgTypeLabel, sectorLabel, typeLabel } from '$lib/i18n';
 	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor } from '$lib/seo';
@@ -439,6 +440,11 @@
 					<NewIncidentReportDialog size="sm" />
 				</div>
 			</div>
+
+			<p class="mt-3 text-sm text-muted-foreground">
+				<a class="underline underline-offset-4 hover:text-foreground focus-visible:text-foreground" href={`/reclamos?lang=${lang}`}>{registryCopy(lang).title}</a>
+				<span> · {lang === 'es' ? 'Fuera de estos totales' : 'Not included in these totals'}</span>
+			</p>
 
 			<!-- One control bar: search grows, controls sit to its right -->
 			<div class="mt-6 flex flex-wrap items-center gap-2">

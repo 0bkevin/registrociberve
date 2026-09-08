@@ -84,10 +84,10 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				share.stats AS share_stats,
 				COALESCE(incidents.items, '[]'::jsonb) AS incidents
 			FROM victims v
-			LEFT JOIN incident_victims iv ON iv.victim_id = v.id
-			LEFT JOIN incidents i ON i.id = iv.incident_id
-			LEFT JOIN incident_severity_assessments severity ON severity.incident_id = i.id
-			LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
+			LEFT JOIN registry_incident_victims iv ON iv.victim_id = v.id
+			LEFT JOIN main_registry_incidents i ON i.id = iv.incident_id
+			LEFT JOIN registry_incident_severity_assessments severity ON severity.incident_id = i.id
+			LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
 			LEFT JOIN LATERAL (
 				SELECT jsonb_agg(
 					jsonb_build_object(
@@ -102,14 +102,14 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					)
 					ORDER BY COALESCE(t_list.primary_timeline_date, t_list.attacker_claimed_at, t_list.publicly_reported_at) DESC NULLS LAST, i_list.title ASC
 				) AS items
-				FROM incident_victims iv_list
-				JOIN incidents i_list ON i_list.id = iv_list.incident_id
-				LEFT JOIN incident_primary_classifications c_list ON c_list.incident_id = i_list.id
-				LEFT JOIN incident_severity_assessments severity_list ON severity_list.incident_id = i_list.id
-				LEFT JOIN incident_date_summaries t_list ON t_list.incident_id = i_list.id
+				FROM registry_incident_victims iv_list
+				JOIN main_registry_incidents i_list ON i_list.id = iv_list.incident_id
+				LEFT JOIN registry_incident_primary_classifications c_list ON c_list.incident_id = i_list.id
+				LEFT JOIN registry_incident_severity_assessments severity_list ON severity_list.incident_id = i_list.id
+				LEFT JOIN registry_incident_date_summaries t_list ON t_list.incident_id = i_list.id
 				LEFT JOIN LATERAL (
 					SELECT ia_item.name, ia_item.incident_role
-					FROM incident_attackers ia_item
+					FROM registry_incident_attackers ia_item
 					WHERE ia_item.incident_id = i_list.id
 					ORDER BY
 						CASE ia_item.incident_role
@@ -130,7 +130,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						rank_victim.id,
 						count(DISTINCT rank_link.incident_id)::int AS incident_count
 					FROM victims rank_victim
-					LEFT JOIN incident_victims rank_link ON rank_link.victim_id = rank_victim.id
+					JOIN registry_incident_victims rank_link ON rank_link.victim_id = rank_victim.id
 					GROUP BY rank_victim.id
 				),
 				ranked AS (
@@ -140,8 +140,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					FROM victim_counts
 				)
 				SELECT jsonb_build_object(
-					'registry_total', (SELECT count(*)::int FROM incidents),
-					'victim_total', (SELECT count(*)::int FROM victims),
+					'registry_total', (SELECT count(*)::int FROM main_registry_incidents),
+					'victim_total', (SELECT count(DISTINCT victim_id)::int FROM registry_incident_victims),
 					'rank', (SELECT rank::int FROM ranked WHERE ranked.id = v.id)
 				) AS stats
 			) share ON true

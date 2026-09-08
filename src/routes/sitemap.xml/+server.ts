@@ -49,17 +49,19 @@ async function loadDynamicEntries(platform?: App.Platform | null): Promise<Sitem
 		const [incidents, victims, attackers] = await Promise.all([
 			connection.db.execute<{ id: string; updated_at: string | null }>(sql`
 				SELECT id::text, updated_at::text
-				FROM incidents
+				FROM main_registry_incidents
 				ORDER BY updated_at DESC NULLS LAST
 			`),
 			connection.db.execute<{ id: string; updated_at: string | null }>(sql`
 				SELECT id::text, updated_at::text
-				FROM victims
+				FROM victims v
+				WHERE EXISTS (SELECT 1 FROM registry_incident_victims iv WHERE iv.victim_id = v.id)
 				ORDER BY updated_at DESC NULLS LAST
 			`),
 			connection.db.execute<{ id: string; updated_at: string | null }>(sql`
 				SELECT id::text, updated_at::text
-				FROM attackers
+				FROM attackers a
+				WHERE EXISTS (SELECT 1 FROM registry_incident_attackers ia WHERE ia.attacker_id = a.id)
 				ORDER BY updated_at DESC NULLS LAST
 			`)
 		]);

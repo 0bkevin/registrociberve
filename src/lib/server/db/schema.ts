@@ -2,6 +2,7 @@ import { relations, sql } from 'drizzle-orm';
 import { nanoid } from 'nanoid';
 import {
 	boolean,
+	check,
 	date,
 	foreignKey,
 	index,
@@ -283,15 +284,26 @@ type IncidentSubmissionLink = {
 	description?: string;
 };
 
+export const registryStatusEnum = pgEnum('registry_status', [
+	'included', 'pending_verification', 'excluded'
+]);
+
 export const incidents = pgTable(
 	'incidents',
 	{
 		id: primaryId().primaryKey(),
 		title: text('title').notNull(),
 		description: text('description'),
+		registryStatus: registryStatusEnum('registry_status').notNull().default('pending_verification'),
+		registryReasonCode: text('registry_reason_code').notNull().default('awaiting_review'),
+		registryReason: text('registry_reason'),
+		registryDecidedAt: timestamp('registry_decided_at', { withTimezone: true }),
+		registryDecidedBy: text('registry_decided_by'),
 		...timestamps
 	},
 	(table) => [
+		index('incidents_registry_status_idx').on(table.registryStatus),
+		check('incidents_registry_decision_check', sql`${table.registryStatus} = 'pending_verification' OR (NULLIF(btrim(${table.registryReasonCode}), '') IS NOT NULL AND ${table.registryReasonCode} <> 'awaiting_review' AND NULLIF(btrim(${table.registryReason}), '') IS NOT NULL AND ${table.registryDecidedAt} IS NOT NULL AND NULLIF(btrim(${table.registryDecidedBy}), '') IS NOT NULL)`),
 		index('incidents_search_trgm_idx').using(
 			'gin',
 			sql`(COALESCE(${table.title}, '') || ' ' || COALESCE(${table.description}, '')) gin_trgm_ops`
