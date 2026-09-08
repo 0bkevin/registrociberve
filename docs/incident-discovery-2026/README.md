@@ -1,5 +1,9 @@
 # Recent-incident discovery and admission review
 
+Supplemental user-provided Culture/CPNB leads are tracked separately in
+[the VECERT follow-up](vecert-followup.md). They do not change the ten-candidate
+discovery totals below until separately reviewed and reconciled.
+
 Started 2026-09-08. Search window: **2026-01-08 through 2026-09-08** (approximately
 the last eight months). Event dates and publication/discovery dates are recorded
 separately. Searches cannot establish exhaustive coverage or that unreported

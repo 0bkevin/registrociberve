@@ -2,6 +2,16 @@
 
 ## Current handoff (2026-09-08)
 
+New user-provided CTI leads are tracked in
+[the VECERT follow-up](incident-discovery-2026/vecert-followup.md), separately
+from the earlier ten-candidate discovery. Six Venezuelan claims each have a
+dedicated Luna/xhigh owner; source findings and Root's final reconciliation
+govern admission. These are research proposals, not database writes. In
+particular, the existing June INCES alert shows report **7947**, not the user's
+**9839**: no exact duplicate mapping is approved. VECERT's `/forums` page is
+currently blocked by a security challenge, so live country/date-filter coverage
+must not be claimed from the available search results.
+
 **Latest user scope clarification:** admit only malicious third-party activity
 or attempts against systems, services, accounts or data. Copyright complaints,
 platform policies, moderation, suspensions and takedowns alone are out of scope,
