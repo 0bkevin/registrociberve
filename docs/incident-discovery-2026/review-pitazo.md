@@ -1,11 +1,16 @@
 # Revisión individual: suspensión temporal de Instagram de El Pitazo
 
+**Disposición vigente de Root: `excluded` / `outside_scope` (2026-09-08).**
+La aclaración posterior del usuario excluye las suspensiones por copyright sin
+un ataque independiente sustentado. La propuesta histórica de inclusión queda
+revocada; se conservan las fuentes. Ver la decisión de alcance al final.
+
 ## Asignación y disposición
 
 - **Candidate key / ID estable propuesto:** `el-pitazo-instagram-copyright-reports-2026-05-25`.
 - **Propietario individual:** `/root/review_pitazo`, Luna/xhigh. Revisión: 8 de septiembre de 2026.
-- **Veredicto:** proponer **incluido**, con confianza media para la suspensión y recuperación, y baja-media para la coordinación de reportes.
-- **Root review:** propuesta de inclusión aceptada con correcciones; 8 de septiembre de 2026.
+- **Veredicto histórico del propietario:** proponer **incluido**, con confianza media para la suspensión y recuperación, y baja-media para la coordinación de reportes. Superado por la aclaración de alcance.
+- **Root review vigente:** `excluded` / `outside_scope`; 8 de septiembre de 2026.
 - **Database action:** ninguna.
 
 ## Evento y alcance
@@ -76,7 +81,7 @@ El perfil de X [@ElPitazoTV](https://x.com/ElPitazoTV/with_replies) mostró iden
 - **Verificación:** media para suspensión/recuperación por S1–S4 y S6; baja-media para reportes coordinados, sólo atribución de víctima y S5. No asigno severidad final a partir de una denuncia; si es obligatoria, limitarla a disponibilidad de canal y revisarla por Root.
 - **Estado propuesto:** **incluido**, razón editorial en español: “Suspensión temporal de una cuenta periodística venezolana por reportes de copyright que fue revertida tras apelación; el abuso del proceso produjo indisponibilidad comprobable, pero no se demuestra compromiso de credenciales, actor, intrusión ni pérdida de datos”.
 
-## Reconciliación de Root
+## Reconciliación histórica de Root — inclusión superada por la decisión de alcance
 
 Root abrió el aviso original del 25/05, la restitución publicada el 26/05,
 Efecto Cocuyo y Espacio Público; revisó las seis fichas y la inspección del reel
@@ -100,3 +105,18 @@ prueba causal; S6 sólo para la recuperación que anuncia el director. YouTube
 queda fuera de este incidente y sin admisión independiente en este pase.
 
 Revisión individual terminada. Sin escrituras DB ni cambios de producción.
+
+## Decisión vigente de alcance de Root — aclaración del usuario, 2026-09-08
+
+**`registry_status = excluded`; `registry_reason_code = outside_scope`.**
+Razón propuesta: “Suspensión temporal y restitución de Instagram tras reportes
+de derechos de autor. Las fuentes acreditan medidas de plataforma, no un ataque
+independiente contra sistemas, cuentas o datos. El abuso alegado del proceso de
+reportes no convierte por sí solo la moderación en un incidente del registro”.
+
+Esta decisión sustituye la inclusión anterior y sus propuestas de admisión, no
+los resultados individuales de fuentes ni las correcciones de fechas. No usar
+pendiente de verificación para conservar un hecho conocido fuera de alcance.
+Mantener este expediente sin insertar una fila ni borrar evidencia. La retirada
+de YouTube tampoco se convierte en ataque por esta decisión; un compromiso
+distinto necesita evidencia y revisión propias. Sin DML ni cambios de producción.

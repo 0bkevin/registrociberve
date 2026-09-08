@@ -4,6 +4,48 @@ Implemented 2026-09-07–08 on `t3code/review-incident-registries`. Production h
 not been changed. This is an editorial disposition of existing audited records,
 not another incident/source research pass. All 360 individual audits remain complete.
 
+## Current admission rule — user clarification, 2026-09-08
+
+The registry covers malicious third-party activity against systems, services,
+accounts or data: unauthorized access or attempts, account/credential theft,
+malware/ransomware, data theft and deliberate technical disruption such as DDoS.
+A specific, sourced allegation may be recorded with explicit uncertainty; the
+attacker need not be identified, and an attempted attack need not succeed.
+Neither a generic outage nor the word “attack” alone establishes this scope.
+
+Platform-policy enforcement, copyright complaints, moderation, account
+suspensions and content takedowns are **outside scope on their own**, even when
+someone alleges malicious reporting or censorship. They do not become cyber
+incidents merely because a third party submitted the complaints. A separately
+documented unauthorized access/attack must be reviewed on its own merits.
+
+Use the existing decision fields; no new enum or schema migration is needed:
+
+| Scope and evidence | `registry_status` | `registry_reason_code` |
+|---|---|---|
+| In-scope third-party attack/activity with sufficient reviewed support | `included` | Specific documented admission reason |
+| Specific alleged in-scope attack, but insufficient supporting evidence | `pending_verification` | `insufficient_evidence` |
+| Policy/copyright/moderation-only event, with no separately supported attack | `excluded` | `outside_scope` |
+
+Record the actual boundary and evidence limitations in `registry_reason`, with
+the decision maker/date. Scope exclusion is not a finding that the event was
+false, and pending verification is not a holding category for known out-of-scope
+events. Preserve sources and the earlier decision trail; do not delete records.
+For new research leads, keep the excluded review packet without inserting an
+otherwise unrelated incident merely to assign it a status.
+
+This rule supersedes the earlier complaint-process-abuse admission rationale.
+The [recent discovery decisions](incident-discovery-2026/README.md) now exclude
+the three 2026 media suspension proposals. Existing audit row 109,
+`qpev-false-copyright-restriction-2023-03-04`, is flagged for a follow-up
+`excluded` / `outside_scope` disposition: its accepted audit documents editorial
+restrictions but no technical compromise or credential theft. The initial SQL
+mapping below and its dump are historical artifacts, not proof that every
+included record meets this clarified rule. **No database reclassification or
+production write was made with this documentation update.** Reconcile existing
+borderline records individually before a future data-changing release; do not
+bulk-exclude by title or by affected organization.
+
 ## Data model and initial decisions
 
 Migration `0010_registry_inclusion` adds `registry_status`, `registry_reason_code`,

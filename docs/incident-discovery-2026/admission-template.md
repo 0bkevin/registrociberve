@@ -9,7 +9,8 @@ prove a breach.
 
 - Candidate key and proposed stable incident ID:
 - Dedicated incident owner (Luna/xhigh), assignment/review dates:
-- Verdict: propose included / propose pending verification / duplicate / reject.
+- Verdict: propose included / propose pending verification / duplicate /
+  excluded (outside scope) / reject for another documented reason.
 - Root review: pending / accepted / rejected, date and reason:
 - Database action: none unless explicitly recorded otherwise.
 
@@ -21,6 +22,14 @@ prove a breach.
 - Incident type; attack vector and impact only where supported:
 - Attribution, evidence confidence and unresolved questions:
 - Why this is a specific cyber incident within the requested date window:
+- Specific malicious third-party activity or attempt against a system, service,
+  account or data, and the source supporting it (actor identity may be unknown):
+- Scope gate: policy enforcement, copyright complaints, moderation, suspensions
+  and takedowns alone do not qualify, even when abusive reporting is alleged.
+  Identify any separately supported attack; do not infer it from lost access.
+- If policy/moderation-only: disposition `excluded`, reason `outside_scope`,
+  preserve this packet and do not propose a new main-registry entry. Reserve
+  `pending_verification` for insufficiently supported in-scope attack claims.
 
 ## Duplicate check
 

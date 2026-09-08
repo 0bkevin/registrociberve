@@ -1,11 +1,16 @@
 # Revisión individual: suspensión de Instagram de El Nacional (26 de julio de 2026)
 
+**Disposición vigente de Root: `excluded` / `outside_scope` (2026-09-08).**
+La aclaración posterior del usuario excluye las suspensiones por copyright sin
+un ataque independiente sustentado. La propuesta histórica de inclusión queda
+revocada; se conservan las fuentes. Ver la decisión de alcance al final.
+
 ## Asignación y disposición
 
 - **Clave propuesta:** `el-nacional-instagram-false-copyright-2026-07-26`.
 - **Propietario / fecha:** `/root/review_nacional`, Luna/xhigh; revisión independiente 8 de septiembre de 2026.
-- **Veredicto propuesto:** **incluido**, con confianza media para la suspensión y la indisponibilidad; baja-media para que los reportes fueran fraudulentos o coordinados.
-- **Root review:** propuesta de inclusión aceptada con correcciones, 8 de septiembre de 2026; no hay acción de base de datos.
+- **Veredicto histórico del propietario:** **incluido**, con confianza media para la suspensión y la indisponibilidad; baja-media para que los reportes fueran fraudulentos o coordinados. Superado por la aclaración de alcance.
+- **Root review vigente:** `excluded` / `outside_scope`, 8 de septiembre de 2026; no hay acción de base de datos.
 
 ## Evento y alcance
 
@@ -54,7 +59,7 @@ Sí quedó indexada una reproducción del post de SNTP del 15 de agosto en [El P
 - **Impacto:** disponibilidad del canal (`availability_impacted=true`, `service_availability_impacted=true`, `service_disrupted=true`); duración exacta, recuperación, datos, credenciales, confidencialidad, integridad, pérdidas y personas afectadas: desconocidos. Descripción: pérdida de acceso y distribución editorial en Instagram; web y otras cuentas siguieron disponibles.
 - **Verificación/estado:** confianza media para suspensión e indisponibilidad; baja-media para fraude. `registry_status` propuesto: `included`, razón: “Indisponibilidad comprobable de un canal periodístico por abuso alegado del proceso de copyright; sin evidencia de intrusión, credenciales, datos, actor o coordinación”. Root review permanece pendiente.
 
-## Reconciliación de Root
+## Reconciliación histórica de Root — inclusión superada por la decisión de alcance
 
 Root abrió las tres notas S1–S3 y verificó la entrevista de Espacio Público,
 la fecha pública del 13/08 y el estado que CCD reportaba **al 15/08**, no al
@@ -81,3 +86,19 @@ No decir que la cuenta seguía suspendida a la fecha de esta revisión: no se
 obtuvo verificación de su estado posterior al 15 de agosto.
 
 Revisión individual terminada. Sin inserción ni publicación.
+
+## Decisión vigente de alcance de Root — aclaración del usuario, 2026-09-08
+
+**`registry_status = excluded`; `registry_reason_code = outside_scope`.**
+Razón propuesta: “Suspensión de Instagram tras reclamos de derechos de autor
+que el medio calificó de fraudulentos. Las fuentes documentan una medida de
+plataforma y gestiones de apelación, no un ataque independiente contra sistemas,
+cuentas o datos. El copyright y la moderación por sí solos están fuera de alcance”.
+
+Esta decisión sustituye la inclusión anterior y sus propuestas de admisión,
+no los resultados de fuentes ni las limitaciones sobre la fecha de recuperación.
+No confundir una suspensión con robo de credenciales ni clasificarla como
+ataque pendiente de confirmar. Conservar el expediente sin insertar una fila;
+no borrar evidencia. El caso anterior El Nacional/QPEV de copyright de 2023
+queda señalado para una decisión separada de exclusión, no modificado aquí.
+Un ataque distinto requiere evidencia y revisión propias. Sin DML ni publicación.

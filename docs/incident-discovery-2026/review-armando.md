@@ -1,11 +1,16 @@
 # Revisión individual: suspensión de Armando.info en Instagram y retiro de un video en Facebook (mayo de 2026)
 
+**Disposición vigente de Root: `excluded` / `outside_scope` (2026-09-08).**
+La aclaración posterior del usuario excluye las suspensiones por copyright sin
+un ataque independiente sustentado. La propuesta histórica de inclusión queda
+revocada; se conservan las fuentes. Ver la decisión de alcance al final.
+
 ## Asignación y disposición
 
 - **Clave candidata / ID estable propuesto:** `armandoinfo-meta-copyright-process-abuse-2026-05`.
 - **Propietario:** `review_armando`, Luna/xhigh; revisión 2026-09-08 UTC.
-- **Veredicto:** proponer **included**, razón `registry_criteria_met`: pérdida documentada de disponibilidad editorial y abuso alegado de un proceso de denuncias; no se afirma intrusión técnica.
-- **Revisión de root:** propuesta de inclusión aceptada con las precisiones finales; 2026-09-08.
+- **Veredicto histórico del propietario:** proponer **included**, razón `registry_criteria_met`: pérdida documentada de disponibilidad editorial y abuso alegado de un proceso de denuncias; no se afirma intrusión técnica. Superado por la aclaración de alcance.
+- **Revisión vigente de root:** `excluded` / `outside_scope`; 2026-09-08.
 - **Base de datos:** ninguna.
 
 Las cuentas oficiales de Armando.Info y su coeditor publicaron el 6 de mayo que Instagram estaba suspendida y Facebook había retirado un video. Es comparable con `qpev-false-copyright-restriction-2023-03-04`, pero no establece inicio exacto, denunciantes ni toma de credenciales.
@@ -90,7 +95,7 @@ Acceso: 2026-09-08 UTC. Los artículos se leyeron; los posts X se inspeccionaron
 - **Verificación:** `has_official_statement=true` por los dos posts del medio/editor; `strongest_source_url=https://x.com/ArmandoInfo/status/2052052261308715382`. Faltan logs/decisión de Meta, fechas exactas, denunciantes y corroboración técnica.
 - **Estado editorial:** `included`, razón `registry_criteria_met`: proceso abusivo alegado con pérdida editorial documentada; no afirma hackeo, falsedad jurídica comprobada, actor ni relación con El Pitazo/El Nacional.
 
-## Reconciliación de root
+## Reconciliación histórica de root — inclusión superada por la decisión de alcance
 
 Root abrió y comparó El Pitazo, La Patilla y el análisis de Espacio Público.
 Revisó las dos inspecciones X del propietario, la ausencia del permalink SNTP,
@@ -112,3 +117,19 @@ severidad desconocidos. Un post del hilo sirve como testimonio del mismo emisor,
 no como nueva confirmación independiente.
 
 Revisión individual terminada; no hubo escrituras ni publicación.
+
+## Decisión vigente de alcance de Root — aclaración del usuario, 2026-09-08
+
+**`registry_status = excluded`; `registry_reason_code = outside_scope`.**
+Razón propuesta: “Suspensión de Instagram y retiro de contenido en Facebook por
+reclamos de derechos de autor. Las fuentes documentan medidas de plataforma y
+abuso alegado de denuncias, no un ataque independiente contra sistemas, cuentas
+o datos. Las políticas, el copyright y la moderación por sí solos quedan fuera
+del alcance del registro”.
+
+Esta decisión sustituye la inclusión anterior y todas las sugerencias de DML
+basadas en ella, no los resultados individuales de fuentes. No clasificar como
+pendiente por falta de pruebas: el hecho documentado es ajeno al alcance
+aclarado. Conservar este expediente como investigación descartada; no insertar
+una fila nueva ni inferir robo de cuenta. No hubo cambios en base de datos ni
+producción. Un ataque distinto requeriría evidencia y revisión propias.

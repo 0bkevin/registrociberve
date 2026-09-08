@@ -11,6 +11,22 @@ Baseline: commit `ff9b480`, 360 audited records across all registry statuses,
 Duplicates must be checked against all 360 records, including pending/excluded
 ones, not just the 352-item public list.
 
+## Current scope — user clarification, 2026-09-08
+
+Only malicious third-party activity or attempts against systems, services,
+accounts or data qualify. Copyright complaints, platform-policy enforcement,
+moderation, suspensions and takedowns alone do not qualify, even when abusive
+reporting is alleged. A separate unauthorized access/attack needs its own
+support; loss of account availability is not evidence of credential compromise.
+The attacker may remain unknown and attack claims must retain their uncertainty.
+
+This supersedes the earlier process-abuse admission rationale. Armando.info,
+El Pitazo and El Nacional suspension proposals are now **excluded / outside_scope**,
+not pending verification. Their individual source reviews remain preserved;
+no new incident rows are proposed for them. The same rule applies regardless of
+the affected outlet or organization. See
+[the registry admission policy](../incident-registry-inclusion.md).
+
 ## Workflow and assignments
 
 The user requested Luna agents for discovery and source investigation, with the
@@ -30,15 +46,17 @@ Fast attestation is asserted. No other worker model is substituted.
 | review_inh | One incident: INH server outage / April 2026 | review-inh.md | Root reviewed; propose inclusion; technical cause remains attributed |
 | review_venelectronics | One incident: Venelectronics / LockBit 5 claim | review-venelectronics.md | Root reviewed; propose pending verification |
 | review_occidental | One candidate: La Occidental / Gunra September listing | review-occidental.md | Root reviewed; hold, unresolved possible duplicate |
-| review_armando | One incident: Armando.info suspension reported May 6 | review-armando.md | Root reviewed; propose inclusion as alleged process abuse |
-| review_pitazo | One incident: El Pitazo Instagram suspension May 25 | review-pitazo.md | Root reviewed; propose inclusion as reported process abuse |
-| review_nacional | One incident: El Nacional Instagram suspension July 26 | review-nacional.md | Root reviewed; propose inclusion with current-status limitation |
+| review_armando | One incident: Armando.info suspension reported May 6 | review-armando.md | Root reviewed; excluded / outside_scope after user clarification |
+| review_pitazo | One incident: El Pitazo Instagram suspension May 25 | review-pitazo.md | Root reviewed; excluded / outside_scope after user clarification |
+| review_nacional | One incident: El Nacional Instagram suspension July 26 | review-nacional.md | Root reviewed; excluded / outside_scope after user clarification |
 | review_elvigia | One candidate: unnamed company / El Vigía police report | review-elvigia.md | Root reviewed; propose pending verification, no invented victim |
 
-All ten viable candidates have exactly one dedicated incident owner assigned;
+All ten reviewed candidates have exactly one dedicated incident owner assigned;
 no additional discovery pass is queued. In-scope named-victim leads were
 prioritized. Watchlist-only signals and
-scope rejections do not count as completed incident reviews or accepted additions.
+discovery-only scope rejections do not count as completed incident reviews or
+accepted additions. The three suspension cases already individually reviewed
+retain their completed review history but are not admission recommendations.
 
 These are discovery assignments, not multi-incident audit assignments. A viable
 new lead must subsequently receive one dedicated Luna incident owner and a
@@ -60,13 +78,15 @@ proposals; discovery alone does not publish a record or change statistics.
 ## Root reconciliation
 
 All ten individual admission reviews and root reconciliations are complete.
-**Six inclusion proposals, three pending-verification proposals and one held
-possible duplicate. No new incident has been inserted.** These are bounded
-research results, not a claim of exhaustive coverage of the period.
+**Three inclusion proposals, three pending-verification proposals, one held
+possible duplicate and three excluded/out-of-scope cases. No new incident has
+been inserted.** These are bounded research results, not a claim of exhaustive
+coverage of the period.
 
-The root reconciliation at the end of each packet governs over any differing
-worker proposal above it. The proposals are not executable migrations; some
-worker field suggestions required schema/date corrections, documented explicitly.
+The latest root scope disposition at the end of a packet governs over its
+earlier reconciliation and worker proposal. The proposals are not executable
+migrations; some worker field suggestions required schema/date corrections,
+documented explicitly.
 No counts manifest, snapshot or original audit decision was changed.
 
 ## Final admission recommendations
@@ -74,19 +94,23 @@ No counts manifest, snapshot or original audit decision was changed.
 | Candidate | Date basis | Root recommendation | Individual review |
 |---|---|---|---|
 | INH / La Rinconada wagering outage | Event and first report: 19 April | Include; operational interruption and institutional cyberattack account; DDoS/insider claims remain attributed | [INH](review-inh.md) |
-| Armando.info Instagram/Facebook restrictions | Report: 6 May; onset several days earlier, unknown | Include as reported complaint-process abuse, not account compromise | [Armando.info](review-armando.md) |
+| Armando.info Instagram/Facebook restrictions | Report: 6 May; onset several days earlier, unknown | Excluded / outside_scope; copyright restrictions, no separately supported attack | [Armando.info](review-armando.md) |
 | Sistema Patria profile misuse | First report: 12 May; access/arrest dates unknown | Include as specific police allegation; no platform-wide breach or guilt finding | [Patria](review-patria.md) |
-| El Pitazo Instagram suspension | Event: 25–26 May | Include; suspension/restoration documented, malicious coordination alleged | [El Pitazo](review-pitazo.md) |
+| El Pitazo Instagram suspension | Event: 25–26 May | Excluded / outside_scope; suspension/restoration is not account compromise | [El Pitazo](review-pitazo.md) |
 | Venelectronics / LockBit 5 claim | Report: 18 June; tracker discovery: 20 June | Pending; no independently confirmed compromise | [Venelectronics](review-venelectronics.md) |
 | Pirámide Seguros / Gunra claim | Report/tracker discovery: 30 June | Pending; tracker/telemetry do not confirm corporate compromise | [Pirámide](review-piramide.md) |
 | VPITV broadcast takeover | Event: 23 July; publication: 24 July | Include as victim-reported content substitution; operator/vector unknown | [VPITV](review-vpitv.md) |
-| El Nacional Instagram suspension | Reported event: 26 July; disclosure: 13 August | Include as alleged complaint-process abuse; no claim about current account status | [El Nacional](review-nacional.md) |
+| El Nacional Instagram suspension | Reported event: 26 July; disclosure: 13 August | Excluded / outside_scope; copyright complaints, no separately supported attack | [El Nacional](review-nacional.md) |
 | Unnamed company / El Vigía police report | Report: 23 August; incident date unknown | Pending; unnamed victim limits verification and deduplication | [El Vigía](review-elvigia.md) |
 | La Occidental / Gunra listing | Listing: 4 September; attack date unknown | Hold; possible relationship to 2023 case unresolved; neither insert nor merge | [La Occidental](review-occidental.md) |
 
-The three media-account suspension proposals use the site's existing
-availability/process-abuse scope and the 2023 El Nacional/QPEV precedent. They
-are not presented as technical account takeovers or as one proven campaign.
+The former use of availability/process abuse and the 2023 El Nacional/QPEV
+precedent is superseded by the user's narrower scope. That existing row
+(`qpev-false-copyright-restriction-2023-03-04`) is flagged for a separate
+`excluded` / `outside_scope` database decision, not silently changed or deleted.
+The three remaining inclusion proposals concern reported server attacks,
+unauthorized profile use and broadcast takeover respectively; their existing
+source limitations and attribution qualifications remain in force.
 All dates above are in 2026; disclosure-only dates do not establish when access
 actually happened.
 
@@ -102,8 +126,8 @@ actually happened.
 - Venezolana de Pinturas / L Group and late-2025 PDVSA republications:
   represented in existing records; not counted as new 2026 incidents.
 - Physical/earthquake/electrical outages and maintenance: no cyber attribution
-  inferred. The El Pitazo YouTube removal was kept separate and not admitted
-  as an independently reviewed incident in this bounded pass.
+  inferred. The El Pitazo YouTube removal was kept separate, not independently
+  reviewed and is outside scope without a separately supported attack.
 
 ### Search and social-source limitations
 
@@ -128,8 +152,9 @@ Editorial rule used in reconciliation: inclusion does not require a public
 forensic report or a proven attacker identity. An identified victim's concrete
 report, or a specific attributed police report, can support an incident with
 explicitly limited confidence. Tracker-only listings without primary support
-remain pending. Reported abuse of platform complaint processes is classified as
-availability/process abuse, never silently relabeled as credential compromise.
+remain pending. Under the subsequent user clarification, reported abuse of
+platform complaint processes alone is excluded as outside scope, never silently
+relabeled as credential compromise or retained as an unconfirmed cyberattack.
 Unresolved repeat listings are held, not automatically inserted or merged.
 
 Root checked the reviewed database directly: no Pirámide or Venelectronics
@@ -146,11 +171,11 @@ company compromise. SOCRadar's customer-credential telemetry is not proof of
 internal intrusion or a confirmed victim count. Neither the tracker date nor
 publication date automatically establishes the attack date.
 
-Civil/media scope triage: the site's current methodology includes documented
-loss of service and process abuse, and existing record
-`qpev-false-copyright-restriction-2023-03-04` covers false copyright complaints.
-The three new account-suspension leads therefore merit individual review, with
-no assumption of credential compromise or a shared campaign/operator.
+Historical civil/media triage relied on the earlier scope and existing record
+`qpev-false-copyright-restriction-2023-03-04` to review three suspension leads.
+The later user clarification supersedes that admission rationale, not the
+source inspection history. All three are now outside scope; no credential
+compromise or shared campaign/operator is inferred.
 
 The influence-only lead is **screened out of admission**, not labeled a completed
 incident audit. Root read the [original Cazadores investigation](https://www.cazadoresdefakenews.info/operacion-digital-inautentica-defiende-alejandro-betancourt-y-ataca-a-medios/)
@@ -175,8 +200,15 @@ the scoped dump remains
 No new dump/restore was needed because this pass made no audit DML. No
 application build, deployment, paid API setup or Appwrite upload was performed.
 
-For a subsequent authorized import, use the **root-reconciled** proposals,
-preserve source limitations and reuse existing entities. Recheck current-state
+The subsequent user scope clarification changes documentation and proposed
+admission dispositions only. The initial stored status counts above remain
+unchanged; they are not evidence that existing records meet the narrowed rule.
+No repeat source research or new worker assignment was needed for this scope
+decision, and original source-level review results are preserved.
+
+For a subsequent authorized import, use only the **current root-reconciled,
+in-scope** proposals; do not insert the three excluded suspension leads.
+Preserve source limitations and reuse existing entities. Recheck current-state
 claims and unresolved identities before promotion. Any dataset-changing import
 must update the reviewed counts manifest and rebuild/validate the embedded
 snapshot as described in `../incident-registry-inclusion.md`; these research

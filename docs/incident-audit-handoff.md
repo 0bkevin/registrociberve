@@ -2,6 +2,25 @@
 
 ## Current handoff (2026-09-08)
 
+**Latest user scope clarification:** admit only malicious third-party activity
+or attempts against systems, services, accounts or data. Copyright complaints,
+platform policies, moderation, suspensions and takedowns alone are out of scope,
+even if allegedly orchestrated. Use `excluded` / `outside_scope`, not pending
+verification, for such cases; preserve provenance and never infer account theft
+from a suspension. Unknown attacker identity does not itself disqualify a
+documented attack. See the current rule in
+[incident-registry-inclusion.md](incident-registry-inclusion.md).
+
+The completed [2026 discovery pass](incident-discovery-2026/README.md) now has
+three inclusion proposals (INH, Patria, VPITV), three pending-verification
+proposals, one held possible duplicate and three out-of-scope suspension cases
+(Armando.info, El Pitazo, El Nacional). These are research dispositions only;
+none has been inserted. Existing copyright-only row
+`qpev-false-copyright-restriction-2023-03-04` is flagged for a separate exclusion
+update. No existing row, count, SQL manifest, snapshot or dump was changed by
+this clarification. The initial counts below predate it and do not mean the
+stored dataset has already been reconciled to the narrowed scope.
+
 The 360 individual audits are complete. The subsequent user-approved inclusion
 feature is implemented in the local reviewed database and application: 352
 included, six excluded/contextual, two pending verification. No record/source
