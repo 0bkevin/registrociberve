@@ -1,5 +1,32 @@
 # Production incident registry audit handoff
 
+## Latest follow-up completion — 2026-09-08 11:51 UTC
+
+This section supersedes earlier "current/latest" counts below. The 15-record
+shortlist is fully reconciled: one Luna/xhigh owner per incident, Root independent
+adjudication and one local transaction. Ten moved to pending, five to excluded;
+none deleted. All 46 attached sources have individual dispositions with explicit
+fresh/historical access limits. The runtime allowed three workers plus Root; its
+interface exposed no service-tier selector.
+
+Latest local data: **360 incidents / 1,411 sources / 1,227 translations;
+332 included / 13 pending / 15 excluded**. Public scope: 332 incidents, 1,307
+sources, 655 chronology events, 247 victims and 80 attackers. PSUV and SAIME
+image-evidence errors were corrected; Palpitar was narrowed to account allegations.
+All previous source rows, relationships, translations and original dumps remain.
+
+Use [the final follow-up ledger](incident-discovery-2026/followups-ledger-20260908.md),
+its explicit decisions/content-change manifests, correction SQL and count manifest.
+Final batch dump: `local-dumps/prod-full-dump.followups-final-20260908.dump`,
+SHA-256 `4d7b4a275e19eece1e892276a355b753545c7bd37a1acf71a60bcdf0a3a46801`.
+It clean-restores with identical canonical hashes across 16 tables and 13 registry
+views. It already includes every prior local correction; do not replay old deltas.
+
+No production change, deployment, new incident import or snapshot replacement.
+Full app validation remains blocked by the pre-existing zero-byte tinyglobby
+package manifest. Production currency and snapshot integration remain release
+gates. Historical discovery proposals below are still separate, unimported leads.
+
 ## Current handoff (2026-09-08)
 
 New user-provided CTI leads are tracked in

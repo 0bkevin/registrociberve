@@ -1,0 +1,154 @@
+{
+	"dump_sha256": "4d7b4a275e19eece1e892276a355b753545c7bd37a1acf71a60bcdf0a3a46801",
+	"format": "PostgreSQL 18.6 custom 1.16-0 gzip",
+	"created_at": "2026-09-08T11:51:30Z",
+	"canonical_order": "to_jsonb(row)::text COLLATE C; SHA-256 of coalesced jsonb_agg::text UTF8",
+	"clean_restore_match": true,
+	"objects": [
+		{
+			"name": "attackers",
+			"rows": 87,
+			"sha256": "e563757704f4e07c7c6a19e173da1db6d98c28a4f65dd702c6f45f671aa00455"
+		},
+		{
+			"name": "record_correction_reports",
+			"rows": 0,
+			"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+		},
+		{
+			"name": "incident_submissions",
+			"rows": 0,
+			"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+		},
+		{
+			"name": "incident_date_summaries",
+			"rows": 360,
+			"sha256": "3216ab6da69d1dda39a2b6d1c2446a8b9fb639bd720ce824ad93d09d91331789"
+		},
+		{
+			"name": "victims",
+			"rows": 261,
+			"sha256": "9d24f5395b2f4ff4d8a3610086b74dcbbe63f09bcaa72da0eae36cdf3fe16130"
+		},
+		{
+			"name": "incident_victims",
+			"rows": 372,
+			"sha256": "4847d6f7e1e91966a8cb3e01b714197a0c93776fa713c98e424dcad05d727380"
+		},
+		{
+			"name": "incident_severity_assessments",
+			"rows": 360,
+			"sha256": "56e0ab1f4f9770991771e8bf45122aabb7d0e288c916401984607ca927263bfc"
+		},
+		{
+			"name": "incident_vectors",
+			"rows": 361,
+			"sha256": "5e4eb9af72990bb46ac92a7e2db3cfcdff0f4320543d4084f3406c60c9f8cd0d"
+		},
+		{
+			"name": "incident_impacts",
+			"rows": 360,
+			"sha256": "5c1af72d6f540b08258afc3228a00c8794450f9eee86441f0717c78b8a76fb70"
+		},
+		{
+			"name": "incident_classifications",
+			"rows": 362,
+			"sha256": "d2a1c18cd5cdd1e7fdcf42d80b24509722456614764688899e7f66da9465632b"
+		},
+		{
+			"name": "incident_attackers",
+			"rows": 373,
+			"sha256": "52d6c1c2bdf7c566b304648ef7f359d27c6be936f75daae8ebd70528fb1f5c47"
+		},
+		{
+			"name": "incident_chronology_events",
+			"rows": 717,
+			"sha256": "e718f53f9b3fd85ad981933f7602eea103ae0e56fc9f58cb3b6bf99e0d6d2cfe"
+		},
+		{
+			"name": "incidents",
+			"rows": 360,
+			"sha256": "3ae9315f9c42755b985b02ef6bf4d6d443735e33a90d264ca8ca999e61ffa48e"
+		},
+		{
+			"name": "main_registry_incidents",
+			"rows": 332,
+			"sha256": "e0b17ac02652e2fa2d280fca9746f5bd2fe43c09e2515d67fdbcd72edd99d943"
+		},
+		{
+			"name": "registry_incident_date_summaries",
+			"rows": 332,
+			"sha256": "c59ee6307d9d6d3ef5922967cbe878d0dcf21d8c2780b8e4cd49f54693614e10"
+		},
+		{
+			"name": "registry_incident_victims",
+			"rows": 340,
+			"sha256": "db6836da7376ce0d296890a89751066b4c7c027ce57d8ec5130709c2bce46685"
+		},
+		{
+			"name": "registry_incident_severity_assessments",
+			"rows": 332,
+			"sha256": "53d9b030bba16910f43715aebb9a360c4511981b3208fc30fc6830c247022c9b"
+		},
+		{
+			"name": "registry_incident_vectors",
+			"rows": 332,
+			"sha256": "60047879285f4c6adff1b9d9bd4a452cb71e52daa8611ded3b34e6094427350c"
+		},
+		{
+			"name": "incident_verifications",
+			"rows": 360,
+			"sha256": "0caae9e31eba276151fa38c3fac832dc0c630c8248ef357b7824b42bc4f952bd"
+		},
+		{
+			"name": "registry_incident_evidence_sources",
+			"rows": 1307,
+			"sha256": "0da7802199da4e341db94c37a483bcb4e3444d44ced0916e50b49fdd8ee339e3"
+		},
+		{
+			"name": "registry_incident_verifications",
+			"rows": 332,
+			"sha256": "f34add533e54503b01b353d264d5a28e9c92b54d5333988b57eaaf8c68b4986a"
+		},
+		{
+			"name": "registry_incident_chronology_events",
+			"rows": 655,
+			"sha256": "932f8ade050a41b3095f53e85af1cbd848e73ddf1123b1eb61164ae58c84a9a4"
+		},
+		{
+			"name": "registry_incident_primary_vectors",
+			"rows": 332,
+			"sha256": "9c0286ed808b40a48edb7296179a6d490a0f2a7b15b32c9b4f7bb1a9483afa05"
+		},
+		{
+			"name": "registry_incident_attackers",
+			"rows": 348,
+			"sha256": "e33650bcbcb07319716ffb41edfa22d1e40dfe42208e07a67e0042b070111d61"
+		},
+		{
+			"name": "registry_incident_classifications",
+			"rows": 333,
+			"sha256": "77a6891304c47848d7b3646844919435e848f0cf1bd1955c5483e51e5d4dc84b"
+		},
+		{
+			"name": "incident_evidence_sources",
+			"rows": 1411,
+			"sha256": "3d106f69476d9aa59b804814cbd52a90990bb3b6d0734574a4cd7dd7d6465780"
+		},
+		{
+			"name": "registry_incident_primary_classifications",
+			"rows": 332,
+			"sha256": "de9eea4717606751b08fe41efbbe78031bd242ee357f238386e8b5311f3ffffd"
+		},
+		{
+			"name": "record_translations",
+			"rows": 1227,
+			"sha256": "72ec1adb6c869a3015aac976ba814213e14302b35abd37b63e70dd9cf758a256"
+		},
+		{
+			"name": "registry_incident_impacts",
+			"rows": 332,
+			"sha256": "b48318f0d3b8f54c7b74724cd19f82c234a6c7f98ff96fcd56536e7e51500bd3"
+		}
+	]
+}

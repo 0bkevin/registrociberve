@@ -122,5 +122,260 @@
 		"values": {
 			"rationale": "Valoración provisional de la pérdida reportada de cuentas públicas de Instagram de Palpitar, con otros canales activos. No confirma intrusión, datos internos, pérdidas o autoría. La suspensión inicial y el posible bloqueo DNS de Noticia y Punto son contexto fuera de alcance y no aumentan esta valoración; los indicadores se interpretan como consecuencias reportadas, no hechos técnicos confirmados."
 		}
+	},
+	{
+		"table": "incident_evidence_sources",
+		"key": "id",
+		"id": "PBd4XJmiv1pvUHaK3YY0r",
+		"values": {
+			"title": "Check Point reprodujo una lista atribuida a AnonHuntersLatam con subdominios de SAIME",
+			"supported_claims": [
+				"el artículo documenta la campaña general #OpVenezuela",
+				"SAIME no aparece en el texto principal, pero la Figura 2 muestra una imagen identificada como AnonHuntersLatam que enumera subdominios de siic.saime.gob.ve con marcas X",
+				"la figura es procedencia de un listado de objetivos atribuido a un actor, no medición independiente o prueba de ataque e impacto"
+			],
+			"relevance_explanation": "Contexto de campaña y reproducción de un listado que sí nombra subdominios de SAIME. No valida independientemente ataque, caída o acceso.",
+			"uncertainty_explanation": "La ausencia del nombre en el texto no se extiende a la Figura 2. El listado reproducido no autentica la publicación original, el significado técnico de las marcas X, una medición, fecha de impacto, método o causalidad.",
+			"traceability": [
+				{
+					"inspection": "full 8507-character article extraction and campaign figures reviewed"
+				},
+				{
+					"identity": "Tomer Spungin / Check Point Research; 2024-08-13T14:34:18Z"
+				},
+				{
+					"target_limit": "no SAIME target-specific passage or artifact found"
+				},
+				{
+					"lineage": "campaign-level threat research reporting hacktivist claims"
+				},
+				{
+					"checked_at": "2026-09-08",
+					"inspection": "Luna owner and Root independently visually inspected Check Point Figure 2, https://blog.checkpoint.com/wp-content/uploads/2024/08/ven2.png. SAIME subdomains are visible despite no prose mention. Earlier negative artifact conclusion superseded, not erased.",
+					"previous_title": "Check Point describió #OpVenezuela sin identificar una prueba específica de SAIME",
+					"previous_supported_claims": [
+						"el artículo documenta la campaña general #OpVenezuela y reclamos sobre decenas de sitios gubernamentales",
+						"el texto recuperable no nombra SAIME ni aporta evidencia técnica o impacto específico de SAIME"
+					],
+					"previous_relevance_explanation": "Conservar sólo como contexto general de campaña; no es corroboración del supuesto incidente SAIME.",
+					"previous_uncertainty_explanation": "La ausencia de SAIME en el texto comprobable impide usar esta fuente para validar el registro objetivo.",
+					"previous_accessed_at_raw": "Página exacta intentada; extracción Firecrawl autenticada completa de 8507 caracteres y sus pasajes/figuras revisados en esta auditoría; SAIME no aparece en el texto verificable"
+				}
+			],
+			"accessed_at_raw": "Root individually viewed full Figure 2 image and read Efecto Cocuyo target passage, 2026-09-08; SAIME is present in image, not prose. Prior full article audit remains historical."
+		}
+	},
+	{
+		"table": "incident_verifications",
+		"key": "incident_id",
+		"id": "I6-rrPUvtiMBpKpzf8IUp",
+		"values": {
+			"review_recommendation": "pending_verification/insufficient_evidence; retain SAIME target-list allegation, including Check Point Figure 2. No independent attack or impact confirmed; no merging or deletion.",
+			"missing_evidence_items": [
+				"autenticación del post original reproducido en Figura 2 y de su fecha/contexto",
+				"declaración oficial de SAIME o autoridad competente",
+				"medición contemporánea del portal",
+				"registros técnicos, vector, duración y recuperación",
+				"evidencia de acceso, alteración o datos",
+				"atribución autenticada"
+			],
+			"conflicting_evidence_items": [
+				"Efecto Cocuyo encontró SAIME funcional y desconocía si había sido afectado antes; una comprobación puntual posterior no descarta toda interrupción breve previa",
+				"El X general incrustado no nombra SAIME",
+				"Check Point no nombra SAIME en el texto principal, pero su Figura 2 sí muestra subdominios de SAIME; no constituye medición independiente o confirmación técnica."
+			],
+			"analyst_notes": [
+				"Un único owner gpt-5.6-luna/xhigh/Fast revisó sólo esta fila; Root reconcilió independientemente las dos fuentes.",
+				"Root corrigió la limitación del owner: el embed oficial exacto 1818821197213147366 sí renderizó cuenta, texto, fecha y cita en T3; no nombra SAIME.",
+				"Efecto Cocuyo: página/pasaje completo y extracción autenticada existente inspeccionados; aporta lista y contradicción funcional.",
+				"Check Point: extracción completa existente reutilizada; no aporta SAIME específico.",
+				"Las filas SAIME de 2017 y 2026 son eventos distintos; no hay duplicado exacto.",
+				"Candidato de eliminación: sí, porque no hay evidencia de un incidente SAIME más allá de una lista y la única comprobación lo encontró funcional. Se conserva sin borrar pendiente de aprobación explícita.",
+				"Root follow-up, 2026-09-08: Figure 2 individually viewed and contains SAIME subdomains; previous no-target-artifact conclusion superseded. Efecto Cocuyo point-in-time functional result is not proof of no earlier impact. Preserve all source/chronology/actor relationships and low confidence. Prior recommendation: deletion_candidate_unverified_target_list_only; retain pending explicit approval with no confirmed incident or impact"
+			]
+		}
+	},
+	{
+		"table": "incident_verifications",
+		"key": "incident_id",
+		"id": "ZERY3QpFnFaM1xKZ0gt0x",
+		"values": {
+			"review_recommendation": "excluded/duplicate_record; Root individually reconciled follow-up on 2026-09-08. Duplicate of IbISe63LmwqifGSslOdws: the sources describe the same presidencia.gob.ve unavailability episode observed on 1 and 2 August 2024, with no evidence of another event on 29 August. Excluded from the main count; the record, sources and relationships are preserved without deletion or merging. No physical deletion or evidence merge.",
+			"analyst_notes": [
+				"un propietario exacto Luna/xhigh revisó individualmente el incidente y sus cuatro fuentes; Root volvió a inspeccionar el grafo, cada página, metadato, tarjeta social y medio antes de aplicar cambios",
+				"Root comparó la fila contra las 360 entradas y confirmó identidad de víctima, dominio, periodo y fuente El Estímulo con la fila canónica IbISe63LmwqifGSslOdws",
+				"CNN y Resolver se extrajeron mediante Firecrawl autenticado, un crédito cada uno; Check Point y El Estímulo reutilizaron extracciones exactas ya inspeccionadas. Firecrawl fue ayuda de lectura, no prueba automática",
+				"las seis figuras de Check Point, los heroes, la captura CNN de Presidencia y la diapositiva oficial reproducida por Resolver fueron abiertas e inspeccionadas individualmente",
+				"el host T3 actual devolvió que no había automatización disponible. Los cuatro estados de El Estímulo habían sido renderizados visiblemente en Batch 122; los dos estados CNN no se marcaron browser-verified y no son prueba target-specific",
+				"You.com permaneció pausado después del HTTP 402 payment_required; no se reintentó sin saldo y no se utilizó el postprocesador X de 30 créditos",
+				"no se eliminó ninguna fila; este duplicado requiere autorización explícita del usuario",
+				"Root follow-up, 2026-09-08: new registry disposition excluded/duplicate_record supersedes earlier editorial disposition/recommendations, without erasing historical findings. See followups-ledger-20260908.md and this incident's dedicated owner packet for fresh versus historical source checks. Prior recommendation: deletion_candidate_exact_duplicate of canonical incident IbISe63LmwqifGSslOdws; retain corrected until explicit user approval; no separate 29 August event"
+			]
+		}
+	},
+	{
+		"table": "incident_verifications",
+		"key": "incident_id",
+		"id": "ItKOkD4lOVEbH6puUooMj",
+		"values": {
+			"review_recommendation": "excluded/duplicate_record; Root individually reconciled follow-up on 2026-09-08. Duplicate of v42LSGfpbVEBlqV9138Mb: both records describe the same Cyber Hunters claim and observation of unavailability of the public cicpc.gob.ve site on 2 August 2024. Excluded to prevent double-counting, with sources and relationships preserved. No DDoS, intranet access, data leak or separate 17 August event is established. No physical deletion or evidence merge.",
+			"analyst_notes": [
+				"El owner exacto gpt-5.6-luna/xhigh/Fast auditó sólo este incidente y sus tres fuentes; Root reconcilió de nuevo el grafo, páginas, archivos y medios.",
+				"El owner encontró los X incrustados no disponibles. Root los volvió a abrir y los tres renderizaron; además recuperó y renderizó el post específico 1819230517708882210 citado dentro del retuit.",
+				"Root abrió ambas imágenes CICPC del post: portal archivado y error de conexión. No muestran intranet, credenciales, datos o causa.",
+				"Firecrawl autenticado verificó Red Uno y El Estímulo individualmente. La extracción reciente del mismo URL Check Point se reutilizó para ahorrar créditos y se contrastó de nuevo con el navegador/archivo.",
+				"Los archivos contemporáneos preservan las tres páginas. Los URL normalizados de El Estímulo y Check Point están compartidos con row 153 y numerosas filas de campaña.",
+				"Esta fila es candidata fuerte a fusión/eliminación; no se borra sin aprobación explícita.",
+				"Root follow-up, 2026-09-08: new registry disposition excluded/duplicate_record supersedes earlier editorial disposition/recommendations, without erasing historical findings. See followups-ledger-20260908.md and this incident's dedicated owner packet for fresh versus historical source checks. Prior recommendation: strong_merge_or_deletion_candidate_with_v42LSGfpbVEBlqV9138Mb; if retained limit to 2-Aug public-site availability claim; no intranet, credentials, data leak, DDoS or 17-Aug event"
+			]
+		}
+	},
+	{
+		"table": "incident_verifications",
+		"key": "incident_id",
+		"id": "O740EjEPPUgOUv0LihwoI",
+		"values": {
+			"review_recommendation": "pending_verification/insufficient_evidence; Root individually reconciled follow-up on 2026-09-08. Contemporary sources describe a Farmatodo payment-channel disruption on 27 June 2024, and several outlets allege hacking. The operational contingency is reported, but there is no Farmatodo confirmation, forensic evidence, access, ransomware or verifiable attribution. The associated post only asks whether everything is okay; it does not claim responsibility. Kept pending for insufficient cyber evidence, without asserting Medusa, nationwide scope or data impact. No physical deletion or evidence merge.",
+			"analyst_notes": [
+				"un propietario Luna/xhigh revisó individualmente el incidente y todas las fuentes; Root reconcilió cada página, post y medio sustantivo antes de aplicar cambios",
+				"Sumarium, antes excluido por un 403 histórico, ahora renderizó y respondió HTTP 200; es la fuente original de observación y Aporrea es una copia acreditada, no corroboración independiente",
+				"Root inspeccionó en T3 los estados exactos de @x00x01x01, @tecnochui y @Naldoxx; HTTP no se aceptó como prueba de X",
+				"las imágenes de La Red y Sumarium son fotografías ilustrativas de autopago; Diario 2001 usa una imagen genérica; Tecnochui muestra una captura del post ambiguo de x01x00",
+				"los otros registros de Farmatodo de 2017 y 2025 son eventos distintos y no duplicados",
+				"Firecrawl se usó de forma selectiva para descubrir y extraer páginas exactas; You.com permaneció deshabilitado tras su respuesta HTTP 402 por saldo prepago agotado; no se versionaron secretos ni respuestas crudas",
+				"Root follow-up, 2026-09-08: new registry disposition pending_verification/insufficient_evidence supersedes earlier editorial disposition/recommendations, without erasing historical findings. See followups-ledger-20260908.md and this incident's dedicated owner packet for fresh versus historical source checks. Prior recommendation: retain_reported_payment_outage_cyber_cause_unconfirmed_deletion_candidate_if_verified_cyber_only"
+			]
+		}
+	},
+	{
+		"table": "incident_verifications",
+		"key": "incident_id",
+		"id": "6fGx1zfSylVhFQbf8ODGM",
+		"values": {
+			"review_recommendation": "pending_verification/insufficient_evidence; Root individually reconciled follow-up on 2026-09-08. Anonymous Venezuela claimed on 1 August 2024 that CyberHuntersOp had taken down app.venapp.com. The post documents the allegation, but its image shows a Firebase “Invalid Dynamic Link” response, not proof of downtime or DDoS. There is no independent measurement, telemetry, VenApp confirmation or demonstrated causality. Kept pending for insufficient evidence, without finding the claim false. No physical deletion or evidence merge.",
+			"analyst_notes": [
+				"el propietario Luna/xhigh de reemplazo revisó individualmente el incidente y su única fuente; el primer propietario quedó atascado y fue interrumpido sin resultado, por lo que no cuenta",
+				"Root corrigió el 31 de julio almacenado: el time element exacto del mensaje 196 es 1 de agosto a las 10:44:58 UTC / 06:44:58 VET",
+				"el título anterior añadía DDoS aunque la publicación solo decía derribado y no presentaba método o telemetría",
+				"propietario y Root renderizaron el Telegram y la imagen; ambos inspeccionaron en T3 el único X exacto visible, que pertenece a un mensaje adyacente sobre mpprijp.gob.ve y no aporta evidencia de VenApp",
+				"no existe otro incidente o fuente VenApp en las 360 filas; el registro de Carabobo es otra víctima de la misma campaña",
+				"el primer token Firecrawl agotado devolvió HTTP 402; con la nueva clave, propietario y Root realizaron una extracción exacta independiente HTTP 200 cada uno, una cache miss y una cache hit, ambas con creditsUsed=1",
+				"You.com permanece sin reintento después de su propio HTTP 402 payment_required por saldo agotado; claves y respuestas crudas siguen fuera del repositorio",
+				"Root follow-up, 2026-09-08: new registry disposition pending_verification/insufficient_evidence supersedes earlier editorial disposition/recommendations, without erasing historical findings. See followups-ledger-20260908.md and this incident's dedicated owner packet for fresh versus historical source checks. Prior recommendation: retain_unverified_actor_claim_deletion_candidate_if_verified_only_policy"
+			]
+		}
+	},
+	{
+		"table": "incident_verifications",
+		"key": "incident_id",
+		"id": "qkl4sB9dwLXkDRlrWlHfg",
+		"values": {
+			"review_recommendation": "pending_verification/insufficient_evidence; Root individually reconciled follow-up on 2026-09-08. VenariX published a specific hacking allegation against sisgeccom.org.ve. The sole image shows an individual Cloudflare visitor block, not access, alteration, exfiltration, DDoS or general unavailability. No original alleged-actor claim, SISGECCOM confirmation, independent measurement or technical evidence was recovered. The allegation remains pending verification, without a finding that it is false. No physical deletion or evidence merge.",
+			"analyst_notes": [
+				"El owner Luna de reemplazo inspeccionó la fuente exacta, su imagen completa, el dominio y la búsqueda de corroboración.",
+				"Root renderizó visiblemente la tarjeta oficial exacta y examinó la imagen a resolución completa; no se aceptó curl, HTTP u oEmbed como prueba.",
+				"No hay duplicado entre los 360 registros.",
+				"El incidente se conserva como candidato de eliminación hasta recibir aprobación explícita del usuario.",
+				"Root follow-up, 2026-09-08: new registry disposition pending_verification/insufficient_evidence supersedes earlier editorial disposition/recommendations, without erasing historical findings. See followups-ledger-20260908.md and this incident's dedicated owner packet for fresh versus historical source checks. Prior recommendation: deletion_candidate_pending_user_approval"
+			]
+		}
+	},
+	{
+		"table": "incident_verifications",
+		"key": "incident_id",
+		"id": "iDKUp2AqJZ74hN_hRyyTQ",
+		"values": {
+			"review_recommendation": "pending_verification/insufficient_evidence; Root individually reconciled follow-up on 2026-09-08. On 1 August 2024, CW+ published a Plataforma Patria takedown report attributed to unidentified social media. It provides no primary post, portal capture, independent measurement or Patria confirmation. Its images and embedded posts do not support this target; Check Point’s carteramovil.gob.ve figure concerns a different service. The claim remains pending for insufficient evidence, without asserting downtime, DDoS, access or data impact. No physical deletion or evidence merge.",
+			"analyst_notes": [
+				"un propietario exacto Luna/xhigh revisó individualmente el incidente y sus dos fuentes; Root volvió a inspeccionar el grafo, ambas páginas, los metadatos y todos los medios antes de aplicar cambios",
+				"Root consultó las 360 filas: no existe un duplicado del mismo objetivo/evento; los otros registros Patria corresponden a acceso/datos de 2017 y 2023, phishing de 2025 y un reclamo diferente de octubre de 2025",
+				"Root usó el token Firecrawl actual una sola vez para CW+: HTTP 200, 23642 caracteres, cache miss, un crédito. La extracción exacta de Check Point y sus seis figuras se reutilizaron para evitar gasto redundante",
+				"el propietario intentó T3 preview_status/open y el host no estaba disponible. Los estados 1818829517265240138 y 1818978794264576064 no se marcaron browser-verified; su contenido visible en el embed tampoco nombra Patria",
+				"You.com no se reintentó después del HTTP 402 payment_required; Firecrawl X postprocessor de 30 créditos no se utilizó; secretos y respuestas crudas permanecen fuera del repositorio",
+				"no se eliminó ninguna fila; este registro requiere autorización explícita si se decide aplicar una política de incidentes verificados",
+				"Root follow-up, 2026-09-08: new registry disposition pending_verification/insufficient_evidence supersedes earlier editorial disposition/recommendations, without erasing historical findings. See followups-ledger-20260908.md and this incident's dedicated owner packet for fresh versus historical source checks. Prior recommendation: retain_as_unverified_media_report; deletion candidate under a verified-only inclusion policy; no automatic deletion or merge"
+			]
+		}
+	},
+	{
+		"table": "incident_verifications",
+		"key": "incident_id",
+		"id": "auiyx7h1shYu4_2vVqrYG",
+		"values": {
+			"review_recommendation": "pending_verification/insufficient_evidence; Root individually reconciled follow-up on 2026-09-08. On 9 August 2024, VenariX published an INPC/BCV hacking allegation attributed to Anonymous, without a primary claim, identified affected asset or technical evidence. The attached image concerns the separate 21-April GlorySec claim against BCV; it does not establish the alleged August event. El Estímulo does not mention this target. Kept pending for insufficient evidence, without asserting DDoS, access, alteration or affected data, or inferring a duplicate. No physical deletion or evidence merge.",
+			"analyst_notes": [
+				"Un único owner gpt-5.6-luna/xhigh/Fast revisó sólo esta fila; Root reconcilió independientemente ambas fuentes.",
+				"Root corrigió la limitación del owner: el embed oficial exacto sí renderizó cuenta, texto, fecha y adjunto; Show more abrió el texto completo y señaló que la cuenta está suspendida.",
+				"El adjunto de 486x686 fue inspeccionado y sólo muestra la tarjeta VenariX del reclamo GlorySec/BCV de abril.",
+				"La extracción completa existente de El Estímulo se reutilizó; no contiene INPC, BCV o Banco Central.",
+				"Los casos BCV de abril, 13 de agosto y 17 de agosto son reclamos separados; no son duplicados de este reporte INPC del 9 de agosto.",
+				"Candidato de eliminación: sí, porque no hay evidencia de un incidente más allá del reporte de tercero. Se conserva pendiente de aprobación explícita.",
+				"Root follow-up, 2026-09-08: new registry disposition pending_verification/insufficient_evidence supersedes earlier editorial disposition/recommendations, without erasing historical findings. See followups-ledger-20260908.md and this incident's dedicated owner packet for fresh versus historical source checks. Prior recommendation: deletion_candidate_third_party_target_claim_only; retain pending explicit approval with no confirmed cyber incident"
+			]
+		}
+	},
+	{
+		"table": "incident_verifications",
+		"key": "incident_id",
+		"id": "7jYdB8McRD6ph_fz_jilY",
+		"values": {
+			"review_recommendation": "pending_verification/insufficient_evidence; Root individually reconciled follow-up on 2026-09-08. Radio Miraflores reproduces a ministerial mention of BCV in an aggregate list of organizations allegedly affected by cyberattacks. The concrete payment problem described concerns Banco de Venezuela, a different entity. The sources establish no discrete technical event, attack date, method, actor or BCV-specific impact. Kept pending for insufficient evidence; neither falsity nor identity with another record has been established. No physical deletion or evidence merge.",
+			"analyst_notes": [
+				"El owner exacto gpt-5.6-luna/xhigh/Fast auditó sólo este incidente y sus dos fuentes almacenadas; Root reconcilió el grafo y cada fuente.",
+				"Una Luna/xhigh/Fast adicional auditó sólo la fuente candidata de Radio Miraflores antes de que Root la incorporara; Root inspeccionó también la página, dos imágenes y archivo.",
+				"Firecrawl autenticado se usó individualmente en las tres páginas; los textos y metadatos se verificaron contra el navegador y archivos, no se aceptaron automáticamente.",
+				"No existe URL de X en las tres fuentes finales; la puerta de renderizado X no aplica a esta fila.",
+				"Los dos URL almacenados eran únicos; Radio Miraflores no estaba vinculado. Sus archivos preservan el mismo carácter agregado.",
+				"Cinco filas comparten la víctima BCV. La de 13 de agosto es un reclamo Cyber Hunters distinto; esta fila es candidata a consolidación o eliminación porque no define un evento independiente.",
+				"Root follow-up, 2026-09-08: new registry disposition pending_verification/insufficient_evidence supersedes earlier editorial disposition/recommendations, without erasing historical findings. See followups-ledger-20260908.md and this incident's dedicated owner packet for fresh versus historical source checks. Prior recommendation: conditional_deletion_or_consolidation_candidate; retain temporarily as aggregate report only; remove DDoS, outage and Anonymous assertions; no deletion without explicit approval"
+			]
+		}
+	},
+	{
+		"table": "incident_verifications",
+		"key": "incident_id",
+		"id": "rmgcCKxmUpw_legsLYCb9",
+		"values": {
+			"review_recommendation": "excluded/no_incident_described; Root individually reconciled follow-up on 2026-09-08. Only a permalink attributed to @AnonGTReloaded and a local label for an alleged DDoS against tienda.movistar.com.ve remain. X’s official card again displays “Not found” in the browser; no original text, image, claim or independent corroboration was recovered. No recovered source content describes this incident. Retained as excluded provenance, without finding it false or deleting the record or URL. No physical deletion or evidence merge.",
+			"analyst_notes": [
+				"El owner Luna de reemplazo inspeccionó la única fuente, la tarjeta oficial, el perfil, archivos públicos, el dominio actual y la imagen de marca de la víctima.",
+				"Root inspeccionó la tarjeta oficial renderizada Not found y su DOM; no se aceptó curl, HTTP u oEmbed como prueba.",
+				"No hay duplicado entre los 360 registros.",
+				"El incidente se conserva como candidato de eliminación hasta recibir aprobación explícita del usuario.",
+				"Root follow-up, 2026-09-08: new registry disposition excluded/no_incident_described supersedes earlier editorial disposition/recommendations, without erasing historical findings. See followups-ledger-20260908.md and this incident's dedicated owner packet for fresh versus historical source checks. Prior recommendation: deletion_candidate_pending_user_approval"
+			]
+		}
+	},
+	{
+		"table": "incident_verifications",
+		"key": "incident_id",
+		"id": "tbguardians-antv-2017-07-31",
+		"values": {
+			"review_recommendation": "pending_verification/insufficient_evidence; Root individually reconciled follow-up on 2026-09-08. PanAm Post included ANTV among allegedly hacked or inaccessible portals on 31 July 2017, without a domain, capture, exact actor claim, measurement or independent corroboration. El Pitazo had documented the non-operational website in December 2016; that alternative does not prove continuous downtime or rule out another event in 2017. The allegation remains pending verification, without confirming attack, cause, impact or falsity. No physical deletion or evidence merge.",
+			"analyst_notes": [
+				"El propietario Luna abrió y evaluó por separado las tres fuentes almacenadas; la raíz inspeccionó Freedom House y El Pitazo y documentó sus limitaciones actuales con Espacio Público y PanAm Post.",
+				"Propietario y raíz abrieron en navegador renderizado los estados 891995297479405568, 891937065792831488 y 891996363097026560: el primero contiene una broma sin objetivo, el segundo reclama únicamente CNE, y el tercero renderiza Not found.",
+				"El propietario abrió el perfil x.com/antv y vio una cuenta suspendida; no se pudo establecer que fuera la cuenta organizacional relevante ni cuándo se suspendió.",
+				"No existe duplicado entre los 360 incidentes; los otros registros del 31 de julio son objetivos distintos.",
+				"Este incidente es candidato fuerte a eliminación por falta de evidencia target-specific, pero no fue eliminado y requiere aprobación explícita del usuario.",
+				"Root follow-up, 2026-09-08: new registry disposition pending_verification/insufficient_evidence supersedes earlier editorial disposition/recommendations, without erasing historical findings. See followups-ledger-20260908.md and this incident's dedicated owner packet for fresh versus historical source checks. Prior recommendation: deletion_candidate_pending_user_approval"
+			]
+		}
+	},
+	{
+		"table": "incident_verifications",
+		"key": "incident_id",
+		"id": "h_NN8qpojaznBv2BaSF-Q",
+		"values": {
+			"review_recommendation": "excluded/no_incident_described; Root individually reconciled follow-up on 2026-09-08. The LeakBase URL preserves only the slug “14-m-venezuela-citizen-full-data”; the original thread was not recovered and the page shows the forum seizure. The DOJ notice confirms that operation, not the existence, origin, authenticity or impact of the alleged Venezuelan dataset. The local date is inherited, not a verified publication date. With no source content describing the incident, it remains excluded provenance, without declaring the vanished claim false or deleting evidence. No physical deletion or evidence merge.",
+			"analyst_notes": [
+				"Owner exacto Luna/xhigh/Fast cli-284-r2, sesión 01a055ff-a1f0-7a62-83f2-71488a586266, auditó sólo la fila 284; helper cli-284-source-r8, sesión 01a059fc-62a2-7393-8a23-590fc9d637a4, auditó sólo su fuente. Root reconcilió independientemente URL, banner, archivo, fuente oficial, traducciones y duplicados.",
+				"Root abrió la URL exacta directamente y mediante Firecrawl autenticado; ambas rutas muestran sólo el banner de incautación. No se recuperó captura previa del hilo.",
+				"El comunicado oficial DOJ confirma incautación y preservación de posts del foro, pero no este reclamo venezolano.",
+				"You.com autenticado no encontró la publicación ni corroboración target-specific. No existe fuente X/Twitter.",
+				"Se invalidan 18 traducciones cambiadas y se preservan las relaciones/canónicos compartidos. Título, slug, víctima-dataset y URL son únicos.",
+				"Root follow-up, 2026-09-08: new registry disposition supersedes earlier editorial recommendation, not historical findings. Root opened the exact URL in the browser (seized-page title) and read the official DOJ notice; owner inspected exact response content. Prior recommendation: conditional deletion candidate because no incident content beyond a descriptive URL slug is recoverable; retain only as an explicitly unverified historical listing until the user authorizes deletion"
+			]
+		}
 	}
 ]
