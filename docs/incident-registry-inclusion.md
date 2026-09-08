@@ -57,15 +57,24 @@ are preserved in archive PR #4.
 | El Pitazo / Armando.info ISP filtering, 2018 | Excluded: access filtering/censorship, not the separate DDoS events |
 | CANTV BGP route leak, 2026 | Excluded: measured anomaly, probable accidental routing cause |
 | Movilnet GSM interruption / fiber cuts, 2017 | Pending verification: specific official cyberattack allegation without sufficient technical evidence |
-| National blackout, 2019 | Pending verification: specific official cyberattack allegation, cause unverified |
+| National blackout, 2019 | Excluded by subsequent explicit user decision: insufficient evidence of a third-party cyberattack |
 
 The follow-up also repairs one Movilnet source's incorrect Oneindia URL while
 preserving the previous URL in provenance, and adds five English decision
 explanations. Exactly five incident decisions and one source changed; all
 other incident content, evidence relationships and previous translations were
-preserved. Totals are **360 incidents, 1,411 sources, 347 included, 4 pending,
+preserved. Pre-amendment checkpoint totals are **360 incidents, 1,411 sources, 347 included, 4 pending,
 9 excluded, and 1,204 translations**. A new dump clean-restores with matching
 canonical hashes for all 16 tables and 13 registry views and no dangling evidence.
+
+The subsequent user-directed blackout exclusion changes the latest local totals
+to **347 included, 3 pending, 10 excluded**. All records and sources remain.
+The archive's `blackout-exclusion-20260908.sql` and accompanying review note
+preserve this one-record amendment on top of the unchanged follow-up dump.
+Its English decision explanation was updated too. This is an editorial exclusion,
+not a finding that deliberate fabrication or a definitive outage cause is proven.
+The historical dump/manifest retain their pre-amendment counts; a future release
+must incorporate this delta and updated status expectations as well.
 
 **No production write, deployment, new incident import, or application snapshot
 replacement was performed.** The five-record review is complete, but production
