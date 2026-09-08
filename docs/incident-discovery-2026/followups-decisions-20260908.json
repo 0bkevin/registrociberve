@@ -1,0 +1,50 @@
+[
+	{
+		"id": "ZERY3QpFnFaM1xKZ0gt0x",
+		"status": "excluded",
+		"code": "duplicate_record",
+		"reason": "Duplicado de IbISe63LmwqifGSslOdws: las fuentes describen el mismo episodio de indisponibilidad de presidencia.gob.ve observado el 1 y 2 de agosto de 2024, sin evidencia de otro evento el 29 de agosto. Se excluye del conteo principal; se preservan la fila, sus fuentes y relaciones, sin eliminación ni fusión.",
+		"reason_en": "Duplicate of IbISe63LmwqifGSslOdws: the sources describe the same presidencia.gob.ve unavailability episode observed on 1 and 2 August 2024, with no evidence of another event on 29 August. Excluded from the main count; the record, sources and relationships are preserved without deletion or merging.",
+		"expected_sources": 4
+	},
+	{
+		"id": "ItKOkD4lOVEbH6puUooMj",
+		"status": "excluded",
+		"code": "duplicate_record",
+		"reason": "Duplicado de v42LSGfpbVEBlqV9138Mb: ambas filas describen el mismo reclamo de Cyber Hunters y la observación de indisponibilidad del sitio público cicpc.gob.ve el 2 de agosto de 2024. Se evita el doble conteo, preservando las fuentes y relaciones. No se afirma DDoS, acceso a intranet, fuga de datos ni un evento independiente del 17 de agosto.",
+		"reason_en": "Duplicate of v42LSGfpbVEBlqV9138Mb: both records describe the same Cyber Hunters claim and observation of unavailability of the public cicpc.gob.ve site on 2 August 2024. Excluded to prevent double-counting, with sources and relationships preserved. No DDoS, intranet access, data leak or separate 17 August event is established.",
+		"expected_sources": 3
+	},
+	{
+		"id": "IVfFcoFxxwxCkZ9zYcpSj",
+		"status": "pending_verification",
+		"code": "insufficient_evidence",
+		"expected_sources": 4,
+		"reason": "Anonymous Venezuela publicó el 10 de agosto de 2024 una alegación de caída de www.psuv.org.ve. El mensaje y dos imágenes del grupo Telegram documentan el reclamo, pero no verifican de forma independiente indisponibilidad, causalidad, duración, DDoS o desfiguración. Las demás fuentes aportan contexto o un reclamo distinto de extracción de base de datos. Se conserva separado de hAsK2KN8_jZWSVyXbT7bv: no hay evidencia suficiente para identificar ambos como un mismo evento.",
+		"reason_en": "Anonymous Venezuela published a claim that www.psuv.org.ve had been taken down on 10 August 2024. The message and two images in the Telegram group document the claim, but do not independently establish unavailability, causality, duration, DDoS or defacement. The other sources provide context or a different database-extraction allegation. Kept separate from hAsK2KN8_jZWSVyXbT7bv: the evidence is insufficient to identify both as the same event.",
+		"description": "El 10 de agosto de 2024, el canal Telegram Anonymous Venezuela publicó que www.psuv.org.ve había sido derribado por #CyberHuntersOp y #Anonymous. El grupo de mensajes incluye dos imágenes: una página del PSUV con marcas superpuestas y un panel de comprobación que muestra errores 403 y tiempos de espera agotados. Son imágenes aportadas por el canal, sin fecha de medición, autenticidad o reproducibilidad verificadas; no demuestran por sí solas caída, causalidad, DDoS o desfiguración. No se halló confirmación del PSUV ni duración corroborada. Las otras tres fuentes aportan contexto general o un reclamo distinto de extracción de base de datos de comienzos de agosto; no respaldan una desfiguración el 20 de agosto, los subdominios o el alias nel00d descritos originalmente. hAsK2KN8_jZWSVyXbT7bv representa el reporte del 4 de agosto sobre una supuesta extracción de base de datos, no este reclamo de disponibilidad del 10 de agosto. No hay prueba suficiente para fusionarlos.",
+		"description_en": "On 10 August 2024, the Anonymous Venezuela Telegram channel claimed that www.psuv.org.ve had been taken down by #CyberHuntersOp and #Anonymous. The message group includes two images: a PSUV page with overlaid marks and a check panel showing 403 errors and timeouts. These are channel-supplied images with unverified measurement time, authenticity and reproducibility; they do not by themselves establish downtime, causality, DDoS or defacement. No PSUV confirmation or corroborated duration was found. The other three sources provide general context or a different early-August database-extraction allegation; they do not support the originally described 20-August defacement, subdomains or nel00d alias. hAsK2KN8_jZWSVyXbT7bv represents the 4-August report of alleged database extraction, not this 10-August availability claim. There is insufficient evidence to merge them."
+	},
+	{
+		"id": "VNvbd-yqaglj6w9jKrcrN",
+		"status": "excluded",
+		"code": "no_incident_described",
+		"expected_sources": 3,
+		"reason": "El post exacto de @White_Hunters del 17 de agosto de 2024 sólo publica el dominio de BANFANB y un GIF genérico; no describe un ataque, caída, acceso no autorizado o impacto. Una afirmación anterior de Paginaweb.app no demuestra que este post describa un incidente. El registro BANFANB del 3 de agosto es contexto relacionado, no un duplicado demostrado. Se conserva la fila y toda su evidencia fuera del conteo principal.",
+		"reason_en": "The exact 17-August 2024 @White_Hunters post only publishes BANFANB’s domain and a generic GIF; it describes no attack, outage, unauthorized access or impact. An earlier Paginaweb.app assertion does not establish that this post describes an incident. The 3-August BANFANB record is related context, not a proven duplicate. The record and all its evidence remain outside the main count.",
+		"description": "El 17 de agosto de 2024, @White_Hunters publicó “Permisito señores” junto con el dominio de BANFANB y un GIF genérico. El post no afirma DDoS, caída, acceso, desfiguración ni impacto. Efecto Cocuyo informó que BANFANB figuraba en una lista previa de objetivos, pero verificó que su portal estaba funcional y no pudo determinar si alguna vez fue afectado. Paginaweb.app publicó afirmaciones amplias y especulativas sin artefacto ni fuente primaria. No se encontró confirmación oficial o técnica. El reclamo BANFANB del 3 de agosto pertenece a otra cadena de publicaciones; compartir objetivo y fuentes de contexto no demuestra un duplicado. Se conserva este post como procedencia excluida, sin fusión ni eliminación.",
+		"description_en": "On 17 August 2024, @White_Hunters published “Permisito señores” with BANFANB’s domain and a generic GIF. The post does not claim DDoS, downtime, access, defacement or impact. Efecto Cocuyo reported BANFANB in an earlier target list but found its portal operational and could not determine whether it had previously been affected. Paginaweb.app published broad speculative assertions without an artifact or primary source. No official or technical confirmation was found. The 3-August BANFANB allegation belongs to a different publication chain; sharing a target and contextual sources does not establish a duplicate. This post remains excluded provenance, without merging or deletion."
+	},
+	{
+		"id": "zyDNUoQJEOExpIjuG2rSY",
+		"status": "pending_verification",
+		"code": "insufficient_evidence",
+		"expected_sources": 8,
+		"reason": "Se conserva como alegación de hackeos contra cuentas alternativas de Instagram de Palpitar Trujillano en diciembre de 2022. El medio, Espacio Público e IPYS documentan la denuncia y las pérdidas de cuentas reportadas, pero no establecen acceso no autorizado, método, credenciales comprometidas ni autoría común. La suspensión inicial por Meta y los posibles bloqueos DNS de Noticia y Punto son hechos separados fuera de alcance; permanecen como contexto, no como fundamento de esta admisión pendiente.",
+		"reason_en": "Retained as an allegation of hacks against alternative Palpitar Trujillano Instagram accounts in December 2022. The outlet, Espacio Público and IPYS document the allegation and reported account losses, but do not establish unauthorized access, method, compromised credentials or common authorship. The initial Meta suspension and possible DNS blocking of Noticia y Punto are separate out-of-scope events; they remain as context, not grounds for this pending admission.",
+		"title": "Palpitar Trujillano reportó hackeos y pérdida de cuentas de Instagram (diciembre de 2022)",
+		"title_en": "Palpitar Trujillano reported hacks and loss of Instagram accounts (December 2022)",
+		"description": "Palpitar Trujillano reportó que varias cuentas alternativas de Instagram fueron hackeadas, eliminadas o dejaron de estar disponibles los días 15, 20 y 25 de diciembre de 2022. Las publicaciones y comunicados del medio, la entrevista de Espacio Público y el informe de IPYS documentan la denuncia y la secuencia reportada, pero no establecen acceso no autorizado, método, credenciales comprometidas, telemetría de Meta, datos internos afectados ni identidad de los responsables. Contexto separado fuera de alcance: Meta suspendió la cuenta principal tras denuncias de terceros el 10 de diciembre, e IPYS reportó posibles bloqueos DNS de noticiaypunto.com en redes de Cantv, Digitel y Movistar. No se infiere una operación o causa común.",
+		"description_en": "Palpitar Trujillano reported that alternative Instagram accounts were hacked, removed or became unavailable on 15, 20 and 25 December 2022. The outlet’s posts and statements, Espacio Público’s interview and IPYS’s report document the allegation and reported sequence, but do not establish unauthorized access, method, compromised credentials, Meta telemetry, affected internal data or the perpetrators’ identity. Separate out-of-scope context: Meta suspended the main account after third-party reports on 10 December, and IPYS reported possible DNS blocking of noticiaypunto.com on Cantv, Digitel and Movistar networks. No common operation or cause is inferred."
+	}
+]

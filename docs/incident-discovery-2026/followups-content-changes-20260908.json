@@ -1,0 +1,126 @@
+[
+	{
+		"table": "incident_verifications",
+		"key": "incident_id",
+		"id": "IVfFcoFxxwxCkZ9zYcpSj",
+		"values": {
+			"review_recommendation": "pending_verification; retain the 10-August PSUV site-down allegation separately from hAsK2KN8_jZWSVyXbT7bv, a 4-August database-extraction report; no duplicate established; no merging or deletion",
+			"conflicting_evidence_items": [
+				"el registro fechaba y describía una desfiguración el 20 de agosto, pero la única fuente target-specific localizada es un reclamo de sitio derribado del 10 de agosto",
+				"Peoples Dispatch y Check Point no nombran PSUV; Gateway Pundit trata una supuesta base de datos de comienzos de agosto",
+				"La comparación actual distingue el reclamo de disponibilidad del 10 de agosto del reporte de extracción de base de datos del 4 de agosto (hAsK2KN8_jZWSVyXbT7bv); la inferencia anterior de duplicación queda superada."
+			],
+			"missing_evidence_items": [
+				"declaración contemporánea de PSUV",
+				"captura o archivo autenticado e independiente del estado del sitio",
+				"medición independiente de disponibilidad y duración",
+				"telemetría o evidencia técnica del método",
+				"espejo o evidencia de desfiguración",
+				"evidencia de los subdominios y del alias nel00d originalmente descritos",
+				"evidencia de acceso, modificación, exfiltración, datos o pérdidas"
+			],
+			"analyst_notes": [
+				"El owner exacto gpt-5.6-luna/xhigh/Fast auditó sólo esta fila y sus tres fuentes; Root reconcilió independientemente el grafo, páginas, Telegram, tres X enlazados, cuatro imágenes, archivos, búsquedas y duplicados.",
+				"Root renderizó Telegram AnonymousVzla/322 y los tres estados X enlazados por Gateway Pundit. Ninguno de los X respalda defacement de PSUV; el Telegram sí formula el reclamo de caída del 10 de agosto sin adjunto técnico.",
+				"Firecrawl se usó una vez por cada artículo nuevo; el resultado idéntico de Check Point se reutilizó. You.com se usó una vez para búsqueda target-specific.",
+				"Las 30 traducciones incident-locales modificadas se invalidan; perfiles globales de víctima/atacante se conservan.",
+				"Candidata fuerte de fusión/eliminación con hAsK2KN8_jZWSVyXbT7bv. Tras aprobación, trasladar la fuente Telegram/traceability al registro canónico y eliminar sólo el grafo incident-local de esta fila.",
+				"Root follow-up, 2026-09-08: prior duplicate recommendation and no-attachment finding are superseded, not erased. Root rendered exact Telegram 322 and individually inspected both grouped images (/322 and /323): PSUV page with overlaid marks, and separate 403/timeout check panel. Measurement time, authenticity and cause are unverified. hAsK2KN8_jZWSVyXbT7bv concerns a different 4-August database-extraction report. Previous recommendation: strong merge/delete candidate with hAsK2KN8_jZWSVyXbT7bv; until approval retain corrected 10-August unconfirmed site-down claim; no deletion performed; previous duplicate conflict: la fila solapa materialmente con hAsK2KN8_jZWSVyXbT7bv, que ya representa el reclamo PSUV del 10 de agosto"
+			]
+		}
+	},
+	{
+		"table": "incident_evidence_sources",
+		"key": "id",
+		"id": "audit-psuv-telegram-322",
+		"values": {
+			"supported_claims": [
+				"the exact actor-controlled post claims www.psuv.org.ve was downed by #CyberHuntersOp and #Anonymous",
+				"the post is dated 10 August 2024, not 20 August",
+				"the Telegram message group contains two images linked to posts 322 and 323: a PSUV page with overlaid marks and a separate check panel displaying 403 errors and connection timeouts",
+				"the channel-supplied images do not independently authenticate the site state, measurement time, cause, duration, DDoS, defacement or access"
+			],
+			"relevance_explanation": "Target-specific provenance for the 10-August website-availability claim. It does not establish duplication with the separate 4-August database-extraction report.",
+			"uncertainty_explanation": "Primary actor-controlled allegation and images. Publication is observable, but image authenticity, measurement time, reproducibility and causal relation to any attack are unverified. A 403 response or overlaid page marking does not establish DDoS or defacement.",
+			"traceability": [
+				{
+					"browser": "exact public Telegram channel post AnonymousVzla/322 visibly rendered; full text and datetime inspected; only channel avatar present"
+				},
+				{
+					"archive": "Wayback CDX has a 2024-08-21 capture of the exact post"
+				},
+				{
+					"duplicate": "same victim, 10-August claim and two shared article URLs materially overlap incident hAsK2KN8_jZWSVyXbT7bv"
+				},
+				{
+					"checked_at": "2026-09-08",
+					"inspection": "Luna owner inspected Telegram group; Root independently rendered exact 322 text/account/time, inspected grouped links 322/323 and individually viewed both downloaded images. Earlier no-attachment and duplicate conclusions are superseded; images are not independent attack proof.",
+					"previous_supported_claims": [
+						"the exact actor-controlled post claims www.psuv.org.ve was downed by #CyberHuntersOp and #Anonymous",
+						"the post is dated 10 August 2024, not 20 August",
+						"the post contains no screenshot, measurement, telemetry, defacement artifact, access evidence, duration or victim confirmation"
+					],
+					"previous_relevance_explanation": "Strong target-specific provenance for the 10-August claim; also demonstrates that row 228 is misdated and materially duplicates the existing PSUV record.",
+					"previous_uncertainty_explanation": "Primary actor-controlled claim. It verifies publication, not that the site was unavailable or that the publisher caused any condition.",
+					"previous_accessed_at_raw": "Exact public channel post rendered by Luna owner and independently by Root in T3 Chromium; full text/account/time inspected; no substantive attachment"
+				}
+			],
+			"accessed_at_raw": "Root browser inspection of exact AnonymousVzla/322 plus individual visual inspection of both grouped image files, 2026-09-08; historical no-attachment assertion superseded."
+		}
+	},
+	{
+		"table": "incident_verifications",
+		"key": "incident_id",
+		"id": "VNvbd-yqaglj6w9jKrcrN",
+		"values": {
+			"review_recommendation": "excluded/no_incident_described; exact 17-August domain-only post describes no attack. Related 3-August BANFANB record is not a proven duplicate; preserve separately without merging or deletion.",
+			"analyst_notes": [
+				"Owner exacto gpt-5.6-luna/xhigh/Fast auditó sólo esta fila y sus tres fuentes; Root reconcilió cada página y medio.",
+				"Root renderizó el estado X exacto y abrió el GIF/poster; no aceptó HTTP como prueba.",
+				"Firecrawl autenticado verificó individualmente Efecto Cocuyo y Paginaweb.app; el post X se verificó en navegador.",
+				"Dos registros BANFANB comparten Efecto Cocuyo y Paginaweb.app; sólo este conserva el post mínimo del 17 de agosto.",
+				"Candidato probable de fusión/eliminación; no se borra sin aprobación explícita.",
+				"Root follow-up, 2026-09-08: exact official X embed freshly rendered by owner and Root; domain-only text and generic GIF. Earlier merge inference is not established by shared target/context URLs. This disposition supersedes the previous recommendation: probable_merge_or_deletion_candidate_with_a-jJuKjCJaR8D8DXeV6ON; retain only as 17-Aug unconfirmed domain-targeting post pending approval"
+			]
+		}
+	},
+	{
+		"table": "incident_verifications",
+		"key": "incident_id",
+		"id": "zyDNUoQJEOExpIjuG2rSY",
+		"values": {
+			"review_recommendation": "pending_verification; narrowed to Palpitar reported account hacks on 15/20/25 December 2022. Initial Meta suspension and Noticia y Punto ISP filtering are separate out-of-scope context. No access method, credential compromise or common author established.",
+			"analyst_notes": [
+				"La fila se conserva como agregado explícito porque los dos hilos fueron documentados juntos, pero no se infiere actor, operación o causa común",
+				"Los cuatro posts X exactos y sus medios fueron inspeccionados visualmente en Chromium",
+				"Efecto Cocuyo e Infobae dependen del informe IPYS y no son confirmaciones técnicas independientes",
+				"Root follow-up, 2026-09-08: independently read the Espacio Público director interview. Accept pending account-hack allegation, not confirmed intrusion; preserve Meta/ISP context and every original relationship. Owner carried all eight historical source audits forward explicitly, including four historical exact-X browser checks. Narrowed start date uses 15 December allegation, not 10 December suspension. Prior review recommendation: retain_with_corrections"
+			]
+		}
+	},
+	{
+		"table": "incident_date_summaries",
+		"key": "incident_id",
+		"id": "zyDNUoQJEOExpIjuG2rSY",
+		"values": {
+			"probable_start_date": "2022-12-15",
+			"primary_timeline_date": "2022-12-15"
+		}
+	},
+	{
+		"table": "incident_impacts",
+		"key": "incident_id",
+		"id": "zyDNUoQJEOExpIjuG2rSY",
+		"values": {
+			"impact_description": "Palpitar reportó pérdida de cuentas de Instagram y apertura de alternativas; otros canales permanecieron activos. El efecto reportado es la pérdida de disponibilidad del canal social, sin acceso no autorizado, datos, credenciales, pérdidas financieras o duración total confirmados. Contexto separado fuera de alcance: suspensión inicial por Meta y posible bloqueo DNS de Noticia y Punto. Los indicadores almacenados describen efectos reportados, no prueba de intrusión ni causa común."
+		}
+	},
+	{
+		"table": "incident_severity_assessments",
+		"key": "incident_id",
+		"id": "zyDNUoQJEOExpIjuG2rSY",
+		"values": {
+			"rationale": "Valoración provisional de la pérdida reportada de cuentas públicas de Instagram de Palpitar, con otros canales activos. No confirma intrusión, datos internos, pérdidas o autoría. La suspensión inicial y el posible bloqueo DNS de Noticia y Punto son contexto fuera de alcance y no aumentan esta valoración; los indicadores se interpretan como consecuencias reportadas, no hechos técnicos confirmados."
+		}
+	}
+]
