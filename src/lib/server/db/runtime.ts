@@ -11,22 +11,25 @@ const DEFAULT_SQL_OPTIONS: SqlOptions = {
 
 class MissingDatabaseConnectionError extends Error {
 	constructor() {
-		super('DATABASE_URL or HYPERDRIVE binding is not configured.');
+		super('The embedded database snapshot or DATABASE_URL is not configured.');
 		this.name = 'MissingDatabaseConnectionError';
 	}
 }
 
 function databaseConnectionString(platform?: App.Platform | null) {
 	return (
-		platform?.env?.HYPERDRIVE?.connectionString?.trim() ||
 		platform?.env?.DATABASE_URL?.trim() ||
 		env.DATABASE_URL?.trim() ||
 		''
 	);
 }
 
+export function usesEmbeddedDatabase() {
+	return env.APPWRITE_EMBEDDED_DATABASE?.trim().toLowerCase() === 'on';
+}
+
 export function hasDatabaseConnection(platform?: App.Platform | null) {
-	return databaseConnectionString(platform).length > 0;
+	return usesEmbeddedDatabase() || databaseConnectionString(platform).length > 0;
 }
 
 export function createSql(platform?: App.Platform | null, options: SqlOptions = {}) {

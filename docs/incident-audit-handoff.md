@@ -1,5 +1,28 @@
 # Production incident registry audit handoff
 
+## Current handoff (2026-09-08)
+
+The 360 individual audits are complete. The subsequent user-approved inclusion
+feature is implemented in the local reviewed database and application: 352
+included, six excluded/contextual, two pending verification. No record/source
+was deleted, no research was repeated, and production was not changed.
+
+Use [incident-registry-inclusion.md](incident-registry-inclusion.md) for current
+decisions, verification and deployment instructions. The newest checkpoint is
+`local-dumps/prod-full-dump.registry-scoped.dump`, SHA-256
+`24b028c57ef85693d71a7a53bf4bcdbbd6433e0597440a8dd1fe7896bb562323`.
+It already contains migration 0010 and the initial decisions; do not replay them.
+The old original and reviewed-in-progress dumps are preserved unchanged.
+
+Current main (`fe8e261`) uses Appwrite with an embedded PGlite snapshot, and that
+deployment architecture is incorporated here. A new snapshot was generated and
+validated locally, but not uploaded. Production deployment requires the new
+scoped snapshot and this application version together, not just a TablesDB
+archive-row update. Do not use the old `runtime-20260829` snapshot for this release.
+
+The remaining sections preserve historical audit instructions and checkpoints;
+they do not indicate that any incident audits remain pending.
+
 ## Objective
 
 Audit every incident in `local-dumps/prod-full-dump.dump` individually and produce a reviewed copy of the dump. The registry is intended to preserve a complete, verifiable history of cyber incidents affecting people, companies, nonprofits, government bodies, and other organizations in Venezuela.

@@ -1,5 +1,17 @@
 # Production incident audit ledger
 
+## Latest editorial disposition (2026-09-08)
+
+All 360 individual audits below remain complete. Editorial publication status is
+now a separate database field: **352 included, 6 excluded/contextual, 2 pending
+verification**. The eight changed publication decisions, exact IDs and reasons
+are recorded in [incident-registry-inclusion.md](incident-registry-inclusion.md)
+and transactionally applied through [incident-registry-decisions.sql](incident-registry-decisions.sql).
+“Pending verification” here does not mean a missing individual audit. No record
+or evidence was deleted. The latest portable checkpoint is
+`local-dumps/prod-full-dump.registry-scoped.dump`; previous ledger entries describe
+their historical research/application checkpoints.
+
 This is the durable, per-incident completion ledger for the individual review of `local-dumps/prod-full-dump.dump`. The immutable input SHA-256 is `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd`.
 
 The inventory is ordered by `incident_date_summaries.primary_timeline_date`, with undated records last. `Pending` means no completed individual delegated review has been accepted. Each pending incident must be assigned to its own `gpt-5.6-luna`/xhigh/Fast owner, exactly one incident per owner. Up to 50 subagents may run concurrently subject only to the runtime-enforced hard limit. During the user-authorized research/staging phase, a row becomes `Reviewed` only after the root orchestrator has inspected the one-incident owner findings; reconciled any source-helper results; recorded a separate result for every attached evidence source (evidence ID, URL, accessibility, actual claim support, publisher/account, date, quality, archive/corroboration, and verdict); composed and rollback-validated any accepted correction transaction; run integrity checks; and committed and pushed the checkpoint. Database-applied status remains separately tracked: staged rows are not production writes and will be consolidated, applied to a clean current clone, globally checked, exported and clean-restored only in the later reconciliation phase authorized by the user.

@@ -1,6 +1,8 @@
 import { json } from '@sveltejs/kit';
 
+import { saveIncidentSubmission } from '$lib/server/appwrite';
 import { createDb, schema } from '$lib/server/db';
+import { usesEmbeddedDatabase } from '$lib/server/db/runtime';
 import { checkRateLimit, readJsonPayload, verifySameOrigin } from '$lib/server/request-protection';
 import { verifySubmissionProtection } from '$lib/server/submission-protection';
 import { formatSubmissionErrors, newIncidentSubmissionSchema } from '$lib/submissions/schemas';
@@ -45,8 +47,7 @@ export const POST: RequestHandler = async (event) => {
 	let connection: ReturnType<typeof createDb> | null = null;
 
 	try {
-		connection = createDb(event.platform);
-		await connection.db.insert(schema.incidentSubmissions).values({
+		const submission = {
 			title: result.data.title,
 			description: result.data.description,
 			incidentDate: result.data.incidentDate,
@@ -54,7 +55,14 @@ export const POST: RequestHandler = async (event) => {
 			attackerName: result.data.attackerName,
 			links: result.data.links,
 			contactEmail: result.data.contactEmail
-		});
+		};
+
+		if (usesEmbeddedDatabase()) {
+			await saveIncidentSubmission(submission);
+		} else {
+			connection = createDb(event.platform);
+			await connection.db.insert(schema.incidentSubmissions).values(submission);
+		}
 
 		return json({ ok: true }, { status: 201 });
 	} catch (cause) {

@@ -10,6 +10,7 @@ registrociberve*.sql
 .wrangler
 /.svelte-kit
 /build
+src/lib/server/db/snapshot.generated.ts
 /.tmp
 /.antigravitycli
 # /.agents

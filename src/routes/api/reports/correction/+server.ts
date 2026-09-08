@@ -1,6 +1,8 @@
 import { json } from '@sveltejs/kit';
 
+import { saveCorrectionReport } from '$lib/server/appwrite';
 import { createDb, schema } from '$lib/server/db';
+import { usesEmbeddedDatabase } from '$lib/server/db/runtime';
 import { checkRateLimit, readJsonPayload, verifySameOrigin } from '$lib/server/request-protection';
 import { verifySubmissionProtection } from '$lib/server/submission-protection';
 import { correctionReportSchema, formatSubmissionErrors } from '$lib/submissions/schemas';
@@ -45,8 +47,7 @@ export const POST: RequestHandler = async (event) => {
 	let connection: ReturnType<typeof createDb> | null = null;
 
 	try {
-		connection = createDb(event.platform);
-		await connection.db.insert(schema.recordCorrectionReports).values({
+		const report = {
 			recordType: result.data.recordType,
 			recordId: result.data.recordId,
 			recordTitle: result.data.recordTitle,
@@ -55,7 +56,14 @@ export const POST: RequestHandler = async (event) => {
 			suggestedCorrection: result.data.suggestedCorrection,
 			sourceUrl: result.data.sourceUrl,
 			contactEmail: result.data.contactEmail
-		});
+		};
+
+		if (usesEmbeddedDatabase()) {
+			await saveCorrectionReport(report);
+		} else {
+			connection = createDb(event.platform);
+			await connection.db.insert(schema.recordCorrectionReports).values(report);
+		}
 
 		return json({ ok: true }, { status: 201 });
 	} catch (cause) {

@@ -285,7 +285,9 @@ type IncidentSubmissionLink = {
 };
 
 export const registryStatusEnum = pgEnum('registry_status', [
-	'included', 'pending_verification', 'excluded'
+	'included',
+	'pending_verification',
+	'excluded'
 ]);
 
 export const incidents = pgTable(
@@ -303,7 +305,15 @@ export const incidents = pgTable(
 	},
 	(table) => [
 		index('incidents_registry_status_idx').on(table.registryStatus),
-		check('incidents_registry_decision_check', sql`${table.registryStatus} = 'pending_verification' OR (NULLIF(btrim(${table.registryReasonCode}), '') IS NOT NULL AND ${table.registryReasonCode} <> 'awaiting_review' AND NULLIF(btrim(${table.registryReason}), '') IS NOT NULL AND ${table.registryDecidedAt} IS NOT NULL AND NULLIF(btrim(${table.registryDecidedBy}), '') IS NOT NULL)`),
+		check('incidents_registry_decision_check', sql`
+			${table.registryStatus} = 'pending_verification' OR (
+				NULLIF(btrim(${table.registryReasonCode}), '') IS NOT NULL
+				AND ${table.registryReasonCode} <> 'awaiting_review'
+				AND NULLIF(btrim(${table.registryReason}), '') IS NOT NULL
+				AND ${table.registryDecidedAt} IS NOT NULL
+				AND NULLIF(btrim(${table.registryDecidedBy}), '') IS NOT NULL
+			)
+		`),
 		index('incidents_search_trgm_idx').using(
 			'gin',
 			sql`(COALESCE(${table.title}, '') || ' ' || COALESCE(${table.description}, '')) gin_trgm_ops`

@@ -63,6 +63,14 @@ for (const path of ['/', '/incidentes', '/estadisticas', '/victimas', '/atacante
 	const html = await (await get(path)).text();
 	assert.match(html, /<h1[\s>]/);
 }
+// Entity pages must not reintroduce non-included relationships.
+for (const prefix of ['/victimas', '/atacantes']) {
+	const directory = await (await get(prefix)).text();
+	const entityPath = directory.match(new RegExp(`href="(${prefix}/[^"?]+)`))?.[1];
+	assert.ok(entityPath, `Expected an entity link in ${prefix}`);
+	const entity = await (await get(entityPath)).text();
+	for (const id of outside) assert.ok(!entity.includes(`href="/incidentes/${id}`));
+}
 // A representative included record still loads normally without exclusion metadata.
 const includedHtml = await (await get(`/incidentes/${[...all][0]}?lang=en`)).text();
 assert.ok(!includedHtml.includes('Outside the main registry and its statistics'));

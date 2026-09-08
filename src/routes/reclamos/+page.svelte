@@ -44,7 +44,7 @@
 				<div class="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
 					<span class="rounded-md border border-border bg-muted px-2 py-1 font-semibold text-foreground">{t[record.registry_status]}</span>
 					{#if record.date}<time datetime={record.date}>{formatDate(record.date, ui.lang)}</time>{/if}
-					<span>{record.evidence_count} {ui.lang === 'es' ? 'fuentes conservadas' : 'preserved sources'}</span>
+					<span>{t.sources(record.evidence_count)}</span>
 				</div>
 				<h2 class="mt-3 text-lg font-semibold leading-snug"><a class="underline-offset-4 hover:underline focus-visible:underline" href={localizedPath(`/incidentes/${encodeURIComponent(record.id)}`, ui.lang)}>{record.title}</a></h2>
 				<p class="mt-2 text-sm font-medium">{registryReasonLabel(record.registry_reason_code, ui.lang)}</p>

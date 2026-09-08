@@ -14,6 +14,7 @@ export function registryCopy(lang: Lang) {
 		included: 'Incluido en el registro',
 		pending_verification: 'Pendiente de verificación',
 		excluded: 'Excluido / contextual',
+		sources: (n: number) => n === 1 ? '1 fuente conservada' : `${n} fuentes conservadas`,
 		page: (n: number, total: number) => `Página ${n} de ${total}`,
 		count: (n: number) => `${n} registros fuera del listado principal`
 	} : {
@@ -27,6 +28,7 @@ export function registryCopy(lang: Lang) {
 		included: 'Included in the registry',
 		pending_verification: 'Pending verification',
 		excluded: 'Excluded / contextual',
+		sources: (n: number) => n === 1 ? '1 preserved source' : `${n} preserved sources`,
 		page: (n: number, total: number) => `Page ${n} of ${total}`,
 		count: (n: number) => `${n} records outside the main list`
 	};

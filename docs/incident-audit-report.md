@@ -1,5 +1,25 @@
 # Production incident registry audit report
 
+## Latest post-audit implementation (2026-09-08)
+
+The user approved separate main-registry inclusion and pending/excluded statuses.
+All 360 completed audits and 1,411 sources are preserved; the public scope now has
+352 incidents and 1,389 sources, with six excluded/contextual and two pending
+records accessible separately. Eight English decision explanations were added
+without external translation calls. Production has not been modified.
+
+The current implementation incorporates `origin/main` through `fe8e261`, including
+the newer Appwrite/PGlite runtime. A rebuilt embedded snapshot and the scoped
+PostgreSQL clean restore match canonically across all 16 public tables and 13
+registry views, with zero dangling/cross-incident source references. Details,
+the exact eight decisions, counts, migration procedure and test commands are in
+[incident-registry-inclusion.md](incident-registry-inclusion.md).
+
+Latest dump: `local-dumps/prod-full-dump.registry-scoped.dump`, SHA-256
+`24b028c57ef85693d71a7a53bf4bcdbbd6433e0597440a8dd1fe7896bb562323`.
+The immutable original and previous completed reviewed dump remain unchanged.
+The original audit and its chronological checkpoints follow below.
+
 ## Scope and immutable baseline
 
 - Source dump: `local-dumps/prod-full-dump.dump`
