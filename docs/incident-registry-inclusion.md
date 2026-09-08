@@ -37,14 +37,45 @@ otherwise unrelated incident merely to assign it a status.
 This rule supersedes the earlier complaint-process-abuse admission rationale.
 The [recent discovery decisions](https://github.com/0bkevin/registrociberve/blob/bcf963508fc75f3ee84e616ee39649686f6981ae/docs/incident-discovery-2026/README.md) now exclude
 the three 2026 media suspension proposals. Existing audit row 109,
-`qpev-false-copyright-restriction-2023-03-04`, is flagged for a follow-up
-`excluded` / `outside_scope` disposition: its accepted audit documents editorial
-restrictions but no technical compromise or credential theft. The initial SQL
-mapping below and its dump are historical artifacts, not proof that every
-included record meets this clarified rule. **No database reclassification or
-production write was made with this documentation update.** Reconcile existing
-borderline records individually before a future data-changing release; do not
-bulk-exclude by title or by affected organization.
+`qpev-false-copyright-restriction-2023-03-04`, was flagged because its accepted
+audit documents editorial restrictions but no technical compromise or
+credential theft. That flag and four related scope-boundary cases have now
+been individually reconciled in the local-only follow-up below. The initial
+SQL mapping and initial scoped dump remain historical artifacts, not the final
+follow-up dataset. No bulk title/organization-based exclusion was performed.
+
+## Completed local scope follow-up, 2026-09-08
+
+At the user's request, five existing borderline records received one individual
+Luna/xhigh scope review each, with Root adjudication. The
+[follow-up ledger, source findings and validation](https://github.com/0bkevin/registrociberve/blob/73d592a8051d955a6455e18d17e2c91b731d1769/docs/incident-discovery-2026/scope-followup-20260908.md)
+are preserved in archive PR #4.
+
+| Record | New local disposition |
+|---|---|
+| QPEV / El Nacional false-copyright restriction, 2023 | Excluded: copyright-process abuse, no separately supported attack |
+| El Pitazo / Armando.info ISP filtering, 2018 | Excluded: access filtering/censorship, not the separate DDoS events |
+| CANTV BGP route leak, 2026 | Excluded: measured anomaly, probable accidental routing cause |
+| Movilnet GSM interruption / fiber cuts, 2017 | Pending verification: specific official cyberattack allegation without sufficient technical evidence |
+| National blackout, 2019 | Pending verification: specific official cyberattack allegation, cause unverified |
+
+The follow-up also repairs one Movilnet source's incorrect Oneindia URL while
+preserving the previous URL in provenance, and adds five English decision
+explanations. Exactly five incident decisions and one source changed; all
+other incident content, evidence relationships and previous translations were
+preserved. Totals are **360 incidents, 1,411 sources, 347 included, 4 pending,
+9 excluded, and 1,204 translations**. A new dump clean-restores with matching
+canonical hashes for all 16 tables and 13 registry views and no dangling evidence.
+
+**No production write, deployment, new incident import, or application snapshot
+replacement was performed.** The five-record review is complete, but production
+currency and new discovery admissions are separate release tasks. The default
+`docs/incident-registry-counts.json`, existing generated snapshot and original
+fixture checks still describe the initial 352/2/6 dataset. For a future
+authorized release from the follow-up dump, use/review its accompanying
+`scope-counts-20260908.json` through `PGLITE_EXPECTED_COUNTS` and reconcile release
+fixture expectations with the new snapshot. Do not use the initial manifest
+against the newer dump or replay the local-only follow-up SQL on production.
 
 ## Data model and initial decisions
 
@@ -111,7 +142,11 @@ dump, rather than adding a newer dump; the separate audit archive now retains
 the immutable original as explicitly required by the user. No Appwrite account,
 archive table, Storage file, Site deployment or production DNS was modified.
 
-For local PostgreSQL, restore the scoped checkpoint into an empty database. It
+For the latest local data, obtain the follow-up dump and manifest from archive
+commit `73d592a` below; it already contains the five scope decisions and source
+repair. Restore it only into an explicitly chosen local preparation database.
+
+For the initial PostgreSQL dataset, restore the initial scoped checkpoint into an empty database. It
 already contains migration 0010 and the decisions: do not replay them. To upgrade
 the previous completed reviewed checkpoint instead, run `bun run db:migrate`
 with `DATABASE_URL` explicitly pointing to the reviewed clone, then apply
@@ -154,18 +189,21 @@ Do not overwrite the immutable original or replay historical audit SQL on the
 scoped dump. Merging either PR does not import data or deploy a new snapshot.
 
 The application PR retains migration 0010, the initial decision mapping, the
-count manifest, validation scripts, and these release instructions. The initial
-mapping and scoped dump still require the admission-rule reconciliation noted
-above before a data-changing release; splitting the PRs does not resolve it.
+initial count manifest, validation scripts, and these release instructions.
+The five-record reconciliation is preserved separately at
+[archive commit `73d592a`](https://github.com/0bkevin/registrociberve/commit/73d592a8051d955a6455e18d17e2c91b731d1769),
+including its new dump, manifest and read-only validation script. The three
+earlier dump artifacts and the initial decision mapping remain unchanged.
 
 | Artifact | SHA-256 |
 |---|---|
 | Immutable `local-dumps/prod-full-dump.dump` | `0c46e287a59ed7948dfb97e1719d9e2be4693fc94f4795c866d87a4ed9003efd` |
 | Previous `local-dumps/prod-full-dump.reviewed-in-progress.dump` | `625a5bb885c75d9d07ae4f78197608a06b8fbe1efd2d8b5800c47e9db02961f6` |
 | New `local-dumps/prod-full-dump.registry-scoped.dump` | `24b028c57ef85693d71a7a53bf4bcdbbd6433e0597440a8dd1fe7896bb562323` |
+| Latest local `local-dumps/prod-full-dump.scope-followup-20260908.dump` | `d61596784ab636db2b138f2f3fa6ee73c2f7c6a9b051b1db66498b7ff80458ce` |
 | Generated local PGlite archive (rebuildable, not committed) | `96ab082c2d4604f28a9d367f8f2448f1d98f9aebcd49d6a54fcfcaaa91408246` |
 
-Stored totals: 360 incidents, 1,411 sources, 717 chronology events, 261 victims,
+Initial scoped totals (before the follow-up above): 360 incidents, 1,411 sources, 717 chronology events, 261 victims,
 87 actors, 1,199 translations. Public included scope: 352 incidents, 1,389 sources,
 701 chronology events, 255 linked victims, 81 linked actors. Separate section:
 six excluded and two pending records, with their 22 evidence rows preserved.
