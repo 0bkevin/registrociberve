@@ -4,10 +4,12 @@ import { execFileSync } from 'node:child_process';
 import decisions from './followups-decisions-20260908.json';
 import manifest from './followups-counts-20260908.json';
 import contentChanges from './followups-content-changes-20260908.json';
+import canonical from './followups-canonical-hashes-20260908.json';
 
 const baseline='incident_registry_followups_baseline_20260908_test';
 const reviewed='incident_registry_scope_followup_20260908_test';
 const restored='incident_registry_followups_final_restore_20260908_test';
+const finalOnly=process.env.FOLLOWUPS_FINAL_ONLY==='1';
 type Decision = { id:string; status:string; code:string; reason:string; reason_en:string; expected_sources:number; title?:string; title_en?:string; description?:string; description_en?:string };
 const approved:Decision[]=decisions;
 const ids=new Set(approved.map(d=>d.id));
@@ -42,8 +44,10 @@ for(const d of approved) {
 	}
 }
 for(const [table,expected] of Object.entries(manifest.tables)) {
-	const previous=rows(baseline,table),current=rows(reviewed,table);
+	const current=rows(reviewed,table);
 	assert.equal(current.length,expected,`${table}: count`);
+	if(finalOnly) continue;
+	const previous=rows(baseline,table);
 	if(table==='record_translations') {
 		const map=new Map(current.map(r=>[r.id,r]));
 		for(const row of previous) assert.deepEqual(map.get(row.id),row,'Existing translation changed');
@@ -92,6 +96,14 @@ assert.equal(query(reviewed,`SELECT count(*) FROM (
 	SELECT c.source_id FROM incident_classifications c LEFT JOIN incident_evidence_sources s ON s.id=c.source_id AND s.incident_id=c.incident_id WHERE c.source_id IS NOT NULL AND s.id IS NULL
 	UNION ALL SELECT v.source_id FROM incident_vectors v LEFT JOIN incident_evidence_sources s ON s.id=v.source_id AND s.incident_id=v.incident_id WHERE v.source_id IS NOT NULL AND s.id IS NULL
 	UNION ALL SELECT a.claim_source_id FROM incident_attackers a LEFT JOIN incident_evidence_sources s ON s.id=a.claim_source_id AND s.incident_id=a.incident_id WHERE a.claim_source_id IS NOT NULL AND s.id IS NULL) missing`),'0');
+if(finalOnly) {
+	for(const expected of canonical.objects) {
+		assert.match(expected.name,/^[a-z_]+$/);
+		const sql=`SELECT encode(sha256(convert_to(coalesce(jsonb_agg(to_jsonb(r) ORDER BY to_jsonb(r)::text COLLATE "C"),'[]')::text,'UTF8')),'hex') FROM ${expected.name} r`;
+		assert.equal(query(reviewed,sql),expected.sha256,`${expected.name}: published final canonical hash`);
+	}
+	console.log('PASS: final data matches all 29 published canonical hashes; no baseline clone required.');
+}
 if(process.env.FOLLOWUPS_CHECK_RESTORE==='1') {
 	const views=JSON.parse(query(reviewed,`SELECT jsonb_agg(viewname ORDER BY viewname) FROM pg_views WHERE schemaname='public' AND (viewname='main_registry_incidents' OR viewname LIKE 'registry_incident_%')`)) as string[];
 	assert.equal(views.length,13);
@@ -102,4 +114,4 @@ if(process.env.FOLLOWUPS_CHECK_RESTORE==='1') {
 	}
 	console.log('PASS: exact clean-restore canonical hashes for 16 tables and 13 registry views.');
 }
-console.log('PASS: 15 explicit decisions, approved content changes only, all source rows/relationships/previous translations preserved, current translations/counts/views and evidence integrity.');
+console.log(finalOnly ? 'PASS: final source coverage, decision translations, counts/views and evidence integrity.' : 'PASS: 15 explicit decisions, approved content changes only, all source rows/relationships/previous translations preserved, current translations/counts/views and evidence integrity.');
