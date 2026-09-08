@@ -4,6 +4,34 @@ Implemented 2026-09-07–08 on `t3code/review-incident-registries`. Production h
 not been changed. This is an editorial disposition of existing audited records,
 not another incident/source research pass. All 360 individual audits remain complete.
 
+## Release hold — duplicate counting and incident granularity
+
+The subsequent 2026-09-08 check found remaining multi-episode records and
+campaign summaries counted alongside individual cases. The current prepared
+dump is **not cleared as a unique, single-event incident inventory**. Completion
+of the historical source audit and clean-restore checks does not certify that
+new editorial requirement.
+
+See the separate audit PR's
+[Root review](https://github.com/0bkevin/registrociberve/blob/30eface31003aefab56b58c4d1ecaa270716336e/docs/incident-discovery-2026/atomicity-review-20260908.md)
+and [30-ID hold manifest](https://github.com/0bkevin/registrociberve/blob/30eface31003aefab56b58c4d1ecaa270716336e/docs/incident-discovery-2026/atomicity-holds-20260908.json).
+These are a mix of supported split proposals, aggregate overlap and unresolved
+identity questions, **not 30 proven duplicates or applied exclusions**.
+
+Each counted record must represent one underlying event. Keep disclosure,
+recovery and later publication as phases when the evidence supports continuity;
+do not split by article, date, platform or victim alone. Campaign summaries must
+not add to their children's incident counts. A later leak post does not by
+itself prove a new breach. Preserve ambiguous claims and all provenance without
+forcing a merge or inventing member incidents from aggregate statistics.
+
+No local data, source, status, snapshot or dump changed in this check: totals
+remain 332 included / 13 pending / 15 excluded. The preparation instructions below
+remain useful for local inspection, **not permission or readiness to release**.
+Resolve the holds and validate the resulting records/counts before a separately
+authorized release. This is an editorial release gate, not a new automated CI
+check or schema feature. No production change or deployment was performed.
+
 ## Current admission rule — user clarification, 2026-09-08
 
 The registry covers malicious third-party activity against systems, services,
