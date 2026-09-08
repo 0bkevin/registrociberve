@@ -1,5 +1,23 @@
 # Production incident registry audit report
 
+## Subsequent atomicity review — release not cleared, 2026-09-08
+
+The new user requirement is one underlying incident per counted row, with no
+duplicate events or campaign/child double counting. The
+[dedicated Root review](incident-discovery-2026/atomicity-review-20260908.md),
+[30-ID hold manifest](incident-discovery-2026/atomicity-holds-20260908.json)
+and six one-incident Luna/xhigh packets document remaining split, aggregate and
+uncertain-identity findings. These are not 30 confirmed duplicates or new statuses.
+Historical statements below that a campaign was not an exact duplicate do not
+clear counting that campaign alongside its members under this later rule.
+
+No database mutation occurred in this review. All 29 published canonical hashes
+and existing integrity checks still pass; the 332/13/15 prepared dataset is
+unchanged. No new dump, restoration, production write or deployment was needed.
+Resolve the documented holds before representing it as an atomic, deduplicated
+release. The previous source audit remains complete for its stated scope, not
+as a fresh certification of every row under the new counting requirement.
+
 ## Latest follow-up completion — 2026-09-08 11:51 UTC
 
 This section supersedes earlier "current/latest" counts below. The 15-record

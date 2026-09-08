@@ -1,5 +1,27 @@
 # Production incident registry audit handoff
 
+## Latest requirement — atomic incidents and no duplicate counting, 2026-09-08
+
+**Not cleared for release.** The new single-event-per-record check found
+remaining multi-episode records, campaign/child counting overlap and unresolved
+event identities. See [the Root review](incident-discovery-2026/atomicity-review-20260908.md)
+and [30-ID hold manifest](incident-discovery-2026/atomicity-holds-20260908.json).
+This is not 30 confirmed duplicates or 30 status changes. The full 360-record identity
+inventory is preserved separately; unflagged rows are not newly certified.
+
+Six dedicated Luna/xhigh owners reviewed one existing record each, with Root
+reconciliation; historical source/X audits are explicitly carried forward.
+COFAVIC, Conviasa and Palpitar have evidence-backed split proposals. Campaign
+parents must not add to their children's incident counts, and later leak posts
+must not automatically become new breaches. Preserve all evidence and IDs in
+lineage, with no physical deletion. Do not manufacture child events from totals.
+
+No DML, new incident, source reassignment, snapshot or dump was produced by this
+check. The 332/13/15 dataset below still matches all 29 published canonical hashes.
+It is an unchanged preparation checkpoint, not a duplicate-free/atomicity-cleared
+release. Resolve holds and validate any authorized local correction before
+release. No production write or deployment is authorized.
+
 ## Latest follow-up completion — 2026-09-08 11:51 UTC
 
 This section supersedes earlier "current/latest" counts below. The 15-record
