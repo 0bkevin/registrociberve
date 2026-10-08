@@ -9,11 +9,15 @@ PostgreSQL add-on.
 - Project: `Registro CiberVE` (`6a9a7e24002d7090b4bd`)
 - Site: `Registro CiberVE` (`registrociberve`), SvelteKit SSR on Node 22
 - TablesDB database: `registrociberve`
-- Imported archive table: `postgres_rows`
+- Current reviewed archive table: `registry_rows_20261008`
+- Preserved pre-audit archive table: `postgres_rows`
 - Write tables: `incident_submissions`, `record_correction_reports`
 - Storage bucket: `database-backups`
-- PostgreSQL dump: `prod-20260829`
-- PGlite runtime snapshot: `runtime-20260829`
+- Reviewed source dump: `reviewed-20261008` (local preparation/restore artifact)
+- Preserved original source dump: `prod-20260829`
+- Current runtime snapshot: `runtime-reviewed-20261008`
+- Pre-release backup: `backup-pre-20261008`
+- Preserved original runtime snapshot: `runtime-20260829`
 
 All database tables and storage files are private. The Site's runtime key has
 only the `rows.write` scope required by the two public forms.
@@ -31,6 +35,10 @@ without a paid database. The canonical row export is also stored in TablesDB,
 and user-generated submissions are written to dedicated private TablesDB
 tables. Refresh the snapshot when the archive changes.
 
+See [the 2026-10-08 release log](appwrite-release-20261008.md) for verified
+production currency, backup hashes and rollback resources. Appwrite remains the
+production service; PostgreSQL is used locally to prepare audited archives.
+
 ## Refreshing the archive
 
 For the audited registry with inclusion statuses, follow
@@ -45,11 +53,15 @@ the explicit reviewed counts and inclusion totals, not the old pre-audit counts.
 2. Run `scripts/build-pglite-snapshot.ts` with its documented source database
    variables. The script validates the imported row counts before writing
    `src/lib/server/db/snapshot.generated.ts`.
-3. Run `scripts/migrate-postgres-archive-to-appwrite.ts` to upsert the canonical
-   row export into `postgres_rows`.
-4. Replace `runtime-20260829` in the private `database-backups` bucket with the
-   generated PGlite archive, or update `APPWRITE_SNAPSHOT_FILE_ID` to a new file
-   ID.
+3. Create a new private archive table with the same columns/indexes as
+   `postgres_rows`. Set `APPWRITE_ARCHIVE_TABLE_ID` explicitly and run
+   `scripts/migrate-postgres-archive-to-appwrite.ts` to import the canonical rows.
+   Compare every payload and count before selecting it for the release. Preserve
+   the previous table: old invalidated translations/relationships must not mix
+   with the reviewed export.
+4. Upload the generated runtime and source dump under new private Storage file
+   IDs. Download them again and verify SHA-256. Set `APPWRITE_SNAPSHOT_FILE_ID`
+   and `APPWRITE_ARCHIVE_TABLE_ID` to the new version before building.
 5. Deploy and validate.
 
 The generated TypeScript snapshot is deliberately ignored by Git. The manual
@@ -82,6 +94,8 @@ Required Site variables:
 ```txt
 APPWRITE_EMBEDDED_DATABASE=on
 APPWRITE_DATABASE_ID=registrociberve
+APPWRITE_ARCHIVE_TABLE_ID=registry_rows_20261008
+APPWRITE_SNAPSHOT_FILE_ID=runtime-reviewed-20261008
 GT_RUNTIME_FALLBACK=off
 PUBLIC_TURNSTILE_SITE_KEY=<public key>
 TURNSTILE_SECRET_KEY=<secret>

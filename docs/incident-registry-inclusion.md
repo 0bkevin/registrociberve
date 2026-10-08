@@ -1,7 +1,8 @@
 # Registry inclusion
 
-Implemented 2026-09-07–08 on `t3code/review-incident-registries`. Production has
-not been changed. This is an editorial disposition of existing audited records,
+Implemented 2026-09-07–08 on `t3code/review-incident-registries`. The authorized
+Appwrite release is recorded in [the 2026-10-08 release log](deployment/appwrite-release-20261008.md).
+Historical statements below describe their original local-only checkpoints. This is an editorial disposition of existing audited records,
 not another incident/source research pass. All 360 individual audits remain complete.
 
 ## Current prepared checkpoint — atomicity findings addressed
@@ -313,7 +314,7 @@ Do not overwrite the immutable original or replay historical audit SQL on the
 scoped dump. Merging either PR does not import data or deploy a new snapshot.
 
 The application PR retains migration 0010, the initial decision mapping, the
-initial count manifest, validation scripts, and these release instructions.
+current reviewed count manifest, validation scripts, and these release instructions.
 The five-record reconciliation is preserved separately at
 [archive commit `73d592a`](https://github.com/0bkevin/registrociberve/commit/73d592a8051d955a6455e18d17e2c91b731d1769),
 including its new dump, manifest and read-only validation script. The three

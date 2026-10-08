@@ -1,24 +1,38 @@
-/** Read-only HTTP regression checks for the explicitly scoped 360-record fixture.
- * Start the app against incident_registry_scope_test, then run:
+/** Read-only HTTP regression checks against the reviewed embedded snapshot.
+ * Start the app with APPWRITE_EMBEDDED_DATABASE=on, then run:
  * bun run scripts/check-registry-http.ts http://127.0.0.1:4175
  */
 import assert from 'node:assert/strict';
+import manifest from '../docs/incident-registry-counts.json';
+import { PGlite } from '@electric-sql/pglite';
+import { embeddedDatabaseSnapshot } from '../src/lib/server/db/snapshot.generated';
 
 const origin = process.argv[2] ?? 'http://127.0.0.1:4175';
 assert.ok(['localhost', '127.0.0.1', '[::1]'].includes(new URL(origin).hostname), 'Use a local test server');
-const excluded = ['ZOwEqnbK63nHE7LiUxpR8', 'TOOkbj2cZAwK894SMniaH', 'S0g7rEt8ONiUsG1p7zbUn', 'IUeoBfj5zimDjHx88totF', 'GnyVTR6fkOJCKE2zgnFtE', 'esZJ-HeGTrF-4CoKzRqjS'];
-const pending = ['KMOTtP5b7zIPSWQwOa2uP', '8pTQQTWU42StNDDDoTFqd'];
+const snapshot = await PGlite.create(undefined, {
+	loadDataDir: new Blob([Buffer.from(embeddedDatabaseSnapshot, 'base64')])
+});
+const { rows: dispositions } = await snapshot.query<{ id: string; registry_status: string }>(
+	"SELECT id, registry_status FROM incidents WHERE registry_status <> 'included' ORDER BY id"
+);
+await snapshot.close();
+const excluded = dispositions.filter(r => r.registry_status === 'excluded').map(r => r.id);
+const pending = dispositions.filter(r => r.registry_status === 'pending_verification').map(r => r.id);
+assert.equal(excluded.length, manifest.registryStatuses.excluded);
+assert.equal(pending.length, manifest.registryStatuses.pending_verification);
 const outside = [...excluded, ...pending];
 async function get(path: string) {
+	// Stay below the production read limiter while covering the larger reviewed fixture.
+	await Bun.sleep(220);
 	const response = await fetch(`${origin}${path}`);
 	assert.equal(response.status, 200, path);
 	return response;
 }
 const all = new Set<string>();
 let sources = 0;
-for (let page = 1; page <= 6; page++) {
+for (let page = 1; page <= Math.ceil(manifest.publicScope.incidents / 60); page++) {
 	const data = await (await get(`/api/incidents?show=60&page=${page}`)).json();
-	assert.equal(data.total, 352);
+	assert.equal(data.total, manifest.publicScope.incidents);
 	for (const row of data.incidents) {
 		assert.ok(!outside.includes(row.id));
 		assert.ok(!all.has(row.id), 'Pagination must not duplicate incidents');
@@ -26,8 +40,8 @@ for (let page = 1; page <= 6; page++) {
 		sources += row.evidence_count;
 	}
 }
-assert.equal(all.size, 352);
-assert.equal(sources, 1389);
+assert.equal(all.size, manifest.publicScope.incidents);
+assert.equal(sources, manifest.publicScope.sources);
 for (const id of outside) {
 	const data = await (await get(`/api/incidents?search=${encodeURIComponent(id)}`)).json();
 	assert.equal(data.total, 0, 'Exact-ID main search must not return excluded/pending records');
@@ -41,18 +55,19 @@ for (const q of ['SAREN', 'NIC.ve', 'TVES', 'IPASME', 'Smartmatic']) {
 	assert.ok(data.incidents.every((r: { id: string }) => !outside.includes(r.id)), 'Global OR search must respect scope');
 	assert.ok([...data.actors, ...data.objectives].every((r: { incident_count: number }) => r.incident_count > 0));
 }
-const claims = await (await get('/reclamos?lang=en')).text();
-for (const id of outside) assert.ok(claims.includes(`/incidentes/${id}?lang=en`));
-const pendingPage = await (await get('/reclamos?status=pending_verification&lang=en')).text();
-for (const id of pending) assert.ok(pendingPage.includes(`/incidentes/${id}?lang=en`));
-for (const id of excluded) assert.ok(!pendingPage.includes(`/incidentes/${id}?lang=en`));
-const excludedPage = await (await get('/reclamos?status=excluded&lang=en')).text();
-for (const id of excluded) assert.ok(excludedPage.includes(`/incidentes/${id}?lang=en`));
-for (const id of pending) assert.ok(!excludedPage.includes(`/incidentes/${id}?lang=en`));
+// Collect every claims page, then verify status filters against the source snapshot.
+for (const [status, expected] of [['all', outside], ['pending_verification', pending], ['excluded', excluded]] as const) {
+	const found = new Set<string>();
+	for (let page = 1; page <= Math.ceil(expected.length / 30); page++) {
+		const html = await (await get(`/reclamos?status=${status}&page=${page}&lang=en`)).text();
+		for (const match of html.matchAll(/href="\/incidentes\/([^"?]+)\?lang=en"/g)) found.add(match[1]);
+	}
+	assert.deepEqual([...found].sort(), [...expected].sort(), `Claims pagination and ${status} filter must match source dispositions`);
+}
 assert.match(await (await get('/reclamos?search=no-such-registry-fixture&lang=en')).text(), /No records match these filters/);
-assert.match(await (await get('/reclamos?status=included&page=NaN&lang=en')).text(), /8 records outside the main list/);
+assert.match(await (await get('/reclamos?status=included&page=NaN&lang=en')).text(), new RegExp(`${outside.length} records outside the main list`));
 const statistics = await (await get('/estadisticas/datos')).json();
-assert.deepEqual(statistics.summary, {total_incidents: 352, total_victims: 255, total_attackers: 81, total_sources: 1389, total_events: 701});
+assert.deepEqual(statistics.summary, {total_incidents: manifest.publicScope.incidents, total_victims: manifest.publicScope.victims, total_attackers: manifest.publicScope.attackers, total_sources: manifest.publicScope.sources, total_events: manifest.publicScope.events});
 const scoped = await (await get('/estadisticas/datos?from=2024-01-01&to=2024-12-31')).json();
 const yearList = await (await get('/api/incidents?year=2024')).json();
 assert.equal(scoped.summary.total_incidents, yearList.total, 'Filtered statistics and list must agree');
@@ -74,4 +89,4 @@ for (const prefix of ['/victimas', '/atacantes']) {
 // A representative included record still loads normally without exclusion metadata.
 const includedHtml = await (await get(`/incidentes/${[...all][0]}?lang=en`)).text();
 assert.ok(!includedHtml.includes('Outside the main registry and its statistics'));
-console.log('PASS: complete pagination, exact-ID/global search, all eight detail pages, bilingual claims/filter/empty states, main and filtered statistics, sitemap, home and directories.');
+console.log('PASS: complete pagination, exact-ID/global search, all retained non-included detail pages, bilingual claims/filter/empty states, main and filtered statistics, sitemap, home and directories.');

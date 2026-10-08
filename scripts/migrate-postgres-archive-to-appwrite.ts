@@ -1,7 +1,10 @@
 import { createHash } from 'node:crypto';
 
 const databaseId = process.env.APPWRITE_DATABASE_ID ?? 'registrociberve';
-const tableId = process.env.APPWRITE_ARCHIVE_TABLE_ID ?? 'postgres_rows';
+const tableId = process.env.APPWRITE_ARCHIVE_TABLE_ID;
+if (!tableId || tableId === 'postgres_rows') {
+	throw new Error('Set APPWRITE_ARCHIVE_TABLE_ID to a new private release table; preserve postgres_rows as the pre-audit archive.');
+}
 const container = process.env.POSTGRES_CONTAINER ?? 'registrociberve-appwrite-inspect';
 const sourceDatabase = process.env.POSTGRES_DATABASE ?? 'registro';
 const batchSize = Number.parseInt(process.env.APPWRITE_BATCH_SIZE ?? '100', 10);
