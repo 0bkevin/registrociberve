@@ -18,6 +18,7 @@
 	import ProfileList from '$lib/components/ProfileList.svelte';
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
 	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
+	import { registryCopy, registryReasonLabel, type RegistryStatus } from '$lib/registry';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
@@ -63,6 +64,10 @@
 		record: {
 			incident: {
 				id: string;
+				registry_status: RegistryStatus;
+				registry_reason_code: string;
+				registry_reason: string | null;
+				registry_decided_at: string | null;
 				title: string | null;
 				short_description: string | null;
 				detailed_description: string | null;
@@ -195,6 +200,8 @@
 	const t = $derived(copy(lang));
 
 	const record = $derived(data.record);
+	const registry = $derived(registryCopy(lang));
+	const outsideRegistry = $derived(record.incident.registry_status !== 'included');
 
 	// Free-text enum values with no dedicated translation map (event types,
 	// evidence roles, impact descriptors): source data, humanized in place.
@@ -380,6 +387,7 @@
 	// The single documented figure that defines this incident: leaked records, then
 	// affected people, then the claim itself. Not registry-wide stats, this record.
 	const shareHighlight = $derived.by(() => {
+		if (outsideRegistry) return { variant: 'statement' as const, label: registry[record.incident.registry_status], note: registryReasonLabel(record.incident.registry_reason_code, lang), context: registry.outside };
 		const type = typeLabel(record.incident.incident_type, lang);
 		const same = record.share_stats.same_type_count;
 		const context =
@@ -405,7 +413,7 @@
 		return null;
 	});
 	const shareImage = $derived.by(() => ({
-		kind: lang === 'es' ? 'Incidente' : 'Incident',
+		kind: outsideRegistry ? registry[record.incident.registry_status] : (lang === 'es' ? 'Incidente' : 'Incident'),
 		eyebrow: `${typeLabel(record.incident.incident_type, lang)} · ${incidentDateLabel}`,
 		title: shareTitle,
 		description: record.incident.short_description,
@@ -417,7 +425,7 @@
 		],
 		highlight: shareHighlight,
 		footnote:
-			lang === 'es'
+			outsideRegistry ? registry.outside : lang === 'es'
 				? `Compilado desde ${t.recent.sourceCount(sourceCount)}. Registro de ${fmtNum(record.share_stats.registry_total)} incidentes documentados.`
 				: `Compiled from ${t.recent.sourceCount(sourceCount)}. Registry of ${fmtNum(record.share_stats.registry_total)} documented incidents.`
 	}));
@@ -465,22 +473,31 @@
 	imageAlt={socialImageAlt}
 	locale={localeFor(lang)}
 	structuredData={incidentStructuredData}
+	robots={outsideRegistry ? 'noindex, follow' : undefined}
 />
 
 <main class="bg-background text-foreground">
 	<div class="mx-auto max-w-6xl px-6 py-6 sm:py-10">
 		<div class="flex items-center justify-between gap-4">
 			<a
-				href="/incidentes"
+				href={outsideRegistry ? `/reclamos?lang=${lang}` : `/incidentes?lang=${lang}`}
 				class="group inline-flex min-w-0 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:underline"
 			>
 				<ArrowLeft class="size-4 shrink-0 transition-transform group-hover:-translate-x-0.5" />
-				<span class="truncate">{t.incident.back}</span>
+				<span class="truncate">{outsideRegistry ? registry.title : t.incident.back}</span>
 			</a>
 			<RecordShareMenu lang={lang} title={shareTitle} text={seoDescription} url={shareUrl} image={shareImage} />
 		</div>
 
 		<!-- Full-width header: the title and lede run edge to edge across the page. -->
+		{#if outsideRegistry}
+			<section class="mt-6 rounded-md border border-border bg-muted/50 p-4 sm:p-5" aria-label={registry.reason}>
+				<p class="font-semibold">{registry[record.incident.registry_status]}</p>
+				<p class="mt-1 text-sm font-medium">{registry.outside}</p>
+				<p class="mt-3 text-sm">{registryReasonLabel(record.incident.registry_reason_code, lang)}</p>
+				{#if record.incident.registry_reason}<p class="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground">{record.incident.registry_reason}</p>{/if}
+			</section>
+		{/if}
 		<header class="mt-5 sm:mt-6">
 			<div class="flex flex-wrap items-center gap-2">
 				<span

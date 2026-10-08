@@ -16,24 +16,13 @@ const excludedStatements = [
 	'CREATE INDEX victims_search_trgm_idx'
 ];
 
-const expectedCounts = {
-	attackers: 84,
-	incident_attackers: 358,
-	incident_chronology_events: 608,
-	incident_classifications: 361,
-	incident_date_summaries: 360,
-	incident_evidence_sources: 1069,
-	incident_impacts: 360,
-	incident_severity_assessments: 360,
-	incident_submissions: 0,
-	incident_vectors: 361,
-	incident_verifications: 360,
-	incident_victims: 372,
-	incidents: 360,
-	record_correction_reports: 0,
-	record_translations: 12284,
-	victims: 260
-} as const;
+// The explicit reviewed manifest replaces the obsolete pre-audit counts.
+// Future archive refreshes must supply/review a new manifest, not silently
+// infer expected counts from the same data being tested.
+const manifest = await Bun.file(
+	process.env.PGLITE_EXPECTED_COUNTS ?? 'docs/incident-registry-counts.json'
+).json() as { tables: Record<string, number>; registryStatuses: Record<string, number> };
+const expectedCounts = manifest.tables;
 
 function sanitizeDump(source: string) {
 	return source
@@ -59,6 +48,9 @@ await database.exec(sanitizeDump(source));
 await database.exec('SET search_path TO public, drizzle');
 
 for (const [table, expected] of Object.entries(expectedCounts)) {
+	if (!/^[a-z_]+$/.test(table) || !Number.isSafeInteger(expected) || expected < 0) {
+		throw new Error('Invalid snapshot count manifest');
+	}
 	const result = await database.query<{ count: number }>(
 		`SELECT count(*)::int AS count FROM public."${table}"`
 	);
@@ -66,6 +58,17 @@ for (const [table, expected] of Object.entries(expectedCounts)) {
 	if (actual !== expected) {
 		throw new Error(`${table}: expected ${expected} rows, found ${actual}`);
 	}
+}
+
+for (const [status, expected] of Object.entries(manifest.registryStatuses)) {
+	const { rows } = await database.query<{ count: number }>(
+		'SELECT count(*)::int AS count FROM incidents WHERE registry_status = $1', [status]
+	);
+	if (rows[0]?.count !== expected) throw new Error(`Unexpected registry count for ${status}`);
+}
+const included = await database.query<{ count: number }>('SELECT count(*)::int AS count FROM main_registry_incidents');
+if (included.rows[0]?.count !== manifest.registryStatuses.included) {
+	throw new Error('The embedded main registry does not match the inclusion decisions');
 }
 
 const archive = await database.dumpDataDir('gzip');

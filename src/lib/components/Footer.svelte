@@ -33,7 +33,10 @@
 		},
 		{
 			heading: es ? 'Proyecto' : 'Project',
-			items: [{ href: '/acerca', label: t.nav.about }]
+			items: [
+				{ href: '/acerca', label: t.nav.about },
+				{ href: `/reclamos?lang=${ui.lang}`, label: es ? 'Reclamos y registros excluidos' : 'Claims and excluded records' }
+			]
 		}
 	]);
 

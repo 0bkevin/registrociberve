@@ -65,24 +65,24 @@ export async function searchAll(
 					COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)::text AS date,
 					(
 						SELECT iv.name
-						FROM incident_victims iv
+						FROM registry_incident_victims iv
 						WHERE iv.incident_id = i.id AND iv.name IS NOT NULL
 						ORDER BY iv.name ASC
 						LIMIT 1
 					) AS victim_name
-				FROM incidents i
-				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
-				LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
+				FROM main_registry_incidents i
+				LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
+				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				WHERE
 					(COALESCE(i.title, '') || ' ' || COALESCE(i.description, '')) ILIKE ${pat}
 					OR concat_ws(' ', c.category, c.subcategory) ILIKE ${pat}
 					OR EXISTS (
-						SELECT 1 FROM incident_primary_vectors vec
+						SELECT 1 FROM registry_incident_primary_vectors vec
 						WHERE vec.incident_id = i.id
 							AND concat_ws(' ', vec.vector, vec.vector_detail) ILIKE ${pat}
 					)
 					OR EXISTS (
-						SELECT 1 FROM incident_victims iv
+						SELECT 1 FROM registry_incident_victims iv
 						WHERE iv.incident_id = i.id
 						AND (
 							(COALESCE(iv.name, '') || ' ' || COALESCE(iv.industry, '')) ILIKE ${pat}
@@ -95,7 +95,7 @@ export async function searchAll(
 						)
 					)
 					OR EXISTS (
-						SELECT 1 FROM incident_attackers ia
+						SELECT 1 FROM registry_incident_attackers ia
 						LEFT JOIN attackers at ON at.id = ia.attacker_id
 						WHERE ia.incident_id = i.id
 							AND (
@@ -122,7 +122,7 @@ export async function searchAll(
 					a.actor_type::text AS actor_type,
 					count(ia.incident_id)::int AS incident_count
 				FROM attackers a
-				LEFT JOIN incident_attackers ia ON ia.attacker_id = a.id
+				JOIN registry_incident_attackers ia ON ia.attacker_id = a.id
 				WHERE (
 					COALESCE(a.name, '') || ' ' ||
 					COALESCE(a.profile_summary, '')
@@ -144,7 +144,7 @@ export async function searchAll(
 					v.entity_sector::text AS sector,
 					count(iv.incident_id)::int AS incident_count
 				FROM victims v
-				LEFT JOIN incident_victims iv ON iv.victim_id = v.id
+				JOIN registry_incident_victims iv ON iv.victim_id = v.id
 				WHERE (
 					COALESCE(v.name, '') || ' ' ||
 					COALESCE(v.domain, '') || ' ' ||

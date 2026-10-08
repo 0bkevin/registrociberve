@@ -17,6 +17,15 @@ async function createDatabase() {
 	const archive = new Blob([bytes], { type: 'application/gzip' });
 	const client = await PGlite.create(undefined, { loadDataDir: archive });
 	await client.exec('SET search_path TO public, drizzle');
+	// Never serve this release against a pre-inclusion snapshot. Migrations are
+	// applied to the reviewed source before snapshot generation, not at runtime.
+	const { rows } = await client.query<{ ready: boolean }>(
+		"SELECT to_regclass('public.main_registry_incidents') IS NOT NULL AS ready"
+	);
+	if (!rows[0]?.ready) {
+		await client.close();
+		throw new Error('The embedded snapshot predates registry inclusion. Rebuild it from the reviewed database after migration 0010 and the approved decisions.');
+	}
 
 	return drizzle(client, { schema });
 }

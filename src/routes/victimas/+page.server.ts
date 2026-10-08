@@ -59,13 +59,13 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 				latest.id AS latest_incident_id,
 				latest.title AS latest_incident_title
 			FROM victims v
-			LEFT JOIN incident_victims iv ON iv.victim_id = v.id
-			LEFT JOIN incident_date_summaries t ON t.incident_id = iv.incident_id
+			JOIN registry_incident_victims iv ON iv.victim_id = v.id
+			LEFT JOIN registry_incident_date_summaries t ON t.incident_id = iv.incident_id
 			LEFT JOIN LATERAL (
 				SELECT i.id::text AS id, i.title
-				FROM incident_victims iv_latest
-				JOIN incidents i ON i.id = iv_latest.incident_id
-				LEFT JOIN incident_date_summaries t_latest ON t_latest.incident_id = i.id
+				FROM registry_incident_victims iv_latest
+				JOIN main_registry_incidents i ON i.id = iv_latest.incident_id
+				LEFT JOIN registry_incident_date_summaries t_latest ON t_latest.incident_id = i.id
 				WHERE iv_latest.victim_id = v.id
 				ORDER BY COALESCE(t_latest.primary_timeline_date, t_latest.attacker_claimed_at, t_latest.publicly_reported_at) DESC NULLS LAST, i.title ASC
 				LIMIT 1
@@ -84,8 +84,9 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 				count(*)::int AS total,
 				count(DISTINCT entity_sector)::int AS sectors,
 				0::int AS countries,
-				(SELECT count(*)::int FROM incident_victims WHERE victim_id IS NOT NULL) AS linked_incidents
-			FROM victims
+				(SELECT count(*)::int FROM registry_incident_victims WHERE victim_id IS NOT NULL) AS linked_incidents
+			FROM victims v
+			WHERE EXISTS (SELECT 1 FROM registry_incident_victims iv WHERE iv.victim_id = v.id)
 		`);
 
 		await translateRefs(

@@ -585,7 +585,7 @@ const es: Dict = {
 		lede:
 			'Este informe explica cómo RegistroCiberVE define, clasifica y documenta incidentes de ciberseguridad que afectan a Venezuela. El criterio central es separar hechos verificables, inferencias y reclamos de terceros.',
 		updatedLabel: 'Actualizado',
-		updatedDate: '8 de julio de 2026',
+		updatedDate: '8 de septiembre de 2026',
 		tocTitle: 'Contenido',
 		summaryTitle: 'Resumen',
 		summaryParagraphs: [
@@ -607,6 +607,15 @@ const es: Dict = {
 				paragraphs: [
 					'La unidad principal es el incidente. Un ciberataque se registra cuando la evidencia permite sostener una acción hostil. También se registran filtraciones, exposiciones, compromisos de cuenta, interrupciones de servicio y publicaciones de datos cuando afectan sistemas, datos, personas u organizaciones vinculadas con Venezuela.',
 					'Usar incidente evita afirmar intención, éxito técnico o autoría cuando la evidencia pública no lo permite. La atribución se registra por separado en la relación entre incidente y actor. Esa relación guarda el rol del actor, el nivel de confianza, la base de atribución y la fuente del reclamo, cuando existe.'
+				]
+			},
+			{
+				id: 'inclusion',
+				title: 'Inclusión en el registro principal',
+				paragraphs: [
+					'El listado principal y sus estadísticas incluyen únicamente registros con una decisión editorial de inclusión. Esa decisión no confirma todas las afirmaciones, el método o la identidad del actor: la confianza de cada dato se conserva por separado.',
+					'Los reclamos pendientes de verificación y los registros excluidos o contextuales se consultan en una sección separada, sin sumar a los totales principales. Conservan sus fuentes y el motivo de la decisión. Una referencia de dominio, un aviso de mantenimiento o un error web aislado no bastan para establecer un incidente de seguridad. Un reclamo desmentido no se etiqueta simplemente como pendiente.',
+					'Los nuevos registros quedan pendientes de revisión. Si aparece evidencia suficiente, pueden incorporarse al listado principal sin perder su identidad ni sus fuentes.'
 				]
 			},
 			{
@@ -1089,7 +1098,7 @@ const en: Dict = {
 		lede:
 			'This report explains how RegistroCiberVE defines, classifies, and documents cybersecurity incidents affecting Venezuela. The central criterion is to keep verifiable facts, inferences, and third-party claims separate.',
 		updatedLabel: 'Updated',
-		updatedDate: 'July 8, 2026',
+		updatedDate: 'September 8, 2026',
 		tocTitle: 'Contents',
 		summaryTitle: 'Summary',
 		summaryParagraphs: [
@@ -1111,6 +1120,15 @@ const en: Dict = {
 				paragraphs: [
 					'The primary unit is the incident. A cyberattack is recorded when the evidence supports a hostile action. Leaks, exposures, account compromises, service interruptions, and data publications are also recorded when they affect systems, data, people, or organizations linked to Venezuela.',
 					'Using incident avoids asserting intent, technical success, or authorship when public evidence does not support it. Attribution is stored separately in the incident-actor relationship. That relationship keeps the actor role, confidence level, attribution basis, and claim source when one exists.'
+				]
+			},
+			{
+				id: 'inclusion',
+				title: 'Inclusion in the main registry',
+				paragraphs: [
+					'The main list and its statistics include only records with an editorial inclusion decision. This decision does not confirm every claim, method, or actor identity: confidence in each fact remains separate.',
+					'Claims pending verification and excluded or contextual records are available in a separate section, without contributing to main-registry totals. They preserve their sources and the reason for the decision. A domain reference, maintenance notice, or isolated web error is not sufficient to establish a security incident. A debunked claim is not simply labeled pending.',
+					'New records await review. If sufficient evidence emerges, they can enter the main list without losing their identity or sources.'
 				]
 			},
 			{

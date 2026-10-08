@@ -412,30 +412,30 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 	] = await Promise.all([
 		query<{ value: string }[]>`
 			SELECT DISTINCT subcategory AS value
-			FROM incident_primary_classifications
+			FROM registry_incident_primary_classifications
 			WHERE subcategory IS NOT NULL
 			ORDER BY value ASC
 		`,
 		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(vector::text, 'unknown') AS value
-			FROM incident_primary_vectors
+			FROM registry_incident_primary_vectors
 			ORDER BY value ASC
 		`,
 		query<{ value: string }[]>`
 			SELECT DISTINCT sector::text AS value
-			FROM incident_victims
+			FROM registry_incident_victims
 			WHERE sector IS NOT NULL
 			ORDER BY value ASC
 		`,
 		query<{ value: string }[]>`
 			SELECT DISTINCT organization_type::text AS value
-			FROM incident_victims
+			FROM registry_incident_victims
 			WHERE organization_type IS NOT NULL
 			ORDER BY value ASC
 		`,
 		query<{ value: string }[]>`
 			SELECT name AS value
-			FROM incident_victims
+			FROM registry_incident_victims
 			WHERE name IS NOT NULL AND name <> ''
 			GROUP BY name
 			ORDER BY count(DISTINCT incident_id) DESC, name ASC
@@ -443,12 +443,12 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 		`,
 		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(criticality::text, 'unknown') AS value
-			FROM incident_victims
+			FROM registry_incident_victims
 			ORDER BY value ASC
 		`,
 		query<{ value: string }[]>`
 			SELECT name AS value
-			FROM incident_attackers
+			FROM registry_incident_attackers
 			WHERE name IS NOT NULL
 				AND name <> ''
 				AND lower(name) NOT IN ('unknown', 'unknown threat actor')
@@ -458,24 +458,24 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 		`,
 		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(a.actor_type::text, 'unknown') AS value
-			FROM incident_attackers ia
+			FROM registry_incident_attackers ia
 			LEFT JOIN attackers a ON a.id = ia.attacker_id
 			ORDER BY value ASC
 		`,
 		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(a.motivation::text, 'unknown') AS value
-			FROM incident_attackers ia
+			FROM registry_incident_attackers ia
 			LEFT JOIN attackers a ON a.id = ia.attacker_id
 			ORDER BY value ASC
 		`,
 		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(attribution_confidence::text, 'unknown') AS value
-			FROM incident_attackers
+			FROM registry_incident_attackers
 			ORDER BY value ASC
 		`,
 		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(severity_level::text, 'unknown') AS value
-			FROM incident_severity_assessments
+			FROM registry_incident_severity_assessments
 			ORDER BY value ASC
 		`,
 		query<{ value: string }[]>`
@@ -494,14 +494,14 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 						WHEN 'national' THEN 8
 						ELSE 9
 					END AS sort_key
-				FROM incident_severity_assessments
+				FROM registry_incident_severity_assessments
 				GROUP BY value, sort_key
 			) affected_scope_options
 			ORDER BY sort_key ASC, value ASC
 		`,
 		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(source_category::text, 'unknown') AS value
-			FROM incident_evidence_sources
+			FROM registry_incident_evidence_sources
 			ORDER BY value ASC
 		`
 	]);
@@ -542,7 +542,7 @@ export async function loadStatistics(
 	const dateScope = (idExpr: string) =>
 		range
 			? sql`AND EXISTS (
-					SELECT 1 FROM incident_date_summaries rng
+					SELECT 1 FROM registry_incident_date_summaries rng
 					WHERE rng.incident_id = ${sql.raw(idExpr)}
 						AND COALESCE(rng.primary_timeline_date, rng.attacker_claimed_at, rng.publicly_reported_at)
 							BETWEEN ${range.from}::date AND ${range.to}::date
@@ -554,7 +554,7 @@ export async function loadStatistics(
 			${
 				filters.type.length
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_primary_classifications ft
+						SELECT 1 FROM registry_incident_primary_classifications ft
 						WHERE ft.incident_id = ${id} AND ft.subcategory = ANY(${textArray(filters.type)})
 					)`
 					: sql``
@@ -562,7 +562,7 @@ export async function loadStatistics(
 			${
 				filters.vector.length
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_primary_vectors fvec
+						SELECT 1 FROM registry_incident_primary_vectors fvec
 						WHERE fvec.incident_id = ${id}
 							AND COALESCE(fvec.vector::text, 'unknown') = ANY(${textArray(filters.vector)})
 					)`
@@ -572,7 +572,7 @@ export async function loadStatistics(
 				filters.severity.length
 					? sql`AND EXISTS (
 						SELECT 1
-						FROM incident_severity_assessments fs
+						FROM registry_incident_severity_assessments fs
 						WHERE fs.incident_id = ${id}
 							AND COALESCE(fs.severity_level::text, 'unknown') = ANY(${textArray(filters.severity)})
 					)`
@@ -581,7 +581,7 @@ export async function loadStatistics(
 			${
 				filters.sector.length
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_victims fsec
+						SELECT 1 FROM registry_incident_victims fsec
 						WHERE fsec.incident_id = ${id}
 							AND COALESCE(fsec.sector::text, 'unknown') = ANY(${textArray(filters.sector)})
 					)`
@@ -590,7 +590,7 @@ export async function loadStatistics(
 			${
 				filters.org.length
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_victims forg
+						SELECT 1 FROM registry_incident_victims forg
 						WHERE forg.incident_id = ${id}
 							AND COALESCE(forg.organization_type::text, 'unknown') = ANY(${textArray(filters.org)})
 					)`
@@ -599,7 +599,7 @@ export async function loadStatistics(
 			${
 				filters.victim.length
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_victims fvictim
+						SELECT 1 FROM registry_incident_victims fvictim
 						WHERE fvictim.incident_id = ${id}
 							AND fvictim.name = ANY(${textArray(filters.victim)})
 					)`
@@ -608,7 +608,7 @@ export async function loadStatistics(
 			${
 				filters.criticality.length
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_victims fcrit
+						SELECT 1 FROM registry_incident_victims fcrit
 						WHERE fcrit.incident_id = ${id}
 							AND COALESCE(fcrit.criticality::text, 'unknown') = ANY(${textArray(filters.criticality)})
 					)`
@@ -621,7 +621,7 @@ export async function loadStatistics(
 							WHEN COALESCE(bool_or(fps.public_service IS TRUE), false) THEN 'yes'
 							ELSE 'no'
 						END
-						FROM incident_victims fps
+						FROM registry_incident_victims fps
 						WHERE fps.incident_id = ${id}
 					) = ANY(${textArray(filters.publicService)})`
 					: sql``
@@ -629,7 +629,7 @@ export async function loadStatistics(
 			${
 				filters.actor.length
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_attackers factor
+						SELECT 1 FROM registry_incident_attackers factor
 						WHERE factor.incident_id = ${id} AND factor.name = ANY(${textArray(filters.actor)})
 					)`
 					: sql``
@@ -638,7 +638,7 @@ export async function loadStatistics(
 				filters.actorType.length
 					? sql`AND EXISTS (
 						SELECT 1
-						FROM incident_attackers fat
+						FROM registry_incident_attackers fat
 						LEFT JOIN attackers fat_actor ON fat_actor.id = fat.attacker_id
 						WHERE fat.incident_id = ${id}
 							AND COALESCE(fat_actor.actor_type::text, 'unknown') = ANY(${textArray(filters.actorType)})
@@ -649,7 +649,7 @@ export async function loadStatistics(
 				filters.motivation.length
 					? sql`AND EXISTS (
 						SELECT 1
-						FROM incident_attackers fmot
+						FROM registry_incident_attackers fmot
 						LEFT JOIN attackers fmot_actor ON fmot_actor.id = fmot.attacker_id
 						WHERE fmot.incident_id = ${id}
 							AND COALESCE(fmot_actor.motivation::text, 'unknown') = ANY(${textArray(filters.motivation)})
@@ -659,7 +659,7 @@ export async function loadStatistics(
 			${
 				filters.attributionConfidence.length
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_attackers faconf
+						SELECT 1 FROM registry_incident_attackers faconf
 						WHERE faconf.incident_id = ${id}
 							AND COALESCE(faconf.attribution_confidence::text, 'unknown') = ANY(${textArray(filters.attributionConfidence)})
 					)`
@@ -669,7 +669,7 @@ export async function loadStatistics(
 				filters.scope.length
 					? sql`AND EXISTS (
 						SELECT 1
-						FROM incident_severity_assessments fscope
+						FROM registry_incident_severity_assessments fscope
 						WHERE fscope.incident_id = ${id}
 							AND COALESCE(fscope.affected_scope::text, 'unknown') = ANY(${textArray(filters.scope)})
 					)`
@@ -678,7 +678,7 @@ export async function loadStatistics(
 			${
 				filters.source.length
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_evidence_sources fsrc
+						SELECT 1 FROM registry_incident_evidence_sources fsrc
 						WHERE fsrc.incident_id = ${id}
 							AND COALESCE(fsrc.source_category::text, 'unknown') = ANY(${textArray(filters.source)})
 					)`
@@ -694,7 +694,7 @@ export async function loadStatistics(
 							WHEN count(*) BETWEEN 4 AND 5 THEN '4_5'
 							ELSE '6_plus'
 						END
-						FROM incident_evidence_sources fcnt
+						FROM registry_incident_evidence_sources fcnt
 						WHERE fcnt.incident_id = ${id}
 					) = ANY(${textArray(filters.sourceCount)})`
 					: sql``
@@ -703,7 +703,7 @@ export async function loadStatistics(
 				filters.lag.length
 					? sql`AND EXISTS (
 						SELECT 1
-						FROM incident_date_summaries flag
+						FROM registry_incident_date_summaries flag
 						WHERE flag.incident_id = ${id}
 							AND flag.attacker_claimed_at IS NOT NULL
 							AND flag.publicly_reported_at IS NOT NULL
@@ -725,7 +725,7 @@ export async function loadStatistics(
 							WHEN fresp.has_official_statement IS FALSE THEN 'no_response'
 							ELSE 'unknown'
 						END
-						FROM incident_verifications fresp
+						FROM registry_incident_verifications fresp
 						WHERE fresp.incident_id = ${id}
 					), 'unknown') = ANY(${textArray(filters.response)})`
 					: sql``
@@ -734,10 +734,10 @@ export async function loadStatistics(
 				filters.responseDelay.length
 					? sql`AND EXISTS (
 						SELECT 1
-						FROM incident_date_summaries frd
+						FROM registry_incident_date_summaries frd
 						JOIN (
 							SELECT incident_id, min(published_at) AS responded_at
-							FROM incident_evidence_sources
+							FROM registry_incident_evidence_sources
 							WHERE source_category = 'official_statement' AND published_at IS NOT NULL
 							GROUP BY incident_id
 						) fro ON fro.incident_id = frd.incident_id
@@ -757,7 +757,7 @@ export async function loadStatistics(
 				filters.publisher.length
 					? sql`AND EXISTS (
 						SELECT 1
-						FROM incident_evidence_sources fpub
+						FROM registry_incident_evidence_sources fpub
 						WHERE fpub.incident_id = ${id}
 							AND lower(regexp_replace(COALESCE(NULLIF(fpub.publisher_name, ''), 'unknown'), '^www\\.', '')) = ANY(${textArray(filters.publisher)})
 					)`
@@ -773,7 +773,7 @@ export async function loadStatistics(
 								count(*) FILTER (WHERE fev.confidence_level = 'high')::int AS high_sources,
 								count(*) FILTER (WHERE fev.source_category = 'official_statement')::int AS official_sources,
 								count(*) FILTER (WHERE fev.source_category = 'threat_actor_claim')::int AS actor_claim_sources
-							FROM incident_evidence_sources fev
+							FROM registry_incident_evidence_sources fev
 							WHERE fev.incident_id = ${id}
 						) ev
 						WHERE ('with_official_source' = ANY(${textArray(filters.evidence)}) AND ev.official_sources >= 1)
@@ -787,7 +787,7 @@ export async function loadStatistics(
 				filters.exposed.length
 					? sql`AND EXISTS (
 						SELECT 1
-						FROM incident_impacts fexp
+						FROM registry_incident_impacts fexp
 						WHERE fexp.incident_id = ${id}
 							AND fexp.exposed_record_count IS NOT NULL
 							AND CASE
@@ -803,7 +803,7 @@ export async function loadStatistics(
 				filters.dataType.length
 					? sql`AND EXISTS (
 						SELECT 1
-						FROM incident_impacts fdt,
+						FROM registry_incident_impacts fdt,
 							jsonb_array_elements_text(CASE WHEN jsonb_typeof(fdt.exposed_data_types) = 'array' THEN fdt.exposed_data_types ELSE '[]'::jsonb END) AS value
 						WHERE fdt.incident_id = ${id}
 							AND value = ANY(${textArray(filters.dataType)})
@@ -814,7 +814,7 @@ export async function loadStatistics(
 				filters.impactDim.length
 					? sql`AND EXISTS (
 						SELECT 1
-						FROM incident_impacts fidim
+						FROM registry_incident_impacts fidim
 						WHERE fidim.incident_id = ${id}
 							AND (
 								('confidentiality' = ANY(${textArray(filters.impactDim)}) AND fidim.confidentiality_impacted IS TRUE)
@@ -832,7 +832,7 @@ export async function loadStatistics(
 			${
 				filters.must.includes('official_response')
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_verifications fr
+						SELECT 1 FROM registry_incident_verifications fr
 						WHERE fr.incident_id = ${id} AND fr.has_official_statement IS TRUE
 					)`
 					: sql``
@@ -840,7 +840,7 @@ export async function loadStatistics(
 			${
 				filters.must.includes('official_source')
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_evidence_sources fos
+						SELECT 1 FROM registry_incident_evidence_sources fos
 						WHERE fos.incident_id = ${id} AND fos.source_category = 'official_statement'
 					)`
 					: sql``
@@ -848,7 +848,7 @@ export async function loadStatistics(
 			${
 				filters.must.includes('archived_source')
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_evidence_sources far
+						SELECT 1 FROM registry_incident_evidence_sources far
 						WHERE far.incident_id = ${id} AND far.archived_url IS NOT NULL AND far.archived_url <> ''
 					)`
 					: sql``
@@ -856,7 +856,7 @@ export async function loadStatistics(
 			${
 				filters.must.includes('high_confidence_source')
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_evidence_sources fhc
+						SELECT 1 FROM registry_incident_evidence_sources fhc
 						WHERE fhc.incident_id = ${id} AND fhc.confidence_level = 'high'
 					)`
 					: sql``
@@ -865,7 +865,7 @@ export async function loadStatistics(
 				filters.must.includes('two_plus_sources')
 					? sql`AND (
 						SELECT count(*)
-						FROM incident_evidence_sources ftps
+						FROM registry_incident_evidence_sources ftps
 						WHERE ftps.incident_id = ${id}
 					) >= 2`
 					: sql``
@@ -873,7 +873,7 @@ export async function loadStatistics(
 			${
 				filters.must.includes('service_disrupted')
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_impacts fim
+						SELECT 1 FROM registry_incident_impacts fim
 						WHERE fim.incident_id = ${id} AND fim.service_disrupted IS TRUE
 					)`
 					: sql``
@@ -881,7 +881,7 @@ export async function loadStatistics(
 			${
 				filters.must.includes('exfiltration_claimed')
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_impacts fim
+						SELECT 1 FROM registry_incident_impacts fim
 						WHERE fim.incident_id = ${id} AND fim.exfiltration_claimed IS TRUE
 					)`
 					: sql``
@@ -889,7 +889,7 @@ export async function loadStatistics(
 			${
 				filters.must.includes('exfiltration_confirmed')
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_impacts fim
+						SELECT 1 FROM registry_incident_impacts fim
 						WHERE fim.incident_id = ${id} AND fim.exfiltration_confirmed IS TRUE
 					)`
 					: sql``
@@ -897,7 +897,7 @@ export async function loadStatistics(
 			${
 				filters.must.includes('exposed_records')
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_impacts fim
+						SELECT 1 FROM registry_incident_impacts fim
 						WHERE fim.incident_id = ${id} AND fim.exposed_record_count IS NOT NULL
 					)`
 					: sql``
@@ -971,37 +971,36 @@ export async function loadStatistics(
 			[exposedDelta],
 			filterOptions
 		] = await Promise.all([
-			// Unfiltered, the totals read the entity tables (the registry's full
-			// ledger); under a range they count entities involved in the scoped
-			// incidents, so the KPI cards follow the filter.
+			// Both modes count only included incidents and their linked entities.
+			// Range/facet filters narrow that same editorial scope further.
 			scoped
 				? query<SummaryRow[]>`
 					SELECT
-						(SELECT count(*)::int FROM incidents i WHERE true ${scope('i.id')}) AS total_incidents,
-						(SELECT count(DISTINCT v.victim_id)::int FROM incident_victims v WHERE true ${scope('v.incident_id')}) AS total_victims,
-						(SELECT count(DISTINCT a.attacker_id)::int FROM incident_attackers a
+						(SELECT count(*)::int FROM main_registry_incidents i WHERE true ${scope('i.id')}) AS total_incidents,
+						(SELECT count(DISTINCT v.victim_id)::int FROM registry_incident_victims v WHERE true ${scope('v.incident_id')}) AS total_victims,
+						(SELECT count(DISTINCT a.attacker_id)::int FROM registry_incident_attackers a
 							WHERE a.name IS NOT NULL
 								AND a.name <> ''
 								AND lower(a.name) NOT IN ('unknown', 'unknown threat actor')
 								${scope('a.incident_id')}) AS total_attackers,
-						(SELECT count(*)::int FROM incident_evidence_sources s WHERE true ${scope('s.incident_id')}) AS total_sources,
-						(SELECT count(*)::int FROM incident_chronology_events e WHERE true ${scope('e.incident_id')}) AS total_events
+						(SELECT count(*)::int FROM registry_incident_evidence_sources s WHERE true ${scope('s.incident_id')}) AS total_sources,
+						(SELECT count(*)::int FROM registry_incident_chronology_events e WHERE true ${scope('e.incident_id')}) AS total_events
 				`
 				: query<SummaryRow[]>`
 					SELECT
-						(SELECT count(*)::int FROM incidents) AS total_incidents,
-						(SELECT count(*)::int FROM victims) AS total_victims,
-						(SELECT count(*)::int FROM attackers) AS total_attackers,
-						(SELECT count(*)::int FROM incident_evidence_sources) AS total_sources,
-						(SELECT count(*)::int FROM incident_chronology_events) AS total_events
+						(SELECT count(*)::int FROM main_registry_incidents) AS total_incidents,
+						(SELECT count(DISTINCT victim_id)::int FROM registry_incident_victims) AS total_victims,
+						(SELECT count(DISTINCT attacker_id)::int FROM registry_incident_attackers) AS total_attackers,
+						(SELECT count(*)::int FROM registry_incident_evidence_sources) AS total_sources,
+						(SELECT count(*)::int FROM registry_incident_chronology_events) AS total_events
 				`,
 			query<MonthRow[]>`
 				SELECT
 					EXTRACT(YEAR FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS year,
 					EXTRACT(MONTH FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS month,
 					count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
+				FROM main_registry_incidents i
+				LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
 				WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) IS NOT NULL
 					${scope('i.id')}
 				GROUP BY year, month
@@ -1015,39 +1014,39 @@ export async function loadStatistics(
 					w.label,
 					count(DISTINCT i.id) FILTER (WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) >= current_date - (w.days || ' days')::interval)::int AS incidents
 				FROM windows w
-				LEFT JOIN incidents i ON true ${facetScope('i.id')}
-				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
+				LEFT JOIN main_registry_incidents i ON true ${facetScope('i.id')}
+				LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
 				GROUP BY w.label, w.days
 				ORDER BY w.days ASC
 			`,
 			query<CountRow[]>`
 				SELECT COALESCE(v.sector::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				LEFT JOIN incident_victims v ON v.incident_id = i.id
+				FROM main_registry_incidents i
+				LEFT JOIN registry_incident_victims v ON v.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
 			query<CountRow[]>`
 				SELECT COALESCE(c.subcategory, 'undetermined') AS label, count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
+				FROM main_registry_incidents i
+				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
 			query<CountRow[]>`
 				SELECT COALESCE(v.vector::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				LEFT JOIN incident_primary_vectors v ON v.incident_id = i.id
+				FROM main_registry_incidents i
+				LEFT JOIN registry_incident_primary_vectors v ON v.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
 			query<CountRow[]>`
 				SELECT COALESCE(severity.severity_level::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				LEFT JOIN incident_severity_assessments severity ON severity.incident_id = i.id
+				FROM main_registry_incidents i
+				LEFT JOIN registry_incident_severity_assessments severity ON severity.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY label
 				ORDER BY count DESC, label ASC
@@ -1067,16 +1066,16 @@ export async function loadStatistics(
 						WHEN 'national' THEN 8
 						ELSE 9
 					END AS sort_key
-				FROM incidents i
-				LEFT JOIN incident_severity_assessments severity ON severity.incident_id = i.id
+				FROM main_registry_incidents i
+				LEFT JOIN registry_incident_severity_assessments severity ON severity.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY label, sort_key
 				ORDER BY sort_key ASC
 			`,
 			query<CountRow[]>`
 				SELECT COALESCE(v.criticality::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				LEFT JOIN incident_victims v ON v.incident_id = i.id
+				FROM main_registry_incidents i
+				LEFT JOIN registry_incident_victims v ON v.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY label
 				ORDER BY count DESC, label ASC
@@ -1084,8 +1083,8 @@ export async function loadStatistics(
 			query<PublicServiceExposureRow[]>`
 				WITH per_incident AS (
 					SELECT i.id, COALESCE(bool_or(v.public_service IS TRUE), false) AS has_public_service
-					FROM incidents i
-					LEFT JOIN incident_victims v ON v.incident_id = i.id
+					FROM main_registry_incidents i
+					LEFT JOIN registry_incident_victims v ON v.incident_id = i.id
 					WHERE true ${scope('i.id')}
 					GROUP BY i.id
 				)
@@ -1097,7 +1096,7 @@ export async function loadStatistics(
 			`,
 			query<CountRow[]>`
 				SELECT v.name AS label, count(DISTINCT v.incident_id)::int AS count
-				FROM incident_victims v
+				FROM registry_incident_victims v
 				WHERE v.name IS NOT NULL
 					AND v.name <> ''
 					${scope('v.incident_id')}
@@ -1107,7 +1106,7 @@ export async function loadStatistics(
 			`,
 			query<CountRow[]>`
 				SELECT a.name AS label, count(DISTINCT a.incident_id)::int AS count
-				FROM incident_attackers a
+				FROM registry_incident_attackers a
 				WHERE a.name IS NOT NULL
 					AND a.name <> ''
 					AND lower(a.name) NOT IN ('unknown', 'unknown threat actor')
@@ -1118,8 +1117,8 @@ export async function loadStatistics(
 			`,
 			query<CountRow[]>`
 				SELECT COALESCE(at.motivation::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				JOIN incident_attackers ia ON ia.incident_id = i.id
+				FROM main_registry_incidents i
+				JOIN registry_incident_attackers ia ON ia.incident_id = i.id
 				LEFT JOIN attackers at ON at.id = ia.attacker_id
 				WHERE true ${scope('i.id')}
 				GROUP BY label
@@ -1127,24 +1126,24 @@ export async function loadStatistics(
 			`,
 			query<CountRow[]>`
 				SELECT COALESCE(ia.attribution_confidence::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				JOIN incident_attackers ia ON ia.incident_id = i.id
+				FROM main_registry_incidents i
+				JOIN registry_incident_attackers ia ON ia.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
 			query<CountRow[]>`
 				SELECT COALESCE(ia.attribution_basis::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				JOIN incident_attackers ia ON ia.incident_id = i.id
+				FROM main_registry_incidents i
+				JOIN registry_incident_attackers ia ON ia.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
 			query<CountRow[]>`
 				SELECT COALESCE(source_category::text, 'unknown') AS label, count(*)::int AS count
-				FROM incident_evidence_sources
-				WHERE true ${scope('incident_evidence_sources.incident_id')}
+				FROM registry_incident_evidence_sources
+				WHERE true ${scope('registry_incident_evidence_sources.incident_id')}
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`,
@@ -1153,8 +1152,8 @@ export async function loadStatistics(
 					SELECT
 						lower(regexp_replace(COALESCE(NULLIF(publisher_name, ''), 'unknown'), '^www\\.', '')) AS key,
 						COALESCE(NULLIF(publisher_name, ''), 'unknown') AS display
-					FROM incident_evidence_sources
-					WHERE true ${scope('incident_evidence_sources.incident_id')}
+					FROM registry_incident_evidence_sources
+					WHERE true ${scope('registry_incident_evidence_sources.incident_id')}
 				)
 				SELECT min(display) AS label, count(*)::int AS count
 				FROM normalized
@@ -1165,8 +1164,8 @@ export async function loadStatistics(
 			query<CountRow[]>`
 				WITH counts AS (
 					SELECT i.id, count(es.id)::int AS source_count
-					FROM incidents i
-					LEFT JOIN incident_evidence_sources es ON es.incident_id = i.id
+					FROM main_registry_incidents i
+					LEFT JOIN registry_incident_evidence_sources es ON es.incident_id = i.id
 					WHERE true ${scope('i.id')}
 					GROUP BY i.id
 				),
@@ -1196,8 +1195,8 @@ export async function loadStatistics(
 			query<EvidencePerIncidentRow[]>`
 				WITH counts AS (
 					SELECT i.id, count(es.id)::int AS evidence_count
-					FROM incidents i
-					LEFT JOIN incident_evidence_sources es ON es.incident_id = i.id
+					FROM main_registry_incidents i
+					LEFT JOIN registry_incident_evidence_sources es ON es.incident_id = i.id
 					WHERE true ${scope('i.id')}
 					GROUP BY i.id
 				)
@@ -1218,16 +1217,16 @@ export async function loadStatistics(
 					percentile_cont(0.5) WITHIN GROUP (ORDER BY publicly_reported_at - attacker_claimed_at)::int AS median_days,
 					min(publicly_reported_at - attacker_claimed_at)::int AS min_days,
 					max(publicly_reported_at - attacker_claimed_at)::int AS max_days
-				FROM incident_date_summaries
+				FROM registry_incident_date_summaries
 				WHERE attacker_claimed_at IS NOT NULL AND publicly_reported_at IS NOT NULL
-					${scope('incident_date_summaries.incident_id')}
+					${scope('registry_incident_date_summaries.incident_id')}
 			`,
 			query<CountRow[]>`
 				WITH lags AS (
 					SELECT publicly_reported_at - attacker_claimed_at AS days
-					FROM incident_date_summaries
+					FROM registry_incident_date_summaries
 					WHERE attacker_claimed_at IS NOT NULL AND publicly_reported_at IS NOT NULL
-						${scope('incident_date_summaries.incident_id')}
+						${scope('registry_incident_date_summaries.incident_id')}
 				),
 				buckets AS (
 					SELECT
@@ -1262,8 +1261,8 @@ export async function loadStatistics(
 					count(*) FILTER (WHERE supported_claims <> '[]'::jsonb)::int AS has_supported_claims,
 					count(*) FILTER (WHERE uncertainty_explanation IS NOT NULL AND uncertainty_explanation <> '')::int AS has_uncertainty_explanation,
 					count(*) FILTER (WHERE relevance_explanation IS NOT NULL AND relevance_explanation <> '')::int AS has_relevance_explanation
-				FROM incident_evidence_sources
-				WHERE true ${scope('incident_evidence_sources.incident_id')}
+				FROM registry_incident_evidence_sources
+				WHERE true ${scope('registry_incident_evidence_sources.incident_id')}
 			`,
 			query<EvidenceStrengthRow[]>`
 				WITH per_incident AS (
@@ -1272,8 +1271,8 @@ export async function loadStatistics(
 						count(e.id) FILTER (WHERE e.confidence_level = 'high')::int AS high_sources,
 						count(e.id) FILTER (WHERE e.source_category = 'official_statement')::int AS official_sources,
 						count(e.id) FILTER (WHERE e.source_category = 'threat_actor_claim')::int AS actor_claim_sources
-					FROM incidents i
-					LEFT JOIN incident_evidence_sources e ON e.incident_id = i.id
+					FROM main_registry_incidents i
+					LEFT JOIN registry_incident_evidence_sources e ON e.incident_id = i.id
 					WHERE true ${scope('i.id')}
 					GROUP BY i.id
 				)
@@ -1295,14 +1294,14 @@ export async function loadStatistics(
 					count(*) FILTER (WHERE cve_ids <> '[]'::jsonb)::int AS has_cves,
 					coalesce(sum(exposed_record_count), 0)::bigint::text AS total_exposed_records,
 					max(exposed_record_count)::int AS max_exposed_records
-				FROM incident_impacts
-				WHERE true ${scope('incident_impacts.incident_id')}
+				FROM registry_incident_impacts
+				WHERE true ${scope('registry_incident_impacts.incident_id')}
 			`,
 			query<CountRow[]>`
 				WITH scoped_impacts AS (
 					SELECT *
-					FROM incident_impacts
-					WHERE true ${scope('incident_impacts.incident_id')}
+					FROM registry_incident_impacts
+					WHERE true ${scope('registry_incident_impacts.incident_id')}
 				)
 				SELECT label, count
 				FROM (
@@ -1339,9 +1338,9 @@ export async function loadStatistics(
 							WHEN exposed_record_count < 10000000 THEN 2
 							ELSE 3
 						END AS sort_key
-					FROM incident_impacts
+					FROM registry_incident_impacts
 					WHERE exposed_record_count IS NOT NULL
-						${scope('incident_impacts.incident_id')}
+						${scope('registry_incident_impacts.incident_id')}
 				)
 				SELECT label, count(*)::int AS count
 				FROM buckets
@@ -1350,26 +1349,26 @@ export async function loadStatistics(
 			`,
 			query<CountRow[]>`
 				SELECT value AS label, count(*)::int AS count
-				FROM incident_impacts, jsonb_array_elements_text(CASE WHEN jsonb_typeof(exposed_data_types) = 'array' THEN exposed_data_types ELSE '[]'::jsonb END) AS value
-				WHERE true ${scope('incident_impacts.incident_id')}
+				FROM registry_incident_impacts, jsonb_array_elements_text(CASE WHEN jsonb_typeof(exposed_data_types) = 'array' THEN exposed_data_types ELSE '[]'::jsonb END) AS value
+				WHERE true ${scope('registry_incident_impacts.incident_id')}
 				GROUP BY value
 				ORDER BY count DESC, value ASC
 				LIMIT 15
 			`,
 			query<SectorTypeRow[]>`
 				SELECT COALESCE(v.sector::text, 'unknown') AS sector, COALESCE(c.subcategory, 'undetermined') AS incident_type, count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				LEFT JOIN incident_victims v ON v.incident_id = i.id
-				LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
+				FROM main_registry_incidents i
+				LEFT JOIN registry_incident_victims v ON v.incident_id = i.id
+				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY sector, incident_type
 				ORDER BY count DESC, sector ASC, incident_type ASC
 			`,
 			query<ActorSectorRow[]>`
 				SELECT COALESCE(a.name, 'unknown') AS actor, COALESCE(v.sector::text, 'unknown') AS sector, count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				JOIN incident_attackers a ON a.incident_id = i.id
-				JOIN incident_victims v ON v.incident_id = i.id
+				FROM main_registry_incidents i
+				JOIN registry_incident_attackers a ON a.incident_id = i.id
+				JOIN registry_incident_victims v ON v.incident_id = i.id
 				WHERE a.name IS NOT NULL
 					AND a.name <> ''
 					AND lower(a.name) NOT IN ('unknown', 'unknown threat actor')
@@ -1384,9 +1383,9 @@ export async function loadStatistics(
 					EXTRACT(MONTH FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS month,
 					COALESCE(c.subcategory, 'undetermined') AS type,
 					count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
-				LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
+				FROM main_registry_incidents i
+				LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
+				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) IS NOT NULL
 					${scope('i.id')}
 				GROUP BY year, month, type
@@ -1398,20 +1397,20 @@ export async function loadStatistics(
 					COALESCE(v.sector::text, 'unknown') AS sector,
 					COALESCE(c.subcategory, 'undetermined') AS incident_type,
 					count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				JOIN incident_attackers ia ON ia.incident_id = i.id
+				FROM main_registry_incidents i
+				JOIN registry_incident_attackers ia ON ia.incident_id = i.id
 				LEFT JOIN attackers at ON at.id = ia.attacker_id
-				JOIN incident_victims v ON v.incident_id = i.id
-				LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
+				JOIN registry_incident_victims v ON v.incident_id = i.id
+				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY actor_type, sector, incident_type
 				ORDER BY count DESC
 			`,
 			query<OrgTypeRow[]>`
 				SELECT COALESCE(v.organization_type::text, 'unknown') AS org_type, COALESCE(c.subcategory, 'undetermined') AS incident_type, count(DISTINCT i.id)::int AS count
-				FROM incidents i
-				LEFT JOIN incident_victims v ON v.incident_id = i.id
-				LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
+				FROM main_registry_incidents i
+				LEFT JOIN registry_incident_victims v ON v.incident_id = i.id
+				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY org_type, incident_type
 				ORDER BY count DESC, org_type ASC, incident_type ASC
@@ -1420,9 +1419,9 @@ export async function loadStatistics(
 				SELECT
 					COALESCE(c.subcategory, 'undetermined') AS type,
 					(d.publicly_reported_at - d.primary_timeline_date)::int AS days
-				FROM incidents i
-				JOIN incident_date_summaries d ON d.incident_id = i.id
-				LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
+				FROM main_registry_incidents i
+				JOIN registry_incident_date_summaries d ON d.incident_id = i.id
+				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				WHERE d.primary_timeline_date IS NOT NULL
 					AND d.publicly_reported_at IS NOT NULL
 					AND d.publicly_reported_at - d.primary_timeline_date >= 0
@@ -1433,20 +1432,20 @@ export async function loadStatistics(
 					count(*) FILTER (WHERE ver.has_official_statement IS TRUE)::int AS responded,
 					count(*) FILTER (WHERE ver.has_official_statement IS FALSE)::int AS no_response,
 					count(*) FILTER (WHERE ver.incident_id IS NULL OR ver.has_official_statement IS NULL)::int AS unknown
-				FROM incidents i
-				LEFT JOIN incident_verifications ver ON ver.incident_id = i.id
+				FROM main_registry_incidents i
+				LEFT JOIN registry_incident_verifications ver ON ver.incident_id = i.id
 				WHERE true ${scope('i.id')}
 			`,
 			query<ResponseDelayRow[]>`
 				WITH official AS (
 					SELECT incident_id, min(published_at) AS responded_at
-					FROM incident_evidence_sources
+					FROM registry_incident_evidence_sources
 					WHERE source_category = 'official_statement' AND published_at IS NOT NULL
 					GROUP BY incident_id
 				)
 				SELECT (o.responded_at - COALESCE(d.publicly_reported_at, d.primary_timeline_date))::int AS days
 				FROM official o
-				JOIN incident_date_summaries d ON d.incident_id = o.incident_id
+				JOIN registry_incident_date_summaries d ON d.incident_id = o.incident_id
 				WHERE COALESCE(d.publicly_reported_at, d.primary_timeline_date) IS NOT NULL
 					AND o.responded_at - COALESCE(d.publicly_reported_at, d.primary_timeline_date) >= 0
 					${scope('o.incident_id')}
@@ -1456,8 +1455,8 @@ export async function loadStatistics(
 					SELECT
 						i.id AS incident_id,
 						date_trunc('month', COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)) AS bucket
-					FROM incidents i
-					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
+					FROM main_registry_incidents i
+					LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
 					WHERE ${kpiMonthlyWindow()} ${facetScope('i.id')}
 				)
 				SELECT
@@ -1467,8 +1466,8 @@ export async function loadStatistics(
 					count(DISTINCT v.victim_id)::int AS organizations,
 					count(DISTINCT a.attacker_id)::int AS actors
 				FROM base b
-				LEFT JOIN incident_victims v ON v.incident_id = b.incident_id
-				LEFT JOIN incident_attackers a ON a.incident_id = b.incident_id
+				LEFT JOIN registry_incident_victims v ON v.incident_id = b.incident_id
+				LEFT JOIN registry_incident_attackers a ON a.incident_id = b.incident_id
 					AND a.name IS NOT NULL
 					AND a.name <> ''
 					AND lower(a.name) NOT IN ('unknown', 'unknown threat actor')
@@ -1478,8 +1477,8 @@ export async function loadStatistics(
 			query<KpiDeltaRow[]>`
 				WITH base AS (
 					SELECT i.id AS incident_id
-					FROM incidents i
-					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
+					FROM main_registry_incidents i
+					LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
 					WHERE ${kpiDeltaWindow()} ${facetScope('i.id')}
 				)
 				SELECT
@@ -1487,8 +1486,8 @@ export async function loadStatistics(
 					count(DISTINCT v.victim_id)::int AS organizations,
 					count(DISTINCT a.attacker_id)::int AS actors
 				FROM base b
-				LEFT JOIN incident_victims v ON v.incident_id = b.incident_id
-				LEFT JOIN incident_attackers a ON a.incident_id = b.incident_id
+				LEFT JOIN registry_incident_victims v ON v.incident_id = b.incident_id
+				LEFT JOIN registry_incident_attackers a ON a.incident_id = b.incident_id
 					AND a.name IS NOT NULL
 					AND a.name <> ''
 					AND lower(a.name) NOT IN ('unknown', 'unknown threat actor')
@@ -1498,9 +1497,9 @@ export async function loadStatistics(
 					SELECT
 						date_trunc('month', COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)) AS bucket,
 						imp.exposed_record_count
-					FROM incidents i
-					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
-					LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
+					FROM main_registry_incidents i
+					LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
+					LEFT JOIN registry_incident_impacts imp ON imp.incident_id = i.id
 					WHERE ${kpiMonthlyWindow()} ${facetScope('i.id')}
 				)
 				SELECT
@@ -1513,9 +1512,9 @@ export async function loadStatistics(
 			`,
 			query<ExposedDeltaRow[]>`
 				SELECT COALESCE(sum(imp.exposed_record_count), 0)::float8 AS exposed
-				FROM incidents i
-				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
-				LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
+				FROM main_registry_incidents i
+				LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
+				LEFT JOIN registry_incident_impacts imp ON imp.incident_id = i.id
 				WHERE ${kpiDeltaWindow()} ${facetScope('i.id')}
 			`,
 			loadStatsFilterOptions(query)

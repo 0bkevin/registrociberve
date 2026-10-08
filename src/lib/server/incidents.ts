@@ -113,7 +113,7 @@ const sortColumnsFor = (sort: string): DbSql => {
 		return sql`,
 			(
 				SELECT min(v_sort.name)
-				FROM incident_victims v_sort
+				FROM registry_incident_victims v_sort
 				WHERE v_sort.incident_id = i.id
 			) AS victim_sort`;
 	}
@@ -122,7 +122,7 @@ const sortColumnsFor = (sort: string): DbSql => {
 		return sql`,
 			(
 				SELECT count(*)
-				FROM incident_evidence_sources es_sort
+				FROM registry_incident_evidence_sources es_sort
 				WHERE es_sort.incident_id = i.id
 			) AS evidence_sort`;
 	}
@@ -134,7 +134,7 @@ const sortColumnsFor = (sort: string): DbSql => {
  * The shared filter predicate, reused verbatim by both the count and the page
  * queries so the two can never drift. Every facet is expressed against `i.id`
  * (free-text, classification, sector, org type, actor, year, and has-sources),
- * so the fragment drops into any `FROM incidents i` scope without extra joins.
+ * so the fragment drops into any `FROM main_registry_incidents i` scope without extra joins.
  */
 // Multi-select facets arrive as comma-joined strings (or arrays); split, trim,
 // and drop the "all" sentinel. An empty list means the facet isn't constraining.
@@ -163,21 +163,21 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 				OR (COALESCE(i.title, '') || ' ' || COALESCE(i.description, '')) ILIKE ${`%${search}%`}
 				OR EXISTS (
 					SELECT 1
-					FROM incident_primary_classifications c_search
+					FROM registry_incident_primary_classifications c_search
 					WHERE
 						c_search.incident_id = i.id
 						AND concat_ws(' ', c_search.category, c_search.subcategory) ILIKE ${`%${search}%`}
 				)
 				OR EXISTS (
 					SELECT 1
-					FROM incident_primary_vectors vec_search
+					FROM registry_incident_primary_vectors vec_search
 					WHERE
 						vec_search.incident_id = i.id
 						AND concat_ws(' ', vec_search.vector, vec_search.vector_detail) ILIKE ${`%${search}%`}
 				)
 				OR EXISTS (
 					SELECT 1
-					FROM incident_victims v_search
+					FROM registry_incident_victims v_search
 					WHERE
 						v_search.incident_id = i.id
 						AND (
@@ -192,7 +192,7 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 				)
 				OR EXISTS (
 					SELECT 1
-					FROM incident_attackers a_search
+					FROM registry_incident_attackers a_search
 					LEFT JOIN attackers at_search ON at_search.id = a_search.attacker_id
 					WHERE
 						a_search.incident_id = i.id
@@ -214,7 +214,7 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 			${
 				types.length
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_primary_classifications fc
+						SELECT 1 FROM registry_incident_primary_classifications fc
 						WHERE fc.incident_id = i.id AND fc.subcategory IN (${valueList(types)})
 					)`
 					: sql``
@@ -222,7 +222,7 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 			${
 				sectors.length
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_victims fv
+						SELECT 1 FROM registry_incident_victims fv
 						WHERE fv.incident_id = i.id AND fv.sector::text IN (${valueList(sectors)})
 					)`
 					: sql``
@@ -230,7 +230,7 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 			${
 				orgTypes.length
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_victims fo
+						SELECT 1 FROM registry_incident_victims fo
 						WHERE fo.incident_id = i.id AND fo.organization_type::text IN (${valueList(orgTypes)})
 					)`
 					: sql``
@@ -238,7 +238,7 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 			${
 				actors.length
 					? sql`AND EXISTS (
-						SELECT 1 FROM incident_attackers fa
+						SELECT 1 FROM registry_incident_attackers fa
 						WHERE fa.incident_id = i.id AND fa.name IN (${valueList(actors)})
 					)`
 					: sql``
@@ -247,7 +247,7 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 				years.length
 					? sql`AND EXTRACT(YEAR FROM (
 						SELECT COALESCE(ds.primary_timeline_date, ds.attacker_claimed_at, ds.publicly_reported_at)
-						FROM incident_date_summaries ds
+						FROM registry_incident_date_summaries ds
 						WHERE ds.incident_id = i.id
 					))::int IN (${valueList(years)})`
 					: sql``
@@ -255,7 +255,7 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 			AND (
 				${hasSources} = false
 				OR EXISTS (
-					SELECT 1 FROM incident_evidence_sources fe WHERE fe.incident_id = i.id
+					SELECT 1 FROM registry_incident_evidence_sources fe WHERE fe.incident_id = i.id
 				)
 			)
 		`;
@@ -268,19 +268,19 @@ export async function loadIncidentOptions(platform?: App.Platform | null) {
 		const [types, sectors, orgTypes, actors, years] = await Promise.all([
 			connection.db.execute<{ value: string }>(sql`
 				SELECT DISTINCT subcategory AS value
-				FROM incident_primary_classifications
+				FROM registry_incident_primary_classifications
 				WHERE subcategory IS NOT NULL
 				ORDER BY subcategory ASC
 			`),
 			connection.db.execute<{ value: string }>(sql`
 				SELECT DISTINCT sector AS value
-				FROM incident_victims
+				FROM registry_incident_victims
 				WHERE sector IS NOT NULL
 				ORDER BY sector ASC
 			`),
 			connection.db.execute<{ value: string }>(sql`
 				SELECT DISTINCT organization_type AS value
-				FROM incident_victims
+				FROM registry_incident_victims
 				WHERE organization_type IS NOT NULL
 				ORDER BY organization_type ASC
 			`),
@@ -288,7 +288,7 @@ export async function loadIncidentOptions(platform?: App.Platform | null) {
 			// the most active first, capped so a long tail never floods the list.
 			connection.db.execute<{ value: string }>(sql`
 				SELECT name AS value
-				FROM incident_attackers
+				FROM registry_incident_attackers
 				WHERE name IS NOT NULL AND name <> ''
 				GROUP BY name
 				ORDER BY count(DISTINCT incident_id) DESC, name ASC
@@ -298,7 +298,7 @@ export async function loadIncidentOptions(platform?: App.Platform | null) {
 				SELECT DISTINCT EXTRACT(YEAR FROM COALESCE(
 					primary_timeline_date, attacker_claimed_at, publicly_reported_at
 				))::int AS value
-				FROM incident_date_summaries
+				FROM registry_incident_date_summaries
 				WHERE COALESCE(primary_timeline_date, attacker_claimed_at, publicly_reported_at) IS NOT NULL
 				ORDER BY value DESC
 			`)
@@ -323,8 +323,8 @@ export async function loadIncidentSummary(platform?: App.Platform | null) {
 		const [summary] = await connection.db.execute<IncidentSummary>(sql`
 			SELECT
 				count(*)::int AS total,
-				(SELECT count(*)::int FROM incident_evidence_sources) AS evidence_count
-			FROM incidents
+				(SELECT count(*)::int FROM registry_incident_evidence_sources) AS evidence_count
+			FROM main_registry_incidents
 		`);
 
 		return summary;
@@ -355,8 +355,8 @@ export async function loadIncidentPage(
 					i.title AS title_sort,
 					COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) AS timeline_sort
 					${sortColumns}
-				FROM incidents i
-				LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
+				FROM main_registry_incidents i
+				LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
 				WHERE ${where}
 			),
 			total AS (
@@ -396,7 +396,7 @@ export async function loadIncidentPage(
 				evidence.primary_evidence_url
 			FROM total
 			LEFT JOIN paged_incidents page ON true
-			LEFT JOIN incidents i ON i.id = page.id
+			LEFT JOIN main_registry_incidents i ON i.id = page.id
 			LEFT JOIN LATERAL (
 				SELECT
 					v_item.name,
@@ -405,35 +405,35 @@ export async function loadIncidentPage(
 					v_item.industry,
 					v_item.organization_type,
 					v_item.criticality
-				FROM incident_victims v_item
+				FROM registry_incident_victims v_item
 				WHERE v_item.incident_id = i.id
 				ORDER BY v_item.name ASC NULLS LAST, v_item.victim_id ASC
 				LIMIT 1
 			) v ON true
 			LEFT JOIN LATERAL (
 				SELECT a_item.name
-				FROM incident_attackers a_item
+				FROM registry_incident_attackers a_item
 				WHERE a_item.incident_id = i.id
 				ORDER BY a_item.name ASC NULLS LAST, a_item.attacker_id ASC
 				LIMIT 1
 			) a ON true
-			LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
-			LEFT JOIN incident_severity_assessments severity ON severity.incident_id = i.id
-			LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
-			LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
+			LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
+			LEFT JOIN registry_incident_severity_assessments severity ON severity.incident_id = i.id
+			LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
+			LEFT JOIN registry_incident_impacts imp ON imp.incident_id = i.id
 			LEFT JOIN LATERAL (
 				SELECT
 					count(es.id)::int AS evidence_count,
 					(
 						SELECT es_primary.url
-						FROM incident_evidence_sources es_primary
+						FROM registry_incident_evidence_sources es_primary
 						WHERE es_primary.incident_id = i.id
 						ORDER BY
 							CASE WHEN es_primary.evidence_purpose = 'primary' THEN 0 ELSE 1 END,
 							es_primary.display_order ASC
 						LIMIT 1
 					) AS primary_evidence_url
-				FROM incident_evidence_sources es
+				FROM registry_incident_evidence_sources es
 				WHERE es.incident_id = i.id
 			) evidence ON true
 			ORDER BY page.row_order NULLS LAST

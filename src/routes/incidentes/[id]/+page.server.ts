@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 
 import { createDb, dbSql as sql } from '$lib/server/db';
 import { arrayRefs, fieldRef, translateRefs } from '$lib/server/translation';
+import type { RegistryStatus } from '$lib/registry';
 
 import type { PageServerLoad } from './$types';
 
@@ -24,6 +25,10 @@ type AdditionalAttacker = {
 type IncidentRecord = {
 	incident: {
 		id: string;
+		registry_status: RegistryStatus;
+		registry_reason_code: string;
+		registry_reason: string | null;
+		registry_decided_at: string | null;
 		classification_id: string | null;
 		title: string | null;
 		short_description: string | null;
@@ -151,6 +156,10 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			SELECT
 				jsonb_build_object(
 					'id', i.id::text,
+					'registry_status', i.registry_status,
+					'registry_reason_code', i.registry_reason_code,
+					'registry_reason', i.registry_reason,
+					'registry_decided_at', i.registry_decided_at,
 					'classification_id', c.id::text,
 					'title', i.title,
 					'short_description', i.description,
@@ -382,22 +391,22 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					SELECT
 						date_part('year', COALESCE(yt.primary_timeline_date, yt.attacker_claimed_at, yt.publicly_reported_at))::int AS year,
 						count(*)::int AS value
-					FROM incidents yi
-					LEFT JOIN incident_date_summaries yt ON yt.incident_id = yi.id
+					FROM main_registry_incidents yi
+					LEFT JOIN registry_incident_date_summaries yt ON yt.incident_id = yi.id
 					WHERE COALESCE(yt.primary_timeline_date, yt.attacker_claimed_at, yt.publicly_reported_at) IS NOT NULL
 					GROUP BY year
 				)
 				SELECT jsonb_build_object(
-					'registry_total', (SELECT count(*)::int FROM incidents),
+					'registry_total', (SELECT count(*)::int FROM main_registry_incidents),
 					'same_type_count', (
 						SELECT count(*)::int
-						FROM incident_primary_classifications same_type
+						FROM registry_incident_primary_classifications same_type
 						WHERE same_type.subcategory = c.subcategory
 					),
 					'same_year_count', (
 						SELECT count(*)::int
-						FROM incidents same_year
-						LEFT JOIN incident_date_summaries same_date ON same_date.incident_id = same_year.id
+						FROM main_registry_incidents same_year
+						LEFT JOIN registry_incident_date_summaries same_date ON same_date.incident_id = same_year.id
 						CROSS JOIN current_dates cd
 						WHERE cd.incident_year IS NOT NULL
 							AND date_part('year', COALESCE(same_date.primary_timeline_date, same_date.attacker_claimed_at, same_date.publicly_reported_at))::int = cd.incident_year
@@ -406,7 +415,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						WHEN a.attacker_id IS NULL THEN NULL
 						ELSE (
 							SELECT count(DISTINCT actor_link.incident_id)::int
-							FROM incident_attackers actor_link
+							FROM registry_incident_attackers actor_link
 							WHERE actor_link.attacker_id = a.attacker_id
 						)
 					END,
@@ -414,8 +423,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						WHEN a.attacker_id IS NULL THEN NULL
 						ELSE (
 							SELECT count(DISTINCT actor_link.incident_id)::int
-							FROM incident_attackers actor_link
-							JOIN incident_severity_assessments actor_severity ON actor_severity.incident_id = actor_link.incident_id
+							FROM registry_incident_attackers actor_link
+							JOIN registry_incident_severity_assessments actor_severity ON actor_severity.incident_id = actor_link.incident_id
 							WHERE actor_link.attacker_id = a.attacker_id
 								AND actor_severity.severity_level IN ('high', 'severe', 'emergency')
 						)
@@ -424,7 +433,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						WHEN v.victim_id IS NULL THEN NULL
 						ELSE (
 							SELECT count(DISTINCT victim_link.incident_id)::int
-							FROM incident_victims victim_link
+							FROM registry_incident_victims victim_link
 							WHERE victim_link.victim_id = v.victim_id
 						)
 					END,
@@ -432,8 +441,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						WHEN v.victim_id IS NULL THEN NULL
 						ELSE (
 							SELECT count(DISTINCT victim_link.incident_id)::int
-							FROM incident_victims victim_link
-							JOIN incident_severity_assessments victim_severity ON victim_severity.incident_id = victim_link.incident_id
+							FROM registry_incident_victims victim_link
+							JOIN registry_incident_severity_assessments victim_severity ON victim_severity.incident_id = victim_link.incident_id
 							WHERE victim_link.victim_id = v.victim_id
 								AND victim_severity.severity_level IN ('high', 'severe', 'emergency')
 						)
@@ -498,6 +507,12 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 		await translateRefs(
 			locals.lang,
 			[
+				fieldRef(translatedRecord.incident, 'registry_reason', {
+					context: 'Registry inclusion decision explanation',
+					recordType: 'incident',
+					recordId: translatedRecord.incident.id,
+					fieldName: 'registry_reason'
+				}),
 				fieldRef(translatedRecord.incident, 'title', {
 					context: 'Incident title',
 					recordType: 'incident',

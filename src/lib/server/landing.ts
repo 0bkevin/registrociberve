@@ -29,40 +29,40 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 				connection.db.execute<SummaryRow>(sql`
 					SELECT
 						count(*)::int AS incidents,
-						(SELECT count(*)::int FROM victims) AS organizations,
-						(SELECT count(*)::int FROM attackers) AS actors,
-						(SELECT count(*)::int FROM incident_evidence_sources) AS sources
-					FROM incidents
+						(SELECT count(DISTINCT victim_id)::int FROM registry_incident_victims) AS organizations,
+						(SELECT count(DISTINCT attacker_id)::int FROM registry_incident_attackers) AS actors,
+						(SELECT count(*)::int FROM registry_incident_evidence_sources) AS sources
+					FROM main_registry_incidents
 				`),
 				connection.db.execute<MonthRow>(sql`
 					SELECT
 						EXTRACT(YEAR FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS year,
 						EXTRACT(MONTH FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS month,
 						count(DISTINCT i.id)::int AS count
-					FROM incidents i
-					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
+					FROM main_registry_incidents i
+					LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
 					WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) IS NOT NULL
 					GROUP BY year, month
 					ORDER BY year ASC, month ASC
 				`),
 				connection.db.execute<CountRow>(sql`
 					SELECT COALESCE(c.subcategory, 'undetermined') AS label, count(*)::int AS count
-					FROM incidents i
-					LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
+					FROM main_registry_incidents i
+					LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 					GROUP BY label
 					ORDER BY count DESC, label ASC
 				`),
 				connection.db.execute<CountRow>(sql`
 					SELECT COALESCE(v.sector::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
-					FROM incidents i
-					LEFT JOIN incident_victims v ON v.incident_id = i.id
+					FROM main_registry_incidents i
+					LEFT JOIN registry_incident_victims v ON v.incident_id = i.id
 					GROUP BY label
 					ORDER BY count DESC, label ASC
 				`),
 				connection.db.execute<CountRow>(sql`
 					SELECT a.name AS label, count(DISTINCT i.id)::int AS count
-					FROM incidents i
-					JOIN incident_attackers a ON a.incident_id = i.id
+					FROM main_registry_incidents i
+					JOIN registry_incident_attackers a ON a.incident_id = i.id
 					WHERE a.name IS NOT NULL AND a.name <> '' AND a.name <> 'unknown'
 					GROUP BY a.name
 					ORDER BY count DESC, a.name ASC
@@ -70,8 +70,8 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 				`),
 				connection.db.execute<CountRow>(sql`
 					SELECT COALESCE(v.organization_type::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
-					FROM incidents i
-					LEFT JOIN incident_victims v ON v.incident_id = i.id
+					FROM main_registry_incidents i
+					LEFT JOIN registry_incident_victims v ON v.incident_id = i.id
 					GROUP BY label
 					ORDER BY count DESC, label ASC
 				`),
@@ -88,25 +88,25 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 						a.logo_path AS attacker_logo_path,
 						COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)::text AS incident_date,
 						COALESCE(evidence.evidence_count, 0)::int AS evidence_count
-					FROM incidents i
+					FROM main_registry_incidents i
 					LEFT JOIN LATERAL (
 						SELECT iv.victim_id::text, iv.name, vv.logo_path
-						FROM incident_victims iv
+						FROM registry_incident_victims iv
 						LEFT JOIN victims vv ON vv.id = iv.victim_id
 						WHERE iv.incident_id = i.id ORDER BY iv.name ASC NULLS LAST LIMIT 1
 					) v ON true
 					LEFT JOIN LATERAL (
 						SELECT ia.attacker_id::text, ia.name, aa.logo_path
-						FROM incident_attackers ia
+						FROM registry_incident_attackers ia
 						LEFT JOIN attackers aa ON aa.id = ia.attacker_id
 						WHERE ia.incident_id = i.id ORDER BY ia.name ASC NULLS LAST LIMIT 1
 					) a ON true
-					LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
+					LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
 					LEFT JOIN LATERAL (
 						SELECT count(id)::int AS evidence_count
-						FROM incident_evidence_sources WHERE incident_id = i.id
+						FROM registry_incident_evidence_sources WHERE incident_id = i.id
 					) evidence ON true
-					LEFT JOIN incident_primary_classifications c ON c.incident_id = i.id
+					LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 					ORDER BY
 						COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) DESC NULLS LAST,
 						i.title ASC
