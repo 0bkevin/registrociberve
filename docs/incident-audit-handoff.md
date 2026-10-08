@@ -1,5 +1,32 @@
 # Production incident registry audit handoff
 
+## Production release completed — Appwrite, 2026-10-08
+
+The user authorized backing up current Appwrite and publishing the reviewed
+registry. This supersedes historical production-not-changed statements below;
+their original research/checkpoint history remains preserved.
+
+Appwrite's 17,557 original archive rows matched the original local restore
+exactly, with no newer data. All three live tables, both Storage files and
+configuration metadata were backed up privately and verified after download.
+The previous archive and every original incident ID remain intact.
+
+The new private `registry_rows_20261008` table contains all 7,272 final reviewed
+row payloads, read back and compared with the source. The rebuilt runtime
+matches all 29 canonical hashes; counts remain **376 records, 1,470 sources,
+1,311 translations; 314 included / 32 pending / 30 excluded/context**.
+No additional incident research or admission decision was performed.
+
+Appwrite deployment `6ac70e1be1fb564fc87a` is active. Both production domains
+passed live pagination, statistics, retained-record, child-detail and sitemap
+checks. Full application checks/build now pass after repairing the local
+installation with the frozen lockfile. The temporary release key was revoked.
+
+See [the complete release record, verified backup hashes and rollback steps](incident-discovery-2026/appwrite-release-20261008.md).
+Appwrite remains the production service; PostgreSQL is used locally only to
+prepare and validate artifacts. Application/release code is in companion PR #3.
+Do not resume the old 360-pending queue or replay historical SQL on production.
+
 ## Current checkpoint — atomicity corrections applied, 2026-09-08
 
 This section supersedes all earlier current/latest counts and the historical
