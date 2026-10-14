@@ -421,7 +421,7 @@ export const victims = pgTable(
 		organizationType: organizationTypeEnum('organization_type'),
 		victimKind: victimKindEnum('victim_kind').notNull().default('organization'),
 		criticality: victimCriticalityEnum('criticality').notNull().default('unknown'),
-		publicService: boolean('public_service').notNull().default(false),
+		publicService: boolean('public_service'),
 		socialLinks: jsonb('social_links').$type<SocialLink[]>().notNull().default([]),
 		...timestamps
 	},
@@ -455,7 +455,7 @@ export const incidentVictims = pgTable(
 		organizationType: organizationTypeEnum('organization_type'),
 		victimKind: victimKindEnum('victim_kind').notNull().default('organization'),
 		criticality: victimCriticalityEnum('criticality').notNull().default('unknown'),
-		publicService: boolean('public_service').notNull().default(false),
+		publicService: boolean('public_service'),
 		incidentVictimRole: incidentVictimRoleEnum('incident_victim_role').notNull().default('direct_victim'),
 		...timestamps
 	},
@@ -585,7 +585,7 @@ export const incidentImpacts = pgTable('incident_impacts', {
 		.references(() => incidents.id, { onDelete: 'cascade' }),
 	exfiltrationClaimed: boolean('exfiltration_claimed'),
 	exfiltrationConfirmed: boolean('exfiltration_confirmed'),
-	serviceDisrupted: boolean('service_disrupted').notNull().default(false),
+	serviceDisrupted: boolean('service_disrupted'),
 	estimatedDowntimeHours: integer('estimated_downtime_hours'),
 	financialImpact: numeric('financial_impact', { precision: 14, scale: 2 }),
 	financialImpactCurrency: text('financial_impact_currency'),

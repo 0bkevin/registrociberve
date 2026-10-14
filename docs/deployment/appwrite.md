@@ -9,18 +9,34 @@ PostgreSQL add-on.
 - Project: `Registro CiberVE` (`6a9a7e24002d7090b4bd`)
 - Site: `Registro CiberVE` (`registrociberve`), SvelteKit SSR on Node 22
 - TablesDB database: `registrociberve`
-- Current reviewed archive table: `registry_rows_20261008`
+- Current reviewed archive table: `registry_kfc_20261013`
 - Preserved pre-audit archive table: `postgres_rows`
 - Write tables: `incident_submissions`, `record_correction_reports`
 - Storage bucket: `database-backups`
-- Reviewed source dump: `reviewed-20261008` (local preparation/restore artifact)
+- Reviewed source dump: `kfc-reviewed-20261013` (local preparation/restore artifact)
 - Preserved original source dump: `prod-20260829`
-- Current runtime snapshot: `runtime-reviewed-20261008`
+- Current runtime snapshot: `runtime-kfc-20261013`
 - Pre-release backup: `backup-pre-20261008`
 - Preserved original runtime snapshot: `runtime-20260829`
 
 All database tables and storage files are private. The Site's runtime key has
 only the `rows.write` scope required by the two public forms.
+
+The October 14 promotion preserves the October 13 production dataset: **463
+records, 2,082 sources, and 1,595 stored translations**, including **389 incidents**
+in the public registry, 56 excluded/contextual records, and 18 pending records.
+The public scope contains 1,760 sources, 691 chronology events, 268 victims,
+and 94 actors. The count manifest matches the active source deployment
+`6acebe43273176f76df5`; its embedded runtime was compared by SHA-256 with the
+private Storage file `runtime-kfc-20261013`:
+`42f5b61d58987c225c370873878e762b079c5fade3743ce2c098a9bb91e7d43b`.
+
+The same deployment supplied the existing evidence details and migrations
+0011–0013 now recorded in Git. Those migrations already apply to the selected
+snapshot; the promotion does not run database migrations or reimport data.
+The preserved October 8 resources and release log below describe that historical
+release rather than the current dataset. The initial October 14 build of `main` was rejected by the snapshot count guard;
+this promotion synchronizes the manifest with the dataset already serving.
 
 ## Why the production database is embedded
 
@@ -94,8 +110,8 @@ Required Site variables:
 ```txt
 APPWRITE_EMBEDDED_DATABASE=on
 APPWRITE_DATABASE_ID=registrociberve
-APPWRITE_ARCHIVE_TABLE_ID=registry_rows_20261008
-APPWRITE_SNAPSHOT_FILE_ID=runtime-reviewed-20261008
+APPWRITE_ARCHIVE_TABLE_ID=registry_kfc_20261013
+APPWRITE_SNAPSHOT_FILE_ID=runtime-kfc-20261013
 GT_RUNTIME_FALLBACK=off
 PUBLIC_TURNSTILE_SITE_KEY=<public key>
 TURNSTILE_SECRET_KEY=<secret>

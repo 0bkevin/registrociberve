@@ -139,6 +139,7 @@
 			timeline: {
 				best_estimated_incident_date: string | null;
 				best_estimated_incident_date_confidence: string | null;
+				probable_start_date: string | null;
 				first_public_report_date: string | null;
 				actor_claim_date: string | null;
 				events: {
@@ -167,6 +168,7 @@
 				availability_impacted: boolean | null;
 			};
 			sources: {
+				id: string;
 				url: string | null;
 				title: string | null;
 				publisher_site: string | null;
@@ -175,6 +177,9 @@
 				source_type: string | null;
 				evidence_role: string | null;
 				certainty: string | null;
+				supported_claims: string[];
+				uncertainty_explanation: string | null;
+				relevance_explanation: string | null;
 			}[];
 			verification: {
 				best_source_url: string | null;
@@ -216,6 +221,15 @@
 			null
 	);
 	const incidentDateLabel = $derived(formatDate(incidentDate, lang) ?? incidentDate ?? t.recent.undated);
+	const incidentDateBasis = $derived(
+		incidentDate && incidentDate === record.timeline.probable_start_date
+			? lang === 'es' ? 'Inicio estimado' : 'Estimated start'
+			: incidentDate && incidentDate === record.timeline.actor_claim_date
+				? lang === 'es' ? 'Fecha del reclamo' : 'Claim date'
+				: incidentDate && incidentDate === record.timeline.first_public_report_date
+					? lang === 'es' ? 'Reporte público' : 'Public report'
+					: lang === 'es' ? 'Fecha de referencia' : 'Reference date'
+	);
 
 	const impactDetails = $derived([
 		...record.impact.compromised_information,
@@ -281,7 +295,7 @@
 		exfiltration: lang === 'es' ? 'Exfiltración de datos' : 'Data exfiltration',
 		exfilConfirmed: lang === 'es' ? 'Confirmada' : 'Confirmed',
 		exfilClaimed: lang === 'es' ? 'Reclamada' : 'Claimed',
-		serviceDisrupted: lang === 'es' ? 'Servicio interrumpido' : 'Service disrupted',
+		serviceDisrupted: lang === 'es' ? 'Interrupción reportada' : 'Reported disruption',
 		confidentiality: lang === 'es' ? 'Confidencialidad' : 'Confidentiality',
 		integrity: lang === 'es' ? 'Integridad' : 'Integrity',
 		availability: lang === 'es' ? 'Disponibilidad' : 'Availability',
@@ -371,8 +385,8 @@
 		actor: t.incident.threatActor,
 		type: lang === 'es' ? 'Tipo' : 'Type',
 		sources: lang === 'es' ? 'Fuentes' : 'Sources',
-		recordsExposed: lang === 'es' ? 'Registros expuestos' : 'Records exposed',
-		peopleAffected: lang === 'es' ? 'Personas afectadas' : 'People affected',
+		recordsExposed: lang === 'es' ? 'Registros reportados como expuestos' : 'Reported exposed records',
+		peopleAffected: lang === 'es' ? 'Personas afectadas según el reporte' : 'Reported affected people',
 		documentedImpact: lang === 'es' ? 'Impacto documentado' : 'Documented impact'
 	});
 	const detailLabels = $derived({
@@ -512,8 +526,15 @@
 					class="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase"
 				>
 					<Clock class="size-3.5" />
-					<time class="tnum">{incidentDateLabel}</time>
+					<span>{incidentDateBasis}:</span>
+					<time class="tnum" datetime={incidentDate ?? undefined}>{incidentDateLabel}</time>
 				</span>
+				{#if record.timeline.best_estimated_incident_date_confidence}
+					<span class="text-xs text-muted-foreground">
+						{lang === 'es' ? 'Confianza de la fecha' : 'Date confidence'}:
+						{confidenceLabel(record.timeline.best_estimated_incident_date_confidence, lang)}
+					</span>
+				{/if}
 			</div>
 
 			<h1 class="mt-3 text-balance text-[1.6rem] leading-[1.15] font-bold tracking-tight text-foreground sm:mt-4 sm:text-4xl sm:leading-[1.08] md:text-5xl">
@@ -588,7 +609,7 @@
 										<span class="tnum text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
 											{fmtNum(record.impact.leaked_record_count)}
 										</span>
-										<span class="text-sm text-muted-foreground">{t.incident.exposedRecords}</span>
+										<span class="text-sm text-muted-foreground">{lang === 'es' ? 'Registros cuya exposición fue reportada' : 'Reported exposed records'}</span>
 									</p>
 								{/if}
 								{#if record.impact.affected_people_count != null}
@@ -596,7 +617,7 @@
 										<span class="tnum text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
 											{fmtNum(record.impact.affected_people_count)}
 										</span>
-										<span class="text-sm text-muted-foreground">{t.incident.affectedPeople}</span>
+										<span class="text-sm text-muted-foreground">{lang === 'es' ? 'Personas afectadas según el reporte' : 'Reported affected people'}</span>
 									</p>
 								{/if}
 							</div>
@@ -776,19 +797,21 @@
 
 					{#if record.sources.length > 0}
 						<div class="space-y-4">
-							{#each record.sources as source, index (source.url ?? `${source.title}-${index}`)}
+							{#each record.sources as source (source.id)}
 								{@const href = sourceHref(source.url)}
-								<a
-									href={href ?? '#'}
-									target={href ? '_blank' : undefined}
-									rel="noopener noreferrer"
-									class="group flex flex-col justify-between gap-4 rounded-xl border border-border bg-card p-4 transition outline-none hover:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand sm:flex-row sm:items-center sm:p-5"
+								<article
+									class="min-w-0 rounded-xl border border-border bg-card p-4 wrap-anywhere sm:p-5"
 								>
+									<div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
 									<div class="min-w-0 flex-1">
-										<h3 class="mb-2 flex items-center gap-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand">
-											{source.title ?? href ?? 'Untitled source'}
+										<h3 class="mb-2 text-base leading-snug font-bold text-foreground">
 											{#if href}
-												<ExternalLink class="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand" />
+												<a href={href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 outline-none hover:text-brand focus-visible:underline">
+													{source.title ?? href}
+													<ExternalLink class="size-4 shrink-0" />
+												</a>
+											{:else}
+												{source.title ?? (lang === 'es' ? 'Fuente sin título' : 'Untitled source')}
 											{/if}
 										</h3>
 
@@ -806,15 +829,46 @@
 										</div>
 									</div>
 
-									<div class="flex items-center gap-2 sm:flex-col sm:items-end">
+									<div class="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end">
 										<span class="rounded-md bg-muted px-2.5 py-1 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
 											{evidenceRoleLabel(source.evidence_role, lang)}
 										</span>
 										<span class="rounded-md border border-border px-2.5 py-1 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
 											{sourceTypeLabel(source.source_type, lang)}
 										</span>
+										<span class="text-xs text-muted-foreground">
+											{lang === 'es' ? 'Confianza de la fuente' : 'Source confidence'}:
+											{confidenceLabel(source.certainty, lang)}
+										</span>
 									</div>
-								</a>
+									</div>
+									<div class="mt-4 space-y-3 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
+										<div>
+											<p class="font-semibold text-foreground">{lang === 'es' ? 'Qué respalda esta fuente' : 'What this source supports'}</p>
+											{#if source.supported_claims.length > 0}
+												<ul class="mt-1 list-disc space-y-1 pl-5">
+													{#each source.supported_claims as claim, claimIndex (`${source.id}-${claimIndex}`)}
+														<li>{claim}</li>
+													{/each}
+												</ul>
+											{:else}
+												<p class="mt-1">{lang === 'es' ? 'No hay afirmaciones respaldadas registradas para esta fuente.' : 'No supported claims are recorded for this source.'}</p>
+											{/if}
+										</div>
+										{#if source.uncertainty_explanation}
+											<div>
+												<p class="font-semibold text-foreground">{lang === 'es' ? 'Límites de la evidencia' : 'Evidence limits'}</p>
+												<p class="mt-1 whitespace-pre-line">{source.uncertainty_explanation}</p>
+											</div>
+										{/if}
+										{#if source.relevance_explanation}
+											<div>
+												<p class="font-semibold text-foreground">{lang === 'es' ? 'Relación con el caso' : 'Relevance to this case'}</p>
+												<p class="mt-1 whitespace-pre-line">{source.relevance_explanation}</p>
+											</div>
+										{/if}
+									</div>
+								</article>
 							{/each}
 						</div>
 					{:else}

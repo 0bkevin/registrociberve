@@ -44,7 +44,8 @@ assert.equal(all.size, manifest.publicScope.incidents);
 assert.equal(sources, manifest.publicScope.sources);
 for (const id of outside) {
 	const data = await (await get(`/api/incidents?search=${encodeURIComponent(id)}`)).json();
-	assert.equal(data.total, 0, 'Exact-ID main search must not return excluded/pending records');
+	// Full-text search may find an included record that refers to a retained record's ID.
+	assert.ok(data.incidents.every((r: { id: string }) => !outside.includes(r.id)), 'Main search must not return excluded/pending records');
 	const html = await (await get(`/incidentes/${id}?lang=en`)).text();
 	assert.match(html, /Outside the main registry and its statistics/);
 	assert.match(html, /noindex, follow/);
