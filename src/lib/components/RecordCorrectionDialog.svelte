@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
-	import { getContext } from 'svelte';
+	import { getContext, untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { Flag } from '@lucide/svelte';
 
@@ -127,6 +127,15 @@
 		};
 	}
 
+	$effect(() => {
+		const currentLang = lang;
+		untrack(() => {
+			if (!Object.keys(errors).length) return;
+			const result = createCorrectionReportSchema(currentLang).safeParse(payload());
+			errors = result.success ? {} : formatSubmissionErrors(result.error);
+		});
+	});
+
 	async function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
 		errors = {};
@@ -139,9 +148,10 @@
 		}
 
 		isSubmitting = true;
+		const requestLang = lang;
 
 		try {
-			const response = await fetch(`/api/reports/correction?lang=${lang}`, {
+			const response = await fetch(`/api/reports/correction?lang=${requestLang}`, {
 				method: 'POST',
 				headers: { 'content-type': 'application/json' },
 				body: JSON.stringify({
@@ -156,7 +166,9 @@
 				| null;
 
 			if (!response.ok) {
-				errors = responseBody?.errors ?? { form: responseBody?.message ?? copy.formError };
+				errors = requestLang === lang
+					? responseBody?.errors ?? { form: responseBody?.message ?? copy.formError }
+					: { form: copy.formError };
 				resetProtection();
 				return;
 			}
@@ -204,7 +216,7 @@
 {/if}
 
 {#snippet correctionForm()}
-	<form class="grid gap-4" onsubmit={handleSubmit}>
+	<form class="grid gap-4" onsubmit={handleSubmit} novalidate>
 		<Field.Group>
 			<Field.Field>
 				<Field.Label for="{id}-issue">{copy.issueLabel}</Field.Label>

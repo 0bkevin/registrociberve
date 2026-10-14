@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
+	import { getContext, untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { slide } from 'svelte/transition';
 	import { expoOut } from 'svelte/easing';
@@ -172,6 +172,15 @@
 		});
 	}
 
+	$effect(() => {
+		const currentLang = lang;
+		untrack(() => {
+			if (!Object.keys(errors).length) return;
+			const result = createNewIncidentSubmissionSchema(currentLang).safeParse(payload());
+			errors = result.success ? {} : formatSubmissionErrors(result.error);
+		});
+	});
+
 	async function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
 		errors = {};
@@ -185,9 +194,10 @@
 		}
 
 		isSubmitting = true;
+		const requestLang = lang;
 
 		try {
-			const response = await fetch(`/api/reports/incidents?lang=${lang}`, {
+			const response = await fetch(`/api/reports/incidents?lang=${requestLang}`, {
 				method: 'POST',
 				headers: { 'content-type': 'application/json' },
 				body: JSON.stringify({
@@ -202,7 +212,9 @@
 				| null;
 
 			if (!response.ok) {
-				errors = responseBody?.errors ?? { form: responseBody?.message ?? copy.formError };
+				errors = requestLang === lang
+					? responseBody?.errors ?? { form: responseBody?.message ?? copy.formError }
+					: { form: copy.formError };
 				revealErroredLinks();
 				resetProtection();
 				return;
@@ -251,7 +263,7 @@
 {/if}
 
 {#snippet incidentForm()}
-	<form class="grid gap-5" onsubmit={handleSubmit}>
+	<form class="grid gap-5" onsubmit={handleSubmit} novalidate>
 		<Field.Group>
 			<Field.Field>
 				<Field.Label for="{id}-title">{copy.titleLabel}</Field.Label>

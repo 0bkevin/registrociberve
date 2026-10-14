@@ -77,6 +77,8 @@
 
 	$effect(() => {
 		if (!browser || !siteKey || !container || widgetId) return;
+		// Read props before the async boundary so a language change recreates the widget.
+		const options = { sitekey: siteKey, action, language: lang };
 
 		let cancelled = false;
 
@@ -86,9 +88,7 @@
 				if (cancelled || !container || !win.turnstile || widgetId) return;
 
 				widgetId = win.turnstile.render(container, {
-					sitekey: siteKey,
-					action,
-					language: lang,
+					...options,
 					callback: (value: string) => (token = value),
 					'expired-callback': () => (token = ''),
 					'error-callback': () => (token = '')

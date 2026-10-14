@@ -44,6 +44,21 @@ describe('localized submission validation', () => {
 	});
 
 	for (const lang of ['es', 'en'] as const) {
+		test(`${lang}: malformed form bodies use localized messages without Zod defaults`, () => {
+			const schema = createCorrectionReportSchema(lang);
+			const result = schema.safeParse({ recordType: 'invalid', recordId: 42, issue: null, sourceUrl: 'ftp://example.com', contactEmail: 'invalid' });
+			if (result.success) throw new Error('Malformed body was accepted.');
+			const errors = formatSubmissionErrors(result.error);
+			expect(errors.recordType).toBe(lang === 'es' ? 'Revisa este campo.' : 'Check this field.');
+			expect(errors.recordId).toBe(errors.recordType);
+			expect(errors.issue).toBe(errors.recordType);
+			expect(errors.sourceUrl).toBe(lang === 'es' ? 'Introduce una URL que empiece por http:// o https://.' : 'Enter an http(s) URL.');
+			expect(errors.contactEmail).toBe(lang === 'es' ? 'Introduce un correo electrónico válido.' : 'Enter a valid email address.');
+			const empty = schema.safeParse(null);
+			if (empty.success) throw new Error('Empty body was accepted.');
+			expect(formatSubmissionErrors(empty.error).form).toBe(lang === 'es' ? 'Revisa los campos del formulario.' : 'Check the form fields.');
+		});
+
 		test(`${lang}: localization preserves source requirements and unsafe URL rejection`, () => {
 			const incident = createNewIncidentSubmissionSchema(lang);
 			const correction = createCorrectionReportSchema(lang);
