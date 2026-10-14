@@ -87,6 +87,7 @@ type IncidentRecord = {
 	timeline: {
 		best_estimated_incident_date: string | null;
 		best_estimated_incident_date_confidence: string | null;
+		probable_start_date: string | null;
 		first_public_report_date: string | null;
 		actor_claim_date: string | null;
 		events: {
@@ -125,6 +126,9 @@ type IncidentRecord = {
 		source_type: string | null;
 		evidence_role: string | null;
 		certainty: string | null;
+		supported_claims: string[];
+		uncertainty_explanation: string | null;
+		relevance_explanation: string | null;
 	}[];
 	verification: {
 		official_statement_exists: boolean | null;
@@ -217,7 +221,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				) AS severity,
 				jsonb_build_object(
 					'best_estimated_incident_date', t.primary_timeline_date::text,
-					'best_estimated_incident_date_confidence', null,
+					'best_estimated_incident_date_confidence', t.best_estimated_incident_date_confidence,
+					'probable_start_date', t.probable_start_date::text,
 					'first_public_report_date', t.publicly_reported_at::text,
 					'actor_claim_date', t.attacker_claimed_at::text,
 					'events', COALESCE(events.items, '[]'::jsonb)
@@ -374,7 +379,10 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						'published_at_raw', NULL::text,
 						'source_type', source_category,
 						'evidence_role', evidence_purpose,
-						'certainty', confidence_level
+						'certainty', confidence_level,
+						'supported_claims', COALESCE(supported_claims, '[]'::jsonb),
+						'uncertainty_explanation', uncertainty_explanation,
+						'relevance_explanation', relevance_explanation
 					)
 					ORDER BY display_order
 				) AS items
@@ -496,6 +504,10 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				data_formats: stringArray(record.impact.data_formats),
 				cve_ids: stringArray(record.impact.cve_ids)
 			},
+			sources: record.sources.map((source) => ({
+				...source,
+				supported_claims: stringArray(source.supported_claims)
+			})),
 			verification: {
 				...record.verification,
 				missing_evidence: stringArray(record.verification.missing_evidence),
@@ -591,6 +603,24 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						recordType: 'incident_evidence_source',
 						recordId: source.id,
 						fieldName: 'title'
+					}),
+					fieldRef(source, 'uncertainty_explanation', {
+						context: 'Evidence source limitations',
+						recordType: 'incident_evidence_source',
+						recordId: source.id,
+						fieldName: 'uncertainty_explanation'
+					}),
+					fieldRef(source, 'relevance_explanation', {
+						context: 'Evidence source relevance',
+						recordType: 'incident_evidence_source',
+						recordId: source.id,
+						fieldName: 'relevance_explanation'
+					}),
+					...arrayRefs(source.supported_claims, {
+						context: 'Claim supported by an evidence source',
+						recordType: 'incident_evidence_source',
+						recordId: source.id,
+						fieldName: 'supported_claims'
 					})
 				]),
 				...arrayRefs(translatedRecord.impact.affected_systems, {
