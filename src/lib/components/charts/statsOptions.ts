@@ -122,7 +122,7 @@ export function donut(
 			...tooltip(t, 'item'),
 			formatter: (p: unknown) => {
 				const it = p as { name: string; value: number; percent: number };
-				return `${it.name}<br/><b>${fmt(it.value)}</b> · ${it.percent}%`;
+				return `${it.name}<br/><b>${fmt(it.value)}</b> · ${fmt(it.percent)}%`;
 			}
 		},
 		legend: {
