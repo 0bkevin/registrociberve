@@ -1,0 +1,45 @@
+[
+  {
+    "id": "P01",
+    "severity": "baja",
+    "scope": "parenthetical APA7 citation groups",
+    "blocks": [
+      "B005",
+      "B029",
+      "B054",
+      "B064",
+      "B065",
+      "B070",
+      "B075",
+      "B076",
+      "B078"
+    ],
+    "before": "Groups follow order of discussion rather than alphabetical author order.",
+    "source": "https://apastyle.apa.org/style-grammar-guidelines/citations/basic-principles/multiple-works",
+    "locator": "Citing Multiple Works, paragraphs1–3",
+    "proposed": "Order different authors alphabetically; combine same authors and list undated works before dated ones.",
+    "affectsConclusions": false
+  },
+  {
+    "id": "P02",
+    "severity": "media",
+    "scope": "QA metadata interpretation",
+    "file": "docs/research/verificacion-informe-20261014.json",
+    "before": "externalReferenceLinksVerified:52",
+    "source": "Original packaging check matched citation URLs against PDF /URI annotations; it did not perform network resolution.",
+    "proposed": "Rename to pdfReferenceUriAnnotationsMatched:52 and separately record external resolution audit results.",
+    "affectsConclusions": false
+  },
+  {
+    "id": "P03",
+    "severity": "media",
+    "scope": "archive coverage indicator",
+    "block": "B024",
+    "before": "Referencias archivadas formalmente:128 de1.760",
+    "source": "src/lib/server/statistics.ts",
+    "locator": "SourceCoverageRow query: archived_url IS NOT NULL AND archived_url <> empty string",
+    "proposed": "Referencias con URL de archivo consignada:128 de1.760",
+    "reason": "The query counts a nonempty metadata field, not a recovered and verified archive capture.",
+    "affectsConclusions": false
+  }
+]

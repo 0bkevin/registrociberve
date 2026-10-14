@@ -1,0 +1,873 @@
+[
+  {
+    "block_id": "B001",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      1,
+      2
+    ],
+    "matching_prefix": "resumenejecutivo"
+  },
+  {
+    "block_id": "B002",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      1
+    ],
+    "matching_prefix": "venezuelanecesitafortalecersupreparacionfrenteaincidentesciberneticoslaevidenciadisponibledocumentae"
+  },
+  {
+    "block_id": "B003",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      1
+    ],
+    "matching_prefix": "laconsultadirectaderegistrocibervedel14deoctubrede2026contiene389fichasincluidas268organizacionesvin"
+  },
+  {
+    "block_id": "B004",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      1
+    ],
+    "matching_prefix": "losreportespublicosdelaasociacionbancariadevenezuelaamplianlaobservacionmasalladeloscasosdivulgadosi"
+  },
+  {
+    "block_id": "B005",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      1
+    ],
+    "matching_prefix": "laexpansiondigitalestamejordocumentadaqueunsupuestoaugegeneraldelemprendimientoconatelestimaunaument"
+  },
+  {
+    "block_id": "B006",
+    "kind": "callout",
+    "start_pages_by_text_match": [
+      2
+    ],
+    "matching_prefix": "tesisrespaldadadeformaparcialycondicionalsiladigitalizacionlaintegraciondetercerosylaadopciondeiaava"
+  },
+  {
+    "block_id": "B007",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      2
+    ],
+    "matching_prefix": "laagendainmediatacomprendecontrolesdeidentidadyautorizacionrevisiondeapisreducciondedatosinnecesario"
+  },
+  {
+    "block_id": "B008",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      2,
+      3
+    ],
+    "matching_prefix": "1alcanceymetodo"
+  },
+  {
+    "block_id": "B009",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      3
+    ],
+    "matching_prefix": "estediagnosticotienealcancenacionalyestadirigidoaautoridadesempresasuniversidadesyciudadaniaprioriza"
+  },
+  {
+    "block_id": "B010",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      3
+    ],
+    "matching_prefix": "serevisaronelregistropublicadoysulogicadeconsultadocumentosdelaabvconatelbanescoiesayuniversidadesve"
+  },
+  {
+    "block_id": "B011",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      3
+    ],
+    "matching_prefix": "laextracciondelregistroseobtuvodelosendpointspublicosdeestadisticasypaginacionysecontrastoconelnaveg"
+  },
+  {
+    "block_id": "B012",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      3
+    ],
+    "matching_prefix": "noseobtuvoaccesoainformesempresarialesconfidencialeslaevidenciasobrehechosnopublicadoscasoporcasopro"
+  },
+  {
+    "block_id": "B013",
+    "kind": "table",
+    "start_pages_by_text_match": [
+      3
+    ],
+    "matching_prefix": "tabla1unidadesdeevidenciautilizadas"
+  },
+  {
+    "block_id": "B014",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      2,
+      4
+    ],
+    "matching_prefix": "2quemuestraelregistropublicado"
+  },
+  {
+    "block_id": "B015",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      4
+    ],
+    "matching_prefix": "elregistroconservamemoriaverificabledeactividadcontrasistemasservicioscuentasydatossualcanceeditoria"
+  },
+  {
+    "block_id": "B016",
+    "kind": "table",
+    "start_pages_by_text_match": [
+      4
+    ],
+    "matching_prefix": "tabla2basedocumentalycalidaddeloscampos"
+  },
+  {
+    "block_id": "B017",
+    "kind": "table",
+    "start_pages_by_text_match": [
+      5
+    ],
+    "matching_prefix": "tabla3fichasporanodelafechacanonica"
+  },
+  {
+    "block_id": "B018",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      5
+    ],
+    "matching_prefix": "enlosperiodoscomparablesdeeneroaseptiembrehay28fichasfechadasen2025y92en2026laobservacionpermiteafir"
+  },
+  {
+    "block_id": "B019",
+    "kind": "figure",
+    "start_pages_by_text_match": [
+      6
+    ],
+    "matching_prefix": "figura1fichasdocumentalesenperiodoscomparables"
+  },
+  {
+    "block_id": "B020",
+    "kind": "table",
+    "start_pages_by_text_match": [
+      6
+    ],
+    "matching_prefix": "tabla4sectoresvinculadosafichasincluidas"
+  },
+  {
+    "block_id": "B021",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      6
+    ],
+    "matching_prefix": "gobiernocomunicacionesyfinanzasconcentranbuenapartedeladocumentacionvisibleestosenalaambitosrelevant"
+  },
+  {
+    "block_id": "B022",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      6
+    ],
+    "matching_prefix": "lasclasificacionesmasfrecuentesincluyenfiltraciondeinformacionconfidencialcon55fichasalegacionnoconf"
+  },
+  {
+    "block_id": "B023",
+    "kind": "table",
+    "start_pages_by_text_match": [
+      7
+    ],
+    "matching_prefix": "tabla5procedenciaydisponibilidaddeevidencia"
+  },
+  {
+    "block_id": "B024",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      7
+    ],
+    "matching_prefix": "loscamposagregadosdeimpactocontienen136fichasconexfiltracionalegadaunaconexfiltracionmarcadacomoconf"
+  },
+  {
+    "block_id": "B025",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      2,
+      7
+    ],
+    "matching_prefix": "3casosqueexplicanlosmecanismosderiesgo"
+  },
+  {
+    "block_id": "B026",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      7
+    ],
+    "matching_prefix": "lossiguientescasosfueronseleccionadosporsucapacidaddeexplicarexposicionrespuestaylimitesdeconocimien"
+  },
+  {
+    "block_id": "B027",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      8
+    ],
+    "matching_prefix": "casheayloscontrolesdeaccesoenapis"
+  },
+  {
+    "block_id": "B028",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      8
+    ],
+    "matching_prefix": "casheaconfirmounaexfiltracionenmerchantwebactivaentreel30deeneroyel21defebrerode2026suinformeidentif"
+  },
+  {
+    "block_id": "B029",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      8
+    ],
+    "matching_prefix": "elcasomuestraqueunacredenciallegitimapuedeconvertirseenaccesoabusivosilospermisospermitenconsultarin"
+  },
+  {
+    "block_id": "B030",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      8
+    ],
+    "matching_prefix": "yummyyelalcanceprecisodeunaexposicion"
+  },
+  {
+    "block_id": "B031",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      8
+    ],
+    "matching_prefix": "lafichadeyummyrecogeunaaclaratoriapublicadesucofundadorsobrefiltraciondenombresyfotosdeperfildeaprox"
+  },
+  {
+    "block_id": "B032",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      8
+    ],
+    "matching_prefix": "digitelylapreparacionantesdeunacrisis"
+  },
+  {
+    "block_id": "B033",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      8
+    ],
+    "matching_prefix": "enelpaneldelcongresobancariode2026gabrieldiazrepresentantededigitelreconocioquelaorganizacionnoestab"
+  },
+  {
+    "block_id": "B034",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      9
+    ],
+    "matching_prefix": "pdvsaylaseparacionentrehechoimpactoyatribucion"
+  },
+  {
+    "block_id": "B035",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      9
+    ],
+    "matching_prefix": "pdvsacomunicounciberataquecontrasusistemaadministrativoel15dediciembrede2025ynegoafectacionoperativa"
+  },
+  {
+    "block_id": "B036",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      9
+    ],
+    "matching_prefix": "espionajeymalwaredestructivoenobjetivosvenezolanos"
+  },
+  {
+    "block_id": "B037",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      9
+    ],
+    "matching_prefix": "arcticwolflabsinvestigounaintrusiondejuniode2026contraunaorganizacionvenezolanadecomunicacionesnoide"
+  },
+  {
+    "block_id": "B038",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      9
+    ],
+    "matching_prefix": "esetdocumentoenseptiembrede2026eldesplieguedesparrowockycontraentidadesgubernamentaleslatinoamerican"
+  },
+  {
+    "block_id": "B039",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      9
+    ],
+    "matching_prefix": "kasperskypublicoenabrilde2026unanalisisdelotuswiperapartirdeartefactosasociadosaunacampanadirigidaal"
+  },
+  {
+    "block_id": "B040",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      2,
+      10
+    ],
+    "matching_prefix": "4queaportanlosreportessectorialesyempresariales"
+  },
+  {
+    "block_id": "B041",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      10
+    ],
+    "matching_prefix": "bancayexperienciasnodivulgadasindividualmente"
+  },
+  {
+    "block_id": "B042",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      10
+    ],
+    "matching_prefix": "laabvpublicoenabrilde2025datosdebancosasociadosdelultimocuatrimestrede2024ingenieriasocialen92deinci"
+  },
+  {
+    "block_id": "B043",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      10
+    ],
+    "matching_prefix": "lasjornadasextramurosdemayode2026presentaronincidenciasbancariasde2025yelprimertrimestrede2026con90a"
+  },
+  {
+    "block_id": "B044",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      10
+    ],
+    "matching_prefix": "eliiicongresosecelebroel26demayode2026despuesdelasegundaediciondel20demayode2025laconvocatoriade2026"
+  },
+  {
+    "block_id": "B045",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      10
+    ],
+    "matching_prefix": "encuestasytelemetriacomercial"
+  },
+  {
+    "block_id": "B046",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      10
+    ],
+    "matching_prefix": "esetsecurityreport2025reunio3034profesionalesde15paises27manifestounciberataqueenelultimoanolaedicio"
+  },
+  {
+    "block_id": "B047",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      10
+    ],
+    "matching_prefix": "fortinetinforma2090millonesdedeteccionesdebotnetsenamericalatinaensupanorama2026basadoen2025yenumera"
+  },
+  {
+    "block_id": "B048",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      11
+    ],
+    "matching_prefix": "lacontraevidenciatambiendebeconservarsekasperskyregistrounacaidaregionalde7enintentosderansomwareens"
+  },
+  {
+    "block_id": "B049",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      11
+    ],
+    "matching_prefix": "losinformescomercialesaportanobservacionquenosiemprellegaalosmediosoalregistrolapoliticadeinformacio"
+  },
+  {
+    "block_id": "B050",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      2,
+      11
+    ],
+    "matching_prefix": "5digitalizacionaperturaeconomicayemprendimiento"
+  },
+  {
+    "block_id": "B051",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      11
+    ],
+    "matching_prefix": "lascifraspreliminaresdeconatelparaelcuartotrimestrede2025estiman24929532usuariosdeinternetfrentea228"
+  },
+  {
+    "block_id": "B052",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      11
+    ],
+    "matching_prefix": "banescodeclaramasde2300millonesdeoperacionesenelprimersemestrede2026concrecimientointeranualde1071y4"
+  },
+  {
+    "block_id": "B053",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      11
+    ],
+    "matching_prefix": "elanalisismacroeconomicodelpnudpublicadoenagostode2026describereaperturaexternagradualyreformasparaa"
+  },
+  {
+    "block_id": "B054",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      11
+    ],
+    "matching_prefix": "laactividadtecnologicaidentificabletampocoequivaleaunaugedetodoslosemprendimientosiesareporto34start"
+  },
+  {
+    "block_id": "B055",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      12
+    ],
+    "matching_prefix": "lahipotesismasutilserefierealvalorylainterdependenciadelosactivosdigitalesunaplataformaconusuariosco"
+  },
+  {
+    "block_id": "B056",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      2,
+      12
+    ],
+    "matching_prefix": "6capacidadesnacionalesyevidenciauniversitaria"
+  },
+  {
+    "block_id": "B057",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      12
+    ],
+    "matching_prefix": "compromisosdocumentadosycapacidadesoperativas"
+  },
+  {
+    "block_id": "B058",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      12
+    ],
+    "matching_prefix": "elglobalcybersecurityindex2024delaunioninternacionaldetelecomunicacionesubicavenezuelaenelnivelt4evo"
+  },
+  {
+    "block_id": "B059",
+    "kind": "table",
+    "start_pages_by_text_match": [
+      12
+    ],
+    "matching_prefix": "tabla6pilaresdevenezuelaengci2024"
+  },
+  {
+    "block_id": "B060",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      12
+    ],
+    "matching_prefix": "lafichancsiactualizadael15deagostode2025asigna2417puntosyreconoceinstrumentosinstitucionalesvencerty"
+  },
+  {
+    "block_id": "B061",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      12
+    ],
+    "matching_prefix": "eldecretodeagostode2024creoelconsejonacionaldeciberseguridadcomoorganoasesordelapresidenciayleasigno"
+  },
+  {
+    "block_id": "B062",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      13
+    ],
+    "matching_prefix": "loquepermitenconcluirlosestudioslocales"
+  },
+  {
+    "block_id": "B063",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      13
+    ],
+    "matching_prefix": "darmasregnaultetal2025analizaroncompetenciasdigitalesen127estudiantesdecarrerastecnicasdeunauniversi"
+  },
+  {
+    "block_id": "B064",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      13
+    ],
+    "matching_prefix": "duranaponteetal2026conautoresdeusbyunimetestudiaronveinteprofesoresdeunainstitucioneducativaidentifi"
+  },
+  {
+    "block_id": "B065",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      13
+    ],
+    "matching_prefix": "lasmemoriasdecienciasucvde2024incluyenunaconferenciademigueltorrealbaafiliadoausbsobreparadigmasdese"
+  },
+  {
+    "block_id": "B066",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      13
+    ],
+    "matching_prefix": "unarticulodeurbefechadoen2026informaconocimientooperativosatisfactorioybrechasfrenteavectorescomplej"
+  },
+  {
+    "block_id": "B067",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      13
+    ],
+    "matching_prefix": "enlasjornadasdetelecomucabdemarzode2026profesionalesdemovistarmencionaronataquesaaplicacionesyadvirt"
+  },
+  {
+    "block_id": "B068",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      2,
+      14
+    ],
+    "matching_prefix": "7protecciondedatosygobernanza"
+  },
+  {
+    "block_id": "B069",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      14
+    ],
+    "matching_prefix": "venezuelatienederechosydisposicionesqueprotegendatosyprivacidadelarticulo28delaconstitucionreconocea"
+  },
+  {
+    "block_id": "B070",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      14
+    ],
+    "matching_prefix": "lacuestionpendienteeslaarticulaciondeunregimenintegraldetratamientodedatosobligacionespreventivassup"
+  },
+  {
+    "block_id": "B071",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      14
+    ],
+    "matching_prefix": "unaagendadeprotecciondedatosdebeestablecerfinalidadesminimizacionretencionaccesoresponsabilidaddepro"
+  },
+  {
+    "block_id": "B072",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      2,
+      14
+    ],
+    "matching_prefix": "8inteligenciaartificialyreferenciasexternas"
+  },
+  {
+    "block_id": "B073",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      14
+    ],
+    "matching_prefix": "laiainfluyeentresplanosfacilitatareasdeataqueintroducesuperficiesnuevasenaplicacionesyagentesypuedef"
+  },
+  {
+    "block_id": "B074",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      14
+    ],
+    "matching_prefix": "ladeclaracionconjuntadeagenciasfiveeyespublicadaenjuniode2026refuerzalaprioridaddeidentidadesactuali"
+  },
+  {
+    "block_id": "B075",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      14
+    ],
+    "matching_prefix": "heidingetal2026compararoncampanasdephishingen101participantesloscorreospersonalizadosgeneradosporiao"
+  },
+  {
+    "block_id": "B076",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      15
+    ],
+    "matching_prefix": "eldesarrolloasistidorequiereverificacionindependientedelcodigoydesusdependenciasspracklenetal2025eva"
+  },
+  {
+    "block_id": "B077",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      15
+    ],
+    "matching_prefix": "losagentesconectadosacorreosbasesdedatosoherramientasdeaccionrequierenpermisosacotadosseparacionentr"
+  },
+  {
+    "block_id": "B078",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      15
+    ],
+    "matching_prefix": "lasreferenciasinternacionalescorroboranlaimportanciadevulnerabilidadesytercerosdbir2026analiza31861i"
+  },
+  {
+    "block_id": "B079",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      2,
+      15
+    ],
+    "matching_prefix": "9evaluaciondelatesis"
+  },
+  {
+    "block_id": "B080",
+    "kind": "table",
+    "start_pages_by_text_match": [
+      15
+    ],
+    "matching_prefix": "tabla7queestarespaldadoyquepermaneceabierto"
+  },
+  {
+    "block_id": "B081",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      16
+    ],
+    "matching_prefix": "latesisdebeformularsecomounabrechaentredependenciayproteccionelriesgopuedeaumentarpormasoportunidade"
+  },
+  {
+    "block_id": "B082",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      2,
+      16
+    ],
+    "matching_prefix": "10escenariosdepreparacionpara2027y2028"
+  },
+  {
+    "block_id": "B083",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      16
+    ],
+    "matching_prefix": "losescenariossonherramientasdeplanificacionnopronosticosestadisticosniprobabilidadescalculadaselhori"
+  },
+  {
+    "block_id": "B084",
+    "kind": "table",
+    "start_pages_by_text_match": [
+      17
+    ],
+    "matching_prefix": "tabla8escenariosysenalesquedebenobservarse"
+  },
+  {
+    "block_id": "B085",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      17
+    ],
+    "matching_prefix": "laplanificaciondebecontemplarserviciospublicossaludeducaciontelecomunicacionesbancayenergiajuntoconp"
+  },
+  {
+    "block_id": "B086",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      2,
+      17
+    ],
+    "matching_prefix": "11agendanacionaldepreparacion"
+  },
+  {
+    "block_id": "B087",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      17
+    ],
+    "matching_prefix": "primeros90dias"
+  },
+  {
+    "block_id": "B088",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      17
+    ],
+    "matching_prefix": "cadaorganizaciondebenombrarunresponsableconcapacidaddeescalardecisionesidentificarsusservicioscritic"
+  },
+  {
+    "block_id": "B089",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      17
+    ],
+    "matching_prefix": "debeprobarselarestauraciondealmenoslosserviciosprioritariosdesdecopiasaisladasyprepararcontactosymen"
+  },
+  {
+    "block_id": "B090",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      18
+    ],
+    "matching_prefix": "detresadocemeses"
+  },
+  {
+    "block_id": "B091",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      18
+    ],
+    "matching_prefix": "losreguladoresfuncionesnacionalesderespuestagremiosyuniversidadesdebenconstruirunintercambiooperativ"
+  },
+  {
+    "block_id": "B092",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      18
+    ],
+    "matching_prefix": "lasorganizacionesdebenincorporarseguridadyprivacidadalciclodedesarrolloyaloscontratosdeproveedoresre"
+  },
+  {
+    "block_id": "B093",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      18
+    ],
+    "matching_prefix": "laformaciondebeconectariesayotrasescuelasdegestionconfacultadestecnicasgremiosyequiposoperativoselco"
+  },
+  {
+    "block_id": "B094",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      18
+    ],
+    "matching_prefix": "dedoceaveinticuatromeses"
+  },
+  {
+    "block_id": "B095",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      18
+    ],
+    "matching_prefix": "seproponerevisaryarticularelmarcodetratamientodedatossupervisionyresponsabilidadesconparticipacionte"
+  },
+  {
+    "block_id": "B096",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      18
+    ],
+    "matching_prefix": "elprogramadeiadebemantenerinventariodeusosdatosypermisosevaluarproveedoresynuevasherramientasycompro"
+  },
+  {
+    "block_id": "B097",
+    "kind": "table",
+    "start_pages_by_text_match": [
+      19
+    ],
+    "matching_prefix": "tabla9responsabilidadespropuestasyresultadosverificables"
+  },
+  {
+    "block_id": "B098",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      2,
+      19
+    ],
+    "matching_prefix": "12comomedirelprogresoyvalidarlahipotesis"
+  },
+  {
+    "block_id": "B099",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      19
+    ],
+    "matching_prefix": "unsistemanacionaldemediciondebesepararintentosincidentesconfirmadosalegacionesorganizacionesafectada"
+  },
+  {
+    "block_id": "B100",
+    "kind": "table",
+    "start_pages_by_text_match": [
+      19
+    ],
+    "matching_prefix": "tabla10indicadoresparainformessucesivos"
+  },
+  {
+    "block_id": "B101",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      20
+    ],
+    "matching_prefix": "paraprobarlahipotesiscausalsenecesitaseguimientodeorganizacionescondistintasexposicionesdigitalesmed"
+  },
+  {
+    "block_id": "B102",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      2,
+      20
+    ],
+    "matching_prefix": "13limitesydecisioneseditoriales"
+  },
+  {
+    "block_id": "B103",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      20
+    ],
+    "matching_prefix": "laevidenciatienesesgosdepublicaciondeteccionyseleccionelregistrofavorecehechosvisibleslosproveedores"
+  },
+  {
+    "block_id": "B104",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      21
+    ],
+    "matching_prefix": "seexcluyeroncomohechosconsolidadoslosrankingsnacionalessinindiceidentificablelaconversiondel80deafec"
+  },
+  {
+    "block_id": "B105",
+    "kind": "paragraph",
+    "start_pages_by_text_match": [
+      21
+    ],
+    "matching_prefix": "unaactualizaciondeberaincorporarinformacionoficialnuevametodologiasdelosagregadossectorialesyresulta"
+  },
+  {
+    "block_id": "B106",
+    "kind": "heading",
+    "start_pages_by_text_match": [
+      2,
+      21
+    ],
+    "matching_prefix": "anexoglosario"
+  },
+  {
+    "block_id": "B107",
+    "kind": "table",
+    "start_pages_by_text_match": [
+      21
+    ],
+    "matching_prefix": "terminosutilizadosenelinforme"
+  }
+]

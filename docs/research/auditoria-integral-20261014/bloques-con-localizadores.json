@@ -1,0 +1,1174 @@
+[
+  {
+    "block_index": 0,
+    "block_id": "B001",
+    "kind": "heading",
+    "text": "Resumen ejecutivo",
+    "level": 1
+  },
+  {
+    "block_index": 1,
+    "block_id": "B002",
+    "kind": "paragraph",
+    "text": "Venezuela necesita fortalecer su preparación frente a incidentes cibernéticos. La evidencia disponible documenta exposición de datos en servicios digitales, fraude por ingeniería social, intrusiones dirigidas y capacidades nacionales desiguales. También muestra iniciativas de formación, coordinación bancaria y controles empresariales que pueden servir de base para una respuesta más amplia. La preparación debe proteger la continuidad de los servicios, los derechos de las personas y la confianza necesaria para invertir e innovar."
+  },
+  {
+    "block_index": 2,
+    "block_id": "B003",
+    "kind": "paragraph",
+    "text": "La consulta directa de RegistroCiberVE del 14 de octubre de 2026 contiene <b>389 fichas incluidas, 268 organizaciones vinculadas y 1.760 registros de fuentes</b>. Es una base documental de eventos y alegaciones revisadas, con distintos niveles de certeza. No equivale a 389 ataques exitosos certificados ni a un censo de todo lo ocurrido en el país. El vector permanece desconocido en 331 fichas y la severidad en 245; estas lagunas impiden calcular con rigor la evolución nacional de daños y mecanismos. (<a href=\"#ref-registro-estadisticas\">RegistroCiberVE, 2026b</a>)."
+  },
+  {
+    "block_index": 3,
+    "block_id": "B004",
+    "kind": "paragraph",
+    "text": "Los reportes públicos de la Asociación Bancaria de Venezuela amplían la observación más allá de los casos divulgados individualmente. El gremio señala que la ingeniería social representa el 90 % de las incidencias registradas en su ámbito durante 2025 y el primer trimestre de 2026, pero no publica el número de casos ni una serie reproducible. El III Congreso Internacional de Ciberseguridad, celebrado el 26 de mayo de 2026, aportó testimonios de Cashea y Digitel sobre incidentes y preparación. Son evidencias sectoriales útiles, con un alcance diferente del registro. (<a href=\"#ref-abv-incidencias\">Asociación Bancaria de Venezuela [ABV], 2026b</a>; <a href=\"#ref-abv-congreso\">ABV, 2026c</a>)."
+  },
+  {
+    "block_index": 4,
+    "block_id": "B005",
+    "kind": "paragraph",
+    "text": "La expansión digital está mejor documentada que un supuesto auge general del emprendimiento. CONATEL estima un aumento interanual de 8,89 % en usuarios de internet en el cuarto trimestre de 2025. El PNUD describe en 2026 una reapertura gradual y reformas orientadas a ampliar la participación privada. Sin embargo, GEM registra una reducción de la actividad emprendedora temprana: 22,7 % en 2023, 11,7 % en 2024 y 7,7 % en 2025. Estos datos respaldan examinar dependencia, integración y concentración de información; no permiten asumir un crecimiento uniforme de todas las startups. (<a href=\"#ref-conatel\">Comisión Nacional de Telecomunicaciones [CONATEL], 2026</a>; <a href=\"#ref-pnud\">Programa de las Naciones Unidas para el Desarrollo [PNUD], 2026</a>; <a href=\"#ref-iesa-gem\">Instituto de Estudios Superiores de Administración [IESA], s. f.-b</a>)."
+  },
+  {
+    "block_index": 5,
+    "block_id": "B006",
+    "kind": "callout",
+    "text": "Tesis respaldada de forma parcial y condicional: si la digitalización, la integración de terceros y la adopción de IA avanzan más rápido que la protección de datos, el desarrollo seguro y la capacidad de respuesta, Venezuela ampliará su exposición y el daño potencial de los incidentes. La evidencia no demuestra todavía una tasa nacional de crecimiento ni permite atribuir causalmente los incidentes actuales a la apertura económica o a la IA."
+  },
+  {
+    "block_index": 6,
+    "block_id": "B007",
+    "kind": "paragraph",
+    "text": "La agenda inmediata comprende controles de identidad y autorización, revisión de APIs, reducción de datos innecesarios, copias de seguridad con restauración probada y protocolos de comunicación. En el plano nacional requiere coordinación operativa, reportes confidenciales verificables, reglas claras sobre tratamiento de datos y formación que incluya gerentes, desarrolladores y ciudadanía. El éxito debe medirse mediante continuidad, recuperación y reducción de daños; un aumento inicial de reportes también puede representar una mejora de la visibilidad."
+  },
+  {
+    "block_index": 7,
+    "block_id": "B008",
+    "kind": "heading",
+    "text": "1 Alcance y método",
+    "level": 1
+  },
+  {
+    "block_index": 8,
+    "block_id": "B009",
+    "kind": "paragraph",
+    "text": "Este diagnóstico tiene alcance nacional y está dirigido a autoridades, empresas, universidades y ciudadanía. Prioriza publicaciones de 2025 y 2026 disponibles hasta el 14 de octubre de 2026. Incorpora antecedentes de 2024 y textos normativos o marcos técnicos anteriores cuando siguen siendo necesarios para interpretar la evidencia. Las conclusiones integran investigación documental y análisis descriptivo; no proceden de una encuesta nacional nueva ni de una auditoría de las infraestructuras afectadas."
+  },
+  {
+    "block_index": 9,
+    "block_id": "B010",
+    "kind": "paragraph",
+    "text": "Se revisaron el registro publicado y su lógica de consulta; documentos de la ABV, CONATEL, Banesco, IESA y universidades venezolanas; informes de proveedores; índices institucionales; y artículos científicos con ficha editorial o identificador verificable. La búsqueda dirigida incluyó IESA, UCV, USB, UCAB, URBE, Universidad de Carabobo y otras publicaciones venezolanas. Se contrastaron fechas, población estudiada, unidades y métodos. Los análisis internacionales se utilizan para examinar mecanismos y opciones de preparación, conservando su ámbito geográfico."
+  },
+  {
+    "block_index": 10,
+    "block_id": "B011",
+    "kind": "paragraph",
+    "text": "La extracción del registro se obtuvo de los endpoints públicos de estadísticas y paginación, y se contrastó con el navegador en vivo. Las siete páginas sumaron 389 identificadores distintos, iguales al total de estadísticas. Se conservaron archivos y huellas SHA-256 para reproducir esta base. El manifiesto histórico del repositorio y las páginas indexadas en caché presentaban otros totales y no se utilizaron como base cuantitativa. El anexo de datos conserva la fecha y las condiciones de captura."
+  },
+  {
+    "block_index": 11,
+    "block_id": "B012",
+    "kind": "paragraph",
+    "text": "No se obtuvo acceso a informes empresariales confidenciales. La evidencia sobre hechos no publicados caso por caso procede de agregados difundidos por organizaciones, testimonios públicos y análisis técnicos de víctimas no identificadas. Las notas oficiales del congreso fueron revisadas; no se verificaron grabaciones individuales de todas las ponencias. Esta distinción evita presentar como investigación privada lo que es información pública sobre experiencias internas."
+  },
+  {
+    "block_index": 12,
+    "block_id": "B013",
+    "kind": "table",
+    "caption": "Tabla 1 Unidades de evidencia utilizadas",
+    "headers": [
+      "Unidad",
+      "Qué permite establecer",
+      "Límite principal"
+    ],
+    "rows": [
+      [
+        "Ficha del registro",
+        "Existencia de un evento o alegación documentada y su procedencia",
+        "La inclusión no certifica todos los detalles ni un ataque exitoso"
+      ],
+      [
+        "Admisión de una organización",
+        "Su versión sobre ocurrencia, alcance y respuesta",
+        "Puede requerir corroboración independiente"
+      ],
+      [
+        "Análisis técnico de una intrusión o malware",
+        "Artefactos, capacidades y hechos observados por el investigador",
+        "Atribución, victimología y pérdidas pueden permanecer incompletas"
+      ],
+      [
+        "Agregado sectorial",
+        "Patrones dentro de los casos reportados por participantes",
+        "Sin universo o denominadores no estima incidencia nacional"
+      ],
+      [
+        "Telemetría comercial",
+        "Detecciones en productos y sensores de un proveedor",
+        "Eventos repetibles y cobertura comercial desigual"
+      ],
+      [
+        "Encuesta o estudio científico",
+        "Resultados para su muestra y diseño",
+        "Representatividad, autopercepción y transferibilidad deben evaluarse"
+      ]
+    ],
+    "note": ""
+  },
+  {
+    "block_index": 13,
+    "block_id": "B014",
+    "kind": "heading",
+    "text": "2 Qué muestra el registro publicado",
+    "level": 1
+  },
+  {
+    "block_index": 14,
+    "block_id": "B015",
+    "kind": "paragraph",
+    "text": "El registro conserva memoria verificable de actividad contra sistemas, servicios, cuentas y datos. Su alcance editorial permite incluir alegaciones específicas con incertidumbre explícita. Mantiene fuera de los totales principales los registros pendientes o excluidos, incluidos contextos de campañas agregadas y eventos fuera de alcance. Por ello, las siguientes cifras se refieren al conjunto incluido disponible en la consulta, sin añadir los agregados de ABV o proveedores. (<a href=\"#ref-registro-indice\">RegistroCiberVE, 2026e</a>)."
+  },
+  {
+    "block_index": 15,
+    "block_id": "B016",
+    "kind": "table",
+    "caption": "Tabla 2 Base documental y calidad de los campos",
+    "headers": [
+      "Indicador",
+      "Valor al corte",
+      "Interpretación"
+    ],
+    "rows": [
+      [
+        "Fichas incluidas",
+        "389",
+        "Unidad documental con revisión editorial"
+      ],
+      [
+        "Organizaciones vinculadas",
+        "268",
+        "Entidades del registro; no organizaciones únicas de todo el país"
+      ],
+      [
+        "Identificadores de actores vinculados",
+        "94",
+        "Incluye identidades y etiquetas del catálogo; no 94 autores certificados"
+      ],
+      [
+        "Registros de fuentes",
+        "1.760",
+        "Referencias vinculadas; no necesariamente fuentes independientes"
+      ],
+      [
+        "Eventos de cronología",
+        "691",
+        "Fases y publicaciones; no incidentes adicionales"
+      ],
+      [
+        "Vector desconocido",
+        "331 de 389 · 85,1 %",
+        "La mecánica de acceso no está suficientemente determinada"
+      ],
+      [
+        "Severidad desconocida",
+        "245 de 389 · 63,0 %",
+        "No corresponde interpretar desconocido como leve"
+      ],
+      [
+        "Fichas con alguna fuente oficial",
+        "49",
+        "Presencia documental; no mide toda la comunicación privada"
+      ]
+    ],
+    "note": "Fuente: extracción de estadísticas públicas, 14 de octubre de 2026. Porcentajes calculados sobre 389 fichas. (<a href=\"#ref-registro-estadisticas\">RegistroCiberVE, 2026b</a>)."
+  },
+  {
+    "block_index": 16,
+    "block_id": "B017",
+    "kind": "table",
+    "caption": "Tabla 3 Fichas por año de la fecha canónica",
+    "headers": [
+      "Año",
+      "Fichas",
+      "Año",
+      "Fichas"
+    ],
+    "rows": [
+      [
+        "2011",
+        "5",
+        "2012",
+        "1"
+      ],
+      [
+        "2013",
+        "2",
+        "2014",
+        "2"
+      ],
+      [
+        "2016",
+        "7",
+        "2017",
+        "49"
+      ],
+      [
+        "2018",
+        "8",
+        "2019",
+        "7"
+      ],
+      [
+        "2020",
+        "5",
+        "2021",
+        "8"
+      ],
+      [
+        "2022",
+        "11",
+        "2023",
+        "24"
+      ],
+      [
+        "2024",
+        "109",
+        "2025",
+        "54"
+      ],
+      [
+        "2026 hasta el corte",
+        "95",
+        "Sin fecha canónica",
+        "2"
+      ]
+    ],
+    "note": "No hay fichas fechadas en 2015. La fecha canónica prioriza la fecha principal del registro, después la reivindicación y después el primer reporte público; puede fechar una divulgación y no la intrusión. Fuente: cálculo propio sobre el índice extraído. (<a href=\"#ref-registro-indice\">RegistroCiberVE, 2026e</a>)."
+  },
+  {
+    "block_index": 17,
+    "block_id": "B018",
+    "kind": "paragraph",
+    "text": "En los periodos comparables de enero a septiembre hay 28 fichas fechadas en 2025 y 92 en 2026. La observación permite afirmar que el conjunto contiene más registros asociados a 2026. Para convertirla en una tasa de crecimiento de ataques haría falta mantener constante la cobertura, revisar duplicaciones y fechas, y separar casos confirmados de alegaciones. La concentración de 109 fichas en 2024 y la reducción posterior ilustran que la serie documental no tiene una trayectoria ascendente uniforme."
+  },
+  {
+    "block_index": 18,
+    "block_id": "B019",
+    "kind": "figure",
+    "caption": "Figura 1 Fichas documentales en periodos comparables",
+    "values": [
+      {
+        "label": "Enero a septiembre de 2025",
+        "value": 28
+      },
+      {
+        "label": "Enero a septiembre de 2026",
+        "value": 92
+      }
+    ],
+    "note": "Conteo de fichas del registro según su fecha canónica. No representa una tasa nacional de ataques confirmados."
+  },
+  {
+    "block_index": 19,
+    "block_id": "B020",
+    "kind": "table",
+    "caption": "Tabla 4 Sectores vinculados a fichas incluidas",
+    "headers": [
+      "Sector",
+      "Fichas",
+      "Sector",
+      "Fichas"
+    ],
+    "rows": [
+      [
+        "Gobierno",
+        "141",
+        "Comunicaciones",
+        "81"
+      ],
+      [
+        "Finanzas",
+        "40",
+        "Consumo discrecional",
+        "24"
+      ],
+      [
+        "Otro",
+        "20",
+        "Consumo básico",
+        "17"
+      ],
+      [
+        "Industriales",
+        "17",
+        "Educación",
+        "13"
+      ],
+      [
+        "Salud",
+        "9",
+        "Desconocido",
+        "9"
+      ],
+      [
+        "Tecnología de información",
+        "8",
+        "Energía",
+        "5"
+      ],
+      [
+        "Materiales",
+        "4",
+        "Servicios públicos",
+        "1"
+      ]
+    ],
+    "note": "Fuente: estadísticas del registro. Una ficha puede vincular organizaciones de más de un sector; las categorías no deben asumirse mutuamente excluyentes en futuros cortes. Los totales de este corte suman 389. (<a href=\"#ref-registro-estadisticas\">RegistroCiberVE, 2026b</a>)."
+  },
+  {
+    "block_index": 20,
+    "block_id": "B021",
+    "kind": "paragraph",
+    "text": "Gobierno, comunicaciones y finanzas concentran buena parte de la documentación visible. Esto señala ámbitos relevantes para la preparación, pero también refleja exposición pública y facilidad de encontrar fuentes. No demuestra que tengan las mayores tasas de incidencia por organización: faltan denominadores sectoriales y cobertura comparable. La posición de salud o energía, con pocos registros, tampoco acredita un riesgo pequeño."
+  },
+  {
+    "block_index": 21,
+    "block_id": "B022",
+    "kind": "paragraph",
+    "text": "Las clasificaciones más frecuentes incluyen filtración de información confidencial, con 55 fichas; alegación no confirmada de actor, con 32; y caída o retiro de sitio web, con 29. Los rótulos y las descripciones deben leerse juntos: una clasificación general de filtración puede conservar dudas sobre autenticidad o magnitud. Para valorar daños no basta con sumar etiquetas de ataque."
+  },
+  {
+    "block_index": 22,
+    "block_id": "B023",
+    "kind": "table",
+    "caption": "Tabla 5 Procedencia y disponibilidad de evidencia",
+    "headers": [
+      "Categoría de fuente",
+      "Registros",
+      "Campo de evidencia",
+      "Cobertura"
+    ],
+    "rows": [
+      [
+        "Reportes de medios",
+        "670",
+        "Con fecha de publicación",
+        "1.535 de 1.760"
+      ],
+      [
+        "Redes sociales",
+        "327",
+        "Con fecha de consulta",
+        "1.736 de 1.760"
+      ],
+      [
+        "Investigación de seguridad",
+        "292",
+        "Con explicación de incertidumbre",
+        "1.760 de 1.760"
+      ],
+      [
+        "Registro público",
+        "151",
+        "Fichas con 1 fuente",
+        "28"
+      ],
+      [
+        "Reivindicación de actor",
+        "137",
+        "Fichas con 2 o 3 fuentes",
+        "140"
+      ],
+      [
+        "Archivo",
+        "107",
+        "Fichas con 4 o 5 fuentes",
+        "108"
+      ],
+      [
+        "Comunicado oficial",
+        "65",
+        "Fichas con 6 o más fuentes",
+        "113"
+      ],
+      [
+        "Otro",
+        "11",
+        "Referencias archivadas formalmente",
+        "128 de 1.760"
+      ]
+    ],
+    "note": "Las categorías cuentan registros de referencia. Varias notas pueden reproducir una sola declaración o publicación. La cantidad no reemplaza la independencia de la evidencia. (<a href=\"#ref-registro-estadisticas\">RegistroCiberVE, 2026b</a>)."
+  },
+  {
+    "block_index": 23,
+    "block_id": "B024",
+    "kind": "paragraph",
+    "text": "Los campos agregados de impacto contienen 136 fichas con exfiltración alegada, una con exfiltración marcada como confirmada y 84 con interrupción de servicio registrada. Son campos codificados y no un inventario forense exhaustivo. El total estructurado de registros expuestos es cero porque no hay cantidades admitidas en ese campo; no significa ausencia de filtraciones. Las pérdidas monetarias, personas únicas afectadas y horas de interrupción no están suficientemente completas para estimar un costo nacional. La interpretación sustantiva exige revisar las fuentes y descripciones de cada caso."
+  },
+  {
+    "block_index": 24,
+    "block_id": "B025",
+    "kind": "heading",
+    "text": "3 Casos que explican los mecanismos de riesgo",
+    "level": 1
+  },
+  {
+    "block_index": 25,
+    "block_id": "B026",
+    "kind": "paragraph",
+    "text": "Los siguientes casos fueron seleccionados por su capacidad de explicar exposición, respuesta y límites de conocimiento. Complementan el análisis de todas las fichas, sin afirmar una nueva verificación forense de cada entrada. Los datos personales procedentes de filtraciones no fueron descargados ni reproducidos."
+  },
+  {
+    "block_index": 26,
+    "block_id": "B027",
+    "kind": "heading",
+    "text": "Cashea y los controles de acceso en APIs",
+    "level": 2
+  },
+  {
+    "block_index": 27,
+    "block_id": "B028",
+    "kind": "paragraph",
+    "text": "Cashea confirmó una exfiltración en Merchant Web activa entre el 30 de enero y el 21 de febrero de 2026. Su informe identifica credenciales válidas de un empleado de un comercio aliado, comprometidas fuera de la plataforma; consultas automatizadas; controles insuficientes de autenticación y autorización; ausencia de limitación de tasas; y duración excesiva de tokens. La empresa reconoce exposición de nombres, cédulas, teléfonos, órdenes y datos operativos de comercios, y descarta compromiso de contraseñas, infraestructura cloud y procesamiento de pagos. Es la versión técnica de la víctima; no se publicó el informe forense completo ni un conteo independiente de afectados. (<a href=\"#ref-cashea\">Cashea, s. f.</a>)."
+  },
+  {
+    "block_index": 28,
+    "block_id": "B029",
+    "kind": "paragraph",
+    "text": "El caso muestra que una credencial legítima puede convertirse en acceso abusivo si los permisos permiten consultar información ajena. Sus controles correctivos deben probar aislamiento entre comercios y usuarios, además de autenticar al solicitante. Las cifras de 79 millones de registros y 46,5 GB reclamadas por un actor no se adoptan como conteos confirmados ni como número de personas. La republicación de mayo pertenece a la historia del mismo reclamo y no acredita una segunda intrusión. (<a href=\"#ref-registro-cashea\">RegistroCiberVE, 2026c</a>; <a href=\"#ref-owasp-api\">OWASP Foundation, 2023</a>)."
+  },
+  {
+    "block_index": 29,
+    "block_id": "B030",
+    "kind": "heading",
+    "text": "Yummy y el alcance preciso de una exposición",
+    "level": 2
+  },
+  {
+    "block_index": 30,
+    "block_id": "B031",
+    "kind": "paragraph",
+    "text": "La ficha de Yummy recoge una aclaratoria pública de su cofundador sobre filtración de nombres y fotos de perfil de aproximadamente 30.000 conductores, detectada en marzo de 2026. También conserva la exclusión empresarial de otros campos y las limitaciones para autenticar al actor y el mecanismo. El informe mantiene ese alcance atribuido; no lo transforma en filtración de toda la base ni en compromiso de pagos. Incluso un conjunto acotado puede facilitar suplantación y acoso, riesgos que requieren comunicación específica a las personas afectadas. (<a href=\"#ref-registro-yummy\">RegistroCiberVE, 2026d</a>)."
+  },
+  {
+    "block_index": 31,
+    "block_id": "B032",
+    "kind": "heading",
+    "text": "Digitel y la preparación antes de una crisis",
+    "level": 2
+  },
+  {
+    "block_index": 32,
+    "block_id": "B033",
+    "kind": "paragraph",
+    "text": "En el panel del congreso bancario de 2026, Gabriel Díaz, representante de Digitel, reconoció que la organización no estaba preparada para la magnitud del incidente vivido y describió cambios posteriores en gobernanza y ejercicios. Ernesto Vincelli, de Cashea, destacó la comunicación temprana y el informe técnico público. Estos testimonios empresariales permiten identificar aprendizajes de gestión. No autorizan sumar nuevos incidentes al registro ni medir la preparación de todo el sector. (<a href=\"#ref-abv-congreso\">ABV, 2026c</a>)."
+  },
+  {
+    "block_index": 33,
+    "block_id": "B034",
+    "kind": "heading",
+    "text": "PDVSA y la separación entre hecho impacto y atribución",
+    "level": 2
+  },
+  {
+    "block_index": 34,
+    "block_id": "B035",
+    "kind": "paragraph",
+    "text": "PDVSA comunicó un ciberataque contra su sistema administrativo el 15 de diciembre de 2025 y negó afectación operativa. La ficha del registro conserva, por separado, versiones de medios que describen trabajo manual y dificultades de coordinación. El ataque reportado, el alcance operativo y su autoría tienen distintos grados de respaldo. La atribución estatal a Estados Unidos no cuenta con evidencia técnica pública independiente suficiente para adoptarla como conclusión de este informe. Tampoco hay prueba pública que vincule ese episodio con Lotus Wiper. (<a href=\"#ref-registro-pdvsa\">RegistroCiberVE, 2026a</a>)."
+  },
+  {
+    "block_index": 35,
+    "block_id": "B036",
+    "kind": "heading",
+    "text": "Espionaje y malware destructivo en objetivos venezolanos",
+    "level": 2
+  },
+  {
+    "block_index": 36,
+    "block_id": "B037",
+    "kind": "paragraph",
+    "text": "Arctic Wolf Labs investigó una intrusión de junio de 2026 contra una organización venezolana de comunicaciones no identificada. Documentó GoCaracal junto con Bandook, funciones de recolección y acceso remoto, y mecanismos de resiliencia de infraestructura. Vinculó la actividad con Dark Caracal con confianza media. La investigación aporta evidencia de sofisticación existente, con una víctima y un alcance delimitados; no demuestra que todos los ataques venezolanos sean avanzados ni que se haya utilizado IA. (<a href=\"#ref-arctic\">Arctic Wolf Labs, 2026</a>)."
+  },
+  {
+    "block_index": 37,
+    "block_id": "B038",
+    "kind": "paragraph",
+    "text": "ESET documentó en septiembre de 2026 el despliegue de SparroWocky contra entidades gubernamentales latinoamericanas, incluida Venezuela, desde al menos agosto de 2025. Atribuyó la campaña a FamousSparrow con confianza alta. Esa atribución técnica debe distinguirse de sus interpretaciones sobre alineación estatal y motivación geopolítica. Las publicaciones sucesivas sobre el grupo pueden describir actividad solapada y no se suman como víctimas independientes. (<a href=\"#ref-sparrow\">Côté Cyr & Dumont, 2026</a>)."
+  },
+  {
+    "block_index": 38,
+    "block_id": "B039",
+    "kind": "paragraph",
+    "text": "Kaspersky publicó en abril de 2026 un análisis de Lotus Wiper a partir de artefactos asociados a una campaña dirigida al sector venezolano de energía y servicios públicos. El malware elimina mecanismos de recuperación y destruye datos. La víctima y el operador no quedaron identificados públicamente. La existencia de esa capacidad justifica preparar recuperación aislada y proteger privilegios administrativos; no acredita sabotaje de toda la red eléctrica ni permite identificar a PDVSA como víctima del malware. (<a href=\"#ref-lotus\">GReAT, 2026</a>)."
+  },
+  {
+    "block_index": 39,
+    "block_id": "B040",
+    "kind": "heading",
+    "text": "4 Qué aportan los reportes sectoriales y empresariales",
+    "level": 1
+  },
+  {
+    "block_index": 40,
+    "block_id": "B041",
+    "kind": "heading",
+    "text": "Banca y experiencias no divulgadas individualmente",
+    "level": 2
+  },
+  {
+    "block_index": 41,
+    "block_id": "B042",
+    "kind": "paragraph",
+    "text": "La ABV publicó en abril de 2025 datos de bancos asociados del último cuatrimestre de 2024: ingeniería social en 92 % de incidencias y, dentro del phishing, perfiles falsos en 75 %, webs fraudulentas en 14 % y correo en 11 %. Señaló un aumento de phishing de 20,4 % en octubre frente a septiembre y una caída de 26,9 % en noviembre después de una campaña preventiva. No publicó conteos, cobertura bancaria ni una comparación controlada que demuestre el efecto causal de la campaña. El 80 % referido a personas naturales describe la composición de afectados; no significa que el 80 % de los venezolanos haya sido víctima. (<a href=\"#ref-abv-2025\">ABV, 2025</a>)."
+  },
+  {
+    "block_index": 42,
+    "block_id": "B043",
+    "kind": "paragraph",
+    "text": "Las Jornadas Extramuros de mayo de 2026 presentaron incidencias bancarias de 2025 y el primer trimestre de 2026, con 90 % asociado a ingeniería social. También describieron una concentración atípica contra personas jurídicas en el segundo trimestre de 2025 mediante buscadores y perfiles suplantados. Son señales para priorizar verificación de identidad y canales, con un universo interno cuya dimensión no está publicada. La diferencia entre 92 % y 90 % no se interpreta como cambio estadístico nacional. (<a href=\"#ref-abv-incidencias\">ABV, 2026b</a>)."
+  },
+  {
+    "block_index": 43,
+    "block_id": "B044",
+    "kind": "paragraph",
+    "text": "El III Congreso se celebró el 26 de mayo de 2026, después de la segunda edición del 20 de mayo de 2025. La convocatoria de 2026 situó la IA agéntica y las nuevas oportunidades comerciales en su agenda. El encuentro y sus notas aportan experiencias y prioridades profesionales, sin sustituir una serie de incidentes. En agosto, la ABV estimó que no más del 10 % de empresas tenía formalmente definida la función de dirección de seguridad. Al no publicar método ni muestra, ese porcentaje se conserva como estimación institucional y no como censo de empresas protegidas. (<a href=\"#ref-abv-agenda\">ABV, 2026a</a>; <a href=\"#ref-abv-ciso\">ABV, 2026d</a>)."
+  },
+  {
+    "block_index": 44,
+    "block_id": "B045",
+    "kind": "heading",
+    "text": "Encuestas y telemetría comercial",
+    "level": 2
+  },
+  {
+    "block_index": 45,
+    "block_id": "B046",
+    "kind": "paragraph",
+    "text": "ESET Security Report 2025 reunió 3.034 profesionales de 15 países: 27 % manifestó un ciberataque en el último año. La edición 2026 obtuvo 1.563 respuestas asociadas a unas 962 organizaciones de diez países, incluida Venezuela. Su 52,7 % se refiere a respuestas que detectaron intentos en doce meses, no a 824 organizaciones únicas sobre 962. El 73 % de phishing e ingeniería social corresponde al subconjunto que registró incidentes. No existe desglose venezolano suficiente ni equivalencia de variables para inferir una duplicación anual del riesgo. (<a href=\"#ref-eset2025\">ESET, 2025</a>; <a href=\"#ref-eset2026\">ESET, 2026</a>)."
+  },
+  {
+    "block_index": 46,
+    "block_id": "B047",
+    "kind": "paragraph",
+    "text": "Fortinet informa 2.090 millones de detecciones de botnets en América Latina en su panorama 2026, basado en 2025, y enumera Venezuela entre países de concentración. Son contactos detectados con infraestructura de comando y control, potencialmente repetidos por un mismo equipo. Sin normalización por sensores y usuarios no permiten un conteo nacional de víctimas ni un ranking universal de ciberataques. (<a href=\"#ref-fortinet\">Fortinet, 2026</a>)."
+  },
+  {
+    "block_index": 47,
+    "block_id": "B048",
+    "kind": "paragraph",
+    "text": "La contraevidencia también debe conservarse: Kaspersky registró una caída regional de 7 % en intentos de ransomware en su panorama 2025. Su nota llama al periodo doce meses, pero enumera agosto de 2024 a junio de 2025; esa inconsistencia impide recalcular tasas precisas. El resultado no describe Venezuela por separado y tampoco determina la evolución del daño, pero sí cuestiona una narrativa de crecimiento uniforme de todas las amenazas. (<a href=\"#ref-kaspersky-ransom\">Kaspersky, 2025</a>)."
+  },
+  {
+    "block_index": 48,
+    "block_id": "B049",
+    "kind": "paragraph",
+    "text": "Los informes comerciales aportan observación que no siempre llega a los medios o al registro. La política de información debe incorporar esa experiencia mediante intercambios agregados y verificables. Los totales sectoriales, las alertas y los casos individuales deben mantenerse separados hasta contar con identificadores y criterios de deduplicación."
+  },
+  {
+    "block_index": 49,
+    "block_id": "B050",
+    "kind": "heading",
+    "text": "5 Digitalización apertura económica y emprendimiento",
+    "level": 1
+  },
+  {
+    "block_index": 50,
+    "block_id": "B051",
+    "kind": "paragraph",
+    "text": "Las cifras preliminares de CONATEL para el cuarto trimestre de 2025 estiman 24.929.532 usuarios de internet, frente a 22.894.115 un año antes, y 4.140.291 suscripciones residenciales, frente a 3.623.553. El crecimiento de acceso amplía las posibilidades de interacción digital. Usuarios estimados, contratos y personas únicas no son unidades intercambiables: la fuente advierte duplicación entre modalidades. Estas estadísticas no indican cuántos sistemas son vulnerables. (<a href=\"#ref-conatel\">CONATEL, 2026</a>)."
+  },
+  {
+    "block_index": 51,
+    "block_id": "B052",
+    "kind": "paragraph",
+    "text": "Banesco declara más de 2.300 millones de operaciones en el primer semestre de 2026, con crecimiento interanual de 10,71 %, y 468 millones de operaciones de Pago Móvil. Incluye operaciones financieras, consultas y gestión, por lo que no deben presentarse todas como pagos. El volumen ilustra dependencia de canales digitales en una entidad, sin representar el sistema bancario completo. El mismo informe describe campañas antifraude, protección web, controles de bots y APIs y monitoreo continuo: evidencia corporativa de capacidades existentes, no una auditoría independiente de su eficacia. (<a href=\"#ref-banesco\">Banesco Banco Universal, 2026</a>)."
+  },
+  {
+    "block_index": 52,
+    "block_id": "B053",
+    "kind": "paragraph",
+    "text": "El análisis macroeconómico del PNUD publicado en agosto de 2026 describe reapertura externa gradual y reformas para ampliar participación privada, junto con fragilidades económicas y de infraestructura. Es contexto para un escenario de nuevas integraciones y servicios. No prueba una relación causal con ataques. La exposición dependerá de las plataformas desplegadas, los datos que acumulen y los controles incorporados en su operación. (<a href=\"#ref-pnud\">PNUD, 2026</a>)."
+  },
+  {
+    "block_index": 53,
+    "block_id": "B054",
+    "kind": "paragraph",
+    "text": "La actividad tecnológica identificable tampoco equivale a un auge de todos los emprendimientos. IESA reportó 34 startups que presentaron proyectos en Demo Days de EmprendeTECH al inicio de 2025. En paralelo, el resumen IESA y UCAB de GEM registra una TEA de 7,7 % en 2025, inferior a 11,7 % en 2024 y 22,7 % en 2023. TEA mide adultos de 18 a 64 años involucrados en negocios nacientes o nuevos. El indicador de propietarios de negocios establecidos inferior a 2 % no es una tasa longitudinal de supervivencia; no permite afirmar que fracase el 98,1 % de los negocios. (<a href=\"#ref-iesa-startups\">IESA, 2025</a>; <a href=\"#ref-iesa-gem\">IESA, s. f.-b</a>; <a href=\"#ref-gem\">Global Entrepreneurship Monitor [GEM], s. f.</a>)."
+  },
+  {
+    "block_index": 54,
+    "block_id": "B055",
+    "kind": "paragraph",
+    "text": "La hipótesis más útil se refiere al valor y la interdependencia de los activos digitales. Una plataforma con usuarios, comercios, pagos o documentos puede concentrar información sensible y ampliar el efecto de una credencial comprometida. Un proveedor común puede transmitir interrupciones a múltiples organizaciones. Estos mecanismos justifican evaluar las nuevas integraciones aun cuando el número total de emprendimientos disminuya."
+  },
+  {
+    "block_index": 55,
+    "block_id": "B056",
+    "kind": "heading",
+    "text": "6 Capacidades nacionales y evidencia universitaria",
+    "level": 1
+  },
+  {
+    "block_index": 56,
+    "block_id": "B057",
+    "kind": "heading",
+    "text": "Compromisos documentados y capacidades operativas",
+    "level": 2
+  },
+  {
+    "block_index": 57,
+    "block_id": "B058",
+    "kind": "paragraph",
+    "text": "El Global Cybersecurity Index 2024 de la Unión Internacional de Telecomunicaciones ubica Venezuela en el nivel T4, Evolving. Los pilares muestran mayor puntuación legal y organizacional que técnica, de capacitación y cooperación. La suma de los cinco valores publicados es 40,42 sobre 100, cálculo propio que se presenta como línea de base de 2024. El índice mide compromisos y evidencia institucional; no certifica la eficacia operativa de todos los controles en 2026. (<a href=\"#ref-itu\">International Telecommunication Union [ITU], 2024</a>)."
+  },
+  {
+    "block_index": 58,
+    "block_id": "B059",
+    "kind": "table",
+    "caption": "Tabla 6 Pilares de Venezuela en GCI 2024",
+    "headers": [
+      "Pilar",
+      "Puntuación sobre 20"
+    ],
+    "rows": [
+      [
+        "Medidas legales",
+        "15,01"
+      ],
+      [
+        "Medidas técnicas",
+        "4,56"
+      ],
+      [
+        "Medidas organizacionales",
+        "12,23"
+      ],
+      [
+        "Desarrollo de capacidades",
+        "4,69"
+      ],
+      [
+        "Cooperación",
+        "3,93"
+      ]
+    ],
+    "note": "Fuente: ITU (2024), p. 69 impresa. Suma propia: 40,42/100. No es una evaluación fechada en 2026."
+  },
+  {
+    "block_index": 59,
+    "block_id": "B060",
+    "kind": "paragraph",
+    "text": "La ficha NCSI actualizada el 15 de agosto de 2025 asigna 24,17 puntos y reconoce instrumentos institucionales, VenCERT y cooperación. No acredita, bajo sus criterios de evidencia pública, varios indicadores de estrategia, formación o protección integral de datos. Un cero en el índice señala falta de acreditación documental; no demuestra ausencia de toda actividad. No se promedian NCSI y GCI: sus métodos difieren. (<a href=\"#ref-ncsi\">e-Governance Academy Foundation, 2025</a>)."
+  },
+  {
+    "block_index": 60,
+    "block_id": "B061",
+    "kind": "paragraph",
+    "text": "El decreto de agosto de 2024 creó el Consejo Nacional de Ciberseguridad como órgano asesor de la Presidencia y le asignó funciones de política, evaluación, capacitación y promoción de vigilancia. La creación demuestra mandato institucional. Para valorar resultados siguen siendo necesarios presupuesto, personal, cobertura, ejercicios y métricas de desempeño. Fortalecer la coordinación debe partir de las funciones existentes y de su evaluación, con participación del sector privado, la academia y la sociedad civil. (<a href=\"#ref-decreto\">Decreto N.º 4.975, 2024</a>)."
+  },
+  {
+    "block_index": 61,
+    "block_id": "B062",
+    "kind": "heading",
+    "text": "Lo que permiten concluir los estudios locales",
+    "level": 2
+  },
+  {
+    "block_index": 62,
+    "block_id": "B063",
+    "kind": "paragraph",
+    "text": "D'Armas Regnault et al. (2025) analizaron competencias digitales en 127 estudiantes de carreras técnicas de una universidad venezolana, mediante autopercepción y muestreo por conveniencia. Encontraron niveles aceptables en seguridad y diferencias en otras dimensiones y por edad. La muestra no representa a toda la población, y sentirse competente no sustituye una prueba práctica. El estudio impide generalizar una ausencia universal de conocimiento, pero no estima el cumplimiento empresarial. (<a href=\"#ref-darmas\">D’Armas Regnault et al., 2025</a>)."
+  },
+  {
+    "block_index": 63,
+    "block_id": "B064",
+    "kind": "paragraph",
+    "text": "Durán-Aponte et al. (2026), con autores de USB y UNIMET, estudiaron veinte profesores de una institución educativa. Identificaron confianza pedagógica junto con bajo dominio de herramientas de IA y propusieron formación que incorpora protección de datos. Cabrera y Cabrera (2025), en una revista del Instituto Universitario Politécnico Santiago Mariño, plantearon adopción gradual de IA defensiva en complejos petroquímicos. El primer trabajo es pequeño y localizado; el segundo es una revisión y propuesta, sin validación experimental de resultados nacionales. (<a href=\"#ref-duran\">Durán-Aponte et al., 2026</a>; <a href=\"#ref-cabrera\">Cabrera & Cabrera, 2025</a>)."
+  },
+  {
+    "block_index": 64,
+    "block_id": "B065",
+    "kind": "paragraph",
+    "text": "Las memorias de Ciencias UCV de 2024 incluyen una conferencia de Miguel Torrealba, afiliado a USB, sobre paradigmas de seguridad y formación. En 2026, UCV convocó un concurso docente en ciberseguridad y computación en la nube. El IESA ofrece formación gerencial en ciberseguridad y ciberresiliencia; UCAB anunció en 2025 un acuerdo de capacitación con Fortinet. Son capacidades e iniciativas verificables. La existencia de cursos, convenios y cargos no determina por sí misma cuántos profesionales egresan ni su efecto sobre incidentes. (<a href=\"#ref-torrealba\">Torrealba, 2024</a>; <a href=\"#ref-ucv\">Universidad Central de Venezuela [UCV], 2026</a>; <a href=\"#ref-iesa-curso\">IESA, s. f.-a</a>; <a href=\"#ref-ucab\">Comunicaciones UCAB, 2025</a>)."
+  },
+  {
+    "block_index": 65,
+    "block_id": "B066",
+    "kind": "paragraph",
+    "text": "Un artículo de URBE fechado en 2026 informa conocimiento operativo satisfactorio y brechas frente a vectores complejos en 74 especialistas. Se verificó el resumen editorial, pero el texto completo no estuvo accesible y existe una ficha duplicada con otros metadatos. Se conserva como evidencia complementaria de baja fuerza para este diagnóstico, sin contarlo dos veces ni utilizarlo para estimar preparación nacional. (<a href=\"#ref-vilchez\">Vílchez & Amaya, 2026</a>)."
+  },
+  {
+    "block_index": 66,
+    "block_id": "B067",
+    "kind": "paragraph",
+    "text": "En las Jornadas de Telecom UCAB de marzo de 2026, profesionales de Movistar mencionaron ataques a aplicaciones y advirtieron sobre el uso de datos en desarrollo. La nota universitaria atribuye los ejemplos a sus ponentes; no equivale a admisión de las empresas citadas ni prueba la fecha de cada incidente. En conjunto, las publicaciones justifican una agenda de medición y formación. No se localizó en esta búsqueda una encuesta nacional probabilística reciente sobre cultura de seguridad o desarrollo seguro, lo cual es un límite de la evidencia encontrada, no prueba de inexistencia de investigaciones. (<a href=\"#ref-fernandez-ucab\">Fernández, 2026</a>)."
+  },
+  {
+    "block_index": 67,
+    "block_id": "B068",
+    "kind": "heading",
+    "text": "7 Protección de datos y gobernanza",
+    "level": 1
+  },
+  {
+    "block_index": 68,
+    "block_id": "B069",
+    "kind": "paragraph",
+    "text": "Venezuela tiene derechos y disposiciones que protegen datos y privacidad. El artículo 28 de la Constitución reconoce acceso a datos propios, conocimiento de uso y finalidad y vías para solicitar rectificación o destrucción; el artículo 60 protege intimidad y confidencialidad. La Ley Especial contra los Delitos Informáticos tipifica conductas sobre datos, comunicaciones y revelación indebida, particularmente en sus artículos 20 a 22. Estas normas contradicen una afirmación de ausencia total de protección jurídica. (<a href=\"#ref-constitucion\">Constitución de la República Bolivariana de Venezuela, 1999, arts. 28 y 60</a>; <a href=\"#ref-ley\">Ley Especial contra los Delitos Informáticos, 2001, arts. 20-22</a>)."
+  },
+  {
+    "block_index": 69,
+    "block_id": "B070",
+    "kind": "paragraph",
+    "text": "La cuestión pendiente es la articulación de un régimen integral de tratamiento de datos, obligaciones preventivas, supervisión y remedios efectivos. Fernández Cabrera (2025) describe una regulación fragmentada; NCSI no acredita una ley integral y autoridad independiente en su evaluación de agosto de 2025. No se halló en la revisión un texto oficial posterior que resolviera esa brecha al corte. La formulación permanece atribuida y fechada: no sustituye una certificación exhaustiva de toda la legislación vigente. (<a href=\"#ref-fernandez-ley\">Fernández Cabrera, 2025</a>; <a href=\"#ref-ncsi\">e-Governance Academy Foundation, 2025</a>)."
+  },
+  {
+    "block_index": 70,
+    "block_id": "B071",
+    "kind": "paragraph",
+    "text": "Una agenda de protección de datos debe establecer finalidades, minimización, retención, acceso, responsabilidad de proveedores y canales de atención a personas afectadas. Debe facilitar notificación útil y supervisión con garantías. Las campañas ciudadanas ayudan, pero no pueden reemplazar obligaciones de diseño y custodia de quienes recopilan información. Una filtración también puede causar suplantación, discriminación o exposición personal cuando la aplicación sigue funcionando."
+  },
+  {
+    "block_index": 71,
+    "block_id": "B072",
+    "kind": "heading",
+    "text": "8 Inteligencia artificial y referencias externas",
+    "level": 1
+  },
+  {
+    "block_index": 72,
+    "block_id": "B073",
+    "kind": "paragraph",
+    "text": "La IA influye en tres planos: facilita tareas de ataque, introduce superficies nuevas en aplicaciones y agentes, y puede fortalecer la defensa. El NCSC británico prevé para 2027 mayor eficiencia en reconocimiento, ingeniería social y explotación, y una brecha entre organizaciones que actualizan mitigaciones y las que se rezagan. Es una evaluación prospectiva especializada para su contexto. No establece un porcentaje venezolano de crecimiento ni demuestra que los casos del registro hayan usado IA. (<a href=\"#ref-ncsc2025\">National Cyber Security Centre [NCSC], 2025</a>)."
+  },
+  {
+    "block_index": 73,
+    "block_id": "B074",
+    "kind": "paragraph",
+    "text": "La declaración conjunta de agencias Five Eyes publicada en junio de 2026 refuerza la prioridad de identidades, actualización, reducción de exposición y recuperación probada frente a herramientas más rápidas. La misma fuente reconoce beneficios defensivos. Su utilidad local está en orientar preparación frente a mecanismos compartidos; no en trasladar una tasa extranjera de victimización. (<a href=\"#ref-ncsc2026\">NCSC, 2026</a>)."
+  },
+  {
+    "block_index": 74,
+    "block_id": "B075",
+    "kind": "paragraph",
+    "text": "Heiding et al. (2026) compararon campañas de phishing en 101 participantes: los correos personalizados generados por IA obtuvieron 54 % de clics, igual que los elaborados por expertos, frente a 12 % en el control no personalizado. Son clics experimentales, no robo efectivo de credenciales o dinero, y no una muestra venezolana. El trabajo también examina detección asistida. Cau et al. (2025), en una prepublicación con 750 participantes, hallaron resultados compatibles con una protección comparable entre explicaciones de advertencias producidas por modelos y mensajes de expertos, con variaciones por modelo y estilo. Ambos resultados muestran doble uso y necesidad de evaluar comportamiento real. (<a href=\"#ref-heiding\">Heiding et al., 2026</a>; <a href=\"#ref-cau\">Cau et al., 2025</a>)."
+  },
+  {
+    "block_index": 75,
+    "block_id": "B076",
+    "kind": "paragraph",
+    "text": "El desarrollo asistido requiere verificación independiente del código y de sus dependencias. Spracklen et al. (2025) evaluaron dieciséis modelos y 576.000 muestras de código: encontraron recomendaciones de paquetes inexistentes, una oportunidad potencial de suplantación si se confía en esos nombres sin verificarlos. Bappy et al. (2026) observaron a quince ingenieros y describieron cómo la consideración de seguridad se desplazaba hacia la revisión posterior. Los estudios documentan mecanismos y conductas en entornos concretos; no permiten concluir que toda aplicación generada con IA sea insegura ni que las startups venezolanas tengan una tasa específica de vulnerabilidades. (<a href=\"#ref-spracklen\">Spracklen et al., 2025</a>; <a href=\"#ref-bappy\">Bappy et al., 2026</a>)."
+  },
+  {
+    "block_index": 76,
+    "block_id": "B077",
+    "kind": "paragraph",
+    "text": "Los agentes conectados a correos, bases de datos o herramientas de acción requieren permisos acotados, separación entre instrucciones y contenido no confiable, trazabilidad y aprobación de operaciones sensibles. OWASP organiza riesgos como inyección de instrucciones, exposición de información y autonomía excesiva. La defensa necesita controles del sistema, además de advertencias al modelo. No se encontraron mediciones nacionales que permitan estimar cuántas organizaciones venezolanas despliegan esos agentes ni su incidencia de compromiso. (<a href=\"#ref-owasp-llm\">OWASP Foundation, s. f.</a>)."
+  },
+  {
+    "block_index": 77,
+    "block_id": "B078",
+    "kind": "paragraph",
+    "text": "Las referencias internacionales corroboran la importancia de vulnerabilidades y terceros. DBIR 2026 analiza 31.861 incidentes y 22.625 brechas aportados por colaboradores en 145 países, principalmente de noviembre de 2024 a octubre de 2025. Es una muestra de conveniencia y sus denominadores cambian por gráfico. ENISA 2026 estudia 8.257 incidentes de 2025 en el contexto europeo y advierte límites de comparabilidad y notificación. WEF 2026 recoge percepciones de 804 participantes calificados de 92 países. Ninguno proporciona una tasa representativa de Venezuela. Su valor está en contrastar mecanismos y diseñar mejores métricas. (<a href=\"#ref-verizon\">Verizon, 2026</a>; <a href=\"#ref-enisa\">European Union Agency for Cybersecurity [ENISA], 2026</a>; <a href=\"#ref-wef\">World Economic Forum [WEF], 2026</a>)."
+  },
+  {
+    "block_index": 78,
+    "block_id": "B079",
+    "kind": "heading",
+    "text": "9 Evaluación de la tesis",
+    "level": 1
+  },
+  {
+    "block_index": 79,
+    "block_id": "B080",
+    "kind": "table",
+    "caption": "Tabla 7 Qué está respaldado y qué permanece abierto",
+    "headers": [
+      "Proposición",
+      "Evaluación al corte",
+      "Fundamento"
+    ],
+    "rows": [
+      [
+        "Crece la dependencia digital",
+        "Respaldada en indicadores concretos",
+        "Conectividad CONATEL y volúmenes de una entidad bancaria"
+      ],
+      [
+        "Existe apertura económica reciente",
+        "Respaldada como contexto descrito por PNUD",
+        "No establece causalidad cibernética ni flujos de inversión efectivos"
+      ],
+      [
+        "Hay un auge general de startups",
+        "No demostrado",
+        "Programas tecnológicos activos conviven con caída de TEA"
+      ],
+      [
+        "La cultura de protección es casi nula",
+        "Generalización no sustentada",
+        "Faltan mediciones nacionales; hay capacidades e iniciativas verificables"
+      ],
+      [
+        "Existen brechas de diseño y preparación",
+        "Respaldada en casos y evaluaciones delimitados",
+        "Cashea, testimonios empresariales, ITU y literatura local"
+      ],
+      [
+        "La IA facilita tareas ofensivas",
+        "Respaldada para mecanismos específicos",
+        "Experimentos y evaluaciones externas; también beneficios defensivos"
+      ],
+      [
+        "Los incidentes nacionales ya aumentan por esas causas",
+        "No demostrado causalmente",
+        "Serie pública sin cobertura constante ni denominadores nacionales"
+      ],
+      [
+        "El daño futuro puede crecer si la protección se rezaga",
+        "Inferencia prospectiva razonable y condicional",
+        "Mayor exposición e interdependencia con controles insuficientes"
+      ]
+    ],
+    "note": "Síntesis analítica de las secciones anteriores. “No demostrado” no significa imposible o falso; delimita lo que puede sostenerse con estas fuentes."
+  },
+  {
+    "block_index": 80,
+    "block_id": "B081",
+    "kind": "paragraph",
+    "text": "La tesis debe formularse como una brecha entre dependencia y protección. El riesgo puede aumentar por más oportunidades de ataque, mayor valor de la información acumulada, permisos excesivos y efectos compartidos entre proveedores. La frecuencia, gravedad y sofisticación son dimensiones distintas: puede haber menos incidentes y mayor daño, o más reportes con mejor detección. Preparar al país implica controlar esas condiciones y producir evidencia que permita evaluar su evolución."
+  },
+  {
+    "block_index": 81,
+    "block_id": "B082",
+    "kind": "heading",
+    "text": "10 Escenarios de preparación para 2027 y 2028",
+    "level": 1
+  },
+  {
+    "block_index": 82,
+    "block_id": "B083",
+    "kind": "paragraph",
+    "text": "Los escenarios son herramientas de planificación, no pronósticos estadísticos ni probabilidades calculadas. El horizonte de uno a dos años permite traducir la evidencia en decisiones. Su evolución dependerá de inversión, cobertura digital, amenazas, adopción de IA y desempeño de las mitigaciones."
+  },
+  {
+    "block_index": 83,
+    "block_id": "B084",
+    "kind": "table",
+    "caption": "Tabla 8 Escenarios y señales que deben observarse",
+    "headers": [
+      "Escenario",
+      "Condición y efecto posible",
+      "Señales de seguimiento"
+    ],
+    "rows": [
+      [
+        "Digitalización con protección",
+        "Integraciones y servicios incorporan controles, notificación y recuperación; puede mejorar visibilidad sin aumento de daños",
+        "Más reportes verificables, menos exposición por credencial, restauraciones dentro de objetivos"
+      ],
+      [
+        "Protección rezagada",
+        "Se amplían datos y terceros sin controles suficientes; fraude y exfiltración pueden escalar",
+        "APIs sin revisión, cuentas compartidas, alertas tardías, recuperación no probada"
+      ],
+      [
+        "Disrupción de un servicio crítico o proveedor común",
+        "Una intrusión dirigida afecta una dependencia de alto impacto, aun sin muchos incidentes previos",
+        "Concentración de proveedores, sistemas sin soporte, privilegios amplios, falta de alternativas operativas"
+      ]
+    ],
+    "note": ""
+  },
+  {
+    "block_index": 84,
+    "block_id": "B085",
+    "kind": "paragraph",
+    "text": "La planificación debe contemplar servicios públicos, salud, educación, telecomunicaciones, banca y energía, junto con proveedores que sostienen a varios sectores. No todo fallo es un ciberataque: cortes eléctricos, errores de configuración y filtrado de acceso necesitan clasificación propia. Una respuesta preparada debe preservar continuidad ante distintas causas y atribuirlas solo cuando exista evidencia."
+  },
+  {
+    "block_index": 85,
+    "block_id": "B086",
+    "kind": "heading",
+    "text": "11 Agenda nacional de preparación",
+    "level": 1
+  },
+  {
+    "block_index": 86,
+    "block_id": "B087",
+    "kind": "heading",
+    "text": "Primeros 90 días",
+    "level": 2
+  },
+  {
+    "block_index": 87,
+    "block_id": "B088",
+    "kind": "paragraph",
+    "text": "Cada organización debe nombrar un responsable con capacidad de escalar decisiones, identificar sus servicios críticos y mapear datos, cuentas privilegiadas, accesos de terceros y dependencias. La primera revisión técnica debe comprobar autenticación multifactor donde corresponda, revocación de sesiones, autorización por recurso en APIs y detección de extracción automatizada. Las pruebas deben incluir intentos autorizados de acceso entre usuarios y comercios distintos; limitar solicitudes no corrige por sí solo permisos incorrectos."
+  },
+  {
+    "block_index": 88,
+    "block_id": "B089",
+    "kind": "paragraph",
+    "text": "Debe probarse la restauración de al menos los servicios prioritarios desde copias aisladas y preparar contactos y mensajes para una crisis. Para pymes, la función de seguridad puede ser compartida o contratada, con responsables y alcance definidos. La coordinación nacional y sectorial debe acordar un formato mínimo de reporte con fechas separadas, nivel de certeza, alcance, efectos y vínculo con casos previos. Son propuestas de implementación a partir de los mecanismos observados, adaptables a tamaño y criticidad."
+  },
+  {
+    "block_index": 89,
+    "block_id": "B090",
+    "kind": "heading",
+    "text": "De tres a doce meses",
+    "level": 2
+  },
+  {
+    "block_index": 90,
+    "block_id": "B091",
+    "kind": "paragraph",
+    "text": "Los reguladores, funciones nacionales de respuesta, gremios y universidades deben construir un intercambio operativo que proteja a las personas y permita compartir evidencia. Debe recibir reportes confidenciales, validar eventos, deduplicar campañas y publicar agregados con metodología y cobertura. La notificación debe tener reglas claras sobre destinatarios, información útil, protección de evidencias y rectificación de errores. No hace falta divulgar datos comprometidos ni detalles que faciliten nuevos abusos para producir estadísticas de calidad."
+  },
+  {
+    "block_index": 91,
+    "block_id": "B092",
+    "kind": "paragraph",
+    "text": "Las organizaciones deben incorporar seguridad y privacidad al ciclo de desarrollo y a los contratos de proveedores: requisitos verificables, revisión de autorización, manejo de secretos, procedencia de dependencias y corrección de vulnerabilidades. El NIST CSF 2.0 ofrece un lenguaje común de gobierno, identificación, protección, detección, respuesta y recuperación; SSDF aporta prácticas para el desarrollo. Son referencias adaptables, no certificaciones de que una organización ya sea segura. (<a href=\"#ref-nist\">National Institute of Standards and Technology [NIST], 2024</a>; <a href=\"#ref-ssdf\">Souppaya et al., 2022</a>)."
+  },
+  {
+    "block_index": 92,
+    "block_id": "B093",
+    "kind": "paragraph",
+    "text": "La formación debe conectar IESA y otras escuelas de gestión con facultades técnicas, gremios y equipos operativos. El contenido debe distinguir protección de datos, fraude, diseño seguro y recuperación. Debe evaluarse con ejercicios prácticos y decisiones observables, además de asistencia a cursos. Para ciudadanía y clientes, las campañas deben ofrecer verificación por canales independientes, rutas de reporte y atención a víctimas, sin atribuir toda la responsabilidad al usuario."
+  },
+  {
+    "block_index": 93,
+    "block_id": "B094",
+    "kind": "heading",
+    "text": "De doce a veinticuatro meses",
+    "level": 2
+  },
+  {
+    "block_index": 94,
+    "block_id": "B095",
+    "kind": "paragraph",
+    "text": "Se propone revisar y articular el marco de tratamiento de datos, supervisión y responsabilidades con participación técnica y garantías de derechos. La estrategia nacional debe publicar prioridades, responsables, recursos y resultados de ejercicios. Los servicios críticos necesitan objetivos de continuidad, segmentación, sustitución de sistemas sin soporte y alternativas cuando falle un proveedor. Las universidades pueden sostener una encuesta repetible de prácticas y una evaluación de formación que permita medir avances por sector y territorio."
+  },
+  {
+    "block_index": 95,
+    "block_id": "B096",
+    "kind": "paragraph",
+    "text": "El programa de IA debe mantener inventario de usos, datos y permisos; evaluar proveedores y nuevas herramientas; y comprobar controles antes de ampliar autonomía. También debe facilitar adopción defensiva evaluada en entornos locales. La meta es que las organizaciones con menos recursos puedan aplicar controles esenciales y acceder a respuesta, evitando que la modernización amplíe desigualdades de protección."
+  },
+  {
+    "block_index": 96,
+    "block_id": "B097",
+    "kind": "table",
+    "caption": "Tabla 9 Responsabilidades propuestas y resultados verificables",
+    "headers": [
+      "Ámbito responsable",
+      "Entrega prioritaria",
+      "Cómo comprobarla"
+    ],
+    "rows": [
+      [
+        "Direcciones y juntas",
+        "Responsable, inventario y plan de continuidad",
+        "Decisiones registradas y ejercicio con acciones cerradas"
+      ],
+      [
+        "Equipos de producto y desarrollo",
+        "Autorización, gestión de tokens y revisión de dependencias",
+        "Pruebas independientes de permisos y procedencia"
+      ],
+      [
+        "Equipos de operación y respuesta",
+        "Copias aisladas, detección y contactos de crisis",
+        "Restauración y contención observadas en ejercicios"
+      ],
+      [
+        "Reguladores, VenCERT y gremios",
+        "Formato común, recepción y agregados de incidentes",
+        "Cobertura publicada, deduplicación y trazabilidad"
+      ],
+      [
+        "Universidades y centros formativos",
+        "Currículo práctico y medición de capacidades",
+        "Pruebas de desempeño y estudio repetible"
+      ],
+      [
+        "Instancias de política y legislativas",
+        "Agenda integral de datos y coordinación",
+        "Reglas, responsabilidades y resultados públicos"
+      ],
+      [
+        "Proveedores tecnológicos",
+        "Controles por defecto y comunicación de vulnerabilidades",
+        "Evidencia de corrección y límites contractuales claros"
+      ]
+    ],
+    "note": "Asignación propuesta para discusión; no describe compromisos ya aprobados ni altera competencias legales."
+  },
+  {
+    "block_index": 97,
+    "block_id": "B098",
+    "kind": "heading",
+    "text": "12 Cómo medir el progreso y validar la hipótesis",
+    "level": 1
+  },
+  {
+    "block_index": 98,
+    "block_id": "B099",
+    "kind": "paragraph",
+    "text": "Un sistema nacional de medición debe separar intentos, incidentes confirmados, alegaciones, organizaciones afectadas, personas y pérdidas. Cada evento debe conservar fecha de ocurrencia estimada, detección, divulgación y recuperación. Las actualizaciones de un mismo episodio deben mantener su identidad. La publicación necesita explicar qué sectores participan, durante cuánto tiempo y qué fracción de reportes pudo verificarse."
+  },
+  {
+    "block_index": 99,
+    "block_id": "B100",
+    "kind": "table",
+    "caption": "Tabla 10 Indicadores para informes sucesivos",
+    "headers": [
+      "Indicador",
+      "Denominador o condición",
+      "Utilidad"
+    ],
+    "rows": [
+      [
+        "Incidencia sectorial",
+        "Organizaciones participantes y periodo constante",
+        "Comparar eventos sin confundir cambios de cobertura"
+      ],
+      [
+        "Daño y continuidad",
+        "Pérdidas verificadas y horas de servicios afectados",
+        "Evaluar gravedad además de frecuencia"
+      ],
+      [
+        "Tiempo de detección y recuperación",
+        "Tiempos conocidos y definiciones iguales",
+        "Medir capacidad operativa, con percentiles"
+      ],
+      [
+        "Protección de identidades",
+        "Cuentas de riesgo inventariadas",
+        "Medir cobertura de autenticación y permisos"
+      ],
+      [
+        "Revisión de APIs críticas",
+        "APIs inventariadas y prueba vigente",
+        "Comprobar aislamiento y control de extracción"
+      ],
+      [
+        "Restauración probada",
+        "Servicios críticos con objetivo definido",
+        "Medir recuperación efectiva, no existencia de copias"
+      ],
+      [
+        "Prácticas y conocimientos",
+        "Muestra estratificada y pruebas prácticas",
+        "Separar autopercepción de capacidad demostrada"
+      ],
+      [
+        "Adopción de IA y terceros",
+        "Sistemas, permisos y datos identificados",
+        "Relacionar exposición con controles y resultados"
+      ],
+      [
+        "Visibilidad y calidad",
+        "Reportes recibidos, verificados y deduplicados",
+        "Reconocer mejoras de notificación y lagunas"
+      ]
+    ],
+    "note": ""
+  },
+  {
+    "block_index": 100,
+    "block_id": "B101",
+    "kind": "paragraph",
+    "text": "Para probar la hipótesis causal se necesita seguimiento de organizaciones con distintas exposiciones digitales, medidas repetidas de controles y resultados, y ajustes por tamaño, sector, monitoreo y cambios de reporte. Una comparación antes y después de adoptar IA o abrir un canal comercial no basta si al mismo tiempo cambian instrumentación y amenazas. La prioridad inicial es construir una línea de base útil: qué se protege, qué se pierde, cuánto tarda la recuperación y quién queda sin capacidad de respuesta."
+  },
+  {
+    "block_index": 101,
+    "block_id": "B102",
+    "kind": "heading",
+    "text": "13 Límites y decisiones editoriales",
+    "level": 1
+  },
+  {
+    "block_index": 102,
+    "block_id": "B103",
+    "kind": "paragraph",
+    "text": "La evidencia tiene sesgos de publicación, detección y selección. El registro favorece hechos visibles; los proveedores observan su base comercial; las encuestas profesionales no representan a toda la población; y los estudios universitarios revisados son localizados. Las evaluaciones de 2024 y 2025 ofrecen antecedentes de preparación, con rezago respecto de octubre de 2026. Los datos bancarios agregados no incluyen conteos suficientes para deduplicarlos o estimar una tasa nacional."
+  },
+  {
+    "block_index": 103,
+    "block_id": "B104",
+    "kind": "paragraph",
+    "text": "Se excluyeron como hechos consolidados los rankings nacionales sin índice identificable, la conversión del 80 % de afectados naturales en prevalencia poblacional, las cifras de corpus reclamadas por actores como personas únicas y las inferencias de causalidad por proximidad temporal. También se evitó convertir anuncios de cursos en resultados, índices documentales en auditorías de toda la sociedad, y opiniones de congresos en series estadísticas. La falta de evidencia suficiente delimita una conclusión; no declara falsos los hechos pendientes."
+  },
+  {
+    "block_index": 104,
+    "block_id": "B105",
+    "kind": "paragraph",
+    "text": "Una actualización deberá incorporar información oficial nueva, metodologías de los agregados sectoriales y resultados de investigaciones empresariales que se hagan públicos. Los reportes internos que eventualmente se aporten necesitan permiso de uso, alcance, fecha y reglas de anonimización antes de integrarse. El país ya cuenta con experiencia e instituciones sobre las cuales construir: el siguiente paso es asignar responsabilidades y recursos, probar capacidades y publicar resultados comparables."
+  },
+  {
+    "block_index": 105,
+    "block_id": "B106",
+    "kind": "heading",
+    "text": "Anexo Glosario",
+    "level": 1
+  },
+  {
+    "block_index": 106,
+    "block_id": "B107",
+    "kind": "table",
+    "caption": "Términos utilizados en el informe",
+    "headers": [
+      "Término",
+      "Significado"
+    ],
+    "rows": [
+      [
+        "API",
+        "Interfaz que permite a una aplicación consultar datos o ejecutar funciones en otro sistema."
+      ],
+      [
+        "Autenticación y autorización",
+        "La autenticación comprueba identidad; la autorización determina qué recursos y acciones están permitidos."
+      ],
+      [
+        "Token de sesión",
+        "Credencial temporal que un sistema acepta para reconocer una sesión o acceso."
+      ],
+      [
+        "Autenticación multifactor",
+        "Uso de pruebas de identidad de más de un tipo, por ejemplo contraseña y un dispositivo."
+      ],
+      [
+        "Ingeniería social y phishing",
+        "Manipulación para obtener información o acciones; phishing emplea mensajes o sitios que suplantan confianza."
+      ],
+      [
+        "Exfiltración",
+        "Extracción no autorizada de información de un sistema."
+      ],
+      [
+        "Ransomware y wiper",
+        "Ransomware se asocia a extorsión y puede cifrar sistemas o datos; un wiper busca destruirlos."
+      ],
+      [
+        "Comando y control o C2",
+        "Infraestructura que permite a un operador comunicarse con equipos comprometidos."
+      ],
+      [
+        "IA agéntica",
+        "Sistemas de IA capaces de planificar y utilizar herramientas para realizar acciones con cierto grado de autonomía."
+      ],
+      [
+        "Respuesta a incidentes",
+        "Proceso de detección, análisis, contención y recuperación, con comunicación y conservación de evidencia."
+      ]
+    ],
+    "note": ""
+  }
+]

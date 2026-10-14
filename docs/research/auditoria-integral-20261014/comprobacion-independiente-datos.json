@@ -1,0 +1,35 @@
+{
+  "uniqueIds": 389,
+  "rows": 389,
+  "summary": {
+    "total_incidents": 389,
+    "total_victims": 268,
+    "total_attackers": 94,
+    "total_sources": 1760,
+    "total_events": 691
+  },
+  "yearSum": 389,
+  "sourceCategorySum": 1760,
+  "monthlyDiscrepancies": [],
+  "sectorCountSum": 389,
+  "vectorCountSum": 389,
+  "severityCountSum": 389,
+  "years": {
+    "2011": 5,
+    "2012": 1,
+    "2013": 2,
+    "2014": 2,
+    "2016": 7,
+    "2017": 49,
+    "2018": 8,
+    "2019": 7,
+    "2020": 5,
+    "2021": 8,
+    "2022": 11,
+    "2023": 24,
+    "2024": 109,
+    "2025": 54,
+    "2026": 95,
+    "unknown": 2
+  }
+}

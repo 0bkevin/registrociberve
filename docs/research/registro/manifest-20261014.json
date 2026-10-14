@@ -1,0 +1,74 @@
+{
+  "cutoffDate": "2026-10-14",
+  "localCaptureCompletionTimesUtc": {
+    "estadisticas-20261014.json": "2026-10-14T07:16:30.130Z",
+    "incidentes-todos-20261014.json": "2026-10-14T07:18:12.207Z",
+    "incidentes-p1-20261014.json": "2026-10-14T07:16:30.962Z",
+    "incidentes-p2-20261014.json": "2026-10-14T07:17:28.960Z",
+    "incidentes-p3-20261014.json": "2026-10-14T07:17:29.337Z",
+    "incidentes-p4-20261014.json": "2026-10-14T07:17:29.733Z",
+    "incidentes-p5-20261014.json": "2026-10-14T07:17:30.170Z",
+    "incidentes-p6-20261014.json": "2026-10-14T07:17:30.594Z",
+    "incidentes-p7-20261014.json": "2026-10-14T07:17:30.906Z"
+  },
+  "timestampPrecision": "local file completion times; raw files have no server dataset version",
+  "sources": [
+    "https://registrociberve.com/estadisticas/datos",
+    "https://registrociberve.com/api/incidents?show=60&page=1"
+  ],
+  "units": "included registry records, not independently certified distinct successful attacks",
+  "dateRule": "best_estimated_incident_date || actor_claim_date || first_public_report_date; matches app canonical date COALESCE",
+  "summary": {
+    "total_incidents": 389,
+    "total_victims": 268,
+    "total_attackers": 94,
+    "total_sources": 1760,
+    "total_events": 691
+  },
+  "years": {
+    "2011": 5,
+    "2012": 1,
+    "2013": 2,
+    "2014": 2,
+    "2016": 7,
+    "2017": 49,
+    "2018": 8,
+    "2019": 7,
+    "2020": 5,
+    "2021": 8,
+    "2022": 11,
+    "2023": 24,
+    "2024": 109,
+    "2025": 54,
+    "2026": 95,
+    "sin_fecha": 2
+  },
+  "januaryThroughSeptember": {
+    "2025": 28,
+    "2026": 92
+  },
+  "percentages": {
+    "unknownVector": 85.08997429305913,
+    "unknownSeverity": 62.98200514138818,
+    "governmentSector": 36.246786632390744,
+    "communicationsSector": 20.822622107969153,
+    "financialSector": 10.282776349614396
+  },
+  "filesSha256": {
+    "estadisticas-20261014.json": "2385ee40e36ef54983871b9edcbffb7943170c3193692a75174f1988531bce25",
+    "incidentes-todos-20261014.json": "48fde50a43c42ca6aac0bd33a28b54990d9374522e266aa224d4dffd1cb453c6",
+    "incidentes-p1-20261014.json": "4eec231c2eb3743aa568dffb5421dcd6f42465ac2661add2859656e9fb82c99d",
+    "incidentes-p2-20261014.json": "28a4d9d481e8972bfa18862e1fb91e978f04f6e25899246092ca82a9a6b1ea37",
+    "incidentes-p3-20261014.json": "8e1946b58437b76238ad93f5373d80a68acd81e8a967e540b18aaccb939f24e6",
+    "incidentes-p4-20261014.json": "e459fa01f10155c451dc07d7d0ffadebf6ea69f8141da707f4d4300d8f5d1572",
+    "incidentes-p5-20261014.json": "19befc8706f85c293a8643c213a667c8588021c76ebc1c9b9251bc9ce6f78ff0",
+    "incidentes-p6-20261014.json": "e1407d53706369a2657fbbbf06c354ae415b7e601dd09b1a66c1a83e730af492",
+    "incidentes-p7-20261014.json": "7ced4ab7c2de588cf8abc3e7b93aac0ae46b9929496e757f715b75657f52ab65"
+  },
+  "notes": [
+    "Live browser statistics confirmed 389 / 268 / 94.",
+    "Web search cached pages showed inconsistent 408 / 388 totals; not used.",
+    "Local historic release manifest 314 included is not the live report base.",
+    "No production/database/site changes made."
+  ]
+}

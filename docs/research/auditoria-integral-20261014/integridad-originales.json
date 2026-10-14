@@ -1,0 +1,41 @@
+{
+  "checkedAtUtc": "2026-10-14T08:22:03.021Z",
+  "checks": [
+    {
+      "path": "docs/informes/informe-ciberseguridad-venezuela-2026.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/informes/informe-ciberseguridad-venezuela-2026.html",
+      "unchanged": true
+    },
+    {
+      "path": "docs/informes/informe-2026.ts",
+      "unchanged": true
+    },
+    {
+      "path": "docs/informes/render-informe.py",
+      "unchanged": true
+    },
+    {
+      "path": "docs/informes/render-informe.ts",
+      "unchanged": true
+    },
+    {
+      "path": "docs/informes/referencias-apa7-2026.json",
+      "unchanged": true
+    },
+    {
+      "path": "output/pdf/informe-ciberseguridad-venezuela-2026.pdf",
+      "unchanged": true
+    },
+    {
+      "path": "output/informe-ciberseguridad-venezuela-2026.zip",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/registro/manifest-20261014.json",
+      "unchanged": true
+    }
+  ]
+}
