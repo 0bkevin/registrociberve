@@ -6,7 +6,7 @@
 	prefers-color-scheme, using the DESIGN.md tokens inline. The in-app +error.svelte
 	handles every normal 404/500.
 -->
-<html lang="es">
+<html lang="es" data-fallback-error>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -72,9 +72,14 @@
 				color: var(--muted);
 				font-size: 1.0625rem;
 			}
-			p .en {
+			main:lang(en) {
+				display: none;
+			}
+			:root:lang(en) main:lang(es) {
+				display: none;
+			}
+			:root:lang(en) main:lang(en) {
 				display: block;
-				margin-top: 0.4rem;
 			}
 			a.home {
 				display: inline-flex;
@@ -96,15 +101,23 @@
 		</style>
 	</head>
 	<body>
-		<main>
+		<main lang="es">
 			<p class="eyebrow">%sveltekit.status% · Error</p>
 			<h1>Algo falló de nuestro lado</h1>
 			<p>
 				Tuvimos un problema al cargar el registro. Intenta de nuevo en un momento.
-				<span class="en">We hit a problem loading the registry. Please try again in a moment.</span>
 			</p>
-			<a class="home" href="/">
-				Volver al inicio · Back to home
+			<a class="home" href="/?lang=es">
+				Volver al inicio
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+			</a>
+		</main>
+		<main lang="en">
+			<p class="eyebrow">%sveltekit.status% · Error</p>
+			<h1>Something went wrong on our side</h1>
+			<p>We hit a problem loading the registry. Please try again in a moment.</p>
+			<a class="home" href="/?lang=en">
+				Back to home
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 			</a>
 		</main>

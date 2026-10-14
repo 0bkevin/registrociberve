@@ -86,10 +86,25 @@ export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.theme = theme;
 	event.locals.lang = lang;
 
-	const response = await resolve(event, {
+	let response = await resolve(event, {
 		transformPageChunk: ({ html }) =>
 			html.replace('%ciber.lang%', lang).replace('%ciber.theme%', theme === 'dark' ? 'dark' : '')
 	});
+
+	// SvelteKit's static fallback bypasses transformPageChunk. It also works on
+	// the client, where its CSS follows the document's existing language.
+	if (response.status >= 400 && response.headers.get('content-type')?.includes('text/html')) {
+		const html = await response.clone().text();
+		if (html.includes('data-fallback-error')) {
+			const headers = new Headers(response.headers);
+			headers.delete('content-length');
+			response = new Response(html.replace('<html lang="es" data-fallback-error>', `<html lang="${lang}" data-fallback-error>`), {
+				status: response.status,
+				statusText: response.statusText,
+				headers
+			});
+		}
+	}
 
 	if (!event.url.pathname.startsWith('/imagen-compartir/')) {
 		response.headers.append('Vary', 'CF-IPCountry, Cookie');
