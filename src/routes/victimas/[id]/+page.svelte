@@ -289,7 +289,7 @@
 		rank: lang === 'es' ? 'Rango' : 'Rank',
 		targetKind: lang === 'es' ? 'Tipo de objetivo' : 'Target kind',
 		criticality: lang === 'es' ? 'Criticidad' : 'Criticality',
-		publicService: lang === 'es' ? 'Servicio publico' : 'Public service',
+		publicService: lang === 'es' ? 'Servicio público' : 'Public service',
 		active: lang === 'es' ? 'Activo' : 'Active',
 		employees: lang === 'es' ? 'Empleados' : 'Employees',
 		yearly: lang === 'es' ? 'Incidentes por año' : 'Incidents by year',

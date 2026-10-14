@@ -1520,9 +1520,11 @@ export async function loadStatistics(
 			loadStatsFilterOptions(query)
 		]);
 
+		// Keep each source value alongside its translated label for chart filters.
+		const localizedDataTypes = exposedDataTypes.map((row) => ({ ...row, value: row.label }));
 		await translateRefs(
 			lang,
-			exposedDataTypes.map((row) =>
+			localizedDataTypes.map((row) =>
 				fieldRef(row, 'label', {
 					context: 'Exposed data type statistics label',
 					recordType: 'term',
@@ -1562,7 +1564,7 @@ export async function loadStatistics(
 			impactSummary,
 			impactDimensions,
 			exposedRecordBuckets,
-			exposedDataTypes,
+			exposedDataTypes: localizedDataTypes,
 			sectorTypeMatrix,
 			actorSectorMatrix,
 			// The stream follows the same default window as the activity chart; a

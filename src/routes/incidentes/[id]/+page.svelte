@@ -41,6 +41,8 @@
 		incidentVectorLabel,
 		informationImpactLabel,
 		motivationLabel,
+		missingEvidenceLabel,
+		technicalDescriptorLabel,
 		orgTypeLabel,
 		publicConfidenceImpactLabel,
 		recoverabilityLabel,
@@ -204,8 +206,7 @@
 	const registry = $derived(registryCopy(lang));
 	const outsideRegistry = $derived(record.incident.registry_status !== 'included');
 
-	// Free-text enum values with no dedicated translation map (event types,
-	// evidence roles, impact descriptors): source data, humanized in place.
+	// Preserve free text and proper names; known descriptors use shared translations.
 	const humanize = (value: string | null | undefined) => value?.replaceAll('_', ' ') ?? t.incident.unknown;
 
 	const incidentDate = $derived(
@@ -239,10 +240,9 @@
 			? record.incident.detailed_description
 			: null
 	);
-	// Missing-evidence items are source enums (e.g. `official_confirmation`), so
-	// they are humanized into readable chips rather than shown as raw tokens.
+	// Translate known evidence codes while retaining server-translated free text.
 	const missingEvidence = $derived(
-		record.verification.missing_evidence.map((item) => humanize(item)).filter(Boolean)
+		record.verification.missing_evidence.map((item) => missingEvidenceLabel(item, lang)).filter(Boolean)
 	);
 	const hasVerificationNote = $derived(
 		!!record.verification.review_recommendation || missingEvidence.length > 0
@@ -378,7 +378,7 @@
 	const detailLabels = $derived({
 		targetKind: lang === 'es' ? 'Tipo de objetivo' : 'Target kind',
 		criticality: lang === 'es' ? 'Criticidad' : 'Criticality',
-		publicService: lang === 'es' ? 'Servicio publico' : 'Public service',
+		publicService: lang === 'es' ? 'Servicio público' : 'Public service',
 		actorForm: lang === 'es' ? 'Forma del actor' : 'Actor form',
 		motivation: lang === 'es' ? 'Motivación' : 'Motivation',
 		attributionBasis: lang === 'es' ? 'Base de atribución' : 'Attribution basis',
@@ -397,7 +397,7 @@
 					? `1 de ${fmtNum(same)} registros de ${type.toLowerCase()}`
 					: `1 of ${fmtNum(same)} ${type.toLowerCase()} records`
 				: null;
-		const descriptors = impactDetails.map(humanize).filter(Boolean).slice(0, 4).join(' · ') || null;
+		const descriptors = impactDetails.map((item) => technicalDescriptorLabel(item, lang)).filter(Boolean).slice(0, 4).join(' · ') || null;
 		const figureNote = record.impact.impact_summary ?? descriptors;
 
 		if (record.impact.leaked_record_count != null) {
@@ -612,7 +612,7 @@
 						{/if}
 						{#if impactDetails.length > 0}
 							<ChipList
-								items={impactDetails.map((detail) => humanize(detail))}
+								items={impactDetails.map((detail) => technicalDescriptorLabel(detail, lang))}
 								max={6}
 								round="md"
 								chipClass="rounded-md border border-border bg-muted/50 px-3 py-1.5 text-sm font-medium text-muted-foreground capitalize"

@@ -15,6 +15,7 @@
 		motivationLabel,
 		orgTypeLabel,
 		sectorLabel,
+		technicalDescriptorLabel,
 		typeLabel
 	} from '$lib/i18n';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
@@ -41,7 +42,7 @@
 		type ThemeRiverPoint
 	} from '$lib/components/charts/statsOptions';
 
-	type CountRow = { label: string; count: number };
+	type CountRow = { label: string; count: number; value?: string };
 	type MonthPoint = { year: number; month: number; count: number };
 	type TrendWindow = { label: string; incidents: number };
 	type MatrixRow = Record<string, string | number>;
@@ -163,6 +164,7 @@
 		| 'bucket'
 		| 'confidence'
 		| 'criticality'
+		| 'data_type'
 		| 'generic'
 		| 'impact'
 		| 'impact_dim'
@@ -194,7 +196,7 @@
 
 	// ── Enum → human label (bilingual) ───────────────────────────────────────
 	function humanize(value: string | null | undefined) {
-		return value?.replaceAll('_', ' ') ?? (es ? 'Desconocido' : 'Unknown');
+		return !value || value === 'unknown' ? (es ? 'Desconocido' : 'Unknown') : value.replaceAll('_', ' ');
 	}
 	function confidenceLabel(value: string | null | undefined) {
 		const raw = value ?? 'unknown';
@@ -276,6 +278,7 @@
 		const raw = value ?? 'unknown';
 		if (kind === 'sector') return sectorLabel(raw, lang);
 		if (kind === 'type') return typeLabel(raw, lang);
+		if (kind === 'data_type') return technicalDescriptorLabel(raw, lang);
 		if (kind === 'org') return orgTypeLabel(raw, lang);
 		if (kind === 'vector') return incidentVectorLabel(raw, lang);
 		if (kind === 'criticality') return criticalityLabel(raw, lang);
@@ -376,7 +379,7 @@
 		arr.slice(0, max).map((r) => ({
 			label: labelFor(r.label, kind),
 			value: r.count,
-			filter: filterFor(param, r.label)
+			filter: filterFor(param, r.value ?? r.label)
 		}));
 
 	// Ordinal scales (severity, criticality, confidence) keep their intrinsic
@@ -842,7 +845,7 @@
 		severity: (d) =>
 			horizontalBar(toFilterRows(inOrder(d.bySeverity, SEVERITY_ORDER), 'impact', 'severity', 8), tokens, fmt),
 		exposed: (d) => horizontalBar(toFilterRows(d.exposedRecordBuckets, 'bucket', 'exposed', 5), tokens, fmt),
-		dataTypes: (d) => horizontalBar(toFilterRows(d.exposedDataTypes, 'generic', 'data_type', 8), tokens, fmt),
+		dataTypes: (d) => horizontalBar(toFilterRows(d.exposedDataTypes, 'data_type', 'data_type', 8), tokens, fmt),
 		impactDimensions: (d) => horizontalBar(toFilterRows(d.impactDimensions, 'impact_dim', 'impact_dim', 8), tokens, fmt),
 		impact: (d) => horizontalBar(impactRowsOf(d), tokens, fmt)
 	};
@@ -1354,7 +1357,9 @@
 		...chipsFor('publisher', t.filterPublisher, pagePublishers, asOptions(pagePublishers, humanize)),
 		...chipsFor('evidence', t.filterEvidence, pageEvidence, filterOptions.evidence),
 		...chipsFor('exposed', t.filterExposed, pageExposed, filterOptions.exposed),
-		...chipsFor('data_type', t.filterDataType, pageDataTypes, asOptions(pageDataTypes, humanize)),
+		...chipsFor('data_type', t.filterDataType, pageDataTypes, asOptions(pageDataTypes, (value) =>
+			technicalDescriptorLabel(data.exposedDataTypes.find((row) => row.value === value)?.label ?? value, lang)
+		)),
 		...chipsFor('impact_dim', t.filterImpactDim, pageImpactDim, filterOptions.impactDim),
 		...chipsFor('must', t.filterMust, pageMust, filterOptions.must)
 	]);
