@@ -6,6 +6,12 @@ import type { Lang } from '$lib/ui';
  */
 
 type Dict = {
+	common: {
+		close: string;
+		pagination: string;
+		shareFootnote: string;
+		invalidShareImage: string;
+	};
 	nav: {
 		directory: string;
 		statistics: string;
@@ -13,6 +19,7 @@ type Dict = {
 		targets: string;
 		about: string;
 		menu: string;
+		closeMenu: string;
 		langName: string;
 		otherLangName: string;
 		searchPlaceholder: string;
@@ -31,6 +38,7 @@ type Dict = {
 		promptHint: string;
 		noResults: (q: string) => string;
 		noResultsHint: string;
+		loadError: string;
 		linkedCount: (n: number) => string;
 		viewAll: string;
 		hintNavigate: string;
@@ -313,6 +321,11 @@ type Dict = {
 };
 
 const es: Dict = {
+	common: {
+		close: 'Cerrar', pagination: 'Paginación',
+		shareFootnote: 'Registro público de incidentes de ciberseguridad en Venezuela.',
+		invalidShareImage: 'No se pudo generar la imagen con los datos proporcionados.'
+	},
 	nav: {
 		directory: 'Incidentes',
 		statistics: 'Estadísticas',
@@ -320,6 +333,7 @@ const es: Dict = {
 		targets: 'Objetivos',
 		about: 'Acerca de',
 		menu: 'Menú',
+		closeMenu: 'Cerrar menú',
 		langName: 'ES',
 		otherLangName: 'English',
 		searchPlaceholder: 'Buscar...',
@@ -338,7 +352,8 @@ const es: Dict = {
 		promptHint: 'Incidentes, actores de amenaza y organizaciones afectadas.',
 		noResults: (q) => `Sin resultados para «${q}»`,
 		noResultsHint: 'Revisa la ortografía o prueba con otro término.',
-		linkedCount: (n) => `${n} ${n === 1 ? 'incidente' : 'incidentes'}`,
+		loadError: 'No se pudo realizar la búsqueda. Inténtalo de nuevo.',
+		linkedCount: (n) => `${formatNumber(n, 'es')} ${n === 1 ? 'incidente' : 'incidentes'}`,
 		viewAll: 'Ver todos los incidentes',
 		hintNavigate: 'navegar',
 		hintOpen: 'abrir',
@@ -423,7 +438,7 @@ const es: Dict = {
 		unknownActor: 'Actor desconocido',
 		undated: 'Sin fecha',
 		empty: 'Aún no hay entradas en el registro.',
-		sourceCount: (count) => (count === 1 ? '1 fuente' : `${count} fuentes`)
+		sourceCount: (count) => (count === 1 ? '1 fuente' : `${formatNumber(count, 'es')} fuentes`)
 	},
 	incident: {
 		back: 'Todos los incidentes',
@@ -496,7 +511,7 @@ const es: Dict = {
 		addFilter: 'Filtrar',
 		filterValueSearch: 'Buscar…',
 		anyOption: 'Cualquiera',
-		selectedCount: (n) => `${n} seleccionados`,
+		selectedCount: (n) => `${formatNumber(n, 'es')} seleccionados`,
 		statIncidents: 'Incidentes',
 		statActors: 'Actores',
 		statTypes: 'Tipos',
@@ -513,14 +528,14 @@ const es: Dict = {
 		sort: 'Ordenar',
 		show: 'Mostrar',
 		showAll: 'Todos',
-		pageInfo: (current, total) => `Página ${current} de ${total}`,
+		pageInfo: (current, total) => `Página ${formatNumber(current, 'es')} de ${formatNumber(total, 'es')}`,
 		prevPage: 'Página anterior',
 		nextPage: 'Página siguiente',
 		clearAll: 'Limpiar todo',
 		resultCount: (shown, total) =>
 			shown === total
-				? `${total} ${total === 1 ? 'incidente' : 'incidentes'}`
-				: `${shown} de ${total}`,
+				? `${formatNumber(total, 'es')} ${total === 1 ? 'incidente' : 'incidentes'}`
+				: `${formatNumber(shown, 'es')} de ${formatNumber(total, 'es')}`,
 		facets: {
 			type: 'Tipo',
 			sector: 'Sector',
@@ -553,8 +568,8 @@ const es: Dict = {
 		victimsMetaTitle: 'Objetivos afectados',
 		victimsMetaDescription:
 			'Consulta organizaciones y servicios afectados y los incidentes vinculados en el registro.',
-		actorsCount: (n) => `${n} ${n === 1 ? 'actor' : 'actores'}`,
-		victimsCount: (n) => `${n} ${n === 1 ? 'objetivo' : 'objetivos'}`,
+		actorsCount: (n) => `${formatNumber(n, 'es')} ${n === 1 ? 'actor' : 'actores'}`,
+		victimsCount: (n) => `${formatNumber(n, 'es')} ${n === 1 ? 'objetivo' : 'objetivos'}`,
 		searchActors: 'Buscar por nombre, alias, familia o vector',
 		searchVictims: 'Buscar por nombre, dominio o sector',
 		actorTypeFacet: 'Tipo de actor',
@@ -570,7 +585,7 @@ const es: Dict = {
 		chartTopActors: 'Actores con más incidentes',
 		chartSectors: 'Distribución por sector',
 		chartTopTargets: 'Objetivos con más incidentes',
-		incidents: (n) => `${n} ${n === 1 ? 'incidente' : 'incidentes'}`,
+		incidents: (n) => `${formatNumber(n, 'es')} ${n === 1 ? 'incidente' : 'incidentes'}`,
 		untyped: 'Sin tipo',
 		noSector: 'Sin sector',
 		emptyActors: 'Ningún actor coincide',
@@ -826,6 +841,11 @@ const es: Dict = {
 };
 
 const en: Dict = {
+	common: {
+		close: 'Close', pagination: 'Pagination',
+		shareFootnote: 'Public registry of cybersecurity incidents in Venezuela.',
+		invalidShareImage: 'Unable to generate the image from the supplied data.'
+	},
 	nav: {
 		directory: 'Directory',
 		statistics: 'Statistics',
@@ -833,6 +853,7 @@ const en: Dict = {
 		targets: 'Targets',
 		about: 'About',
 		menu: 'Menu',
+		closeMenu: 'Close menu',
 		langName: 'EN',
 		otherLangName: 'Español',
 		searchPlaceholder: 'Search incidents...',
@@ -851,7 +872,8 @@ const en: Dict = {
 		promptHint: 'Incidents, threat actors, and affected organizations.',
 		noResults: (q) => `No results for “${q}”`,
 		noResultsHint: 'Check the spelling or try another term.',
-		linkedCount: (n) => `${n} ${n === 1 ? 'incident' : 'incidents'}`,
+		loadError: 'Unable to search. Please try again.',
+		linkedCount: (n) => `${formatNumber(n, 'en')} ${n === 1 ? 'incident' : 'incidents'}`,
 		viewAll: 'View all incidents',
 		hintNavigate: 'navigate',
 		hintOpen: 'open',
@@ -936,7 +958,7 @@ const en: Dict = {
 		unknownActor: 'Unknown actor',
 		undated: 'Undated',
 		empty: 'No entries on the record yet.',
-		sourceCount: (count) => (count === 1 ? '1 source' : `${count} sources`)
+		sourceCount: (count) => (count === 1 ? '1 source' : `${formatNumber(count, 'en')} sources`)
 	},
 	incident: {
 		back: 'All incidents',
@@ -1009,7 +1031,7 @@ const en: Dict = {
 		addFilter: 'Filter',
 		filterValueSearch: 'Search…',
 		anyOption: 'Any',
-		selectedCount: (n) => `${n} selected`,
+		selectedCount: (n) => `${formatNumber(n, 'en')} selected`,
 		statIncidents: 'Incidents',
 		statActors: 'Actors',
 		statTypes: 'Types',
@@ -1026,14 +1048,14 @@ const en: Dict = {
 		sort: 'Sort',
 		show: 'Show',
 		showAll: 'All',
-		pageInfo: (current, total) => `Page ${current} of ${total}`,
+		pageInfo: (current, total) => `Page ${formatNumber(current, 'en')} of ${formatNumber(total, 'en')}`,
 		prevPage: 'Previous page',
 		nextPage: 'Next page',
 		clearAll: 'Clear all',
 		resultCount: (shown, total) =>
 			shown === total
-				? `${total} ${total === 1 ? 'incident' : 'incidents'}`
-				: `${shown} of ${total}`,
+				? `${formatNumber(total, 'en')} ${total === 1 ? 'incident' : 'incidents'}`
+				: `${formatNumber(shown, 'en')} of ${formatNumber(total, 'en')}`,
 		facets: {
 			type: 'Type',
 			sector: 'Sector',
@@ -1066,8 +1088,8 @@ const en: Dict = {
 		victimsMetaTitle: 'Affected targets',
 		victimsMetaDescription:
 			'Browse affected organizations and services and their linked incident records.',
-		actorsCount: (n) => `${n} ${n === 1 ? 'actor' : 'actors'}`,
-		victimsCount: (n) => `${n} ${n === 1 ? 'target' : 'targets'}`,
+		actorsCount: (n) => `${formatNumber(n, 'en')} ${n === 1 ? 'actor' : 'actors'}`,
+		victimsCount: (n) => `${formatNumber(n, 'en')} ${n === 1 ? 'target' : 'targets'}`,
 		searchActors: 'Search by name, alias, family, or vector',
 		searchVictims: 'Search by name, domain, or sector',
 		actorTypeFacet: 'Actor type',
@@ -1083,7 +1105,7 @@ const en: Dict = {
 		chartTopActors: 'Most active actors',
 		chartSectors: 'Sector distribution',
 		chartTopTargets: 'Most affected targets',
-		incidents: (n) => `${n} ${n === 1 ? 'incident' : 'incidents'}`,
+		incidents: (n) => `${formatNumber(n, 'en')} ${n === 1 ? 'incident' : 'incidents'}`,
 		untyped: 'Untyped',
 		noSector: 'No sector',
 		emptyActors: 'No actors match',
@@ -1343,6 +1365,15 @@ export function copy(lang: Lang): Dict {
 	return DICTS[lang];
 }
 
+const NUMBER_FORMATTERS: Record<Lang, Intl.NumberFormat> = {
+	es: new Intl.NumberFormat('es-VE'),
+	en: new Intl.NumberFormat('en-US')
+};
+
+export function formatNumber(value: number, lang: Lang) {
+	return NUMBER_FORMATTERS[lang].format(value);
+}
+
 // --- Enum label maps -------------------------------------------------------
 
 const SECTOR_LABELS: Record<Lang, Record<string, string>> = {
@@ -1437,7 +1468,7 @@ const ACTOR_TYPE_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
 		criminal: 'Criminal',
 		hacktivist: 'Hacktivista',
-		state_linked: 'Vinculado a Estado',
+		state_linked: 'Vinculado al Estado',
 		cybercriminal: 'Cibercriminal',
 		ransomware_group: 'Grupo de secuestro de datos',
 		state_actor: 'Actor estatal',
@@ -1542,7 +1573,7 @@ const ATTRIBUTION_BASIS_LABELS: Record<Lang, Record<string, string>> = {
 
 const SEVERITY_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
-		baseline_negligible: 'Base negligible',
+		baseline_negligible: 'Base insignificante',
 		baseline_minor: 'Base menor',
 		low: 'Baja',
 		medium: 'Media',
@@ -1622,6 +1653,16 @@ const ORG_TYPE_LABELS: Record<Lang, Record<string, string>> = {
 
 const TECHNICAL_DESCRIPTOR_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
+		unknown: 'Desconocido',
+		credentials: 'Credenciales',
+		'personal data': 'Datos personales',
+		'sensitive personal data': 'Datos personales sensibles',
+		'financial data': 'Datos financieros',
+		'payment card data': 'Datos de tarjetas de pago',
+		'email addresses': 'Direcciones de correo electrónico',
+		'phone numbers': 'Números de teléfono',
+		usernames: 'Nombres de usuario',
+		passwords: 'Contraseñas',
 		'account takeover': 'Secuestro de cuenta',
 		'bank fraud': 'Fraude bancario',
 		'cloud-hosted payload': 'Carga maliciosa alojada en la nube',
@@ -1683,6 +1724,16 @@ const TECHNICAL_DESCRIPTOR_LABELS: Record<Lang, Record<string, string>> = {
 		rat: 'Troyano de acceso remoto'
 	},
 	en: {
+		unknown: 'Unknown',
+		credentials: 'Credentials',
+		'personal data': 'Personal data',
+		'sensitive personal data': 'Sensitive personal data',
+		'financial data': 'Financial data',
+		'payment card data': 'Payment card data',
+		'email addresses': 'Email addresses',
+		'phone numbers': 'Phone numbers',
+		usernames: 'Usernames',
+		passwords: 'Passwords',
 		'data extortion': 'Data extortion',
 		'database backup sale': 'Database backup sale',
 		'underground forum sale': 'Underground forum sale',
@@ -1955,7 +2006,43 @@ const EVIDENCE_PURPOSE_LABELS: Record<Lang, Record<string, string>> = {
 	}
 };
 
+const MISSING_EVIDENCE_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		'official confirmation': 'Confirmación oficial',
+		'technical evidence': 'Evidencia técnica',
+		'victim statement': 'Declaración de la víctima',
+		'independent corroboration': 'Corroboración independiente',
+		'original source': 'Fuente original',
+		'accessible source': 'Fuente accesible',
+		'incident date': 'Fecha del incidente',
+		'attribution evidence': 'Evidencia de atribución',
+		'impact evidence': 'Evidencia de impacto'
+	},
+	en: {
+		'official confirmation': 'Official confirmation',
+		'technical evidence': 'Technical evidence',
+		'victim statement': 'Victim statement',
+		'independent corroboration': 'Independent corroboration',
+		'original source': 'Original source',
+		'accessible source': 'Accessible source',
+		'incident date': 'Incident date',
+		'attribution evidence': 'Attribution evidence',
+		'impact evidence': 'Impact evidence'
+	}
+};
+
 const humanize = (value: string) => value.replaceAll('_', ' ');
+
+function descriptorLookup(maps: Record<Lang, Record<string, string>>, value: string | null | undefined, lang: Lang) {
+	if (!value) return '';
+	const normalized = humanize(value).trim();
+	const lower = normalized.toLowerCase();
+	// Accept stored tokens and already translated labels without translating proper names.
+	const key = Object.keys(maps.es).find((key) =>
+		key === lower || maps.es[key].toLowerCase() === lower || maps.en[key]?.toLowerCase() === lower
+	);
+	return key ? maps[lang][key] ?? (lang === 'en' ? key : normalized) : normalized;
+}
 
 const lookup = (
 	maps: Record<Lang, Record<string, string>>,
@@ -2013,10 +2100,10 @@ export const sourceTypeLabel = (value: string | null | undefined, lang: Lang) =>
 export const evidenceRoleLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(EVIDENCE_PURPOSE_LABELS, lang, value);
 export const technicalDescriptorLabel = (value: string | null | undefined, lang: Lang) => {
-	if (!value) return '';
-	const normalized = humanize(value).trim();
-	return TECHNICAL_DESCRIPTOR_LABELS[lang][normalized.toLocaleLowerCase()] ?? normalized;
+	return descriptorLookup(TECHNICAL_DESCRIPTOR_LABELS, value, lang);
 };
+export const missingEvidenceLabel = (value: string | null | undefined, lang: Lang) =>
+	descriptorLookup(MISSING_EVIDENCE_LABELS, value, lang);
 
 // --- Date formatting -------------------------------------------------------
 

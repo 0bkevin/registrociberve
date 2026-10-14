@@ -3,6 +3,12 @@
 	import type { HTMLAttributes } from "svelte/elements";
 	import { Dialog as DialogPrimitive } from "bits-ui";
 	import { Button } from "$lib/components/ui/button/index.js";
+	import { getContext } from 'svelte';
+	import { copy } from '$lib/i18n';
+	import { UI_CONTEXT, type UIState } from '$lib/ui';
+
+	const ui = getContext<UIState | undefined>(UI_CONTEXT);
+	const closeLabel = $derived(copy(ui?.lang ?? 'es').common.close);
 
 	let {
 		ref = $bindable(null),
@@ -25,7 +31,7 @@
 	{#if showCloseButton}
 		<DialogPrimitive.Close>
 			{#snippet child({ props })}
-				<Button variant="outline" {...props}>Close</Button>
+				<Button variant="outline" {...props}>{closeLabel}</Button>
 			{/snippet}
 		</DialogPrimitive.Close>
 	{/if}

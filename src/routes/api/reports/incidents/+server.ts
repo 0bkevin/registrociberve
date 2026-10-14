@@ -5,14 +5,16 @@ import { createDb, schema } from '$lib/server/db';
 import { usesEmbeddedDatabase } from '$lib/server/db/runtime';
 import { checkRateLimit, readJsonPayload, verifySameOrigin } from '$lib/server/request-protection';
 import { verifySubmissionProtection } from '$lib/server/submission-protection';
-import { formatSubmissionErrors, newIncidentSubmissionSchema } from '$lib/submissions/schemas';
+import { createNewIncidentSubmissionSchema, formatSubmissionErrors } from '$lib/submissions/schemas';
+import { submissionCopy } from '$lib/submissions/messages';
 
 import type { RequestHandler } from './$types';
 
 const MAX_BODY_BYTES = 48 * 1024;
 
 export const POST: RequestHandler = async (event) => {
-	const { request } = event;
+	const { request, locals } = event;
+	const t = submissionCopy(locals.lang);
 
 	const origin = verifySameOrigin(event);
 	if (!origin.ok) return origin.response;
@@ -24,7 +26,7 @@ export const POST: RequestHandler = async (event) => {
 	});
 	if (!rateLimit.ok) return rateLimit.response;
 
-	const payload = await readJsonPayload(request, MAX_BODY_BYTES);
+	const payload = await readJsonPayload(request, MAX_BODY_BYTES, locals.lang);
 	if (!payload.ok) return payload.response;
 	const body = payload.body;
 
@@ -36,10 +38,10 @@ export const POST: RequestHandler = async (event) => {
 		);
 	}
 
-	const result = newIncidentSubmissionSchema.safeParse(body);
+	const result = createNewIncidentSubmissionSchema(locals.lang).safeParse(body);
 	if (!result.success) {
 		return json(
-			{ message: 'Check the highlighted fields.', errors: formatSubmissionErrors(result.error) },
+			{ message: t.checkFields, errors: formatSubmissionErrors(result.error) },
 			{ status: 400 }
 		);
 	}
@@ -68,7 +70,7 @@ export const POST: RequestHandler = async (event) => {
 	} catch (cause) {
 		console.error(cause);
 		return json(
-			{ message: 'Unable to save the incident report right now.', errors: { form: 'Unable to save the incident report right now.' } },
+			{ message: t.saveIncidentFailed, errors: { form: t.saveIncidentFailed } },
 			{ status: 500 }
 		);
 	} finally {

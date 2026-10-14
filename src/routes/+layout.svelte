@@ -15,6 +15,11 @@
 	const ui: UIState = $state(untrack(() => ({ theme: data.theme, lang: data.lang })));
 	setContext(UI_CONTEXT, ui);
 
+	$effect(() => {
+		ui.lang = data.lang;
+		document.documentElement.lang = data.lang;
+	});
+
 	// The landing (`/`) renders bare because it carries its own bespoke
 	// brand-forward shell. Every other surface uses the shared Navbar + Footer below.
 	const bareShell = $derived(page.url.pathname === '/');

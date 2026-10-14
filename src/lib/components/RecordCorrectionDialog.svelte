@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
-	import { getContext } from 'svelte';
+	import { getContext, untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { Flag } from '@lucide/svelte';
 
@@ -13,7 +13,7 @@
 	import TurnstileField from '$lib/components/TurnstileField.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import {
-		correctionReportSchema,
+		createCorrectionReportSchema,
 		formatSubmissionErrors,
 		type CorrectionReportInput,
 		type SubmissionErrors
@@ -53,8 +53,8 @@
 						attacker: 'Reportar error del atacante',
 						objective: 'Reportar error del objetivo'
 					},
-					description: 'Cuentanos que debemos revisar. Una fuente ayuda a confirmar el cambio.',
-					issueLabel: 'Que debemos revisar',
+					description: 'Cuéntanos qué debemos revisar. Una fuente ayuda a confirmar el cambio.',
+					issueLabel: 'Qué debemos revisar',
 					issuePlaceholder: 'Ejemplo: la fecha del incidente parece incorrecta porque...',
 					sourceLabel: 'Fuente opcional',
 					sourcePlaceholder: 'https://...',
@@ -127,21 +127,31 @@
 		};
 	}
 
+	$effect(() => {
+		const currentLang = lang;
+		untrack(() => {
+			if (!Object.keys(errors).length) return;
+			const result = createCorrectionReportSchema(currentLang).safeParse(payload());
+			errors = result.success ? {} : formatSubmissionErrors(result.error);
+		});
+	});
+
 	async function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
 		errors = {};
 		isSuccess = false;
 
-		const result = correctionReportSchema.safeParse(payload());
+		const result = createCorrectionReportSchema(lang).safeParse(payload());
 		if (!result.success) {
 			errors = formatSubmissionErrors(result.error);
 			return;
 		}
 
 		isSubmitting = true;
+		const requestLang = lang;
 
 		try {
-			const response = await fetch('/api/reports/correction', {
+			const response = await fetch(`/api/reports/correction?lang=${requestLang}`, {
 				method: 'POST',
 				headers: { 'content-type': 'application/json' },
 				body: JSON.stringify({
@@ -156,7 +166,9 @@
 				| null;
 
 			if (!response.ok) {
-				errors = responseBody?.errors ?? { form: responseBody?.message ?? copy.formError };
+				errors = requestLang === lang
+					? responseBody?.errors ?? { form: responseBody?.message ?? copy.formError }
+					: { form: copy.formError };
 				resetProtection();
 				return;
 			}
@@ -204,7 +216,7 @@
 {/if}
 
 {#snippet correctionForm()}
-	<form class="grid gap-4" onsubmit={handleSubmit}>
+	<form class="grid gap-4" onsubmit={handleSubmit} novalidate>
 		<Field.Group>
 			<Field.Field>
 				<Field.Label for="{id}-issue">{copy.issueLabel}</Field.Label>
@@ -241,7 +253,7 @@
 			class="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
 		/>
 
-		<TurnstileField bind:token={turnstileToken} resetKey={protectionResetKey} action="report-correction" />
+		<TurnstileField bind:token={turnstileToken} {lang} resetKey={protectionResetKey} action="report-correction" />
 
 		{#if errors.form}
 			<p class="rounded-md border border-destructive/20 bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">

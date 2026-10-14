@@ -3,6 +3,8 @@ import { env } from '$env/dynamic/private';
 
 import type { RequestEvent } from '@sveltejs/kit';
 
+import { submissionCopy } from '$lib/submissions/messages';
+
 import { clientAddress } from '$lib/server/request-protection';
 
 type ProtectionResult =
@@ -58,14 +60,15 @@ export async function verifySubmissionProtection(
 	body: unknown,
 	options: SubmissionProtectionOptions
 ): Promise<ProtectionResult> {
+	const t = submissionCopy(event.locals.lang);
 	if (stringField(body, 'botTrap').trim()) {
-		return { ok: false, status: 400, errors: { form: 'Unable to verify this submission.' } };
+		return { ok: false, status: 400, errors: { form: t.verificationFailed } };
 	}
 
 	const startedAt = numberField(body, 'formStartedAt');
 	const now = Date.now();
 	if (!startedAt || startedAt > now + CLOCK_SKEW_MS || now - startedAt < MIN_SUBMIT_TIME_MS) {
-		return { ok: false, status: 400, errors: { form: 'Unable to verify this submission.' } };
+		return { ok: false, status: 400, errors: { form: t.verificationFailed } };
 	}
 
 	const secret = turnstileSecret(event.platform);
@@ -75,13 +78,13 @@ export async function verifySubmissionProtection(
 		return {
 			ok: false,
 			status: 500,
-			errors: { form: 'Submission verification is not configured.' }
+			errors: { form: t.verificationUnavailable }
 		};
 	}
 
 	const token = stringField(body, 'turnstileToken').trim();
 	if (!token) {
-		return { ok: false, status: 400, errors: { form: 'Complete the verification and try again.' } };
+		return { ok: false, status: 400, errors: { form: t.completeVerification } };
 	}
 
 	const form = new FormData();
@@ -99,29 +102,29 @@ export async function verifySubmissionProtection(
 		result = (await response.json()) as TurnstileResponse;
 	} catch (cause) {
 		console.warn('Turnstile verification failed to complete.', cause);
-		return { ok: false, status: 400, errors: { form: 'Complete the verification and try again.' } };
+		return { ok: false, status: 400, errors: { form: t.completeVerification } };
 	}
 
 	if (!result.success) {
 		console.warn('Turnstile rejected a submission.', result['error-codes']);
-		return { ok: false, status: 400, errors: { form: 'Complete the verification and try again.' } };
+		return { ok: false, status: 400, errors: { form: t.completeVerification } };
 	}
 
 	if (result.action !== options.action) {
 		console.warn('Turnstile action mismatch.', result.action);
-		return { ok: false, status: 400, errors: { form: 'Complete the verification and try again.' } };
+		return { ok: false, status: 400, errors: { form: t.completeVerification } };
 	}
 
 	const hostname = result.hostname?.trim().toLowerCase();
 	if (!hostname) {
 		console.warn('Turnstile response did not include a hostname.');
-		return { ok: false, status: 400, errors: { form: 'Complete the verification and try again.' } };
+		return { ok: false, status: 400, errors: { form: t.completeVerification } };
 	}
 
 	const allowedHostnames = new Set([event.url.hostname.toLowerCase(), ...configuredTurnstileHostnames(event.platform)]);
 	if (!allowedHostnames.has(hostname)) {
 		console.warn('Turnstile hostname mismatch.', result.hostname);
-		return { ok: false, status: 400, errors: { form: 'Complete the verification and try again.' } };
+		return { ok: false, status: 400, errors: { form: t.completeVerification } };
 	}
 
 	return { ok: true };

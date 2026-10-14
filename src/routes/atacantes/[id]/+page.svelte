@@ -22,7 +22,8 @@
 		localeFor,
 		localizedUrl,
 		schemaLanguageFor,
-		type JsonLd
+		type JsonLd,
+		localizedPath
 	} from '$lib/seo';
 
 	type Incident = {
@@ -84,7 +85,7 @@
 
 	const descriptorLabel = (value: string | null | undefined, currentLang: typeof lang) =>
 		technicalDescriptorLabel(value, currentLang) || t.incident.unknown;
-	const incidentHref = (incident: Incident) => `/incidentes/${encodeURIComponent(incident.id)}`;
+	const incidentHref = (incident: Incident) => localizedPath(`/incidentes/${encodeURIComponent(incident.id)}`, lang);
 
 	// ── Linked-incident search / filter / sort ──────────────────────────────
 	// Mirrors the directory's controls so a heavily-linked actor stays browsable.
@@ -148,7 +149,7 @@
 	// Reflect the active filters in the URL without a navigation (no load re-run,
 	// no scroll jump), mirroring the directory's history.replaceState approach.
 	$effect(() => {
-		const params = new URLSearchParams();
+		const params = new URLSearchParams({ lang });
 		if (incidentSearch.trim()) params.set('search', incidentSearch.trim());
 		if (incidentTypeFilter !== 'all') params.set('type', incidentTypeFilter);
 		if (incidentImpactFilter !== 'all') params.set('impact', incidentImpactFilter);
@@ -322,6 +323,7 @@
 		};
 	});
 	const shareImage = $derived.by(() => ({
+		lang,
 		kind: lang === 'es' ? 'Actor de amenaza' : 'Threat actor',
 		logo: attacker.logo_path,
 		eyebrow: [
@@ -357,7 +359,7 @@
 				: null,
 		footnote:
 			lang === 'es'
-				? `Perfil compilado desde ${fmtNum(summary.incident_count)} incidentes documentados y fuentes publicas.`
+				? `Perfil compilado desde ${fmtNum(summary.incident_count)} incidentes documentados y fuentes públicas.`
 				: `Profile compiled from ${fmtNum(summary.incident_count)} documented incidents and public sources.`
 	}));
 	const socialImagePath = $derived(buildRecordSocialImagePath(shareImage));
@@ -405,7 +407,7 @@
 	<div class="mx-auto max-w-6xl px-6 py-6 sm:py-10">
 		<div class="flex items-center justify-between gap-4">
 			<a
-				href="/atacantes"
+				href={localizedPath('/atacantes', lang)}
 				class="group inline-flex min-w-0 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:underline"
 			>
 				<ArrowLeft class="size-4 shrink-0 transition-transform group-hover:-translate-x-0.5" />

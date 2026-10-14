@@ -1,4 +1,5 @@
 import type { Lang } from '$lib/ui';
+import { formatNumber } from '$lib/i18n';
 
 export type RegistryStatus = 'included' | 'pending_verification' | 'excluded';
 
@@ -14,9 +15,9 @@ export function registryCopy(lang: Lang) {
 		included: 'Incluido en el registro',
 		pending_verification: 'Pendiente de verificación',
 		excluded: 'Excluido / contextual',
-		sources: (n: number) => n === 1 ? '1 fuente conservada' : `${n} fuentes conservadas`,
-		page: (n: number, total: number) => `Página ${n} de ${total}`,
-		count: (n: number) => `${n} registros fuera del listado principal`
+		sources: (n: number) => n === 1 ? '1 fuente conservada' : `${formatNumber(n, lang)} fuentes conservadas`,
+		page: (n: number, total: number) => `Página ${formatNumber(n, lang)} de ${formatNumber(total, lang)}`,
+		count: (n: number) => `${formatNumber(n, lang)} ${n === 1 ? 'registro' : 'registros'} fuera del listado principal`
 	} : {
 		title: 'Claims and excluded records',
 		intro: 'Documentation preserved outside the main incident list and its statistics. A pending claim can be included if sufficient evidence emerges; an excluded record retains the explanation for its disposition.',
@@ -28,9 +29,9 @@ export function registryCopy(lang: Lang) {
 		included: 'Included in the registry',
 		pending_verification: 'Pending verification',
 		excluded: 'Excluded / contextual',
-		sources: (n: number) => n === 1 ? '1 preserved source' : `${n} preserved sources`,
-		page: (n: number, total: number) => `Page ${n} of ${total}`,
-		count: (n: number) => `${n} records outside the main list`
+		sources: (n: number) => n === 1 ? '1 preserved source' : `${formatNumber(n, lang)} preserved sources`,
+		page: (n: number, total: number) => `Page ${formatNumber(n, lang)} of ${formatNumber(total, lang)}`,
+		count: (n: number) => `${formatNumber(n, lang)} ${n === 1 ? 'record' : 'records'} outside the main list`
 	};
 }
 

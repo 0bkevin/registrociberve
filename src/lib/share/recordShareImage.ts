@@ -1,4 +1,6 @@
 import { sanitizeEntityLogoPath } from '$lib/share/entityLogoPath';
+import { formatNumber } from '$lib/i18n';
+import type { Lang } from '$lib/ui';
 
 export type ShareImageTokens = {
 	background: string;
@@ -58,6 +60,7 @@ export type RecordShareHighlight = {
 };
 
 export type RecordShareImageInput = {
+	lang: Lang;
 	kind: string;
 	eyebrow?: string | null;
 	title: string;
@@ -97,10 +100,6 @@ function cleanText(value: string | number | null | undefined) {
 function cleanNumber(value: number | null | undefined) {
 	if (typeof value !== 'number' || !Number.isFinite(value)) return null;
 	return value;
-}
-
-function formatNumber(value: number) {
-	return new Intl.NumberFormat().format(value);
 }
 
 function font(weight: number, size: number) {
@@ -327,6 +326,7 @@ function drawTimeline(
 	h: number,
 	tokens: ShareImageTokens,
 	setTrack: TrackSetter,
+	lang: Lang,
 	showCaption = true
 ) {
 	const points = timeline.points
@@ -399,7 +399,7 @@ function drawTimeline(
 			ctx.font = font(on ? 700 : 550, on ? 13 : 12);
 			ctx.fillStyle = on ? tokens.foreground : tokens.muted;
 			ctx.textAlign = 'center';
-			ctx.fillText(formatNumber(p.value), px, py - r - (on ? 18 : 15));
+			ctx.fillText(formatNumber(p.value, lang), px, py - r - (on ? 18 : 15));
 			ctx.textAlign = 'left';
 		}
 
@@ -431,7 +431,8 @@ function drawRanked(
 	y: number,
 	w: number,
 	tokens: ShareImageTokens,
-	setTrack: TrackSetter
+	setTrack: TrackSetter,
+	lang: Lang
 ) {
 	const items = ranked.items
 		.map((it) => ({ label: cleanText(it.label), value: cleanNumber(it.value), highlight: it.highlight }))
@@ -454,7 +455,7 @@ function drawRanked(
 		ctx.fillStyle = on ? tokens.brand : mix(tokens.muted, tokens.background, 0.6);
 		ctx.fill();
 
-		const valueText = it.value != null ? formatNumber(it.value) : '';
+		const valueText = it.value != null ? formatNumber(it.value, lang) : '';
 		ctx.font = font(650, 13);
 		ctx.fillStyle = tokens.foreground;
 		ctx.textAlign = 'right';
@@ -735,7 +736,7 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 
 	// Metadata band: curated key facts as a divided stat row (not identical cards).
 	const metrics = input.metrics
-		.map((m) => ({ label: cleanText(m.label), value: cleanText(m.value), strong: m.strong, logo: logoFor(m.logo) }))
+		.map((m) => ({ label: cleanText(m.label), value: typeof m.value === 'number' ? formatNumber(m.value, input.lang) : cleanText(m.value), strong: m.strong, logo: logoFor(m.logo) }))
 		.filter((m) => m.label && m.value)
 		.slice(0, 4);
 	const bandTop = cursor + 24;
@@ -795,7 +796,7 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 			const timelineW = CONTENT_W - rankedW - gap;
 			// The ranked list already names these entities, so drop the timeline caption
 			// to avoid saying the same thing twice.
-			drawTimeline(ctx, input.timeline, PAD, zoneTop, timelineW, zoneH, T, setTrack, false);
+			drawTimeline(ctx, input.timeline, PAD, zoneTop, timelineW, zoneH, T, setTrack, input.lang, false);
 			// A hairline divider between the two feature columns.
 			const divX = PAD + timelineW + gap / 2;
 			ctx.strokeStyle = T.border;
@@ -804,12 +805,12 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 			ctx.moveTo(divX + 0.5, zoneTop + 6);
 			ctx.lineTo(divX + 0.5, zoneTop + zoneH - 6);
 			ctx.stroke();
-			drawRanked(ctx, input.ranked, PAD + timelineW + gap, zoneTop, rankedW, T, setTrack);
+			drawRanked(ctx, input.ranked, PAD + timelineW + gap, zoneTop, rankedW, T, setTrack, input.lang);
 		} else {
-			drawTimeline(ctx, input.timeline, PAD, zoneTop, CONTENT_W, zoneH, T, setTrack);
+			drawTimeline(ctx, input.timeline, PAD, zoneTop, CONTENT_W, zoneH, T, setTrack, input.lang);
 		}
 	} else if (input.ranked && rankedItems.length > 0) {
-		drawRanked(ctx, input.ranked, PAD, zoneTop, CONTENT_W, T, setTrack);
+		drawRanked(ctx, input.ranked, PAD, zoneTop, CONTENT_W, T, setTrack, input.lang);
 	}
 
 	// Footer: divider, sourcing note + canonical URL on the left, QR on the right.

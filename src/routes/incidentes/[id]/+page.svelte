@@ -41,6 +41,8 @@
 		incidentVectorLabel,
 		informationImpactLabel,
 		motivationLabel,
+		missingEvidenceLabel,
+		technicalDescriptorLabel,
 		orgTypeLabel,
 		publicConfidenceImpactLabel,
 		recoverabilityLabel,
@@ -57,7 +59,8 @@
 		localeFor,
 		localizedUrl,
 		schemaLanguageFor,
-		type JsonLd
+		type JsonLd,
+		localizedPath
 	} from '$lib/seo';
 
 	type RecordData = {
@@ -203,8 +206,7 @@
 	const registry = $derived(registryCopy(lang));
 	const outsideRegistry = $derived(record.incident.registry_status !== 'included');
 
-	// Free-text enum values with no dedicated translation map (event types,
-	// evidence roles, impact descriptors): source data, humanized in place.
+	// Preserve free text and proper names; known descriptors use shared translations.
 	const humanize = (value: string | null | undefined) => value?.replaceAll('_', ' ') ?? t.incident.unknown;
 
 	const incidentDate = $derived(
@@ -223,10 +225,10 @@
 
 	// Names link through to the actor's / target's own page when we have the id.
 	const victimHref = $derived(
-		record.victim.id ? `/victimas/${encodeURIComponent(record.victim.id)}` : null
+		record.victim.id ? localizedPath(`/victimas/${encodeURIComponent(record.victim.id)}`, lang) : null
 	);
 	const attackerHref = $derived(
-		record.attacker.id ? `/atacantes/${encodeURIComponent(record.attacker.id)}` : null
+		record.attacker.id ? localizedPath(`/atacantes/${encodeURIComponent(record.attacker.id)}`, lang) : null
 	);
 
 	// The header lede already carries the description. The Overview only earns its
@@ -238,10 +240,9 @@
 			? record.incident.detailed_description
 			: null
 	);
-	// Missing-evidence items are source enums (e.g. `official_confirmation`), so
-	// they are humanized into readable chips rather than shown as raw tokens.
+	// Translate known evidence codes while retaining server-translated free text.
 	const missingEvidence = $derived(
-		record.verification.missing_evidence.map((item) => humanize(item)).filter(Boolean)
+		record.verification.missing_evidence.map((item) => missingEvidenceLabel(item, lang)).filter(Boolean)
 	);
 	const hasVerificationNote = $derived(
 		!!record.verification.review_recommendation || missingEvidence.length > 0
@@ -377,7 +378,7 @@
 	const detailLabels = $derived({
 		targetKind: lang === 'es' ? 'Tipo de objetivo' : 'Target kind',
 		criticality: lang === 'es' ? 'Criticidad' : 'Criticality',
-		publicService: lang === 'es' ? 'Servicio publico' : 'Public service',
+		publicService: lang === 'es' ? 'Servicio público' : 'Public service',
 		actorForm: lang === 'es' ? 'Forma del actor' : 'Actor form',
 		motivation: lang === 'es' ? 'Motivación' : 'Motivation',
 		attributionBasis: lang === 'es' ? 'Base de atribución' : 'Attribution basis',
@@ -396,7 +397,7 @@
 					? `1 de ${fmtNum(same)} registros de ${type.toLowerCase()}`
 					: `1 of ${fmtNum(same)} ${type.toLowerCase()} records`
 				: null;
-		const descriptors = impactDetails.map(humanize).filter(Boolean).slice(0, 4).join(' · ') || null;
+		const descriptors = impactDetails.map((item) => technicalDescriptorLabel(item, lang)).filter(Boolean).slice(0, 4).join(' · ') || null;
 		const figureNote = record.impact.impact_summary ?? descriptors;
 
 		if (record.impact.leaked_record_count != null) {
@@ -413,6 +414,7 @@
 		return null;
 	});
 	const shareImage = $derived.by(() => ({
+		lang,
 		kind: outsideRegistry ? registry[record.incident.registry_status] : (lang === 'es' ? 'Incidente' : 'Incident'),
 		eyebrow: `${typeLabel(record.incident.incident_type, lang)} · ${incidentDateLabel}`,
 		title: shareTitle,
@@ -611,7 +613,7 @@
 						{/if}
 						{#if impactDetails.length > 0}
 							<ChipList
-								items={impactDetails.map((detail) => humanize(detail))}
+								items={impactDetails.map((detail) => technicalDescriptorLabel(detail, lang))}
 								max={6}
 								round="md"
 								chipClass="rounded-md border border-border bg-muted/50 px-3 py-1.5 text-sm font-medium text-muted-foreground capitalize"
@@ -898,7 +900,7 @@
 							<div class="space-y-2">
 								{#each additionalVictims as extra (extra.id ?? extra.name)}
 									{#if extra.id}
-										<a href={`/victimas/${encodeURIComponent(extra.id)}`} class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5 transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring">
+										<a href={localizedPath(`/victimas/${encodeURIComponent(extra.id)}`, lang)} class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5 transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring">
 											<EntityMark name={extra.name} src={extra.logo_path} size="sm" />
 											<span class="min-w-0 flex-1">
 												<span class="block truncate text-sm font-semibold text-foreground">{extra.name ?? t.recent.unknownTarget}</span>
@@ -1001,7 +1003,7 @@
 							<div class="space-y-2">
 								{#each additionalAttackers as extra (extra.id ?? extra.name)}
 									{#if extra.id}
-										<a href={`/atacantes/${encodeURIComponent(extra.id)}`} class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5 transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring">
+										<a href={localizedPath(`/atacantes/${encodeURIComponent(extra.id)}`, lang)} class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5 transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring">
 											<EntityMark name={extra.name} src={extra.logo_path} size="sm" tone="brand" />
 											<span class="min-w-0 flex-1">
 												<span class="block truncate text-sm font-semibold text-brand">{extra.name ?? t.recent.unknownActor}</span>

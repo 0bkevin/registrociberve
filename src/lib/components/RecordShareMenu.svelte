@@ -149,7 +149,7 @@
 	}
 
 	function imageInput(): RecordShareImageInput {
-		return { ...image, url, tokens: readTokens() };
+		return { ...image, lang, url, tokens: readTokens() };
 	}
 
 	async function loadShareImageModule(): Promise<ShareImageModule> {

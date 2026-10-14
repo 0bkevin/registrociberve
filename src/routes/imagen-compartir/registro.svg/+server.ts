@@ -1,9 +1,12 @@
 import { checkRateLimit } from '$lib/server/request-protection';
 import { sanitizeEntityLogoPath } from '$lib/share/entityLogoPath';
+import { copy, formatNumber } from '$lib/i18n';
+import { isLang, type Lang } from '$lib/ui';
 
 import type { RequestHandler } from './$types';
 
 type SocialImagePayload = {
+	lang?: Lang;
 	kind?: string;
 	eyebrow?: string;
 	title?: string;
@@ -228,6 +231,7 @@ function sanitizePayload(value: unknown): SocialImagePayload {
 	const rawMetrics = Array.isArray(input.metrics) ? input.metrics : [];
 
 	return {
+		lang: isLang(input.lang as string) ? input.lang as Lang : 'es',
 		kind: optionalString(input.kind, 32, 'kind'),
 		eyebrow: optionalString(input.eyebrow, 92, 'eyebrow'),
 		title: optionalString(input.title, 140, 'title'),
@@ -334,7 +338,8 @@ function metricSvg(metrics: NonNullable<SocialImagePayload['metrics']>, y: numbe
 function timelineSvg(
 	timeline: NonNullable<SocialImagePayload['timeline']>,
 	ranked: SocialImagePayload['ranked'],
-	y: number
+	y: number,
+	lang: Lang
 ) {
 	const points = (timeline.points ?? []).filter((point) => clean(point.year) && Number.isFinite(point.value)).slice(0, 12);
 	if (points.length === 0) return '';
@@ -378,7 +383,7 @@ function timelineSvg(
 					<circle cx="${px}" cy="${py}" r="${on ? 6 : 4.5}" fill="${on ? COLORS.brand : COLORS.muted}" />
 					${
 						point.value && (on || labelAll)
-							? `<text x="${px}" y="${py - 13}" text-anchor="middle" fill="${on ? COLORS.foreground : COLORS.muted}" font-size="${on ? 12 : 11}" font-weight="${on ? 700 : 560}">${escapeXml(point.value)}</text>`
+							? `<text x="${px}" y="${py - 13}" text-anchor="middle" fill="${on ? COLORS.foreground : COLORS.muted}" font-size="${on ? 12 : 11}" font-weight="${on ? 700 : 560}">${escapeXml(formatNumber(point.value, lang))}</text>`
 							: ''
 					}
 					${
@@ -445,7 +450,7 @@ function featureSvg(payload: SocialImagePayload, y: number) {
 		`;
 	}
 
-	if (timeline?.points && timeline.points.length > 0) return timelineSvg(timeline, ranked, y);
+	if (timeline?.points && timeline.points.length > 0) return timelineSvg(timeline, ranked, y, payload.lang ?? 'es');
 
 	if (ranked?.items && ranked.items.length > 0) {
 		const items = ranked.items.slice(0, 4);
@@ -513,7 +518,7 @@ function renderSvg(payload: SocialImagePayload) {
 	const descriptionLines = wrapText(payload.description, heroUri ? 80 : 96, 2);
 	const eyebrow = clean(payload.eyebrow);
 	const kind = clampText(payload.kind, 30).toUpperCase();
-	const footnote = clean(payload.footnote) || 'Registro publico de incidentes de ciberseguridad en Venezuela.';
+	const footnote = clean(payload.footnote) || copy(payload.lang ?? 'es').common.shareFootnote;
 	const titleY = eyebrow ? 172 : 145;
 	const descY = titleY + titleLines.length * 46 + 16;
 	const metricsY = Math.min(328, descY + Math.max(descriptionLines.length, 1) * 25 + 28);
@@ -592,7 +597,7 @@ export const GET: RequestHandler = async (event) => {
 		payload = parsePayload(url);
 	} catch (error) {
 		if (error instanceof PayloadError) {
-			return new Response(error.message, { status: error.status });
+			return new Response(copy(event.locals.lang).common.invalidShareImage, { status: error.status });
 		}
 
 		throw error;

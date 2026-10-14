@@ -15,8 +15,9 @@
 	import { Search, ShieldAlert, Crosshair, Building2, CornerDownLeft, X } from '@lucide/svelte';
 
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
-	import { copy, formatDate } from '$lib/i18n';
+	import { actorTypeLabel, copy, formatDate, sectorLabel } from '$lib/i18n';
 	import { searchModal, closeSearch } from '$lib/search.svelte';
+	import { localizedPath } from '$lib/seo';
 	import type { SearchResults } from '$lib/server/search';
 
 	const ui = getContext<UIState>(UI_CONTEXT);
@@ -25,6 +26,7 @@
 	let query = $state('');
 	let results = $state<SearchResults>({ incidents: [], actors: [], objectives: [] });
 	let loading = $state(false);
+	let searchError = $state(false);
 	let activeIndex = $state(0);
 	let inputEl = $state<HTMLInputElement | null>(null);
 	let listEl = $state<HTMLDivElement | null>(null);
@@ -45,8 +47,10 @@
 	const hasResults = $derived(flat.length > 0);
 	const trimmed = $derived(query.trim());
 
-	function runSearch(value: string) {
+	function runSearch(value: string, lang = ui.lang) {
 		clearTimeout(debounce);
+		const id = ++requestId;
+		searchError = false;
 		const q = value.trim();
 		if (!q) {
 			results = { incidents: [], actors: [], objectives: [] };
@@ -54,17 +58,18 @@
 			return;
 		}
 		loading = true;
-		const id = ++requestId;
 		debounce = setTimeout(async () => {
 			try {
-				const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
-				if (!res.ok) return;
+				const params = new URLSearchParams({ q, lang });
+				const res = await fetch(`/api/search?${params}`);
+				if (!res.ok) throw new Error(`Search request failed: ${res.status}`);
 				const data: SearchResults = await res.json();
 				if (id !== requestId) return; // a newer keystroke already superseded this
 				results = data;
 				activeIndex = 0;
 			} catch (e) {
 				console.error(e);
+				if (id === requestId) searchError = true;
 			} finally {
 				if (id === requestId) loading = false;
 			}
@@ -73,7 +78,7 @@
 
 	function go(href: string) {
 		closeSearch();
-		goto(href);
+		goto(localizedPath(href, ui.lang));
 	}
 
 	function onListKeydown(e: KeyboardEvent) {
@@ -99,6 +104,15 @@
 			activeIndex = 0;
 			tick().then(() => inputEl?.focus());
 		}
+	});
+
+	$effect(() => {
+		if (!searchModal.open) {
+			clearTimeout(debounce);
+			requestId++;
+			return;
+		}
+		runSearch(query, ui.lang);
 	});
 
 	// Lock the page behind the overlay while it's open.
@@ -171,15 +185,16 @@
 				<input
 					bind:this={inputEl}
 					bind:value={query}
-					oninput={() => runSearch(query)}
 					onkeydown={onListKeydown}
 					type="text"
 					autocomplete="off"
 					spellcheck="false"
 					placeholder={t.search.placeholder}
+					aria-label={t.search.trigger}
 					class="h-13 w-full bg-transparent text-[15px] text-foreground outline-none placeholder:text-muted-foreground/70"
 				/>
 				{#if loading}
+					<span class="sr-only" role="status">{t.search.searching}</span>
 					<div
 						class="size-4 shrink-0 animate-spin rounded-full border-2 border-brand border-t-transparent"
 						aria-hidden="true"
@@ -200,6 +215,13 @@
 				{#if !trimmed}
 					<div class="px-6 py-10 text-center">
 						<p class="text-[13px] text-muted-foreground">{t.search.promptHint}</p>
+					</div>
+				{:else if searchError && !loading}
+					<div class="px-6 py-10 text-center">
+						<p class="text-sm text-muted-foreground" role="alert">{t.search.loadError}</p>
+						<button type="button" onclick={() => runSearch(query, ui.lang)} class="mt-3 rounded-md border border-border px-3 py-1.5 text-xs font-semibold hover:bg-muted">
+							{t.error.retry}
+						</button>
 					</div>
 				{:else if !hasResults && !loading}
 					<div class="flex flex-col items-center gap-1.5 px-6 py-12 text-center">
@@ -276,7 +298,7 @@
 									<span class="min-w-0 flex-1">
 										<span class="line-clamp-1 text-[13px] font-semibold text-foreground">{item.name}</span>
 										<span class="line-clamp-1 text-[11px] text-muted-foreground">
-											{#if item.actor_type}{item.actor_type} · {/if}{t.search.linkedCount(item.incident_count)}
+											{#if item.actor_type}{actorTypeLabel(item.actor_type, ui.lang)} · {/if}{t.search.linkedCount(item.incident_count)}
 										</span>
 									</span>
 									{#if activeIndex === idx}
@@ -312,7 +334,7 @@
 									<span class="min-w-0 flex-1">
 										<span class="line-clamp-1 text-[13px] font-semibold text-foreground">{item.name}</span>
 										<span class="line-clamp-1 text-[11px] text-muted-foreground">
-											{#if item.sector}{item.sector} · {/if}{t.search.linkedCount(item.incident_count)}
+											{#if item.sector}{sectorLabel(item.sector, ui.lang)} · {/if}{t.search.linkedCount(item.incident_count)}
 										</span>
 									</span>
 									{#if activeIndex === idx}

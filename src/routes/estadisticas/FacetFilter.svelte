@@ -87,6 +87,7 @@
 						type="search"
 						class="h-8 w-full rounded-md border border-border bg-card pr-2.5 pl-8 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
 						placeholder={searchPlaceholder}
+						aria-label={label}
 					/>
 				</label>
 			{/if}

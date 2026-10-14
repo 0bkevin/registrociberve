@@ -15,6 +15,7 @@
 		motivationLabel,
 		orgTypeLabel,
 		sectorLabel,
+		technicalDescriptorLabel,
 		typeLabel
 	} from '$lib/i18n';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
@@ -41,7 +42,7 @@
 		type ThemeRiverPoint
 	} from '$lib/components/charts/statsOptions';
 
-	type CountRow = { label: string; count: number };
+	type CountRow = { label: string; count: number; value?: string };
 	type MonthPoint = { year: number; month: number; count: number };
 	type TrendWindow = { label: string; incidents: number };
 	type MatrixRow = Record<string, string | number>;
@@ -163,6 +164,7 @@
 		| 'bucket'
 		| 'confidence'
 		| 'criticality'
+		| 'data_type'
 		| 'generic'
 		| 'impact'
 		| 'impact_dim'
@@ -194,7 +196,7 @@
 
 	// ── Enum → human label (bilingual) ───────────────────────────────────────
 	function humanize(value: string | null | undefined) {
-		return value?.replaceAll('_', ' ') ?? (es ? 'Desconocido' : 'Unknown');
+		return !value || value === 'unknown' ? (es ? 'Desconocido' : 'Unknown') : value.replaceAll('_', ' ');
 	}
 	function confidenceLabel(value: string | null | undefined) {
 		const raw = value ?? 'unknown';
@@ -276,6 +278,7 @@
 		const raw = value ?? 'unknown';
 		if (kind === 'sector') return sectorLabel(raw, lang);
 		if (kind === 'type') return typeLabel(raw, lang);
+		if (kind === 'data_type') return technicalDescriptorLabel(raw, lang);
 		if (kind === 'org') return orgTypeLabel(raw, lang);
 		if (kind === 'vector') return incidentVectorLabel(raw, lang);
 		if (kind === 'criticality') return criticalityLabel(raw, lang);
@@ -376,7 +379,7 @@
 		arr.slice(0, max).map((r) => ({
 			label: labelFor(r.label, kind),
 			value: r.count,
-			filter: filterFor(param, r.label)
+			filter: filterFor(param, r.value ?? r.label)
 		}));
 
 	// Ordinal scales (severity, criticality, confidence) keep their intrinsic
@@ -527,7 +530,7 @@
 		}
 		// Keep types with enough points for a meaningful box; order by sample size.
 		const kept = [...byType.entries()].filter(([, v]) => v.length >= 8).sort((a, b) => b[1].length - a[1].length);
-		const categories = kept.map(([k, v]) => `${labelFor(k, 'type')} (${v.length})`);
+		const categories = kept.map(([k, v]) => `${labelFor(k, 'type')} (${fmt(v.length)})`);
 		const stats = kept.map(([, v]) => {
 			const s = [...v].sort((a, b) => a - b);
 			return [s[0], quantile(s, 0.25), quantile(s, 0.5), quantile(s, 0.75), s[s.length - 1]].map(Math.round);
@@ -794,7 +797,7 @@
 		},
 		reportingBox: (d) => {
 			const b = reportingBoxOf(d);
-			return boxplot(b.categories, b.stats, tokens, fmt);
+			return boxplot(b.categories, b.stats, tokens, fmt, lang);
 		},
 		response: (d) => donut(responseRowsOf(d), tokens, fmt),
 		responseDelay: (d) => horizontalBar(responseDelayOf(d).rows, tokens, fmt),
@@ -842,7 +845,7 @@
 		severity: (d) =>
 			horizontalBar(toFilterRows(inOrder(d.bySeverity, SEVERITY_ORDER), 'impact', 'severity', 8), tokens, fmt),
 		exposed: (d) => horizontalBar(toFilterRows(d.exposedRecordBuckets, 'bucket', 'exposed', 5), tokens, fmt),
-		dataTypes: (d) => horizontalBar(toFilterRows(d.exposedDataTypes, 'generic', 'data_type', 8), tokens, fmt),
+		dataTypes: (d) => horizontalBar(toFilterRows(d.exposedDataTypes, 'data_type', 'data_type', 8), tokens, fmt),
 		impactDimensions: (d) => horizontalBar(toFilterRows(d.impactDimensions, 'impact_dim', 'impact_dim', 8), tokens, fmt),
 		impact: (d) => horizontalBar(impactRowsOf(d), tokens, fmt)
 	};
@@ -1007,6 +1010,7 @@
 	}
 	function queryParamsFor(from: string, to: string) {
 		const params = new URLSearchParams(page.url.searchParams);
+		params.set('lang', lang);
 		params.delete('chart');
 		params.delete('verification');
 		if (from) params.set('from', from);
@@ -1353,7 +1357,9 @@
 		...chipsFor('publisher', t.filterPublisher, pagePublishers, asOptions(pagePublishers, humanize)),
 		...chipsFor('evidence', t.filterEvidence, pageEvidence, filterOptions.evidence),
 		...chipsFor('exposed', t.filterExposed, pageExposed, filterOptions.exposed),
-		...chipsFor('data_type', t.filterDataType, pageDataTypes, asOptions(pageDataTypes, humanize)),
+		...chipsFor('data_type', t.filterDataType, pageDataTypes, asOptions(pageDataTypes, (value) =>
+			technicalDescriptorLabel(data.exposedDataTypes.find((row) => row.value === value)?.label ?? value, lang)
+		)),
 		...chipsFor('impact_dim', t.filterImpactDim, pageImpactDim, filterOptions.impactDim),
 		...chipsFor('must', t.filterMust, pageMust, filterOptions.must)
 	]);
@@ -1483,6 +1489,7 @@
 			{@render chartActions(key)}
 		</figcaption>
 		<EChart
+			{lang}
 			option={chartOption(key, data)}
 			class={h}
 			bind:chart={pageCharts[key]}
@@ -1801,7 +1808,7 @@
 					<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{kpi.label}</dt>
 					<dd class="tnum mt-1.5 text-3xl font-semibold text-foreground sm:text-4xl">{kpi.value}</dd>
 					<div class="mt-3 grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
-						<EChart option={sparkOpts[kpi.key]} class="h-8 min-w-0" onpointclick={applyChartClick} />
+						<EChart {lang} option={sparkOpts[kpi.key]} class="h-8 min-w-0" onpointclick={applyChartClick} />
 						<span class="tnum justify-self-end text-right text-[11px] leading-none whitespace-nowrap text-muted-foreground">{kpi.delta} {t.new30}</span>
 					</div>
 				</div>
@@ -1817,7 +1824,7 @@
 						<span class="text-sm font-semibold text-foreground">{t.activityChart}</span>
 						{@render chartActions('activity')}
 					</div>
-					<EChart option={chartOption('activity', data)} class="h-72 sm:h-80" bind:chart={pageCharts.activity} onpointclick={applyChartClick} />
+					<EChart {lang} option={chartOption('activity', data)} class="h-72 sm:h-80" bind:chart={pageCharts.activity} onpointclick={applyChartClick} />
 					{#if peakMonth.year}
 						<p class="mt-3 text-xs text-muted-foreground">
 							{t.peak}: <span class="font-medium text-foreground">{monthLabel(peakMonth.year, peakMonth.month, lang)}</span>, {fmt(peakMonth.count)}.
@@ -1877,7 +1884,7 @@
 					{@render chartActions('sankey')}
 				</figcaption>
 				<p class="mt-1 mb-3 max-w-2xl text-xs text-muted-foreground">{t.flowNote}</p>
-				<EChart option={chartOption('sankey', data)} class="h-96" bind:chart={pageCharts.sankey} onpointclick={applyChartClick} />
+				<EChart {lang} option={chartOption('sankey', data)} class="h-96" bind:chart={pageCharts.sankey} onpointclick={applyChartClick} />
 			</figure>
 		</section>
 
@@ -1928,7 +1935,7 @@
 							<span class="text-xs">· {fmt(data.timelineLag.comparable)} {t.lagNote}</span>
 						</p>
 					{/if}
-					<EChart option={chartOption('lag', data)} class="h-44" bind:chart={pageCharts.lag} onpointclick={applyChartClick} />
+					<EChart {lang} option={chartOption('lag', data)} class="h-44" bind:chart={pageCharts.lag} onpointclick={applyChartClick} />
 				</figure>
 				{@render chart('severity', t.severity, 'h-64')}
 				{@render chart('affectedScope', t.affectedScope, 'h-56')}
@@ -1955,7 +1962,7 @@
 					{@render chartActions('reportingBox')}
 				</figcaption>
 				<p class="mt-1 mb-3 max-w-2xl text-xs text-muted-foreground">{t.reportingDelayNote}</p>
-				<EChart option={chartOption('reportingBox', data)} class="h-72" bind:chart={pageCharts.reportingBox} onpointclick={applyChartClick} />
+				<EChart {lang} option={chartOption('reportingBox', data)} class="h-72" bind:chart={pageCharts.reportingBox} onpointclick={applyChartClick} />
 			</figure>
 			<div class="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
 				<div class="min-w-0">
@@ -1973,7 +1980,7 @@
 						{t.responseDelayNote}: <span class="tnum text-2xl font-semibold text-foreground">{fmt(responseDelay.median)}</span> {t.lagDays}
 						<span class="text-xs">· {t.based} {fmt(responseDelay.n)} {t.respCases}</span>
 					</p>
-					<EChart option={chartOption('responseDelay', data)} class="h-44" bind:chart={pageCharts.responseDelay} onpointclick={applyChartClick} />
+					<EChart {lang} option={chartOption('responseDelay', data)} class="h-44" bind:chart={pageCharts.responseDelay} onpointclick={applyChartClick} />
 				</figure>
 			</div>
 		</section>
@@ -2001,6 +2008,7 @@
 				{@render heatCells(matrixFor(key, modalSource), modalFrom, modalTo)}
 			{:else}
 				<EChart
+					{lang}
 					option={chartOption(key, modalSource)}
 					class={chartH}
 					bind:chart={modalChart}

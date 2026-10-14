@@ -14,6 +14,7 @@
 	import Brandmark from './Brandmark.svelte';
 	import { UI_CONTEXT, type UIState, setTheme, setLang } from '$lib/ui';
 	import { copy } from '$lib/i18n';
+	import { localizedPath } from '$lib/seo';
 
 	const ui = getContext<UIState>(UI_CONTEXT);
 	const t = $derived(copy(ui.lang));
@@ -75,7 +76,7 @@
 		<div class="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
 			<!-- Brand -->
 			<div class="max-w-sm">
-				<a href="/" class="group inline-flex items-center gap-2.5" aria-label="RegistroCiberVE">
+				<a href={localizedPath('/', ui.lang)} class="group inline-flex items-center gap-2.5" aria-label="RegistroCiberVE">
 					<Brandmark class="size-6 text-brand" />
 					<span class="text-[15px] font-bold tracking-tight"
 						>RegistroCiber<span class="text-brand">VE</span></span
@@ -97,7 +98,7 @@
 							{#each g.items as l (l.href)}
 								<li>
 									<a
-										href={l.href}
+										href={localizedPath(l.href, ui.lang)}
 										class="-mx-1 inline-block px-1 py-1.5 text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground sm:py-0"
 									>
 										{l.label}

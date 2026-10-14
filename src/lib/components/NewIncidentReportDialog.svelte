@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
+	import { getContext, untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { slide } from 'svelte/transition';
 	import { expoOut } from 'svelte/easing';
@@ -15,7 +15,7 @@
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import {
 		formatSubmissionErrors,
-		newIncidentSubmissionSchema,
+		createNewIncidentSubmissionSchema,
 		type SubmissionErrors
 	} from '$lib/submissions/schemas';
 
@@ -52,16 +52,16 @@
 			? {
 					trigger: 'Reportar incidente',
 					title: 'Reportar nuevo incidente',
-					description: 'Comparte un titulo claro y al menos una fuente verificable.',
-					titleLabel: 'Titulo del incidente',
-					titlePlaceholder: 'Ejemplo: Filtracion de datos en...',
+					description: 'Comparte un título claro y al menos una fuente verificable.',
+					titleLabel: 'Título del incidente',
+					titlePlaceholder: 'Ejemplo: Filtración de datos en...',
 					linksLegend: 'Fuentes',
 					sourceItem: 'Fuente',
 					linkUrl: 'Enlace',
-					linkDescription: 'Que muestra',
+					linkDescription: 'Qué muestra',
 					linkPlaceholder: 'https://...',
 					linkDescriptionPlaceholder: 'Ejemplo: comunicado oficial, hilo del actor, reporte de prensa',
-					addLink: 'Anadir otra',
+					addLink: 'Añadir otra',
 					emptySource: 'Sin completar',
 					removeLink: 'Quitar enlace',
 					cancel: 'Cancelar',
@@ -172,12 +172,21 @@
 		});
 	}
 
+	$effect(() => {
+		const currentLang = lang;
+		untrack(() => {
+			if (!Object.keys(errors).length) return;
+			const result = createNewIncidentSubmissionSchema(currentLang).safeParse(payload());
+			errors = result.success ? {} : formatSubmissionErrors(result.error);
+		});
+	});
+
 	async function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
 		errors = {};
 		isSuccess = false;
 
-		const result = newIncidentSubmissionSchema.safeParse(payload());
+		const result = createNewIncidentSubmissionSchema(lang).safeParse(payload());
 		if (!result.success) {
 			errors = formatSubmissionErrors(result.error);
 			revealErroredLinks();
@@ -185,9 +194,10 @@
 		}
 
 		isSubmitting = true;
+		const requestLang = lang;
 
 		try {
-			const response = await fetch('/api/reports/incidents', {
+			const response = await fetch(`/api/reports/incidents?lang=${requestLang}`, {
 				method: 'POST',
 				headers: { 'content-type': 'application/json' },
 				body: JSON.stringify({
@@ -202,7 +212,9 @@
 				| null;
 
 			if (!response.ok) {
-				errors = responseBody?.errors ?? { form: responseBody?.message ?? copy.formError };
+				errors = requestLang === lang
+					? responseBody?.errors ?? { form: responseBody?.message ?? copy.formError }
+					: { form: copy.formError };
 				revealErroredLinks();
 				resetProtection();
 				return;
@@ -251,7 +263,7 @@
 {/if}
 
 {#snippet incidentForm()}
-	<form class="grid gap-5" onsubmit={handleSubmit}>
+	<form class="grid gap-5" onsubmit={handleSubmit} novalidate>
 		<Field.Group>
 			<Field.Field>
 				<Field.Label for="{id}-title">{copy.titleLabel}</Field.Label>
@@ -371,7 +383,7 @@
 			class="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
 		/>
 
-		<TurnstileField bind:token={turnstileToken} resetKey={protectionResetKey} action="report-incident" />
+		<TurnstileField bind:token={turnstileToken} {lang} resetKey={protectionResetKey} action="report-incident" />
 
 		{#if errors.form}
 			<p class="rounded-md border border-destructive/20 bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">
