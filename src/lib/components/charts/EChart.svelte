@@ -1,7 +1,8 @@
 <script lang="ts">
 	import * as echarts from 'echarts';
-	import { onMount } from 'svelte';
+	import spanishLocale from 'echarts/lib/i18n/langES.js';
 	import { cn } from '$lib/utils';
+	import type { Lang } from '$lib/ui';
 	import type { ECharts, EChartsInitOpts, EChartsOption, SetOptionOpts } from 'echarts';
 
 	export type EChartClickEvent = {
@@ -16,6 +17,7 @@
 
 	type Props = {
 		option: EChartsOption;
+		lang: Lang;
 		theme?: string | object | null;
 		initOptions?: EChartsInitOpts;
 		setOptionOptions?: SetOptionOpts;
@@ -29,6 +31,7 @@
 
 	let {
 		option,
+		lang,
 		theme = null,
 		initOptions,
 		setOptionOptions,
@@ -40,23 +43,28 @@
 		onpointclick
 	}: Props = $props();
 
-	let container: HTMLDivElement;
-	let resizeObserver: ResizeObserver | undefined;
+	let container = $state<HTMLDivElement>();
 
-	onMount(() => {
-		chart = echarts.init(container, theme, {
+	$effect(() => {
+		if (!container) return;
+		// ECharts reads its locale at initialization, including time-axis labels.
+		// Recreate the instance when the selected language changes.
+		const instance = echarts.init(container, theme, {
 			renderer: 'canvas',
-			...initOptions
+			...initOptions,
+			locale: lang === 'es' ? spanishLocale : 'EN'
 		});
+		chart = instance;
 
+		let resizeObserver: ResizeObserver | undefined;
 		if (autoresize) {
-			resizeObserver = new ResizeObserver(() => chart?.resize());
+			resizeObserver = new ResizeObserver(() => instance.resize());
 			resizeObserver.observe(container);
 		}
 
 		return () => {
 			resizeObserver?.disconnect();
-			chart?.dispose();
+			instance.dispose();
 			chart = undefined;
 		};
 	});

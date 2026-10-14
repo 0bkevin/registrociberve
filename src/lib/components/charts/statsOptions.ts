@@ -5,6 +5,7 @@
  * passed in as resolved CSS-token strings so charts follow the live theme.
  */
 import type { EChartsOption } from 'echarts';
+import type { Lang } from '$lib/ui';
 
 export type ChartTokens = {
 	brand: string;
@@ -183,7 +184,7 @@ export function area(
 		yAxis: {
 			type: 'value',
 			splitLine: { lineStyle: { color: t.track } },
-			axisLabel: { color: t.muted, fontFamily: t.font, fontSize: 11 }
+			axisLabel: { color: t.muted, fontFamily: t.font, fontSize: 11, formatter: fmt }
 		},
 		series: [
 			{
@@ -333,8 +334,11 @@ export function boxplot(
 	categories: string[],
 	data: (number[] | ChartDataPoint<number[]>)[],
 	t: ChartTokens,
-	fmt: (n: number) => string = (n) => String(n)
+	fmt: (n: number) => string,
+	lang: Lang
 ): EChartsOption {
+	const median = lang === 'es' ? 'mediana' : 'median';
+	const range = lang === 'es' ? 'mín–máx' : 'min–max';
 	return {
 		animationDuration: 500,
 		grid: { left: 2, right: 10, top: 12, bottom: 64, containLabel: true },
@@ -344,7 +348,7 @@ export function boxplot(
 			formatter: (p: any) => {
 				if (p.seriesType !== 'boxplot') return '';
 				const v = (p.value as number[]).slice(-5);
-				return `${p.name}<br/>mediana <b>${fmt(v[2])}</b><br/>Q1–Q3 ${fmt(v[1])}–${fmt(v[3])}<br/>mín–máx ${fmt(v[0])}–${fmt(v[4])}`;
+				return `${p.name}<br/>${median} <b>${fmt(v[2])}</b><br/>Q1–Q3 ${fmt(v[1])}–${fmt(v[3])}<br/>${range} ${fmt(v[0])}–${fmt(v[4])}`;
 			}
 		},
 		xAxis: {
@@ -357,7 +361,7 @@ export function boxplot(
 		yAxis: {
 			type: 'value',
 			splitLine: { lineStyle: { color: t.track } },
-			axisLabel: { color: t.muted, fontFamily: t.font, fontSize: 11 }
+			axisLabel: { color: t.muted, fontFamily: t.font, fontSize: 11, formatter: fmt }
 		},
 		series: [
 			{
