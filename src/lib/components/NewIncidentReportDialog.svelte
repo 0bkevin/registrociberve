@@ -15,7 +15,7 @@
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import {
 		formatSubmissionErrors,
-		newIncidentSubmissionSchema,
+		createNewIncidentSubmissionSchema,
 		type SubmissionErrors
 	} from '$lib/submissions/schemas';
 
@@ -52,16 +52,16 @@
 			? {
 					trigger: 'Reportar incidente',
 					title: 'Reportar nuevo incidente',
-					description: 'Comparte un titulo claro y al menos una fuente verificable.',
-					titleLabel: 'Titulo del incidente',
-					titlePlaceholder: 'Ejemplo: Filtracion de datos en...',
+					description: 'Comparte un título claro y al menos una fuente verificable.',
+					titleLabel: 'Título del incidente',
+					titlePlaceholder: 'Ejemplo: Filtración de datos en...',
 					linksLegend: 'Fuentes',
 					sourceItem: 'Fuente',
 					linkUrl: 'Enlace',
-					linkDescription: 'Que muestra',
+					linkDescription: 'Qué muestra',
 					linkPlaceholder: 'https://...',
 					linkDescriptionPlaceholder: 'Ejemplo: comunicado oficial, hilo del actor, reporte de prensa',
-					addLink: 'Anadir otra',
+					addLink: 'Añadir otra',
 					emptySource: 'Sin completar',
 					removeLink: 'Quitar enlace',
 					cancel: 'Cancelar',
@@ -177,7 +177,7 @@
 		errors = {};
 		isSuccess = false;
 
-		const result = newIncidentSubmissionSchema.safeParse(payload());
+		const result = createNewIncidentSubmissionSchema(lang).safeParse(payload());
 		if (!result.success) {
 			errors = formatSubmissionErrors(result.error);
 			revealErroredLinks();
@@ -187,7 +187,7 @@
 		isSubmitting = true;
 
 		try {
-			const response = await fetch('/api/reports/incidents', {
+			const response = await fetch(`/api/reports/incidents?lang=${lang}`, {
 				method: 'POST',
 				headers: { 'content-type': 'application/json' },
 				body: JSON.stringify({
@@ -371,7 +371,7 @@
 			class="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
 		/>
 
-		<TurnstileField bind:token={turnstileToken} resetKey={protectionResetKey} action="report-incident" />
+		<TurnstileField bind:token={turnstileToken} {lang} resetKey={protectionResetKey} action="report-incident" />
 
 		{#if errors.form}
 			<p class="rounded-md border border-destructive/20 bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">

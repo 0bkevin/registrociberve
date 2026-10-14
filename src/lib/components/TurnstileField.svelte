@@ -3,6 +3,7 @@
 	import { env } from '$env/dynamic/public';
 
 	import * as Field from '$lib/components/ui/field/index.js';
+	import type { Lang } from '$lib/ui';
 
 	type TurnstileApi = {
 		render: (
@@ -10,6 +11,7 @@
 				options: {
 					sitekey: string;
 					action?: string;
+					language: Lang;
 					callback: (token: string) => void;
 					'expired-callback': () => void;
 					'error-callback': () => void;
@@ -25,6 +27,7 @@
 		error?: string;
 		resetKey?: number;
 		action?: string;
+		lang: Lang;
 	};
 
 	type TurnstileWindow = Window &
@@ -34,7 +37,7 @@
 		};
 
 	const generatedId = $props.id();
-	let { id: providedId, token = $bindable(''), error = '', resetKey = 0, action }: Props = $props();
+	let { id: providedId, token = $bindable(''), error = '', resetKey = 0, action, lang }: Props = $props();
 	const id = $derived(providedId ?? generatedId);
 
 	const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -85,6 +88,7 @@
 				widgetId = win.turnstile.render(container, {
 					sitekey: siteKey,
 					action,
+					language: lang,
 					callback: (value: string) => (token = value),
 					'expired-callback': () => (token = ''),
 					'error-callback': () => (token = '')

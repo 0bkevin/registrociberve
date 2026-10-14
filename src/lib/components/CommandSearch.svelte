@@ -15,8 +15,9 @@
 	import { Search, ShieldAlert, Crosshair, Building2, CornerDownLeft, X } from '@lucide/svelte';
 
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
-	import { copy, formatDate } from '$lib/i18n';
+	import { actorTypeLabel, copy, formatDate, sectorLabel } from '$lib/i18n';
 	import { searchModal, closeSearch } from '$lib/search.svelte';
+	import { localizedPath } from '$lib/seo';
 	import type { SearchResults } from '$lib/server/search';
 
 	const ui = getContext<UIState>(UI_CONTEXT);
@@ -57,7 +58,8 @@
 		const id = ++requestId;
 		debounce = setTimeout(async () => {
 			try {
-				const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+				const params = new URLSearchParams({ q, lang: ui.lang });
+				const res = await fetch(`/api/search?${params}`);
 				if (!res.ok) return;
 				const data: SearchResults = await res.json();
 				if (id !== requestId) return; // a newer keystroke already superseded this
@@ -73,7 +75,7 @@
 
 	function go(href: string) {
 		closeSearch();
-		goto(href);
+		goto(localizedPath(href, ui.lang));
 	}
 
 	function onListKeydown(e: KeyboardEvent) {
@@ -276,7 +278,7 @@
 									<span class="min-w-0 flex-1">
 										<span class="line-clamp-1 text-[13px] font-semibold text-foreground">{item.name}</span>
 										<span class="line-clamp-1 text-[11px] text-muted-foreground">
-											{#if item.actor_type}{item.actor_type} · {/if}{t.search.linkedCount(item.incident_count)}
+											{#if item.actor_type}{actorTypeLabel(item.actor_type, ui.lang)} · {/if}{t.search.linkedCount(item.incident_count)}
 										</span>
 									</span>
 									{#if activeIndex === idx}
@@ -312,7 +314,7 @@
 									<span class="min-w-0 flex-1">
 										<span class="line-clamp-1 text-[13px] font-semibold text-foreground">{item.name}</span>
 										<span class="line-clamp-1 text-[11px] text-muted-foreground">
-											{#if item.sector}{item.sector} · {/if}{t.search.linkedCount(item.incident_count)}
+											{#if item.sector}{sectorLabel(item.sector, ui.lang)} · {/if}{t.search.linkedCount(item.incident_count)}
 										</span>
 									</span>
 									{#if activeIndex === idx}

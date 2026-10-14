@@ -1,5 +1,8 @@
 import { json, type RequestEvent } from '@sveltejs/kit';
 
+import { submissionCopy } from '$lib/submissions/messages';
+import type { Lang } from '$lib/ui';
+
 type RateLimitConfig = {
 	namespace: string;
 	limit: number;
@@ -35,6 +38,7 @@ export function clientAddress(event: RequestEvent) {
 }
 
 export function checkRateLimit(event: RequestEvent, config: RateLimitConfig): ProtectionResult {
+	const t = submissionCopy(event.locals.lang);
 	const now = Date.now();
 	pruneBuckets(now);
 
@@ -58,8 +62,8 @@ export function checkRateLimit(event: RequestEvent, config: RateLimitConfig): Pr
 		ok: false,
 		response: json(
 			{
-				message: 'Too many requests. Try again later.',
-				errors: { form: 'Too many requests. Try again later.' }
+				message: t.tooManyRequests,
+				errors: { form: t.tooManyRequests }
 			},
 			{
 				status: 429,
@@ -70,6 +74,7 @@ export function checkRateLimit(event: RequestEvent, config: RateLimitConfig): Pr
 }
 
 export function verifySameOrigin(event: RequestEvent): ProtectionResult {
+	const t = submissionCopy(event.locals.lang);
 	const origin = event.request.headers.get('origin');
 	if (!origin) return { ok: true };
 
@@ -82,7 +87,7 @@ export function verifySameOrigin(event: RequestEvent): ProtectionResult {
 	return {
 		ok: false,
 		response: json(
-			{ message: 'Invalid request origin.', errors: { form: 'Invalid request origin.' } },
+			{ message: t.invalidOrigin, errors: { form: t.invalidOrigin } },
 			{ status: 403 }
 		)
 	};
@@ -130,13 +135,15 @@ async function readTextWithLimit(request: Request, maxBytes: number) {
 
 export async function readJsonPayload(
 	request: Request,
-	maxBytes: number
+	maxBytes: number,
+	lang: Lang
 ): Promise<JsonPayloadResult> {
+	const t = submissionCopy(lang);
 	if (!isJsonRequest(request)) {
 		return {
 			ok: false,
 			response: json(
-				{ message: 'Expected an application/json payload.', errors: { form: 'Expected an application/json payload.' } },
+				{ message: t.expectedJson, errors: { form: t.expectedJson } },
 				{ status: 415 }
 			)
 		};
@@ -150,7 +157,7 @@ export async function readJsonPayload(
 			return {
 				ok: false,
 				response: json(
-					{ message: 'Request payload is too large.', errors: { form: 'Request payload is too large.' } },
+					{ message: t.payloadTooLarge, errors: { form: t.payloadTooLarge } },
 					{ status: 413 }
 				)
 			};
@@ -164,7 +171,7 @@ export async function readJsonPayload(
 		return {
 			ok: false,
 			response: json(
-				{ message: 'Invalid JSON payload.', errors: { form: 'Invalid JSON payload.' } },
+				{ message: t.invalidJson, errors: { form: t.invalidJson } },
 				{ status: 400 }
 			)
 		};

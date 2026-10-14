@@ -6,6 +6,9 @@ import type { Lang } from '$lib/ui';
  */
 
 type Dict = {
+	common: {
+		close: string;
+	};
 	nav: {
 		directory: string;
 		statistics: string;
@@ -313,6 +316,7 @@ type Dict = {
 };
 
 const es: Dict = {
+	common: { close: 'Cerrar' },
 	nav: {
 		directory: 'Incidentes',
 		statistics: 'Estadísticas',
@@ -826,6 +830,7 @@ const es: Dict = {
 };
 
 const en: Dict = {
+	common: { close: 'Close' },
 	nav: {
 		directory: 'Directory',
 		statistics: 'Statistics',
@@ -1437,7 +1442,7 @@ const ACTOR_TYPE_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
 		criminal: 'Criminal',
 		hacktivist: 'Hacktivista',
-		state_linked: 'Vinculado a Estado',
+		state_linked: 'Vinculado al Estado',
 		cybercriminal: 'Cibercriminal',
 		ransomware_group: 'Grupo de secuestro de datos',
 		state_actor: 'Actor estatal',
@@ -1542,7 +1547,7 @@ const ATTRIBUTION_BASIS_LABELS: Record<Lang, Record<string, string>> = {
 
 const SEVERITY_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
-		baseline_negligible: 'Base negligible',
+		baseline_negligible: 'Base insignificante',
 		baseline_minor: 'Base menor',
 		low: 'Baja',
 		medium: 'Media',

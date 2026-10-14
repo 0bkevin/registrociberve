@@ -13,7 +13,7 @@
 	import TurnstileField from '$lib/components/TurnstileField.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import {
-		correctionReportSchema,
+		createCorrectionReportSchema,
 		formatSubmissionErrors,
 		type CorrectionReportInput,
 		type SubmissionErrors
@@ -53,8 +53,8 @@
 						attacker: 'Reportar error del atacante',
 						objective: 'Reportar error del objetivo'
 					},
-					description: 'Cuentanos que debemos revisar. Una fuente ayuda a confirmar el cambio.',
-					issueLabel: 'Que debemos revisar',
+					description: 'Cuéntanos qué debemos revisar. Una fuente ayuda a confirmar el cambio.',
+					issueLabel: 'Qué debemos revisar',
 					issuePlaceholder: 'Ejemplo: la fecha del incidente parece incorrecta porque...',
 					sourceLabel: 'Fuente opcional',
 					sourcePlaceholder: 'https://...',
@@ -132,7 +132,7 @@
 		errors = {};
 		isSuccess = false;
 
-		const result = correctionReportSchema.safeParse(payload());
+		const result = createCorrectionReportSchema(lang).safeParse(payload());
 		if (!result.success) {
 			errors = formatSubmissionErrors(result.error);
 			return;
@@ -141,7 +141,7 @@
 		isSubmitting = true;
 
 		try {
-			const response = await fetch('/api/reports/correction', {
+			const response = await fetch(`/api/reports/correction?lang=${lang}`, {
 				method: 'POST',
 				headers: { 'content-type': 'application/json' },
 				body: JSON.stringify({
@@ -241,7 +241,7 @@
 			class="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
 		/>
 
-		<TurnstileField bind:token={turnstileToken} resetKey={protectionResetKey} action="report-correction" />
+		<TurnstileField bind:token={turnstileToken} {lang} resetKey={protectionResetKey} action="report-correction" />
 
 		{#if errors.form}
 			<p class="rounded-md border border-destructive/20 bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">
