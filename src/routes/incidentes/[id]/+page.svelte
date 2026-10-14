@@ -414,6 +414,7 @@
 		return null;
 	});
 	const shareImage = $derived.by(() => ({
+		lang,
 		kind: outsideRegistry ? registry[record.incident.registry_status] : (lang === 'es' ? 'Incidente' : 'Incident'),
 		eyebrow: `${typeLabel(record.incident.incident_type, lang)} · ${incidentDateLabel}`,
 		title: shareTitle,

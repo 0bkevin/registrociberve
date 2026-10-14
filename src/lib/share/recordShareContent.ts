@@ -1,9 +1,13 @@
 import type { RecordShareImageInput } from '$lib/share/recordShareImage';
 import { sanitizeEntityLogoPath } from '$lib/share/entityLogoPath';
+import { formatNumber } from '$lib/i18n';
+import { defaultSocialImageFor } from '$lib/seo';
+import type { Lang } from '$lib/ui';
 
 export type ShareImageSpec = Omit<RecordShareImageInput, 'url' | 'tokens'>;
 
 type SocialImagePayload = {
+	lang: Lang;
 	kind?: string;
 	eyebrow?: string;
 	title: string;
@@ -103,9 +107,9 @@ export function buildRecordShareText(
 	return compactShareText(parts.join('\n'), 420) || cleanShareText(shareTitle);
 }
 
-function compactMetric(metric: ShareImageSpec['metrics'][number]) {
+function compactMetric(metric: ShareImageSpec['metrics'][number], lang: Lang) {
 	const label = compactShareText(cleanShareText(metric.label), 32);
-	const value = compactShareText(cleanShareText(metric.value), 54);
+	const value = compactShareText(typeof metric.value === 'number' ? formatNumber(metric.value, lang) : cleanShareText(metric.value), 54);
 
 	return label && value ? { label, value, strong: metric.strong, logo: sanitizeLogoPath(metric.logo) } : null;
 }
@@ -138,13 +142,13 @@ function compactTimeline(timeline: ShareImageSpec['timeline']) {
 	return title && points.length > 0 ? { title, points, caption } : null;
 }
 
-function compactRanked(ranked: ShareImageSpec['ranked']) {
+function compactRanked(ranked: ShareImageSpec['ranked'], lang: Lang) {
 	if (!ranked || ranked.items.length === 0) return null;
 
 	const items: { label: string; value?: string; highlight?: boolean }[] = [];
 	for (const item of ranked.items) {
 		const label = compactShareText(cleanShareText(item.label), 42);
-		const value = compactShareText(cleanShareText(item.value), 12);
+		const value = compactShareText(item.value == null ? '' : formatNumber(item.value, lang), 12);
 		if (!label) continue;
 		items.push({ label, value, highlight: item.highlight });
 		if (items.length === 4) break;
@@ -174,19 +178,20 @@ function encodeBase64Url(value: string) {
 
 export function buildRecordSocialImagePath(shareImage: ShareImageSpec) {
 	const payload: SocialImagePayload = {
+		lang: shareImage.lang,
 		kind: compactShareText(cleanShareText(shareImage.kind), 32),
 		eyebrow: compactShareText(cleanShareText(shareImage.eyebrow), 92),
 		title: compactShareText(cleanShareText(shareImage.title), 140),
 		logo: sanitizeLogoPath(shareImage.logo),
 		description: compactShareText(cleanShareText(shareImage.description), 230),
-		metrics: shareImage.metrics.map(compactMetric).filter((metric): metric is NonNullable<typeof metric> => !!metric).slice(0, 4),
+		metrics: shareImage.metrics.map((metric) => compactMetric(metric, shareImage.lang)).filter((metric): metric is NonNullable<typeof metric> => !!metric).slice(0, 4),
 		timeline: compactTimeline(shareImage.timeline),
 		highlight: compactHighlight(shareImage.highlight),
-		ranked: compactRanked(shareImage.ranked),
+		ranked: compactRanked(shareImage.ranked, shareImage.lang),
 		footnote: compactShareText(cleanShareText(shareImage.footnote), 160)
 	};
 	const encodedPayload = encodeBase64Url(JSON.stringify(payload));
-	if (encodedPayload.length > MAX_SOCIAL_IMAGE_PAYLOAD_LENGTH) return '/brand/registrociberve-og.png';
+	if (encodedPayload.length > MAX_SOCIAL_IMAGE_PAYLOAD_LENGTH) return defaultSocialImageFor(shareImage.lang);
 
 	const params = new URLSearchParams({ payload: encodedPayload });
 

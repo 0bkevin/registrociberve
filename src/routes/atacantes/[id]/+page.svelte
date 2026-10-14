@@ -323,6 +323,7 @@
 		};
 	});
 	const shareImage = $derived.by(() => ({
+		lang,
 		kind: lang === 'es' ? 'Actor de amenaza' : 'Threat actor',
 		logo: attacker.logo_path,
 		eyebrow: [
@@ -358,7 +359,7 @@
 				: null,
 		footnote:
 			lang === 'es'
-				? `Perfil compilado desde ${fmtNum(summary.incident_count)} incidentes documentados y fuentes publicas.`
+				? `Perfil compilado desde ${fmtNum(summary.incident_count)} incidentes documentados y fuentes públicas.`
 				: `Profile compiled from ${fmtNum(summary.incident_count)} documented incidents and public sources.`
 	}));
 	const socialImagePath = $derived(buildRecordSocialImagePath(shareImage));

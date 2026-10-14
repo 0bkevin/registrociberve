@@ -317,6 +317,7 @@
 		};
 	});
 	const shareImage = $derived.by(() => ({
+		lang,
 		kind: lang === 'es' ? 'Objetivo' : 'Target',
 		logo: victim.logo_path,
 		eyebrow: descriptors || (victim.organization_type ? orgTypeLabel(victim.organization_type, lang) : null),
