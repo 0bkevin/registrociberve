@@ -251,6 +251,7 @@
 						type="search"
 						class="h-11 w-full rounded-lg border border-transparent bg-muted/50 pr-3.5 pl-10 text-sm text-foreground transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-ring/30"
 						placeholder={e.searchVictims}
+						aria-label={e.searchVictims}
 					/>
 				</label>
 

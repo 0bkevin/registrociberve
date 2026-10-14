@@ -96,6 +96,8 @@
 					<span>{es ? 'Desde' : 'From'}</span>
 					<input
 						type="date"
+						aria-label={es ? 'Fecha inicial' : 'Start date'}
+						{lang}
 						class="tnum h-7 min-w-0 rounded-md border border-input bg-transparent px-1.5 text-xs text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
 						value={from}
 						max={to || undefined}
@@ -104,6 +106,8 @@
 					<span>{es ? 'Hasta' : 'To'}</span>
 					<input
 						type="date"
+						aria-label={es ? 'Fecha final' : 'End date'}
+						{lang}
 						class="tnum h-7 min-w-0 rounded-md border border-input bg-transparent px-1.5 text-xs text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
 						value={to}
 						min={from || undefined}

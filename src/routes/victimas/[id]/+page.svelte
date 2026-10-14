@@ -223,8 +223,8 @@
 
 	const employeeRange = $derived.by(() => {
 		if (victim.employee_count_min && victim.employee_count_max)
-			return `${victim.employee_count_min}–${victim.employee_count_max}`;
-		if (victim.employee_count_min) return `${victim.employee_count_min}+`;
+			return `${fmtNum(victim.employee_count_min)}–${fmtNum(victim.employee_count_max)}`;
+		if (victim.employee_count_min) return `${fmtNum(victim.employee_count_min)}+`;
 		return null;
 	});
 	const activeRange = $derived.by(() => {
