@@ -7,7 +7,7 @@
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { actorTypeLabel, copy, formatDate, technicalDescriptorLabel } from '$lib/i18n';
-	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor } from '$lib/seo';
+	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor, localizedPath } from '$lib/seo';
 
 	type Attacker = {
 		id: string;
@@ -62,7 +62,7 @@
 	let typeFilter = $state('all');
 	let sortBy = $state<Sort>('incidents_desc');
 
-	const attackerHref = (a: Attacker) => `/atacantes/${encodeURIComponent(a.id)}`;
+	const attackerHref = (a: Attacker) => localizedPath(`/atacantes/${encodeURIComponent(a.id)}`, lang);
 	const aliasLine = (a: Attacker, currentLang: typeof lang) => {
 		const parts: string[] = [];
 		if (a.aliases.length)
@@ -512,7 +512,7 @@
 			{:else if totalPages > 1}
 				<nav
 					class="mt-10 flex flex-wrap items-center justify-center gap-1.5"
-					aria-label="Pagination"
+					aria-label={t.common.pagination}
 				>
 					<button
 						type="button"

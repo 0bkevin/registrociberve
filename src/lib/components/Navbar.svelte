@@ -23,6 +23,7 @@
 	import Brandmark from './Brandmark.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy } from '$lib/i18n';
+	import { localizedPath } from '$lib/seo';
 	import { openSearch } from '$lib/search.svelte';
 
 	let { overHero = false }: { overHero?: boolean } = $props();
@@ -101,7 +102,7 @@
 >
 	<div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-6 md:h-16">
 		<a
-			href="/"
+			href={localizedPath('/', ui.lang)}
 			class={[
 				'group inline-flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
 				solid
@@ -123,7 +124,7 @@
 				{@const active = isActive(l.href)}
 				{@const pending = isPending(l.href)}
 				<a
-					href={l.href}
+					href={localizedPath(l.href, ui.lang)}
 					aria-current={active ? 'page' : undefined}
 					aria-busy={pending ? 'true' : undefined}
 					class={[
@@ -208,7 +209,7 @@
 		onkeydown={(e) => e.key === 'Escape' && (menuOpen = false)}
 		role="button"
 		tabindex="0"
-		aria-label="Close menu"
+		aria-label={t.nav.closeMenu}
 		transition:fade={{ duration: 180 }}
 	></div>
 	<div
@@ -216,7 +217,7 @@
 		transition:fly={{ x: 320, duration: 320, easing: expoOut }}
 	>
 		<div class="flex h-14 shrink-0 items-center justify-between pr-2 pl-6">
-			<a href="/" class="inline-flex items-center gap-2" onclick={() => (menuOpen = false)}>
+			<a href={localizedPath('/', ui.lang)} class="inline-flex items-center gap-2" onclick={() => (menuOpen = false)}>
 				<Brandmark class="size-[18px] text-brand" />
 				<span class="text-sm font-bold tracking-tight">
 					RegistroCiber<span class="text-brand">VE</span>
@@ -226,7 +227,7 @@
 				type="button"
 				onclick={() => (menuOpen = false)}
 				class="-mr-1 inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-				aria-label="Close menu"
+				aria-label={t.nav.closeMenu}
 			>
 				<X class="size-[18px]" />
 			</button>
@@ -238,7 +239,7 @@
 				{@const active = isActive(l.href)}
 				{@const pending = isPending(l.href)}
 				<a
-					href={l.href}
+					href={localizedPath(l.href, ui.lang)}
 					aria-current={active ? 'page' : undefined}
 					aria-busy={pending ? 'true' : undefined}
 					onclick={() => (menuOpen = false)}

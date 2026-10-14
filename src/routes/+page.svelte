@@ -32,7 +32,8 @@
 		createOrganizationJsonLd,
 		createRegistryDatasetJsonLd,
 		createWebsiteJsonLd,
-		localeFor
+		localeFor,
+		localizedPath
 	} from '$lib/seo';
 
 	let { data }: { data: LandingData } = $props();
@@ -195,14 +196,14 @@
 
 				<div class="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
 					<a
-						href="/incidentes"
+						href={localizedPath('/incidentes', lang)}
 						class="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-hero-foreground px-7 text-sm font-bold text-hero transition-all outline-none hover:bg-hero-foreground/90 focus-visible:ring-2 focus-visible:ring-hero-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero)]"
 					>
 						{t.hero.ctaPrimary}
 						<ArrowRight class="size-4" />
 					</a>
 					<a
-						href="/victimas"
+						href={localizedPath('/victimas', lang)}
 						class="inline-flex h-12 items-center justify-center gap-2 rounded-md border border-hero-line px-7 text-sm font-bold text-hero-foreground transition-all outline-none hover:border-hero-foreground/45 hover:bg-hero-panel focus-visible:ring-2 focus-visible:ring-hero-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero)]"
 					>
 						{t.hero.ctaSecondary}
@@ -220,7 +221,7 @@
 						{lang === 'es' ? 'Últimos incidentes' : 'Latest incidents'}
 					</p>
 					<a
-						href="/incidentes"
+						href={localizedPath('/incidentes', lang)}
 						class="group hidden shrink-0 items-center gap-1 text-[12px] font-semibold text-hero-muted transition-colors outline-none hover:text-hero-foreground focus-visible:underline sm:inline-flex"
 					>
 						{t.recent.viewAll}
@@ -233,7 +234,7 @@
 						{#each topRecent as it, i (it.id)}
 							<li class={i > 0 ? 'border-t border-hero-line' : ''}>
 								<a
-									href={`/incidentes/${it.id}`}
+									href={localizedPath(`/incidentes/${it.id}`, lang)}
 									class="group flex items-start gap-4 rounded-lg py-4 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-hero-foreground focus-visible:ring-inset sm:py-5"
 								>
 									<div class="min-w-0 flex-1">
@@ -379,7 +380,7 @@
 				<p class="mt-3 text-sm leading-relaxed text-muted-foreground">{t.actors.lede}</p>
 			</div>
 			<a
-				href="/atacantes"
+				href={localizedPath('/atacantes', lang)}
 				class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand transition-colors outline-none hover:text-foreground focus-visible:underline"
 			>
 				{t.actors.viewAll}
@@ -397,7 +398,7 @@
 					{@const lead = i === 0}
 					<li class="border-b border-border last:border-0">
 						<a
-							href="/atacantes"
+							href={localizedPath('/atacantes', lang)}
 							class="group block rounded-md py-4 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset sm:py-5"
 						>
 							<div class="flex items-baseline gap-4">
@@ -450,7 +451,7 @@
 				<p class="mt-3 text-sm leading-relaxed text-muted-foreground">{t.recent.lede}</p>
 			</div>
 			<a
-				href="/incidentes"
+				href={localizedPath('/incidentes', lang)}
 				class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand transition-colors outline-none hover:text-foreground focus-visible:underline"
 			>
 				{t.recent.viewAll}
@@ -463,7 +464,7 @@
 				{#each latestList as it (it.id)}
 					<li>
 						<a
-							href={`/incidentes/${it.id}`}
+							href={localizedPath(`/incidentes/${it.id}`, lang)}
 							class="group grid gap-x-8 gap-y-3 border-t border-border px-3 py-6 text-left outline-none transition-colors hover:bg-card/60 focus-visible:bg-card focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:items-baseline"
 						>
 							<!-- the entry's date, set apart -->
@@ -526,14 +527,14 @@
 		<p class="mx-auto mt-3 max-w-prose leading-relaxed text-hero-muted">{t.cta.body}</p>
 		<div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
 			<a
-				href="/incidentes"
+				href={localizedPath('/incidentes', lang)}
 				class="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-hero-foreground px-6 text-[13px] font-bold text-hero transition-all outline-none hover:bg-hero-foreground/90 focus-visible:ring-2 focus-visible:ring-hero-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero)]"
 			>
 				{t.cta.browse}
 				<ArrowRight class="size-4" />
 			</a>
 			<a
-				href="/estadisticas"
+				href={localizedPath('/estadisticas', lang)}
 				class="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-hero-line px-6 text-[13px] font-bold text-hero-foreground transition-all outline-none hover:border-hero-foreground/45 hover:bg-hero-panel focus-visible:ring-2 focus-visible:ring-hero-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero)]"
 			>
 				{t.cta.statistics}

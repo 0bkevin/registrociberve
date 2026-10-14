@@ -57,7 +57,8 @@
 		localeFor,
 		localizedUrl,
 		schemaLanguageFor,
-		type JsonLd
+		type JsonLd,
+		localizedPath
 	} from '$lib/seo';
 
 	type RecordData = {
@@ -223,10 +224,10 @@
 
 	// Names link through to the actor's / target's own page when we have the id.
 	const victimHref = $derived(
-		record.victim.id ? `/victimas/${encodeURIComponent(record.victim.id)}` : null
+		record.victim.id ? localizedPath(`/victimas/${encodeURIComponent(record.victim.id)}`, lang) : null
 	);
 	const attackerHref = $derived(
-		record.attacker.id ? `/atacantes/${encodeURIComponent(record.attacker.id)}` : null
+		record.attacker.id ? localizedPath(`/atacantes/${encodeURIComponent(record.attacker.id)}`, lang) : null
 	);
 
 	// The header lede already carries the description. The Overview only earns its
@@ -898,7 +899,7 @@
 							<div class="space-y-2">
 								{#each additionalVictims as extra (extra.id ?? extra.name)}
 									{#if extra.id}
-										<a href={`/victimas/${encodeURIComponent(extra.id)}`} class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5 transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring">
+										<a href={localizedPath(`/victimas/${encodeURIComponent(extra.id)}`, lang)} class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5 transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring">
 											<EntityMark name={extra.name} src={extra.logo_path} size="sm" />
 											<span class="min-w-0 flex-1">
 												<span class="block truncate text-sm font-semibold text-foreground">{extra.name ?? t.recent.unknownTarget}</span>
@@ -1001,7 +1002,7 @@
 							<div class="space-y-2">
 								{#each additionalAttackers as extra (extra.id ?? extra.name)}
 									{#if extra.id}
-										<a href={`/atacantes/${encodeURIComponent(extra.id)}`} class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5 transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring">
+										<a href={localizedPath(`/atacantes/${encodeURIComponent(extra.id)}`, lang)} class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5 transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring">
 											<EntityMark name={extra.name} src={extra.logo_path} size="sm" tone="brand" />
 											<span class="min-w-0 flex-1">
 												<span class="block truncate text-sm font-semibold text-brand">{extra.name ?? t.recent.unknownActor}</span>

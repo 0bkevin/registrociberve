@@ -17,7 +17,7 @@
 	import { registryCopy } from '$lib/registry';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, formatDate, orgTypeLabel, sectorLabel, typeLabel } from '$lib/i18n';
-	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor } from '$lib/seo';
+	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor, localizedPath } from '$lib/seo';
 
 	type Incident = {
 		id: string;
@@ -249,7 +249,7 @@
 	// ── Helpers ─────────────────────────────────────────────────────────────
 	const rawDate = (i: Incident) =>
 		i.best_estimated_incident_date ?? i.actor_claim_date ?? i.first_public_report_date ?? null;
-	const incidentHref = (i: Incident) => `/incidentes/${encodeURIComponent(i.id)}`;
+	const incidentHref = (i: Incident) => localizedPath(`/incidentes/${encodeURIComponent(i.id)}`, lang);
 
 	// ── Paging ────────────────────────────────────────────────────────────────
 	// "all" = infinite scroll; a numeric size = classic pagination.
@@ -298,7 +298,7 @@
 	].join('|');
 
 	const queryParams = (targetPage: number) => {
-		const params = new URLSearchParams();
+		const params = new URLSearchParams({ lang });
 		if (search.trim()) params.set('search', search.trim());
 		if (typeFilter.length) params.set('type', typeFilter.join(','));
 		if (sectorFilter.length) params.set('sector', sectorFilter.join(','));
@@ -442,7 +442,7 @@
 			</div>
 
 			<p class="mt-3 text-sm text-muted-foreground">
-				<a class="underline underline-offset-4 hover:text-foreground focus-visible:text-foreground" href={`/reclamos?lang=${lang}`}>{registryCopy(lang).title}</a>
+				<a class="underline underline-offset-4 hover:text-foreground focus-visible:text-foreground" href={localizedPath(`/reclamos?lang=${lang}`, lang)}>{registryCopy(lang).title}</a>
 				<span> · {lang === 'es' ? 'Fuera de estos totales' : 'Not included in these totals'}</span>
 			</p>
 
@@ -855,7 +855,7 @@
 			</div>
 		{:else if totalPages > 1}
 			<!-- Paginated mode: a windowed pager -->
-			<nav class="mt-10 flex flex-wrap items-center justify-center gap-1.5" aria-label="Pagination">
+			<nav class="mt-10 flex flex-wrap items-center justify-center gap-1.5" aria-label={t.common.pagination}>
 				<button
 					type="button"
 					onclick={() => goToPage(page - 1)}

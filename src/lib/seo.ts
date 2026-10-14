@@ -48,11 +48,9 @@ export function toAbsoluteUrl(value: string, origin: string) {
 }
 
 export function localizedPath(path: string, lang: SeoLang) {
-	const [pathname, search = ''] = path.split('?');
-	const params = new URLSearchParams(search);
-	params.set('lang', lang);
-	const query = params.toString();
-	return query ? `${pathname}?${query}` : pathname;
+	const url = new URL(path, 'https://registrociberve.invalid');
+	url.searchParams.set('lang', lang);
+	return `${url.pathname}${url.search}${url.hash}`;
 }
 
 export function localizedUrl(path: string, origin: string, lang: SeoLang) {

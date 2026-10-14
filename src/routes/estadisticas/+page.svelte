@@ -1007,6 +1007,7 @@
 	}
 	function queryParamsFor(from: string, to: string) {
 		const params = new URLSearchParams(page.url.searchParams);
+		params.set('lang', lang);
 		params.delete('chart');
 		params.delete('verification');
 		if (from) params.set('from', from);

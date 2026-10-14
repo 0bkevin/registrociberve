@@ -16,6 +16,7 @@
 
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy } from '$lib/i18n';
+	import { localizedPath } from '$lib/seo';
 	import { openSearch } from '$lib/search.svelte';
 
 	const ui = getContext<UIState>(UI_CONTEXT);
@@ -63,7 +64,7 @@
 
 		<div class="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium">
 			<a
-				href="/"
+				href={localizedPath('/', lang)}
 				class="group inline-flex items-center gap-1.5 font-semibold text-brand transition-colors outline-none hover:text-brand/80 focus-visible:underline"
 			>
 				{t.error.home}
@@ -96,7 +97,7 @@
 			<span class="text-border" aria-hidden="true">·</span>
 
 			<a
-				href="/incidentes"
+				href={localizedPath('/incidentes', lang)}
 				class="text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground focus-visible:underline"
 			>
 				{t.error.directory}

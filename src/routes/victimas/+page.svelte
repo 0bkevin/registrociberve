@@ -7,7 +7,7 @@
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, formatDate, orgTypeLabel, sectorLabel } from '$lib/i18n';
-	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor } from '$lib/seo';
+	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor, localizedPath } from '$lib/seo';
 
 	type Victim = {
 		id: string;
@@ -63,7 +63,7 @@
 	let sectorFilter = $state('all');
 	let sortBy = $state<Sort>('incidents_desc');
 
-	const victimHref = (v: Victim) => `/victimas/${encodeURIComponent(v.id)}`;
+	const victimHref = (v: Victim) => localizedPath(`/victimas/${encodeURIComponent(v.id)}`, lang);
 	const metaLine = (v: Victim) => {
 		const parts: string[] = [];
 		if (v.domain) parts.push(v.domain);
@@ -511,7 +511,7 @@
 			{:else if totalPages > 1}
 				<nav
 					class="mt-10 flex flex-wrap items-center justify-center gap-1.5"
-					aria-label="Pagination"
+					aria-label={t.common.pagination}
 				>
 					<button
 						type="button"

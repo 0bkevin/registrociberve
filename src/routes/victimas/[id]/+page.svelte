@@ -22,7 +22,8 @@
 		localeFor,
 		localizedUrl,
 		schemaLanguageFor,
-		type JsonLd
+		type JsonLd,
+		localizedPath
 	} from '$lib/seo';
 
 	type Incident = {
@@ -90,7 +91,7 @@
 	);
 
 	const humanize = (value: string | null | undefined) => value?.replaceAll('_', ' ') ?? t.incident.unknown;
-	const incidentHref = (incident: Incident) => `/incidentes/${encodeURIComponent(incident.id)}`;
+	const incidentHref = (incident: Incident) => localizedPath(`/incidentes/${encodeURIComponent(incident.id)}`, lang);
 
 	// ── Linked-incident search / filter / sort ──────────────────────────────
 	// Mirrors the directory's controls so a heavily-linked target stays browsable.
@@ -154,7 +155,7 @@
 	// Reflect the active filters in the URL without a navigation (no load re-run,
 	// no scroll jump), mirroring the directory's history.replaceState approach.
 	$effect(() => {
-		const params = new URLSearchParams();
+		const params = new URLSearchParams({ lang });
 		if (incidentSearch.trim()) params.set('search', incidentSearch.trim());
 		if (incidentTypeFilter !== 'all') params.set('type', incidentTypeFilter);
 		if (incidentImpactFilter !== 'all') params.set('impact', incidentImpactFilter);
@@ -401,7 +402,7 @@
 	<div class="mx-auto max-w-6xl px-6 py-6 sm:py-10">
 		<div class="flex items-center justify-between gap-4">
 			<a
-				href="/victimas"
+				href={localizedPath('/victimas', lang)}
 				class="group inline-flex min-w-0 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:underline"
 			>
 				<ArrowLeft class="size-4 shrink-0 transition-transform group-hover:-translate-x-0.5" />
