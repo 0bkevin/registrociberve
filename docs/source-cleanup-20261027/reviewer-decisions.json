@@ -83,5 +83,68 @@
 			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
 		}
 	],
-	"total_distinct_removals": 123
+	"total_distinct_removals": 123,
+	"round2": {
+		"date": "2026-10-27",
+		"base_dataset": {
+			"storage_file_id": "runtime-intech-20261017",
+			"archive_table": "registry_intech_20261017",
+			"sha256": "46620781007aa14d83aa2b160c957fe402f611ed7b3f81cc46593ea8d551ef27",
+			"note": "Production moved to this Oct 17 release (464 incidents, 2,086 sources); it only adds the INTECH incident and 4 sources to the Oct 13 data."
+		},
+		"restore_from_round1": [
+			{
+				"id": "discovery-source-c5723d508214d90f0fde435e",
+				"why": "Adversarial review re-observed unrelated SEO/gambling links on the Contraloría homepage; it is observed anomalous content relevant to a web-access offer, not just identity."
+			},
+			{
+				"id": "audit-src-kapustkiy-sunaval-data-breach-2017-01-14-2",
+				"why": "Sole cited support for the snv.gob.ve-to-SUNAVAL link stated in the incident summary; removing it leaves that claim unsupported."
+			},
+			{
+				"id": "pending-source-f634a8487652fa2e098e0d3f",
+				"why": "Paginated feed of specific operational notices that the incident summary relies on, not a profile root."
+			},
+			{
+				"id": "discovery-source-718a5a1de6c14951a5c50689",
+				"why": "The victim identity is unresolved; this company is not established as the victim and its pages document a name collision. Treated like the other Laboratorios Vargas pages (kept)."
+			}
+		],
+		"kept_despite_review": [
+			{
+				"ids": [
+					"discovery-source-1ee0126dcd10a33b0847427b",
+					"deep-rpc-b18f4c13df46f69f15c72c18"
+				],
+				"why": "Ministry of Culture page about the IPC, the parent ministry of the affected service; identity context only, so removal stands under the parent-organization rule."
+			}
+		],
+		"additional_removals": [
+			"discovery-source-8c0754495c9d2ce96003fc1c",
+			"discovery-source-c309fac465c0fcfd3c8144e5",
+			"discovery-source-92b14f6a9e183145fe8e64ab",
+			"discovery-source-e7c0d75a8b22d00af27c03bb",
+			"discovery-source-da0508ee29c20679d32cc82b",
+			"discovery-source-69f5ba20929dcea298731879",
+			"discovery-source-48432f36561efa24aae3b173",
+			"discovery-source-41f48cf4e28fbd844946866c",
+			"discovery-source-5febcbb96607729fffb8a8cd",
+			"kfc-malconguerra2-claim-2026-10-13-source-kfc-privacy",
+			"discovery-source-f30ece936f1f5ac02b0af200",
+			"discovery-source-9b1d84e7431815fa65b8e5ad",
+			"discovery-source-f3d6ff5a787becbd1427eeaf",
+			"discovery-source-82593a0d75d3c05dbe68473e",
+			"intech-gordonfreeman-claim-2026-10-17-source-nosotros",
+			"intech-gordonfreeman-claim-2026-10-17-source-contactos"
+		],
+		"additional_removals_why": "Adversarial missed-source review (11 confirmed + INEA profile mirror, UCAB portal announcement on its own outlet, IVOO App Store listing) and the two INTECH own-site pages added in the Oct 17 release.",
+		"kept_borderline": "GENPAR, Apuestas Royal responsible-gaming page (royale-betting), Laboratorios Vargas/Zuoz pages, consulate FAQ, OPSU listing: victim identity or ownership not established.",
+		"third_party_pending_user_decision": [
+			"discovery-source-3e1f30b09578bfa168278434",
+			"discovery-source-8b78937db23ae4a69334464b",
+			"discovery-source-ac840adcec8e317d55fdfdcb",
+			"discovery-source-75b4f2d176c10fb02e8a9e7c",
+			"intech-gordonfreeman-claim-2026-10-17-source-wika"
+		]
+	}
 }
