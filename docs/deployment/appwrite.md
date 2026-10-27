@@ -31,6 +31,17 @@ and 94 actors. The count manifest matches the active source deployment
 private Storage file `runtime-kfc-20261013`:
 `42f5b61d58987c225c370873878e762b079c5fade3743ce2c098a9bb91e7d43b`.
 
+**Pending release (not live):** The approved source cleanup removes 123 victim
+website/profile entries. The prepared runtime `runtime-kfc-20261027` has 463
+records, 1,959 sources, 1,595 translations, and 1,662 public sources; all
+other manifest counts remain unchanged. Its local SHA-256 is
+`26ffc4e8b61fd4753330fb56f2e943d5392e467c8f55ef4c0f884f5f947867c4`.
+The matching manifest and fetch default target this pending release; do not
+build against the current runtime with them. The live resources above remain in
+place until the separately authorized release. Prepare and verify a matching
+new archive table (for example `registry_kfc_20261027`) before promotion; see
+[the cleanup instructions](../source-cleanup-20261027/README.md).
+
 The same deployment supplied the existing evidence details and migrations
 0011–0013 now recorded in Git. Those migrations already apply to the selected
 snapshot; the promotion does not run database migrations or reimport data.

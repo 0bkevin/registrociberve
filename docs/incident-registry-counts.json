@@ -5,7 +5,7 @@
 		"incident_chronology_events": 838,
 		"incident_classifications": 465,
 		"incident_date_summaries": 463,
-		"incident_evidence_sources": 2082,
+		"incident_evidence_sources": 1959,
 		"incident_impacts": 380,
 		"incident_severity_assessments": 463,
 		"incident_submissions": 0,
@@ -24,7 +24,7 @@
 	},
 	"publicScope": {
 		"incidents": 389,
-		"sources": 1760,
+		"sources": 1662,
 		"events": 691,
 		"victims": 268,
 		"attackers": 94
