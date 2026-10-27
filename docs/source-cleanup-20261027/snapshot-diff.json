@@ -1,0 +1,220 @@
+{
+	"sha256": "00f8d776ff898863c4a6960019b65457973c46609ace170525505bcdc7a4ed33",
+	"dependentRows": [],
+	"before": {
+		"tables": {
+			"attackers": 114,
+			"incident_attackers": 443,
+			"incident_chronology_events": 839,
+			"incident_classifications": 466,
+			"incident_date_summaries": 464,
+			"incident_evidence_sources": 2086,
+			"incident_impacts": 381,
+			"incident_severity_assessments": 464,
+			"incident_submissions": 0,
+			"incident_vectors": 465,
+			"incident_verifications": 464,
+			"incident_victims": 470,
+			"incidents": 464,
+			"record_correction_reports": 0,
+			"record_translations": 1597,
+			"victims": 299
+		},
+		"registryStatuses": {
+			"included": 390,
+			"excluded": 56,
+			"pending_verification": 18
+		},
+		"publicScope": {
+			"incidents": 390,
+			"sources": 1764,
+			"events": 692,
+			"victims": 269,
+			"attackers": 94
+		}
+	},
+	"after": {
+		"tables": {
+			"attackers": 114,
+			"incident_attackers": 443,
+			"incident_chronology_events": 839,
+			"incident_classifications": 466,
+			"incident_date_summaries": 464,
+			"incident_evidence_sources": 1951,
+			"incident_impacts": 381,
+			"incident_severity_assessments": 464,
+			"incident_submissions": 0,
+			"incident_vectors": 465,
+			"incident_verifications": 464,
+			"incident_victims": 470,
+			"incidents": 464,
+			"record_correction_reports": 0,
+			"record_translations": 1597,
+			"victims": 299
+		},
+		"registryStatuses": {
+			"included": 390,
+			"excluded": 56,
+			"pending_verification": 18
+		},
+		"publicScope": {
+			"incidents": 390,
+			"sources": 1662,
+			"events": 692,
+			"victims": 269,
+			"attackers": 94
+		}
+	},
+	"tableHashesBefore": {
+		"drizzle.__drizzle_migrations": {
+			"count": 12,
+			"sha256": "08cc1dfd6efe6fe2069102e3c904c1ee9d9048122787f5e77a531103117771da"
+		},
+		"public.attackers": {
+			"count": 114,
+			"sha256": "fff2fba9fd531726651eb704c3fb77ffae853a272944c71e79303ff425115388"
+		},
+		"public.incident_attackers": {
+			"count": 443,
+			"sha256": "b1ded1ca8a608766641d798887ffadd114c30038c78d12176407ef376fdc5f94"
+		},
+		"public.incident_chronology_events": {
+			"count": 839,
+			"sha256": "1b99ba651f9cd03d1e34733b4528b0e066c479947ce11d4908aed4653db68f0c"
+		},
+		"public.incident_classifications": {
+			"count": 466,
+			"sha256": "0bd402c577c7d7fd5be81f7455029ce6843de68296b6f8cfe378ec5a817cc517"
+		},
+		"public.incident_date_summaries": {
+			"count": 464,
+			"sha256": "0c5e0c09acc1c332a858ab8f2be27d7e782fe6fed6cc64275068645b01fd76f4"
+		},
+		"public.incident_evidence_sources": {
+			"count": 2086,
+			"sha256": "69099607872b36502e020cad91136336d62465b0f17eda4d38176d0422a4f9a8"
+		},
+		"public.incident_impacts": {
+			"count": 381,
+			"sha256": "af21ef8440a4f77129770cf4a46bace90511daa971930ea845e9aa084cae8e11"
+		},
+		"public.incident_severity_assessments": {
+			"count": 464,
+			"sha256": "218b1d274d61240865b505230a7a1d259cb90d184d27072524f918666671c03d"
+		},
+		"public.incident_submissions": {
+			"count": 0,
+			"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+		},
+		"public.incident_vectors": {
+			"count": 465,
+			"sha256": "49cfbde0fa90844f61760b4d54587521aafdad4955320b7a4a0a5dd9965141be"
+		},
+		"public.incident_verifications": {
+			"count": 464,
+			"sha256": "c9ae93cc30a27945bdd07ddf6f0f66d3f3d4ee004835ccb81304208390a33aa7"
+		},
+		"public.incident_victims": {
+			"count": 470,
+			"sha256": "b0a55c2acfd1339c693a27b106e7308fc968d325f996a32597231b3cbdd2e779"
+		},
+		"public.incidents": {
+			"count": 464,
+			"sha256": "85995eb9f484e47437acb1052b7e26202d3e00ab1750274f0aa977c82cf8bea1"
+		},
+		"public.record_correction_reports": {
+			"count": 0,
+			"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+		},
+		"public.record_translations": {
+			"count": 1597,
+			"sha256": "e9fd4d1e87411096821a9db6e0a6859de89d5dba58eb9123987136934a714044"
+		},
+		"public.victims": {
+			"count": 299,
+			"sha256": "bf63c8cabc9307da73abbe57d3088e0b3b5e4f43aa0250471887c5ca698aea82"
+		}
+	},
+	"tableHashesAfter": {
+		"drizzle.__drizzle_migrations": {
+			"count": 12,
+			"sha256": "08cc1dfd6efe6fe2069102e3c904c1ee9d9048122787f5e77a531103117771da"
+		},
+		"public.attackers": {
+			"count": 114,
+			"sha256": "fff2fba9fd531726651eb704c3fb77ffae853a272944c71e79303ff425115388"
+		},
+		"public.incident_attackers": {
+			"count": 443,
+			"sha256": "b1ded1ca8a608766641d798887ffadd114c30038c78d12176407ef376fdc5f94"
+		},
+		"public.incident_chronology_events": {
+			"count": 839,
+			"sha256": "1b99ba651f9cd03d1e34733b4528b0e066c479947ce11d4908aed4653db68f0c"
+		},
+		"public.incident_classifications": {
+			"count": 466,
+			"sha256": "0bd402c577c7d7fd5be81f7455029ce6843de68296b6f8cfe378ec5a817cc517"
+		},
+		"public.incident_date_summaries": {
+			"count": 464,
+			"sha256": "0c5e0c09acc1c332a858ab8f2be27d7e782fe6fed6cc64275068645b01fd76f4"
+		},
+		"public.incident_evidence_sources": {
+			"count": 1951,
+			"sha256": "3638245d026ac9d57066399fa1c7e2eadd122b063a0e22f35cbd58c86f5eb340"
+		},
+		"public.incident_impacts": {
+			"count": 381,
+			"sha256": "af21ef8440a4f77129770cf4a46bace90511daa971930ea845e9aa084cae8e11"
+		},
+		"public.incident_severity_assessments": {
+			"count": 464,
+			"sha256": "218b1d274d61240865b505230a7a1d259cb90d184d27072524f918666671c03d"
+		},
+		"public.incident_submissions": {
+			"count": 0,
+			"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+		},
+		"public.incident_vectors": {
+			"count": 465,
+			"sha256": "49cfbde0fa90844f61760b4d54587521aafdad4955320b7a4a0a5dd9965141be"
+		},
+		"public.incident_verifications": {
+			"count": 464,
+			"sha256": "c9ae93cc30a27945bdd07ddf6f0f66d3f3d4ee004835ccb81304208390a33aa7"
+		},
+		"public.incident_victims": {
+			"count": 470,
+			"sha256": "b0a55c2acfd1339c693a27b106e7308fc968d325f996a32597231b3cbdd2e779"
+		},
+		"public.incidents": {
+			"count": 464,
+			"sha256": "85995eb9f484e47437acb1052b7e26202d3e00ab1750274f0aa977c82cf8bea1"
+		},
+		"public.record_correction_reports": {
+			"count": 0,
+			"sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+		},
+		"public.record_translations": {
+			"count": 1597,
+			"sha256": "e9fd4d1e87411096821a9db6e0a6859de89d5dba58eb9123987136934a714044"
+		},
+		"public.victims": {
+			"count": 299,
+			"sha256": "bf63c8cabc9307da73abbe57d3088e0b3b5e4f43aa0250471887c5ca698aea82"
+		}
+	},
+	"changes": {
+		"public.incident_evidence_sources": {
+			"before": {
+				"count": 2086,
+				"sha256": "69099607872b36502e020cad91136336d62465b0f17eda4d38176d0422a4f9a8"
+			},
+			"after": {
+				"count": 1951,
+				"sha256": "3638245d026ac9d57066399fa1c7e2eadd122b063a0e22f35cbd58c86f5eb340"
+			}
+		}
+	}
+}

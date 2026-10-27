@@ -7,7 +7,7 @@ const endpoint =
 const projectId = process.env.APPWRITE_SITE_PROJECT_ID ?? process.env.APPWRITE_PROJECT_ID;
 const apiKey = process.env.APPWRITE_SITE_API_KEY ?? process.env.APPWRITE_API_KEY;
 const bucketId = process.env.APPWRITE_SNAPSHOT_BUCKET_ID ?? 'database-backups';
-const fileId = process.env.APPWRITE_SNAPSHOT_FILE_ID ?? 'runtime-kfc-20261013';
+const fileId = process.env.APPWRITE_SNAPSHOT_FILE_ID ?? 'runtime-kfc-20261027';
 const expected = await Bun.file(process.env.PGLITE_EXPECTED_COUNTS ?? 'docs/incident-registry-counts.json').json() as { tables: Record<string, number>; registryStatuses: Record<string, number> };
 const outputPath =
 	process.env.PGLITE_SNAPSHOT_MODULE ?? 'src/lib/server/db/snapshot.generated.ts';
