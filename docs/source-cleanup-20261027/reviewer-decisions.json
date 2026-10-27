@@ -1,0 +1,104 @@
+{
+	"reviewer": "orchestrator review 2026-10-27",
+	"dataset_sha256": "42f5b61d58987c225c370873878e762b079c5fade3743ce2c098a9bb91e7d43b",
+	"rule": "Remove sources that are the affected organization's own website/profile/channel pages that do not report the incident. Keep first-party incident statements (KEEP-REVIEW). Third-party homepages (CONATEL, VECERT, VenCERT) are out of scope for this pass.",
+	"approved_remove_from_audit": "all 110 candidates with decision REMOVE in victim-site-sources.json",
+	"additional_removals": [
+		{
+			"id": "discovery-source-65793f053dc09ac2ec49b302",
+			"incident_id": "bcv-15gb-forum-title-2026-08-09",
+			"url": "https://t.me/s/BCVZLA?before=1538",
+			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
+		},
+		{
+			"id": "discovery-source-58e26113f7a1ddc5eb0c785f",
+			"incident_id": "bcv-employee-medical-records-2025-06-10",
+			"url": "https://t.me/s/BCVZLA?before=1538",
+			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
+		},
+		{
+			"id": "discovery-source-455bf707b11b6b9ff9053f2f",
+			"incident_id": "bolipuertos-saime-28-30m-2026-08",
+			"url": "https://www.saime.gob.ve/noticias/",
+			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
+		},
+		{
+			"id": "discovery-source-e9b9e9c091531a2c27f13051",
+			"incident_id": "bolipuertos-saime-28-30m-2026-08",
+			"url": "https://www.saime.gob.ve/",
+			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
+		},
+		{
+			"id": "discovery-source-c5723d508214d90f0fde435e",
+			"incident_id": "contraloria-estado-barinas-shell-box-market-access-listing-2026-05-21",
+			"url": "https://contraloriaestadobarinas.gob.ve/",
+			"reason": "Victim homepage (exact website match); a live homepage observation is not durable incident evidence. Removed per editorial rule."
+		},
+		{
+			"id": "discovery-source-8166a4887ea933d8ae7f2a3c",
+			"incident_id": "goal-empresas-data-offer-2023-04-26",
+			"url": "https://ve.linkedin.com/company/goal-empresas",
+			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
+		},
+		{
+			"id": "discovery-source-81a17a557f60952675a0fac5",
+			"incident_id": "hogares-patria-claim-2026-05-12",
+			"url": "https://www.hogaresdelapatria.gob.ve/",
+			"reason": "Victim homepage (exact website match); a live homepage observation is not durable incident evidence. Removed per editorial rule."
+		},
+		{
+			"id": "discovery-source-718a5a1de6c14951a5c50689",
+			"incident_id": "laboratorio-vargas-2026-05",
+			"url": "https://www.laboratoriosvargas.com/",
+			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
+		},
+		{
+			"id": "discovery-source-ec21ccd46065c5da483ed1af",
+			"incident_id": "pedidosya-credentials-2026-08-01",
+			"url": "https://empleos.pedidosya.com/",
+			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
+		},
+		{
+			"id": "deep-rpc-b18f4c13df46f69f15c72c18",
+			"incident_id": "rpc-system-compromise-manipulation-undated",
+			"url": "https://www.mincultura.gob.ve/eventos/18-de-octubre-de-1993-crean-el-instituto-de-patrimonio-cultural/",
+			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
+		},
+		{
+			"id": "discovery-source-1ee0126dcd10a33b0847427b",
+			"incident_id": "rpc-venezuela-database-forum-claim-2024-01-02",
+			"url": "https://www.mincultura.gob.ve/eventos/18-de-octubre-de-1993-crean-el-instituto-de-patrimonio-cultural/",
+			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
+		},
+		{
+			"id": "discovery-source-1ebdbf333e2b47e638e69790",
+			"incident_id": "saime-claim-2026-08-21",
+			"url": "https://www.saime.gob.ve/",
+			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
+		},
+		{
+			"id": "discovery-source-7e9620906cf3c79034d40016",
+			"incident_id": "saime-documents-sale-2025-05-01",
+			"url": "https://www.saime.gob.ve/",
+			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
+		},
+		{
+			"id": "discovery-source-b32737a9de6d0350848f0d0d",
+			"incident_id": "saime-foreign-ids-2026-08",
+			"url": "https://www.saime.gob.ve/",
+			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
+		},
+		{
+			"id": "discovery-source-d82bd199bb93d0ba4974e964",
+			"incident_id": "ulp-batch-digitel-royal-intt-2026-10-07",
+			"url": "https://www.apuestasroyal.com.ve/",
+			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
+		},
+		{
+			"id": "discovery-source-436be3759b1c955ecdaf4813",
+			"incident_id": "xvcenso-ghostsec-claim-2024-08-20",
+			"url": "https://ine.gob.ve/",
+			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
+		}
+	]
+}
