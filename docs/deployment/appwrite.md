@@ -9,35 +9,37 @@ PostgreSQL add-on.
 - Project: `Registro CiberVE` (`6a9a7e24002d7090b4bd`)
 - Site: `Registro CiberVE` (`registrociberve`), SvelteKit SSR on Node 22
 - TablesDB database: `registrociberve`
-- Current reviewed archive table: `registry_intech_20261017`
+- Current reviewed archive table: `registry_kfc_20261027`
+- Previous archive table (rollback): `registry_intech_20261017`
 - Preserved pre-audit archive table: `postgres_rows`
 - Write tables: `incident_submissions`, `record_correction_reports`
 - Storage bucket: `database-backups`
 - Reviewed source dump: `kfc-reviewed-20261013` (local preparation/restore artifact)
 - Preserved original source dump: `prod-20260829`
-- Current runtime snapshot: `runtime-intech-20261017`
+- Current runtime snapshot: `runtime-kfc-20261027`
+- Previous runtime snapshot (rollback): `runtime-intech-20261017`
 - Pre-release backup: `backup-pre-20261008`
 - Preserved original runtime snapshot: `runtime-20260829`
 
 All database tables and storage files are private. The Site's runtime key has
 only the `rows.write` scope required by the two public forms.
 
-The current production release is deployment `6ad38c780902accaf59c`, with
-runtime `runtime-intech-20261017` (SHA-256
-`46620781007aa14d83aa2b160c957fe402f611ed7b3f81cc46593ea8d551ef27`)
-and archive `registry_intech_20261017`. It contains 464 records, 2,086
-sources and 1,597 translations: 390 included, 56 excluded and 18 pending.
-Its public scope contains 1,764 sources, 692 events, 269 victims and 94 attackers.
+The current production release is deployment `6ae0698a551cd0ca9631`,
+activated 2026-10-27. It serves runtime `runtime-kfc-20261027` (SHA-256
+`00f8d776ff898863c4a6960019b65457973c46609ace170525505bcdc7a4ed33`) and archive
+`registry_kfc_20261027` (8,881 rows, payload-verified). It removes the 135
+reviewed victim-site sources described in the [source cleanup](../source-cleanup-20261027/README.md)
+and contains 464 records, 1,951 sources and 1,597 translations: 390 included,
+56 excluded and 18 pending. Its public scope contains 390 incidents, 1,662
+sources, 692 events, 269 victims and 94 attackers; the live `/api/incidents`
+totals matched after activation.
 
-**Pending release (not live):** `runtime-kfc-20261027` removes the 135
-reviewed sources from that production snapshot. It contains 464 records, 1,951
-sources and 1,597 translations; its public scope contains 390 incidents, 1,662
-sources, 692 events, 269 victims and 94 attackers. Its SHA-256 is
-`00f8d776ff898863c4a6960019b65457973c46609ace170525505bcdc7a4ed33`.
-The count manifest and fetch default target this pending release. Prepare and
-verify a matching new archive table (for example `registry_kfc_20261027`)
-before a separately authorized promotion; see [cleanup instructions](../source-cleanup-20261027/README.md).
-The current production resources remain in place until then.
+The previous release, deployment `6ad38c780902accaf59c` with runtime
+`runtime-intech-20261017` (SHA-256
+`46620781007aa14d83aa2b160c957fe402f611ed7b3f81cc46593ea8d551ef27`) and archive
+`registry_intech_20261017` (464 records, 2,086 sources), remains unchanged for
+rollback. Its embedded snapshot is built in, so reactivating that deployment
+restores the previous data.
 
 ## Why the production database is embedded
 

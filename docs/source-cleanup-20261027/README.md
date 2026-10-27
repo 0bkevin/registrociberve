@@ -10,17 +10,17 @@ The snapshot's declared source foreign keys are `incident_attackers.claim_source
 
 The review compared source URLs against both incident-level and entity-level website/domain fields, inspected root URLs and profile listings, and used stored titles, publishers, purposes and relevance descriptions to identify alternative domains and distinguish reports from generic pages. Social network hosts were not treated as victim-owned domains merely because the victim's website is a social profile. Decisions rely on the snapshot's recorded research rather than a fresh retrieval of every page. Alternative domains and identities cannot be exhaustively established from the registry alone; in particular, Laboratorio Vargas pages are excluded because the stored research explicitly leaves the victim's identity unresolved. An article identified as the original content allegedly altered is also excluded from removal. The JSON is a review list, not a deletion script; no production or local registry data was modified.
 
-## Pending release preparation
+## Release preparation
 
 The final reviewed list has **135 removals**: 123 from round 1, less four
 restored entries, plus 16 round-2 additions (including two INTECH sources).
-The five third-party items in `reviewer-decisions.json` remain pending user
-decision and are retained. The decisions and exact IDs are recorded in
+The five third-party items in `reviewer-decisions.json` (CONATEL, VECERT,
+VenCERT, Dark Web Informer and WIKA) are retained by user decision. The decisions and exact IDs are recorded in
 `reviewer-decisions.json` and `final-removal-ids.json`.
 
 The base is the actual Oct 17 production runtime `runtime-intech-20261017`,
 SHA-256 `46620781007aa14d83aa2b160c957fe402f611ed7b3f81cc46593ea8d551ef27`.
-Prepare the local pending release with:
+Prepare the release runtime with:
 
 ```sh
 bun run docs/source-cleanup-20261027/prepare-snapshot.ts /path/to/runtime-intech-20261017.tar.gz .tmp/runtime-kfc-20261027.tar.gz
@@ -35,6 +35,26 @@ No affected incident loses its last source or primary source. The script reloads
 the output and compares row counts and content hashes for every base table,
 excluding the approved deletions from the baseline. The full before/after counts
 and table hashes are in `snapshot-diff.json`; only the source table changed.
-The output is pending, not live. Verify a matching PostgreSQL archive restore
-against the base before applying the SQL, then compare it to the runtime with
-`scripts/check-registry-snapshot.ts` before a separately authorized release.
+## Production release — 2026-10-27
+
+Released with user authorization through `release-20261027.ts`, run with a
+temporary, scoped Appwrite API key. The key was revoked after the release and
+confirmed rejected (HTTP 401).
+
+1. The rows from `runtime-intech-20261017` were transformed and compared with the
+   live `registry_intech_20261017` archive: 9,016 rows, zero drift. The target
+   lacks exactly the 135 approved source rows and changes nothing else.
+2. Created private table `registry_kfc_20261027`. All 8,881 rows were imported
+   and verified payload by payload.
+3. Uploaded `runtime-kfc-20261027` to `database-backups`, downloaded it again and
+   matched SHA-256 `00f8d776…ed33`.
+4. Set `APPWRITE_SNAPSHOT_FILE_ID` and `APPWRITE_ARCHIVE_TABLE_ID`. Built
+   deployment `6ae0698a551cd0ca9631` (91 s), then activated it.
+5. Live checks: `/api/incidents` reports 390 incidents and 1,662 public sources.
+   Spot-checked incident pages render without the removed URLs, and the
+   Contraloría homepage source is still present. `registry_intech_20261017`,
+   `incident_submissions` and `record_correction_reports` are unchanged.
+
+Rollback: reactivate deployment `6ad38c780902accaf59c`. Its Oct 17 snapshot is
+embedded. If rebuilding, restore the two Site variables to
+`runtime-intech-20261017` and `registry_intech_20261017`.
