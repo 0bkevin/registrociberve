@@ -12,28 +12,29 @@ The review compared source URLs against both incident-level and entity-level web
 
 ## Pending release preparation
 
-The approved union contains 123 distinct existing sources. The local preparation
-script checks the baseline hash, IDs, foreign keys, strongest source URLs, and
-remaining primary sources in one transaction; it removes matching source
-translations before the sources and verifies the complete count manifest:
+The final reviewed list has **135 removals**: 123 from round 1, less four
+restored entries, plus 16 round-2 additions (including two INTECH sources).
+The five third-party items in `reviewer-decisions.json` remain pending user
+decision and are retained. The decisions and exact IDs are recorded in
+`reviewer-decisions.json` and `final-removal-ids.json`.
+
+The base is the actual Oct 17 production runtime `runtime-intech-20261017`,
+SHA-256 `46620781007aa14d83aa2b160c957fe402f611ed7b3f81cc46593ea8d551ef27`.
+Prepare the local pending release with:
 
 ```sh
-bun run docs/source-cleanup-20261027/prepare-snapshot.ts /path/to/runtime-kfc-20261013.tar.gz .tmp/runtime-kfc-20261027.tar.gz
+bun run docs/source-cleanup-20261027/prepare-snapshot.ts /path/to/runtime-intech-20261017.tar.gz .tmp/runtime-kfc-20261027.tar.gz
 ```
 
-No source translations, chronology rows, foreign key references, or strongest
-source URLs required removal in this baseline. A whole-table text/JSON scan
-also found URLs used as victim website metadata and historical analyst notes;
-these are retained as identity and provenance, not evidence-source rows.
-Source display order can have gaps. The SQL companion applies the same deletion
-to a matching PostgreSQL restore for the canonical archive export. Verify that
-restore against the original runtime before applying it, and verify all tables
-and views against the new runtime with `scripts/check-registry-snapshot.ts`
-before importing a new archive table. Neither script contacts production.
-
-The local SSR spot checks covered `bolipuertos-saime-28-30m-2026-08`,
-`hogares-patria-claim-2026-05-12`, and
-`corpoelec-cpnb-blackhex-metadata-2026-09-24`. All retained evidence URLs
-rendered. The removed URLs no longer render as evidence; the Hogares and
-Corpoelec homepage URLs still appear as victim website links, as those distinct
-identity fields were retained.
+The SQL companion uses a single transaction and checks the reviewed IDs, source
+foreign keys, translations, strongest source URLs, primary-source coverage, and
+text/JSON references across base tables including chronology. URL mentions are
+reported: shared URLs remain in victim identity fields, analyst notes, and other
+source records. No matching source translations or chronology rows were deleted.
+No affected incident loses its last source or primary source. The script reloads
+the output and compares row counts and content hashes for every base table,
+excluding the approved deletions from the baseline. The full before/after counts
+and table hashes are in `snapshot-diff.json`; only the source table changed.
+The output is pending, not live. Verify a matching PostgreSQL archive restore
+against the base before applying the SQL, then compare it to the runtime with
+`scripts/check-registry-snapshot.ts` before a separately authorized release.
