@@ -71,24 +71,6 @@
 			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
 		},
 		{
-			"id": "discovery-source-1ebdbf333e2b47e638e69790",
-			"incident_id": "saime-claim-2026-08-21",
-			"url": "https://www.saime.gob.ve/",
-			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
-		},
-		{
-			"id": "discovery-source-7e9620906cf3c79034d40016",
-			"incident_id": "saime-documents-sale-2025-05-01",
-			"url": "https://www.saime.gob.ve/",
-			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
-		},
-		{
-			"id": "discovery-source-b32737a9de6d0350848f0d0d",
-			"incident_id": "saime-foreign-ids-2026-08",
-			"url": "https://www.saime.gob.ve/",
-			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
-		},
-		{
 			"id": "discovery-source-d82bd199bb93d0ba4974e964",
 			"incident_id": "ulp-batch-digitel-royal-intt-2026-10-07",
 			"url": "https://www.apuestasroyal.com.ve/",
@@ -100,5 +82,6 @@
 			"url": "https://ine.gob.ve/",
 			"reason": "Missed by audit: victim organization site/profile/channel page used only for identity or general context."
 		}
-	]
+	],
+	"total_distinct_removals": 123
 }
