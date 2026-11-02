@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { createHash } from 'node:crypto';
 
 import { env } from '$env/dynamic/private';
@@ -89,7 +90,20 @@ const sameLanguage = (a: string, b: string) =>
 const hasCredentials = () =>
 	!!env.GT_PROJECT_ID?.trim() && !!(env.GT_API_KEY?.trim() || env.GT_DEV_API_KEY?.trim());
 
+const storedTranslationsOnly = new AsyncLocalStorage<true>();
+
+/**
+ * Runs `task` so translations come only from the stored table and the in-memory
+ * cache: no runtime machine-translation calls and no translation writes, even
+ * when GT_RUNTIME_FALLBACK is on. The read-only MCP endpoint uses this so
+ * automated clients can neither write to the database nor spend translation
+ * credits.
+ */
+export const withStoredTranslationsOnly = <T>(task: () => Promise<T>) =>
+	storedTranslationsOnly.run(true, task);
+
 const runtimeFallbackEnabled = () =>
+	!storedTranslationsOnly.getStore() &&
 	['1', 'true', 'on', 'background'].includes((env.GT_RUNTIME_FALLBACK ?? '').toLowerCase());
 
 const cacheKey = (sourceHash: string, targetLocale: string, context = '') =>
