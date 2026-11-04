@@ -181,6 +181,10 @@ const batch = await post([ping, { ...ping, id: 2 }]);
 assert.equal(batch.status, 400);
 assert.equal((await batch.json()).error.code, -32600);
 
+// Browsers from other sites are refused; native clients send no Origin.
+assert.equal((await post(ping, { origin: 'https://attacker.example' })).status, 403);
+assert.equal((await post(ping, { origin: 'null' })).status, 403);
+assert.equal((await post(ping)).status, 200);
 
 console.log(
 	`MCP OK at ${endpoint}: ${tools.length} read-only tools, ${mainTotal} main-registry incidents, ${outside.length} records outside it.`

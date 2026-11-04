@@ -11,8 +11,9 @@ import type { RequestHandler } from './$types';
  *
  * Stateless mode creates a fresh server per request: no sessions to keep in
  * memory on the single Appwrite Site instance and no long-lived SSE streams.
- * Set MCP_ENDPOINT=off to disable it without a code change, and
- * MCP_RATE_LIMIT_PER_MINUTE to tune the per-client request budget.
+ * Set MCP_ENDPOINT=off to disable it without a code change,
+ * MCP_RATE_LIMIT_PER_MINUTE to tune the per-client request budget, and
+ * MCP_ALLOWED_ORIGINS (comma-separated) to admit extra browser origins.
  *
  * One HTTP request carries at most one JSON-RPC message: batches are rejected
  * so the rate limit and the shared work queue (lib/server/mcp/work.ts) see
@@ -39,11 +40,29 @@ const jsonRpcError = (
 		headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...headers }
 	});
 
+/**
+ * Native MCP clients send no Origin. A browser always does; per the MCP
+ * transport spec, refuse origins other than this site and any configured ones
+ * (DNS-rebinding and cross-site protection). "null" origins are refused too.
+ */
+function originAllowed(origin: string | null, own: string) {
+	if (origin === null) return true;
+	if (origin === own) return true;
+	const extra = (env.MCP_ALLOWED_ORIGINS ?? '')
+		.split(',')
+		.map((value) => value.trim())
+		.filter(Boolean);
+	return extra.includes(origin);
+}
+
 const isJson = (request: Request) =>
 	(request.headers.get('content-type') ?? '').split(';')[0]?.trim().toLowerCase() === 'application/json';
 
 export const POST: RequestHandler = async (event) => {
 	if (!enabled()) return jsonRpcError(404, 'The MCP endpoint is disabled.');
+	if (!originAllowed(event.request.headers.get('origin'), event.url.origin)) {
+		return jsonRpcError(403, 'Forbidden origin.');
+	}
 
 	const rateLimit = checkRateLimit(event, {
 		namespace: 'mcp',
