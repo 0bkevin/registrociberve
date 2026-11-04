@@ -168,6 +168,20 @@ await client.close();
 const get = await fetch(endpoint, { headers: { accept: 'text/event-stream' } });
 assert.equal(get.status, 405);
 
+const post = (body: unknown, headers: Record<string, string> = {}) =>
+	fetch(endpoint, {
+		method: 'POST',
+		headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...headers },
+		body: JSON.stringify(body)
+	});
+const ping = { jsonrpc: '2.0', id: 1, method: 'ping' };
+
+// One JSON-RPC message per request: batches would bypass the rate limit and work queue.
+const batch = await post([ping, { ...ping, id: 2 }]);
+assert.equal(batch.status, 400);
+assert.equal((await batch.json()).error.code, -32600);
+
+
 console.log(
 	`MCP OK at ${endpoint}: ${tools.length} read-only tools, ${mainTotal} main-registry incidents, ${outside.length} records outside it.`
 );

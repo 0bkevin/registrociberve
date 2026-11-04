@@ -2,7 +2,7 @@ import { env } from '$env/dynamic/private';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 
 import { createRegistryMcpServer } from '$lib/server/mcp/server';
-import { checkRateLimit } from '$lib/server/request-protection';
+import { checkRateLimit, readTextWithLimit } from '$lib/server/request-protection';
 
 import type { RequestHandler } from './$types';
 
@@ -13,6 +13,10 @@ import type { RequestHandler } from './$types';
  * memory on the single Appwrite Site instance and no long-lived SSE streams.
  * Set MCP_ENDPOINT=off to disable it without a code change, and
  * MCP_RATE_LIMIT_PER_MINUTE to tune the per-client request budget.
+ *
+ * One HTTP request carries at most one JSON-RPC message: batches are rejected
+ * so the rate limit and the shared work queue (lib/server/mcp/work.ts) see
+ * every tool call.
  */
 const MAX_BODY_BYTES = 64 * 1024;
 const DEFAULT_RATE_LIMIT_PER_MINUTE = 60;
@@ -24,11 +28,19 @@ const rateLimitPerMinute = () => {
 	return Number.isInteger(value) && value > 0 ? value : DEFAULT_RATE_LIMIT_PER_MINUTE;
 };
 
-const jsonRpcError = (status: number, message: string, headers: Record<string, string> = {}) =>
-	new Response(JSON.stringify({ jsonrpc: '2.0', error: { code: -32000, message }, id: null }), {
+const jsonRpcError = (
+	status: number,
+	message: string,
+	headers: Record<string, string> = {},
+	code = -32000
+) =>
+	new Response(JSON.stringify({ jsonrpc: '2.0', error: { code, message }, id: null }), {
 		status,
 		headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...headers }
 	});
+
+const isJson = (request: Request) =>
+	(request.headers.get('content-type') ?? '').split(';')[0]?.trim().toLowerCase() === 'application/json';
 
 export const POST: RequestHandler = async (event) => {
 	if (!enabled()) return jsonRpcError(404, 'The MCP endpoint is disabled.');
@@ -44,6 +56,27 @@ export const POST: RequestHandler = async (event) => {
 		});
 	}
 
+	// Read the body ourselves (bounded) so batches never reach the SDK. A
+	// non-JSON content type is left to the transport, which answers 415.
+	let parsedBody: unknown;
+	if (isJson(event.request)) {
+		let text: string;
+		try {
+			text = await readTextWithLimit(event.request, MAX_BODY_BYTES);
+		} catch (cause) {
+			if (cause instanceof RangeError) return jsonRpcError(413, 'Request body is too large.');
+			throw cause;
+		}
+		try {
+			parsedBody = JSON.parse(text);
+		} catch {
+			return jsonRpcError(400, 'Parse error: Invalid JSON', {}, -32700);
+		}
+		if (Array.isArray(parsedBody)) {
+			return jsonRpcError(400, 'Batch requests are not supported. Send one JSON-RPC message per request.', {}, -32600);
+		}
+	}
+
 	const server = createRegistryMcpServer({ origin: event.url.origin, platform: event.platform });
 	const transport = new WebStandardStreamableHTTPServerTransport({
 		sessionIdGenerator: undefined,
@@ -53,7 +86,10 @@ export const POST: RequestHandler = async (event) => {
 
 	try {
 		await server.connect(transport);
-		const response = await transport.handleRequest(event.request);
+		const response = await transport.handleRequest(
+			event.request,
+			parsedBody === undefined ? undefined : { parsedBody }
+		);
 		response.headers.set('cache-control', 'no-store');
 		return response;
 	} finally {
