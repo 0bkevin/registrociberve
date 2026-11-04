@@ -322,6 +322,18 @@ function buildKpiTrends(
 	return trends;
 }
 
+/**
+ * Yearly totals over the whole filtered set (not the windowed monthly chart).
+ * Undated incidents are kept as a `year: null` row so the totals add up.
+ */
+function yearlyTotals(rows: MonthRow[]) {
+	const years = new Map<number | null, number>();
+	for (const row of rows) years.set(row.year, (years.get(row.year) ?? 0) + Number(row.count));
+	return [...years.entries()]
+		.sort(([a], [b]) => (a ?? Infinity) - (b ?? Infinity))
+		.map(([year, count]) => ({ year, count }));
+}
+
 function fillMonthlySeries(rows: MonthRow[], window: number): MonthPoint[] {
 	const months = rows.filter(
 		(row): row is { year: number; month: number; count: number } =>
@@ -1540,6 +1552,7 @@ export async function loadStatistics(
 			// A custom range shows its full span; the default view keeps the
 			// last-24-months window so the stream stays readable.
 			byMonth: fillMonthlySeries(monthlyRows, range ? Infinity : MONTHS_WINDOW),
+			byYear: yearlyTotals(monthlyRows),
 			recentWindows,
 			bySector,
 			byAttackType,
