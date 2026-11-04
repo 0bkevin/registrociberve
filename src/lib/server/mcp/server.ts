@@ -32,6 +32,7 @@ import {
 	shapeStatistics,
 	shapeVictim
 } from './shape';
+import { createWorkQueue, WorkQueueFullError } from './work';
 
 export const MCP_SERVER_NAME = 'registrociberve';
 export const MCP_SERVER_VERSION = '1.0.0';
@@ -56,6 +57,13 @@ const READ_ONLY = {
 } as const;
 
 const MAX_RESULT_CHARS = 200_000;
+
+// Shared by every request on this instance (see ./work.ts). One tool call
+// runs at a time on the single-threaded database the website also uses, so a
+// page request waits behind at most one MCP query batch.
+// After each call the slot rests as long as the call took, so MCP uses at
+// most about half of the database's time.
+const workQueue = createWorkQueue({ concurrency: 1, maxQueued: 8, maxWaitMs: 5_000, restRatio: 1 });
 
 const lang = z
 	.enum(['es', 'en'])
@@ -98,12 +106,18 @@ function failure(message: string): CallToolResult {
 	return { isError: true, content: [{ type: 'text', text: message }] };
 }
 
-/** Runs a tool body with uniform logging and without leaking internal errors to the client. */
+const BUSY_MESSAGE =
+	'The registry is busy serving other requests. Wait a few seconds and retry; avoid issuing many calls in parallel.';
+
+/**
+ * Runs a tool body through the shared work queue, with uniform logging and
+ * without leaking internal errors to the client.
+ */
 async function run(tool: string, body: () => Promise<CallToolResult>): Promise<CallToolResult> {
 	const started = Date.now();
 	try {
 		// Never trigger runtime machine translation (a paid call plus a database write).
-		const result = await withStoredTranslationsOnly(body);
+		const result = await workQueue.run(() => withStoredTranslationsOnly(body));
 		console.info(`[mcp] ${tool} ${result.isError ? 'error' : 'ok'} ${Date.now() - started}ms`);
 		return result;
 	} catch (cause) {
@@ -113,6 +127,10 @@ async function run(tool: string, body: () => Promise<CallToolResult>): Promise<C
 
 /** Maps a failed tool execution to a client-safe result (never internal error text). */
 function failureFor(tool: string, cause: unknown): CallToolResult {
+	if (cause instanceof WorkQueueFullError) {
+		console.warn(`[mcp] ${tool} busy`, workQueue.stats());
+		return failure(BUSY_MESSAGE);
+	}
 	console.error(`[mcp] ${tool} failed`, cause);
 	return failure('The registry could not be queried right now. Try again later.');
 }
