@@ -59,7 +59,7 @@ const READ_ONLY = {
 	openWorldHint: false
 } as const;
 
-const MAX_RESULT_CHARS = 200_000;
+const MAX_RESULT_BYTES = 200_000;
 
 // Shared by every request on this instance (see ./work.ts). One tool call
 // runs at a time on the single-threaded database the website also uses, so a
@@ -105,7 +105,7 @@ type ToolContext = { origin: string; platform?: App.Platform | null };
 
 function ok(value: unknown): CallToolResult {
 	const text = JSON.stringify(value);
-	if (text.length > MAX_RESULT_CHARS) {
+	if (Buffer.byteLength(text) > MAX_RESULT_BYTES) {
 		return failure('The result is too large. Narrow the filters, request fewer statistics sections or lower max_rows.');
 	}
 	return { content: [{ type: 'text', text }] };
