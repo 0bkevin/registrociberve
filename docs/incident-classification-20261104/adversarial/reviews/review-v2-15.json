@@ -1,0 +1,632 @@
+{
+  "batch": "15",
+  "reviews": [
+    {
+      "id": "pnb-new-listing-2026-09-29",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El texto completo de DailyDarkWeb recuperado por FxEmbed distingue expresamente el anuncio de una prueba de compromiso y advierte que sólo se ve un emblema policial. La publicación alegada de registros encaja en data_leak/C; no identifica un alias que deba enlazarse.",
+      "checked_sources": [
+        "discovery-source-d959e246dac4ef302e6479d9"
+      ],
+      "unreachable_sources": [
+        "discovery-source-343c2c37336d0eea061b9536"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-d959e246dac4ef302e6479d9",
+          "quote": "The capture shows the PNB crest/logo with no sample-record table",
+          "shows": "El monitor no aporta una muestra de registros que pueda validar la procedencia policial."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "pnb-officers-db-claim-2025-04-10",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Dark Web Informer afirma tanto la entrega gratuita de una base de funcionarios como la oferta privada de acceso aún activo. La primera es el efecto principal publicado y sostiene data_leak. X y FxTwitter reproducen un solo aviso, sin ensayo de acceso ni validación propia; C y ausencia de actor identificado son adecuados.",
+      "checked_sources": [
+        "discovery-source-def59b8712a372f2986cf1d7",
+        "discovery-source-010dd7b3c28dcfbc339e0d14"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-def59b8712a372f2986cf1d7",
+          "quote": "Claim: Actor also has live access to PNB systems, allowing file manipulation.",
+          "shows": "La capacidad de manipular archivos se presenta como reclamo, no como prueba técnica."
+        },
+        {
+          "source_id": "discovery-source-010dd7b3c28dcfbc339e0d14",
+          "quote": "Available for free; system access offered privately.",
+          "shows": "La oferta combina datos publicados con acceso privado, sin identificar al operador."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "porlamar-flight-screen-claim-2021-07-06",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "claimed",
+        "source_origins": {
+          "atomic-source-4c0e0f73033c166e90d57d5e": "relay",
+          "atomic-source-0e5fad028c6a5a3ab910ab88": "relay"
+        },
+        "evidence_reason_es": "La prensa reproduce acusaciones sobre alteración de pantallas en Porlamar y detenciones atribuidas a fuentes judiciales anónimas, sin verificar el contenido alterado. El desmentido de Maiquetía corresponde a otro aeropuerto.",
+        "evidence_reason_en": "The press repeats allegations about altered screens in Porlamar and arrests attributed to anonymous judicial sources, without verifying the altered content. The Maiquetía denial concerns a different airport."
+      },
+      "justification": "El Diario remite a Últimas Noticias para Porlamar; la verificación del Observatorio que cita trata de Maiquetía. El Carabobeño atribuye la detención a fuentes judiciales sin nombre, pero no verifica la alteración. Ese seguimiento judicial no satisface B para el efecto informático; defacement sigue siendo el tipo reclamado.",
+      "checked_sources": [
+        "atomic-source-01a6abfe47b97608182ce88a",
+        "atomic-source-4c0e0f73033c166e90d57d5e",
+        "atomic-source-0e5fad028c6a5a3ab910ab88",
+        "atomic-source-2e81c97385436bc7a569d831"
+      ],
+      "unreachable_sources": [
+        "atomic-source-ebe41498c37291189ed53270"
+      ],
+      "evidence": [
+        {
+          "source_id": "atomic-source-01a6abfe47b97608182ce88a",
+          "quote": "Agentes del Servicio Bolivariano de Inteligencia Nacional (Sebin) capturaron a Humberto Félix Aviso Salazar por su presunta participación en el hackeo, detalló el medio oficialista Últimas Noticias",
+          "shows": "El Diario depende de otro medio para la noticia judicial sobre Porlamar."
+        },
+        {
+          "source_id": "atomic-source-4c0e0f73033c166e90d57d5e",
+          "quote": "U1991 Erik Spiekermann, published by Fontshop International for the FontFont library.",
+          "shows": "El archivo guardado conserva metadatos de fuentes PDF, pero no texto legible de la noticia; no se usa como verificación del efecto."
+        },
+        {
+          "source_id": "atomic-source-0e5fad028c6a5a3ab910ab88",
+          "quote": "ubicado en Porlamar (Nueva Esparta), dijeron fuentes del sistema judicial.",
+          "shows": "La atribución anónima de la acusación no constituye observación independiente de las pantallas."
+        },
+        {
+          "source_id": "atomic-source-2e81c97385436bc7a569d831",
+          "quote": "Similar situación habría ocurrido en el aeropuerto Santiago Mariño de Porlamar, estado Nueva Esparta.",
+          "shows": "La nota distingue Porlamar del desmentido de Maiquetía y usa lenguaje condicional."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "PDF recuperado como binario por fetch.py; no se ha leído su página 16. La detención no acredita culpabilidad."
+    },
+    {
+      "id": "portuguesa-al-dia-ddos-2023-ipys",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El recurso de IPYS se descarga, pero fetch.py deja estructura PDF y no una narración legible; TalCual devuelve 404. No puedo demostrar una observación independiente del objetivo para elevar a B. Mantengo provisionalmente DDoS/C conforme al alcance limitado de las notas, sin actor desconocido artificial.",
+      "checked_sources": [
+        "audit-src-portuguesa-al-dia-ddos-2023-ipys-1"
+      ],
+      "unreachable_sources": [
+        "audit-src-portuguesa-al-dia-ddos-2023-ipys-2"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-portuguesa-al-dia-ddos-2023-ipys-1",
+          "quote": "334 0 obj > endobj xref \n334 48 \n0000000016 00000 n",
+          "shows": "La recuperación es estructura binaria PDF; este fragmento no contiene prueba de caída ni permite verificar la investigación."
+        }
+      ],
+      "confidence": "low",
+      "notes": "La etiqueta relay de IPYS merece reexaminarse con el PDF legible: un informe de monitoreo propio podría justificar B, pero no se presume por el nombre institucional."
+    },
+    {
+      "id": "presidencia-renewed-outage-claim-2024-08-30",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VenariX dice explícitamente que Presidencia fue derribada de nuevo, lo que permite disponibilidad/dos aun sin técnica. El texto y su espejo repiten la misma afirmación y el enlace de origen falla; los hashtags sólo sostienen atribuciones nominales de baja confianza. No hay observación nueva que eleve C.",
+      "checked_sources": [
+        "discovery-source-853a152ed42005c7f062fd45",
+        "discovery-source-e19a2052533d33d4d2c26329"
+      ],
+      "unreachable_sources": [
+        "discovery-source-d80132d268c850fdef2a03fd"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-853a152ed42005c7f062fd45",
+          "quote": "Derribado nuevamente el sitio web de la Presidencia de la República Bolivariana de #Venezuela",
+          "shows": "El efecto alegado es interrupción recurrente del portal presidencial."
+        },
+        {
+          "source_id": "discovery-source-e19a2052533d33d4d2c26329",
+          "quote": "#CyberHuntersOp #CYBERHUNTERS #Anonymous #Caracas #ciberataque #infosec #hackeo",
+          "shows": "El espejo conserva las etiquetas de atribución, sin aportar medición independiente."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "primero-justicia-2024-followup",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La página de presentación de VE sin Filtro documenta su investigación electoral, pero no reproduce el análisis SORE; DFRLab también ofrece sólo una presentación del informe. El PDF fue descargado como binario ilegible por fetch.py. Conservo B y data_leak porque las notas previas describen pruebas de autenticación y comparación específicas, con confianza reducida por no poder reinspeccionarlas.",
+      "checked_sources": [
+        "discovery-source-74747a55a916a01afe22b1c8",
+        "discovery-source-20a9eab8ef42c6dfbe01bbad",
+        "discovery-source-f0c3ea04566115679b3ddb62"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-74747a55a916a01afe22b1c8",
+          "quote": "/W [0 [584] 47 [635] 70 [613] 175 [631] 219 [713]",
+          "shows": "El caché contiene estructura de fuentes PDF; no se afirma haber leído allí la comparación SORE."
+        },
+        {
+          "source_id": "discovery-source-20a9eab8ef42c6dfbe01bbad",
+          "quote": "Por otro lado, VE sin Filtro documentó y archivó 270 casos",
+          "shows": "La presentación muestra un trabajo de documentación, pero no verifica por sí sola este episodio."
+        },
+        {
+          "source_id": "discovery-source-f0c3ea04566115679b3ddb62",
+          "quote": "This report, in collaboration with Conexión Segura y Libre",
+          "shows": "Confirma el solapamiento de colaboradores; no constituye una segunda validación del incidente."
+        }
+      ],
+      "confidence": "low",
+      "notes": "B retenido por notas técnicas inequívocas; limitación de lectura PDF explícita. No se usaron credenciales ni se accedió a SORE."
+    },
+    {
+      "id": "provea-ddos-attempt-2017-03-09",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "PROVEA publicó en su propio sitio que el ataque dejó el portal offline al menos media hora, y su tuit contemporáneo describe técnicos intentando mantenerlo disponible. Esto satisface A para interrupción sin exigir identificar al operador. Espacio Público registra la misma duración; ninguna cita revisada establece un DDoS específico.",
+      "checked_sources": [
+        "audit-src-provea-ddos-attempt-2017-03-09-1",
+        "audit-src-provea-ddos-attempt-2017-03-09-5",
+        "audit-src-provea-x-839873063508402178"
+      ],
+      "unreachable_sources": [
+        "audit-src-provea-ddos-attempt-2017-03-09-3"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-provea-ddos-attempt-2017-03-09-1",
+          "quote": "por lo que estuvo offline por al menos 30 minutos.",
+          "shows": "La propia organización reconoce un efecto de disponibilidad, suficiente para A."
+        },
+        {
+          "source_id": "audit-src-provea-ddos-attempt-2017-03-09-5",
+          "quote": "Como resultado la página web de Acción Solidaria quedó sin contenido y el sitio de Provea estuvo caído por 30 minutos.",
+          "shows": "El informe diferencia la caída de PROVEA de la pérdida de contenido de otra ONG."
+        },
+        {
+          "source_id": "audit-src-provea-x-839873063508402178",
+          "quote": "Estamos sufriendo un ataque cibernetico a nuestro sitio web. Nuestros técnicos trabajan para mantener el sitio en línea",
+          "shows": "Declaración directa del objetivo en el momento del ataque, sin precisar mecanismo."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "psuv-nueva-esparta-defacement-claim-2024-08-21",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La publicación de VenariX identifica Nueva Esparta y dice desconfiguración, acompañada del hashtag Defacement. El espejo confirma que son dos fotos de esa cadena, sin observación propia del sitio. El supuesto original falla y Telegram sólo entrega el contenedor del embed; ninguno eleva C ni cambia las atribuciones publicadas.",
+      "checked_sources": [
+        "discovery-source-cd9c528e593cb2917fc38836",
+        "discovery-source-5f408c2daffe377f338ad4f1",
+        "discovery-source-5f3db6ca07c77f16a8335467"
+      ],
+      "unreachable_sources": [
+        "discovery-source-3a7ae0e10b03c892ec73d578"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-cd9c528e593cb2917fc38836",
+          "quote": "#CyberHuntersOp #Anonymous y #GhostSec desconfiguran el sitio web del #PSUV",
+          "shows": "El monitor atribuye nominalmente una alteración de contenido, no una mera caída."
+        },
+        {
+          "source_id": "discovery-source-5f408c2daffe377f338ad4f1",
+          "quote": "#CyberHuntersOp #Anonymous y #GhostSec desconfiguran el sitio web del #PSUV",
+          "shows": "El espejo conserva el adjunto de la misma publicación; la URL no autentica el contenido del portal."
+        },
+        {
+          "source_id": "discovery-source-5f3db6ca07c77f16a8335467",
+          "quote": "<script async src=\"https://telegram.org/js/telegram-widget.js?24\"",
+          "shows": "Telegram devuelve una plantilla de incrustación sin texto sustantivo de la publicación."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "q7O1j6KMokMLjwB3XxfFi",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "y99VaJ3MfFLcKX41K6Xdz": "victim_or_authority"
+        }
+      },
+      "justification": "Los archivos de Analítica explican que su equipo perdió usuario y clave y luego recuperó el canal; Emilio Figueredo aporta una alerta fechada el 29. Es toma de cuenta/A. Espacio Público conserva literalmente el anuncio de recuperación del medio, por lo que esa fuente también cuenta como declaración de víctima según la regla de citas preservadas.",
+      "checked_sources": [
+        "BNpvjh67jxfIznYZ1Z_W8",
+        "y99VaJ3MfFLcKX41K6Xdz",
+        "BpTjIOX9DGhe3v-OOVL6G",
+        "audit-src-analitica-x-2016",
+        "audit-src-analitica-recovery-2016"
+      ],
+      "unreachable_sources": [
+        "audit-src-kienyke-analitica-2016"
+      ],
+      "evidence": [
+        {
+          "source_id": "BNpvjh67jxfIznYZ1Z_W8",
+          "quote": "Los hackers cambiaron el nombre de la cuenta por @datacaracas, luego por @laboratorijhrva",
+          "shows": "La cronología repite modificaciones de la cuenta y no es un segundo testigo técnico."
+        },
+        {
+          "source_id": "y99VaJ3MfFLcKX41K6Xdz",
+          "quote": "logramos recuperar nuestro usuario, gracias a las gestiones de Twitter",
+          "shows": "Espacio Público reproduce una declaración directa de Analítica sobre la recuperación."
+        },
+        {
+          "source_id": "BpTjIOX9DGhe3v-OOVL6G",
+          "quote": "Ya no tenían la clave ni el usuario de la red.",
+          "shows": "La víctima describe pérdida efectiva de control de la cuenta social."
+        },
+        {
+          "source_id": "audit-src-analitica-x-2016",
+          "quote": "Quiero informar que el Twitter de Analitica ha sido hackeado por favor denunciar la cuenta",
+          "shows": "El director del medio da una alerta pública de primera parte."
+        },
+        {
+          "source_id": "audit-src-analitica-recovery-2016",
+          "quote": "Esta redacción informa que ya la cuenta se encuentra en nuestro control.",
+          "shows": "El anuncio propio delimita la recuperación, sin confirmar identidad del atacante."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "qTsNEjBgSvQruOcZPuepR",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "corroborated",
+        "source_origins": {
+          "audit-src-digitel-heroic-20260706": "independent"
+        },
+        "evidence_reason_es": "Un proveedor de inteligencia afirma haber verificado 2.943.640 registros únicos en su propio índice asociados a la filtración atribuida a Digitel. Esto corrobora la exposición de registros, sin confirmar una intrusión en Digitel ni el total alegado de siete millones.",
+        "evidence_reason_en": "A threat intelligence provider states that it verified 2,943,640 unique records in its own index associated with the leak attributed to Digitel. This corroborates record exposure without confirming an intrusion into Digitel or the alleged total of seven million."
+      },
+      "justification": "Daily Dark Web sólo narra el post del foro, pero HEROIC afirma expresamente que verificó registros únicos en su índice. Esa actuación propia supera el simple eco y satisface B con reservas de procedencia. La discrepancia de cantidades no demuestra falsedad ni autoriza A; data_leak y atribución de baja confianza permanecen.",
+      "checked_sources": [
+        "P3qgA69IQ8IiDkoOzNSZy",
+        "audit-src-digitel-heroic-20260706"
+      ],
+      "unreachable_sources": [
+        "e5PPgO6k0qtwBUOf3YG9G",
+        "UNm7YSATdZZnYfHm6yS9p"
+      ],
+      "evidence": [
+        {
+          "source_id": "P3qgA69IQ8IiDkoOzNSZy",
+          "quote": "The post claims that the full database is available for download, with a file size of approximately 1GB.",
+          "shows": "La noticia inicial presenta una oferta del actor, sin validarla."
+        },
+        {
+          "source_id": "audit-src-digitel-heroic-20260706",
+          "quote": "with 2,943,640 unique records verified in the HEROIC index, covering subscriber names, emails, and mobile numbers.",
+          "shows": "El proveedor declara verificación propia de registros, suficiente para corroboración limitada y no confirmación empresarial."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La metodología no es pública y el texto comercial tiene inconsistencias; B no autentica la extracción desde los sistemas de Digitel."
+    },
+    {
+      "id": "qkl4sB9dwLXkDRlrWlHfg",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "undetermined",
+        "rsit_category": "other",
+        "rsit_subcategory": "undetermined"
+      },
+      "justification": "VenariX sólo usa el verbo hackea y describe la función de distribución de combustible; no afirma acceso, robo, alteración ni una caída. El feed de SISGECCOM muestra fallas ordinarias de noviembre, ajenas al aviso de agosto. GUIDE reserva undetermined para este reclamo genérico sin efecto; C y la atribución mediática débil siguen siendo correctos.",
+      "checked_sources": [
+        "MJfJ6cEw6E7hlh6kbtd52",
+        "pending-source-f634a8487652fa2e098e0d3f"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "MJfJ6cEw6E7hlh6kbtd52",
+          "quote": "#Anonymous #hackea el Sistema de Gestión de Combustible ( sisgeccom.org.ve )",
+          "shows": "El aviso no describe qué objetivo o efecto informático significaría hackear."
+        },
+        {
+          "source_id": "pending-source-f634a8487652fa2e098e0d3f",
+          "quote": "Buenas noches usuarios SISGECCOM con vehículo terminal de placa 1 y 2.",
+          "shows": "El feed describe problemas ordinarios de cupos y base de datos, ajenos a una confirmación del supuesto hackeo."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La imagen de Cloudflare descrita en las notas tampoco determina un efecto; no convierte el verbo genérico en intrusión."
+    },
+    {
+      "id": "qpev-whatsapp-impersonation-2023-08-16",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "atomic-source-025ba11c4d657b2527d56d3c": "victim_or_authority"
+        }
+      },
+      "justification": "QPEV reconoce directamente un número ajeno que usa su identidad y llama a su audiencia: el intento de engaño sostiene fraude/phishing/A sin inferir cuentas robadas. Voces del Sur reproduce el aviso textual de QPEV y además relata la comprobación del perfil por IPYS; clasificar todo ese recurso como simple relay pierde la declaración de víctima preservada.",
+      "checked_sources": [
+        "atomic-source-b9eff61494c6992822ad5cf3",
+        "atomic-source-025ba11c4d657b2527d56d3c",
+        "atomic-source-cea6403efd59b68d40f23876"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "atomic-source-b9eff61494c6992822ad5cf3",
+          "quote": "En nuestra plantilla no tenemos a nadie con ese número. Alertamos a la colectividad a tomar previsiones",
+          "shows": "La víctima confirma el uso de identidad por un tercero y advierte a sus usuarios."
+        },
+        {
+          "source_id": "atomic-source-025ba11c4d657b2527d56d3c",
+          "quote": "IPYS Venezuela pudo constatar días posteriores al hecho, que el número asociado a la cuenta de WhatsApp seguía activo",
+          "shows": "La nota incluye comprobación propia del perfil además del aviso directo incrustado."
+        },
+        {
+          "source_id": "atomic-source-cea6403efd59b68d40f23876",
+          "quote": "los desconocidos realizaron llamadas, vía WhatsApp, a los miembros de sus grupos de noticias para exigirles códigos",
+          "shows": "El hilo de IPYS describe el propósito de obtener códigos; no acredita su entrega."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "rOFddVEFPuIyUI6tDnmcM",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "eNz9t7ZdlZgkJe9xs_rRe": "victim_or_authority",
+          "bA_XpC0qFfNxeQeAoEjBW": "victim_or_authority"
+        }
+      },
+      "justification": "El tuit de la Asamblea reconoce explícitamente el hackeo de los canales de Capitolio TV y anuncia alternativas. A y account_takeover son apropiados. Espacio Público y El Nacional conservan el comunicado íntegro de representantes del canal; bajo la regla de declaraciones preservadas ambos merecen origen victim_or_authority, aunque el hospedaje sea periodístico.",
+      "checked_sources": [
+        "I9ywNgeHnmGa6s6fxwsFz",
+        "eNz9t7ZdlZgkJe9xs_rRe",
+        "bA_XpC0qFfNxeQeAoEjBW",
+        "audit-src-asamblea-social-x-952999354956206080"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "I9ywNgeHnmGa6s6fxwsFz",
+          "quote": "esta acción dejó a más de 120 mil suscriptores de esos medios digitales sin la posibilidad de poder ver los debates",
+          "shows": "El Estímulo parafrasea una nota institucional; se mantiene relay en ese recurso."
+        },
+        {
+          "source_id": "eNz9t7ZdlZgkJe9xs_rRe",
+          "quote": "Representantes del canal divulgaron el siguiente comunicado:",
+          "shows": "Introduce la reproducción literal del comunicado del canal afectado."
+        },
+        {
+          "source_id": "bA_XpC0qFfNxeQeAoEjBW",
+          "quote": "La promesa de la directiva de Capitolio TV es retomar lo más pronto posible la señal",
+          "shows": "El comunicado preservado reconoce la afectación y el compromiso de restablecer la señal."
+        },
+        {
+          "source_id": "audit-src-asamblea-social-x-952999354956206080",
+          "quote": "Las cuentas de Redes Sociales (incluido el canal de Youtube) de Capitolio TV han sido hackeadas.",
+          "shows": "La institución matriz confirma la afectación de los canales sociales."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "rPyrjUP4sQsDUrxICc576",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DarkForums muestra a malconguerra2 ofreciendo una colección con formatos, tamaños y contenido oculto; las respuestas de agradecimiento no verifican la procedencia. VECERT se refiere a un anuncio posterior de enero con 420 GB, sin vincularlo documentalmente al de septiembre. Data_leak/C y actor_claim/low distinguen bien publicación de autenticidad.",
+      "checked_sources": [
+        "j7qLKLkNwhGpv_UgIFgdT",
+        "deep-source-12378912e19e590e929dcc21"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "j7qLKLkNwhGpv_UgIFgdT",
+          "quote": "Includes photos, signatures, fingerprints, and kinship of family members, including spouse, parents, mothers, and children",
+          "shows": "El autor describe datos personales y biométricos, no venta de acceso ni extorsión ransomware."
+        },
+        {
+          "source_id": "deep-source-12378912e19e590e929dcc21",
+          "quote": "The threat actor \"malconguerra2\" has published a 420GB dataset allegedly stolen from the internal systems of the Venezuelan military.",
+          "shows": "El monitor habla de otra publicación alegada, sin validar ni enlazar el corpus de septiembre."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "rQcv0TIwPnLhQtSvBLPaq",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "service_disruption",
+        "rsit_category": "availability",
+        "rsit_subcategory": "sabotage",
+        "evidence_reason_es": "El propio reclamante afirma que dejó los objetivos inoperativos mediante explotación y niega que fuera DDoS; la observación periodística disponible corresponde a meses después. No hay validación independiente del episodio de abril.",
+        "evidence_reason_en": "The claimant itself states that it rendered the targets inoperative through exploitation and denies that it was DDoS; the available journalistic observation concerns several months later. There is no independent validation of the April episode."
+      },
+      "justification": "White_Hunters no se limita a afirmar explotación: dice que los objetivos quedaron totalmente inoperativos y niega DDoS. El efecto principal es interrupción por sabotaje alegado, no acceso sin consecuencia descrita. El Vigilante verificó Updrone activo en agosto, lo que no refuta la reivindicación de abril; se conserva C y la atribución propia débil.",
+      "checked_sources": [
+        "UlCWq1Np8USX4jbczldrL",
+        "llTt2-t7JODGl7wkwGND8"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "UlCWq1Np8USX4jbczldrL",
+          "quote": "se encuentran totalmente inoperativos. No fue un ataque de denegación de servicio",
+          "shows": "El objetivo anunciado es dejar sistemas inoperativos mediante explotación, con rechazo expreso de DDoS."
+        },
+        {
+          "source_id": "llTt2-t7JODGl7wkwGND8",
+          "quote": "En una inspección realizada por El Vigilante , alrededor de las 10.00 de la mañana de este jueves 1 de agosto",
+          "shows": "La comprobación del medio es posterior; su listado activo de Updrone no comprueba el estado en abril."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La pareja availability/sabotage describe el efecto deliberado alegado por explotación; no establece éxito técnico."
+    },
+    {
+      "id": "radio-fe-alegria-whatsapp-impersonation-2023-08-14",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "confirmed",
+        "source_origins": {
+          "atomic-source-88c973887cfaad4225c87f6f": "victim_or_authority"
+        },
+        "evidence_reason_es": "Una publicación de monitoreo preserva la advertencia textual de Radio Fe y Alegría sobre llamadas que usaban su logo y pedían códigos de WhatsApp, reportadas el 14 de agosto. Se confirma la suplantación denunciada, no una toma de cuentas ni el éxito de las solicitudes.",
+        "evidence_reason_en": "A monitoring publication preserves Radio Fe y Alegría’s verbatim warning about calls using its logo and requesting WhatsApp codes, reported on August 14. This confirms the reported impersonation, not account takeovers or successful requests."
+      },
+      "justification": "La misma URL de Voces del Sur recuperada durante el caso QPEV conserva una cita literal del portal radial y una entrevista a su subdirector sobre tres receptores de llamadas. Eso satisface la excepción de víctima citada y permite A para phishing. La URL asignada a esta ficha devuelve 429; septiembre sigue siendo contexto y no se usa para fechar agosto.",
+      "checked_sources": [
+        "atomic-source-f9dcfccfc4c30b3398b10acb",
+        "atomic-source-f2312a86356b143079717a65"
+      ],
+      "unreachable_sources": [
+        "atomic-source-88c973887cfaad4225c87f6f"
+      ],
+      "evidence": [
+        {
+          "source_id": "atomic-source-f9dcfccfc4c30b3398b10acb",
+          "quote": "A través de comunicados, los medios denunciaron que los desconocidos realizaron llamadas",
+          "shows": "El hilo público enumera al medio radial y resume denuncias de intentos de obtener códigos."
+        },
+        {
+          "source_id": "atomic-source-f2312a86356b143079717a65",
+          "quote": "Durante las últimas semanas recibimos nuevas advertencias de usuarios de nuestros grupos de usuarios de noticias",
+          "shows": "El aviso propio de septiembre reconoce recurrencias, pero no prueba una única operación en agosto."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La cita decisiva se leyó en pages/atomic-source-025ba11c4d657b2527d56d3c.txt, caché exitoso de exactamente la misma URL: “Nuevamente hemos recibido alertas y denuncias de personas a las que han llamado para ‘verificar’ códigos de WhatsApp”. No se presenta la recuperación 429 como exitosa."
+    },
+    {
+      "id": "rdn-whatsapp-impersonation-2023-07-21",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "confirmed",
+        "source_origins": {
+          "atomic-source-41ab20c3273eaf3880e11d0c": "victim_or_authority"
+        },
+        "evidence_reason_es": "Una publicación de monitoreo cita directamente el comunicado de RDN del 21 de julio sobre números que usaban su imagen para obtener datos o códigos y estafar por WhatsApp. No se confirma entrega de códigos ni compromiso de cuentas.",
+        "evidence_reason_en": "A monitoring publication directly quotes RDN’s July 21 statement about numbers using its image to obtain data or codes and commit fraud through WhatsApp. Code delivery and account compromise are not confirmed."
+      },
+      "justification": "Voces del Sur, leído bajo la fuente del caso QPEV con idéntica URL, reproduce entre comillas el comunicado de RDN sobre números que usan fraudulentamente su imagen. La ausencia del original en la ficha no impide A con esa cita identificada. El hilo de IPYS por sí solo es relay y no determina el día de julio; phishing describe el intento de obtener datos y códigos.",
+      "checked_sources": [
+        "atomic-source-40340e381e584f45c4412e33"
+      ],
+      "unreachable_sources": [
+        "atomic-source-41ab20c3273eaf3880e11d0c"
+      ],
+      "evidence": [
+        {
+          "source_id": "atomic-source-40340e381e584f45c4412e33",
+          "quote": "Noticia y Punto y @Rdnoticiasven denunciaron ser víctimas de suplantación de identidad por desconocidos en WhatsApp",
+          "shows": "El hilo nombra a RDN pero no reproduce su comunicado ni prueba cuentas tomadas."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El recurso asignado devuelve 429. El texto decisivo permanece en pages/atomic-source-025ba11c4d657b2527d56d3c.txt, obtenido de la misma URL: “a la comunidad sobre la existencia de números telefónicos que usan nuestra imagen y nombres de manera fraudulenta, para obtener datos personales o códigos con el fin de clonar y estafar vía WhatsApp”."
+    },
+    {
+      "id": "rjZaBwk1sNtvHcP8tVOnj",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El mensaje de White_Hunters dice que masqueseguridad fue derribado en su operación e incluye expresamente Anonymous y CyberHuntersOp. Por ello la vinculación actual con Anonymous como reivindicación de baja confianza tiene apoyo textual; falta además representar al publicador Cyber Hunters. El Estímulo no menciona este objetivo y no eleva C; dos describe una denegación sin técnica conocida.",
+      "checked_sources": [
+        "b3Qtn1sYNvjFCJfmGqBLN",
+        "52gPA2D8aM6OuT9ouNUe1"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "b3Qtn1sYNvjFCJfmGqBLN",
+          "quote": "ha sido derribado en nuestra más reciente operación. Esta entidad, que pretende proteger los intereses",
+          "shows": "La primera persona identifica una reivindicación de interrupción, sin confirmación técnica."
+        },
+        {
+          "source_id": "52gPA2D8aM6OuT9ouNUe1",
+          "quote": "Para el 2 de agosto, el grupo vinculado con la red de hackers internacionales Anonymous",
+          "shows": "La cobertura se refiere a la campaña previa al anuncio del 11 de agosto y no al objetivo concreto."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Vínculo faltante con Cyber Hunters (@White_Hunters), pero no se inventa ni añade un enlace fuera del conjunto autorizado. Anonymous sí figura en el reclamo; no se sustituye automáticamente."
+    },
+    {
+      "id": "royale-betting-data-2026-10",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El espejo del aviso DailyDarkWeb describe una primera parte de datos y al resto en poder de TerroahGroup, sin afirmar que ese alias ejecutara la intrusión. VECERT enumera Apuestas Royal como logs de un alias diferente y advierte incertidumbre sobre infecciones. Es data_leak/C; facilitador con base mediática baja evita fusionar actores o atribuir una brecha corporativa.",
+      "checked_sources": [
+        "discovery-source-c3d3c1212b92254347b1acef",
+        "discovery-source-d5f2814036e29e37bde5c3e1"
+      ],
+      "unreachable_sources": [
+        "discovery-source-d7ea9ca5b1295ddd7b4080bc"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-c3d3c1212b92254347b1acef",
+          "quote": "This is an unverified threat-actor claim, NOT confirmation of a compromise of the betting operator.",
+          "shows": "La publicación limita expresamente el alcance del aviso y no confirma al operador afectado."
+        },
+        {
+          "source_id": "discovery-source-d5f2814036e29e37bde5c3e1",
+          "quote": "It is clarified that the veracity and scope of the infections within each organization remain unconfirmed.",
+          "shows": "VECERT no valida infección ni acceso empresarial; describe otra compilación alegada."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "rpc-system-compromise-manipulation-undated",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "deep-rpc-5983c5fbb9ce4a0a26bdb5b2": "relay"
+        }
+      },
+      "justification": "Scribd devuelve únicamente Client Challenge; no entrega el supuesto informe ni acredita su emisor. CRESPIAL describe el sistema RPC y el IPC, sin noticia de incidente. La autoría no autenticada no cumple origen victim_or_authority: se trata de un relato atribuido de segunda mano. Mantengo intrusión/C por las notas de alegación concreta, sin convertir el encabezado institucional en confirmación.",
+      "checked_sources": [
+        "deep-rpc-5983c5fbb9ce4a0a26bdb5b2",
+        "deep-rpc-3a691bddb4e1d895797aa3d1"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "deep-rpc-5983c5fbb9ce4a0a26bdb5b2",
+          "quote": "A required part of this site couldn’t load. This may be due to a browser",
+          "shows": "La recuperación fue un desafío de cliente, no el documento; no verifica autoría ni contenido."
+        },
+        {
+          "source_id": "deep-rpc-3a691bddb4e1d895797aa3d1",
+          "quote": "Este registro se realiza, a través del Sistema de Registro denominado RPC-Venezuela, en forma digital",
+          "shows": "La fuente institucional describe el sistema como contexto, sin reconocer una intrusión."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "fetch.py marca Scribd ok por longitud del desafío, pero el cuerpo documental no fue recuperado. No se interpreta el bloqueo como refutación."
+    }
+  ]
+}

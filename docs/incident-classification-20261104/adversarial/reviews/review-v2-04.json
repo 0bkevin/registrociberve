@@ -1,0 +1,567 @@
+{
+  "batch": "04",
+  "reviews": [
+    {
+      "id": "GJsVEnOBA9CbIpL6nTfIK",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DataBreaches describe las 27 capturas del sitio de BlackCat y dice que la aseguradora no respondió; no autentica los archivos. BreachSense sólo enumera la víctima y ALPHV. La extorsión de esa marca encaja en ransomware, con RSIT data_leak y nivel C; el vínculo por reivindicación permanece de confianza baja.",
+      "checked_sources": [
+        "AuYDts8vpOEcuYn1GRAcG",
+        "U_17B8EZOZOph-CDtRxjc"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "AuYDts8vpOEcuYn1GRAcG",
+          "quote": "DataBreaches found no notice of any incident on the insurer’s website or their social networks.",
+          "shows": "No hubo reconocimiento de la aseguradora; la observación editorial se limita al reclamo."
+        },
+        {
+          "source_id": "U_17B8EZOZOph-CDtRxjc",
+          "quote": "Data Breach Report Victim laoccidental.com Threat Actor ALPHV Date Discovered Apr 24, 2023",
+          "shows": "El rastreador identifica dominio y actor sin verificar la intrusión."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "GMfAVkM-T9cyrjGY_Sf4T",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "eryz52rIpixXLbB9PqqLY",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "BreachSense advierte que no verifica los reclamos y sólo asigna a Kazu el dominio y los 36,3 MB; RansomLook reproduce la entrada de SINCOOP. La venta mantiene data_leak y nivel C, pero esa oferta no identifica al autor del acceso: Kazu debe figurar como vendedor/facilitador conforme a la sección 5.",
+      "checked_sources": [
+        "audit-row277-ransomlook",
+        "vl-JAiuVSWoCulq7D9Bu9"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row277-ransomlook",
+          "quote": "The official online platform for the Integrated Management System for Cooperatives (SINCOOP), operated by SUNACOOP under Venezuela’s Ministry of Communes and Social Movements.",
+          "shows": "Entrada del rastreador para el sistema señalado; no aporta validación del compromiso."
+        },
+        {
+          "source_id": "vl-JAiuVSWoCulq7D9Bu9",
+          "quote": "Breach claims on this page are published by threat actors and haven't been verified by Breachsense.",
+          "shows": "Advertencia expresa de falta de verificación independiente."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "Gl-XwlbP22xVEbQyv4m8i",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "Dark Web Informer dice que malconguerra2 publicó un listado y describe campos visibles, pero no dice haber autenticado el corpus ni atribuye técnicamente el acceso. Conservo data_leak/C y orígenes relay; el publicador del conjunto debe quedar como facilitador, sin inferir que realizó la intrusión. Cybersecurity Times no se pudo recuperar.",
+      "checked_sources": [
+        "dpQfw9tH3-DEwPiA5G47l"
+      ],
+      "unreachable_sources": [
+        "audit-src-fevp-cst-20260706"
+      ],
+      "evidence": [
+        {
+          "source_id": "dpQfw9tH3-DEwPiA5G47l",
+          "quote": "A threat actor using the handle malconguerra2 posted a listing claiming to have leaked confidential data",
+          "shows": "Acredita un reclamo de publicación, no ejecución del acceso ni autenticación independiente."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El reclamo anterior de GordonFreeman no permite concluir identidad de corpus ni añadirle un vínculo de autoría."
+    },
+    {
+      "id": "GmGA6k4ecCgd-iqERNEr6",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La página archivada de BreachSense registra mirandaproduce.com.ve y LockBit, sin muestras ni confirmación; Ransomfeed está bloqueado. Mantengo ransomware/C y RSIT de filtración por el listado extorsivo. La descripción comercial del tracker no resuelve la identidad de Alimentos Serimar y no eleva la atribución de baja confianza.",
+      "checked_sources": [
+        "audit-src-serimar-breachsense-20260705"
+      ],
+      "unreachable_sources": [
+        "audit-row239-ransomfeed-18335"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-serimar-breachsense-20260705",
+          "quote": "Data Breach Report Victim mirandaproduce.com.ve Threat Actor LockBit Date Discovered Nov 04, 2024",
+          "shows": "Registro de un dominio asociado a LockBit, sin validación técnica."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La identidad corporativa sigue ambigua; no debe presentarse como resuelta por el tracker."
+    },
+    {
+      "id": "H7-w_sd3CWLwpIxDYXrnv",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "ZEhekBKRCU4H3A2LV4yij": "victim_or_authority"
+        }
+      },
+      "justification": "El Diario conserva textualmente el comunicado del Banco de Venezuela, por lo que su origen debe reflejar esa declaración de la víctima. El banco afirma normalidad de canales y seguridad, sin abordar expresamente el robo interno: mantengo C, ransomware y atribución baja a LockBit; el titular periodístico de negación no basta para convertir el caso en D.",
+      "checked_sources": [
+        "ZEhekBKRCU4H3A2LV4yij",
+        "audit-row112-bdv-x-1648789648561283083"
+      ],
+      "unreachable_sources": [
+        "TjtJ6mrWsCne5ckk9O8SQ"
+      ],
+      "evidence": [
+        {
+          "source_id": "ZEhekBKRCU4H3A2LV4yij",
+          "quote": "Sin embargo, en el comunicado no se menciona el posible robo de información delicada por parte de los hackers.",
+          "shows": "El propio medio distingue el comunicado de una negación de exfiltración."
+        },
+        {
+          "source_id": "audit-row112-bdv-x-1648789648561283083",
+          "quote": "Te informamos que nuestra plataforma y canales electrónicos se encuentran con total normalidad y prestando el servicio de siempre, con absoluta integridad y seguridad.",
+          "shows": "Declaración directa limitada a los canales operativos."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "Hfe-CbghBy43rhmmfR1mw",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "NTN24 atribuye expresamente a Sistem Fail la afirmación sobre la configuración y las 90 mil cuentas. Somos Noticia Col repite la misma explicación y remite a un video del reclamante, sin consultar afectados ni validar perfiles. Esto sostiene data_leak/C y fuentes relay; no hay fundamento para elevar la confianza de la reivindicación.",
+      "checked_sources": [
+        "Gm4nRmn3ElIUz5gQXrOGb",
+        "BSG3sEbCyRosRx-MMNRMQ"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "Gm4nRmn3ElIUz5gQXrOGb",
+          "quote": "Publicó un video y capturas con las cuentas de varios usuarios y aseguró que “el sistema es vulnerable”.",
+          "shows": "El material citado procede del reclamante."
+        },
+        {
+          "source_id": "BSG3sEbCyRosRx-MMNRMQ",
+          "quote": "El grupo que expresa la autoría del hecho es el conocido como «Sistem Fail» quien lo dio a conocer en su cuenta @FailSistema de la red social Twitter.",
+          "shows": "Relato derivado de una reivindicación, sin validación propia."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "HnIzthKUDRFGqHVgqWILO",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Publimetro encabeza el pasaje DGCIM con «Según los ciberatacantes», sin prueba propia de caída. 20minutos atribuye el listado a El Mundo y separa estadísticas gubernamentales de otras instituciones. Ninguno permite convertir esta alegación en DDoS confirmado; outage/C y la atribución por claim de baja confianza siguen ajustados.",
+      "checked_sources": [
+        "fdFMug-t8XCPUGa-LnVKt",
+        "audit-row148-publimetro-20240805"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "fdFMug-t8XCPUGa-LnVKt",
+          "quote": "Hasta ahora, los activistas informáticos se han atribuido el sabotaje de más de 325 portales institucionales",
+          "shows": "Relato de reivindicación colectiva, no observación de DGCIM."
+        },
+        {
+          "source_id": "audit-row148-publimetro-20240805",
+          "quote": "Según los ciberatacantes, al menos cinco sitios, incluyendo el de la Armada Militar de Venezuela",
+          "shows": "La lista militar se atribuye a los atacantes."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "I6-rrPUvtiMBpKpzf8IUp",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "Y6U2rKAq9xx95wyOVClM8",
+            "action": "keep",
+            "incident_role": "perpetrator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "FinanzasTech incluye explícitamente Saime entre las páginas que hackers dejaron fuera de línea, pero no presenta un reclamo primario específico de Anonymous ni una medición. Efecto Cocuyo no se pudo cargar; sus notas sólo documentan normalidad posterior. Mantengo outage/C y cambio la base del vínculo a reporte mediático, que es la atribución realmente disponible.",
+      "checked_sources": [
+        "deep-source-890c3308df172328052d2cec"
+      ],
+      "unreachable_sources": [
+        "ScIF4JjjP3U2AbeFU8zwq"
+      ],
+      "evidence": [
+        {
+          "source_id": "deep-source-890c3308df172328052d2cec",
+          "quote": "En los últimos días el grupo de hackers dejó fuera de la red unas 45 páginas oficiales",
+          "shows": "Alegación secundaria de derribo, no medición ni reclamo primario enlazado."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "I6lWDrc43DlisHCs75Nvd",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "fVsiwekYAczghb2wziBIh",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "La única fuente, el post de VECERT, devolvió 503 y no pude leer evidencia nueva. Las notas conservadas describen una oferta atribuida por el monitor a ShinchanReal, sin post propio ni organización víctima. El tipo data_leak/C sigue siendo apropiado; vendedor atribuido por un tercero requiere rol facilitador y base media_report, no perpetrador por actor_claim.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "yGOKx7WYUa6PWvSwSL_vK"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "No se identifica institución afectada ni debe asociarse automáticamente el conjunto con Credicard."
+    },
+    {
+      "id": "IV20FXUkmhOG8ktTpCCmv",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El post recuperado de OSINT Expert afirma que MS BOTNET CyberHunters hackeó y publicó una base de DGCIM, pero no explica ninguna validación propia. Tanto la noticia como el PDF devolvieron 404. La filtración alegada conserva data_leak/C y una atribución mediática baja; no cabe elevar el nivel por la mera existencia histórica del PDF.",
+      "checked_sources": [
+        "audit-row162-osintexperts-1819114624945697017"
+      ],
+      "unreachable_sources": [
+        "PG7LluRlOKcjAcj1VhhtV",
+        "audit-row162-dgcim-pdf-20240802"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row162-osintexperts-1819114624945697017",
+          "quote": "The hacker group MS BOTNET CyberHunters has just hacked and published the database of the DGCIM",
+          "shows": "Atribución y publicación alegadas por una cuenta de terceros sin metodología de autenticación."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "IVfFcoFxxwxCkZ9zYcpSj",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "White_Hunters sí conserva un reclamo explícito de derribo del sitio PSUV el 10 de agosto; no demuestra DDoS ni una alteración de contenido. La página Telegram recuperada sólo contiene el widget de inserción y no deja leer el mensaje. El texto X basta para sostener outage/C y el vínculo de Anonymous por reivindicación de baja confianza.",
+      "checked_sources": [
+        "deep-source-0ed37c51755d4992dcdfc77a",
+        "discovery-source-82afa74c40c338906443e993"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "deep-source-0ed37c51755d4992dcdfc77a",
+          "quote": "El sitio web oficial del Partido Socialista Unido de Venezuela (PSUV) ha sido derribado en un ataque cibernético reivindicado por el colectivo #Anonymous",
+          "shows": "Reclamo primario de indisponibilidad atribuido a Anonymous."
+        },
+        {
+          "source_id": "discovery-source-82afa74c40c338906443e993",
+          "quote": "experimentó ataques #DDoS por parte de #Anonymous durante el fin de semana...",
+          "shows": "El monitor etiqueta DDoS pero cita el reclamo de White_Hunters; no aporta medición."
+        }
+      ],
+      "confidence": "high",
+      "notes": "audit-psuv-telegram-322 devolvió HTTP 200 pero sólo un shell con widget; no lo cuento como evidencia comprobada del mensaje."
+    },
+    {
+      "id": "IbISe63LmwqifGSslOdws",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "ENTER.CO afirma haber verificado que el portal de Presidencia estaba caído y distingue ese hecho del reclamo de Cyber Hunters. VTV no fue recuperable y los archivos de El Estímulo y Misión Verdad contienen texto ilegible; las notas de VTV sí identifican explícitamente la ministra, el momento y la lista que incluye Presidencia, por lo que mantengo A con confianza media, sin inferir DDoS.",
+      "checked_sources": [
+        "audit-row144-enterco-20240801"
+      ],
+      "unreachable_sources": [
+        "audit-row144-vtv-dailymotion-x93xrly"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row144-enterco-20240801",
+          "quote": "Lo que sí hemos podido verificar es que, para el momento de publicación de este artículo el sitio oficial de la presidencia de Venezuela se encuentra caído.",
+          "shows": "Comprobación independiente de indisponibilidad puntual, sin establecer técnica o autoría."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "4SqyZRMxzKAruzbKyzLxL y uRWr7zku3q0MFm4L5ZUXP devolvieron 200 con caracteres binarios/ilegibles; no se cuentan como fuentes verificadas. El mantenimiento de A descansa en las notas oficiales precisas que las instrucciones permiten conservar."
+    },
+    {
+      "id": "IrP50tiPyqlt8YMmHyZoh",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "hzZuA28kxDmr21I5NkLrE",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "DiarioBitcoin reconoce que lo confirmado se limita a una alerta y que siguen sin conocerse vector, fecha de acceso y magnitud. El foro ya devuelve 404. Mantengo C, data_leak y orígenes actor/relay según su procedencia, pero GordonFreeman sólo está sustentado como publicador de registros, no como autor demostrado del acceso; corresponde facilitador.",
+      "checked_sources": [
+        "q1z41upDm6EMRB7yo486c"
+      ],
+      "unreachable_sources": [
+        "pgJ4q2O6h7qSejqAyD-WS"
+      ],
+      "evidence": [
+        {
+          "source_id": "q1z41upDm6EMRB7yo486c",
+          "quote": "Por ahora, lo confirmado públicamente se limita a la existencia de una alerta temprana que describe una presunta filtración masiva de datos del SENIAT",
+          "shows": "El medio no autentica el conjunto ni el compromiso."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "IxmdRxD8qwJv7I4PAbB34",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "intrusion",
+        "rsit_category": "intrusions",
+        "rsit_subcategory": "application_compromise"
+      },
+      "justification": "2001Online describe la intervención del servicio de mensajería y su restauración, apoyándose en fuentes judiciales ajenas al reclamante; B sigue siendo razonable sin un portavoz identificado que permita A. AlbertoNews precisa que la mensajería era interna de los jueces: no es alteración de contenido público, por lo que cambio defacement a intrusion/application_compromise. TeamHDP queda atribuido por su claim con confianza baja.",
+      "checked_sources": [
+        "audit-row93-2001online-20210816",
+        "4MKjgFW5vk3jTFWPlpQlB"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row93-2001online-20210816",
+          "quote": "Al detectarse el ataque, un equipo de soporte técnico de la Sala Civil restableció el servicio y retiró los mensajes colocados por los agentes interventores.",
+          "shows": "Reporte ajeno al actor de intervención y remediación."
+        },
+        {
+          "source_id": "4MKjgFW5vk3jTFWPlpQlB",
+          "quote": "Esta organización ingresó al sistema de mensajería interna de los jueces y enviaron diversos textos para exigir la liberación de los presos políticos.",
+          "shows": "El efecto se produce en una aplicación interna, no en contenido público."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "K5lIn4nmB07XeeUzyCi7S",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Resolver sí nombra Relaciones Exteriores entre los sitios derribados, sin pruebas del estado del portal. La portada archivada del MPPRE contiene navegación normal, que sólo demuestra disponibilidad en ese instante; no refuta una interrupción en otra fecha. Mantengo outage/C y no D ni undetermined. El X de White_Hunters sólo enlaza una nota de campaña, sin aportar una medición de MPPRE.",
+      "checked_sources": [
+        "audit-row157-mppre-wayback-20240802093158",
+        "-2GzWSGiTFBQ_llaKQbwI",
+        "audit-row157-whitehunters-1819026327938170920"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row157-mppre-wayback-20240802093158",
+          "quote": "República Bolivariana de Venezuela 02 de agosto de 2024",
+          "shows": "Portada oficial con fecha y navegación corriente; no acredita ausencia de ataques en otros momentos."
+        },
+        {
+          "source_id": "-2GzWSGiTFBQ_llaKQbwI",
+          "quote": "el Ministerio del Poder Popular para Relaciones Interiores, el Ministerio del Poder Popular para Relaciones Exteriores",
+          "shows": "La lista secundaria incluye expresamente el ministerio revisado."
+        },
+        {
+          "source_id": "audit-row157-whitehunters-1819026327938170920",
+          "quote": "Anonymous y Cyber Hunters declaran la guerra contra Nicolás Maduro y hackean 25 páginas del...",
+          "shows": "Enlace a una nota de campaña; no prueba medición o impacto específico."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "KaUxFIx9PHUTIAWyM6l7T",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "No pude recuperar Cyber Shafarat (404) y el texto guardado del PDF Cipher es el binario PDF sin extraer, de modo que no lo uso como contenido leído. Trend Micro sí ofrece contexto ideológico de GlorySec, sin validar PSUV. Las notas de las dos fuentes específicas sólo describen un anuncio en Telegram y credenciales presuntas: sostienen intrusion/C, no B, con atribución baja.",
+      "checked_sources": [
+        "PBqfqelCm9rDZ9nNgoW28"
+      ],
+      "unreachable_sources": [
+        "NSeAW1m819vz3s1FrSd3-"
+      ],
+      "evidence": [
+        {
+          "source_id": "PBqfqelCm9rDZ9nNgoW28",
+          "quote": "GlorySecはベネズエラ系のグループと考えられ、自身を「無政府資本主義者」と称し",
+          "shows": "Perfil ideológico de un grupo considerado venezolano; sólo contexto de actor, no verificación del episodio PSUV."
+        }
+      ],
+      "confidence": "low",
+      "notes": "foQPnFJCS1RBGSWf0955- devolvió PDF binario sin texto legible; no cuenta como evidencia comprobada del reporte."
+    },
+    {
+      "id": "KddkP6mISkqkJQgIZhvs3",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "6u7X3W6LnUj9qh62VZuIw": "victim_or_authority"
+        }
+      },
+      "justification": "Notitarde identifica al alcalde Soto y reproduce sus declaraciones sobre activación de seguridad y recuperación de fondos. Es una declaración de la víctima preservada por un tercero y debe marcarse victim_or_authority. Aunque Instagram no carga, esta reproducción sostiene A; la sustracción de recursos mantiene fraud/unauthorised_use_of_resources y es correcto retirar al actor desconocido.",
+      "checked_sources": [
+        "6u7X3W6LnUj9qh62VZuIw"
+      ],
+      "unreachable_sources": [
+        "fCWFBrhph2hocKhVcuTT1"
+      ],
+      "evidence": [
+        {
+          "source_id": "6u7X3W6LnUj9qh62VZuIw",
+          "quote": "“Inmediatamente después de detectar esta irregularidad, se activaron los mecanismos de seguridad correspondientes y se notificó a las autoridades competentes”, detalló Soto",
+          "shows": "Cita directa del alcalde que reconoce la irregularidad y la respuesta."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "L5V1o_pVhQ9HJAgiZQbJp",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "mt1mkCs5i1KdclmAQSsD3",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "El hilo de BaphyHack dice que comparte la base como primera contribución y expone campos aparentes; no dice ni demuestra cómo consiguió acceso. Telecomunicaciones360 atribuye su noticia a VECERT y usa lenguaje de apariencia. Mantengo data_leak/C y el origen actor del hilo, pero el publicador es facilitador bajo la sección 5, sin sustento para llamarlo perpetrador.",
+      "checked_sources": [
+        "6wsdBvB2iZP2w81tUul6s",
+        "audit-src-smartbuy-telecom360-20260904"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "6wsdBvB2iZP2w81tUul6s",
+          "quote": "As my first contribution, I'll share the complete SmartBuy database. SmartBuy is an online electronics store in Venezuela",
+          "shows": "El autor reclama compartir un corpus, no ejecutar la intrusión."
+        },
+        {
+          "source_id": "audit-src-smartbuy-telecom360-20260904",
+          "quote": "Antes de ello, Vecert también informó de un robo masivo de datos a la plataforma SmartBuy",
+          "shows": "La noticia deriva de otro monitor sin autenticación propia."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "L86NoJj8HVnZyXKLl0E7O",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "GvDA0Bjvs8D8mhl1oAuWH": "victim_or_authority"
+        }
+      },
+      "justification": "Diario 2001 cita literalmente el comunicado de Avelina reconociendo el hackeo y la denuncia al CICPC: es victim_or_authority aunque Instagram no cargue. BreachSense aún registra RansomHub y declara no verificar reclamos. Conservo A por el acceso reconocido y ransomware por la extorsión alegada, sin convertir la etiqueta ni Akira en hechos confirmados; contested/low es correcto.",
+      "checked_sources": [
+        "GvDA0Bjvs8D8mhl1oAuWH",
+        "audit-row133-evidence-breachsense-ransomhub"
+      ],
+      "unreachable_sources": [
+        "TnAk6N8Mh4NNDFJ0Y40AC",
+        "JymwkMhg8HCw6nJ6QND_h",
+        "HJx4buYYu8DeM32oUOr5R"
+      ],
+      "evidence": [
+        {
+          "source_id": "GvDA0Bjvs8D8mhl1oAuWH",
+          "quote": "informamos a todos nuestros clientes, proveedores y aliados que hemos sido afectados por el hackeo de nuestra plataforma tecnológica. hemos llevado al Cicpc la denuncia correspondiente",
+          "shows": "Reconocimiento textual de la víctima, suficiente para A respecto del hackeo."
+        },
+        {
+          "source_id": "audit-row133-evidence-breachsense-ransomhub",
+          "quote": "Data Breach Report Victim avelina.com Claimed By Ransomhub Date Discovered May 29, 2024",
+          "shows": "Listado de RansomHub que no resuelve el conflicto con Akira."
+        }
+      ],
+      "confidence": "high",
+      "notes": "aAOqrIrMOLyciGEr8Yk-_ devolvió únicamente navegación/login de Instagram; no se contó como reproducción comprobada."
+    },
+    {
+      "id": "LJetAACb3KZJYjG8EnCsG",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El post de White_Hunters reclama estar dentro de una billetera y observar al BCV; Publimetro presenta una entrevista al mismo reclamante, sin revisar registros. Ciudad CCS lista al BCV en una ola general diferente, sin conectar billetera ni Cyber Hunters. El acceso alegado conserva intrusion/C; ese contexto oficial no valida este evento ni cambia la atribución baja por reivindicación.",
+      "checked_sources": [
+        "49oetK9ZWP5B74vJXTz9k",
+        "eJBmVcGl9A2fZe5grnWhj",
+        "vA02tcHEBsFzKW28oYW_L"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "49oetK9ZWP5B74vJXTz9k",
+          "quote": "El Banco Central está bajo nuestra lupa bcv(.org.)ve😘 #OffLine",
+          "shows": "Mención explícita del BCV por el reclamante, sin prueba de acceso."
+        },
+        {
+          "source_id": "eJBmVcGl9A2fZe5grnWhj",
+          "quote": "afirmó haber tomado el control del Banco Central de Venezuela.",
+          "shows": "El medio atribuye el acceso al dicho del propio grupo."
+        },
+        {
+          "source_id": "vA02tcHEBsFzKW28oYW_L",
+          "quote": "Precisó que 25 instituciones recibieron ataques directos y que 40 se encuentran en investigación.",
+          "shows": "Marco agregado del informe ministerial; no autentica el reclamo financiero revisado."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "LgLyuj0rXfmED2tutNLiZ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ransomware.live identifica el listado makler.com.ve/Lockbit3 y explica que indexa información pública sin obtener los datos robados. BreachSense advierte que no verifica los reclamos y separa el enriquecimiento actual de credenciales. Son relay para un listado extorsivo: ransomware con RSIT data_leak/C y confianza baja por claim, sin demostrar cifrado ni fusionar el registro de 2021.",
+      "checked_sources": [
+        "WT5KSW9vCe9F29u6InkHp",
+        "0u4z_ppD6YYXdCMnBf6or"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "WT5KSW9vCe9F29u6InkHp",
+          "quote": "This platform indexes only publicly visible information posted by ransomware operators and",
+          "shows": "El índice se basa en publicaciones de operadores, sin prueba técnica de compromiso."
+        },
+        {
+          "source_id": "0u4z_ppD6YYXdCMnBf6or",
+          "quote": "Breach claims on this page are published by threat actors and haven't been verified by Breachsense.",
+          "shows": "El rastreador niega haber verificado las alegaciones."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

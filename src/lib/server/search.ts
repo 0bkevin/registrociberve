@@ -61,7 +61,7 @@ export async function searchAll(
 				SELECT
 					i.id::text AS id,
 					i.title,
-					c.subcategory AS incident_type,
+					i.incident_type::text AS incident_type,
 					COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)::text AS date,
 					(
 						SELECT iv.name
@@ -75,7 +75,7 @@ export async function searchAll(
 				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				WHERE
 					(COALESCE(i.title, '') || ' ' || COALESCE(i.description, '')) ILIKE ${pat}
-					OR concat_ws(' ', c.category, c.subcategory) ILIKE ${pat}
+					OR concat_ws(' ', i.incident_type, c.category, c.subcategory) ILIKE ${pat}
 					OR EXISTS (
 						SELECT 1 FROM registry_incident_primary_vectors vec
 						WHERE vec.incident_id = i.id

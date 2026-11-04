@@ -1,0 +1,649 @@
+{
+  "batch": "13",
+  "reviews": [
+    {
+      "id": "kapustkiy-gdc-data-breach-2017-01-14",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Security Affairs atribuye expresamente la LFI a lo dicho por Kapustkiy, y el Pastebin separa GDC de las bases de otros objetivos. Es defendible mantener intrusión/application_compromise y C: la salida publicada por el reclamante no autentica el acceso. Prensa relay, artefacto actor y atribución personal baja son coherentes.",
+      "checked_sources": [
+        "audit-src-kapustkiy-gdc-data-breach-2017-01-14-1",
+        "audit-src-gdc-kapustkiy-paste-2017"
+      ],
+      "unreachable_sources": [
+        "audit-src-kapustkiy-gdc-data-breach-2017-01-14-2"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-kapustkiy-gdc-data-breach-2017-01-14-1",
+          "quote": "“I have found a LFI in the Capital website of the Government of Venezuela. And I hacked other two websites by exploiting a SQLi. I found around 800 users in the second website and the third website had 52 accounts.” said Kapustkiy. “I hacked them in protest ag",
+          "shows": "La explicación técnica se presenta como declaración del propio Kapustkiy, no como prueba del periodista."
+        },
+        {
+          "source_id": "audit-src-gdc-kapustkiy-paste-2017",
+          "quote": "Target: www.gdc.gob.ve\n LFI: http://www.gdc.gob.ve/2.0/gui_resources/css/?f=../../../../../../../../../../etc/",
+          "shows": "La sección GDC identifica una ruta LFI; no atribuye a GDC los registros personales de las secciones siguientes."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Hackmageddon no se recuperó. La LFI es la conducta principal específica de GDC; no trasladar a esta fila las cantidades de usuarios de SNV u otros objetivos."
+    },
+    {
+      "id": "DOJMpHJAaWTYPLruuY-jg",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Diario reproduce palabras de Krece sobre acceso no autorizado y credenciales intactas, junto con la exposición parcial descrita en su comunicado. A y data_leak son adecuados sin validar seis millones de personas. DiarioBitcoin, Dark Web Informer y Daily Dark Web transmiten la alegación; el vínculo de baja confianza no se convierte en atribución oficial.",
+      "checked_sources": [
+        "ZBjaoC7rjmXnEKM9H0uX6",
+        "G5Ejuu0EXuVhmQcHGjTjm",
+        "audit-src-krece-eldiario-20260706",
+        "coverage-source-ecb9f7e9365865ef33878937"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "ZBjaoC7rjmXnEKM9H0uX6",
+          "quote": "Según informes especializados en ciberseguridad, un actor de amenazas identificado como “malconquerra2” ha reivindicado el robo y la filtración de estos datos, que suman alrededor de 6 millones de registros en total. Esta situación ha generado alerta inmediata entre expertos, quienes recomiendan a l",
+          "shows": "La identidad y el volumen proceden de informes que transmiten una reivindicación."
+        },
+        {
+          "source_id": "G5Ejuu0EXuVhmQcHGjTjm",
+          "quote": "The JSON data (147 MB compressed) allegedly contains:\n▪️1,337,304 unique sale records\n▪️5,180 store profile and payment method records\n▪️126,778 debtor history records\n▪️4,544,970 transaction history records\nSamples provided inclu",
+          "shows": "El monitor califica expresamente de alegadas las cantidades de registros."
+        },
+        {
+          "source_id": "audit-src-krece-eldiario-20260706",
+          "quote": "Krece afirmó que ninguna contraseña ni dato de pago fue expuesto durante el incidente. “Tus credenciales de acceso permanecen intactas”, señaló la empresa .\n La plataforma también aseguró que sus servicios continúan o",
+          "shows": "Se preservan palabras de la compañía y se delimita qué información negó haber expuesto."
+        },
+        {
+          "source_id": "coverage-source-ecb9f7e9365865ef33878937",
+          "quote": "According to the actor, the leak contains over six million highly confidential records stored in JSON format, encompassing unique sales, store profiles, payment methods, debtor histories, and transaction logs. The allegedly compromised data includes:\n Full names\n Email addresses\n",
+          "shows": "Daily Dark Web atribuye al actor el contenido y tamaño del conjunto, sin validación propia."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La nota de DiarioBitcoin escribe malconquerra2; el enlace existente usa malconguerra2. No se propone fusionar ni crear alias a partir de esa discrepancia ortográfica."
+    },
+    {
+      "id": "38mBgBtIPdLiMlBsVbFBR",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "corroborated",
+        "source_origins": {
+          "uldFoSOR357_ONdoaxYp-": "independent"
+        },
+        "evidence_reason_es": "Un medio examinó los documentos divulgados y describió datos personales y registros de trabajo; no autenticó su procedencia ni hubo confirmación oficial de la Fuerza Aérea.",
+        "evidence_reason_en": "A media outlet examined the published documents and described personal data and work records; it did not authenticate their provenance, and there was no official Air Force confirmation."
+      },
+      "justification": "TecMundo afirma que tuvo acceso a los documentos y describe lo que encontró, superando una mera repetición del anuncio bajo la definición de muestras examinadas del GUIDE. Propongo B limitado a esa observación y origen independiente, conservando data_leak. Las otras dos fuentes hablan de portales en otra fecha y sólo aportan contexto; la autoría no queda probada.",
+      "checked_sources": [
+        "uldFoSOR357_ONdoaxYp-",
+        "C6-lchBMKZrAGwti4Aqch",
+        "x_48otXw3dVR65mKFJVI3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "uldFoSOR357_ONdoaxYp-",
+          "quote": "O TecMundo teve acesso aos documentos divulgados. Entre eles, é possível acompanhar diversos tipos de informações que envolvem desde dados pessoais de funcionários governamentais, como nomes e endereços, até registros de trabalhos realizados, sanções etc.\n O segundo vazamento acontece poucos dias após o ",
+          "shows": "El periodista dice haber accedido a los documentos y enumera contenido observado, base de corroboración limitada."
+        },
+        {
+          "source_id": "uldFoSOR357_ONdoaxYp-",
+          "quote": "Publicado no fórum cibercriminoso XSS por um usuário chamado “SKY”, o vazamento é distribuído gratuitamente em quatro links diferentes, cada um envolvendo uma instituição específica da Venezuela. Até o momento, não há reivindicação de um grupo em específico para o ataque — rumores circulam sobre uma possível ação da célula CyberHunters, do grupo hackativista Anonymous, a confirmar.\n O TecMundo teve acesso aos documentos divulgados. Entre eles, é possível acompanhar diversos tipos de informações que envo",
+          "shows": "Identifica al publicador SKY y califica de rumor sin confirmar la asociación con CyberHunters/Anonymous."
+        },
+        {
+          "source_id": "C6-lchBMKZrAGwti4Aqch",
+          "quote": "ANONYMOUS ha EXPROPIADO sus páginas\n dgim.mil.ve 🕵️‍♂️\n mindefensa.gob.ve 🛡️\n ejercito.mil.ve ⚔️\n aviacion.mil.ve ✈️\n armada.mil.ve ⚓ \n 9:16 PM · Aug ",
+          "shows": "Este post reivindica páginas militares, no el origen de los documentos publicados en XSS."
+        },
+        {
+          "source_id": "x_48otXw3dVR65mKFJVI3",
+          "quote": "Grupos de hackers se aliaron contra los resultados electorales en Venezuela y han tumbado más de 500 sitios del gobierno\n Pantalla Completa Expandir \n Anonymous",
+          "shows": "La cobertura trata la campaña de derribos de sitios; no verifica los documentos de la Fuerza Aérea."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El enlace Anonymous como facilitator carece de soporte: TecMundo dice que nadie reivindicó la operación y menciona sólo un rumor. SKY es el publicador explícito y no figura como tal en el índice de actores; no añado ni fusiono actores. La elevación B reconoce examen de documentos, no autenticación forense de procedencia."
+    },
+    {
+      "id": "apjDVNLwF8JrAcYON7jGY",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "WIRED ofrece entrevistas a cuatro fuentes del lado estadounidense y relata sabotaje de pagos, pero no presenta comprobación técnica ni testimonio venezolano del efecto. Mantengo C con sabotaje: la investigación es original, aunque la ocurrencia sigue descansando en declaraciones de los presuntos operadores. Lawfare y Latin Times remiten a WIRED; Zetter trata otro episodio petrolero.",
+      "checked_sources": [
+        "audit-row79-wired-20241031",
+        "AEXA3-GA4-wQpfR31ILwf",
+        "KmMCIa01bX3E2GhrtUZuz",
+        "IN0CPO4YjaAUhlmK3mRtJ"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row79-wired-20241031",
+          "quote": "Ultimately, the CIA successfully carried out a disruptive strike against Maduro: a cyberattack on the state-administered payroll system used to compensate members of Venezuela’s military, according to four Trump administration and former CIA officials. The gambit, which took months for the agency to even attempt thanks to the internal struggle for resources, had been designed to push teetering Venezuelan military officials to ",
+          "shows": "La afirmación central está atribuida a cuatro funcionarios; no constituye reconocimiento venezolano ni medición del servicio."
+        },
+        {
+          "source_id": "audit-row79-wired-20241031",
+          "quote": "Former officials differ slightly in their descriptions of the payroll-related operation. Some characterize it as a remote-access cyberattack; others, as a digital sabotage operation enabled by agents on the ground. Regardless of how the cyberattack was carried out, the result was unhappy soldiers—and a risk to Maduro’s grip on p",
+          "shows": "La fuente deja abierto el método entre acceso remoto y sabotaje con agentes locales."
+        },
+        {
+          "source_id": "AEXA3-GA4-wQpfR31ILwf",
+          "quote": "This adds to previous reporting from Wired late last year that revealed the CIA had temporarily disrupted the Venezuelan military's payroll system in the same campaign. \n It's not ",
+          "shows": "Lawfare depende del reportaje anterior para el episodio de nómina."
+        },
+        {
+          "source_id": "KmMCIa01bX3E2GhrtUZuz",
+          "quote": "Ultimately, despite bureaucratic challenges on the way, the CIA was able to carry out a cyberattack on the state-administered payroll system used to compensate members of Venezuela's military, according to four Trump administration and former CIA officials. The efforts were designed to push teetering Venezuelan military officials to the Guaido camp, the news outlet reports.\n The agency also launched an influence campaign to spread pro-d",
+          "shows": "Latin Times atribuye el relato a los funcionarios y al medio que publicó la investigación."
+        },
+        {
+          "source_id": "IN0CPO4YjaAUhlmK3mRtJ",
+          "quote": "This week researchers at the Russia-based security firm Kaspersky Lab announced discovery of the code , which they dubbed Lotus Wiper. The company did not say that it targeted PDVSA, only that it had targeted the \"energy and utility\" sector in Venezuela in December and January. But Ben Read, a security researcher and nonresident fellow at the Atlan",
+          "shows": "La investigación técnica de este texto corresponde a PDVSA, no a la nómina militar."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La etiqueta relay para WIRED expresa dependencia de testimonios del lado atribuido, no que copiara una reivindicación pública; no hay prueba publicada del efecto que justifique B. La razón actual simplifica los cargos de las fuentes como exfuncionarios, mientras el texto dice Trump administration and former CIA officials."
+    },
+    {
+      "id": "aNllpBe1_T6ztaV7wCyzg",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "rcx75ESvPaSE5Xsbfnq4m",
+            "action": "keep",
+            "incident_role": "perpetrator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "Daily Dark Web dice explícitamente que el vendedor afirma haber vulnerado KFC, no únicamente tener o revender datos. Eso activa la excepción del GUIDE: iDaddy debe figurar como perpetrator con actor_claim y confianza baja. Los otros portales sólo identifican el anuncio o la cuenta; detectar una oferta no autentica el origen del millón de registros, por lo que C y data_leak se mantienen.",
+      "checked_sources": [
+        "yeeKSlr3Ac_09EiC_g9pd",
+        "amJugYO_ndW6edZmZk7IJ",
+        "coverage-source-8ee680899b56a06091a61ba0"
+      ],
+      "unreachable_sources": [
+        "audit-row269-csn"
+      ],
+      "evidence": [
+        {
+          "source_id": "yeeKSlr3Ac_09EiC_g9pd",
+          "quote": "The stolen data, allegedly posted by a dark web user going by the alias “iDaddy” , appeared on the underground marketplace Darkforums.st , a known hub for trading stolen databases. According to the listing, the leak includes over one million customer records from KFC Venezuela’s online ordering systems — containing full names, contact details, delivery addresses, and even payme",
+          "shows": "El relato identifica a iDaddy como anunciante de los datos atribuidos a KFC."
+        },
+        {
+          "source_id": "yeeKSlr3Ac_09EiC_g9pd",
+          "quote": "Using darknetsearch.com , investigators were able to confirm the authenticity of the listing and trace related discussions among cybercriminals. This platform specializes in indexing deep and dark web data, allowing security teams to search for leaked credenti",
+          "shows": "La validación declarada se limita a la autenticidad de la oferta, no a los datos de clientes."
+        },
+        {
+          "source_id": "amJugYO_ndW6edZmZk7IJ",
+          "quote": "KFC Venezuela Customer & Order Database Leak\n Fonte \n Autore \n Darkforums[.]st \n iDaddy \n ChangeLog\n Data di pubblicazione \n Ultimo aggiorna",
+          "shows": "El agregador identifica Darkforums e iDaddy sin mostrar comprobaciones del incidente."
+        },
+        {
+          "source_id": "coverage-source-8ee680899b56a06091a61ba0",
+          "quote": "A threat actor claims to have breached KFC Venezuela and is now selling the allegedly stolen database. KFC Venezuela is the Venezuelan franchise of the major American fast food restaurant chain specializing in fried chicken.\n According to a post dated October 8, 2025",
+          "shows": "El vendedor es descrito como reclamante de la intrusión; corresponde perpetrator, sin dar por cierta su alegación."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "CybersecurityNews no se recuperó. La expresión claims to have breached de Daily Dark Web justifica cambiar el rol sin elevar la evidencia ni la confianza de atribución."
+    },
+    {
+      "id": "seguros-la-occidental-gunra-claim-2026-09-04",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VenariX transmite un posible caso y Ransomware.live registra Occidental, laoccidental.com y Gunra sin evidencia de ejecución de cifrado. GalaxyWarden advierte que no verificó el ataque. La clasificación ransomware/data_leak y C acotan bien la extorsión por listado. CSIDB es contexto de BlackCat en 2023; no respalda una segunda operación Gunra ni cambia su atribución baja.",
+      "checked_sources": [
+        "discovery-source-fadb0cd50432426493f502a3",
+        "discovery-source-6bef0b352e4a5dccc53a9211",
+        "discovery-source-8c14f995d1ac9c81f7714785",
+        "discovery-source-ec3000661448ca2633df183d",
+        "pending-source-4cc3ae5f199b872f250cd477",
+        "deep-source-499cc25b06146ef2dd8e02bc"
+      ],
+      "unreachable_sources": [
+        "discovery-source-99c6243f56261dd31a3e2e75",
+        "discovery-source-20cfc9cb946c81832070a3f2",
+        "discovery-source-61e64f1717d57db2b580594e"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-fadb0cd50432426493f502a3",
+          "quote": "El grupo Gunra ha publicado en su blog a Seguros La Occidental 🇻🇪 ( webpage.laoccidental.com ) como posible víctima de un #ciberataque #ransomware .\nSeguros La Occidental, con sede en #Caracas , #Venezuela 🇻🇪, es una compañía de s",
+          "shows": "El monitor presenta a la aseguradora como posible víctima, no como ataque comprobado."
+        },
+        {
+          "source_id": "discovery-source-6bef0b352e4a5dccc53a9211",
+          "quote": "\"text\":\"El grupo Gunra ha publicado en su blog a Seguros La Occidental 🇻🇪 (http://webpage.laoccidental.com) como posible víctima de un #ciberataque #ransomware.\\nSeguros La Occidental, con sede en #Caracas, #Venezuela 🇻🇪, es una compañía de",
+          "shows": "El espejo conserva el anuncio de VenariX; no añade una observación independiente."
+        },
+        {
+          "source_id": "discovery-source-8c14f995d1ac9c81f7714785",
+          "quote": "\"country\":\"VE\",\"data_size\":null,\"description\":\"Sector: Insurance | Revenue: US$ 157,000,000\",\"discovered\":\"2026-09-04T06:58:59.451329+00:00\",\"domain\":\"laoccidental.com\",\"group\":\"gunra\",\"press\":null,\"ransom\":null,\"screenshot\":\"\",\"url\":\"https://www.ransomware.live/id/T2NjaWRlbnRhbEBndW5yYQ==\",\"victim\":\"Occidental\"},{\"activity\":\"Not Found\",\"attackdate\":\"2026-08-18T10:55:51.919883+00:00\",\"cl",
+          "shows": "La entrada API vincula país, dominio y Gunra en un registro de seguimiento de reclamos."
+        },
+        {
+          "source_id": "discovery-source-ec3000661448ca2633df183d",
+          "quote": "Description: \n Sector: Insurance | Revenue: US$ 157,000,000\n Infostealer activity detected by HudsonRock \n Compromised Employees: 10\n Compromised Users: 30\n Third Party Employee Credentials: 7\n External Attack ",
+          "shows": "El rastreador ofrece datos descriptivos de la entidad y no un reconocimiento del incidente por ella."
+        },
+        {
+          "source_id": "pending-source-4cc3ae5f199b872f250cd477",
+          "quote": "On or around April 21, 2023, the ransomware group BlackCat added the Venezuelan insurance company Seguros la Occidental to its data leak site. The threat actors claimed to have successfully attacked the firm, which offers general and life insurance products. As proof of their cla",
+          "shows": "El incidente histórico es BlackCat en 2023, contexto que no debe confundirse con Gunra en 2026."
+        },
+        {
+          "source_id": "deep-source-499cc25b06146ef2dd8e02bc",
+          "quote": "The presence of Occidental on the Gunra page on September 04, 2026 does not constitute proof that any successful compromise occurred, nor does it prove that customer credentials were obtained.\n Exposure Pack · one payment\n The full list, and what to lock in ten minutes.\n Every indexed leak tied to y",
+          "shows": "El propio artículo niega que el listado pruebe compromiso o robo de credenciales."
+        }
+      ],
+      "confidence": "high",
+      "notes": "GalaxyWarden usa patient y consejos estadounidenses en una ficha de aseguradora venezolana: contenido genérico inadecuado, sin valor confirmatorio. No añadir BlackCat a este episodio a partir de CSIDB."
+    },
+    {
+      "id": "navzYsYJHxV_TTY4S-w4H",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ninguna de las dos direcciones devolvió el contenido del supuesto caso CPNB: fallaron el grafo VECERT y el canal Telegram. El expediente sólo conserva una asociación nominal, suficiente para mantener por prudencia undetermined/C sin inventar filtración. No hay base nueva para elevar confianza o convertir el nodo en evidencia de documentos sustraídos.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "audit-src-blackhex-vecert-20260704",
+        "audit-src-blackhex-telegram-20260704"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "No fue posible verificar directamente origen ni atribución. El vínculo perpetrator/actor_claim de BlackHexBrotherHood depende de material previo no recuperable; el nodo por sí solo no acredita ese rol. Mantener la exclusión editorial y no convertir CPNB_LEAK en archivo observado."
+    },
+    {
+      "id": "iwmOJ4dBg47DdpZUUZz4K",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La publicación de Anonymous dice que teleSUR tiene problemas, sin afirmar de modo explícito un derribo ni describir inundación distribuida. Por ello outage con service_disruption y C sigue siendo más prudente que inferir DoS o DDoS. Las respuestas identifican el dominio oficial y afirman que estaba activo; no bastan para declarar falsa la referencia ni para confirmar afectación real.",
+      "checked_sources": [
+        "lsi0tt9hG-OSUp3tBTZgj"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "lsi0tt9hG-OSUp3tBTZgj",
+          "quote": "Hola @teleSURtv sentimos mucho que tengas problemas con tu pagina. Pero eso sucede cuando apoyas comunistas dictadores como @NicolasMaduro\" / X \n ",
+          "shows": "El post insinúa problemas pero no identifica método de ataque ni atribuye técnicamente la indisponibilidad."
+        },
+        {
+          "source_id": "lsi0tt9hG-OSUp3tBTZgj",
+          "quote": "Telesurtv.net también está activa, ayuda para que se caiga por fa \n 5 ",
+          "shows": "Una respuesta cuestiona el objetivo, límite relevante para la identificación de la víctima."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El rol perpetrator actual interpreta una insinuación como reivindicación; es débil y debe conservar baja confianza. La captura de un dominio distinto no prueba afectación del portal oficial. El título neutral actual evita presentar la caída como verificada."
+    },
+    {
+      "id": "N7IDaXgWTh6i_gqZASVYK",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "REDSEG y el boletín de Cipher atribuyen a GlorySec credenciales y compromiso del BCV, compatibles con intrusion/system_compromise. Cipher especifica que la noticia procede del canal Telegram del grupo, no de una prueba de acceso del analista. Ambas fuentes son relay y sostienen C; Cyber Shafarat no se recuperó. La atribución media_report baja conserva la incertidumbre sin convertir el volumen de publicaciones en confirmación.",
+      "checked_sources": [
+        "kKVc4v4J1QfBns_fMzjRc",
+        "audit-row132-evidence-cipher"
+      ],
+      "unreachable_sources": [
+        "audit-row132-evidence-cybershafarat"
+      ],
+      "evidence": [
+        {
+          "source_id": "kKVc4v4J1QfBns_fMzjRc",
+          "quote": "En un comunicado difundido en Telegram, el grupo afirma haber obtenido \"Control de la información de Venezuela y de todo el Banco Central\". Además, confirman la obtención de credenciales a los sistemas de una importante organización política de carácter nacional.\nAún se desconoce si este supuesto at",
+          "shows": "REDSEG reproduce lo que el grupo afirma, sin exponer una comprobación del acceso."
+        },
+        {
+          "source_id": "audit-row132-evidence-cipher",
+          "quote": "GlorySec has announced via their Telegram channel that they have managed\nto breach the systems of the Central Bank of Venezuela and the United Socialist\nParty of Venezuela.",
+          "shows": "Cipher atribuye expresamente el anuncio de compromiso al canal Telegram de GlorySec y no afirma haberlo validado."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El PDF de Cipher se recuperó mediante fetch.py con extracción pdftotext en memoria, después de que el extractor original guardara objetos PDF ilegibles. El boletín confirma la circulación del reclamo, no el compromiso técnico. Cyber Shafarat no se recuperó."
+    },
+    {
+      "id": "hmCHt9azYwsS4glqtZiNw",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El hilo no se limita a compartir material ajeno: HvcKMvsoneria33 firma Hacked By y describe 2.000 registros de empresas mineras. Eso permite conservar perpetrator/actor_claim bajo la excepción a la regla de vendedores, siempre con confianza baja. No hay comprobación de los datos; la sanción por estafa es una advertencia de fiabilidad, no prueba específica suficiente para D.",
+      "checked_sources": [
+        "h3U3sUqylHXLU1wMZSW0w"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "h3U3sUqylHXLU1wMZSW0w",
+          "quote": "Today, I bring you a data leak from sigdme.desarrollominero.gob.ve\n [img] [/img]\nIt contains company data such as RIF, email, and phone numbers. The data includes information from both foreign and national companies, totaling 2,000 records!\nLink: htt",
+          "shows": "El autor define el conjunto atribuido a SIGDME y su tamaño sin validación externa."
+        },
+        {
+          "source_id": "h3U3sUqylHXLU1wMZSW0w",
+          "quote": "Hacked By: @ HvcKMvsoneria33 \n 👽🌎BlackHexBrotherHood🌎👽\n \"The All-Seeing Eye Is Blind to Its Own Ignorance\"\n Tlg Channel: https://t.me/BlackH",
+          "shows": "La firma reclama el hackeo y menciona BlackHexBrotherHood; sustenta el rol de perpetrador reclamado."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El texto firma además BlackHexBrotherHood. El índice incluye esa marca y también aliases solapados en HvcKMvsoneria33: no fusiono identidades ni añado un segundo vínculo por una firma de afiliación ambigua. La caducidad del enlace es reportada por respuestas, no revalidada descargando el contenido."
+    },
+    {
+      "id": "cbICNMuWzPEeKup0ZPSvQ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "ZONE.CI enumera Venezuelan Bank, acceso FortiOS Admin + CLI y una oferta atribuida a miyako. Describe credenciales/acceso vendido, no un volcado ni una indisponibilidad; intrusion/system_compromise y C son adecuados. El portal resume anuncios sin validar este banco, que permanece anónimo. El rol facilitator reconoce la intermediación sin convertir la sospecha de un zero-day en técnica comprobada.",
+      "checked_sources": [
+        "ROyGBJ1VbBx51wM2jivDv"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "ROyGBJ1VbBx51wM2jivDv",
+          "quote": "| 8 | Venezuelan Bank | 委内瑞拉 | 银行业 | FortiOS 防火墙，Admin + CLI | Medium |\n| 9 | Eurobank Lim",
+          "shows": "La fila identifica sólo país y clase de entidad, junto con privilegios anunciados para el acceso."
+        },
+        {
+          "source_id": "ROyGBJ1VbBx51wM2jivDv",
+          "quote": "这些帖子全部由同一威胁行为者 “miyako” 发布，其售卖模式、目标范围及时间集中性，均与本号11月18日发布的关于“Fortinet 产品漏洞正引发攻击潮”的背景相吻合。虽然现阶段无法确认十起访问均源自CVE-2025-64446，但攻击时间与规模与外界担忧高度一致。\n 一、十项待售访问权限概览\n 下表根据参考材料1与参考材",
+          "shows": "El texto atribuye las ofertas a miyako pero reconoce incertidumbre sobre el origen técnico de los accesos."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La palabra Medium en la tabla es una propiedad del anuncio, no confianza de atribución. No hay nombre de banco que permita vincular una víctima concreta."
+    },
+    {
+      "id": "unnamed-venezuela-equipment-supplier-rdp-2026-07-24",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Dark Web Informer transmite una oferta de RDP a un proveedor sin nombre y el espejo FxTwitter conserva la misma publicación. La extracción OCR de la captura identifica Initvector y anuncia un servidor AD, usuario AD y herramientas remotas, sin prueba de uso real. Mantengo intrusion/system_compromise, C y rol facilitator/media_report bajo: vender acceso no equivale a afirmar que se realizó la intrusión. El perfil sólo aporta contexto.",
+      "checked_sources": [
+        "discovery-source-987cdc62be355f190757afa8",
+        "discovery-source-af7d279b0ab32ef8c6b94557",
+        "discovery-source-75b4f2d176c10fb02e8a9e7c",
+        "discovery-source-8e6a9be5f1f8ebe7fbb00d44"
+      ],
+      "unreachable_sources": [
+        "discovery-source-8490d558ba6a18d00051074c"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-987cdc62be355f190757afa8",
+          "quote": "A forum actor claims to be selling remote access to the network of a Venezuelan company that supplies industrial, agricultural, and household equipment.\nThe li… / X \n Post \n Log in Sign up \n Post \n Log in ",
+          "shows": "El monitor describe una oferta y no una intrusión que haya verificado."
+        },
+        {
+          "source_id": "discovery-source-af7d279b0ab32ef8c6b94557",
+          "quote": "\"text\":\"🚨🇻🇪 RDP access to unnamed Venezuelan equipment supplier allegedly listed for sale on a Russian speaking forum\\n\\nA forum actor claims to be selling remote access to the network of a Venezuelan company t",
+          "shows": "La API conserva la misma alegación de proveedor anónimo."
+        },
+        {
+          "source_id": "discovery-source-75b4f2d176c10fb02e8a9e7c",
+          "quote": "One guy. Global cybercrime. Tracked so you don't have to. Ransomware, data breaches, dark web activity, darknet markets, IOCs & emerging threats. Stay",
+          "shows": "El perfil explica la actividad general del monitor y no confirma este acceso."
+        },
+        {
+          "source_id": "discovery-source-8e6a9be5f1f8ebe7fbb00d44",
+          "quote": "AV: BitDefender\nCoept: RadminVPN, AnyDesk\nWncbopmauma: 2TB fanbix Ha TOUKe BxXOfa + KOMNbI NO CeTH\n(Ctatyc: AktyanbHo\nNo npvo6putexnio nepsbii KOHTaKT",
+          "shows": "La captura anuncia protección BitDefender, herramientas remotas y datos en el punto de entrada; son características de una oferta, no validación del acceso."
+        },
+        {
+          "source_id": "discovery-source-8e6a9be5f1f8ebe7fbb00d44",
+          "quote": "Aoctynbi\nInitvector - Today; 08:16 PM\nToday, 08:16 PM\nTWN: RDP\n(Ctpana: Bexecysn",
+          "shows": "El encabezado OCR identifica Initvector como el anunciante de la oferta de RDP preservada por el monitor."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La captura se recuperó mediante fetch.py con OCR tesseract en memoria; se preserva como texto en la caché, sin modificar el script ni escribir otros archivos. OCR reconoce Initvector y las herramientas, aunque transcribe mal parte del ruso. Genpar no se recuperó y no hay identidad empresarial verificada; no vincular a esa entidad por semejanza comercial."
+    },
+    {
+      "id": "4DQGugr_eqxpE6RfHOe7o",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Los tres rastreadores describen un reclamo de Sinobi contra idbclinicas.com y Breachsense mantiene expresamente sin verificar la cifra de 50 GB. Ransomware.live aclara que sólo indexa información de operadores. Ransomware y C se sostienen; conservo el subtipo de cifrado porque el expediente registra esa etiqueta en el listado, aunque el texto recuperado no la transcribe. Los vínculos y orígenes no aportan atribución independiente.",
+      "checked_sources": [
+        "9cRYys9f7S4-Co7nM30FP",
+        "MjdcYbgHbgV2y7PhPE8lL",
+        "audit-row273-breachsense"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "9cRYys9f7S4-Co7nM30FP",
+          "quote": "All breach data reported here is sourced from publicly available threat intelligence feeds for awareness purposes only.\n Tags \n cyber attack \n Data Breach \n Ransomware \n ",
+          "shows": "HookPhish declara dependencia de feeds públicos, no observación propia del ataque."
+        },
+        {
+          "source_id": "MjdcYbgHbgV2y7PhPE8lL",
+          "quote": "This platform indexes only publicly visible information posted by ransomware operators and\n open web sources without accessing or obtaining the underlying stolen content .\n The service is provided to support public awareness, legitimat",
+          "shows": "El rastreador limita su función al seguimiento de publicaciones de operadores."
+        },
+        {
+          "source_id": "audit-row273-breachsense",
+          "quote": "Data Breach Report Victim idbclinicas.com Claimed By Sinobi Date Discovered Oct 13, 2025 Description Grupo de Clínicas IDB is a healthcare group based in Venezuela, operating medical clinics that provide diagnostic, laboratory, and preventive health services. Leak Size 50GB Breach claims on this page are published by threat actors and haven't been verified by Breachsense.\n Credential Exposure for idbclinicas.com\n We've in",
+          "shows": "Breachsense identifica a Sinobi y 50 GB y advierte que el reclamo no fue verificado."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "HookPhish y Ransomware.live etiquetan Argentina/AR, pero Breachsense identifica un grupo venezolano en el mismo dominio; revisar país del rastreador sin inventar otra víctima. El marcado encrypted descrito en el expediente no reaparece en el texto visible recuperado; debe verificarse la captura antes de presentar cifrado como hecho."
+    },
+    {
+      "id": "cnve24-attack-report-2019-09-14",
+      "verdict": "change",
+      "changes": {
+        "rsit_subcategory": "ddos"
+      },
+      "justification": "Freedom House nombra a CNVE24 dentro de los medios afectados por distributed denial-of-service y después sitúa el episodio de septiembre, por lo que existe una fuente que especifica distribución. Propongo ddos como subtipo reportado sin elevar C: su relato depende de la cobertura citada. SNTP preserva un reporte indirecto del portal y Crónica lo reproduce; no consta contacto documentado ni palabras directas del medio víctima.",
+      "checked_sources": [
+        "atomic-source-752559f625f63d94a57b0c2b",
+        "atomic-source-375e8a24322365020f1e55ae",
+        "atomic-source-5abfceaa656721f312e03fa8"
+      ],
+      "unreachable_sources": [
+        "atomic-source-51f469fcab3a4a54fe671858"
+      ],
+      "evidence": [
+        {
+          "source_id": "atomic-source-752559f625f63d94a57b0c2b",
+          "quote": "#AlertaSNTP | La página web del portal de noticias @cnve24 reporta más de 12 horas bajo ataques cibernéticos con los que intentan tumbar el dominio. \nDe acuerdo al conteo, han recibido más de 1000 ataques a su ",
+          "shows": "SNTP transmite el reporte del portal; no atribuye autoría ni ofrece medición independiente."
+        },
+        {
+          "source_id": "atomic-source-375e8a24322365020f1e55ae",
+          "quote": "Sin embargo, el 14 de septiembre, el SNTP emitió un alerta sobre la situación del Centro de Noticias Venezuela 24 (CNVE24): “@cnve24 reporta más de 12 horas bajo ataques cibernéticos con los que intentan tumbar el dominio. Más de 1000 ataques a su plataforma online”.   \n Antes, el 1° de julio de 2019, El Pitazo fue sacado de Int",
+          "shows": "Crónica remite expresamente a la alerta del sindicato, no a una comprobación propia."
+        },
+        {
+          "source_id": "atomic-source-5abfceaa656721f312e03fa8",
+          "quote": "Digital media sites including Crónica.uno, Noticiero Digital, CNVE24, and El Pitazo have been victims of distributed denial-of-service (DDoS) attacks. According to an October 2019 report, the armed forces are likely behind the attacks, through coordination between CANTV and the Cyber Defense Room of CEOFANB. Websites belonging to news site CNVE24 received over one thousand attacks for more than 12 hours in September 2019, while El Pitaz",
+          "shows": "Freedom House sí especifica DDoS para el conjunto que incluye CNVE24 y describe el episodio de septiembre."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El informe RedesAyuda no se recuperó. No trato la cita de SNTP en Crónica como victim_or_authority: cita al monitor, que a su vez parafrasea al portal sin contacto documentado. C se conserva; el subtipo DDoS es reportado, no confirmado."
+    },
+    {
+      "id": "Sn0Bjgf3qBb0yHMdJUQSi",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El hilo de malconguerra2 especifica documentos de licencias, volumen comprimido y número de PDF, pero oculta la muestra tras registro. El resumen 0.zone declara que no juzga autenticidad de lo monitoreado. Es una oferta de datos, no una venta de acceso: data_leak/C y foro actor frente a monitor relay son correctos. No afirma aquí haber realizado la extracción, por lo que facilitator/actor_claim bajo sigue siendo el rol adecuado.",
+      "checked_sources": [
+        "Obxoxd0DqwSOieyPGMjU9",
+        "xo0L-Q_tlr9yOCo_yeoo5"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "Obxoxd0DqwSOieyPGMjU9",
+          "quote": "FORMAT: PDFs and convert additional work to JPG AND UNIVERSAL USE C.I. \n SIZE TOTAL COMPRESSED : 0.5 TB or 500GB , PDFs 380GB + JPG 120GB \n RECORDS : 546,743 pdfs \n CONTACT TELEGRAM: @M4lconGuerr4 \n SAMPLE URL:\n Hidden Content \n You must register or login to view this content.\n Reply \n Rep",
+          "shows": "El anuncio define un paquete documental y canal de contacto sin acreditar su procedencia."
+        },
+        {
+          "source_id": "Obxoxd0DqwSOieyPGMjU9",
+          "quote": "SAMPLE URL:\n Hidden Content \n You must register or login to view this content.\n Reply \n Re",
+          "shows": "La muestra no es accesible en el texto público del foro."
+        },
+        {
+          "source_id": "xo0L-Q_tlr9yOCo_yeoo5",
+          "quote": "本章仅随机选取全球 5 个数据泄露事件。以下为监测到的情报数据，0.zone系统不做真实性判断与检测\n 【黑客组织】美国建筑公司La Macchia Group遭黑客组织akira攻击\n 售卖人： \n akira \n 国",
+          "shows": "El digest chino advierte que las entradas monitorizadas no son comprobaciones de autenticidad."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "iikS7zH4GPKkaboDeIr3i",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "AxILj1eGXkJjX9EQ6POFg": "victim_or_authority"
+        }
+      },
+      "justification": "Primicia conserva una cita directa del IVSS anunciando el hackeo y nueva cuenta, de modo que GUIDE §8 obliga a origen victim_or_authority, no relay. El post oficial recuperado confirma por sí mismo A. El mensaje NFT en @ivssoficial documenta el uso de la cuenta, compatible con account_takeover/unprivileged_account_compromise; no demuestra identidad ni pérdidas y el actor genérico sigue retirado.",
+      "checked_sources": [
+        "AxILj1eGXkJjX9EQ6POFg",
+        "audit-row101-ivss-x-1544471357152497664",
+        "audit-row101-promo-x-1544350514036350977"
+      ],
+      "unreachable_sources": [
+        "Gh1AjpU7j0Bt6EYIspSsM",
+        "zaOQYa3HGc8VbdLtkSlED"
+      ],
+      "evidence": [
+        {
+          "source_id": "AxILj1eGXkJjX9EQ6POFg",
+          "quote": "«Informamos al pueblo venezolano que sigue de cerca nuestras plataformas comunicacionales del #IVSS que la cuenta twitter @ivssoficial fue Hackeada. Los invitamos a seguirnos de cerca a través de nuestra nueva cuenta @somosivss», se lee en un tuit.\n Ten la información al instante en tu celular.",
+          "shows": "El medio reproduce literalmente la declaración del IVSS, supuesto explícito de palabras preservadas."
+        },
+        {
+          "source_id": "audit-row101-ivss-x-1544471357152497664",
+          "quote": "#05Jul | 🇻🇪Informamos al pueblo venezolano que sigue de cerca nuestras plataformas comunicacionales del IVSS, que la cuenta twitter @ivssoficial fue Hackeada. Los invitamos a seguirnos de cerca a través de nuestra nueva cuenta @somosivss\n¡Nosot… / X \n Post \n Log in Sign up \n Post",
+          "shows": "La nueva cuenta oficial reconoce que la cuenta anterior fue hackeada."
+        },
+        {
+          "source_id": "audit-row101-promo-x-1544350514036350977",
+          "quote": "As mentioned, we've been hiding something up the sleeve.\n1,000 New Goblins are getting released from the cage!!\nAs always, the claim is free - just the gas fee\nGet goblin'd at:\n🔗 https://t.co/QJC7vsc83k\n🔗 https://t.",
+          "shows": "El post preserva la promoción ajena de NFT desde la cuenta comprometida."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Criptonoticias y BeInCrypto no se recuperaron: se conservan sus orígenes previos sin revalidación. Goblintown en la promoción no basta para atribuir el hackeo a la marca legítima."
+    },
+    {
+      "id": "ItKOkD4lOVEbH6puUooMj",
+      "verdict": "change",
+      "changes": {
+        "add_actor_links": [
+          {
+            "attacker_id": "pcUsH_IKGdLyiovuK9clD",
+            "incident_role": "perpetrator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low",
+            "claim_source_id": "7BzSEWoM8mGPykCQDvnhk",
+            "observed_summary_es": "El Estímulo preserva el reclamo de Cyber Hunters y su lista de portales, que incluye CICPC; la autoría y la causa técnica no se verifican.",
+            "observed_summary_en": "El Estímulo preserves Cyber Hunters’ claim and its portal list, which includes CICPC; authorship and the technical cause are not verified."
+          }
+        ]
+      },
+      "justification": "El Estímulo dice expresamente que comprobó la inaccesibilidad desde dentro y fuera del país, así que B se sostiene sin confirmar mecanismo. El texto atribuye la lista que incluye CICPC a Cyber Hunters y conserva sus publicaciones, pero el único enlace existente es Anonymous. Añado al reclamante específico ya presente en el índice, con confianza baja; service_disruption/dos permanece adecuado sin DDoS explícito.",
+      "checked_sources": [
+        "vpsJpb0WK0QhMBEjgUpjI",
+        "7BzSEWoM8mGPykCQDvnhk"
+      ],
+      "unreachable_sources": [
+        "Rnm8XGHiwP_nQJL3eM639"
+      ],
+      "evidence": [
+        {
+          "source_id": "vpsJpb0WK0QhMBEjgUpjI",
+          "quote": "A través de la cuenta de X de Cyber Hunters (@White_Hunters), «Anonymous» una lista de portales del régimen que supuestamente fueron hackeados por ellos.\n Entre esas páginas aparecen el Tribunal Supremo de Justicia (TSJ) ilegítimo, Presidencia, Cuerpo de Investigaciones Científic",
+          "shows": "Red Uno atribuye la lista que incluye CICPC a la cuenta de Cyber Hunters."
+        },
+        {
+          "source_id": "7BzSEWoM8mGPykCQDvnhk",
+          "quote": "A través de la cuenta de X de Cyber Hunters ( @White_Hunters ), el grupo asociado a la red Anonymous, publicó una lista de portales del gobierno venezolano que supuestamente fueron hackeados por ellos. \n Entre los portales que no pueden verse tras el ataque registr",
+          "shows": "La cobertura preserva el nombre del reclamante concreto que falta en los enlaces."
+        },
+        {
+          "source_id": "7BzSEWoM8mGPykCQDvnhk",
+          "quote": "A la fecha de la publicación de esta nota, El Estímulo comprobó que ninguna de estas páginas web puede ser visualizada ni dentro, ni fuera del país. \n Hasta el 31 de agosto, el grupo se había adjudica",
+          "shows": "El medio declara una comprobación propia de la indisponibilidad, base de B sin demostrar quién la causó."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Duplicado probable de v42LSGfpbVEBlqV9138Mb señalado por la revisión anterior; resolver antes de contar ambos. La recuperación inicial de El Estímulo estaba comprimida; repetí fetch.py habilitando descompresión de curl sin alterar el script. El reconocimiento general de Maduro sobre Anonymous no reconoce específicamente la caída de CICPC."
+    },
+    {
+      "id": "NPFXT8BQ0WR3DUuM1OCRE",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El post de White_Hunters conserva #TangoDown y el objetivo Últimas Noticias, suficiente para una alegación de derribo y dos, sin describir distribución de tráfico. El resto visible son perfil y respuestas; una réplica posterior dice que funciona, sin invalidar por sí sola un supuesto episodio breve. C, origen actor y vínculo Cyber Hunters perpetrator de baja confianza son adecuados.",
+      "checked_sources": [
+        "EpYNMW6hN5c62NRnqO9t_"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "EpYNMW6hN5c62NRnqO9t_",
+          "quote": "#Chavista Informático \"PARA TÍ\" @otrak0ssa \n📢 #TangoDown\n https:(//ultimasnoticias.com.)ve/ 👊✊\" / X \n Post \n Log",
+          "shows": "La frase #TangoDown expresa un derribo reclamado; no identifica método distribuido."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El texto recuperado no transcribe las dos imágenes de errores 502. Ese detalle de la razón depende de la inspección anterior; no lo presento como nueva observación técnica ni considero una respuesta posterior prueba de falsedad."
+    },
+    {
+      "id": "kapustkiy-sunaval-data-breach-2017-01-14",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Pastebin de Kapustkiy separa una sección snv.gob.ve con filas de datos de otras secciones, por lo que el efecto alegado principal es divulgación y se mantiene data_leak/C. El manifiesto es del propio actor, no prueba independiente de extracción. Softpedia y el informe SUNAVAL fallaron; sin una comprobación nueva no convierto la descripción previa de muestras en B ni la identidad de dominio en confirmación del incidente.",
+      "checked_sources": [
+        "audit-src-sunaval-kapustkiy-paste-2017"
+      ],
+      "unreachable_sources": [
+        "audit-src-kapustkiy-sunaval-data-breach-2017-01-14-1",
+        "audit-src-kapustkiy-sunaval-data-breach-2017-01-14-2"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-sunaval-kapustkiy-paste-2017",
+          "quote": "Hacked By Kapustkiy from New World Hackers.\n I am against the dictatorship of Nicolas Maduro on Venezuela.\n I am tired of seeing, Nicolas Maduro is still runnin",
+          "shows": "El artefacto se identifica como manifiesto del reclamante; no equivale a peritaje de los datos."
+        },
+        {
+          "source_id": "audit-src-sunaval-kapustkiy-paste-2017",
+          "quote": "Target: www.snv.gob.ve\n -------------------------------------------------------------------------------------------",
+          "shows": "La sección rotulada SNV delimita el objetivo sin trasladar los datos a otros dominios del paste."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La identidad institucional de snv.gob.ve no pudo revalidarse desde el PDF oficial, que devolvió 403. Softpedia tampoco se recuperó. La lista New World Hackers en la firma indica afiliación declarada, no una segunda autoría verificada; no invento un actor ausente del índice."
+    },
+    {
+      "id": "minhvi-shell-claim-2026-08-10",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La única URL de VECERT está bloqueada y no permite inspeccionar la ficha #9701 ni un mensaje original. El supuesto shell descrito en el material previo sigue siendo una alegación de aplicación comprometida, no una filtración o una caída; por eso conservo intrusion/application_compromise y C. No hay nueva evidencia que fortalezca la atribución nominal a Pharaoh Team o convierta la fecha del índice en fecha del acceso.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "discovery-source-075a07fd9f6ccf95d709f722"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "Se mantiene el límite editorial de exclusión: la ficha previa no delimita acto concreto y su título es más específico que su contenido. El vínculo facilitator/media_report bajo no se pudo comprobar; no inferir que Pharaoh Team ejecutó o vendió un shell."
+    }
+  ]
+}

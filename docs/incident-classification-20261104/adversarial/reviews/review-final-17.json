@@ -1,0 +1,668 @@
+{
+  "batch": "17",
+  "reviews": [
+    {
+      "id": "z1UOTv9AWk0dA6BlG_-sY",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "YourAnonTV afirma haber derribado el sitio nominal de Interior y Justicia. El Diario describe problemas posteriores en antecedentes penales y Versión Final habla de la campaña general: ninguno demuestra continuidad con ese objetivo. Se mantienen dos y C, y Anonymous como perpetrador reclamado de baja confianza.",
+      "checked_sources": [
+        "IAhbTycKCjmSeS908TVxM",
+        "gGwlppJFSJkdBQF0sDNkW",
+        "4A3UdUX_MgMyy7Ubkm6YU"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "IAhbTycKCjmSeS908TVxM",
+          "quote": "🚨🇻🇪 #Anonymous has taken down the websites of the Venezuelan Ministry of Interior and Justice ( mmprij.gob.ve ), and the Ministry of Foreign Affairs ( mppre.gob.ve ) to show that oppression and corruption will not go unchallenged.",
+          "shows": "Reclamo explícito de derribo; no se describe DDoS ni se comprueba el éxito."
+        },
+        {
+          "source_id": "gGwlppJFSJkdBQF0sDNkW",
+          "quote": "Hasta ahora, ninguna autoridad venezolana se ha pronunciado públicamente con respecto a la caída de la página web del Ministerio de Relaciones Interiores, Justicia y Paz.",
+          "shows": "La caída posterior del trámite no contiene confirmación oficial del ataque reclamado."
+        },
+        {
+          "source_id": "4A3UdUX_MgMyy7Ubkm6YU",
+          "quote": "Vale recordar que el pasado 31 de julio el grupo había anunciado la caída de 25 cuentas relacionadas con el gobierno de Maduro, sin embargo, para el 2 de agosto Anonymous declaró haber sacado de línea 325 páginas web estatales.",
+          "shows": "Es una reseña de campaña general y no evidencia específica del dominio de Interior."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "patria-claim-2026-09-02",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Dark Web Informer y DailyDarkWeb advierten expresamente que no han verificado la base; VECERT identifica a GordonFreeman y le atribuye una afirmación de compromiso del sistema. Esto sostiene filtración C y rol perpetrador, sin convertir los tres avisos dependientes en corroboración.",
+      "checked_sources": [
+        "discovery-source-7d3a260a79576fc88492f884",
+        "discovery-source-dab85941080a58fea97f41fb",
+        "discovery-source-cdbe1c9b8e4a7199e2de32a4",
+        "discovery-source-9ee3ec0f40ff6cbd39173789"
+      ],
+      "unreachable_sources": [
+        "discovery-source-b439c5a1b3339edeca55b0ee"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-7d3a260a79576fc88492f884",
+          "quote": "The claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified.",
+          "shows": "El publicador declara expresamente ausencia de verificación independiente del conjunto."
+        },
+        {
+          "source_id": "discovery-source-dab85941080a58fea97f41fb",
+          "quote": "DDW has not independently verified the claimed breach, provenance of the database, or accuracy of the reported record counts.",
+          "shows": "El segundo monitor tampoco valida el compromiso ni su volumen."
+        },
+        {
+          "source_id": "discovery-source-cdbe1c9b8e4a7199e2de32a4",
+          "quote": "Cyber-intelligence monitoring has identified a post attributed to the actor GordonFreeman, in which he claims to have compromised Venezuela's \"Patria\" System and obtained what he describes as the complete database linked to the *Carnet de la Patria* (Patria ID Card).",
+          "shows": "Nombra a GordonFreeman y le atribuye compromiso, no simplemente reventa de la base."
+        },
+        {
+          "source_id": "discovery-source-9ee3ec0f40ff6cbd39173789",
+          "quote": "The claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified.",
+          "shows": "El espejo reproduce la cautela del mismo aviso, sin añadir independencia."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El antecedente de 2025 no cargó; no puede establecerse si este conjunto reutiliza aquel material."
+    },
+    {
+      "id": "jnoyQLY6hhp1iaMNxdgby",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DeXpose reproduce una amenaza de publicación condicionada al contacto de la empresa; Breachsense indica expresamente que no verificó los reclamos. Los otros rastreadores indexan el mismo listado. La extorsión de DragonForce justifica ransomware/data_leak C, sin inferir cifrado.",
+      "checked_sources": [
+        "17YSQ1EiYo1GBKz2X545Z",
+        "hv7kf60CLvlnN6QzKEdu7",
+        "-bYmfH5X8KxYvbat352vS",
+        "7TDDlTkFPo2ZanyKDpLVO",
+        "kIPDLMCsPFQfVjxNPbKtH"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "17YSQ1EiYo1GBKz2X545Z",
+          "quote": "“The full leak will be published soon, unless a company representative contacts us via the channels provided.”",
+          "shows": "La amenaza de divulgación condicionada al contacto caracteriza extorsión de marca ransomware."
+        },
+        {
+          "source_id": "hv7kf60CLvlnN6QzKEdu7",
+          "quote": "Breach claims on this page are published by threat actors and haven't been verified by Breachsense.",
+          "shows": "El rastreador diferencia expresamente el reclamo de una filtración validada."
+        },
+        {
+          "source_id": "-bYmfH5X8KxYvbat352vS",
+          "quote": "This platform indexes only publicly visible information posted by ransomware operators and\n open web sources without accessing or obtaining the underlying stolen content .",
+          "shows": "La plataforma indexa publicaciones del actor sin examinar los datos sustraídos."
+        },
+        {
+          "source_id": "7TDDlTkFPo2ZanyKDpLVO",
+          "quote": "Web sitesi gruposerex.com \n Sektör Lojistik \n Ülke Kosta Rika \n Saldırı tarihi 08.10.2025",
+          "shows": "Lista Serex como víctima; el país inconsistente demuestra límites de su metadata."
+        },
+        {
+          "source_id": "kIPDLMCsPFQfVjxNPbKtH",
+          "quote": "/E (Exclude specific VMs from execution by name using -vwn )",
+          "shows": "Fragmento técnico legible de un PDF binario de contexto; no verifica el caso Serex."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El PDF de Blackpoint se recupera como texto binario, con fragmentos técnicos legibles, sin validación legible de Serex. Ransomware.live y DrDisk etiquetan el país como Costa Rica pese a describir operaciones venezolanas; revisar esa metadata externa."
+    },
+    {
+      "id": "KNAmlMPZuHYksRZgotsCg",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La URL de Wond3rGhost carga únicamente un aviso de cuenta suspendida. No revela un objetivo técnico ni una acción contra MINEC que permita recuperar la supuesta modalidad DDoS. Mantener other/undetermined y C evita reconstruir un ataque a partir de una ficha histórica.",
+      "checked_sources": [
+        "gkLfCg5q9MoE0yP-z42QA"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "gkLfCg5q9MoE0yP-z42QA",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "El único contenido sustantivo es un aviso; no deja reconstruir la acción alegada."
+        }
+      ],
+      "confidence": "low",
+      "notes": "El vínculo a GhostSec queda sin verificación directa: la URL de Wond3rGhost y el aviso de suspensión no prueban por sí solos identidad o pertenencia. El aviso no es una negación del incidente."
+    },
+    {
+      "id": "SSOMAOUgeC106qCQdb8oU",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "White_Hunters escribe #TangoDown junto al dominio de Imprenta Nacional; VenariX reproduce esa publicación al nombrar SAINGO. Es una alegación de derribo sin mención de distribución del tráfico, por lo que dos y C son adecuados. El autor del reclamo sigue como perpetrador de confianza baja.",
+      "checked_sources": [
+        "Ul4Igkz7OVngjESCTUWcE",
+        "discovery-source-636eb7f0272873bcbade67f9"
+      ],
+      "unreachable_sources": [
+        "Q-sH-vBZlA9wSf3_D0S3P"
+      ],
+      "evidence": [
+        {
+          "source_id": "Ul4Igkz7OVngjESCTUWcE",
+          "quote": "#TangoDown http://(www.imprentanacional.gob.)ve/",
+          "shows": "Reclama derribo de Imprenta Nacional, sin afirmar tráfico distribuido."
+        },
+        {
+          "source_id": "discovery-source-636eb7f0272873bcbade67f9",
+          "quote": "#Hackeado El Servicio Autónomo Imprenta Nacional y Gaceta Oficial ( @saingoficial ), una entidad gubernamental en #Venezuela 🇻🇪, responsable de publicar oficialmente documentos legales, incluidas leyes, decretos y otras regulaciones... @Mippcivzla",
+          "shows": "VenariX identifica la institución y reproduce un reclamo sin verificación propia."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "rdn-whatsapp-phishing-2023-07-21",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Las alertas propias de QPEV, Correo del Caroní y Radio Fe y Alegría reconocen llamadas de suplantadores. Voces del Sur conserva sus palabras y explica la solicitud de códigos. Hay confirmación del intento de phishing, sin prueba de cuentas efectivamente robadas ni autor identificado.",
+      "checked_sources": [
+        "audit-src-rdn-whatsapp-phishing-2023-07-21-1",
+        "audit-row122-ipys-x-1691953755669901803",
+        "audit-row122-qpev-x-1691835745034523006",
+        "audit-row122-correo-20230815",
+        "audit-row122-radio-20230908"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-rdn-whatsapp-phishing-2023-07-21-1",
+          "quote": "“Estos números están llamando a los usuarios de nuestros grupos de WhatsApp haciéndose pasar por Correo del Caroní para pedir unos códigos con el fin de hackear sus cuentas de WhatsApp”",
+          "shows": "Conserva palabras de una víctima confirmando la suplantación y solicitud de códigos."
+        },
+        {
+          "source_id": "audit-row122-ipys-x-1691953755669901803",
+          "quote": "2/5 #AvanceIPYSve | A través de comunicados, los medios denunciaron que los desconocidos realizaron llamadas, vía WhatsApp, a los miembros de sus grupos de noticias para exigirles códigos y robar las cuentas de los lectores en esta plataforma. #16Ago",
+          "shows": "Resumen de comunicados sin validación autónoma de toma de cuentas."
+        },
+        {
+          "source_id": "audit-row122-qpev-x-1691835745034523006",
+          "quote": "En nuestra plantilla no tenemos a nadie con ese número. Alertamos a la colectividad a tomar previsiones ya que está llamando para hackear cuentas.",
+          "shows": "La propia víctima desconoce al número que usa su identidad."
+        },
+        {
+          "source_id": "audit-row122-correo-20230815",
+          "quote": "El lunes 14 de agosto múltiples usuarios de los grupos de WhatsApp reportaron a Correo del Caroní que recibieron llamadas telefónicas, en las que personas se hacían pasar como representantes del medio, y les solicitaban la confirmación de un código, lo que suponen tenía como finalidad hackear sus cuentas de WhatsApp.",
+          "shows": "El medio reconoce el reporte de lectores y distingue propósito supuesto de éxito."
+        },
+        {
+          "source_id": "audit-row122-radio-20230908",
+          "quote": "De hecho, desde algunos números en los que hacen las llamadas aparece en el perfil de WhatsApp el logo de nuestra red de radios, con clara mala intención.",
+          "shows": "Reconocimiento propio del uso de la marca por los suplantadores."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Revisar el alcance frente a rdn-whatsapp-impersonation-2023-07-21: la fuente agregada incluye RDN y también VAM/Noticia y Punto, mientras el título dice cuatro medios. El 21 de julio corresponde a RDN; las alertas directas de otros medios son de agosto/septiembre."
+    },
+    {
+      "id": "bcv-15gb-forum-title-2026-08-09",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "ezEMQqr4H6OKpploHQqxi",
+            "action": "keep",
+            "incident_role": "perpetrator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "El monitor específico no pudo recuperarse. Dark Web Informer describe un reclamo de Cypher404x en junio de 2025, que sólo sirve de comparación con el de agosto de 2026. El vínculo BlackHex se sostiene únicamente por la etiqueta del monitor, por lo que la base debe ser media_report y no actor_claim.",
+      "checked_sources": [
+        "discovery-source-86e2a9701ff6dc80b8c244ab",
+        "deep-source-a548026b9dd00bfc2b34ff07"
+      ],
+      "unreachable_sources": [
+        "discovery-source-e5dc0aa1e0569e2de218ba7b"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-86e2a9701ff6dc80b8c244ab",
+          "quote": "A threat actor operating under the alias Cypher404x has claimed responsibility for leaking 15 GB of sensitive employee medical data allegedly exfiltrated from the Banco Central de Venezuela (BCV) .",
+          "shows": "Describe el episodio comparador atribuido a Cypher404x; no identifica al autor de agosto."
+        },
+        {
+          "source_id": "deep-source-a548026b9dd00bfc2b34ff07",
+          "quote": "Banco Central de Venezuela Employee Medical Records Allegedly Leaked\n 5:43 PM · Jun 10, 2025 · 2,733",
+          "shows": "La fecha visible ancla el aviso comparador a junio de 2025, no agosto de 2026."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "No se demuestra equivalencia BlackHexBrotherHxxd/BlackHexBrotherHood. Comparar el posible reciclaje de los 15 GB con el caso Cypher404x sin fusionar actores ni incidentes."
+    },
+    {
+      "id": "W4lrlzhOG90zuhbxGMPr5",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "7fJioa7f9zrhftTCWouZ4": "actor"
+        },
+        "evidence_reason_es": "Los monitores repiten el reclamo y un vendedor de foro ofrece registros aparentes sin autenticar por 500 dólares; el hilo original atribuido a GordonFreeman no se recuperó en esta revisión y no hay confirmación de Movistar.",
+        "evidence_reason_en": "Monitors repeat the claim and a forum seller offers unauthenticated apparent records for 500 dollars; the original thread attributed to GordonFreeman was not recovered in this review and there is no confirmation from Movistar."
+      },
+      "justification": "Valid Market contiene una oferta directa de la cuenta Database, con precio y contacto, no una noticia que cite a otro autor. Debe ser actor aunque sea una reventa. Los avisos de VECERT/DWI y el breve de Kalir no autentican la información; se conserva filtración C y los roles de facilitador existentes.",
+      "checked_sources": [
+        "C1u-F33JtBMeg12lcL24m",
+        "7fJioa7f9zrhftTCWouZ4",
+        "f0SEBnBrgswkQSFLNMcZo",
+        "movistar-kalir-20260630"
+      ],
+      "unreachable_sources": [
+        "t2is03oGgzO_pRWolBb7g",
+        "xSMBzI-hP9Atb34nv4nqn",
+        "vecert-dates-source-903de30077e4d7e1c13d6077"
+      ],
+      "evidence": [
+        {
+          "source_id": "C1u-F33JtBMeg12lcL24m",
+          "quote": "This new release appears to be a continuation or expansion of the breach originally initiated by Cypher404x in April 2025. Both actors are linked to the BlackHexBrotherHood group.",
+          "shows": "VECERT sugiere continuidad y vinculación nominal; no demuestra extracción nueva."
+        },
+        {
+          "source_id": "7fJioa7f9zrhftTCWouZ4",
+          "quote": "Price $500\nTelegram https://t.me/database_one",
+          "shows": "Es una oferta directa del vendedor con precio y canal de contacto, origen actor."
+        },
+        {
+          "source_id": "f0SEBnBrgswkQSFLNMcZo",
+          "quote": "The actor alleges the exposed dataset contains 4.15 million current phone number records from 2026, including subscriber identifiers, account details, geographic area data, lifecycle status, payment method, and product line information.",
+          "shows": "DWI presenta contenido y tamaño como afirmaciones del actor."
+        },
+        {
+          "source_id": "movistar-kalir-20260630",
+          "quote": "Reposts colapsados 2 \n Por qué importa 4.15 millones de números de clientes filtrados de Movistar Venezuela, un importante operador de telecomunicaciones de América Latina.",
+          "shows": "Breve agregado que colapsa republicaciones sin describir validación del conjunto."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El vendedor Database no figura por ese nombre en el índice de actores consultado; no añado una identidad. La posible continuidad con Cypher404x en 2025 sólo está sugerida por VECERT; no equivale a un nuevo robo probado."
+    },
+    {
+      "id": "s-PhzpICS_APwyswtsr5w",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SOCRadar respondió 403 y no permitió comprobar nuevamente la ficha. La descripción conservada delimita un listado de Orion marcado Claimed, sin prueba de ejecución. La regla de marcas de extorsión permite mantener ransomware y C sin asumir cifrado, volumen de datos ni fecha técnica.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "jBKBgEdfgqks-jl9B9lcA"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "Persiste la ambigüedad de Orion Leaks señalada en la revisión previa. No hay evidencia nueva accesible para sustituir la clasificación ni validar el origen concreto de la atribución."
+    },
+    {
+      "id": "defense-sale-hvc-claim-2025-10",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El índice VECERT no permite acceso y el enlace de DarkForums conduce ahora a una página de dominio aparcado. No se recuperó contenido que confirme venta o identidad del anunciante. La clasificación C de oferta de datos sigue siendo compatible con la referencia almacenada, sin validación adicional.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "vecert-dates-source-9595c59a695b72572ba5426b",
+        "vecert-dates-source-abf60e3a18ec41fe54167401"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "El registro ya está excluded. No se añaden víctima ni actor: HvcKMvsoneria33 sólo consta en metadata histórica, no en una cita recuperada. La falta de enlace no se puede subsanar bajo la regla de adición verificable."
+    },
+    {
+      "id": "rdn-whatsapp-impersonation-2023-07-21",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Voces del Sur sí conserva una cita del comunicado de RDN: denuncia uso fraudulento de su imagen para obtener datos o códigos. La regla de palabras preservadas permite A aunque el original no esté disponible. El tuit de IPYS sólo resume las denuncias y permanece relay; el efecto es intento de phishing.",
+      "checked_sources": [
+        "atomic-source-41ab20c3273eaf3880e11d0c",
+        "atomic-source-40340e381e584f45c4412e33"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "atomic-source-41ab20c3273eaf3880e11d0c",
+          "quote": "“a la comunidad sobre la existencia de números telefónicos que usan nuestra imagen y nombres de manera fraudulenta, para obtener datos personales o códigos con el fin de clonar y estafar vía WhatsApp”",
+          "shows": "Cita preservada del aviso de RDN: satisface la regla de declaración de víctima."
+        },
+        {
+          "source_id": "atomic-source-40340e381e584f45c4412e33",
+          "quote": "2/5 #AvanceIPYSve | A través de comunicados, los medios denunciaron que los desconocidos realizaron llamadas, vía WhatsApp, a los miembros de sus grupos de noticias para exigirles códigos y robar las cuentas de los lectores en esta plataforma. #16Ago",
+          "shows": "El hilo posterior resume comunicados; no confirma entrega de códigos en el corte RDN."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La fuente específica se recuperó al reintentar el 429 almacenado. Comparte fuente con la ficha agregada de los cuatro medios: revisar solapamiento de alcance, sin confundirlo con una segunda toma de cuenta."
+    },
+    {
+      "id": "Rv_JPQ7HZUVFUjgnpmGZZ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Codebook identifica Telas Palo Grande y dice en japonés que BL00DY afirmó atacar y publicó capturas/CSV en Telegram. CCInfo relaciona telarespg.com con Bl00dy; ninguno autentica el ataque. La alegación de cifrado permanece en los antecedentes del enlace HackNotice hoy vacío; ransomware C es prudente.",
+      "checked_sources": [
+        "jdrrNOLSEpIoCxlrdBzLf",
+        "audit-row107-ccinfo-week01-2023"
+      ],
+      "unreachable_sources": [
+        "audit-src-telares-hacknotice-20260706"
+      ],
+      "evidence": [
+        {
+          "source_id": "jdrrNOLSEpIoCxlrdBzLf",
+          "quote": "ランサムウェアグループBL00DYが、同繊維企業を攻撃したと主張した。同グループは、スクリーンショットやCSVファイルなど、主張の証拠とされるものを自らのTelegramチャンネルに掲載した。",
+          "shows": "La recopilación dice que el grupo reclamó el ataque y publicó supuestas pruebas; no las valida."
+        },
+        {
+          "source_id": "audit-row107-ccinfo-week01-2023",
+          "quote": "telarespg.com\n Bl00dy \n telarespg.com \n Venezuela \n 03-01-2023 03:19",
+          "shows": "Asocia dominio, grupo y fecha de rastreo sin reconocer impacto directamente."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El cuerpo visible de Codebook no especifica cifrado. Ese detalle depende del antecedente de HackNotice, no de la recopilación japonesa ni de la tabla CCInfo."
+    },
+    {
+      "id": "fona-taxpayer-registration-data-leak-claim-2022-06-15",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DailyDarkWeb y su espejo FxTwitter describen una base atribuida al registro de contribuyentes del FONA, sin identificar al extractor ni validar empresas concretas. Forvis Mazars sólo explica una actualización de SIGAT en 2025: no confirma el episodio de 2022. Se mantiene data_leak C sin actores.",
+      "checked_sources": [
+        "discovery-source-90336b74773501d1963392fe",
+        "discovery-source-8801c0688e7c1473b9ffdf7a",
+        "discovery-source-58b4dcd707b691a5c8aea22d",
+        "discovery-source-103f1f90c8ea5a794eda4cd3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-90336b74773501d1963392fe",
+          "quote": "Venezuela 🇻🇪 - Database of Fondo Nacional Antidrogas is #Leaked \nThis dataset includes informations of 23706 Venezuelan companies.",
+          "shows": "Aviso de la cuenta de monitoreo; no aporta validación de las empresas citadas."
+        },
+        {
+          "source_id": "discovery-source-8801c0688e7c1473b9ffdf7a",
+          "quote": "This dataset includes informations of 23706 Venezuelan companies.",
+          "shows": "El espejo repite el mismo recuento, sin corroboración adicional."
+        },
+        {
+          "source_id": "discovery-source-58b4dcd707b691a5c8aea22d",
+          "quote": "Microsoft® PowerPoint® para Microsoft 365 2025-07-15T16:07:58-04:00 2025-07-15T16:07:58-04:00",
+          "shows": "Metadata legible del PDF binario de 2025; no permite verificar el supuesto robo de 2022."
+        },
+        {
+          "source_id": "discovery-source-103f1f90c8ea5a794eda4cd3",
+          "quote": "Esta actualización tiene como objetivo optimizar los trámites tributarios y facilitar la gestión de los aportes y contribuciones especiales establecidos en la Ley Orgánica de Drogas.",
+          "shows": "Actualización administrativa de SIGAT: contexto sin atribución a una filtración."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Grant Thornton devolvió un PDF como texto binario con metadata FONA/2025; no se usa ese contenido ilegible para elevar el nivel ni atribuir una causa a la actualización."
+    },
+    {
+      "id": "EPrs1TEjQlRHlshc5LlRw",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "D44g0eLoaMXTWtRZhtrhH": "victim_or_authority",
+          "l_xt3KSv8aUautsR5MoyD": "victim_or_authority"
+        }
+      },
+      "justification": "Espacio Público preserva las palabras del periodista sobre recuperación de las cuentas e Infobae reproduce su agradecimiento tras el hackeo. Ambos califican como victim_or_authority por la regla de citas, no sólo relay. Runrun y AP sostienen A; El Estímulo observa los mensajes falsos y continúa independiente.",
+      "checked_sources": [
+        "D44g0eLoaMXTWtRZhtrhH",
+        "W8HKP1ANTZnk2z4dxzmGv",
+        "l_xt3KSv8aUautsR5MoyD",
+        "audit-src-bocaranda-runrun-original-2016",
+        "audit-src-bocaranda-runrun-recovery-2016",
+        "audit-src-bocaranda-ap-2016",
+        "audit-src-bocaranda-x-728934852452585473",
+        "audit-src-bocaranda-x-728785408063098882",
+        "audit-src-bocaranda-x-728747441554640896",
+        "audit-src-bocaranda-x-728683784019808258"
+      ],
+      "unreachable_sources": [
+        "FfPVeLzMVbsNYPwzIbLTm",
+        "kUaGnoW0ua3c2MYGZ_8f9",
+        "audit-src-bocaranda-dfrlab-2026"
+      ],
+      "evidence": [
+        {
+          "source_id": "D44g0eLoaMXTWtRZhtrhH",
+          "quote": "el periodista explicó que “ambas cuentas fueron recuperadas. Estamos esperando por Twitter para recuperar el histórico de tweets y ver si nos permiten migrar los usuarios de la cuenta @NelsonBocarnda a la cuenta original @NelsonBocarAnda”.",
+          "shows": "Preserva declaración literal de la víctima; el origen debe ser victim_or_authority."
+        },
+        {
+          "source_id": "W8HKP1ANTZnk2z4dxzmGv",
+          "quote": "«9 de cada 10 dólares que me paga la @CIA van a mi bolsillo», dice uno de los tuits publicados en la cuenta @CachorroDeLaCIA. El periodista ya recuperó su cuenta.",
+          "shows": "El medio reproduce el mensaje falso observado en la cuenta comprometida."
+        },
+        {
+          "source_id": "l_xt3KSv8aUautsR5MoyD",
+          "quote": "\"Agradecido por todo el apoyo recibido tras el hackeo. La libertad de expresión es el mayor temor de un gobierno corrupto y opresor\", explicó Bocaranda en su última publicación en la red social.",
+          "shows": "Cita directa del periodista confirmando el hackeo: aplica regla de palabras preservadas."
+        },
+        {
+          "source_id": "audit-src-bocaranda-runrun-original-2016",
+          "quote": "Hasta el momento de la publicación de esta nota, la cuenta no había sido recuperada. Los hackers comenzaron a postear mensajes falsos durante los primeros minutos y, posteriormente, borraron todos los tuits del perfil del periodista.",
+          "shows": "El medio dirigido por la víctima relata efectos concretos del compromiso."
+        },
+        {
+          "source_id": "audit-src-bocaranda-runrun-recovery-2016",
+          "quote": "El director de Runrun.es pudo recuperar su cuenta, pero perdió los dos millones de seguidores que tenía.",
+          "shows": "El medio vinculado a la víctima documenta recuperación y efectos pendientes."
+        },
+        {
+          "source_id": "audit-src-bocaranda-ap-2016",
+          "quote": "\"Los ....rojos (chavistas) me robaron los 2 millones de seguidores...estoy hablando con Twitter para recuperarlos\", escribió, horas después.",
+          "shows": "AP preserva reconocimiento del afectado; la acusación política no prueba identidad del atacante."
+        },
+        {
+          "source_id": "audit-src-bocaranda-x-728934852452585473",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "El enlace carga sólo suspensión: no se recuperan nuevas palabras de la víctima."
+        },
+        {
+          "source_id": "audit-src-bocaranda-x-728785408063098882",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "El enlace carga sólo suspensión: no se recuperan nuevas palabras de la víctima."
+        },
+        {
+          "source_id": "audit-src-bocaranda-x-728747441554640896",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "El enlace carga sólo suspensión: no se recuperan nuevas palabras de la víctima."
+        },
+        {
+          "source_id": "audit-src-bocaranda-x-728683784019808258",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "El enlace carga sólo suspensión: no se recuperan nuevas palabras de la víctima."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Los cuatro enlaces X sólo muestran suspensión, aunque fetch.py los marca OK. AP preserva la acusación política de Bocaranda sin probar autoría. La copia de SIM es un relato del entorno de la víctima, no una conclusión respaldada por registros del operador."
+    },
+    {
+      "id": "YG6r6aiURg85ffqxLrVbe",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "es20261013-b02-bcv-gold-xpointer": "independent"
+        },
+        "evidence_level": "corroborated",
+        "evidence_reason_es": "Un monitor de seguridad describe un análisis de muestras JSON, sus formatos de identificación y marcas de tiempo, lo que corrobora parcialmente el material divulgado. El BCV no confirma el incidente y ese análisis no demuestra la procedencia, la totalidad de los registros ni el acceso a su red interna.",
+        "evidence_reason_en": "A security monitor describes an analysis of JSON samples, their identification formats and timestamps, partially corroborating the disclosed material. The BCV does not confirm the incident, and that analysis does not establish provenance, the full set of records or access to its internal network."
+      },
+      "justification": "El aviso exacto de VECERT no se limita a repetir la cifra: presenta análisis de objetos JSON, codificación V-/J- y conversión de tiempos Unix. Eso cumple la regla de análisis independiente de muestras, aun con su rótulo unconfirmed. CryptoNews lo reproduce; sigue relay. La atribución permanece baja.",
+      "checked_sources": [
+        "YeGHB3fzWkjti-v4Ty_6i",
+        "WEA90m-auihF6JZ5mnuHx",
+        "es20261013-b02-bcv-gold-xpointer"
+      ],
+      "unreachable_sources": [
+        "M-4atVesR3YWxBzeKxDIz",
+        "WeTmStWs0d7KwDApuJJE5"
+      ],
+      "evidence": [
+        {
+          "source_id": "YeGHB3fzWkjti-v4Ty_6i",
+          "quote": "Según VECERT Analyzer, el análisis forense de esas muestras arroja lo que la firma denomina un «índice de veracidad crítico» que sustentaría la autenticidad del lote completo.",
+          "shows": "El medio reproduce análisis atribuido a VECERT; no hace su propia verificación."
+        },
+        {
+          "source_id": "WEA90m-auihF6JZ5mnuHx",
+          "quote": "Threat Intelligence Alert: Bancrecer Venezuela Data Breach\nVictim: Bancrecer (Venezuela) 🇻🇪",
+          "shows": "Fuente sobre una entidad distinta; contexto ajeno a la Plataforma de Oro del BCV."
+        },
+        {
+          "source_id": "es20261013-b02-bcv-gold-xpointer",
+          "quote": "The digital forensic analysis of the JSON objects exposed as samples (PoC) yields a critical veracity index that supports the authenticity of the batch:",
+          "shows": "VECERT declara haber analizado muestras, superando la mera reproducción de un reclamo."
+        },
+        {
+          "source_id": "es20261013-b02-bcv-gold-xpointer",
+          "quote": "The fe_registro field implements timestamps in Unix millisecond format, the chronological conversion of which demonstrates the actual progression of the system.",
+          "shows": "Publica una comprobación específica del contenido; sustenta corroboración limitada, no confirmación oficial."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El análisis de consistencia es limitado y no demuestra que todo el lote sea auténtico. WEA90m-auihF6JZ5mnuHx habla de Bancrecer y debe desvincularse editorialmente del caso Oro Soberano."
+    },
+    {
+      "id": "psuv-nueva-esparta-defacement-claim-2024-08-21",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VenariX atribuye explícitamente una alteración del sitio regional a CyberHuntersOp, Anonymous y GhostSec; FxTwitter preserva el mismo texto y dos adjuntos. No son testigos separados. El comunicado MPPRE es anterior y general; no reconoce el sitio regional. Defacement C y atribución mediática baja se mantienen.",
+      "checked_sources": [
+        "discovery-source-cd9c528e593cb2917fc38836",
+        "discovery-source-5f408c2daffe377f338ad4f1",
+        "discovery-source-811d20dddfce47cd282880fa",
+        "discovery-source-5f3db6ca07c77f16a8335467",
+        "deep-source-a03cadd89e1b4473f31d9e68",
+        "deep-source-3839df34d84ac30edcb6a40b"
+      ],
+      "unreachable_sources": [
+        "discovery-source-3a7ae0e10b03c892ec73d578"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-cd9c528e593cb2917fc38836",
+          "quote": "#CyberHuntersOp #Anonymous y #GhostSec desconfiguran el sitio web del #PSUV - Partido Socialista Unido de #Venezuela 🇻🇪, en Nueva Esparta ( @PartidoPSUV )...",
+          "shows": "El monitor nombra actores y efecto, sin demostrar observación propia del servidor."
+        },
+        {
+          "source_id": "discovery-source-5f408c2daffe377f338ad4f1",
+          "quote": "#CyberHuntersOp #Anonymous y #GhostSec desconfiguran el sitio web del #PSUV - Partido Socialista Unido de #Venezuela 🇻🇪, en Nueva Esparta (@PartidoPSUV)...",
+          "shows": "El espejo conserva el mismo aviso; no añade testigo independiente."
+        },
+        {
+          "source_id": "discovery-source-811d20dddfce47cd282880fa",
+          "quote": "al sistema Patria, el país bajo ataque cibernético",
+          "shows": "La declaración trata CNE/Patria y el contexto nacional, sin nombrar el sitio regional PSUV."
+        },
+        {
+          "source_id": "discovery-source-5f3db6ca07c77f16a8335467",
+          "quote": "<script async src=\"https://telegram.org/js/telegram-widget.js?24\" data-telegram-post=\"AnonymousVzla/322\" data-width=\"100%\"></script>",
+          "shows": "Sólo se recupera el widget; no hay texto legible que verifique la alteración regional."
+        },
+        {
+          "source_id": "deep-source-a03cadd89e1b4473f31d9e68",
+          "quote": "w^w^w^w^w^w^w^w^w^w^w^w^w^w^w^w^w^w^w^w^w^w^w^w^w^w_",
+          "shows": "Fragmento binario de imagen, no contenido legible del sitio: no se usa como verificación nueva."
+        },
+        {
+          "source_id": "deep-source-3839df34d84ac30edcb6a40b",
+          "quote": "pD{K,{k,{k,{k,[k$[k,{k,{k,{k,{k$[k,{k${k$[k$[k${k${k$[k$[k$[k$[k$[j",
+          "shows": "La extracción de la segunda imagen también es binaria; no aporta cita visual verificable."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El post YourAnonANhack está inaccesible; Telegram sólo devuelve el widget. Las dos imágenes se recuperaron como binario sin texto verificable: las citas documentan esa limitación, no una inspección visual nueva. No se infiere fecha de actividad de las imágenes."
+    },
+    {
+      "id": "sandy-aveledo-ddos-2023-ipys",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El PDF de IPYS se descargó pero fetch.py guardó su estructura binaria, sin una frase legible de Sandy Aveledo; Aporrea devuelve 403. No puedo comprobar contacto del monitor con la víctima para elevar a B. La clasificación DDoS y C se conserva a partir del reporte documentado, sin agregar un atacante.",
+      "checked_sources": [
+        "audit-src-sandy-aveledo-ddos-2023-ipys-1"
+      ],
+      "unreachable_sources": [
+        "audit-src-sandy-aveledo-ddos-2023-ipys-2"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-sandy-aveledo-ddos-2023-ipys-1",
+          "quote": "2024-05-16T11:36:16-04:00 \n 2024-05-16T11:36:19-04:00",
+          "shows": "Metadata del PDF recuperado como binario: documenta descarga, no verificación de DDoS."
+        }
+      ],
+      "confidence": "low",
+      "notes": "La falta de telemetría no impide por sí sola B: si se recupera texto legible que documente verificación o contacto de IPYS, debe reevaluarse su origen. La metadata PDF citada no prueba el ataque."
+    },
+    {
+      "id": "pcsfoOIJN7m2d4mOfQzfZ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La cuenta notalive publica el supuesto archivo gubernamental y enumera columnas personales, con contacto Telegram, sin muestra verificable ni explicación de extracción. Es una oferta de datos, por lo que data_leak C se mantiene. El papel de facilitador y actor_claim bajo reflejan correctamente lo que el usuario hace público.",
+      "checked_sources": [
+        "Ln2-z5vZlHF_OtDkHZR6p"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "Ln2-z5vZlHF_OtDkHZR6p",
+          "quote": "GOBIERNO BOLIVARIANO DE VENEZUELA \n LÍNEAS: 11381\n FORMATO: .db\nheaders:",
+          "shows": "La oferta identifica rótulo, formato y cantidad alegada; no demuestra extracción."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tbguardians-movilnet-web-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "IT Projects describe reemplazo de portadas y añade movilnet.com.ve a su lista de objetivos de ese ataque; respalda una alegación de defacement, aunque no una observación por víctima. Maduradas sólo dice hackeo y Runrun no individualiza Movilnet. Las declaraciones GSM/NIC.ve son contexto distinto y no elevan C.",
+      "checked_sources": [
+        "tbguardians-movilnet-web-2017-08-07-source-2",
+        "tbguardians-movilnet-web-2017-08-07-source-3",
+        "tbguardians-movilnet-web-2017-08-07-source-4",
+        "tbguardians-movilnet-web-2017-08-07-source-5",
+        "tbguardians-movilnet-web-2017-08-07-source-6"
+      ],
+      "unreachable_sources": [
+        "tbguardians-movilnet-web-2017-08-07-source-1"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-movilnet-web-2017-08-07-source-2",
+          "quote": "En los portales atacados reemplazaron los páginas principales dejando mensajes donde se invitaba a unirse “a las unidades militares y/o policiales declaradas en rebeldía”, colgaron el video del discurso final del El Gran Dictador de Charles Chaplin.",
+          "shows": "Describe el efecto de la campaña cuya lista incluye movilnet.com.ve; sustenta el tipo alegado."
+        },
+        {
+          "source_id": "tbguardians-movilnet-web-2017-08-07-source-3",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "La lista citada dice Movistar y no Movilnet; no sirve para autenticar este portal."
+        },
+        {
+          "source_id": "tbguardians-movilnet-web-2017-08-07-source-4",
+          "quote": "“En este contexto, estamos suponiendo obviamente que se trató de un tercer sabotaje, así como el ataque a NIC.ve, los nueve cortes de fibra en 36 horas y esta falla en Movilnet que dejó sin comunicación a 7 millones de los 13 millones de celulares en las últimas 13 o 14 horas”.",
+          "shows": "Se refiere a telefonía GSM, fibra y DNS, sin demostrar una alteración del portal Movilnet."
+        },
+        {
+          "source_id": "tbguardians-movilnet-web-2017-08-07-source-5",
+          "quote": "“These terrorist actions which affected the Movilnet’s GSM platform on Wednesday left without communication seven of the state operator’s 13 million users,” Science and Technology Minister Hugbel Roa said.",
+          "shows": "Confirmación de otro efecto, telefonía GSM, no de movilnet.com.ve."
+        },
+        {
+          "source_id": "tbguardians-movilnet-web-2017-08-07-source-6",
+          "quote": "También se reportó el hackeo en las páginas web de Cantv, Movilnet, TSJ, Cicpc, INCE e INTT .",
+          "shows": "Incluye Movilnet en un reporte agregado sin individualizar su condición técnica."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La lista repite movilnet.com.ve; no implica dos incidentes. No trasladar a este portal la confirmación oficial de la interrupción GSM posterior ni del ataque DNS en general."
+    }
+  ]
+}

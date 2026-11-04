@@ -1,0 +1,754 @@
+{
+  "batch": "01",
+  "reviews": [
+    {
+      "id": "5Ep37g35MsaL7DZvaKYZr",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "AnonymousVene10 anuncia accesos obtenidos dentro de una campaña masiva. Es una publicación del reclamante, sin validación universitaria: data_leak/C y perpetrador por reivindicación baja son coherentes. Check Point no es recuperable y su contexto general no eleva el nivel.",
+      "checked_sources": [
+        "lK2jsqKvDkcvb90cSXHW0"
+      ],
+      "unreachable_sources": [
+        "9azUfvjchqApsA3seZ6bC"
+      ],
+      "evidence": [
+        {
+          "source_id": "lK2jsqKvDkcvb90cSXHW0",
+          "quote": "Los datos obtenidos revelan un panorama alarmante, que pronto será compartido con el público para que puedan examinar los accesos comp… / X Post Log in Sign up Post Log in Sign up ANONYMOUS VENEZUELA on X: \"🚨 NOTICIA DE ÚLTIMA HOR",
+          "shows": "El publicador anuncia datos y accesos; no acredita su autenticidad ni confirmación de UBA."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La extracción no permite autenticar captura ni credenciales. No se reproducen valores sensibles."
+    },
+    {
+      "id": "saime-foreign-ids-2026-08",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT presenta una oferta de registros E- y DailyDarkWeb advierte que no está verificada. Ninguno valida ciudadanos ni confirma acceso al SAIME. Se sostiene filtración/venta C; el vendedor sólo queda como facilitador atribuido por cobertura secundaria.",
+      "checked_sources": [
+        "discovery-source-d1362f3f013852b7d286270c",
+        "discovery-source-5001083ecdb6c60fd8a14bb5",
+        "discovery-source-54b3d110375fe28e754d6b18",
+        "discovery-source-2752e58f38d3961317cb8b85"
+      ],
+      "unreachable_sources": [
+        "discovery-source-af6f195077f4be22f1491a4d",
+        "deep-source-fbca22dd29b2dca7bebd3708"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-d1362f3f013852b7d286270c",
+          "quote": "Through perimeter technical monitoring of cyber intelligence sources and cybercriminal communities, an offer published by the threat actor registered as malconguerra2 has been detected. In the post, the attacker claims to possess ",
+          "shows": "Describe detección de una oferta del vendedor, sin verificar la extracción."
+        },
+        {
+          "source_id": "discovery-source-5001083ecdb6c60fd8a14bb5",
+          "quote": "There is currently no official confirmation from SAIME or Venezuelan authorities regarding the authenticity or scope of the alleged dataset. The claim should be treated as unverified until corroborated through additional technical",
+          "shows": "DailyDarkWeb reconoce falta de confirmación oficial y exige corroboración adicional."
+        },
+        {
+          "source_id": "discovery-source-54b3d110375fe28e754d6b18",
+          "quote": "Through perimeter technical monitoring of cyber intelligence sources and cybercriminal communities, an offer published by the threat actor registered as malconguerra2 has been detected. In the post, the attacker claims to possess ",
+          "shows": "El JSON reproduce la alerta VECERT y no aporta una segunda comprobación."
+        },
+        {
+          "source_id": "discovery-source-2752e58f38d3961317cb8b85",
+          "quote": "There is currently no official confirmation from SAIME or Venezuelan authorities regarding the authenticity or scope of the alleged dataset. The claim should be treated as unverified until corroborated through additional technical",
+          "shows": "El espejo mantiene la salvedad del mismo post; sigue siendo relay."
+        }
+      ],
+      "confidence": "high",
+      "notes": "VECERT describe una muestra visible; no inspeccionada debe entenderse como limitación de validación, no inexistencia de muestra anunciada."
+    },
+    {
+      "id": "go4OXc2UOWw2XMqkFSBAZ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "FIDH y OMCT describen publicaciones difamatorias desde el Facebook de Prado; Front Line Defenders documenta también la pérdida de control, con fecha diferente. Son monitores sin cita literal de la víctima que permita A. B y toma de cuenta se mantienen; no se identifica autor técnico.",
+      "checked_sources": [
+        "08zLjeus3uGjMMCHY5CNm",
+        "0T5YyCoMBmx-s_5C3thMm",
+        "haGz-fcxVL9awMh9oSpP4",
+        "K_AQDFcdabnRUJhcIFfTb",
+        "audit-src-humberto-prado-amnesty-2016",
+        "audit-src-humberto-prado-omct-2016"
+      ],
+      "unreachable_sources": [
+        "ah4XV8ZbsVJKGJUttxsHW"
+      ],
+      "evidence": [
+        {
+          "source_id": "08zLjeus3uGjMMCHY5CNm",
+          "quote": "Según las informaciones recibidas, en la tarde del 26 de abril de 2016, la cuenta personal de Facebook del Sr. Humberto Prado fue hackeada y desde su cuenta fueron publicadas informaciones falsas y fotografías acusándole de estar ",
+          "shows": "La alerta documenta hackeo de Facebook y mensajes difamatorios el 26 de abril."
+        },
+        {
+          "source_id": "0T5YyCoMBmx-s_5C3thMm",
+          "quote": "Ese mismo día, la cuenta de Facebook del defensor fue hackeada y utilizada para difundir información falsa y difamatoria. Sobre Humberto Prado Sifontes Humberto Prado Sifontes es el Director of the Observatorio Venezolano de Prisi",
+          "shows": "El monitor relata uso de Facebook para difamación, sin atribución técnica."
+        },
+        {
+          "source_id": "haGz-fcxVL9awMh9oSpP4",
+          "quote": "On the same day, the Facebook account of the human rights defender was hacked and used to spread false and defamatory information. Front Line Defenders condemns the false and defamatory allegations against human rights defender Hu",
+          "shows": "La versión inglesa respalda el efecto sin preservar palabras directas del afectado."
+        },
+        {
+          "source_id": "K_AQDFcdabnRUJhcIFfTb",
+          "quote": "OMCT | Actos de difamación acontecidos contra el Sr. Humberto Prado… Español Search OMCT Buscar Haga un donativo Quiénes somos ¿Qué es la tortura? ¿Quiénes son los torturadores? Gobernanza Equipo Oficinas Informe anual Nuestras Co",
+          "shows": "El recurso es una alerta sobre difamación que no acredita aquí el episodio Facebook de 2016."
+        },
+        {
+          "source_id": "audit-src-humberto-prado-amnesty-2016",
+          "quote": ">/XObject >/ProcSet[/PDF/Text/ImageB/ImageC/ImageI] >>/MediaBox[ 0 0 595.25 841.88] /Contents 4 0 R/Group >/Tabs/S/",
+          "shows": "El caché guarda sintaxis PDF sin texto legible; este fragmento no demuestra el incidente."
+        },
+        {
+          "source_id": "audit-src-humberto-prado-omct-2016",
+          "quote": "Segúnlas informaciones recibidas, en la tarde del 26 de abril de 2016, la cuentapersonal de Facebook del Sr. Humberto Prado fue hackeada y desde sucuenta fueron publicadas informaciones falsas y fotografías acusándole de estarfina",
+          "shows": "La alerta correcta OMCT relata publicaciones desde Facebook; documentación independiente de monitor."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Amnistía fue descargada como PDF sin decodificar. No se validó el contenido sustantivo de ese archivo; B descansa en los monitores HTML legibles."
+    },
+    {
+      "id": "tbguardians-ivss-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "IT Projects describe reemplazo de páginas y enumera IVSS.GOB.VE; 14ymedio/EFE nombra al Seguro Social entre objetivos reclamados. Eso permite defacement alegado sin observación individual. C y reivindicación baja evitan convertir una lista de campaña en confirmación del IVSS.",
+      "checked_sources": [
+        "tbguardians-ivss-2017-08-07-source-2",
+        "tbguardians-ivss-2017-08-07-source-4"
+      ],
+      "unreachable_sources": [
+        "tbguardians-ivss-2017-08-07-source-1",
+        "tbguardians-ivss-2017-08-07-source-3"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-ivss-2017-08-07-source-2",
+          "quote": "En los portales atacados reemplazaron los páginas principales dejando mensajes donde se invitaba a unirse “a las unidades militares y/o policiales declaradas en rebeldía”, colgaron el video del discurso final del El Gran Dictador ",
+          "shows": "El efecto atribuido a la campaña es modificación de contenido público."
+        },
+        {
+          "source_id": "tbguardians-ivss-2017-08-07-source-2",
+          "quote": "http://IVSS.GOB.VE http://INTT.GOB.VE http://INCES.GOB.VE http://FONA.GOB.VE http://saime.gob.ve http://inpsasel.gob.ve http://movilnet.com.ve http://Presidenci",
+          "shows": "La lista incluye el dominio del IVSS sin una captura individual."
+        },
+        {
+          "source_id": "tbguardians-ivss-2017-08-07-source-4",
+          "quote": "el Seguro Social y el instituto de transporte. La misma suerte corrieron varios sitios web de los cuerpos de seguridad del Estado, entre ellos el de la policía científica, la Policía Nacional, el Ejército, la Armada y despachos es",
+          "shows": "EFE nombra al Seguro Social, sin identificar qué efecto comprobó en ese portal."
+        }
+      ],
+      "confidence": "high",
+      "notes": "EFE constató indisponibilidad en muchas páginas, pero no individualiza el estado del IVSS; no basta para B."
+    },
+    {
+      "id": "l4lRNuFi3Yqdq3Fpp9Gpb",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "X devuelve únicamente un aviso de suspensión y VECERT no carga. No hay efecto recuperable para confirmar una filtración ni una reivindicación de vansel. Other/undetermined con C refleja una referencia heredada, pero la asociación nominal debe ser reconsiderada por el orquestador.",
+      "checked_sources": [
+        "xlTe3QmVaoKcKpWhKYAs8"
+      ],
+      "unreachable_sources": [
+        "vecert-dates-source-a3024e3ab491bfbe17c5ca70"
+      ],
+      "evidence": [
+        {
+          "source_id": "xlTe3QmVaoKcKpWhKYAs8",
+          "quote": "This post is from a suspended account. Log in or sign up for X See what’s happening and jo",
+          "shows": "Es una barrera de cuenta suspendida, sin contenido de un reclamo de UBA."
+        }
+      ],
+      "confidence": "low",
+      "notes": "El vínculo perpetrator/actor_claim con vansel carece de respaldo recuperable: la URL es de @0xlpl0it y sólo dice “This post is from a suspended account.” No se demuestra equivalencia entre ambas identidades; revisar o retirar el vínculo."
+    },
+    {
+      "id": "n33-ibeyise-pacheco-twitter-2011-09",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CPJ identifica a Pacheco entre las cuentas por las que N33 se adjudicó responsabilidad. Espacio Público la incluye entre los usuarios despojados; el informe anual aporta contexto agregado. Toma de cuenta B se sostiene sin palabras directas de Pacheco ni método probado, y la reivindicación de N33 queda en confianza baja.",
+      "checked_sources": [
+        "audit-src-n33-ibeyise-pacheco-twitter-2011-09-1",
+        "audit-src-n33-ibeyise-pacheco-twitter-2011-09-2",
+        "audit-src-n33-ibeyise-pacheco-twitter-2011-09-3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-n33-ibeyise-pacheco-twitter-2011-09-1",
+          "quote": "N33 took credit for hacking the Twitter accounts of Ibéyise Pacheco, a prominent opposition journalist, and writer Leonardo Padrón. Reporter Nelson Bocaranda has been targeted by hackers. (Reuters/Jorge Silva) Another hacking vict",
+          "shows": "CPJ nombra a Pacheco y separa autoría reivindicada de prueba técnica."
+        },
+        {
+          "source_id": "audit-src-n33-ibeyise-pacheco-twitter-2011-09-2",
+          "quote": "Los periodistas Ibéyise Pacheco, Berenice “la bicha” Gómez y Jesús Torrealba “Radar de los Barrios”; el politólogo (humorista) Laureano Márquez; el escritor Leonardo Padrón y el dirigente político Eduardo Semtei han sufrido el despojo de sus cuentas en dicha red social por parte de un grupo de personas que ha calificado de “indebido” el uso que le dan a sus cuentas los usuarios afectados. Acorde con N33, desde estas cuentas “se atacó de distintas",
+          "shows": "El monitor registra pérdida de cuentas incluida Pacheco, sin cita directa de ella."
+        },
+        {
+          "source_id": "audit-src-n33-ibeyise-pacheco-twitter-2011-09-3",
+          "quote": "mulado del período 2002-2011 es de 201 violaciones por año y la cifra registrada en el año 2011 está entre las 3 más altas desde el año 2002. El promedio de casos por semana alcanzó la cifra de 4.3 casos con denuncias de violación",
+          "shows": "El informe presenta cifras generales de libertad de expresión, no confirmación individual de Pacheco."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "guaicaipuro-claim-2026-09-14",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Dark Web Informer atribuye a malconguerra2 la posesión de un corpus municipal y deja autenticidad y alcance sin verificar. VECERT aporta una lista preventiva con otra grafía del alias. No hay reconocimiento municipal: data_leak/C y facilitador de baja confianza son proporcionales al relato de posesión de datos.",
+      "checked_sources": [
+        "discovery-source-74643159f33a7c318df9eb7d",
+        "discovery-source-067fa879248928bce87cadc2",
+        "discovery-source-65d610c70d96f406a564d8e4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-74643159f33a7c318df9eb7d",
+          "quote": "A forum actor using the handle malconguerra2 claims to have obtained approximately 50 GB of data associated with the municipality, including personal information records and confidential government documents. ⠀ Claimed exposed mat",
+          "shows": "Se alega posesión de datos; no que el vendedor ejecutara la intrusión."
+        },
+        {
+          "source_id": "discovery-source-067fa879248928bce87cadc2",
+          "quote": "The breach claim, file counts, authenticity of the dataset, and full scope of the exposed information have not been independently verified.\\n⠀\\n💥 No delays. No ",
+          "shows": "El espejo del post conserva el descargo de no verificación independiente."
+        },
+        {
+          "source_id": "discovery-source-65d610c70d96f406a564d8e4",
+          "quote": "Victim: GUAICAIPURO MUNICIPALITY | Threat Actor: malconguera2 | Country: Venezuela 🇻🇪 Victim: NetUNO Infrastructure network | Threat Actor: TerroahOve",
+          "shows": "VECERT repite objetivo y alias en una lista explícitamente no confirmada."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Se conserva la discrepancia malconguera2/malconguerra2 como grafía de fuente, sin crear o fusionar identidades."
+    },
+    {
+      "id": "tbguardians-intt-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "INTT figura en IT Projects dentro de una campaña descrita como sustitución de páginas; EFE y Maduradas mencionan al instituto en sus listados. Los artefactos del CNE no validan el portal de transporte. Defacement/C refleja el efecto alegado; la reivindicación de The Binary Guardians sigue en confianza baja.",
+      "checked_sources": [
+        "tbguardians-intt-2017-08-07-source-2",
+        "tbguardians-intt-2017-08-07-source-4",
+        "tbguardians-intt-2017-08-07-source-5"
+      ],
+      "unreachable_sources": [
+        "tbguardians-intt-2017-08-07-source-1",
+        "tbguardians-intt-2017-08-07-source-3"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-intt-2017-08-07-source-2",
+          "quote": "En los portales atacados reemplazaron los páginas principales dejando mensajes donde se invitaba a unirse “a las unidades militares y/o policiales declaradas en rebeldía”, colgaron el video del discurso final del El Gran Dictador ",
+          "shows": "El relato atribuye alteración de páginas sin observación individual del INTT."
+        },
+        {
+          "source_id": "tbguardians-intt-2017-08-07-source-2",
+          "quote": "http://INTT.GOB.VE http://INCES.GOB.VE http://FONA.GOB.VE http://saime.gob.ve http://inpsasel.gob.ve http://movilnet.com.ve http://Presidencia.gob.ve http://mov",
+          "shows": "INTT aparece en la relación secundaria de objetivos del defacement."
+        },
+        {
+          "source_id": "tbguardians-intt-2017-08-07-source-4",
+          "quote": "el Seguro Social y el instituto de transporte. La misma suerte corrieron varios sitios web de los cuerpos de seguridad del Estado, entre ellos el de la policía científica, la Policía Nacional, el Ejército, la Armada y despachos es",
+          "shows": "EFE menciona transporte sin medición o captura individual."
+        },
+        {
+          "source_id": "tbguardians-intt-2017-08-07-source-5",
+          "quote": "También se reportó el hackeo en las páginas web de Cantv, Movilnet, TSJ, Cicpc, INCE e INTT . El pasado 31 de julio, la página web del CNE también sufrió el mismo ataque, después d",
+          "shows": "Maduradas enumera INTT; la captura y el mensaje descritos son del CNE."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Mensajes oficiales de Asamblea y capturas del CNE corresponden a otras víctimas; no convierten el relato INTT en evidencia oficial."
+    },
+    {
+      "id": "tbguardians-inpsasel-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "IT Projects incluye inpsasel.gob.ve y atribuye modificación de contenido a la campaña. No demuestra que este dominio mostrara el mensaje, pero transmite un efecto alegado. C es correcto; la atribución por reporte mediático de confianza baja distingue esta lista de una reivindicación específica del actor.",
+      "checked_sources": [
+        "tbguardians-inpsasel-2017-08-07-source-2"
+      ],
+      "unreachable_sources": [
+        "tbguardians-inpsasel-2017-08-07-source-1"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-inpsasel-2017-08-07-source-2",
+          "quote": "En los portales atacados reemplazaron los páginas principales dejando mensajes donde se invitaba a unirse “a las unidades militares y/o policiales declaradas en rebeldía”, colgaron el video del discurso final del El Gran Dictador ",
+          "shows": "La cobertura afirma sustitución de contenido en la campaña que incluye INPSASEL."
+        },
+        {
+          "source_id": "tbguardians-inpsasel-2017-08-07-source-2",
+          "quote": "http://inpsasel.gob.ve http://movilnet.com.ve http://Presidencia.gob.ve http://movilnet.com.ve http://Directv.com.ve http://farmatodo.com.ve http://mercadolibre.com.ve ht",
+          "shows": "El dominio está en una lista secundaria, sin artefacto de su estado individual."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El Pitazo fue inaccesible; su mención de Inpsaasel no se considera comprobación independiente."
+    },
+    {
+      "id": "comanditos-phishing-2024",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VE sin Filtro contrasta el formulario legítimo y el fraudulento y describe la exigencia adicional de correo. El Diario y Cazadores preservan las palabras de Rocha sobre registros engañados en una página paralela. A se sostiene por ese reconocimiento del señuelo, sin confirmar hackeo del registro legítimo ni robo posterior.",
+      "checked_sources": [
+        "discovery-source-278f78570f4bf31d23ba3bf9",
+        "discovery-source-88ad7069d50aa8a2170d4ebf",
+        "discovery-source-eba496d4612496ec7fcbce36",
+        "discovery-source-da7442c7ee5fa34527bb646a"
+      ],
+      "unreachable_sources": [
+        "discovery-source-1272208c08d8d299afce9790",
+        "discovery-source-0872bb0a92226db9bac501c0"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-278f78570f4bf31d23ba3bf9",
+          "quote": "Este formulario solicita exactamente la misma información que el formulario auténtico administrado por el equipo de María Corina Machado, pero con una diferencia clave: este formulario fraudulento obliga a los usuarios a compartir su dirección de correo electrónico desde el cual se está llenando el formulario. Además, este formulario falso incluye una pregunta adicional que no aparece en el auténtico: “Apoyarías actividades de calle”, c",
+          "shows": "El investigador compara ambos formularios y explica la captura adicional de correo."
+        },
+        {
+          "source_id": "discovery-source-88ad7069d50aa8a2170d4ebf",
+          "quote": "/W [0 [443.359 0 0 0 248.047 257.812 320.312 615.723 0 732.422 622.07 174.805 342.285 348.145 430.664 567.383 ",
+          "shows": "El caché contiene sintaxis PDF sin texto extraído; no permite comprobar el contenido del informe."
+        },
+        {
+          "source_id": "discovery-source-eba496d4612496ec7fcbce36",
+          "quote": "Sucede que el régimen creó una página alternativa de registro, es decir, un link y una página paralela tramposa y engañosa , con unas cuentas falsas para confundir a la gente, donde algunos inocentemente comenzaron a registrarse». Perkins Rocha, vocero Comando con Venezuela Rocha, vocero de los “Com",
+          "shows": "La cita del vocero reconoce el registro falso, no un compromiso del portal original."
+        },
+        {
+          "source_id": "discovery-source-da7442c7ee5fa34527bb646a",
+          "quote": "El régimen creó una página alternativa al registro, es decir un link y una página paralela y tramposa y engañosa con unas cuentas falsas para confundir a la gente, donde algunos inocentemente comenzaron a registrarse”, explicó Rocha en una transmisión que hizo en Youtube este 28 de junio. Etiquetado",
+          "shows": "El Diario preserva reconocimiento literal de Rocha sobre personas que se registraron engañadas."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "YouTube fue inaccesible y el PDF no se decodificó. La confirmación se apoya en las citas legibles de las publicaciones."
+    },
+    {
+      "id": "3P32wC-JM5wnfqAxAuFJI",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "piIijtuAGVrVUFMOdKWyX": "victim_or_authority",
+          "NU92Yd2aqqB10V21YoVkU": "victim_or_authority"
+        }
+      },
+      "justification": "La versión española de LatAm Journalism Review cita literalmente a Poliszuk sobre accesos intermitentes, igual que la inglesa. Caracas Chronicles entrevista y cita a Batiz. Sus orígenes deben conservar la voz de la víctima. OONI e IPYS aportan mediciones: A sigue justificado sin transformar las anomalías en DDoS.",
+      "checked_sources": [
+        "gt73j56U-AbET1mL2h1R6",
+        "piIijtuAGVrVUFMOdKWyX",
+        "XZBQzZy2gdIazSAdEcxx2",
+        "NU92Yd2aqqB10V21YoVkU",
+        "audit-src-3P32wC-JM5wnfqAxAuFJI-7",
+        "audit-src-3P32wC-JM5wnfqAxAuFJI-9",
+        "audit-row77-x-armando-1027628606581817344",
+        "audit-row77-x-elpitazo-1031243048586539008",
+        "audit-row77-x-vesinfiltro-1028975238216916993",
+        "audit-row77-x-ipys-1029165159535849472",
+        "audit-row77-x-ipys-1029165505406558209"
+      ],
+      "unreachable_sources": [
+        "zN01W6q_nLuzj8in6MoSH",
+        "audit-src-3P32wC-JM5wnfqAxAuFJI-8",
+        "audit-row77-efecto-2019"
+      ],
+      "evidence": [
+        {
+          "source_id": "gt73j56U-AbET1mL2h1R6",
+          "quote": "Since the block of Aug. 1 to date, we have seen that page visits have been reduced by 50%,\" César Batiz, director of El Pitazo, told the Knight Center . He added that since then, they have h",
+          "shows": "El director de El Pitazo reconoce el bloqueo y la reducción de visitas."
+        },
+        {
+          "source_id": "piIijtuAGVrVUFMOdKWyX",
+          "quote": "A ratos puedes ver una página y en otros no o, al mismo tiempo, se puede ver en una zona pero en otras no”, añadió. El periodista calificó esta nueva modalidad como un nuevo mecanismo de censura sofisticad",
+          "shows": "Poliszuk explica literalmente los problemas de acceso; cuenta como voz de víctima."
+        },
+        {
+          "source_id": "XZBQzZy2gdIazSAdEcxx2",
+          "quote": "The people of IPYS Venezuela , in collaboration with Venezuela Inteligente and the OONI (Open Observatory of Network Interference) have confirmed that Venezuelan ISPs like Cantv, Movistar and Digitel are indeed blocking Armando.Info after making a series of tests . This would make this site the latest casualty in the growing and problematic trend o",
+          "shows": "Caracas Chronicles transmite resultados de investigadores; depende de ese trabajo técnico."
+        },
+        {
+          "source_id": "NU92Yd2aqqB10V21YoVkU",
+          "quote": "I can guess, but I have no certainty with this lack of answers,” Batiz told CC. It’s possible that publishing uncomfortable stories for the government is behind it all; before the last block, El Pitaz",
+          "shows": "La entrevista preserva palabras de Batiz sobre el bloqueo y la ausencia de explicación."
+        },
+        {
+          "source_id": "audit-src-3P32wC-JM5wnfqAxAuFJI-7",
+          "quote": "Censorship methods: DNS tampering & HTTP blocking Key Findings Media censorship appears to be quite pervasive, as a number of independent media websites were found to be blocked in Venezuela (primarily) by means of DNS tampering. Blocked news outlets include El Pitazo and El Nacional , while La Pati",
+          "shows": "OONI presenta mediciones de censura y nombra El Pitazo, evidencia independiente."
+        },
+        {
+          "source_id": "audit-src-3P32wC-JM5wnfqAxAuFJI-9",
+          "quote": "Cesar Batiz, su director, conversó con Prodavinci y explicó que desde la noche del pasado miércoles 1 de agosto se materializó un nuevo bloqueo a sus dominios DNS por parte de varias operadoras de internet “sin que la Comisión Nacional de Telecomunicaciones, Conatel, hubiese notificado la medida, lo que constituye una violación ",
+          "shows": "Prodavinci entrevista al director y recoge su denuncia de bloqueo por operadoras."
+        },
+        {
+          "source_id": "audit-row77-x-armando-1027628606581817344",
+          "quote": "¿Tienes problemas para ingresar a Armando.Info ? Recomendamos el uso de una VPN servicio que te permitirá ingresar a Armando.Info y a @ElPitazoTV youtu.be/IzxC6UPilqQ armando.info Armando.info 6:52 PM",
+          "shows": "La propia cuenta del medio ofrece VPN para superar problemas de acceso."
+        },
+        {
+          "source_id": "audit-row77-x-elpitazo-1031243048586539008",
+          "quote": "Como desde hace más de dos semanas fue bloqueado el acceso al portal de @ElPitazoTV, estaremos publicando nuestros reportajes especiales en @DiarioTalCual y @RunRunesWeb #ElPitazoResiste\" / X Post Log in Sign up Post Log in Sign up El Pitaz",
+          "shows": "El Pitazo reconoce directamente el bloqueo y anuncia publicación en otros medios."
+        },
+        {
+          "source_id": "audit-row77-x-vesinfiltro-1028975238216916993",
+          "quote": "Estamos estudiando el aparente #bloqueo de armando.info @ArmandoInfo en #cantv . Recordamos cómo evitar los bloqueos recientes en cantv: VE sin Filtro @vesinfiltro Jun 27, 2018 Así puedes evadir todos los #bloqueos presentes en #i",
+          "shows": "VE sin Filtro informa investigación de la anomalía, sin conclusión firme por sí sola."
+        },
+        {
+          "source_id": "audit-row77-x-ipys-1029165159535849472",
+          "quote": "detectaron que @ArmandoInfo, el único portal dedicado exclusivamente al periodismo de investigación en Venezuela, fue censurado por operadores de internet privados y estatales #13A\" / X Post Log in Sign up Post Log in Sign up IPYS Venezuela",
+          "shows": "IPYS atribuye la observación a trabajo con OONI y Venezuela Inteligente."
+        },
+        {
+          "source_id": "audit-row77-x-ipys-1029165505406558209",
+          "quote": "10 de los 22 test del @openobservatory que se corrieron este #13A determinaron bloqueos por HTTP a @Armandoinfo por parte de CANTV, Movistar y Digitel\" / X Post Log in Sign up Post Log in Sign up IPYS Venezuela on X: \"#A",
+          "shows": "El monitor publica resultados HTTP específicos de tres operadoras."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Availability/outage es una aproximación para censura selectiva. Se mantiene facilitador/researcher_assessment/medium para las operadoras, sin identificar al decisor administrativo."
+    },
+    {
+      "id": "7kusJF8Bj2OB79vQzvp0C",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Brinztech anuncia 76,5 MB a 500 dólares y Privalogy repite unas 349.000 filas al mismo precio. Ninguno muestra autenticación del conjunto o identifica vendedor. La prosa categórica no añade observación independiente: data_leak/C, dos relays y ausencia de actor son decisiones adecuadas.",
+      "checked_sources": [
+        "EPi-vZOyNrl1tbk3VT2Ap",
+        "-tn07MmEjcD7UtnfbFZp0"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "EPi-vZOyNrl1tbk3VT2Ap",
+          "quote": "A 76.5MB database dump, allegedly from the Venezuelan electronics retailer IVOO Electronics, is being sold on a hacker forum for $500 USD. The breach exposes the highly sensitive personal and account information of 349,031 customers. This is a critical data breach, as it contains a rich set of Personally Identifiable I",
+          "shows": "La pieza relata la venta y afirma impacto, sin presentar autenticación de la base."
+        },
+        {
+          "source_id": "-tn07MmEjcD7UtnfbFZp0",
+          "quote": "In IVOO’s case, 349,000 customer records were listed for sale on a hacker forum for a mere 500 dollars. Yes, just five hundred dollars for a complete package of identities, weakly hashed passwords, and personal profiles. The government leak exposed data from more than 11,000 individuals, p",
+          "shows": "El segundo texto repite conteo y precio del reclamo, sin demostrar origen ni autor."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "zyDNUoQJEOExpIjuG2rSY",
+      "verdict": "change",
+      "changes": {
+        "rsit_secondary": [],
+        "source_origins": {
+          "audit-row105-ipys-x-1606334698090815488": "context"
+        }
+      },
+      "justification": "Espacio Público entrevista al director y preserva la denuncia de hackeos en las cuentas alternativas: ese reconocimiento sostiene A y toma de cuenta. El post de IPYS sobre DNS nombra a Noticia y Punto. No debe generar una clasificación secundaria para Palpitar; corresponde a contexto ajeno al episodio.",
+      "checked_sources": [
+        "_pVmJzgTqSFFuQFkgtxvv",
+        "o6hxZE-N-AhYWpPo0urMM",
+        "audit-row105-palpitar-x-1603560741398880256",
+        "audit-row105-palpitar-x-1605343924419182593",
+        "audit-row105-palpitar-x-1607472675877707779",
+        "audit-row105-ipys-x-1606334698090815488"
+      ],
+      "unreachable_sources": [
+        "EX5CV5K1IIL7CGLeAPMES",
+        "yBtkswIQ__YONf8FByYS0"
+      ],
+      "evidence": [
+        {
+          "source_id": "_pVmJzgTqSFFuQFkgtxvv",
+          "quote": "la cuenta alterna informó sobre un hackeo que la eliminó de raíz. Por segunda vez abrimos una cuenta oficial llamada Palpitar Trujillano Oficial y el martes 20 la hackearon», añadió Briceño. Denunciaron ante el Cicpc En vista de las constantes vulneraciones, Briceño indicó que denunciaron ante la se",
+          "shows": "El director confirma literalmente hackeos de cuentas alternativas; sostiene el nivel A."
+        },
+        {
+          "source_id": "o6hxZE-N-AhYWpPo0urMM",
+          "quote": "el cierre y la suspensión arbitraria de cuentas en redes sociales (8), bloqueo selectivo de sitios web (40), ataques de denegación de servicio (DDoS) (4), hackeos (2), suplantación de identidad (2), doxing (divulgación en línea de información personal de un periodista) (1), acceso ilícito a medios o soportes digitales (1) y phishing (1). Otro punto que señal",
+          "shows": "Infobae presenta estadísticas generales de 2022, no evidencia individual de Palpitar."
+        },
+        {
+          "source_id": "audit-row105-palpitar-x-1603560741398880256",
+          "quote": "Seguimos adelante Siga nuestra cuenta @palpitartrujillanooficial\" / X Post Log in Sign up Post Log in Sign up Palpitar Trujillano ",
+          "shows": "La víctima anuncia una cuenta alternativa; el texto no explica el método de pérdida."
+        },
+        {
+          "source_id": "audit-row105-palpitar-x-1605343924419182593",
+          "quote": "#BastaDeSabotajeContraPalpitar\" Conversation Palpitar Trujillano @PalpitarT #BastaDeSabotajeContraPalpitar 11:26 PM · Dec 20, 2022 from Valera, Venezuela · 1,44",
+          "shows": "Es una protesta propia; el texto no transcribe el contenido de una posible imagen."
+        },
+        {
+          "source_id": "audit-row105-palpitar-x-1607472675877707779",
+          "quote": "Comunicado Oficial #YoSoyPalpitar\" Conversation Palpitar Trujillano @PalpitarT Comunicado Oficial #YoSoyPalpitar 8:25 PM · Dec 26, 2022 from Valera, Venezuela · 16.9K Vie",
+          "shows": "Es publicación de la víctima, pero el caché no transcribe la pieza gráfica."
+        },
+        {
+          "source_id": "audit-row105-ipys-x-1606334698090815488",
+          "quote": "detectó potenciales bloqueos por DNS a la página del portal informativo @noticiaypunto desde las operadoras Cantv, Digitel y Movistar este viernes #23Dic\" / X Post Log in Sign up Post Log in Sign up IPYS Venezuela on X: \"#AvanceIPYSve | IPYS Venezuela, a travé",
+          "shows": "Las mediciones se refieren a @noticiaypunto, no a Palpitar Trujillano."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Separar el episodio DNS de Noticia y Punto. La suspensión inicial por Meta tampoco demuestra intrusión; los hackeos posteriores constan en entrevista. Se conserva eliminación del actor marcador."
+    },
+    {
+      "id": "pedidosya-credentials-2026-08-01",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Dark Web Informer relata que EsqueleSquad publicó una muestra y anuncia un SQL gratuito de varios países. Termina advirtiendo que no hay verificación. Difundir datos no demuestra extraerlos: filtración C y facilitador de baja confianza siguen ajustados; el espejo API no aporta corroboración.",
+      "checked_sources": [
+        "discovery-source-33571ad497f1f899aeeb014c",
+        "discovery-source-a181b8a0e00f7cf6bb879f47"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-33571ad497f1f899aeeb014c",
+          "quote": "EsqueleSquad claims to have leaked a database associated with PedidosYa, a Latin American food delivery platform operating across multiple countries. The post advertises more than 9.25 million customer records connected t… / X Post Log in Sign up Pos",
+          "shows": "Atribuye difusión de datos a EsqueleSquad sin afirmar extracción por su parte."
+        },
+        {
+          "source_id": "discovery-source-a181b8a0e00f7cf6bb879f47",
+          "quote": "The actor published a database sample and claims the full SQL dump is available for free.\\n\\nThis claim is currently unverified.\",\"raw_text\":{\"text\":\"🚨 Ped",
+          "shows": "La alerta JSON distingue disponibilidad anunciada del conjunto y falta de verificación."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Los 9,25 millones de registros corresponden a ocho países, sin un conteo establecido para Venezuela."
+    },
+    {
+      "id": "VJP6uzzISiTQmDVWfIijq",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "qEH52zJz6aXegF9R8rZgi": "victim_or_authority",
+          "BALvDNzH4M2hI-fZKyLg2": "victim_or_authority",
+          "cQvdaJOAMjoM-st8Hupu3": "victim_or_authority"
+        }
+      },
+      "justification": "AP publica objeciones técnicas de ingenieros y NetBlocks mide pérdida de conectividad. Al Jazeera, Sputnik y Fox preservan palabras literales del Gobierno: sus orígenes deben reflejarlo. Esas declaraciones no resuelven la disputa causal; D y sabotaje alegado siguen siendo correctos para el reclamo cibernético.",
+      "checked_sources": [
+        "audit-row83-ap-20190312",
+        "audit-row83-netblocks-20190313",
+        "audit-row83-guardian-20190313",
+        "qEH52zJz6aXegF9R8rZgi",
+        "jGlwlAyvyr35jzgmp3oz8",
+        "BALvDNzH4M2hI-fZKyLg2",
+        "wntm5h09WmSIjU0t8gON_",
+        "cQvdaJOAMjoM-st8Hupu3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row83-ap-20190312",
+          "quote": "Three engineers consulted by The Associated Press with direct knowledge of the Guri's operating systems say it is almost impossible. They explain that the computers that operate the monitoring system are not connected to the internet and can only communicate with each other, making them immune to an outside attack. Anurag Srivastava, an engineering professor at Washington State Universit",
+          "shows": "Ingenieros con conocimiento del sistema cuestionan el ataque remoto; apoyo sustantivo para D."
+        },
+        {
+          "source_id": "audit-row83-netblocks-20190313",
+          "quote": "The initial blackout on Thursday, 7 March knocked 98% of Venezuela’s connections offline . A second major outage on Saturday, 8 March saw the country’s connectivity hover at the 4% mark until mid-Sunday. Through the working week recovery has picked u",
+          "shows": "La medición constata conectividad perdida, sin demostrar un mecanismo cibernético."
+        },
+        {
+          "source_id": "audit-row83-guardian-20190313",
+          "quote": "A required part of this site couldn’t load. This may be due to a browser extension, network issues, or browser settings. Please check your connection, disable a",
+          "shows": "Guardian devuelve un desafío técnico, sin artículo legible que respalde su explicación."
+        },
+        {
+          "source_id": "qEH52zJz6aXegF9R8rZgi",
+          "quote": "We are in the process of investigation and correcting it all because there are many infiltrators attacking the electrical company from within.” 190308222411581 Maduro stated that Venezuela h",
+          "shows": "Al Jazeera preserva palabras de Maduro que alegan ataques internos al sistema."
+        },
+        {
+          "source_id": "jGlwlAyvyr35jzgmp3oz8",
+          "quote": "On Friday, Communications Minister Jorge Rodriguez told press that a cyberattack had taken place against the “Ardas” computerized system of the Guri Dam, targeting 3 of the 5 generators and forcing the dam’s turbines to stop. He added that Venezuela would present evidence of the attack to the United Nations Human Rights Commission and to other international bodies. Rodriguez went on to deny the opposition’s claim that 79 people had died in hospit",
+          "shows": "Venezuelanalysis parafrasea la acusación y la promesa de pruebas, sin peritaje propio."
+        },
+        {
+          "source_id": "BALvDNzH4M2hI-fZKyLg2",
+          "quote": "Today we have restored power supply in 70 percent of the country’s territory, but at noon, another cyber attack was committed against one of the facilities, which until then had been working perfectly. For this reason, all the progress we had achieved by mid-afternoon was interrupted\", Maduro said in Caracas on Saturday. Venezuelan Media Report New Electricity Outages as Caraca",
+          "shows": "Sputnik cita literalmente la alegación de un nuevo ciberataque de Maduro."
+        },
+        {
+          "source_id": "wntm5h09WmSIjU0t8gON_",
+          "quote": "Indicó que se trató de un ataque en cuatro fases: uno al sistema computarizado en la Central Hidroeléctrica de Guri y Macagua, que dirige y autoregula todo el proceso de generación y distribución de la principal planta del país; otro ciberataque desde el exterior al cerebro de conducción de la empresa eléctrica estatal Corpoelec, que qued",
+          "shows": "Alba Ciudad conserva el relato oficial sobre Guri y Corpoelec."
+        },
+        {
+          "source_id": "cQvdaJOAMjoM-st8Hupu3",
+          "quote": "The national electrical system has been subject to multiple cyberattacks,” he tweeted Sunday. “However, we are making huge efforts to restore stable and definitive supply in the coming hours.” DOUGLAS MACKINNON: HERE’S WHY TRUMP AND RUBIO D",
+          "shows": "Fox preserva el mensaje literal de Maduro, declaración de autoridad aunque sea disputada."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Guardian no ofrece artículo sustantivo pese a fetch OK; no se usa como apoyo. AP basta para la objeción independiente. Un apagón real no confirma el mecanismo cibernético."
+    },
+    {
+      "id": "n33-berenice-gomez-twitter-2011-09",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-n33-berenice-gomez-twitter-2011-09-3": "context"
+        }
+      },
+      "justification": "Espacio Público preserva la declaración de Gómez y Padrón sobre su denuncia al CICPC: A se sostiene. CPJ documenta amenazas y contacto con ambos. El informe anual sólo agrega ataques y N33 sin individualizar a Gómez; es contexto y no verificación independiente de su cuenta. La reivindicación conserva confianza baja.",
+      "checked_sources": [
+        "audit-src-n33-berenice-gomez-twitter-2011-09-1",
+        "audit-src-n33-berenice-gomez-twitter-2011-09-2",
+        "audit-src-n33-berenice-gomez-twitter-2011-09-3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-n33-berenice-gomez-twitter-2011-09-1",
+          "quote": "Gómez and Padrón both confirmed to CPJ that their legal cases have gone nowhere. These high levels of impunity, said Rosales of Espacio Público, “make people take the [threatening ",
+          "shows": "CPJ contactó a los afectados sobre sus denuncias; seguimiento independiente del caso."
+        },
+        {
+          "source_id": "audit-src-n33-berenice-gomez-twitter-2011-09-2",
+          "quote": "vinimos a poner la denuncia hoy domingo, pues estamos apostando porque en este país hay justicia”. En las últimas horas, se añade a la lista de usuarios despojados de acceso al comunicador social Nels",
+          "shows": "El monitor preserva palabras de las víctimas al presentar la denuncia sobre sus cuentas."
+        },
+        {
+          "source_id": "audit-src-n33-berenice-gomez-twitter-2011-09-3",
+          "quote": "En total para el año 2011 se registraron 24 víctimas de ataques de este tipo. El día 3.02.2011 , le fue negada la entrada a los periodistas ",
+          "shows": "El informe ofrece un conteo agregado y no verifica particularmente la cuenta de Gómez."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "cofavic-web-attack-2016-12-20",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "atomic-source-286c2fd6dde6a812eeca9fc6": "independent",
+          "atomic-source-9b81d0cb1e1c22cc3b900b14": "independent"
+        }
+      },
+      "justification": "Front Line Defenders documenta COFAVIC como monitor de derechos humanos, con detalles de recuperación y un antecedente fechado retrospectivamente en diciembre. No está repitiendo una reivindicación atacante. Ambas versiones merecen origen independiente. El tuit propio reconoce reincidencia y mantiene A limitado sin describir efecto de diciembre.",
+      "checked_sources": [
+        "atomic-source-286c2fd6dde6a812eeca9fc6",
+        "atomic-source-9b81d0cb1e1c22cc3b900b14",
+        "deep-source-caf8080fc051f7e3f1aea7f3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "atomic-source-286c2fd6dde6a812eeca9fc6",
+          "quote": "Esta no es la primera vez que COFAVIC ha sido blanco de hackers. El 20 de diciembre de 2016, el sitio web de la organización sufrió un ataque similar. Se cree que este ciberataque fue una represalia a un informe publicado el 9 de diciembre de 2016 por COFAVIC sobre los asesinatos en los estados de Sucre y Miranda durante octubre y noviembre de ese año. La or",
+          "shows": "El monitor fecha el antecedente en diciembre y distingue su causa inferida del caso de marzo."
+        },
+        {
+          "source_id": "atomic-source-9b81d0cb1e1c22cc3b900b14",
+          "quote": "This is not the first time COFAVIC has been targeted by hackers. On 20 December 2016, the organization’s website suffered a similar attack. This cyber-attack was a reprisal to a report published on 9 December 2016 by COFAVIC concerning killings in the states of Sucre and Miranda during October and November that year. The organization demanded that ",
+          "shows": "La versión inglesa fecha el antecedente, pero no especifica efecto separado para diciembre."
+        },
+        {
+          "source_id": "deep-source-caf8080fc051f7e3f1aea7f3",
+          "quote": "informa que su página web fue atacada por 2da vez en menos de 3 meses, inhabilitándola temporalmente.Trabajamos en su restauración\" / X Post Log in Sign up Post Log in Sign up COFAVIC on X: \".@COFAVIC informa que su página web fue",
+          "shows": "COFAVIC reconoce un ataque previo; la indisponibilidad explícita corresponde al de marzo."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Marzo es otro episodio. El día 20 de diciembre depende de FLD: no se trasladan al antecedente las cuatro horas de recuperación o la indisponibilidad descritas para marzo."
+    },
+    {
+      "id": "yDe8rVkO47Pc8XPtqUHk5",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ransomware.live presenta a Estar Seguros bajo Braincipher y CCInfo repite una fila venezolana con fecha distinta. Son listados extorsivos, sin validación de archivos. Ransomware/C y perpetrador por reivindicación baja son adecuados; las métricas de infostealers y la bandera del rastreador no acreditan el episodio.",
+      "checked_sources": [
+        "kWyvKpw-SfjlkdlMwgGaB",
+        "rCB0FlRDzVk9_KQGg7EAG"
+      ],
+      "unreachable_sources": [
+        "audit-row241-ransomfeed-19392"
+      ],
+      "evidence": [
+        {
+          "source_id": "kWyvKpw-SfjlkdlMwgGaB",
+          "quote": "Estar Seguros, S.A. estarseguros.com Group Braincipher Discovered 2024-12-12 09:56 UTC Est. attack date 2024-12-12 Country Sector Agriculture and Food Production Education Energy & Utilities Financial Services ",
+          "shows": "El rastreador asocia aseguradora y grupo con fecha de detección, sin confirmar compromiso."
+        },
+        {
+          "source_id": "rCB0FlRDzVk9_KQGg7EAG",
+          "quote": "Estar Seguros, S.A. Brain Cipher Venezuela Insurance Carriers 11-dec-24 Cristal y Lavisa S.A. de C.V. Brain Cipher Mexico Wholesale Trade-durable Goods 11-dec-2",
+          "shows": "La compilación repite víctima, grupo, país y fecha sin investigación técnica individual."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La captura y los 230 GB no están transcritos en el caché; no se autentican aquí. Ransomfeed fue inaccesible."
+    },
+    {
+      "id": "Tuq7B_DKqCAhKiVneMBFd",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ransomware.live asocia tealca.com con Lockbit5; DeXpose atribuye al grupo responsabilidad reclamada. No hay reconocimiento empresarial o cifrado validado. La regla de marcas extorsivas conduce a ransomware/C, con reivindicación baja: no se debe subir por la redacción categórica de la publicación secundaria.",
+      "checked_sources": [
+        "N3Lcti56Jfly8Je7OdDsa",
+        "IGHGVKTiPldDu5aUl1aHF"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "N3Lcti56Jfly8Je7OdDsa",
+          "quote": "tealca.com tealca.com Group Lockbit5 Discovered 2025-12-26 15:44 UTC Est. attack date 2025-05-08 Country Sector Agriculture and Food Production Education Energy & Utilities Financial Services Government & Defen",
+          "shows": "El rastreador contiene marca y objetivo con una estimación temporal ajena a la detección."
+        },
+        {
+          "source_id": "IGHGVKTiPldDu5aUl1aHF",
+          "quote": "the notorious ransomware group LockBit 5 claimed responsibility for a cyberattack against TEALCA ( tealca.com ), a major player in the Venezuelan shipping industry. The group issued a statement threatening to leak sensitive data if their demands are not met. Incident Report Field Details Target TEAL",
+          "shows": "DeXpose relata responsabilidad reivindicada y no una comprobación independiente."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "No convertir 2025-05-08, enriquecimiento del rastreador, en fecha del ataque. La tarjeta gráfica no aparece transcrita en fetch.py."
+    },
+    {
+      "id": "LgLyuj0rXfmED2tutNLiZ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Breachsense advierte expresamente que sus reclamos proceden de actores y no están verificados. Su ficha, Ransomware.live y CCInfo coinciden en makler.com.ve/LockBit sin pruebas del efecto. Los tres son relays: ransomware/C y reivindicación baja son apropiados y no justifican fusionar el listado distinto de 2021.",
+      "checked_sources": [
+        "WT5KSW9vCe9F29u6InkHp",
+        "0u4z_ppD6YYXdCMnBf6or",
+        "If02EZVNA6Y8pJscom4gC"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "WT5KSW9vCe9F29u6InkHp",
+          "quote": "makler.com.ve makler.com.ve Group Lockbit3 Discovered 2022-09-14 21:11 UTC Est. attack date 2022-09-14 Country Sector Agriculture and Food Production Education Energy & Utilities Financial Services Government &",
+          "shows": "La ficha ofrece metadatos y fecha de detección del listado, sin observación forense."
+        },
+        {
+          "source_id": "0u4z_ppD6YYXdCMnBf6or",
+          "quote": "Breach claims on this page are published by threat actors and haven't been verified by Breachsense. Credential Exposure for makler.com.ve We've indexed 55 @makler.com.ve accounts from extern",
+          "shows": "Breachsense declara que no ha verificado los reclamos de actores publicados."
+        },
+        {
+          "source_id": "If02EZVNA6Y8pJscom4gC",
+          "quote": "makler.com.ve LockBit makler.com.ve Venezuela markherder.com LockBit markherder.com USA inspecshawaii.com LockBit inspecshawaii.com USA DYNAM JAPAN HOLDINGS CO., LTD Chee",
+          "shows": "La tabla repite dominio, marca y país sin validar archivos o cifrado."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    }
+  ]
+}

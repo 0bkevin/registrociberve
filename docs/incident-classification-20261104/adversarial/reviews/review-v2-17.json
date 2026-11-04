@@ -1,0 +1,570 @@
+{
+  "batch": "17",
+  "reviews": [
+    {
+      "id": "tbguardians-cantv-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "tbguardians-cantv-2017-08-07-source-4": "independent"
+        }
+      },
+      "justification": "El estado de Monroy dice caídas y nombra Cantv: basta para B por observación periodística, sin demostrar DDoS. Runrun.es conserva literalmente esa observación ajena al atacante, por lo que reducir toda esa fuente a relay omite evidencia independiente. Mantengo outage y la atribución reivindicada de confianza baja.",
+      "checked_sources": [
+        "audit-src-cantv-2017-x-894596214196404225",
+        "tbguardians-cantv-2017-08-07-source-4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-cantv-2017-x-894596214196404225",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "El periodista identifica Cantv como página caída; no explica el mecanismo."
+        },
+        {
+          "source_id": "tbguardians-cantv-2017-08-07-source-4",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "El artículo preserva la observación independiente, además de reproducir reivindicaciones."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tbguardians-caracas-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "defacement",
+        "rsit_category": "information_content_security",
+        "rsit_subcategory": "unauthorised_information_modification",
+        "evidence_reason_es": "Un sitio técnico describe sustitución de páginas por mensajes políticos e incluye caracas.gob.ve entre los portales atacados. Es un reporte secundario sin verificación individual ni declaración de la alcaldía.",
+        "evidence_reason_en": "A technical site describes pages being replaced with political messages and includes caracas.gob.ve among the attacked portals. This is a secondary report without individual verification or a statement from the city government."
+      },
+      "justification": "IT Projects no presenta una lista aislada de blancos futuros: la titula páginas atacadas después de describir reemplazo de páginas principales. Caracas figura dentro de ese conjunto. Clasifico el efecto que ese medio reporta como defacement, conservando C porque no explica haber comprobado caracas.gob.ve. El Pitazo devuelve 403; no sustenta una subida de nivel.",
+      "checked_sources": [
+        "tbguardians-caracas-2017-08-07-source-2"
+      ],
+      "unreachable_sources": [
+        "tbguardians-caracas-2017-08-07-source-1"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-caracas-2017-08-07-source-2",
+          "quote": "En los portales atacados reemplazaron los páginas principales dejando mensajes donde se invitaba a unirse",
+          "shows": "El efecto reportado para los portales enumerados, incluido Caracas, es alterar contenido; su comprobación sigue ausente."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "tbguardians-cencoex-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La reproducción de BBC en Los Angeles Times distingue una comprobación propia de las declaraciones del grupo y menciona expresamente Cencoex entre las páginas aún inaccesibles. Esa observación sostiene B y outage; no acredita alteración del portal, inundación de tráfico ni reconocimiento del organismo. La atribución periodística de confianza baja sigue siendo proporcionada.",
+      "checked_sources": [
+        "tbguardians-cencoex-2017-08-07-source-4",
+        "tbguardians-cencoex-2017-08-07-source-2"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "tbguardians-cencoex-2017-08-07-source-4",
+          "quote": "Según pudo comprobar BBC Mundo, varios de los portales atacados ya habían vuelto funcionar aunque muchos otros permanecían fuera de línea como el Cencoex, y el sitio de la Policía Nacional de Venezuela.",
+          "shows": "BBC afirma una comprobación concreta de disponibilidad de Cencoex, suficiente para B."
+        },
+        {
+          "source_id": "tbguardians-cencoex-2017-08-07-source-2",
+          "quote": "El ataque fue del tipo Deface, con carácter reivindicativo político, lo que sería hacktivismo.",
+          "shows": "IT Projects describe alteración a nivel de campaña; para Cencoex prima la caída que BBC comprobó específicamente."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tbguardians-ciara-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "defacement",
+        "rsit_category": "information_content_security",
+        "rsit_subcategory": "unauthorised_information_modification",
+        "evidence_reason_es": "Un sitio técnico incluye ciara.gov.ve en su lista de portales atacados y describe el ataque como sustitución de contenido político. No aporta comprobación individual del dominio ni confirmación del organismo.",
+        "evidence_reason_en": "A technical site includes ciara.gov.ve in its list of attacked portals and describes the attack as replacement with political content. It provides neither individual verification of the domain nor confirmation from the institution."
+      },
+      "justification": "Leí la única fuente de CIARA: IT Projects sitúa ciara.gov.ve bajo su lista de páginas atacadas y previamente explica que las páginas principales fueron reemplazadas. Hay un efecto reportado aunque no una observación de CIARA. La ausencia de segunda fuente limita la evidencia a C; no justifica borrar el tipo descrito por esa publicación. La atribución mediática permanece baja.",
+      "checked_sources": [
+        "tbguardians-ciara-2017-08-07-source-1"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "tbguardians-ciara-2017-08-07-source-1",
+          "quote": "El ataque fue del tipo Deface, con carácter reivindicativo político, lo que sería hacktivismo.",
+          "shows": "La fuente asigna una modalidad a la lista donde aparece CIARA; no dice haberla verificado de manera independiente."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "tbguardians-cicpc-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La publicación de TBGuardians contiene CICPC.GOB.VE y DOWN, una reivindicación directa de indisponibilidad. BBC nombra al CICPC pero su frase de comprobación propia individualiza otros dos organismos. No transfiero esa comprobación a la policía científica: C y outage reflejan el alcance de las páginas leídas y actor_claim con confianza baja identifica correctamente la atribución.",
+      "checked_sources": [
+        "tbguardians-cicpc-2017-08-07-source-4",
+        "audit-src-cicpc-x-894571514783248384"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "tbguardians-cicpc-2017-08-07-source-4",
+          "quote": "Según pudo comprobar BBC Mundo, varios de los portales atacados ya habían vuelto funcionar aunque muchos otros permanecían fuera de línea como el Cencoex, y el sitio de la Policía Nacional de Venezuela.",
+          "shows": "La comprobación de BBC especifica Cencoex y Policía Nacional, no CICPC."
+        },
+        {
+          "source_id": "audit-src-cicpc-x-894571514783248384",
+          "quote": "CICPC.GOB.VE #DOWN \nA la calle señores!!! \n 2:50 PM · Aug 7, 2017",
+          "shows": "El actor reivindica una caída de este dominio sin aportar validación externa."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tbguardians-cne-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "corroborated",
+        "source_origins": {
+          "tbguardians-cne-2017-08-07-source-3": "independent"
+        },
+        "evidence_reason_es": "Reuters describe el contenido alterado del CNE y una periodista documenta contemporáneamente su estado; BBC informa que un vocero confirmó el hackeo, sin reproducir una declaración directa identificada. La evidencia publicada corrobora la desfiguración, mientras la autoría permanece reivindicada.",
+        "evidence_reason_en": "Reuters describes the altered CNE content and a journalist contemporaneously documents its state; BBC reports that a spokesperson confirmed the hack, without reproducing an identified direct statement. The published evidence corroborates the defacement, while authorship remains claimed."
+      },
+      "justification": "Reuters describe el panfleto y el video de Chaplin en el CNE y Escobar dice así está la web a esta hora: B es sólido para defacement. Pero la copia de BBC solo narra que un vocero confirmó el hackeo; no reproduce sus palabras ni identifica al portavoz. Bajo la distinción entre declaración preservada y paráfrasis, esa pieza es periodismo independiente y no una declaración oficial conservada que permita A. Los textos de X no permiten inspeccionar las imágenes, por lo que no afirmo haberlas visto.",
+      "checked_sources": [
+        "tbguardians-cne-2017-08-07-source-3",
+        "tbguardians-cne-2017-08-07-source-7",
+        "audit-src-cne-x-894575758412316672",
+        "audit-src-cne-x-894578251867271168",
+        "audit-src-cne-x-894577650223767552"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "tbguardians-cne-2017-08-07-source-3",
+          "quote": "Un vocero del CNE confirmó el hackeo a la página, que fue restablecida pasado el mediodía.",
+          "shows": "La confirmación aparece narrada por BBC, sin cita directa ni portavoz identificado."
+        },
+        {
+          "source_id": "tbguardians-cne-2017-08-07-source-7",
+          "quote": "Its website showed a flyer in favour of the base attack, and a video showing a clip from Charlie Chaplin film",
+          "shows": "Reuters describe contenido alterado del portal del CNE, corroborando el efecto."
+        },
+        {
+          "source_id": "audit-src-cne-x-894575758412316672",
+          "quote": "¡Atención! \"Operación David\" Hackea pagina del CNE y envia un mensaje contundente al gobierno de Nicolás Maduro.",
+          "shows": "Medina informa de la alteración del CNE; la atribución a Operación David no se adopta como certeza."
+        },
+        {
+          "source_id": "audit-src-cne-x-894578251867271168",
+          "quote": "11.16 am Así está la web del CNE a esta hora. Hackeada #7Ago",
+          "shows": "Escobar formula una observación contemporánea propia sobre el CNE."
+        },
+        {
+          "source_id": "audit-src-cne-x-894577650223767552",
+          "quote": "#7Ago Hackearon la web del #CNE en nombre de la \"operación David\". El ataque se lo adjudican \"The Binary Guardians\" 11:12 a.m.",
+          "shows": "VPItv distingue el efecto informado de la adjudicación del grupo."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "tbguardians-conatel-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El post recuperado interpela a Conatel, pero su texto no ofrece una comprobación ajena al grupo. El País atribuye la lista al propio atacante y solo informa normalidad al final de la tarde; eso no verifica retrospectivamente la alteración de CONATEL. Conservo C y defacement a partir del artefacto descrito en el expediente, sin elevar su procedencia actoral a observación independiente.",
+      "checked_sources": [
+        "audit-src-conatel-2017-elpais",
+        "audit-src-conatel-x-894574036256251906"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-conatel-2017-elpais",
+          "quote": "El grupo aseguró que había atacado unos veinte sitios oficiales del gobierno, entre ellos los portales de Cantv, la empresa estatal de Telecomunicaciones, de Conatel, el ente regulador del sector",
+          "shows": "El País presenta la inclusión de CONATEL como afirmación del grupo, no comprobación de alteración."
+        },
+        {
+          "source_id": "audit-src-conatel-x-894574036256251906",
+          "quote": "@Conatel ¿Qué pasó?, ¿Van a seguir apoyando la dictadura? \n 3:00 PM · Aug 7, 2017",
+          "shows": "La publicación contemporánea procede del actor y se dirige a CONATEL."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La extracción textual no muestra el adjunto; no se revalida visualmente la captura descrita en el dossier. La normalidad posterior no demuestra el efecto previo."
+    },
+    {
+      "id": "tbguardians-despegar-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "tbguardians-despegar-2017-08-07-source-3": "independent"
+        }
+      },
+      "justification": "Despegar figura en la enumeración de páginas caídas publicada por Monroy, que se recuperó tanto en X como dentro de Runrun.es. Ese testimonio periodístico apoya outage/B sin confirmar la causa ni reservas afectadas. La copia literal de la observación hace que Runrun.es aporte evidencia independiente además de reivindicaciones; el vínculo mediático al grupo sigue siendo de confianza baja.",
+      "checked_sources": [
+        "audit-src-despegar-x-894596214196404225",
+        "tbguardians-despegar-2017-08-07-source-3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-despegar-x-894596214196404225",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "Despegar está expresamente identificado en la observación de indisponibilidad."
+        },
+        {
+          "source_id": "tbguardians-despegar-2017-08-07-source-3",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "Runrun.es preserva el mismo testimonio de un periodista, no solo declaraciones del atacante."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tbguardians-digitel-web-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "tbguardians-digitel-web-2017-08-07-source-1": "independent"
+        }
+      },
+      "justification": "Para Digitel, el mensaje recuperado de Monroy ofrece una observación pública de caída y Runrun.es la reproduce con su autor. No es una declaración de Digitel ni una medición de su red móvil: outage/B y la razón limitada al portal se mantienen. Corrijo la procedencia de Runrun.es porque conserva esa observación externa a los hackers, aunque otras partes de la nota sí retransmitan sus reclamos.",
+      "checked_sources": [
+        "audit-src-digitel-x-894596214196404225",
+        "tbguardians-digitel-web-2017-08-07-source-1"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-digitel-x-894596214196404225",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "Digitel aparece como página caída, sin afirmar interrupción de telefonía."
+        },
+        {
+          "source_id": "tbguardians-digitel-web-2017-08-07-source-1",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "El medio conserva una fuente observacional distinta del actor que permite B."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tbguardians-directv-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "defacement",
+        "rsit_category": "information_content_security",
+        "rsit_subcategory": "unauthorised_information_modification",
+        "evidence_reason_es": "Un sitio técnico menciona explícitamente a Directv.com.ve entre las empresas incluidas en el defacement. Ese reporte secundario no aporta verificación del portal ni reconocimiento de la empresa.",
+        "evidence_reason_en": "A technical site explicitly mentions Directv.com.ve among the companies included in the defacement. This secondary report provides neither verification of the portal nor acknowledgement by the company."
+      },
+      "justification": "La frase de IT Projects sobre empresas privadas en el deface nombra directamente Directv.com.ve, de modo que aquí ni siquiera hace falta inferir el efecto de la lista general. Undetermined omite un efecto claramente reportado. Mantengo C, origen relay y atribución mediática baja: el artículo no explica haber inspeccionado DIRECTV y AFP/UOL fue inaccesible. No se infiere interrupción televisiva.",
+      "checked_sources": [
+        "tbguardians-directv-2017-08-07-source-2"
+      ],
+      "unreachable_sources": [
+        "audit-src-directv-afp-uol-2017"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-directv-2017-08-07-source-2",
+          "quote": "Pero curiosamente incluyeron algunas empresas privadas en el deface: Directv.com.ve, Farmatodo.com.ve, Mercadolibre.com.ve y despegar.com.ve",
+          "shows": "La fuente asigna expresamente defacement a DIRECTV, pero no lo valida independientemente."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tbguardians-ejercito-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "defacement",
+        "rsit_category": "information_content_security",
+        "rsit_subcategory": "unauthorised_information_modification",
+        "evidence_reason_es": "Un sitio técnico enumera www.ejercito.mil.ve dentro de un ataque descrito como sustitución de contenido por mensajes políticos. BBC también menciona al Ejército, pero no documenta una comprobación individual de su portal ni una confirmación militar.",
+        "evidence_reason_en": "A technical site lists www.ejercito.mil.ve within an attack described as replacement of content with political messages. BBC also mentions the Army, but documents neither individual verification of its portal nor military confirmation."
+      },
+      "justification": "IT Projects enlaza www.ejercito.mil.ve en su relación de portales atacados tras describir el reemplazo político de contenido. Eso define el tipo reportado, no su certeza. BBC incluye al Ejército pero reserva su comprobación explícita a Cencoex y PNB, por lo que no elevo C ni cambio sus orígenes relay. La atribución mediática baja no permite deducir acceso a redes militares.",
+      "checked_sources": [
+        "tbguardians-ejercito-2017-08-07-source-2",
+        "tbguardians-ejercito-2017-08-07-source-4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "tbguardians-ejercito-2017-08-07-source-2",
+          "quote": "En los portales atacados reemplazaron los páginas principales dejando mensajes donde se invitaba a unirse",
+          "shows": "El medio describe alteración de contenido para la campaña cuyo listado contiene el dominio del Ejército."
+        },
+        {
+          "source_id": "tbguardians-ejercito-2017-08-07-source-4",
+          "quote": "Según pudo comprobar BBC Mundo, varios de los portales atacados ya habían vuelto funcionar aunque muchos otros permanecían fuera de línea como el Cencoex, y el sitio de la Policía Nacional de Venezuela.",
+          "shows": "BBC no individualiza al Ejército dentro de los portales que comprobó inaccesibles."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "tbguardians-farmatodo-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "tbguardians-farmatodo-2017-08-07-source-3": "independent"
+        }
+      },
+      "justification": "Monroy identifica Farmatodo en un estado contemporáneo sobre páginas caídas; Runrun.es conserva sus palabras y firma. B está sustentado por ese observador, sin precisar interrupción de farmacias o pagos. El origen del artículo no debe quedar como simple relay del atacante cuando incorpora esa evidencia independiente. Conservo tipo outage y atribución mediática baja, sin convertir la coincidencia temporal en causalidad probada.",
+      "checked_sources": [
+        "audit-src-farmatodo-x-894596214196404225",
+        "tbguardians-farmatodo-2017-08-07-source-3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-farmatodo-x-894596214196404225",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "El alcance observado incluye la página de Farmatodo, sin identificar otros servicios."
+        },
+        {
+          "source_id": "tbguardians-farmatodo-2017-08-07-source-3",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "La reproducción de esta observación justifica tratar el artículo como evidencia independiente."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tbguardians-fona-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "defacement",
+        "rsit_category": "information_content_security",
+        "rsit_subcategory": "unauthorised_information_modification",
+        "evidence_reason_es": "Un sitio técnico describe reemplazo de páginas principales por contenido político e incluye FONA.GOB.VE en la lista de portales atacados. No acredita una comprobación del portal de FONA ni una declaración del organismo.",
+        "evidence_reason_en": "A technical site describes replacement of home pages with political content and includes FONA.GOB.VE in the list of attacked portals. It establishes neither a check of FONA's portal nor a statement from the institution."
+      },
+      "justification": "FONA.GOB.VE aparece en IT Projects bajo páginas atacadas, no en una simple enumeración de objetivos sin modalidad. El texto antecedente atribuye reemplazo de páginas principales a ese ataque; propongo defacement reportado con C. El Pitazo falló con 403 y no invento corroboración adicional. No hay fundamento para A, B, un método concreto o cambios en el vínculo mediático de confianza baja.",
+      "checked_sources": [
+        "tbguardians-fona-2017-08-07-source-2"
+      ],
+      "unreachable_sources": [
+        "tbguardians-fona-2017-08-07-source-1"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-fona-2017-08-07-source-2",
+          "quote": "En los portales atacados reemplazaron los páginas principales dejando mensajes donde se invitaba a unirse",
+          "shows": "La sustitución descrita define la modalidad reportada para la lista que contiene FONA; no es comprobación independiente."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "tbguardians-gobierno-en-linea-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La publicación de TBGuardians identifica gobiernoenlinea.gob.ve y proclama DOWN, mientras IT Projects describe una campaña de reemplazo de páginas e incluye ese dominio. Nada en las extracciones añade observación independiente o admisión oficial. Mantengo defacement/C por el contenido descrito del adjunto en el expediente; el texto DOWN por sí solo no demostraría la duración de una caída ni desplaza el efecto de alteración.",
+      "checked_sources": [
+        "audit-src-gobierno-en-linea-x-894576248780935168",
+        "tbguardians-gobierno-en-linea-2017-08-07-source-2"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-gobierno-en-linea-x-894576248780935168",
+          "quote": "gobiernoenlinea.gob.ve #DOWN ! \n 3:09 PM · Aug 7, 2017",
+          "shows": "El actor publica el dominio y reivindica una caída; el texto no es medición externa."
+        },
+        {
+          "source_id": "tbguardians-gobierno-en-linea-2017-08-07-source-2",
+          "quote": "El ataque fue del tipo Deface, con carácter reivindicativo político, lo que sería hacktivismo.",
+          "shows": "La publicación secundaria encuadra la campaña en defacement, sin describir validación propia."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La imagen del post no aparece en el texto recuperado; no afirmo haber reinspeccionado el adjunto."
+    },
+    {
+      "id": "tbguardians-inces-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "defacement",
+        "rsit_category": "information_content_security",
+        "rsit_subcategory": "unauthorised_information_modification",
+        "evidence_reason_es": "Un sitio técnico lista INCES.GOB.VE en un ataque descrito como reemplazo de contenido y un medio menciona a INCE entre los portales hackeados. Ninguna de esas publicaciones verifica individualmente el efecto sobre INCES ni reproduce una confirmación del instituto.",
+        "evidence_reason_en": "A technical site lists INCES.GOB.VE in an attack described as content replacement and a media outlet mentions INCE among the hacked portals. Neither publication individually verifies the effect on INCES or reproduces confirmation from the institute."
+      },
+      "justification": "Maduradas dice INCE en su breve lista, pero el detalle de fondo negro y video se refiere al CNE. IT Projects sí preserva INCES.GOB.VE dentro de su ataque descrito como Deface. Esa distinción permite tipar el reporte como defacement/C sin trasladar las capturas del CNE a INCES. Ambas piezas siguen siendo relay para este instituto y la atribución mediática de confianza baja es adecuada.",
+      "checked_sources": [
+        "tbguardians-inces-2017-08-07-source-1",
+        "tbguardians-inces-2017-08-07-source-2"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "tbguardians-inces-2017-08-07-source-1",
+          "quote": "El ataque fue del tipo Deface, con carácter reivindicativo político, lo que sería hacktivismo.",
+          "shows": "La modalidad reportada se aplica a la lista que contiene INCES.GOB.VE, sin prueba individual."
+        },
+        {
+          "source_id": "tbguardians-inces-2017-08-07-source-2",
+          "quote": "También se reportó el hackeo en las páginas web de Cantv, Movilnet, TSJ, Cicpc, INCE e INTT .",
+          "shows": "INCE solo está en la lista secundaria; los detalles observables de la noticia corresponden al CNE."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "tbguardians-inpsasel-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "defacement",
+        "rsit_category": "information_content_security",
+        "rsit_subcategory": "unauthorised_information_modification",
+        "evidence_reason_es": "Un sitio técnico incluye inpsasel.gob.ve entre los portales de una campaña que describe como sustitución de páginas por mensajes políticos. La publicación no aporta comprobación individual ni reconocimiento del organismo.",
+        "evidence_reason_en": "A technical site includes inpsasel.gob.ve among the portals of a campaign it describes as replacement of pages with political messages. The publication provides neither individual verification nor acknowledgement from the institution."
+      },
+      "justification": "La lectura de IT Projects permite encontrar el dominio de INPSASEL en una lista presentada como resultado de un ataque de reemplazo de contenido. La decisión actual exige implícitamente prueba de ese efecto para asignar tipo, cuando la guía permite clasificar lo reportado. Por eso cambio a defacement y mantengo C/relay. El Pitazo no cargó y el enlace al grupo continúa siendo únicamente mediático y de confianza baja.",
+      "checked_sources": [
+        "tbguardians-inpsasel-2017-08-07-source-2"
+      ],
+      "unreachable_sources": [
+        "tbguardians-inpsasel-2017-08-07-source-1"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-inpsasel-2017-08-07-source-2",
+          "quote": "En los portales atacados reemplazaron los páginas principales dejando mensajes donde se invitaba a unirse",
+          "shows": "La fuente reporta una alteración para el conjunto donde enumera inpsasel.gob.ve, sin verificar ese dominio."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "tbguardians-intt-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "defacement",
+        "rsit_category": "information_content_security",
+        "rsit_subcategory": "unauthorised_information_modification",
+        "evidence_reason_es": "Un sitio técnico enumera INTT.GOB.VE dentro de una campaña de reemplazo de contenido; un cable de EFE también recoge la reivindicación contra el instituto de transporte. No se publica una comprobación individual del portal ni una confirmación del instituto.",
+        "evidence_reason_en": "A technical site lists INTT.GOB.VE within a content-replacement campaign; an EFE wire report also relays the claim against the transport institute. No individual verification of the portal or confirmation from the institute is published."
+      },
+      "justification": "El cable EFE recuperado en 14ymedio atribuye al grupo la inclusión del instituto de transporte y solo constata condiciones del conjunto. No lo convierto en verificación individual. IT Projects añade el dominio INTT.GOB.VE al relato de sustitución de contenido, suficiente para un tipo defacement reportado pero no para B. La base actor_claim y su confianza baja se ajustan al cable que leí.",
+      "checked_sources": [
+        "tbguardians-intt-2017-08-07-source-2",
+        "tbguardians-intt-2017-08-07-source-4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "tbguardians-intt-2017-08-07-source-2",
+          "quote": "El ataque fue del tipo Deface, con carácter reivindicativo político, lo que sería hacktivismo.",
+          "shows": "El tipo reportado para la lista con INTT es alteración de contenido, no un efecto indescifrable."
+        },
+        {
+          "source_id": "tbguardians-intt-2017-08-07-source-4",
+          "quote": "A través de una cuenta en la red social Twitter el grupo asegura que logró piratear otras 20 páginas",
+          "shows": "EFE presenta la lista que incluye transporte como reivindicación y no verificación individual."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "tbguardians-ivss-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "defacement",
+        "rsit_category": "information_content_security",
+        "rsit_subcategory": "unauthorised_information_modification",
+        "evidence_reason_es": "Un sitio técnico incluye IVSS.GOB.VE entre los portales de un ataque descrito como reemplazo de contenido y EFE recoge la reivindicación contra el Seguro Social. No hay comprobación individual del efecto ni reconocimiento del IVSS.",
+        "evidence_reason_en": "A technical site includes IVSS.GOB.VE among the portals of an attack described as content replacement and EFE relays the claim against Social Security. There is no individual verification of the effect or acknowledgement by IVSS."
+      },
+      "justification": "El Seguro Social aparece en la parte del cable EFE que depende de lo asegurado por los atacantes; la constatación agregada posterior no resuelve su estado particular. IT Projects identifica IVSS.GOB.VE bajo su relato de Deface. Clasifico esa alegación como alteración con C, sin confundirla con afectación de prestaciones o bases de datos. El enlace actoral reivindicado de confianza baja y los orígenes relay permanecen correctos.",
+      "checked_sources": [
+        "tbguardians-ivss-2017-08-07-source-2",
+        "tbguardians-ivss-2017-08-07-source-4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "tbguardians-ivss-2017-08-07-source-2",
+          "quote": "En los portales atacados reemplazaron los páginas principales dejando mensajes donde se invitaba a unirse",
+          "shows": "El efecto descrito por IT Projects para su lista, que contiene IVSS, es reemplazar contenido."
+        },
+        {
+          "source_id": "tbguardians-ivss-2017-08-07-source-4",
+          "quote": "la del \"Gobierno en línea\", el Seguro Social y el instituto de transporte.",
+          "shows": "EFE incluye expresamente Seguro Social en la lista atribuida al grupo, sin observación individual."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "tbguardians-mercadolibre-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "tbguardians-mercadolibre-2017-08-07-source-3": "independent"
+        }
+      },
+      "justification": "El post de Monroy nombra Mercado Libre entre páginas caídas y Runrun.es lo conserva íntegro. Esa evidencia de disponibilidad se distingue de los mensajes generales del actor presentes en la misma nota. B/outage se mantienen sin ampliar el efecto a transacciones; el artículo merece origen independiente por preservar la observación que sostiene B. La relación con TBGuardians permanece como atribución mediática baja.",
+      "checked_sources": [
+        "audit-src-mercadolibre-x-894596214196404225",
+        "tbguardians-mercadolibre-2017-08-07-source-3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-mercadolibre-x-894596214196404225",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "Mercado Libre está identificado por un observador periodístico como página caída."
+        },
+        {
+          "source_id": "tbguardians-mercadolibre-2017-08-07-source-3",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "La observación independiente sigue disponible dentro de la pieza de Runrun.es."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tbguardians-movilnet-web-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "defacement",
+        "rsit_category": "information_content_security",
+        "rsit_subcategory": "unauthorised_information_modification",
+        "evidence_reason_es": "Un sitio técnico incluye movilnet.com.ve entre los portales de un ataque descrito como reemplazo de contenido, sin comprobación individual. La declaración del presidente de CANTV sobre la falla GSM y NIC.ve no confirma ese efecto en el portal de Movilnet.",
+        "evidence_reason_en": "A technical site includes movilnet.com.ve among the portals of an attack described as content replacement, without individual verification. The CANTV president's statement about the GSM failure and NIC.ve does not confirm that effect on Movilnet's portal."
+      },
+      "justification": "IT Projects enumera movilnet.com.ve dos veces en una lista del ataque que describe como Deface: el efecto secundariamente reportado es alteración, aunque no haya artefacto de Movilnet. Alba Ciudad separa expresamente la falla GSM de los ataques al directorio de dominios; ninguna cita identifica este portal como alterado. Mantengo esa fuente como contexto y el nivel C, sin trasladar la confirmación de siete millones de líneas afectadas a esta fila web.",
+      "checked_sources": [
+        "tbguardians-movilnet-web-2017-08-07-source-2",
+        "tbguardians-movilnet-web-2017-08-07-source-4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "tbguardians-movilnet-web-2017-08-07-source-2",
+          "quote": "El ataque fue del tipo Deface, con carácter reivindicativo político, lo que sería hacktivismo.",
+          "shows": "El sitio describe la modalidad del ataque cuya lista incluye el dominio de Movilnet."
+        },
+        {
+          "source_id": "tbguardians-movilnet-web-2017-08-07-source-4",
+          "quote": "Desde la noche del martes y en particular todo este miércoles, hay fallas en los usuarios GSM de la red de telefonia Movilnet.",
+          "shows": "El reconocimiento de la falla se refiere a GSM en días posteriores, no a la condición del portal web."
+        }
+      ],
+      "confidence": "medium"
+    }
+  ]
+}

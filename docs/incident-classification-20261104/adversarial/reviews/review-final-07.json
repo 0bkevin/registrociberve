@@ -1,0 +1,640 @@
+{
+  "batch": "07",
+  "reviews": [
+    {
+      "id": "rQcv0TIwPnLhQtSvBLPaq",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El post de White_Hunters dice que dejó los objetivos inoperativos por explotación y excluye expresamente DDoS; ese resultado encaja en interrupción por sabotaje lógico. El Vigilante comprobó Updrone activo en agosto, pero esa fecha no refuta el episodio de abril. Se mantienen C, los orígenes actor/contexto y la atribución reivindicada de confianza baja.",
+      "checked_sources": [
+        "UlCWq1Np8USX4jbczldrL",
+        "llTt2-t7JODGl7wkwGND8"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "UlCWq1Np8USX4jbczldrL",
+          "quote": "Los principales objetivos derribados por ciberataques @WhiteHuntersCL @SkullHunters_ se encuentran totalmente inoperativos.",
+          "shows": "Afirma inutilización deliberada de los objetivos, no sólo una intrusión genérica."
+        },
+        {
+          "source_id": "llTt2-t7JODGl7wkwGND8",
+          "quote": "En una inspección realizada por El Vigilante , alrededor de las 10.00 de la mañana de este jueves 1 de agosto, 13 de estas páginas web continúan con normal funcionamiento, mientras que las otras 11 se encuentran caídas.",
+          "shows": "La comprobación es posterior a abril y no valida ni descarta ese episodio."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tbguardians-cantv-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Runrun preserva el reporte contemporáneo de Fran Monroy que nombra CANTV entre los sitios caídos. Eso sostiene B para disponibilidad, sin confirmar mecanismo, duración ni afectación de la red telefónica. IT Projects describe la campaña y Alba Ciudad trata otros efectos de infraestructura; sus orígenes relay y contexto son adecuados. El vínculo de The Binary Guardians permanece como reivindicación de baja confianza.",
+      "checked_sources": [
+        "tbguardians-cantv-2017-08-07-source-2",
+        "tbguardians-cantv-2017-08-07-source-4",
+        "tbguardians-cantv-2017-08-07-source-5",
+        "audit-src-cantv-2017-x-894596214196404225"
+      ],
+      "unreachable_sources": [
+        "tbguardians-cantv-2017-08-07-source-1",
+        "tbguardians-cantv-2017-08-07-source-3"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-cantv-2017-08-07-source-2",
+          "quote": "En Nota de Reuters se lee que The Binary Guardians, se definen como",
+          "shows": "El artículo se apoya en cobertura ajena para describir la campaña; no verifica el efecto particular en CANTV."
+        },
+        {
+          "source_id": "tbguardians-cantv-2017-08-07-source-4",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "Preserva una observación periodística contemporánea específica para CANTV."
+        },
+        {
+          "source_id": "tbguardians-cantv-2017-08-07-source-5",
+          "quote": "“Son nueve cortes de fibra. En diez años, desde que el Comandante Chávez nacionalizó Cantv, nunca habíamos tenido 9 cortes de fibra óptica en 36 horas en el país”, denunció Fernández.",
+          "shows": "La declaración confirma cortes físicos distintos y no el mecanismo del incidente del portal."
+        },
+        {
+          "source_id": "audit-src-cantv-2017-x-894596214196404225",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "La fuente primaria del periodista permite B para caída puntual, sin demostrar DDoS."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "kH91YDjCyblj_StzsLj3b",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "MS BOTNET se burla de la falta de respuesta de Radio Miraflores en una publicación de campaña; no aparece una medición de terceros ni una admisión del medio. Las capturas descritas siguen bajo control del publicador. Mantengo interrupción/C y actor_claim/low, con cautela sobre la interpretación causal del mensaje y sin inferir afectación de la emisión radial.",
+      "checked_sources": [
+        "B3YsQW5OTTs1K119XwnbI"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "B3YsQW5OTTs1K119XwnbI",
+          "quote": "https://radiomiraflores net ve/\naloo ?? se escucha jajajaajajaja XDDDDDDDD",
+          "shows": "El mensaje alude al servicio sin respuesta en tono de burla; no aporta validación independiente."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La frase es insinuante, no una descripción técnica del ataque. La responsabilidad no debe deducirse de la lista de cuentas mencionadas."
+    },
+    {
+      "id": "vecert-mibiturven-cpanel-claim-2025-10",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La ficha VECERT no cargó y la Gaceta tampoco proporcionó texto utilizable. El informe de Transparencia identifica la empresa minera, pero no acredita cuentas robadas ni una oferta. El título histórico sobre cPanel permite conservar provisionalmente intrusión/C sin trasladar autenticidad desde el contexto corporativo; no hay cita recuperada que autorice añadir freshtools.",
+      "checked_sources": [
+        "pending-source-9bd95bee2a8d9fdb37b9b40d"
+      ],
+      "unreachable_sources": [
+        "vecert-dates-source-5d9a963c5430bce0d6e87b35",
+        "vecert-dates-source-7d4831534612d3489556aa7b"
+      ],
+      "evidence": [
+        {
+          "source_id": "pending-source-9bd95bee2a8d9fdb37b9b40d",
+          "quote": "• Minería Binacional Turquía Venezuela (MIBITURVEN S. A.)",
+          "shows": "El informe identifica la empresa, sin establecer compromiso del dominio ni de cuentas."
+        }
+      ],
+      "confidence": "low",
+      "notes": "El título conservado no basta para contar cinco cuentas comprometidas. Sin recuperar el anuncio, tampoco puede resolverse si ofrecía acceso administrativo o sólo credenciales de correo."
+    },
+    {
+      "id": "wcAQHylD5wbWVfmaup-69",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "HookPhish declara expresamente que obtiene los casos de feeds públicos y no examina los datos robados. SOS Ransomware sitúa Venezuela Re entre las víctimas de la marca, pero no verifica este caso. Por ello ransomware con RSIT data_leak y nivel C describe el listado extorsivo sin afirmar cifrado. Los dos orígenes relay y el vínculo reivindicado de confianza baja son coherentes.",
+      "checked_sources": [
+        "efiVu5s5T3mO3BMRwbKZu",
+        "6b9Cu4DCT5pkwF_gpBUT7"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "efiVu5s5T3mO3BMRwbKZu",
+          "quote": "All breach data reported here is sourced from publicly available threat intelligence feeds for awareness purposes only.",
+          "shows": "El propio sitio delimita su información a feeds, sin verificación del incidente."
+        },
+        {
+          "source_id": "6b9Cu4DCT5pkwF_gpBUT7",
+          "quote": "Servicios financieros : incluidas Oriental de Seguros (Panamá) y Venezuela Re",
+          "shows": "La lista respalda circulación del señalamiento como víctima, no cifrado o exfiltración comprobados."
+        }
+      ],
+      "confidence": "high",
+      "notes": "HookPhish mezcla bancoactivo.com en el resumen de Venezuela Re. No debe añadirse Banco Activo como víctima ni tratarse esa concatenación como prueba de un segundo incidente."
+    },
+    {
+      "id": "L5V1o_pVhQ9HJAgiZQbJp",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "BaphyHack presenta su primera contribución como material que comparte, sin decir que él realizó la extracción. Se conserva facilitator/actor_claim/low según la regla de foros. Dark Web Informer usa lenguaje de apariencia y Telecomunicaciones360 atribuye la alerta a VECERT; ninguno autentica el corpus. Filtración/C y los tres orígenes actuales son apropiados.",
+      "checked_sources": [
+        "6wsdBvB2iZP2w81tUul6s",
+        "Vzvp8wEhS7P6bWdedS1cH",
+        "audit-src-smartbuy-telecom360-20260904"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "6wsdBvB2iZP2w81tUul6s",
+          "quote": "As my first contribution, I'll share the complete SmartBuy database. SmartBuy is an online electronics store in Venezuela",
+          "shows": "El autor comparte una base alegada, sin asumir explícitamente su robo."
+        },
+        {
+          "source_id": "Vzvp8wEhS7P6bWdedS1cH",
+          "quote": "Threat actor BaphyHack shared what appears to be a complete employee database dump from SmartBuy, a Venezuelan electronics retailer.",
+          "shows": "El monitor reproduce la publicación con reservas; no verifica el origen de los datos."
+        },
+        {
+          "source_id": "audit-src-smartbuy-telecom360-20260904",
+          "quote": "Antes de ello, Vecert también informó de un robo masivo de datos a la plataforma SmartBuy",
+          "shows": "La nota atribuye la información al monitor, sin comprobación propia."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "CcSOrlgfwmiLScnEm9Fg8",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "claimed",
+        "evidence_reason_es": "El actor reivindicó la neutralización del portal y dos medios incluyeron a BANAVIH en un listado atribuido a la ministra. El listado está parafraseado y no se recuperó una declaración oficial que confirme este incidente.",
+        "evidence_reason_en": "The actor claimed to have neutralized the portal, and two outlets included BANAVIH in a list attributed to the minister. The list is paraphrased, and no official statement confirming this incident was recovered.",
+        "source_origins": {
+          "eA5qMjDgsbcouf7BZAuWi": "relay"
+        }
+      },
+      "justification": "Primicia nombra BANAVIH dentro de una lista narrada por el medio; las palabras entre comillas de Jiménez describen IP de CANTV, no BANAVIH. NotiPrensa también parafrasea la lista. La regla de palabras preservadas no convierte ese listado en declaración oficial específica. Corresponde C, manteniendo dos/dos y la atribución propia de Cyber Hunters con confianza baja.",
+      "checked_sources": [
+        "jxLE8Ek01L0HL3hR9LCAA",
+        "eA5qMjDgsbcouf7BZAuWi",
+        "mia72bPBjxrieW5ybUmJ3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "jxLE8Ek01L0HL3hR9LCAA",
+          "quote": "sitio oficial del Banco Nacional de Vivienda y Hábitat, ha sido neutralizado. Su acceso ha sido comprometido. #TangoDown",
+          "shows": "El actor reclama una neutralización deliberada, suficiente para dos pero no para confirmación."
+        },
+        {
+          "source_id": "eA5qMjDgsbcouf7BZAuWi",
+          "quote": "Jiménez precisó que 25 instituciones recibieron ciberataques y 40 más se encuentran en investigación.",
+          "shows": "Es una paráfrasis periodística del listado oficial; no preserva las palabras sobre BANAVIH."
+        },
+        {
+          "source_id": "mia72bPBjxrieW5ybUmJ3",
+          "quote": "Jiménez detalló que 25 entidades han sido afectadas por estos ataques, mientras que otras 40 están bajo investigación.",
+          "shows": "El segundo medio repite en estilo indirecto la misma información, sin verificar el portal."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La inclusión en una lista atribuida a una autoridad no equivale a palabras oficiales preservadas. La cita literal sobre CANTV no confirma por extensión el caso BANAVIH."
+    },
+    {
+      "id": "IV20FXUkmhOG8ktTpCCmv",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Falcon llama confirmado al hackeo de DGCIM, pero sólo cita a OSINT Expert y no muestra cómo verificó los registros. VenariX menciona otro anuncio de foro sin establecer linaje del corpus. El artículo de Publimetro trata caídas web posteriores. Con el PDF y DataConfirmada inaccesibles, mantengo data_leak/C, relays/contexto y atribución mediática de baja confianza.",
+      "checked_sources": [
+        "ruY_cCjnYFG1c6IQt7QL_",
+        "6GW5cXMYZMqoBfxvz-90j",
+        "audit-row162-osintexperts-1819114624945697017",
+        "discovery-source-bc5ca411082f8b3b43a4607e"
+      ],
+      "unreachable_sources": [
+        "PG7LluRlOKcjAcj1VhhtV",
+        "audit-row162-dgcim-pdf-20240802"
+      ],
+      "evidence": [
+        {
+          "source_id": "ruY_cCjnYFG1c6IQt7QL_",
+          "quote": "Según los ciberatacantes, al menos cinco sitios, incluyendo el de la Armada Militar de Venezuela, el Ejército, la Aviación, el Ministerio del Poder Popular para la Defensa y la Dirección General de Contrainteligencia Militar, han sido comprometidos.",
+          "shows": "Describe otra reivindicación de disponibilidad de agosto, no autentica la base DGCIM."
+        },
+        {
+          "source_id": "6GW5cXMYZMqoBfxvz-90j",
+          "quote": "El grupo de hacker MS BOTNET CyberHunters acaba de hackear y publicar la base de datos de la #DGCIM .",
+          "shows": "Falcon repite una alegación sin aportar método de verificación pese a llamarla confirmada."
+        },
+        {
+          "source_id": "audit-row162-osintexperts-1819114624945697017",
+          "quote": "The hacker group MS BOTNET CyberHunters has just hacked and published the database of the DGCIM",
+          "shows": "El observador atribuye públicamente hackeo y publicación sin autenticar los datos."
+        },
+        {
+          "source_id": "discovery-source-bc5ca411082f8b3b43a4607e",
+          "quote": "Un usuario de un foro de #hackers publica base de datos vinculada a la Dirección General de #Contrainteligencia #Militar de #Venezuela",
+          "shows": "La publicación alude a material de foro y no demuestra su autenticidad ni identidad con el PDF."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La existencia y contenido del PDF no pudieron volver a comprobarse: ambas URLs de DataConfirmada devuelven 404. El motivo C sigue apoyado por los mensajes recuperados."
+    },
+    {
+      "id": "QiWTnt3SIbbREle1aoa5r",
+      "verdict": "change",
+      "changes": {
+        "rsit_subcategory": "ddos"
+      },
+      "justification": "La nota Noticia y Punto no hace comprobación propia y el mensaje del 1–2 de agosto sólo pregunta por problemas del sitio; ninguno permite elevar C. Sin embargo, VenariX sí especifica DDoS contra VTV el 9 de agosto, por lo que el detalle debe reflejar esa modalidad alegada sin presentarla como probada. Los orígenes y la atribución mediática baja se mantienen.",
+      "checked_sources": [
+        "yyqIlLcqlRJ_boEYmH6ao",
+        "tIMdQE7ihphJjLt_GIsZe",
+        "vtv_noticiaypunto_20240809",
+        "discovery-source-4733d1b1786eddbb628c188d"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "yyqIlLcqlRJ_boEYmH6ao",
+          "quote": "@VTVcanal8 hola VTV canal 8... Tienes problemas con tu página? 😎😎😎",
+          "shows": "El post temprano insinúa un problema, sin demostrar continuidad con el episodio del día 8."
+        },
+        {
+          "source_id": "tIMdQE7ihphJjLt_GIsZe",
+          "quote": "A la fecha de la publicación de esta nota, El Estímulo comprobó que ninguna de estas páginas web puede ser visualizada ni dentro, ni fuera del país.",
+          "shows": "La medición se refiere a la lista del artículo, que no incluye VTV; aquí sólo aporta contexto."
+        },
+        {
+          "source_id": "vtv_noticiaypunto_20240809",
+          "quote": "Usuarios comentan que la caída de la plataforma sería a nivel mundial, ya que tampoco se puede acceder a la página usando una VPN.",
+          "shows": "Se repiten comentarios sin usuarios identificados ni mediciones reproducibles."
+        },
+        {
+          "source_id": "discovery-source-4733d1b1786eddbb628c188d",
+          "quote": "#Anonymous lanza ataques #DDoS contra Corporación Venezolana de Televisión ( @VTVcanal8 ).",
+          "shows": "El relay sí atribuye expresamente una modalidad distribuida, todavía no verificada."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El subtipo ddos expresa lo alegado por el monitor, no una conclusión técnica. Los mensajes tempranos no permiten extender la duración hasta el 8 de agosto."
+    },
+    {
+      "id": "_a-UuLUjQohAGu5eJZQOv",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "Y6U2rKAq9xx95wyOVClM8",
+            "action": "keep",
+            "incident_role": "perpetrator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low"
+          }
+        ],
+        "add_actor_links": [
+          {
+            "attacker_id": "pcUsH_IKGdLyiovuK9clD",
+            "incident_role": "perpetrator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low",
+            "claim_source_id": "PboStJFKJSyqv0MkGc48J",
+            "observed_summary_es": "El Nacional atribuye a la cuenta de Cyber Hunters el listado que incluye al SENIAT; no se verificó causalidad técnica.",
+            "observed_summary_en": "El Nacional attributes the list including SENIAT to the Cyber Hunters account; technical causation was not verified."
+          }
+        ]
+      },
+      "justification": "El Estímulo incluye SENIAT antes de afirmar que comprobó la inaccesibilidad de esos portales: B se sostiene para un instante, sin confirmar causa. El post exacto de White_Hunters recuperado enlaza un artículo y no contiene el listado en su texto; la atribución a Anonymous proviene de los medios. El Nacional además identifica Cyber Hunters, enlace faltante que puede añadirse sin fusionarlo con Anonymous.",
+      "checked_sources": [
+        "VpHZfBM0hlb61XA7EOfuO",
+        "gz6cKzQgwJ9rIgy-nEVMx",
+        "PboStJFKJSyqv0MkGc48J",
+        "audit-row158-whitehunters-1819026327938170920"
+      ],
+      "unreachable_sources": [
+        "audit-row158-efectococuyo-20240808"
+      ],
+      "evidence": [
+        {
+          "source_id": "VpHZfBM0hlb61XA7EOfuO",
+          "quote": "Anonymous publicó a través de la cuenta de X de Cyber Hunters (@White_Hunters) una lista de portales del gobierno venezolano que supuestamente fueron hackeados por ellos",
+          "shows": "Versión Final atribuye el listado a ambas etiquetas sin verificar el ataque."
+        },
+        {
+          "source_id": "gz6cKzQgwJ9rIgy-nEVMx",
+          "quote": "A la fecha de la publicación de esta nota, El Estímulo comprobó que ninguna de estas páginas web puede ser visualizada ni dentro, ni fuera del país.",
+          "shows": "La comprobación explícita cubre SENIAT en la lista precedente y sustenta B."
+        },
+        {
+          "source_id": "PboStJFKJSyqv0MkGc48J",
+          "quote": "Anonymous publicó a través de la cuenta de X de Cyber Hunters ( @White_Hunters ) una lista de portales del gobierno venezolano que supuestamente fueron hackeados por ellos",
+          "shows": "El medio nombra Cyber Hunters como cuenta que publica el reclamo; justifica su vínculo de confianza baja."
+        },
+        {
+          "source_id": "audit-row158-whitehunters-1819026327938170920",
+          "quote": "Anonymous y Cyber Hunters declaran la guerra contra Nicolás Maduro y hackean 25 páginas del...",
+          "shows": "La tarjeta del post enlaza cobertura de campaña; su texto no demuestra un reclamo directo sobre SENIAT."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La discrepancia seniat.gov.ve frente al dominio real debe conservarse como límite del listado. Efecto Cocuyo no cargó; su revisión posterior no pudo verificarse de nuevo."
+    },
+    {
+      "id": "jfLw0wzIKIkOI8K-75zz4",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El hilo accesible de malconguerra2 enumera categorías de documentos y un peso, pero oculta la muestra tras registro y no dice que su autor extrajera el material. Hacker Alert sólo indexa esa misma publicación. Así se sostienen filtración/C, actor y relay respectivamente, y el rol facilitator con actor_claim/low, sin convertir comentarios de usuarios en autenticación.",
+      "checked_sources": [
+        "NoozHPHt27zgTZTyN00SD",
+        "wLjL04E8BIxgMDczc4vSI"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "NoozHPHt27zgTZTyN00SD",
+          "quote": "Confidential information, profile photos of police officers, signatures, traffic tickets, personal data of citizens, payment QR codes, phone numbers, email addresses.",
+          "shows": "El autor anuncia categorías de información, sin declarar que él ejecutó la intrusión."
+        },
+        {
+          "source_id": "wLjL04E8BIxgMDczc4vSI",
+          "quote": "CRITICAL: Dataleak \n Deep web\n Progetto di Spcnet/Labs",
+          "shows": "El sitio clasifica una entrada de repositorio; no presenta validación independiente del contenido."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "l9deo1Sf7m8ljyQ4EThxy",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La página de Wond3rGhost sólo conserva el aviso de cuenta suspendida. No aporta texto que permita reconstruir una denegación de servicio, intrusión u otro efecto en Prensa Presidencial. Se mantiene undetermined/C y el origen histórico actor; el vínculo de autoría se conserva como baja confianza histórica, señalando que esta recuperación no permite validarlo.",
+      "checked_sources": [
+        "I2-Iw4vrlwF8HrPoFbhGx"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "I2-Iw4vrlwF8HrPoFbhGx",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "El contenido del supuesto reclamo no es recuperable, aunque la página cargue técnicamente."
+        }
+      ],
+      "confidence": "low",
+      "notes": "El título es prudente. El enlace a Wond3rGhost no tiene respaldo textual recuperado en esta revisión y requiere cautela editorial; no debe publicarse como atribución verificada."
+    },
+    {
+      "id": "bI76alojvvyLk_tcPhHe_",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VenariX sólo dice que CyberTeam hackeó el MPPRE; la imagen está restringida por edad y el texto no describe robo, alteración o derribo. Conservo undetermined/C, relay y media_report/low. La captura de timeout consignada en el motivo depende de la inspección previa: el texto recuperado ahora no permite validar ese contenido visual.",
+      "checked_sources": [
+        "vly8iob90Fuf6M27AisJc"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "vly8iob90Fuf6M27AisJc",
+          "quote": "El Ministerio del Poder Popular para Relaciones Exteriores de #Venezuela 🇻🇪 ( @CancilleriaVE ) también fue #hackeado por #CyberTeam ...",
+          "shows": "El monitor atribuye un hackeo genérico sin describir su efecto."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La advertencia de edad impide reinspeccionar la captura desde el texto de fetch.py. No convertir ese acceso restringido en prueba de ausencia de un efecto."
+    },
+    {
+      "id": "thundernet-claim-2026-10-25",
+      "verdict": "change",
+      "changes": {
+        "add_actor_links": [
+          {
+            "attacker_id": "discovery-x01x00",
+            "incident_role": "perpetrator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low",
+            "claim_source_id": "thundernet-source-threads-report",
+            "observed_summary_es": "Dos cuentas de Threads señalan al alias x01x00 por el supuesto hackeo y la exposición; no se autenticó el video.",
+            "observed_summary_en": "Two Threads accounts name the alias x01x00 in the alleged hack and exposure; the video was not authenticated."
+          }
+        ]
+      },
+      "justification": "Los dos reportes de Threads identifican expresamente x01x00 y describen exposición de registros; el índice contiene ese actor de forma separada. Procede añadirlo por media_report/low, sin equipararlo con x00x01x01. El comentario de cautela no es negación de la víctima y la portada oficial no trata el episodio: permanecen filtración/C y los orígenes actuales.",
+      "checked_sources": [
+        "thundernet-source-threads-report",
+        "thundernet-source-threads-qualification",
+        "thundernet-source-threads-second-report",
+        "thundernet-source-official-identity"
+      ],
+      "unreachable_sources": [
+        "thundernet-source-vecert-12960"
+      ],
+      "evidence": [
+        {
+          "source_id": "thundernet-source-threads-report",
+          "quote": "se publicó un reporte de hackeo por la cuenta con el usuario «x01x00».",
+          "shows": "Identifica al alias señalado como publicador de la alegación, sin autenticarla."
+        },
+        {
+          "source_id": "thundernet-source-threads-qualification",
+          "quote": "El ataque no ha sido confirmado oficialmente por Thundernet ni por CONATEL.",
+          "shows": "Es una aclaración del comentarista, no un desmentido oficial del incidente."
+        },
+        {
+          "source_id": "thundernet-source-threads-second-report",
+          "quote": "Empresa de telecomunicaciones @thundernetvzla es víctima de hackeo por parte del usuario de la red social X (x01x00)",
+          "shows": "Un segundo relato también identifica x01x00; no aporta validación técnica."
+        },
+        {
+          "source_id": "thundernet-source-official-identity",
+          "quote": "Nuestra cobertura de internet a través de fibra óptica abarca los Llanos, Centroccidente y la Capital.",
+          "shows": "La portada acredita contexto comercial y geográfico, no el incidente."
+        }
+      ],
+      "confidence": "high",
+      "notes": "x01x00 y x00x01x01 permanecen como actores distintos. VECERT sigue inaccesible; no se atribuye su ficha a ninguno mediante equivalencia de alias."
+    },
+    {
+      "id": "46IsQOWu3K4CIxB9dTSwC",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT explica que detectó una venta de prtsc y declara que no confirmó autenticidad, integridad ni alcance. Eso exige relay y C para una oferta de datos. El texto recuperado no atribuye al vendedor la extracción o intrusión; facilitator/media_report/low sigue siendo la combinación correcta, sin inferir compromiso activo de la infraestructura del ISP.",
+      "checked_sources": [
+        "audit-src-360net-vecert-x-20260705"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-360net-vecert-x-20260705",
+          "quote": "The authenticity, integrity, and full scope of the dataset have NOT been independently confirmed. The available information originates from a post on an underground forum and unverified external samples.",
+          "shows": "El monitor reconoce que depende de un anuncio y muestras sin verificación."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "4XKtXAr3gHUFGizbrZLXs",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El primer mensaje de MS BOTNET marca DOWN y el segundo presume que todo lo estatal cae. En ese contexto la lectura como derribo alegado, con dos y C, es razonable pero no prueba causalidad. Check Point distingue MS BOTNET entre colaboradores de campaña y no verifica este portal, por lo que se mantiene contexto. No hay base para subir la atribución reivindicada por encima de low.",
+      "checked_sources": [
+        "qJE4moQm9eBO29rZx49_2",
+        "pEj6WzpFYn3WQI89MYNo_",
+        "deep-source-59599052b6c4435f21088b57"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "qJE4moQm9eBO29rZx49_2",
+          "quote": "https://www.minhvi.)gob).ve #DOWN\nNada personas por si acaso 🫡",
+          "shows": "El primer mensaje afirma caída y usa tono de reivindicación sin telemetría independiente."
+        },
+        {
+          "source_id": "pEj6WzpFYn3WQI89MYNo_",
+          "quote": "con algunos poblemas. 😫\ntodo lo estatal cae. 😈\ncomo la moral del bigote",
+          "shows": "El segundo mensaje refuerza el alarde, pero no verifica método o duración."
+        },
+        {
+          "source_id": "deep-source-59599052b6c4435f21088b57",
+          "quote": "Multiple collaborating groups, including Cyber Hunters (AKA White Hunters), MS BOTNET Cyberhunter, Skull Hunters and more, have been continuously coordinating DDoS attacks",
+          "shows": "El análisis contextual nombra varios colaboradores; no verifica el caso del dominio exacto."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Los mensajes escriben minhvi y minvih de forma distinta. No se debe deducir que afectaron un único dominio sin cotejar las capturas. Check Point distingue las etiquetas de colaboradores; la equivalencia operativa MS BOTNET/Cyber Hunters sigue siendo una cautela para el orquestador."
+    },
+    {
+      "id": "T9lpRuxr4raFg57LPuaoA",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "ihU9paXMaKJZJEOczq528": "victim_or_authority",
+          "I2T1ORn7eznTJXSlHeMqB": "victim_or_authority",
+          "audit-src-T9lpRuxr4raFg57LPuaoA-7": "victim_or_authority"
+        }
+      },
+      "justification": "Globovisión conserva palabras de Bernal sobre cuentas vaciadas e incrusta publicaciones oficiales: A para fraude/phishing está justificado. Diario Las Américas, Primicia y 2001 también preservan citas identificadas de la autoridad y no deben quedar como simples relays. La atribución oficial con detalles de pantallas falsas, manejo del dinero e incautaciones permite medium, sin validar la cifra total.",
+      "checked_sources": [
+        "ihU9paXMaKJZJEOczq528",
+        "IoLCNeZz-CY_Zjc3Ia0Fa",
+        "I2T1ORn7eznTJXSlHeMqB",
+        "1BTfK0Q_TcIcQJdLDGjN8",
+        "audit-src-T9lpRuxr4raFg57LPuaoA-7",
+        "audit-src-T9lpRuxr4raFg57LPuaoA-8"
+      ],
+      "unreachable_sources": [
+        "hDAB2UiYZO0s3gbwJTNv9",
+        "audit-src-T9lpRuxr4raFg57LPuaoA-6"
+      ],
+      "evidence": [
+        {
+          "source_id": "ihU9paXMaKJZJEOczq528",
+          "quote": "para robar los activos digitales de las víctimas. \"Vaciaban las cuenta bancarias\", dijo",
+          "shows": "El artículo preserva una declaración literal del gobernador sobre el efecto del fraude."
+        },
+        {
+          "source_id": "IoLCNeZz-CY_Zjc3Ia0Fa",
+          "quote": "\"En criollo, le vaciaban las cuentas bancarias a las personas, pero no solamente a las personas, incluso también a algunas instituciones\", señaló al respecto",
+          "shows": "Las palabras de la autoridad reconocen víctimas y efectos, sosteniendo A."
+        },
+        {
+          "source_id": "I2T1ORn7eznTJXSlHeMqB",
+          "quote": "“Vaciaban las cuenta bancarias”, dijo el gobernador Bernal.",
+          "shows": "Primicia también preserva palabras oficiales sobre las cuentas vaciadas."
+        },
+        {
+          "source_id": "1BTfK0Q_TcIcQJdLDGjN8",
+          "quote": "Todos ellos generaban falsas pantallas de bancos o del Sistema Patria, así como perfiles falsos en Whatsapp usando números de España y Colombia",
+          "shows": "El Informador relata el mecanismo pero no reproduce una declaración literal en este pasaje."
+        },
+        {
+          "source_id": "audit-src-T9lpRuxr4raFg57LPuaoA-7",
+          "quote": "\"Un expediente en Anzoátegui por delitos tipificados contra la delincuencia organizada, otro en Caracas por acceso indebido agravado por fraude electrónico\", añadió.",
+          "shows": "2001 preserva palabras de Bernal sobre el cabecilla identificado en este caso; corresponde origen de autoridad para esa declaración."
+        },
+        {
+          "source_id": "audit-src-T9lpRuxr4raFg57LPuaoA-8",
+          "quote": "Caracas, 3 de abril de 2025 (Prensa BDV).- El Banco de Venezuela (BDV), haciéndole frente al fraude electrónico, en el primer trimestre del año ha neutralizado 19 mil 322 intentos de estafa",
+          "shows": "El comunicado trata prevención agregada; no confirma por sí mismo el caso Ciberandinos."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "crespo-claim-2026-10-03",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Las tres recuperaciones de Dark Web Informer reproducen el mismo anuncio de Crespo; ni el texto completo ni los metadatos identifican malconguerra2. El monitor reconoce expresamente que no autenticó el conjunto, por lo que filtración/C y relay son correctos. No propongo editar el enlace existente porque las instrucciones remiten los vínculos erróneos al orquestador.",
+      "checked_sources": [
+        "discovery-source-395e25e27e6f07b1fa31a5d0",
+        "discovery-source-7c3b7faa523ae75b206044bd",
+        "discovery-source-0af7042d24a758895ce31a5a"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-395e25e27e6f07b1fa31a5d0",
+          "quote": "The authenticity and full scope of the exposed dataset have not yet been independently confirmed.",
+          "shows": "El monitor limita expresamente el valor de la alegación y no nombra al actor vinculado."
+        },
+        {
+          "source_id": "discovery-source-7c3b7faa523ae75b206044bd",
+          "quote": "The authenticity and full scope of the exposed dataset have not yet been independently confirmed.",
+          "shows": "FxTwitter copia el mismo contenido, sin independencia ni un nuevo attributor."
+        },
+        {
+          "source_id": "discovery-source-0af7042d24a758895ce31a5a",
+          "quote": "A 22 GB collection attributed to the Alcaldía Bolivariana de Crespo has been posted online, combining structured government records with tens of thousands of PDF",
+          "shows": "El oEmbed contiene parte del anuncio, no sólo fecha, pero sigue siendo relay de la misma fuente."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Problema importante de atribución: ninguna recuperación textual nombra malconguerra2. El enlace eqjBezLkdMfDpUyTHdOXv carece de soporte textual comprobable; el orquestador debe revisar su procedencia o retirarlo. Las imágenes no están transcritas por fetch.py, por lo que no afirmo que excluyan ese alias."
+    },
+    {
+      "id": "p5tNkLSwcRYS-w5hhzwqy",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "00SEC identifica GordonFreeman como publicador y describe que el hacker afirma haber accedido a un panel UISP. No documenta comprobación propia; C y data_leak son adecuados. El foro y HackNotice fallaron, por lo que las cinco firmas y el origen actor del foro sólo pueden retenerse sobre la inspección histórica descrita, sin declarar que fueron verificadas nuevamente.",
+      "checked_sources": [
+        "9qvIvTu-i35LL4jXyBZCz"
+      ],
+      "unreachable_sources": [
+        "bGTN3tcj8rK4Rj3RH49u6",
+        "emIywg36pRanPEZyFfwNh"
+      ],
+      "evidence": [
+        {
+          "source_id": "9qvIvTu-i35LL4jXyBZCz",
+          "quote": "黑客声称通过协调攻击入侵了东部地区的Ubiquiti UISP管理面板，获取了7,500名用户完整个人档案、邮箱、电话及财务记录",
+          "shows": "El resumen atribuye al hacker la afirmación de acceso y extracción, sin validación independiente."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "No fue posible revalidar las firmas Izanagi, cantpwn, YoSoyGroot y L4TAMFUCK3RS porque el hilo devuelve 404. 00SEC sólo nombra GordonFreeman; no justifica eliminar las relaciones históricas, pero limita la confianza de esta revisión."
+    },
+    {
+      "id": "W_gWAMWabOfv-7BwPFR0b",
+      "verdict": "change",
+      "changes": {
+        "rsit_subcategory": "outage"
+      },
+      "justification": "La recuperación del post de MS BOTNET sólo muestra el dominio de Industrias, etiquetas y menciones. A diferencia de un TangoDown, no afirma derribo ni describe un ataque; los timeouts históricos tampoco establecen causa. Bajo la definición RSIT corresponde outage con C, manteniendo el origen actor y la eliminación del marcador. El Estímulo no incluye este objetivo y sigue siendo contexto.",
+      "checked_sources": [
+        "DTVhLSrkRcB7dh8ciRmVv",
+        "vzVn2bIUst72ClaTSj-XA"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "DTVhLSrkRcB7dh8ciRmVv",
+          "quote": "https://www.industrias .gob. ve/\n #Anonymous \n #CyberHuntersOp",
+          "shows": "El texto enumera el dominio y etiquetas, sin afirmar acción maliciosa o toma de responsabilidad."
+        },
+        {
+          "source_id": "vzVn2bIUst72ClaTSj-XA",
+          "quote": "Entre los portales que no pueden verse tras el ataque registrado por Cyber Hunters detacan la página de Conatel, de la presidencia, del Ministerio Público, del Seniat, de la Asamblea Nacional, del Tribunal Supremo de Justicia y del CICPC.",
+          "shows": "La lista comprobada por el medio no incluye Industrias y no corrobora este episodio."
+        }
+      ],
+      "confidence": "high",
+      "notes": "No añado Cyber Hunters como perpetrator: publicar un dominio y una captura de disponibilidad sin reclamar causarlo no basta. La cuenta publicadora puede conservarse en la fuente sin inferir responsabilidad."
+    }
+  ]
+}

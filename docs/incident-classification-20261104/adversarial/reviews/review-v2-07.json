@@ -1,0 +1,505 @@
+{
+  "batch": "07",
+  "reviews": [
+    {
+      "id": "X6OzPo3gmSFVO9vjcVjrQ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DarkForums muestra a malconguerra2 ofreciendo información policial y familiar, pero oculta la descarga. Daily Tech Feed dice expresamente que el actor lo reivindica: no autentica registros. Corresponden data_leak/C, orígenes actor y relay, y atribución de baja confianza.",
+      "checked_sources": [
+        "TCeOAO0nV_QqcO1iJgID1",
+        "audit-row288-dailytech"
+      ],
+      "unreachable_sources": [
+        "5Tsy6jbQ6YMHJlO3uQtBM"
+      ],
+      "evidence": [
+        {
+          "source_id": "TCeOAO0nV_QqcO1iJgID1",
+          "quote": "Confidential information on all Venezuelan police personnel, including civilian photos, official documents, PDF files of high school diplomas, certificates, grades, identity documents of relatives (father, mother, children), tax identification numbers (RIF), VISIPOL identification cards, and other documents.",
+          "shows": "El autor anuncia datos; no demuestra autenticidad."
+        },
+        {
+          "source_id": "audit-row288-dailytech",
+          "quote": "Venezuela: Threat actor “malconguerra2” claims to have leaked 207.5 GB of data from the Bolivarian National Police (PNB) .",
+          "shows": "El agregador atribuye el anuncio al actor, sin validarlo."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "XIIVYe8-bv87Iia6cIQgo",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Espacio Público conserva una crónica contemporánea del uso de @ivssoficial y de su recuperación, con pie de captura y referencia al Twitter del IVSS. Eso respalda B para una toma de cuenta, sin acreditar compromiso de sistemas del instituto ni identificar responsables. La eliminación del actor desconocido es correcta.",
+      "checked_sources": [
+        "Jef0hMjxwt1ICXHxLW-cI",
+        "-tv-2VVvaB39SeanGoTQZ"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "Jef0hMjxwt1ICXHxLW-cI",
+          "quote": "La cuenta fue recuperada 25 minutos después de que se mandaron los mensajes. Quienes hackearon no se identificaron.",
+          "shows": "Documentación contemporánea de recuperación y ausencia de atribución."
+        },
+        {
+          "source_id": "-tv-2VVvaB39SeanGoTQZ",
+          "quote": "La cuenta en Twitter del Instituto Venezolano del Seguro Social (IVSS) fue hackeada el 08 de junio, los hackers lograron enviar una serie de mensajes sobre un falso accidente sufrido por el Presidente de la República.",
+          "shows": "La cronología vuelve a publicar el mismo reporte, sin una segunda investigación."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "fetch.py recuperó la imagen, pero su caché es binaria decodificada, no texto legible; no se usa una cita inventada de ella."
+    },
+    {
+      "id": "XkeMKxe-WacUJAUTbJGry",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El hilo FANB de DarkForums publica una estructura JSON y anuncia carpetas con fotos y firmas de familiares. Es evidencia directa del anuncio, no de su procedencia militar ni del volumen. VECERT no estuvo accesible y sus notas describen monitoreo del reclamo; mantengo data_leak/C y actor_claim con confianza baja.",
+      "checked_sources": [
+        "1v7nzDj-KL2C29n6DuT38"
+      ],
+      "unreachable_sources": [
+        "vecert-dates-source-61d3a8ff055c9af6e7c7849a"
+      ],
+      "evidence": [
+        {
+          "source_id": "1v7nzDj-KL2C29n6DuT38",
+          "quote": "RECORDS: 351,309 FOLDERS MAIN Inside each folder, for the most part, you'll find photos and signatures of their family members.",
+          "shows": "Anuncia divulgación de registros, sin validación externa."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "Y30st5avYxNuYezJU1Xs-",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La URL de Cordialito sólo devolvió la barrera de comprobación de navegador de DarkForums, sin filas ni mensaje del autor. No puedo autenticar el material descrito en el expediente. Sus notas sí delimitan un ofrecimiento de datos, suficiente para mantener data_leak/C y la atribución limitada al reclamo, con baja confianza en esta revisión.",
+      "checked_sources": [
+        "BneUJcZ4qRoJgwtsRANy-"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "BneUJcZ4qRoJgwtsRANy-",
+          "quote": "A safer space starts with a secure connection. We're checking your browser before you enter the community.",
+          "shows": "Es una barrera de acceso; no aporta evidencia sustantiva del incidente."
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "YAgw_eo4-h0swB4zTV7no",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El mensaje de privilege enumera columnas y anuncia un dump gubernamental, pero exige iniciar sesión para abrir el contenido. No hay filas que pueda contrastar ni reconocimiento institucional. El objeto declarado es divulgar datos del INCES: tipo y RSIT de filtración con nivel C resultan adecuados; la firma del post sólo permite atribución de baja confianza.",
+      "checked_sources": [
+        "nkXNiLzRguPwWOuG4RvD8"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "nkXNiLzRguPwWOuG4RvD8",
+          "quote": "Exclusive Venezuelan government DB dump \nTarget: inces.gob.ve (Instituto Nacional de Capacitación y Educación Socialista)",
+          "shows": "El contenido visible presenta un reclamo específico de volcado de datos."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "YG6r6aiURg85ffqxLrVbe",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La copia de Crypto News atribuye todo el relato del BCV a VECERT. Aunque cita un análisis de formato de cédulas y fechas, no verifica personas ni procedencia del lote y conserva la calificación sospechado/no confirmado. Esa plausibilidad estructural no basta para B; data_leak/C y atribución al reclamo siguen siendo prudentes.",
+      "checked_sources": [
+        "YeGHB3fzWkjti-v4Ty_6i"
+      ],
+      "unreachable_sources": [
+        "M-4atVesR3YWxBzeKxDIz"
+      ],
+      "evidence": [
+        {
+          "source_id": "YeGHB3fzWkjti-v4Ty_6i",
+          "quote": "Sin embargo, el estado de verificación declarado por la propia VECERT en su alerta es «sospechado, no confirmado» . El BCV no emitió ninguna declaración pública sobre el incidente al momento de esta publicación.",
+          "shows": "El reporte conserva incertidumbre y no recoge reconocimiento del banco."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El post de Bancrecer ya está correctamente aislado como contexto. Los indicadores de VECERT son de plausibilidad y no autentican origen BCV."
+    },
+    {
+      "id": "YSgFEhfY81-uC4lXb1QyO",
+      "verdict": "change",
+      "changes": {
+        "rsit_subcategory": "outage"
+      },
+      "justification": "La Iguana afirma directamente que regresó tras estar fuera de línea un rato, lo que sostiene A y el tipo de interrupción. No publica mecanismo de denegación de servicio: escoger dos convierte un efecto observado en una técnica no establecida. Propongo outage, manteniendo la razón y la ausencia de actor identificado.",
+      "checked_sources": [
+        "audit-row218-laiguana-firstparty-20240811"
+      ],
+      "unreachable_sources": [
+        "d_mGULSVMbFD24827lahQ"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row218-laiguana-firstparty-20240811",
+          "quote": "El sitio web se mantuvo fuera de línea por breve tiempo, pues gracias al equipo tecnológico especializado en baneo cibernético regresó a sus usuarios para mantenerlos informados, derecho humano fundamental de todo ciudadano.",
+          "shows": "La víctima confirma interrupción y recuperación, sin describir DoS."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "Yb_FnBUQT8m13YftC7m1L",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT anuncia publicación de la base IPSFA en foros y hace recomendaciones; Arr3ch0 cita ese mismo aviso. Ninguno expone una comprobación de registros con la víctima ni un artefacto técnico verificable. No son dos corroboraciones: el contenido sigue justificando data_leak/C y vínculos de autoría sólo alegada, con baja confianza.",
+      "checked_sources": [
+        "3AEwPUA9RCCMYoPqvNosL",
+        "audit-src-ipsfa-vecert-20260904"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "3AEwPUA9RCCMYoPqvNosL",
+          "quote": "𝘼𝙧𝙧𝙚𝙘𝙝𝙤 on X: \"\"Cantpwn\", en colaboración con \"Gordon Freeman\", ha publicado la base de datos completa del Instituto de Previsión Social de la Fuerza Armada -IPSFA- en foros de ciberdelincuencia.",
+          "shows": "El encabezado del post conserva la difusión del mismo aviso; no autentica datos."
+        },
+        {
+          "source_id": "audit-src-ipsfa-vecert-20260904",
+          "quote": "IPSFA is advised to audit the endpoints of its applications (PACE, SAMAN, NOMINA), which appear to be the source of the JSON data extraction.",
+          "shows": "Se trata de inferencias y recomendaciones, no de verificación técnica publicada."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "YkOLVXE64yOarrtO_HMfE",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "White_Hunters reivindica control del SEBIN y amenaza con divulgar material; Publimetro añade la entrevista donde los propios hackers dicen haber entrado en dispositivos militares. Es el relato de acceso a sistemas el que define el incidente, no una demostración de cuentas o datos publicados. Mantengo intrusion/C: la entrevista no verifica el acceso que narra.",
+      "checked_sources": [
+        "audit-row219-whitehunters-1824852297823785296",
+        "AWZk6dRBTsfzlQUkPrNfO"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row219-whitehunters-1824852297823785296",
+          "quote": "Sus redes sociales están totalmente tomadas por nosotros. Así que si pensaban que podían ocultarse en sus redes y mensajes secretos, piensen otra vez.",
+          "shows": "Autoatribución de control, sin prueba verificable del efecto."
+        },
+        {
+          "source_id": "AWZk6dRBTsfzlQUkPrNfO",
+          "quote": "“Entramos en los dispositivos de algunos militares del ejército y logramos obtener toda esta información”, declararon en información exclusiva para Publimetro.",
+          "shows": "La supuesta infiltración proviene de declaraciones del actor, no de comprobación editorial."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El reclamo incluye redes sociales y amenaza de exposición; intrusion es defendible por el alcance de control e infiltración descrito. No se prueba divulgación como efecto principal."
+    },
+    {
+      "id": "YvNY4Ytg7xzP5-S27OeHl",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Foresiet afirma que GlorySec filtró archivos de base de datos; no describe pruebas propias del gusano ni validación con King Bike. El blog histórico ya no responde. Por precedencia, la oferta de datos posterior domina sobre el acceso inicial alegado: mantengo data_leak/C, ambos intermediarios como relay y atribución de baja confianza.",
+      "checked_sources": [
+        "audit-row136-evidence-foresiet-x-20240619"
+      ],
+      "unreachable_sources": [
+        "ZVy5VDebOKvjx_ZoVuLHJ"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row136-evidence-foresiet-x-20240619",
+          "quote": "Notorious threat group GlorySec infiltrates Kingbike.ve , leaking 407K+ lines of primary database files via WORM malware. This breach underlines the need for robust cybersecurity measures.",
+          "shows": "El monitor difunde el relato de filtración, sin publicar metodología de validación."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Persiste la discrepancia kingbike.ve/kingbike.com.ve; no se debe afirmar que el nombre del dominio demuestra identidad del corpus."
+    },
+    {
+      "id": "Z0HiCp8XQUAwE2ppKVhLQ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El hilo QuoVadis contiene muestras estructuradas de reservas atribuidas por malconguerra2 a la agencia. Grupo Apok describe el aviso de VECERT y su encuadre de campaña, sin acreditar validación propia; reconoce además silencio de QuoVadis. No alcanza B: sostengo data_leak/C y el vínculo de reivindicación de baja confianza.",
+      "checked_sources": [
+        "C9ZRWXa56rO65cGME6Xuk",
+        "CUsbjdlq9auoOWGRBTHI5"
+      ],
+      "unreachable_sources": [
+        "Bm4Gvr8437grDgCHfBnjH"
+      ],
+      "evidence": [
+        {
+          "source_id": "C9ZRWXa56rO65cGME6Xuk",
+          "quote": "Quo Vadis is a leading Venezuelan travel and tourism agency with over 58 years of experience, specializing in corporate travel, leisure travel, events, and destination weddings.",
+          "shows": "El autor identifica a la empresa cuya información pretende divulgar; esto no autentica las muestras."
+        },
+        {
+          "source_id": "CUsbjdlq9auoOWGRBTHI5",
+          "quote": "VECERT calificó el patrón de BT Travel y QuoVadis —dos agencias de viaje vulneradas en menos de 24 horas por el mismo actor— como una «campaña dirigida contra la infraestructura turística del país» . QuoVadis, al igual que BT Travel, no realizó ningún comunicado oficial.",
+          "shows": "La fuente deriva del monitor y no aporta reconocimiento de la víctima."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "Z979BripPzMqeFyxcivkn",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-row88-espacio-publico-20200727": "victim_or_authority"
+        }
+      },
+      "justification": "El Diario describe su propia caída y cita su aviso de HTTP DDoS; A y la clasificación de disponibilidad están respaldados. Espacio Público reproduce literalmente el aviso de la víctima entre comillas y lo atribuye al medio. Por la regla de declaraciones preservadas, esa fuente también debe ser victim_or_authority, aunque no aporte telemetría propia.",
+      "checked_sources": [
+        "w3ze_GEXltAWd-2Ce4XwJ",
+        "audit-row88-espacio-publico-20200727"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "w3ze_GEXltAWd-2Ce4XwJ",
+          "quote": "El 26 de julio durante tres horas el horas el portal web de El Diario estuvo fuera de línea, lapso en el que los lectores no pudieron acceder al contenido del sitio.",
+          "shows": "La propia víctima reconoce el efecto y duración reportada."
+        },
+        {
+          "source_id": "audit-row88-espacio-publico-20200727",
+          "quote": "“Recientemente sufrimos un ataque HTTP DDoS. En menos de una hora recibimos 18.23 millones de peticiones al home y una sola iP envió medio millón de peticiones”, escribió El Diario;",
+          "shows": "Conserva una declaración directa de la víctima y no sólo una paráfrasis."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ZIJpwH6ybmc9xcCj7aE3s",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DeXpose describe una amenaza de publicar datos a cambio de negociación y deja N/A en la declaración original. Eso encaja en extorsión de una marca ransomware y RSIT data_leak sin demostrar cifrado. No hay comprobación independiente del compromiso: C y relay son correctos; los avisos de otros meses no confirman esta ficha de abril.",
+      "checked_sources": [
+        "ghSGf6ea8DvF2QP3KzCYT"
+      ],
+      "unreachable_sources": [
+        "wz9Z4TfcJ5i-NT06z3-G1",
+        "deep-source-537df2bf60577c485b41996f"
+      ],
+      "evidence": [
+        {
+          "source_id": "ghSGf6ea8DvF2QP3KzCYT",
+          "quote": "The group issued a public threat to release sensitive data unless the bank initiates negotiations.",
+          "shows": "La conducta reportada es extorsión mediante amenaza de divulgación."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ZsERpd3VKAHBNI88y0VC5",
+      "verdict": "change",
+      "changes": {
+        "rsit_subcategory": "outage"
+      },
+      "justification": "El post de mstrbotnet se refiere al sitio personal de Saab y dice que duró poco; no identifica inundación, DoS ni DDoS. Las capturas descritas son compatibles con fallos diversos del host. Mantengo service_disruption/C pero propongo outage en vez de dos; la afiliación declarada a CyberHunters permite conservar el vínculo de reivindicación a baja confianza.",
+      "checked_sources": [
+        "Vm5DI72VvwPmPm8u7d8Bm"
+      ],
+      "unreachable_sources": [
+        "98ujAncgUOWBP2HolVaW6"
+      ],
+      "evidence": [
+        {
+          "source_id": "Vm5DI72VvwPmPm8u7d8Bm",
+          "quote": "https://tarekwilliamsaab(.)com/ \nPD: duro poco \n#Anonymous #CyberHuntersOp",
+          "shows": "Reivindica una afectación breve del dominio, sin indicar mecanismo de DoS."
+        }
+      ],
+      "confidence": "high",
+      "notes": "MS BOTNET es la cuenta reclamante; el post enumera CyberHuntersOp como operador. Conviene conservar esa distinción de identidad en las notas sin inventar otro vínculo."
+    },
+    {
+      "id": "_a-UuLUjQohAGu5eJZQOv",
+      "verdict": "change",
+      "changes": {
+        "rsit_subcategory": "outage"
+      },
+      "justification": "El Nacional atribuye la lista del SENIAT a White_Hunters y el post vincula la campaña con Anonymous. El Estímulo, leído mediante la misma URL viva preservada en el expediente Movilnet, dice que comprobó la inaccesibilidad; eso sostiene B sólo para el efecto puntual. Ninguno establece DoS específico del SENIAT: corresponde outage y no dos.",
+      "checked_sources": [
+        "PboStJFKJSyqv0MkGc48J",
+        "audit-row158-whitehunters-1819026327938170920"
+      ],
+      "unreachable_sources": [
+        "audit-row158-efectococuyo-20240808"
+      ],
+      "evidence": [
+        {
+          "source_id": "PboStJFKJSyqv0MkGc48J",
+          "quote": "Anonymous publicó a través de la cuenta de X de Cyber Hunters ( @White_Hunters ) una lista de portales del gobierno venezolano que supuestamente fueron hackeados por ellos,",
+          "shows": "La lista y afiliación son reivindicadas, no una prueba de DoS."
+        },
+        {
+          "source_id": "audit-row158-whitehunters-1819026327938170920",
+          "quote": "Anonymous y Cyber Hunters declaran la guerra contra Nicolás Maduro y hackean 25 páginas del...",
+          "shows": "El post asocia ambas etiquetas de campaña sin identificar mecanismo del objetivo."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "gz6cKzQgwJ9rIgy-nEVMx se intentó pero su texto de archivo es binario comprimido ilegible; no figura como comprobado. La copia viva idéntica se leyó con fetch.py bajo gWxamf9MvFqYBTM0UMOqk, fuente del incidente Movilnet, y contiene la observación de El Estímulo. Persiste diferencia .gov.ve/.gob.ve."
+    },
+    {
+      "id": "_ydtE4S4mOxAvZjoUaqrm",
+      "verdict": "change",
+      "changes": {
+        "rsit_subcategory": "outage"
+      },
+      "justification": "TecnetOne enumera la página de Movilnet entre sitios fuera de servicio, pero sólo da estadísticas de técnicas para toda la campaña. La URL de X devuelve aviso de cuenta suspendida. El tipo de interrupción alegada y C son adecuados; dos presupone un mecanismo que no se publica para esta víctima, por lo que propongo outage.",
+      "checked_sources": [
+        "mNngRL5oi4u3719VIgSU2",
+        "K2-P3mxcMvPy0O2txbAq2"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "mNngRL5oi4u3719VIgSU2",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "No puede recuperarse el contenido del supuesto reclamo primario."
+        },
+        {
+          "source_id": "K2-P3mxcMvPy0O2txbAq2",
+          "quote": "Además, han dejado fuera de servicio las páginas de la Contraloría General de la República, el Ministerio Público, CANTV, Movilnet, la Superintendencia de las Instituciones del Sector Bancario de Venezuela (SUDEBAN),",
+          "shows": "El medio describe indisponibilidad, sin técnica individualizada para Movilnet."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "a-jJuKjCJaR8D8DXeV6ON",
+      "verdict": "change",
+      "changes": {
+        "rsit_subcategory": "outage"
+      },
+      "justification": "paginaweb.app ofrece una narración genérica del ataque a BANFANB sin medición ni detalle de tráfico. El Telegram sólo devuelve el widget, y ni la verificación ni el PDF oficial cargaron. Mantengo A con confianza limitada porque las notas preservan la inclusión nominal por el ministro y la razón ya delimita su alcance general, permitida por la guía. No hay sustento para dos: propongo outage.",
+      "checked_sources": [
+        "PCZoyok266Nm8mzF-yPGL",
+        "audit-row164-anonymousvzla-telegram-218"
+      ],
+      "unreachable_sources": [
+        "kUOAmYWs3YeKkABn5yXZw",
+        "audit-row164-correo-orinoco-4887"
+      ],
+      "evidence": [
+        {
+          "source_id": "PCZoyok266Nm8mzF-yPGL",
+          "quote": "En respuesta, Anonymous declaró una ciberguerra contra el gobierno de Nicolás Maduro, atacando páginas web oficiales, incluido el BANFANB, una institución financiera vital para los pagos de militares y empleados públicos.",
+          "shows": "La cobertura es de campaña y no individualiza una técnica de denegación."
+        },
+        {
+          "source_id": "audit-row164-anonymousvzla-telegram-218",
+          "quote": "<script async src=\"https://telegram.org/js/telegram-widget.js?24\" data-telegram-post=\"AnonymousVzla/218\" data-width=\"100%\"></script>",
+          "shows": "El resultado es sólo una carcasa de inserción; no confirma la caída."
+        }
+      ],
+      "confidence": "low",
+      "notes": "A se conserva por el reconocimiento general nominal documentado en las notas, no por una lectura nueva del PDF, que falló. Tampoco se verificó la observación posterior de EsPaja."
+    },
+    {
+      "id": "aNllpBe1_T6ztaV7wCyzg",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DarknetSearch dice haber autenticado el anuncio de venta de iDaddy, no haber comprobado con KFC la procedencia de sus filas. HackerAlert sólo ofrece metadatos de foro, alias y fecha. La existencia del anuncio y una muestra aparente sostienen data_leak/C; no prueban el millón de clientes ni convierten al vendedor en autor técnico confirmado.",
+      "checked_sources": [
+        "yeeKSlr3Ac_09EiC_g9pd",
+        "amJugYO_ndW6edZmZk7IJ"
+      ],
+      "unreachable_sources": [
+        "audit-row269-csn"
+      ],
+      "evidence": [
+        {
+          "source_id": "yeeKSlr3Ac_09EiC_g9pd",
+          "quote": "Using darknetsearch.com , investigators were able to confirm the authenticity of the listing and trace related discussions among cybercriminals.",
+          "shows": "La autenticación declarada se refiere al anuncio, sin validación de procedencia KFC."
+        },
+        {
+          "source_id": "amJugYO_ndW6edZmZk7IJ",
+          "quote": "Fonte \n Autore \n Darkforums[.]st \n iDaddy \n ChangeLog\n Data di pubblicazione \n Ultimo aggiornamento \n 09 Oct 2025",
+          "shows": "El índice conserva fuente, alias y fecha, no una validación de registros."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "accion-solidaria-webattack-2017-03-09",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-accion-solidaria-webattack-2017-03-09-2": "victim_or_authority"
+        }
+      },
+      "justification": "Espacio Público cita al director Reyna describiendo la imposibilidad de informar de medicamentos: es reconocimiento directo preservado por un tercero y su origen debe cambiar. PROVEA informa pérdida de contenido y el post contemporáneo denuncia la caída. A se sostiene aun sin texto legible del PDF conjunto; sabotaje es coherente con contenido eliminado y servicio interrumpido, sin atribuir DDoS.",
+      "checked_sources": [
+        "audit-src-accion-solidaria-webattack-2017-03-09-1",
+        "audit-src-accion-solidaria-webattack-2017-03-09-2",
+        "audit-src-accion-solidaria-x-fanzinero-839981339155824642"
+      ],
+      "unreachable_sources": [
+        "audit-src-accion-solidaria-iachr-rele2017"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-accion-solidaria-webattack-2017-03-09-1",
+          "quote": "Bajo la misma modalidad de ataque, la  ONG Acción Solidaria  saldría del aire tras un ataque cibernético. Motivo por el cual perdería el contenido publicado y aún continúa fuera de la red.",
+          "shows": "Se informa indisponibilidad acompañada de pérdida del contenido."
+        },
+        {
+          "source_id": "audit-src-accion-solidaria-webattack-2017-03-09-2",
+          "quote": "Feliciano Reyna, Director Ejecutivo de Acción Solidaria, manifestó su preocupación frente al hecho que impidió “informar a los usuarios sobre la distribución de medicamentos en varias zonas del país”.",
+          "shows": "Un representante identificado de la víctima reconoce el efecto del ataque."
+        },
+        {
+          "source_id": "audit-src-accion-solidaria-x-fanzinero-839981339155824642",
+          "quote": "Ahora atacan sitio web de @AccionSolidaria y logran ponerla fuera de servicio accionsolidaria.info",
+          "shows": "Aviso contemporáneo y específico de la interrupción del portal."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El PDF conjunto cargó como bytes PDF sin texto extraído; no se cita ni se lista como lectura sustantiva. El informe OEA falló: no se propone cambiar su origen sin verificar el cuerpo."
+    },
+    {
+      "id": "anonvz-atmb-op15o-defacement-2013-10-16",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-1": "independent"
+        }
+      },
+      "justification": "HackRead afirma que al publicar los sitios aún mostraban las páginas alteradas, una observación temporal del efecto que excede repetir el anuncio: corresponde independent. Zone-H fecha el espejo de etm en octubre y el de atmb en julio, por lo que no deben unirse. Defacement/B y atribución por reclamo de baja confianza se mantienen; el texto extraído del espejo sólo muestra su cabecera, no el contenido incrustado.",
+      "checked_sources": [
+        "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-1",
+        "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-3",
+        "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-1",
+          "quote": "At the time of publishing this article, all websites were hacked and displaying deface page left by the hackers.",
+          "shows": "El medio describe observación contemporánea del contenido alterado."
+        },
+        {
+          "source_id": "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-3",
+          "quote": "This is a CACHE (mirror) page of the site when it was saved by our robot on 2013-10-16 05:57:49",
+          "shows": "La cabecera del archivo fija la captura de etm en octubre."
+        },
+        {
+          "source_id": "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-4",
+          "quote": "Mirror saved on: 2013-07-24 06:44:49\n Notified by: ColombianH\n Domain: http://www.atmb.mil.ve/robots.txt",
+          "shows": "El registro atmb corresponde a julio y no amplía el evento de octubre."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

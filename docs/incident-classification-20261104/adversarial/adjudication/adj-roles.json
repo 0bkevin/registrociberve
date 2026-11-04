@@ -1,0 +1,35 @@
+{
+	"pass": "roles",
+	"overrides": {
+		"h-as78_M4ksA25eSk-9pk::kXe3rWqW7XtPz21WpuabN": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low",
+			"note": "CyberScoop: \"A hacktivist collective posted more than 2 terabytes of hacked emails\" on a site for hackers to publish their hacks; Guacamaya publishes the output of its own operation. Reviewer reading (publisher only) too narrow."
+		},
+		"teamhdp-bancamiga-account-data-claim-2024-08-04::vkTBRBHSOzCVdcOhyH66K": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low",
+			"note": "\"se atribuyó la responsabilidad de la filtración\": claiming responsibility for the incident = claim of carrying it out."
+		},
+		"bcv-employee-medical-records-2025-06-10::go-aVVatCKaBhyd1Gmhoo": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low",
+			"note": "\"has claimed responsibility for leaking 15 GB\": claim of responsibility."
+		},
+		"terroahover-cantv-forum-claim-2026-09-13::discovery-terroahover": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low",
+			"note": "\"Sus sistemas debiles no son brecha dura para TerroahOver y TerroahGroup\": boast of breach."
+		},
+		"terroahover-cantv-forum-claim-2026-09-13::discovery-terroahgroup": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low",
+			"note": "Same post: boast of breach."
+		}
+	}
+}

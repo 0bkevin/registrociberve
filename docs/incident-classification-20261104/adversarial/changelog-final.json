@@ -1,0 +1,1464 @@
+[
+	{
+		"id": "3P32wC-JM5wnfqAxAuFJI",
+		"batch": "final-01",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "La versión española de LatAm Journalism Review cita literalmente a Poliszuk sobre accesos intermitentes, igual que la inglesa. Caracas Chronicles entrevista y cita a Batiz. Sus orígenes deben conservar la voz de la víctima. OONI e IPYS aportan mediciones: A sigue justificado sin transformar las anomalías en DDoS."
+	},
+	{
+		"id": "zyDNUoQJEOExpIjuG2rSY",
+		"batch": "final-01",
+		"action": "accept",
+		"fields": [
+			"rsit_secondary",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Espacio Público entrevista al director y preserva la denuncia de hackeos en las cuentas alternativas: ese reconocimiento sostiene A y toma de cuenta. El post de IPYS sobre DNS nombra a Noticia y Punto. No debe generar una clasificación secundaria para Palpitar; corresponde a contexto ajeno al episodio."
+	},
+	{
+		"id": "VJP6uzzISiTQmDVWfIijq",
+		"batch": "final-01",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "AP publica objeciones técnicas de ingenieros y NetBlocks mide pérdida de conectividad. Al Jazeera, Sputnik y Fox preservan palabras literales del Gobierno: sus orígenes deben reflejarlo. Esas declaraciones no resuelven la disputa causal; D y sabotaje alegado siguen siendo correctos para el reclamo cibernético."
+	},
+	{
+		"id": "n33-berenice-gomez-twitter-2011-09",
+		"batch": "final-01",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Espacio Público preserva la declaración de Gómez y Padrón sobre su denuncia al CICPC: A se sostiene. CPJ documenta amenazas y contacto con ambos. El informe anual sólo agrega ataques y N33 sin individualizar a Gómez; es contexto y no verificación independiente de su cuenta. La reivindicación conserva confianza baja."
+	},
+	{
+		"id": "cofavic-web-attack-2016-12-20",
+		"batch": "final-01",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Front Line Defenders documenta COFAVIC como monitor de derechos humanos, con detalles de recuperación y un antecedente fechado retrospectivamente en diciembre. No está repitiendo una reivindicación atacante. Ambas versiones merecen origen independiente. El tuit propio reconoce reincidencia y mantiene A limitado sin describir efecto de diciembre."
+	},
+	{
+		"id": "tCJ7XuydwX_ysN_I_Eg8c",
+		"batch": "final-02",
+		"action": "rejected",
+		"note": "Americas Quarterly reports Díaz in indirect speech (\"said that N33 had hacked\"); not preserved verbatim words (GUIDE 8)."
+	},
+	{
+		"id": "UacgPE1qSXFFVjeMZhRG0",
+		"batch": "final-02",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "VECERT: \"The threat actor claims to have compromised the platform\" = claim of intrusion (GUIDE 5).",
+		"reviewer_justification": "El Nacional reproduce la aclaración de Zavarce reconociendo la fuga limitada; el anuncio inicial de intento no invalida ese reconocimiento posterior. VECERT dice que GordonFreeman afirma haber comprometido la plataforma, por lo que su rol es perpetrator, con base actor_claim baja. La confirmación de nombres y fotos no se extiende a otras categorías de datos."
+	},
+	{
+		"id": "bNj0BhOusDCN5Ju0lkGDc",
+		"batch": "final-02",
+		"action": "accept",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "La alerta 3194 de VECERT atribuye a GordonFreeman acceso no autorizado al webmail del BCV, pero no especifica privilegios administrativos. El título Full Access no basta para privileged_account_compromise: una cuenta de correo puede ser ordinaria. Propongo unprivileged_account_compromise, manteniendo intrusion/C, origen relay y confianza baja."
+	},
+	{
+		"id": "3v6KbObMmFodn3p-T9gK8",
+		"batch": "final-02",
+		"action": "accept",
+		"fields": [
+			"add_actor_links"
+		],
+		"note": "Verified quote names Anonymous Venezuela as poster. Follow-ups: generic Anonymous link and CAEJERB vs CATROPAEJ victim mismatch.",
+		"reviewer_justification": "El post AnonymousVene10 distribuye un enlace y pide usar teléfonos y correos, sin decir que extrajo los datos: data_leak/C y facilitador son apropiados. VenariX nombra CAEJERB, diferente de CATROPAEJ. Además el índice distingue Anonymous Venezuela de Anonymous; agrego el publicador nominal verificable y señalo el enlace genérico para resolución editorial."
+	},
+	{
+		"id": "accion-solidaria-webattack-2017-03-09",
+		"batch": "final-03",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Espacio Público conserva palabras de Feliciano Reyna sobre medicamentos: basta para A. El vaciamiento previo a la caída descrito por Caracas Chronicles respalda sabotaje. Este medio entrevistó directamente a Uzcátegui; corresponde independent, no simple repetición. La autoría permanece desconocida y procede retirar el marcador."
+	},
+	{
+		"id": "hAsK2KN8_jZWSVyXbT7bv",
+		"batch": "final-03",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "Gateway Pundit afirma en su prosa que se extrajo una base PSUV; los posts que reproduce tratan otros objetivos. Anonymous Hackers agrega contexto partidista sin autenticar esa base. Data_leak/C y la razón son fieles; el attributor concreto es el medio, por lo que la base debe ser media_report en lugar de una reivindicación primaria que no se recuperó."
+	},
+	{
+		"id": "OsFmNS2GkwW0_LCeDJBr9",
+		"batch": "final-03",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Faría liga expresamente la falla GSM a cortes de fibra, mientras AFP conserva la atribución cibernética de Roa. AP preserva a Fernández separando cortes físicos y una falla todavía investigada. Según la regla de causa disputada, A exagera la certeza del componente cibernético: propongo D, sin negar la interrupción ni atribuirla a Binary Guardians. El reclamo genérico de ataque sigue sin sustentar ddos."
+	},
+	{
+		"id": "rZcWQDlO4Uw_m-0Lfb39-",
+		"batch": "final-03",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "Ninguna de las dos URLs devolvió contenido. El índice documentado identifica a FreshTools como fuente nominal de un listado cPanel, no como autor de intrusión ni como declaración primaria inspeccionada. Mantengo intrusion/C y facilitador; la atribución concreta proviene del índice de un tercero y debe constar media_report. Las razones limitan correctamente la validez de las cuentas."
+	},
+	{
+		"id": "terroahover-cantv-forum-claim-2026-09-13",
+		"batch": "final-03",
+		"action": "rejected",
+		"note": "Orchestrator read the full DarkForums post: TerroahOver is the original poster of CANTV infrastructure data and writes \"Sus sistemas debiles no son brecha dura para TerroahOver y TerroahGroup ... Terroah está aquí\". That is an implicit claim of the intrusion by the poster, not a resale of an earlier leak, so GUIDE §5 keeps perpetrator/actor_claim/low (consistent with the roles-round ruling)."
+	},
+	{
+		"id": "conviasa-portal-claim-2024-08-02",
+		"batch": "final-03",
+		"action": "accept",
+		"fields": [
+			"add_actor_links",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Última Hora y Aviacionline reproducen directamente la denuncia de Velásquez: sostiene A y una atribución a Anonymous por autoridad con confianza baja. Telecom y Play también preservan sus palabras, por lo que no son contexto. Primera Edición transmite una denuncia específica de Conviasa sin cita literal y es relay. No se precisa DDoS ni pérdida de datos; las razones reflejan esos límites."
+	},
+	{
+		"id": "IrP50tiPyqlt8YMmHyZoh",
+		"batch": "final-04",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "DiarioBitcoin quotes VECERT saying GordonFreeman claims to have compromised the system and extracted the taxpayer database; the VECERT post itself repeats that precise extraction claim. This exceeds merely possessing or reselling records, so facilitator is wrong. The breach remains a claimed data leak, with relay media origins and low claimant attribution; no fetched source independently verifies the records or contradicts the bilingual evidence reason."
+	},
+	{
+		"id": "ZIJpwH6ybmc9xcCj7aE3s",
+		"batch": "final-04",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "DeXpose describes a negotiation threat while Breachsense explicitly labels its record an unverified actor claim. That fits ransomware/leak-only/C and low actor_claim attribution. VenariX’s April 8 post directly relays an alleged bank acknowledgement, so its origin is relay, even though the notice appears recycled. The reason should say no specific bank statement was recovered, not assert universally that BNC neither confirmed nor denied. Other sources concern March or 2025 and cannot prove this April extortion."
+	},
+	{
+		"id": "lEYcKC9qiUkcrX7Fg-uky",
+		"batch": "final-04",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Ciudad CCS preserves Jiménez’s exact statement naming CFG, so A is valid even though no concrete effect is described: undetermined remains the correct type and RSIT detail. Ciudad Valencia and Xinhua also quote the named minister directly, and the in-memory newspaper PDF contains her preserved words alongside CFG reporting. Under the preserved-words rule these are authority origins, not relay. The reason correctly limits confirmation to the minister’s reported attacks; the placeholder removal holds."
+	},
+	{
+		"id": "m4gbJkgk3rEA1rMW9tuzW",
+		"batch": "final-04",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "The Wayback profile visibly contains the scam identity and mint offer, and NFTherder/IPYS document the altered account contemporaneously. The unavailable IPYS article’s stored victim statement is detailed enough to retain A with that retrieval limitation. However, RedesAyuda’s extracted passage paraphrases the communiqué and explicitly cites IPYS, while Web3 synthesizes the archive and NFTherder without reporting its own check. Those two sources are relay, not independent. Account takeover, its RSIT pair, both reasons and removal of the unknown actor remain appropriate."
+	},
+	{
+		"id": "anonvz-policia-vargas-op15o-defacement-2013-10-16",
+		"batch": "final-05",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "HackRead afirma que todos los portales enumerados aún mostraban la página alterada, incluyendo Vargas; TechWorm también describe páginas visibles. Eso sostiene defacement/B y autoría sólo reivindicada. Sin embargo, el supuesto post contemporáneo de elhacker devuelve un índice de noticias actuales: su origen debe ser contexto, no relay probatorio de este caso."
+	},
+	{
+		"id": "gA28R8GIKXbbXHuY5xZIl",
+		"batch": "final-05",
+		"action": "modify",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": "El Nacional states in its own voice that the MP site would not open after the attack (independent observation of an effect) -> B. The altered-content screenshot is the claimant's, so the proposed reason overstated; corrected.",
+		"reviewer_justification": "El Nacional no se limita al tuit: informa que el sitio oficial no abre y rotula una captura del portal desde Google, además de describir pestañas modificadas. Ese reporte de observación pública permite B, sin confirmar método o acceso interno. Mantengo defacement y TeamHDP/actor_claim/low; los demás artículos y el post siguen siendo relay y actor respectivamente."
+	},
+	{
+		"id": "n33-luis-carlos-diaz-twitter-2011-09",
+		"batch": "final-05",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": "CPJ paraphrases Díaz: monitor documentation = B under GUIDE 8 (corrects the earlier A).",
+		"reviewer_justification": "CPJ entrevistó a Díaz y narra en estilo indirecto que su Twitter fue hackeado repetidamente. La cita literal que sigue habla de ataques online y amenazas, pero no reconoce de forma literal el compromiso de Twitter. Bajo §8 es un monitor que contactó a la víctima y la parafrasea: corresponde independent/B, manteniendo toma de cuenta y atribución de víctima con confianza baja."
+	},
+	{
+		"id": "anonvz-atmb-op15o-defacement-2013-10-16",
+		"batch": "final-05",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Zone-H conserva fecha y dominio del espejo de octubre, mientras HackRead declara haber visto los sitios mostrando contenido alterado. El otro espejo se fecha en julio y no amplía el alcance de octubre. Se sostienen defacement/B y Anonymous Venezuela como reivindicación de baja confianza; el enlace del foro elhacker ahora sirve noticias ajenas y debe pasar de relay a contexto."
+	},
+	{
+		"id": "IVfFcoFxxwxCkZ9zYcpSj",
+		"batch": "final-06",
+		"action": "accept",
+		"fields": [
+			"add_actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "El mensaje accesible de White_Hunters sí reclama el derribo del sitio del PSUV, no extracción ni alteración. VenariX lo llama DDoS pero no publica medición; el reclamante sólo dice TangoDown, por lo que mantengo dos y C. La página Telegram es una carcasa sin contenido y Gateway Pundit devuelve datos ilegibles: ninguna permite subir el nivel. Check Point y Peoples Dispatch tratan el contexto general, sin confirmar este episodio."
+	},
+	{
+		"id": "rjZaBwk1sNtvHcP8tVOnj",
+		"batch": "final-06",
+		"action": "accept",
+		"fields": [
+			"add_actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "White_Hunters afirma que masqueseguridad.info fue derribado y que ya no tiene infraestructura en línea. El Estímulo comprueba otros portales gubernamentales, sin nombrar esta empresa; para esta ficha sigue siendo contexto. Son correctos service_disruption, dos y C. La autoría sólo está autodeclarada y debe seguir baja, aunque el vínculo actual con Anonymous omite al colectivo Cyber Hunters que se identifica en la misma publicación."
+	},
+	{
+		"id": "h1xlgiXHX-rD_tmmynI_j",
+		"batch": "final-06",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "La propia Barráez dice que su web fue atacada y retirada de circulación, lo que mantiene A y dos sin acreditar un método distribuido. Espacio Público parafrasea una denuncia pública y no documenta contacto propio, por lo que sigue relay. Sin embargo Freedom House y su traducción reproducen las palabras de la propietaria en sus referencias: bajo la regla de palabras preservadas ambos deben ser victim_or_authority, aunque no sean investigaciones independientes."
+	},
+	{
+		"id": "mud-unidadvenezuela-defacement-2017-07-29",
+		"batch": "final-06",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "La cuenta oficial de Unidad confirma el hackeo y Diario República describe un mensaje y una foto ajenos a la portada habitual: A y defacement quedan sostenidos. La Prensa conserva además el anuncio oficial. Delsa Solórzano habla como integrante de la organización afectada, no como observadora externa de otro actor: cambio el origen de su post a victim_or_authority. La imputación política posterior no identifica un operador técnico y no justifica inventar un enlace."
+	},
+	{
+		"id": "XIIVYe8-bv87Iia6cIQgo",
+		"batch": "final-06",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Espacio Público describe mensajes falsos emitidos desde la cuenta IVSS, conserva una captura en su artículo e informa recuperación tras veinticinco minutos. Eso respalda B y account_takeover sin declaración oficial legible ni atribución nominal. Su cronología de 2016 repite específicamente este caso y cita el mismo artículo: no es mero contexto sino relay. La imagen aislada llega como binario ilegible y no se usa como evidencia adicional."
+	},
+	{
+		"id": "ouYF7Tgq8eNV7ELw2xNY7",
+		"batch": "final-06",
+		"action": "accept",
+		"fields": [
+			"add_actor_links",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Última Hora y Aviacionline preservan la denuncia literal del ministro y presidente de Conviasa; eso sostiene A aunque Últimas Noticias no cargue. TELECOM también reproduce sus palabras y Orinoco Tribune dedica una sección al caso con declaraciones del ministro: ambos dejan de ser mero contexto. Primera Edición parafrasea el anuncio de Conviasa, por lo que corresponde relay. Mantengo interrupción/dos sin afirmar DDoS ni robo, y la atribución baja del portavoz de la aerolínea."
+	},
+	{
+		"id": "CcSOrlgfwmiLScnEm9Fg8",
+		"batch": "final-07",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Primicia nombra BANAVIH dentro de una lista narrada por el medio; las palabras entre comillas de Jiménez describen IP de CANTV, no BANAVIH. NotiPrensa también parafrasea la lista. La regla de palabras preservadas no convierte ese listado en declaración oficial específica. Corresponde C, manteniendo dos/dos y la atribución propia de Cyber Hunters con confianza baja."
+	},
+	{
+		"id": "QiWTnt3SIbbREle1aoa5r",
+		"batch": "final-07",
+		"action": "rejected",
+		"note": "ddos requires the victim, an authority or the claimant itself to state DDoS; a monitor label (VenariX) is not enough. Consistent with the PSUV ruling."
+	},
+	{
+		"id": "_a-UuLUjQohAGu5eJZQOv",
+		"batch": "final-07",
+		"action": "accept",
+		"fields": [
+			"actor_links",
+			"add_actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "El Estímulo incluye SENIAT antes de afirmar que comprobó la inaccesibilidad de esos portales: B se sostiene para un instante, sin confirmar causa. El post exacto de White_Hunters recuperado enlaza un artículo y no contiene el listado en su texto; la atribución a Anonymous proviene de los medios. El Nacional además identifica Cyber Hunters, enlace faltante que puede añadirse sin fusionarlo con Anonymous."
+	},
+	{
+		"id": "thundernet-claim-2026-10-25",
+		"batch": "final-07",
+		"action": "accept",
+		"fields": [
+			"add_actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "Los dos reportes de Threads identifican expresamente x01x00 y describen exposición de registros; el índice contiene ese actor de forma separada. Procede añadirlo por media_report/low, sin equipararlo con x00x01x01. El comentario de cautela no es negación de la víctima y la portada oficial no trata el episodio: permanecen filtración/C y los orígenes actuales."
+	},
+	{
+		"id": "T9lpRuxr4raFg57LPuaoA",
+		"batch": "final-07",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Globovisión conserva palabras de Bernal sobre cuentas vaciadas e incrusta publicaciones oficiales: A para fraude/phishing está justificado. Diario Las Américas, Primicia y 2001 también preservan citas identificadas de la autoridad y no deben quedar como simples relays. La atribución oficial con detalles de pantallas falsas, manejo del dinero e incautaciones permite medium, sin validar la cifra total."
+	},
+	{
+		"id": "W_gWAMWabOfv-7BwPFR0b",
+		"batch": "final-07",
+		"action": "accept",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "La recuperación del post de MS BOTNET sólo muestra el dominio de Industrias, etiquetas y menciones. A diferencia de un TangoDown, no afirma derribo ni describe un ataque; los timeouts históricos tampoco establecen causa. Bajo la definición RSIT corresponde outage con C, manteniendo el origen actor y la eliminación del marcador. El Estímulo no incluye este objetivo y sigue siendo contexto."
+	},
+	{
+		"id": "YSgFEhfY81-uC4lXb1QyO",
+		"batch": "final-08",
+		"action": "accept",
+		"fields": [
+			"add_actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "La Iguana describe su propia recuperación después de una indisponibilidad breve: esto sostiene A y availability/dos sin demostrar distribución del tráfico. VenariX sí nombra a Anonymous, relación ausente que puede añadirse como atribución mediática baja, sin adoptar su diagnóstico DDoS ni su afirmación de continuidad."
+	},
+	{
+		"id": "nx4NOkggZBo1YjurOQKWj",
+		"batch": "final-08",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El informe de Cashea describe credenciales externas y extracción desde Merchant Web, suficiente para mantener data_leak/A. APOK cita literalmente la contención y Con-cafe preserva el comunicado en imagen, por lo que les aplica la regla de palabras preservadas. Caleidoscopio transmite un análisis de muestras de VE Sin Filtro. El publicador del foro sigue siendo facilitador: ofrecer el material no identifica al extractor."
+	},
+	{
+		"id": "f2FjqgqffnxCQajaprD-f",
+		"batch": "final-08",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El Diario preserva una versión alternativa atribuida a un técnico sobre obsolescencia; Bloomberg recoge críticas a la infraestructura y cita directamente a Delcy Rodríguez. El banco sí reconoce trabajos de restitución, pero eso confirma la falla, no su causa cibernética. La regla expresa de causa disputada exige D manteniendo service_disruption/dos como alegación; Bloomberg no es mero contexto porque preserva la explicación oficial de este incidente."
+	},
+	{
+		"id": "4HlvGdU617QavQC3F1knn",
+		"batch": "final-08",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Lucena conserva un reconocimiento explícito de recuperación tras la violación, suficiente para A. VICE describe el reemplazo de portada y entrevista al grupo; CNN conversa con la cuenta atribuida y documenta la toma social. WRAL preserva el mismo tuit oficial que CNN, por lo que debe tener el mismo origen oficial; HispanTV conserva una captura de la portada. El par de modificación y la fila secundaria de cuenta ordinaria son coherentes, sin atribución forense al grupo."
+	},
+	{
+		"id": "Hfe-CbghBy43rhmmfR1mw",
+		"batch": "final-08",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "El post de SistemFail describe una configuración que expone cuentas y no dice que él la haya causado o extraído los datos. NTN24 y otros medios sí le adjudican expresamente autoría. Por eso puede mantenerse perpetrator como alegación mediática baja, pero actor_claim identifica mal quién hace esa atribución. Las cifras y capturas no reciben validación externa: C/data_leak y los orígenes se mantienen."
+	},
+	{
+		"id": "seniat-defacement-claim-2025-11-22",
+		"batch": "final-09",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "VECERT reports defacement announcements as allegations and explicitly conditions possible impacts on verification. Its card shows a generic takedown message with a SEBIN image, not a changed SENIAT page. However, cheo070777 speaks in the first person about releasing records and supplies a download link: that source is a claimant statement, not mere background. C and the defacement label for the VECERT allegation remain defensible."
+	},
+	{
+		"id": "mppsp-l4tamfuck3r-2026-06-22",
+		"batch": "final-09",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "00SEC explicitly attributes the employee-system intrusion and 22,900-image disclosure to L4TAMFUCK3R$, but supplies no independent authentication. The leak type and C remain sound. GordonFreeman is documented as the forum publisher rather than as personally claiming the extraction, so facilitator remains justified. The reason needs to account for both monitoring sources, not only one."
+	},
+	{
+		"id": "vzT55FukOj3wYLicagotp",
+		"batch": "final-09",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "The available HdpYes post contains a threat and a SENCAMER link but never says it accessed or altered the portal. The alteration allegation instead comes from Data Confirmada’s interpretation and undated image in the stored record. Retaining defacement at C is reasonable under ambiguity, but actor_claim misidentifies who actually alleges the hack; media_report is the supported basis."
+	},
+	{
+		"id": "Dk8gkWRnjcpCqNnuRGQ7d",
+		"batch": "final-09",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Cloudflare analyses AS paths and recurrent export-policy problems, while Kentik’s APNIC article analyses the particular ephemeral leak and reachability dips. Those technical observations support B and availability/misconfiguration without an actor link. Low Orbit is independently analytical but more speculative on motive. FastNetMon’s opening also reports this specific event by relaying those analyses, so context understates its incident-bearing content."
+	},
+	{
+		"id": "s7OT_fxdSGCYVNRKlOOiu",
+		"batch": "final-10",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "La Gran Aldea’s September post expressly identifies DDoS and limited access, also preserved by Espacio Público. The October Voces article discusses another episode but includes September background. Freedom House’s footnote directly quotes the September victim statement, so its origin needs correction under §8; the confirmed rating and cautious duration wording stand."
+	},
+	{
+		"id": "F6z03694W4m6BfsCNY8Yf",
+		"batch": "final-10",
+		"action": "accept",
+		"fields": [
+			"add_actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "Primera Edición expressly says it checked mp.gob.ve and found it down, which alone supports B for the availability effect. El Nacional names Cyber Hunters/White_Hunters as the account publishing the government-target list. Add that existing actor at low claim confidence; the broad Anonymous link deserves human reconciliation rather than alias merging."
+	},
+	{
+		"id": "bmSXVuWY5VBnF6U9yJtf-",
+		"batch": "final-10",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "The campaign’s own X statement acknowledges a thwarted attack and explicitly says the results stayed accessible. That supports confirmed attempted disruption/dos under the objective rule, not a proven outage or DDoS. La República, El Diario and Panamericana each preserve direct victim words and therefore require victim_or_authority origins. Blocking reports concern a distinct mechanism."
+	},
+	{
+		"id": "VbBnnVqDdj0gSjelvD4dy",
+		"batch": "final-11",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "Maduradas preserves the decisive wording “Down CHAOLIN” and “HACKEADA Y ERRADICADA”; SiliconWeek reports an alleged hack but no changed public content. The available claim supports a takedown rather than defacement. C remains appropriate because the official fiber-cut posts address a separate failure, and the actor responsibility remains only asserted."
+	},
+	{
+		"id": "H7-w_sd3CWLwpIxDYXrnv",
+		"batch": "final-11",
+		"action": "modify",
+		"fields": [
+			"add_actor_links",
+			"source_origins"
+		],
+		"note": "\"parece atribuirse el ataque\" is the journalist's reading, not the actor's words: basis media_report.",
+		"reviewer_justification": "Escudo Digital and El Estímulo both reproduce the bank’s normal-operation statement, so the preserved-words rule applies to them as well as El Diario. It is not an explicit denial of internal access. Azpúrua also names x00x01x01 as a claimant, already present in the actor index but missing here. Ransomware/leak extortion and C remain supported without independent authentication of the files."
+	},
+	{
+		"id": "followup-inter-n0n-data-listing-2026-09-18",
+		"batch": "final-11",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "DeXpose relays a settlement demand and deadline, which supports extortion rather than a simple sale. HIBR goes beyond a listing relay: it describes searchable indexed material, file formats, email-domain counts and organisation-label checks. This independently supports exposure of an Inter-associated corpus, although not an intrusion, encryption or service interruption. Its pending external corroboration must be preserved in the reason."
+	},
+	{
+		"id": "intech-gordonfreeman-claim-2026-10-17",
+		"batch": "final-11",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "Both stored URLs failed, so this pass cannot recover the INTECH card or business directory. The dossier explicitly preserves a user-supplied ransomware allegation; under the guide, unverified does not by itself change that claimed type. However the only identified public attributor of GordonFreeman is a monitor’s nominal card, not a retrieved self-claim, so media_report is the supported basis."
+	},
+	{
+		"id": "I-KVwzXK4SmYdBqfSYMhj",
+		"batch": "final-11",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El Pitazo’s WordPress statement directly acknowledges the site being down while saying the host did not clarify what happened. That supports confirmed/outage, not confirmed deletion or attack. La Verdad’s quotation is from SNTP rather than the victim or an authority, so its origin should be relay. The other two outlets preserve direct victim words; the English reason faithfully limits confirmation to availability."
+	},
+	{
+		"id": "AB3sc5BlpziNZ5XiZm5mT",
+		"batch": "final-11",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Con-Café reproduces Digitel’s acknowledgement and preventive channel shutdown, while VE sin Filtro explicitly reports examining released files and finding user and employee material. This sustains confirmed ransomware with leak detail even though the company denied user-data compromise. Espacio Público also preserves the company’s short acknowledgement, so that source must receive the same preserved-words treatment; the other classifications and low actor confidence remain appropriate."
+	},
+	{
+		"id": "rOFddVEFPuIyUI6tDnmcM",
+		"batch": "final-11",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "The Assembly’s original account explicitly says Capitolio TV’s accounts, including YouTube, were hacked. Espacio Público and El Nacional preserve that acknowledgement. Their 2018 chronology also narrates this specific takeover and cites the case rather than providing unrelated background, so its origin is relay. Account takeover/A and removal of the unknown-actor placeholder otherwise remain appropriate."
+	},
+	{
+		"id": "h-as78_M4ksA25eSk-9pk",
+		"batch": "final-12",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Armando.info explica que examinó documentos compartidos por Forbidden Stories y extrae de ellos negociaciones e intercambios empresariales: B está justificado para la fuga, sin elevar autenticidad integral o volumen. DDoSecrets identifica a Guacamaya como fuente externa y redistribuye su comunicado; no es el actor que realizó la intrusión. Debe pasar de actor a relay, manteniendo la reivindicación de Guacamaya con confianza baja."
+	},
+	{
+		"id": "AdGPxFaW1lzp3ODk2XZFQ",
+		"batch": "final-12",
+		"action": "modify",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": "A covers the acknowledged outage; Qilin extortion rests on anonymous sources via a monitor and a separate Qilin extortion record exists. Keep service_disruption; accept reason and origins.",
+		"reviewer_justification": "El Estímulo y Primicia conservan el reconocimiento bancario de fallas; A se limita a ese efecto. VenariX alega compromiso por Qilin y un rescate de ocho millones: según la prioridad obligatoria de marcas extorsivas, el tipo debe reflejar ransomware, sin asumir cifrado. Primicia del 1 de julio cita «una incidencia» literalmente y es origen víctima; la nota de restitución sólo parafrasea al banco, no verifica por sí misma."
+	},
+	{
+		"id": "iVr_e58s5j5R5efJNGj9N",
+		"batch": "final-12",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El Estímulo y El Nacional incluyen el tuit de la periodista desde SebastianaSin, no sólo una paráfrasis periodística: ambos deben ser victim_or_authority conforme a palabras preservadas. El post de X confirma esa denuncia y Freedom House identifica una entrevista por WhatsApp. A y account_takeover se sostienen, sin atribuir a un grupo ni establecer causalidad por el artículo publicado."
+	},
+	{
+		"id": "Y30st5avYxNuYezJU1Xs-",
+		"batch": "final-12",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "El único recurso de Cordialito devuelve una comprobación de navegador y no muestra autor, captura ni archivo. Eso no desmiente la investigación histórica, pero la razón actual presenta el contenido como recuperado sin explicar la barrera. Mantengo data_leak/C y facilitador/actor_claim/low del dossier, revisando el motivo para distinguir el antecedente de lo verificable en esta pasada."
+	},
+	{
+		"id": "2bhI3LRJ6nTy07BbhPWuI",
+		"batch": "final-12",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "VenariX identifica expresamente una desconfiguración de TuTicket y DailyDarkWeb la describe como presunta. El espejo de OWNZYOU no cargó, de modo que no puede servir para elevar a B por captura independiente. El tuit de campaña de DailyDarkWeb sí propaga la reivindicación de GlorySec de ese mismo conjunto, por lo que corresponde relay en lugar de contexto. Defacement/C y atribución de reivindicación baja se mantienen."
+	},
+	{
+		"id": "cn6r31fd9pAfncxYnCb30",
+		"batch": "final-12",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "El resumen de The Daily Tech Feed describe una distribución gratuita atribuida a malconguerra2, mientras el enlace del foro sólo devuelve un control de navegador. La fuga alegada conserva data_leak/C y rol facilitador, pero el motivo debe apoyar el nivel en el resumen recuperado y advertir que los registros aparentes del hilo no pudieron inspeccionarse nuevamente."
+	},
+	{
+		"id": "38mBgBtIPdLiMlBsVbFBR",
+		"batch": "final-13",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "TecMundo afirma que tuvo acceso a los documentos y describe lo que encontró, superando una mera repetición del anuncio bajo la definición de muestras examinadas del GUIDE. Propongo B limitado a esa observación y origen independiente, conservando data_leak. Las otras dos fuentes hablan de portales en otra fecha y sólo aportan contexto; la autoría no queda probada."
+	},
+	{
+		"id": "aNllpBe1_T6ztaV7wCyzg",
+		"batch": "final-13",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "Daily Dark Web dice explícitamente que el vendedor afirma haber vulnerado KFC, no únicamente tener o revender datos. Eso activa la excepción del GUIDE: iDaddy debe figurar como perpetrator con actor_claim y confianza baja. Los otros portales sólo identifican el anuncio o la cuenta; detectar una oferta no autentica el origen del millón de registros, por lo que C y data_leak se mantienen."
+	},
+	{
+		"id": "cnve24-attack-report-2019-09-14",
+		"batch": "final-13",
+		"action": "rejected",
+		"note": "GUIDE availability rule: ddos only when the victim, an authority or the claimant states DDoS. SNTP/Crónica Uno preserve CNVE24 reporting \"más de 1000 ataques\" to take down the domain, without saying DDoS; Freedom House is a monitor label. dos stays."
+	},
+	{
+		"id": "iikS7zH4GPKkaboDeIr3i",
+		"batch": "final-13",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Primicia conserva una cita directa del IVSS anunciando el hackeo y nueva cuenta, de modo que GUIDE §8 obliga a origen victim_or_authority, no relay. El post oficial recuperado confirma por sí mismo A. El mensaje NFT en @ivssoficial documenta el uso de la cuenta, compatible con account_takeover/unprivileged_account_compromise; no demuestra identidad ni pérdidas y el actor genérico sigue retirado."
+	},
+	{
+		"id": "ItKOkD4lOVEbH6puUooMj",
+		"batch": "final-13",
+		"action": "accept",
+		"fields": [
+			"add_actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "El Estímulo dice expresamente que comprobó la inaccesibilidad desde dentro y fuera del país, así que B se sostiene sin confirmar mecanismo. El texto atribuye la lista que incluye CICPC a Cyber Hunters y conserva sus publicaciones, pero el único enlace existente es Anonymous. Añado al reclamante específico ya presente en el índice, con confianza baja; service_disruption/dos permanece adecuado sin DDoS explícito."
+	},
+	{
+		"id": "KMOTtP5b7zIPSWQwOa2uP",
+		"batch": "final-14",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "The archived post only tells Globovisión that its page has problems. Hashtags do not turn that remark into a denial-of-service claim or establish responsibility. Availability/outage and C remain appropriate, with no actor link; the reason should describe the publishing account rather than imply it was the operator of an attack."
+	},
+	{
+		"id": "cTc8wvbkLsG_FDGy5Rb6W",
+		"batch": "final-14",
+		"action": "rejected",
+		"note": "ddos requires the victim, an authority or the claimant itself to state DDoS; a monitor label (VenariX) is not enough. Consistent with the PSUV ruling."
+	},
+	{
+		"id": "tAywzFCALYrs94_kFuqHZ",
+		"batch": "final-14",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "GlobalPost/PRX and Emol preserve Fernández’s acknowledgement of 61 attacked government pages, so A is warranted for the aggregate campaign. The PRI redirect has the identical minister quote and cannot remain mere context. Con-Cafe additionally says it saw one site return online. The reason should separate aggregate official acknowledgement from media descriptions of mechanisms and incompletely verified per-domain outcomes."
+	},
+	{
+		"id": "correo-caroni-whatsapp-impersonation-2023-08-14",
+		"batch": "final-14",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Correo del Caroní directly reports calls impersonating its staff and requesting verification codes, which supports confirmed phishing attempts without asserting successful takeovers. Voces del Sur also reproduces the newspaper’s actual warning in quotation marks, so that source is victim_or_authority under the preserved-words rule. The IPYS summary post remains relay."
+	},
+	{
+		"id": "provea-ddos-attempt-2017-03-09",
+		"batch": "final-14",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "PROVEA’s own article states its portal was offline at least thirty minutes after an attack, and the original post acknowledges an ongoing cyberattack. Runrun embeds those same victim words, so its relay label violates the preserved-words rule. Espacio Público adds a monitor account of duration, but does not justify a distributed subtype. A/dos and removal of the unknown placeholder hold."
+	},
+	{
+		"id": "government-access-claim-2024-12-31",
+		"batch": "final-15",
+		"action": "modify",
+		"fields": [
+			"actor_links"
+		],
+		"note": "An access seller claims to hold the access (GUIDE 5 roles rule) -> perpetrator; attribution only via the monitor -> media_report.",
+		"reviewer_justification": "El X de Dark Web Informer y sus espejos sólo anuncian una venta de acceso gubernamental; no muestran una declaración textual de TrapHouseMob diciendo haber penetrado la red. Se conserva intrusión/C, pero el vínculo sustentado por el monitor corresponde a un intermediario de acceso, con base mediática y confianza baja, no a un ejecutor demostrado o autoatribuido."
+	},
+	{
+		"id": "royale-betting-data-2026-10",
+		"batch": "final-15",
+		"action": "accept",
+		"fields": [
+			"add_actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "DailyDarkWeb habla de un conjunto parcial atribuido a Royale y niega haberlo verificado. VECERT describe otro reclamo de credenciales ULP y nombra TerroahOver, ausente de los vínculos existentes. Se añade ese facilitador con base mediática y confianza baja, sin equipararlo con TerroahGroup. Publicación de datos/C sigue siendo la clasificación que no presume origen en servidores del operador."
+	},
+	{
+		"id": "q7O1j6KMokMLjwB3XxfFi",
+		"batch": "final-15",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Las páginas propias de Analítica y su director reconocen pérdida de acceso, cambios y recuperación, lo que confirma una toma de cuenta sin establecer responsable. Espacio Público cita literalmente el regreso del medio en la nota específica, pero su cronología anual también relata este caso: esa entrada es relay, no contexto ajeno a la ocurrencia. El resto del esquema A y del retiro del actor ficticio se mantiene."
+	},
+	{
+		"id": "Z0HiCp8XQUAwE2ppKVhLQ",
+		"batch": "final-15",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "El hilo de malconguerra2 publica material atribuido a QuoVadis pero no contiene una autoatribución inequívoca de la extracción. Apok sí lo acusa expresamente de ejecutar los hackeos y VECERT lo identifica como actor del episodio. Por eso puede mantenerse perpetrador como alegación mediática de baja confianza, cambiando actor_claim; la exposición sigue en C sin muestras autenticadas ni reconocimiento empresarial."
+	},
+	{
+		"id": "fvf-attempts-and-data-leak-denial-2026-04",
+		"batch": "final-15",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El Diario conserva la admisión de intentos reiterados y el desmentido de exposición, mientras chum1ng0 ofrece un relato de primera mano sobre almacenamiento público y divulgación responsable. El objeto registrado son los intentos, así que A e intrusion_attempts/ids_alert no confirman acceso exitoso. RFA, Primicia, Noticias de Aquí, Monagas y Meridiano también preservan palabras del comunicado; sus orígenes deben reconocer esa declaración de víctima."
+	},
+	{
+		"id": "HnIzthKUDRFGqHVgqWILO",
+		"batch": "final-16",
+		"action": "accept",
+		"fields": [
+			"add_actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "Publimetro liga expresamente DGCIM a cinco portales supuestamente derribados por Cyber Hunters en colaboración con Anonymous. X conserva el anuncio, pero no una prueba independiente del efecto. C y dos siguen siendo correctos; falta el co-reclamante Anonymous, sin extender a este caso la participación contextual de GhostSec. Las otras notas son relés o contexto de alegaciones distintas."
+	},
+	{
+		"id": "bcv-employee-medical-records-2025-06-10",
+		"batch": "final-16",
+		"action": "rejected",
+		"note": "\"has claimed responsibility for leaking 15 GB\": claiming responsibility for the incident keeps perpetrator/actor_claim (earlier roles ruling)."
+	},
+	{
+		"id": "9ASyjgkTVnfbc4jpnSn2f",
+		"batch": "final-16",
+		"action": "accept",
+		"fields": [
+			"add_actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "El post primario no sólo reclama la conversación: nombra colaboración con CyberHunters, actor existente pero ausente del grafo. Propongo añadirlo con confianza baja. Cazadores expone formato impropio, relato cambiante y falsificación posible; su conclusión sigue siendo condicional, por lo que no fuerzo D. Se conserva data_leak/C y el origen independent del fact-check, separado de los posts del actor."
+	},
+	{
+		"id": "bcv-15gb-forum-title-2026-08-09",
+		"batch": "final-17",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "El monitor específico no pudo recuperarse. Dark Web Informer describe un reclamo de Cypher404x en junio de 2025, que sólo sirve de comparación con el de agosto de 2026. El vínculo BlackHex se sostiene únicamente por la etiqueta del monitor, por lo que la base debe ser media_report y no actor_claim."
+	},
+	{
+		"id": "W4lrlzhOG90zuhbxGMPr5",
+		"batch": "final-17",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Valid Market contiene una oferta directa de la cuenta Database, con precio y contacto, no una noticia que cite a otro autor. Debe ser actor aunque sea una reventa. Los avisos de VECERT/DWI y el breve de Kalir no autentican la información; se conserva filtración C y los roles de facilitador existentes."
+	},
+	{
+		"id": "EPrs1TEjQlRHlshc5LlRw",
+		"batch": "final-17",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Espacio Público preserva las palabras del periodista sobre recuperación de las cuentas e Infobae reproduce su agradecimiento tras el hackeo. Ambos califican como victim_or_authority por la regla de citas, no sólo relay. Runrun y AP sostienen A; El Estímulo observa los mensajes falsos y continúa independiente."
+	},
+	{
+		"id": "YG6r6aiURg85ffqxLrVbe",
+		"batch": "final-17",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El aviso exacto de VECERT no se limita a repetir la cifra: presenta análisis de objetos JSON, codificación V-/J- y conversión de tiempos Unix. Eso cumple la regla de análisis independiente de muestras, aun con su rótulo unconfirmed. CryptoNews lo reproduce; sigue relay. La atribución permanece baja."
+	},
+	{
+		"id": "BQ5j35c4hnNSKMOyYWFQU",
+		"batch": "final-18",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El Nacional preserves PDVSA’s own continuity statement, while Security Affairs and The Record also quote the company directly. Con el Mazo Dando preserves the opening of the same notice. Those three origins must follow the preserved-words rule. Administrative impact plus reported offline systems sustains service disruption/A; no distributed flooding or link to Lotus is demonstrated."
+	},
+	{
+		"id": "GJsVEnOBA9CbIpL6nTfIK",
+		"batch": "final-18",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "DataBreaches reports its own search for an insurer notice and two email enquiries, so this source is independent under the guide’s contacted-victim rule. Its description of apparent insurance screenshots does not authenticate stolen records, and silence is not acknowledgement. Retain C and ransomware-brand precedence; the other four sources simply index or relay ALPHV’s claim."
+	},
+	{
+		"id": "n33-nelson-bocaranda-twitter-2011-09",
+		"batch": "final-18",
+		"action": "accept",
+		"fields": [
+			"actor_links",
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "CPJ’s original reporting interviews named observers and victims and explicitly calls Bocaranda another hacking victim, rather than merely reproducing an N33 target list. This supports B for the reported account attack, not A or a precise September date. The Bocaranda-specific attribution is journalistic; the quoted N33 admissions concern Pacheco and Padrón, so actor_claim is too specific."
+	},
+	{
+		"id": "AMN_9Kh_Cdq_iNnJFM9Ww",
+		"batch": "final-18",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Notiprensa Digital, El Universal and RT all preserve the Assembly notice in quotation marks; their relay labels violate the same preserved-words rule already applied to Globovisión and Mazo. The notice documents the portal interruption, keeping A and service_disruption/dos. The earlier actor post is not technically linked to the August 16 notice, and the Instagram shell proves nothing about the incident."
+	},
+	{
+		"id": "vnNnWMyZEUs-2cdl6WPkO",
+		"batch": "final-18",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "ESET’s own press release reports its telemetry, including more than 200 Venezuelan dropper detections, so it is an independent-origin source rather than background. It is dependent on the same ESET investigation, not another independent witness. Technical samples, IoCs and Proofpoint’s observations sustain intrusion/malware_distribution at B; none identifies a named Venezuelan victim or a state sponsor."
+	},
+	{
+		"id": "tbguardians-mppeuct-2017-07-31",
+		"batch": "final-18",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "Espacio Público does more than name an unspecified breached site: after listing MPPEUCT it says only the final two portals remained down at 16:00, placing the ministry in the earlier takedown sequence. This supports a claimed service disruption, without evidence of distributed flooding. C and the low actor-claim attribution remain appropriate; Freedom House is campaign context and PanAm Post could not be fetched."
+	},
+	{
+		"id": "defense-ddos-claim-2026-05-04",
+		"batch": "final-19",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "VECERT y su espejo describen un DDoS y atribuyen responsabilidad a ZxS3C; CiscoCANFT vuelve a citar sitios especializados y sólo dice que los portales retornaron. Check-Host muestra informes retirados. Se conservan ddos/C y la atribución mediática baja, pero la razón debe reconocer la segunda cuenta y no presentar una alerta como toda la difusión."
+	},
+	{
+		"id": "8lUbKOkxV6ntHJ0XTyJEy",
+		"batch": "final-19",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Vendata reconoce directamente un DDoS y dificultades de acceso, preservados también por Espacio Público, por lo que A/ddos se sostiene. Las versiones de Front Line Defenders describen el último registro de error y el apagado por administradores: documentan el caso y no retransmiten una reivindicación de atacante. Su origen debe ser independent; la atribución permanece ausente."
+	},
+	{
+		"id": "MrCwXMMNRaaUBHlX8KWno",
+		"batch": "final-19",
+		"action": "accept",
+		"fields": [
+			"add_actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "El Estímulo afirma expresamente haber comprobado que los sitios de su lista no eran visualizables, y nombra CONATEL; eso sostiene B sin verificar causalidad. Los mensajes posteriores del actor y VenariX no son nuevas comprobaciones del episodio. Service_disruption/dos y Anonymous con baja confianza son defendibles, pero falta Cyber Hunters, al que el propio artículo atribuye la lista."
+	},
+	{
+		"id": "5xd-GbXZCXHIOY7XjyAU0",
+		"batch": "final-19",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "TheFreedomPost conserva el comunicado de TeamHDP y el aviso de Suju sobre documentos; no indica autenticar archivos. Infobae depende de Israel Hayom y del relato de hackers, aunque incorpora contexto sobre personas nombradas. Data_leak/C y autoría reivindicada baja son razonables. El segundo post de Suju también muestra incrustado el aviso documental y debe contar como relay, no sólo contexto."
+	},
+	{
+		"id": "saime-claim-2026-08-21",
+		"batch": "final-19",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "Dark Web Informer declara que no verificó la autenticidad, origen ni alcance del lote y MonThreat reproduce una atribución conjunta a SENIAT y SAIME. Los enlaces de enero y mayo son contexto de otras alegaciones. Data_leak/C y facilitador bajo siguen siendo prudentes; reformulo la razón para no dar por verificados rótulos o fechas de una imagen que fetch.py devuelve ilegible."
+	},
+	{
+		"id": "YkOLVXE64yOarrtO_HMfE",
+		"batch": "final-19",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "La publicación primaria promete revelaciones y reclama control de redes, pero Publimetro y Diario de Yucatán además reportan exposición de nombres, teléfonos y mensajes. El segundo conserva un post periodístico sobre informantes expuestos. Según la precedencia de datos divulgados tras acceso, el efecto reportado exige data_leak; sigue siendo C porque la prensa depende de actores y no valida esos datos."
+	},
+	{
+		"id": "-k2Fh_FSvb55wDs3ndX5O",
+		"batch": "final-19",
+		"action": "accept",
+		"fields": [
+			"add_actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "White_Hunters declara el portal municipal derribado por sus fuerzas y etiqueta Anonymous y CyberHuntersOp; WorldsGt transmite otro reclamo de derribo con colaboradores. Ninguno aporta observación externa, de modo que dos/C se conserva. Falta añadir Cyber Hunters, mientras el vínculo existente con Anonymous sí tiene apoyo textual; el estado AnonGTReloaded sólo muestra suspensión."
+	},
+	{
+		"id": "noticiero-digital-ddos-2019-08-30",
+		"batch": "final-19",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Crónica.Uno cita al director Juan Eduardo Smith describiendo 50 millones de peticiones, base saturada y casi cinco días inaccesible, suficiente para A y ddos. Freedom House también identifica a Noticiero Digital entre víctimas y remite a un informe de octubre; es un resumen secundario de esos ataques y no mero contexto general. No hay sustento para añadir autor concreto."
+	},
+	{
+		"id": "iDKUp2AqJZ74hN_hRyyTQ",
+		"batch": "final-19",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "La reivindicación de White_Hunters dice DERRIBADO y se conserva en varios medios, sin datos de una prueba propia de disponibilidad. La Prensa de Monagas sí cita a Maduro, pero sus palabras dicen intentaron atacar el 2 de agosto, no reconocen la caída reivindicada el día anterior. Mantengo dos/C y ese enlace como contexto, explicitando la distinción en la razón."
+	},
+	{
+		"id": "conviasa-portal-claim-2024-08-11",
+		"batch": "final-19",
+		"action": "accept",
+		"fields": [
+			"add_actor_links",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El estado de White_Hunters nombra conviasa.aero, Anonymous y CyberHuntersOp en un derribo explícito: faltan ambos vínculos bajos. Orinoco Tribune relata la denuncia ministerial del 11 y la recuperación del 21, por lo que es relay relevante, no sólo contexto. Mantengo A según la declaración precisa conservada en el expediente, aunque Últimas Noticias falla y Agenzia Nova devuelve bytes ilegibles."
+	},
+	{
+		"id": "maiquetia-flight-screen-claim-2021-07-06",
+		"batch": "final-20",
+		"action": "modify",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": "A suspended post is still the actor's post; keep its origin. Reason update accepted.",
+		"reviewer_justification": "IAIM rechaza expresamente la imagen y la alteración, de modo que D y defacement siguen siendo adecuados. ObservatorioFN sí dice haber consultado fuentes de seguridad: su origen independiente es compatible con esa comprobación declarada, aunque no autentique la imagen. La razón anterior lo reduce a simple repetición y omite esa diferencia. El enlace de TeamHDP sólo devuelve una suspensión y debe quedar como contexto de procedencia."
+	},
+	{
+		"id": "xhQeffEyhlDdt_LmLdurp",
+		"batch": "final-20",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "VE sin Filtro describe pruebas propias de respuestas DNS falsificadas; Kaspersky observa la convergencia de los dominios dentro de Venezuela. B, phishing y la atribución analítica media permanecen sostenidos. VICE no se limita a entrevistas: declara haber revisado datos públicos de PassiveTotal y registros WHOIS, por lo que su origen debe ser independiente. DFRLab no cargó y no se presenta aquí como verificado de nuevo."
+	},
+	{
+		"id": "Fa_h1SB76ewehMBM1payZ",
+		"batch": "final-20",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El mensaje oficial de COFAVIC y la reproducción de Provea confirman el ataque y la inhabilitación temporal; A y dos son correctos sin inferir DDoS. Front Line Defenders documenta imposibilidad de administrar el portal y recuperación tras apoyo especializado: es documentación de un monitor de derechos humanos sobre la experiencia de la víctima, no retransmisión de un atacante. Sus dos versiones deben ser independientes."
+	},
+	{
+		"id": "ZERY3QpFnFaM1xKZ0gt0x",
+		"batch": "final-20",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "CNN Chile distingue sus reportes de indisponibilidad al cierre de edición de los mensajes de Anonymous. Esa observación basta para B; el reclamo de derribo justifica dos sin asumir distribución. La segunda supuesta comprobación de El Estímulo llega como datos comprimidos ilegibles, por lo que reduzco la razón a la observación que sí pude leer, sin alterar el nivel ni la atribución mediática baja."
+	},
+	{
+		"id": "myZNaYd_6UdR73jF7T73K",
+		"batch": "final-20",
+		"action": "accept",
+		"fields": [
+			"add_actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "AnonymousVene10 dice «hemos logrado extraer» y acredita a IlasanKurosaki; la prensa describe documentos navales pero no su autenticación. Mantengo data_leak/C y la atribución reclamada baja de Anonymous. Publimetro atribuye además la exposición a Cyber Hunters, actor existente sin vínculo en este incidente: añado ese vínculo mediático bajo sin fusionar identidades."
+	},
+	{
+		"id": "FRlHWHDvBLzUZAaLbA3sY",
+		"batch": "final-21",
+		"action": "accept",
+		"fields": [
+			"actor_links",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Segu-Info sitúa SoftVoid entre varios alias de un ecosistema, pero no describe Digitel. El grafo devolvió 403; sus notas describen una asociación nominal, no palabras del actor. Mantengo other/undetermined y C, pero el nodo específico es relay y la atribución disponible debe reflejar al monitor, no una reivindicación recuperada."
+	},
+	{
+		"id": "v42LSGfpbVEBlqV9138Mb",
+		"batch": "final-21",
+		"action": "accept",
+		"fields": [
+			"add_actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "El post de White_Hunters nombra al CICPC y presenta conjuntamente a CyberHunters y Anonymous. Hexa Legal vuelve a relatar la lista y Publimetro trata la campaña más amplia. Mantengo B con reserva porque la observación específica de El Estímulo está bien descrita en el dossier, aunque esta recuperación es binaria; añado el reclamante faltante, sin elevar atribución ni inferir DDoS."
+	},
+	{
+		"id": "_Sv247H41DZLCE3n6F8l6",
+		"batch": "final-21",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "Citizen Lab relaciona dominios y malware mediante infraestructura compartida y también observa dominios de phishing dirigidos a Venezuela. Por ello sostengo intrusion/malware_distribution para la campaña regional, B y la atribución técnica de confianza media, pero la razón reduce demasiado el componente venezolano al decir que sólo hubo sitios ficticios."
+	},
+	{
+		"id": "KaUxFIx9PHUTIAWyM6l7T",
+		"batch": "final-21",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "Trend Micro presenta tácticas generales de GlorySec y no prueba acceso al PSUV. La página detallada devolvió 404 y Cipher llegó como PDF binario. Las notas previas describen de forma concreta un anuncio de acceso, suficiente para conservar C/intrusion, pero no para darlo por observado ahora; la atribución debe expresar que el origen es la reivindicación del propio grupo."
+	},
+	{
+		"id": "ztT5VUv3wIZMP1LfBXDkV",
+		"batch": "final-22",
+		"action": "accept",
+		"fields": [
+			"add_actor_links",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El Estímulo incluye al TSJ entre páginas que comprobó inaccesibles dentro y fuera del país, por lo que B y disponibilidad/dos están respaldados. Antonetti atribuye explícitamente la caída a Anonymous, actor existente que falta vincular. La pregunta posterior de AnonymousVene10 no reivindica ejecución: corresponde contexto para ese post y un enlace añadido de atribución mediática baja."
+	},
+	{
+		"id": "aygrHrU0JLPmwCje8YHt9",
+		"batch": "final-22",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Diario Vea cita literalmente el comunicado que reconoce afectación del portal y excluye las operaciones bursátiles; El Universal preserva palabras de la ministra nombrando BVC. A y dos se sostienen, pero esas fuentes deben ser victim_or_authority. El saludo de AnonymousVene10 también incrusta el aviso oficial: su procedencia debe reflejarlo sin atribuir el ataque al comentarista."
+	},
+	{
+		"id": "aporrea-ddos-2023-05-07",
+		"batch": "final-23",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El aviso visible de @aporrea identifica denegación distribuida y Gómez Freire describe la repetición del ataque. Esto sostiene disponibilidad/ddos y A por reconocimiento de la víctima. Espacio Público también transcribe íntegros esos mensajes en las notas: corresponde victim_or_authority. La conjetura sobre un gobierno no identifica responsable; procede eliminar el actor genérico."
+	},
+	{
+		"id": "VByz7ekOn7CLSRN3UAkeO",
+		"batch": "final-23",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "La Iguana introduce la lista con «según la ministra», pero no preserva una cita literal de Jiménez ni su publicación oficial. Ciudad CCS vuelve a narrar el informe; CubaSí/PCC enumera PDVSA sin observación propia. Falta la base exigida para A y corresponde C. La naturaleza sigue sin determinar; el PCC retransmite esta misma alegación y no es mero contexto."
+	},
+	{
+		"id": "S0g7rEt8ONiUsG1p7zbUn",
+		"batch": "final-23",
+		"action": "rejected",
+		"note": "The only substantive source is Anonymous Venezuela announcing TVES is off the air (#OffTheAir) and thanking them for a 'servicio inútil': an actor-claimed takedown. GUIDE: dos = claimed attack; outage is for non-malicious or unknown-cause unavailability with no claimant. Keep dos and the current reason."
+	},
+	{
+		"id": "rmgcCKxmUpw_legsLYCb9",
+		"batch": "final-23",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "La fuente de Movistar sólo entrega suspensión de X y el dossier admite que no conserva afirmaciones sustantivas. A diferencia de Contraloría, tampoco existe una noticia recuperable que describa la acción. ddos exige que una fuente exprese distribución del ataque: una etiqueta local no basta. other/undetermined evita reconstruir un efecto ausente; el nivel C permanece por tratarse de una referencia histórica no comprobada."
+	},
+	{
+		"id": "tbguardians-movistar-web-2017-08-07",
+		"batch": "final-23",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Fran Monroy enumera Movistar entre portales caídos en un mensaje contemporáneo: sostiene B para la disponibilidad observada. Runrun también preserva ese mensaje completo, de modo que transporta una observación independiente y no sólo la reivindicación del grupo. La noticia recoge además el anuncio de The Binary Guardians de hacer caer los sitios: dos y media_report/low se mantienen sin inferir DDoS."
+	},
+	{
+		"id": "kntYvGJCHQ9uzqYrbLQaB",
+		"batch": "final-23",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El Carabobeño atribuye las detenciones de Porlamar directamente a fuentes judiciales, un reporte periodístico distinto de repetir al actor; corresponde independent. ObservatorioFN afirma verificación en Maiquetía, mientras IAIM lo niega expresamente. El B agregado requiere conservar esa separación y no certificar Maiquetía. El Diario preserva la adjudicación de ThePinguinHDP, compatible con actor_claim/low sin vincularlo a los detenidos."
+	},
+	{
+		"id": "esZJ-HeGTrF-4CoKzRqjS",
+		"batch": "final-24",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El comunicado MPPEE documenta instalaciones dañadas y líneas inoperantes; no identifica un ataque informático. CyberScoop contrastó imágenes con especialistas y encontró una explicación cinética suficiente. BankInfoSecurity también entrevistó analistas sobre esta misma causalidad, por lo que es independent. Según §8, el nivel debe reflejar la disputa cibernética, aunque la interrupción y el sabotaje físico estén comprobados. La atribución estatal low sólo alcanza la operación militar."
+	},
+	{
+		"id": "cazadores-fake-news-ddos-2023-09-14",
+		"batch": "final-24",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "La cuenta de Cazadores admite inaccesibilidad y nombra DDoS; Espacio Público entrevista a su director y Radio Fe y Alegría preserva el aviso. Freedom House no sólo resume: su nota 2 conserva palabras de la publicación oficial con enlace exacto, por lo que §8 exige victim_or_authority para esa fuente. El PDF llegó ilegible. A, el subtipo DDoS, los motivos bilingües y la ausencia de autor identificado se mantienen."
+	},
+	{
+		"id": "TVU6TIOtdikqIEgDOSz9_",
+		"batch": "final-24",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "El post de Cyber Hunters afirma haber derribado mppef.gob.ve; VenariX también nombra el ministerio en un mensaje derivado. Decir que sólo hay una fuente específica omite esa segunda publicación. Corrijo ambos motivos sin elevar C: VenariX no verifica el efecto. Dos es el subtipo adecuado porque se reclama ataque, pero no flooding distribuido; el origen actor, el relay y la atribución baja conservan coherencia."
+	},
+	{
+		"id": "ezEMQqr4H6OKpploHQqxi",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"actor_form"
+		],
+		"changes": {
+			"actor_form": "unknown"
+		},
+		"note": null,
+		"reviewer_justification": "BlackHexBrotherHood se describe expresamente como identidad, canal o etiqueta sin identidad común demostrada. Ocho reclamos heterogéneos no acreditan una crew específica; corresponde forma unknown y mantener motivo y tipo desconocidos."
+	},
+	{
+		"id": "discovery-chucky-goal-claim",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"motivation"
+		],
+		"changes": {
+			"motivation": "unknown"
+		},
+		"note": null,
+		"reviewer_justification": "Chucky sólo consta como publicador de la base GOAL; la revisión local preserva “Leaked by Chucky” y no una venta o rescate. La difusión por sí sola no permite asignar motivación financiera."
+	},
+	{
+		"id": "discovery-esquelesquad",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"motivation"
+		],
+		"changes": {
+			"motivation": "unknown"
+		},
+		"note": null,
+		"reviewer_justification": "EsqueleSquad figura difundiendo una muestra y un volcado SQL de PedidosYa disponible gratis, según la revisión local. Esa evidencia no sostiene financial ni permite sustituirlo por notoriety; corresponde unknown."
+	},
+	{
+		"id": "ypR_YWvGSJJY-o5u3hwZL",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"actor_form"
+		],
+		"changes": {
+			"actor_form": "unknown"
+		},
+		"note": null,
+		"reviewer_justification": "Bandidos/Bandook identifica una campaña de espionaje y una herramienta, pero el perfil dice que sus operadores no fueron atribuidos a un grupo concreto. Debe mantenerse espionage y usar forma unknown."
+	},
+	{
+		"id": "discovery-shinleaks-publisher",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"motivation"
+		],
+		"changes": {
+			"motivation": "financial"
+		},
+		"note": null,
+		"reviewer_justification": "La revisión local de Credicard recoge una oferta directa del publicador Shinleaks: declara adquirir el volcado y vender el paquete completo. Ese comportamiento sostiene financial aunque el tipo siga unknown."
+	},
+	{
+		"id": "-lx8m5Pcbb8IfC1Hall93",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"motivation"
+		],
+		"changes": {
+			"motivation": "unknown"
+		},
+		"note": null,
+		"reviewer_justification": "ctf no tiene vínculos vigentes y su perfil sólo conserva una atribución no verificada de INPSASEL, sin venta, rescate ni beneficio económico. Corresponde unknown de motivación; no hay contradicción clara para cambiar actor_type."
+	},
+	{
+		"id": "p8RMUS2EKoIEhVdafk2qa",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"motivation"
+		],
+		"changes": {
+			"motivation": "unknown"
+		},
+		"note": null,
+		"reviewer_justification": "x00x01x01 reclamó acceso a Fibex y amenazó con interrumpir Internet, pero el perfil no identifica una venta, rescate o exigencia económica. Se conserva el alias individual y el tipo existente, con motivación unknown."
+	},
+	{
+		"id": "PK6nehW4a9v8orQ3_MTNw",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"motivation"
+		],
+		"changes": {
+			"motivation": "unknown"
+		},
+		"note": null,
+		"reviewer_justification": "yefrey_so afirmó acceder a repositorios MINCYT y publicó capturas en X; no consta venta, extorsión ni demanda económica en su perfil o papel facilitador. La motivación debe quedar unknown sin inventar notoriedad."
+	},
+	{
+		"id": "discovery-laboratorio-vargas-unresolved",
+		"batch": "entities",
+		"action": "rejected",
+		"note": "Legal identity unresolved, but every source describes a clinical laboratory with patient medical data: sector follows the described activity (health)."
+	},
+	{
+		"id": "victim-funvisis-estudiosydesastres-ve",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"sector"
+		],
+		"changes": {
+			"sector": "education"
+		},
+		"note": null,
+		"reviewer_justification": "FUNVISIS realiza investigación sismológica y estudios de desastres. La guía incluye investigación en education; su adscripción estatal no convierte su actividad científica principal en administración general. Fuente institucional: https://linktr.ee/funvisis"
+	},
+	{
+		"id": "discovery-fvf-ve",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"sector"
+		],
+		"changes": {
+			"sector": "civil_society"
+		},
+		"note": null,
+		"reviewer_justification": "La FVF es una asociación deportiva que organiza el fútbol venezolano, por lo que civil_society describe mejor su función asociativa que other. Su perfil institucional la identifica como asociación: https://ve.linkedin.com/company/federaci%C3%B3n-venezolana-de-f%C3%BAtbol"
+	},
+	{
+		"id": "Gu1pv8pXVmPwkTgkr3Rrg",
+		"batch": "entities",
+		"action": "rejected",
+		"note": "State operators are classified by activity (GUIDE 7; cf. Conviasa, PDVSA): racetracks and betting = commerce_industry, consistent with Lotería de Caracas."
+	},
+	{
+		"id": "_TKmzjSDaGz1cjCn-Tqwg",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"sector"
+		],
+		"changes": {
+			"sector": "commerce_industry"
+		},
+		"note": null,
+		"reviewer_justification": "Meditron se describe principalmente como comercializadora y proveedora de servicio posventa de equipos médicos y de infraestructura hospitalaria; esa actividad de suministro comercial encaja en commerce_industry. Fuente: https://www.meditron.com.ve/home/"
+	},
+	{
+		"id": "ujqAhxsB_Yw8_RjnxNhz4",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"sector"
+		],
+		"changes": {
+			"sector": "government"
+		},
+		"note": null,
+		"reviewer_justification": "El MPPD registrado es el Ministerio del Poder Popular para la Defensa y su portal mindefensa.gob.ve. La guía distingue expresamente la administración del ministerio de las fuerzas armadas operativas, por lo que corresponde government."
+	},
+	{
+		"id": "eBpQ_vVXuY12tIihRWHD0",
+		"batch": "entities",
+		"action": "rejected",
+		"note": "Dataset is the armed forces personnel records (institutional source); defense_security tells readers which domain was hit."
+	},
+	{
+		"id": "vRaGs9DJfgTb4aVvagPvQ",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"sector"
+		],
+		"changes": {
+			"sector": "government"
+		},
+		"note": null,
+		"reviewer_justification": "Héroes de la Salud es un programa de asistencia económica de la presidencia interina, con registro y pago de beneficios a sanitarios; no es un prestador de atención médica. Su función administrativa corresponde a government. Documentación institucional: https://asambleanacional-media.s3.amazonaws.com/documentos/documentos/manual-de-preguntas-y-respuestas-de-heroes-de-la-salud-20200825180010.pdf"
+	},
+	{
+		"id": "victim-siverc-inhrr-ve",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"sector"
+		],
+		"changes": {
+			"sector": "government"
+		},
+		"note": null,
+		"reviewer_justification": "El objeto concreto es SIVERC, el registro y control sanitario del INHRR. Según la industria del propio paquete, ejerce regulación farmacéutica y de productos de salud: una función administrativa de agencia pública, no prestación asistencial."
+	},
+	{
+		"id": "discovery-tv-zamora-ve",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"sector"
+		],
+		"changes": {
+			"sector": "telecommunications"
+		},
+		"note": null,
+		"reviewer_justification": "TV Zamora C.A. es un proveedor de internet por fibra óptica, televisión por suscripción e IPTV, no el canal comunitario Zamora TV. Su sitio oficial identifica servicios de conectividad y telecomunicaciones: https://tvzamora.com/"
+	},
+	{
+		"id": "dATDnJHhq7Y3dqidwJKg-",
+		"batch": "entities",
+		"action": "accept",
+		"fields": [
+			"sector"
+		],
+		"changes": {
+			"sector": "individuals"
+		},
+		"note": null,
+		"reviewer_justification": "Esta entrada identifica a los usuarios y participantes de vestado51.com cuyos datos quedaron posiblemente expuestos, no a una empresa operadora o al sistema de encuestas. Como colectivo de personas naturales corresponde a individuals."
+	}
+]

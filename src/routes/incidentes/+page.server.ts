@@ -17,7 +17,7 @@ export const load: PageServerLoad = async ({ locals, platform, url }) => {
 		const search = url.searchParams.get('search');
 		const type = url.searchParams.get('type');
 		const sector = url.searchParams.get('sector');
-		const orgType = url.searchParams.get('org');
+		const evidence = url.searchParams.get('evidence');
 		const actor = url.searchParams.get('actor');
 		const year = url.searchParams.get('year');
 		const hasSources = url.searchParams.get('sources') === '1';
@@ -38,7 +38,7 @@ export const load: PageServerLoad = async ({ locals, platform, url }) => {
 				search,
 				type,
 				sector,
-				orgType,
+				evidence,
 				actor,
 				year,
 				hasSources,
@@ -56,7 +56,7 @@ export const load: PageServerLoad = async ({ locals, platform, url }) => {
 				search: search ?? '',
 				type: type ?? '',
 				sector: sector ?? '',
-				org: orgType ?? '',
+				evidence: evidence ?? '',
 				actor: actor ?? '',
 				year: year ?? '',
 				sources: hasSources,

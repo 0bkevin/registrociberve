@@ -1,0 +1,788 @@
+{
+  "batch": "19",
+  "reviews": [
+    {
+      "id": "Wsjt1BbW2PvA7Ck3Ue65K",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El único hilo de Digitel devuelve 404, por lo que no pude verificar de nuevo ni los registros ni al publicador. La documentación conservada describe divulgación, sin validación de origen: data_leak/C y facilitadores con atribución débil siguen siendo la opción prudente; no hay base nueva para elevarla.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "uRxZwAQKcIJpkZTnsgFKM"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "Fuente única inaccesible. Los dos vínculos se mantienen según el expediente, sin equiparar a GordonFreeman con la etiqueta L4TAMFUCK3R$."
+    },
+    {
+      "id": "gnN0kBdyfjg6P13qhskqI",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El mensaje de MS BOTNET dice que cnti.gob.ve cayó y menciona a Cyber Hunters; no describe inundación distribuida. Check Point trata la coordinación general de la campaña sin comprobar este objetivo. Son suficientes para un derribo reivindicado, availability/dos y C, con autoría basada en el reclamo y confianza baja.",
+      "checked_sources": [
+        "CIoIqoo-T69KjDZsK-fBg",
+        "a0FN8wG12thR9qPUyH8Uh"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "CIoIqoo-T69KjDZsK-fBg",
+          "quote": "www.cnti.gob(.)ve a caido \n@cyberhuntersOp \n@SkullHunters_\n@Astaroth_WH\n@mstrbotnet\n@YourAnonANhack\n@IlasanKurosaki\n@Wond3rGhost \n@WorldsAnOnymoGt \n@White_Hunters\n#CyberHuntersOp #Anonymous \n@YourAnonHunters\n@CyberHuntersCO\" / X \n Post \n Log in Sign up \n Post ",
+          "shows": "El propio reclamante anuncia caída y etiqueta colaboradores, sin especificar DDoS."
+        },
+        {
+          "source_id": "a0FN8wG12thR9qPUyH8Uh",
+          "quote": "Multiple collaborating groups, including Cyber Hunters (AKA White Hunters), MS BOTNET Cyberhunter, Skull Hunters and more, have been continuously coordinating DDoS attacks against national banks, organizations, Maduro-linked companies and gob.ve (Venezuela government) websites since the election results were announced. These attacks have targeted key sites, including the Venezuelan Presidency and Ministry websites.",
+          "shows": "La investigación enumera grupos y campaña, sin aportar observación específica del CNTI."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "siverc-malconguerra2-2026-06-22",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El hilo de malconguerra2 expone estructuras JSON y enumera documentos sanitarios; Dark Web Informer identifica expresamente sus cifras como afirmaciones del vendedor. La publicación constituye un reclamo de divulgación, no validación del origen. Data_leak/C y el vínculo de facilitador son consistentes con lo que el publicador efectivamente afirma.",
+      "checked_sources": [
+        "source-siverc-darkforums-20260622",
+        "source-siverc-darkwebinformer-20260622"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "source-siverc-darkforums-20260622",
+          "quote": "HISTORY OF REGISTERED PRODUCTS,\nDOCUMENTS: INVOICES, CERTIFICATES OF ANALYSIS, DIGITAL TAX IDENTIFICATION NUMBER (RIF) RECEIPT, INSTALLATION CERTIFICATE\nSINGLE BANK FORMS, ID CARDS, SANITARY CONTROL\nPERSONAL DATA: NAMES, SURNAMES, ID CARD NUMBER, EMAIL ADDRESS",
+          "shows": "El anuncio enumera documentación y datos personales ofrecidos; no demuestra extracción por el publicador."
+        },
+        {
+          "source_id": "source-siverc-darkwebinformer-20260622",
+          "quote": "A threat actor going by malconguerra2 is releasing a dataset tied to SIVERC, the Venezuelan medicine registration and health-product control system run by the National Institute of Hygiene \"Rafael Rangel\" (INHRR), claiming 121 GB of confidential documents and over 85… / X ",
+          "shows": "El monitor presenta un conjunto divulgado y atribuye su volumen al vendedor, sin autenticación independiente."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "bpA4xfL2qhFtWkbVUD4Wh",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Breachsense advierte que no verificó las afirmaciones y FalconFeeds describe la inclusión de EPK en el portal de NightSpire, con 27 GB alegados. Ransomware.live es otro registro de la misma reivindicación. La precedencia de una marca de extorsión justifica ransomware/data_leak; ni esos listados ni la actividad infostealer separada permiten superar C.",
+      "checked_sources": [
+        "jAmiwutBFS_54kQP13V9W",
+        "es20261013-b02-epk-breachsense",
+        "es20261013-b02-epk-falconfeeds"
+      ],
+      "unreachable_sources": [
+        "k6woAp0H_jfKiuIRqhGXt"
+      ],
+      "evidence": [
+        {
+          "source_id": "jAmiwutBFS_54kQP13V9W",
+          "quote": "Description: \n EPK (Venezuela)\n Infostealer activity detected by HudsonRock \n Compromised Employees: 1\n Compromised Users: 207\n Third Party Employee Credentials: 1\n External Attack Surface: \n 29\n Infostealer Distribution\n DNS Records: \n The following DNS recor",
+          "shows": "La ficha del rastreador recoge la descripción atribuida a la víctima listada, sin confirmar intrusión."
+        },
+        {
+          "source_id": "es20261013-b02-epk-breachsense",
+          "quote": "Breach claims on this page are published by threat actors and haven't been verified by Breachsense.",
+          "shows": "El agregador declara expresamente que sus reclamos no han sido verificados."
+        },
+        {
+          "source_id": "es20261013-b02-epk-falconfeeds",
+          "quote": "NightSpire ransomware group has added 2 new victims to their dark web portal",
+          "shows": "La alerta refiere incorporación al portal del grupo, no observación de cifrado ni confirmación empresarial."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "defense-ddos-claim-2026-05-04",
+      "verdict": "change",
+      "changes": {
+        "evidence_reason_es": "Un monitor y otra cuenta que lo cita difundieron el DDoS atribuido a ZxS3C; los informes Check-Host fueron retirados y no hay confirmación oficial ni medición independiente del ataque.",
+        "evidence_reason_en": "A monitor and another account citing it circulated the DDoS attributed to ZxS3C; the Check-Host reports were removed and there is no official confirmation or independent measurement of the attack."
+      },
+      "justification": "VECERT y su espejo describen un DDoS y atribuyen responsabilidad a ZxS3C; CiscoCANFT vuelve a citar sitios especializados y sólo dice que los portales retornaron. Check-Host muestra informes retirados. Se conservan ddos/C y la atribución mediática baja, pero la razón debe reconocer la segunda cuenta y no presentar una alerta como toda la difusión.",
+      "checked_sources": [
+        "discovery-source-e83f09edbec3da784f0b3388",
+        "discovery-source-fe5be65434de46b827a813bd",
+        "discovery-source-36fc5b738394b4fbc01a51ab",
+        "discovery-source-c5b7deb3df5dc606d2f760a7",
+        "discovery-source-a798f9ecd477426492d49790",
+        "discovery-source-ef5422363a5c7748847f3c5f",
+        "deep-source-40d8a7d307750bcddd738024"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-e83f09edbec3da784f0b3388",
+          "quote": "The hacktivist group ZxS3C has claimed responsibility for these attacks, which have caused outages and service disruptions across multiple branches of the Bolivarian National Armed Force and the Presidency of the Republic.",
+          "shows": "El monitor transmite una atribución y efectos alegados, sin publicar datos que validen el ataque."
+        },
+        {
+          "source_id": "discovery-source-fe5be65434de46b827a813bd",
+          "quote": "A coordinated Denial-of-Service (DDoS) offensive has been detected, targeting the highest-tier web portals within Venezuela's security and defense structure. The hacktivist group ZxS3C has claimed responsibility for these attacks, which have caused outages and",
+          "shows": "El JSON reproduce la misma alerta de VECERT y no constituye una segunda medición."
+        },
+        {
+          "source_id": "discovery-source-36fc5b738394b4fbc01a51ab",
+          "quote": "����\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000��\u0000C\u0000\u0005\u0003\u0004\u0004\u0004\u0003\u0005\u0004\u0004\u0004\u0005\u0005\u0005\u0006\u0007 \b\u0007\u0007\u0007\u0007\u000f \u0011\u000f\u0012\u0012\u0011\u000f\u0011\u0011\u0013\u0016\u001c\u0017\u0013\u0014\u001a\u0015\u0011\u0011\u0018!\u0018\u001a\u001d\u001d\u001f\u001f\u001f\u0013\u0017\"$\"\u001e$\u001c\u001e\u001f\u001e��\u0000C\u0001\u0005\u0005\u0005\u0007\u0006\u0007\u000e\b\b\u000e\u001e\u0014\u0011\u0014\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e��\u0000\u0011\b\u0003�\u0002�\u0003\u0001\"\u0000\u0002\u0011\u0001\u0003\u0011\u0001��\u0000\u001c\u0000\u0001",
+          "shows": "La extracción contiene bytes de JPEG ilegibles; no permite verificar el texto de la imagen ni sus supuestas pruebas."
+        },
+        {
+          "source_id": "discovery-source-c5b7deb3df5dc606d2f760a7",
+          "quote": "Check report was removed\n: Check host - online website monitoring\n Loading IP address geographic location... \n Offshore Cloud Services \n Check report was removed\n Check report is outdated and was removed\n IP info \n Ping \n HTTP \n TCP port \n UDP port \n DNS \n New",
+          "shows": "El servicio informa retirada del reporte; no hay resultados de disponibilidad recuperables."
+        },
+        {
+          "source_id": "discovery-source-a798f9ecd477426492d49790",
+          "quote": "Check report was removed\n: Check host - online website monitoring\n Loading IP address geographic location... \n Offshore Cloud Services \n Check report was removed\n Check report is outdated and was removed\n IP info \n Ping \n HTTP \n TCP port \n UDP port \n DNS \n New",
+          "shows": "Este segundo enlace tampoco conserva las mediciones citadas por el monitor."
+        },
+        {
+          "source_id": "discovery-source-ef5422363a5c7748847f3c5f",
+          "quote": "Check report was removed\n: Check host - online website monitoring\n Loading IP address geographic location... \n Offshore Cloud Services \n Check report was removed\n Check report is outdated and was removed\n IP info \n Ping \n HTTP \n TCP port \n UDP port \n DNS \n New",
+          "shows": "El tercer enlace únicamente conserva el aviso de informe eliminado."
+        },
+        {
+          "source_id": "deep-source-40d8a7d307750bcddd738024",
+          "quote": "Sitios especializados reportan un ataque DDoS distribuido contra varios websites de las Fuerzas Armadas Bolivarianas",
+          "shows": "CiscoCANFT remite a reportes de terceros; decir que volvió el servicio no verifica el ataque alegado."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La imagen de VECERT se obtuvo como bytes interpretados como texto, sin OCR. No la utilizo para validar dominios ni tiempos."
+    },
+    {
+      "id": "televen-satellite-admin-claim-2024-08-09",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "White_Hunters afirma estar dentro de Televen, haber desconectado un circuito y controlar un dispositivo administrativo; el mismo texto nombra CyberHuntersOp y Anonymous. El acceso y control sostienen intrusion/system_compromise, aunque también se alega sabotaje. Los avisos sobre TDA y la web se refieren a otros efectos y no validan ese acceso; C y ambos vínculos bajos se mantienen.",
+      "checked_sources": [
+        "discovery-source-461876374b8cf8a7fbbcaf6d",
+        "discovery-source-0431f06d36ddadf72cb4503e",
+        "discovery-source-66d5b0e3bf54e4276e56ce24",
+        "discovery-source-34feb2c3e837d1b396980329",
+        "discovery-source-ad1133f5ab761fc8ff95687d",
+        "discovery-source-934b0504d1ef44fcd204c04d",
+        "discovery-source-24070b5fb9d180f7bdb54a31",
+        "pending-source-e1b8c8873b11ffd2b31a4cf5"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-461876374b8cf8a7fbbcaf6d",
+          "quote": "Estamos dentro de #TELEVEN y hemos desconectado el circuito de red en el satélite! 🎯 Ahora controlamos el dispositivo del administrador 😘. ⚡",
+          "shows": "El actor combina acceso administrativo y desconexión; no aporta evidencia verificable del control."
+        },
+        {
+          "source_id": "discovery-source-0431f06d36ddadf72cb4503e",
+          "quote": "Los sistemas no están seguros cuando #CyberHuntersOp y #Anonymous están en acción.\\n@Astaroth_WH 🔥\\n@mstrbotnet 💻\\n@YourAnonANhack 🛡️\\n@IlasanKurosaki ⚔️\\n@azaelx64 🛰️\\n@WorldsAnOnymoGt 🌍\\n@AnonymousVene10 ✊\\n@YourAnonTV 📺\\n@Wond3rGhost 👻\\n@White_Hunters 🎯\\n@n",
+          "shows": "El espejo conserva explícitamente ambos nombres en la misma reivindicación, sin confundirla con el post de mantenimiento."
+        },
+        {
+          "source_id": "discovery-source-66d5b0e3bf54e4276e56ce24",
+          "quote": "They allegedly disconnected the network circuit in their satellite and took administrative control.\" / X ",
+          "shows": "VenariX presenta la desconexión y el control como alegaciones del actor."
+        },
+        {
+          "source_id": "discovery-source-34feb2c3e837d1b396980329",
+          "quote": "Corporación Televen informa a nuestros televidentes que debido a problemas técnicos ajenos a nuestra planta no nos encontramos al aire por el servicio de Televisión Digital Abierta (TDA). Conéctate a través de https://t.co/MexjNtuC0u\" / X ",
+          "shows": "El aviso confirma problemas de TDA externos a la planta, sin reconocer acceso al dispositivo reclamado."
+        },
+        {
+          "source_id": "discovery-source-ad1133f5ab761fc8ff95687d",
+          "quote": "Corporación Televen informa que su página web Televen.com funciona con total normalidad, por lo que hace un llamado a seguidores y televidentes a no hacerse eco de informaciones falsas. Los invitamos a seguir nuestras cuentas oficiales.",
+          "shows": "El desmentido concierne al funcionamiento web, no al circuito satelital ni al acceso administrativo."
+        },
+        {
+          "source_id": "discovery-source-934b0504d1ef44fcd204c04d",
+          "quote": "“Corporación Televen informa a nuestros televidentes que, debido a problemas técnicos, ajenos a nuestra planta, no nos encontramos al aíre por el servicio de televisión digital abierta. Ofrecemos disculpas por los inconvenientes y esperamos la pronta resolución de esta situación”, suscribe el comunicado.",
+          "shows": "La reproducción del aviso explica el episodio de TDA y no prueba el control satelital alegado."
+        },
+        {
+          "source_id": "discovery-source-24070b5fb9d180f7bdb54a31",
+          "quote": "“Hola @Canal_Televen estamos haciendo mantenimiento a su página. No se preocupen #OperacionTunTun #CyberHuntersOp #Anonymous”, publicaron.",
+          "shows": "Se trata del reclamo de mantenimiento web, distinto del control del dispositivo en este registro."
+        },
+        {
+          "source_id": "pending-source-e1b8c8873b11ffd2b31a4cf5",
+          "quote": "“Corporación Televen informa a nuestros televidentes que, debido a problemas técnicos, ajenos a nuestra planta, no nos encontramos al aíre por el servicio de televisión digital abierta. Ofrecemos disculpas por los inconvenientes y esperamos la pronta resolución de esta situación”, suscribe el comunicado.",
+          "shows": "La noticia repite la interrupción de TDA; no acredita la intrusión satelital."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La desconexión también admite una clasificación secundaria de sabotaje, pero el control administrativo es suficientemente explícito para conservar el tipo principal. Los avisos oficiales siguen como contexto por referirse a efectos distintos."
+    },
+    {
+      "id": "8lUbKOkxV6ntHJ0XTyJEy",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "85U8XXuyyJMdZgP7ppxrM": "independent",
+          "Fmmq8gvPgq97usx7AXU7I": "independent"
+        }
+      },
+      "justification": "Vendata reconoce directamente un DDoS y dificultades de acceso, preservados también por Espacio Público, por lo que A/ddos se sostiene. Las versiones de Front Line Defenders describen el último registro de error y el apagado por administradores: documentan el caso y no retransmiten una reivindicación de atacante. Su origen debe ser independent; la atribución permanece ausente.",
+      "checked_sources": [
+        "85U8XXuyyJMdZgP7ppxrM",
+        "Fmmq8gvPgq97usx7AXU7I",
+        "AgZfvKF0IXiQ-ASjGk4F5",
+        "oklQIwZNEgRHx2ombKOQT",
+        "CG1zBaUkhRomP27rN6CJC",
+        "audit-vendata-x-993948929665454080",
+        "audit-vendata-x-993955436578705408",
+        "audit-vendata-x-993955953044312064"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "85U8XXuyyJMdZgP7ppxrM",
+          "quote": "According to the last registered error log, the attacks came from several compromised computers, which infected vendata.org and the Blue Host server where data was being stored. The attack forced the website’s administrators to block the site and to turn off the server. Nothing is known about those responsible for the attack.",
+          "shows": "El monitor fundamenta el reporte en un registro de error y describe la respuesta operativa de administradores."
+        },
+        {
+          "source_id": "Fmmq8gvPgq97usx7AXU7I",
+          "quote": "Según el último log de error registrado, el ataque se originó en múltiples computadoras comprometidas que afectaron la página web vendata.org y el servidor Blue Host donde se encuentra alojada la data. Dicho ataque obligó a los administradores de la página web a bloquear y apagar el servidor. Todavía no se cuenta con información sobre las personas responsables del ataque cibernético.",
+          "shows": "La versión española documenta el incidente con información del servicio afectado, sin reclamar autoría."
+        },
+        {
+          "source_id": "AgZfvKF0IXiQ-ASjGk4F5",
+          "quote": "Front Line Defenders expresses its concern at the cyber attack on Transparencia Venezuela’s website and the defamation of the organisation, which it believes to be an attempt to delegitimise its work in uncovering corruption in the country. Front Line Defenders is concerned that such attacks and smear campaigns may further lead to an increase in violence against human rights defenders in Venezuela.",
+          "shows": "Este caso anterior de Transparencia aporta contexto de hostigamiento, no confirmación adicional del episodio Vendata."
+        },
+        {
+          "source_id": "oklQIwZNEgRHx2ombKOQT",
+          "quote": "Estamos sufriendo un ataque DDoS potente, de ahí los problemas para acceder a nuestra página. Estamos trabajando en solucionarlo lo antes posible. Gracias por el apoyo.",
+          "shows": "Preserva las palabras de Vendata reconociendo ataque y problemas de acceso."
+        },
+        {
+          "source_id": "CG1zBaUkhRomP27rN6CJC",
+          "quote": "El 8 de mayo de 2018, la página web de la asociación civil VENDATA fue objeto de un ataque cibernético. Según el último log de error registrado, el ataque se originó en múltiples computadoras comprometidas que afectaron la página web vendata.org y el servidor Blue Host donde se encuentra alojada la data. Dicho ataque obligó a los administradores de la página web a bloquear y apagar el servidor. Todavía no se cuenta con información sobre las personas responsables del ataque cibernético.",
+          "shows": "El organismo creador de Vendata publica el reporte de afectación; no establece responsables."
+        },
+        {
+          "source_id": "audit-vendata-x-993948929665454080",
+          "quote": "Estamos sufriendo un ataque DDoS potente, de ahí los problemas para acceder a nuestra página. Estamos trabajando en solucionarlo lo antes posible. Gracias por el apoyo.\" / X ",
+          "shows": "La cuenta de la víctima reconoce explícitamente el efecto sobre su página."
+        },
+        {
+          "source_id": "audit-vendata-x-993955436578705408",
+          "quote": "Log in or sign up for X\n See what’s happening and join the conversation\n Continue with phone Continue with Apple Continue with Google \n or \n Log in with username or email \n Relevant people\n What’s happening\n Show more Terms · Privacy · Cookies · Accessibility ",
+          "shows": "El resultado actual es una pantalla sin texto del post: no permite verificar por sí solo la declaración de IPYS."
+        },
+        {
+          "source_id": "audit-vendata-x-993955953044312064",
+          "quote": "Log in or sign up for X\n See what’s happening and join the conversation\n Continue with phone Continue with Apple Continue with Google \n or \n Log in with username or email \n Relevant people\n What’s happening\n Show more Terms · Privacy · Cookies · Accessibility ",
+          "shows": "Este otro estado IPYS tampoco conserva contenido sustantivo y no aporta evidencia adicional."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Los dos estados de IPYS cargan como cascarones de X. Se retienen sus orígenes históricos por tratarse de una organización creadora de Vendata, pero no se usan para sostener A."
+    },
+    {
+      "id": "MrCwXMMNRaaUBHlX8KWno",
+      "verdict": "change",
+      "changes": {
+        "add_actor_links": [
+          {
+            "attacker_id": "pcUsH_IKGdLyiovuK9clD",
+            "incident_role": "perpetrator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low",
+            "claim_source_id": "jfX0sneOkuIx_ZCBlb2sx",
+            "observed_summary_es": "El Estímulo atribuye la lista de portales, incluido CONATEL, a Cyber Hunters; no demuestra la causa técnica.",
+            "observed_summary_en": "El Estímulo attributes the portal list, including CONATEL, to Cyber Hunters; it does not establish the technical cause."
+          }
+        ]
+      },
+      "justification": "El Estímulo afirma expresamente haber comprobado que los sitios de su lista no eran visualizables, y nombra CONATEL; eso sostiene B sin verificar causalidad. Los mensajes posteriores del actor y VenariX no son nuevas comprobaciones del episodio. Service_disruption/dos y Anonymous con baja confianza son defendibles, pero falta Cyber Hunters, al que el propio artículo atribuye la lista.",
+      "checked_sources": [
+        "jfX0sneOkuIx_ZCBlb2sx",
+        "audit-row165-anonymousvene10-1820233104906166624",
+        "-S3DoSGzIxn1gi6qa5HFr",
+        "discovery-source-c59b6343e8dc32d1276bc9a2"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "jfX0sneOkuIx_ZCBlb2sx",
+          "quote": "A través de la cuenta de X de Cyber Hunters ( @White_Hunters ), el grupo asociado a la red Anonymous, publicó una lista de portales del gobierno venezolano que supuestamente fueron hackeados por ellos. ",
+          "shows": "El artículo atribuye la lista de portales a Cyber Hunters, justificando el vínculo mediático omitido."
+        },
+        {
+          "source_id": "audit-row165-anonymousvene10-1820233104906166624",
+          "quote": "Hola CONATEL se les cayó la página? Tal vez podamos ayudarles. 😎😎\" / X ",
+          "shows": "La cuenta formula una pregunta sobre una caída posterior; no verifica este episodio ni DDoS."
+        },
+        {
+          "source_id": "-S3DoSGzIxn1gi6qa5HFr",
+          "quote": "Hola CONATEL Parece que tienen problemas con su plataforma CÓMPLICE de DICTADORES. ",
+          "shows": "La cuenta del actor alude a problemas de plataforma sin demostrar su causa."
+        },
+        {
+          "source_id": "discovery-source-c59b6343e8dc32d1276bc9a2",
+          "quote": "#Anonymous ataca a la Comisión Nacional de Telecomunicaciones (@Conatel). #CONATEL depende de Ministerio del Poder Popular para la Comunicación e Información (@Mippcivzla), regula, supervisa y controla las telecomunicaciones en #Venezuela 🇻🇪...",
+          "shows": "VenariX retransmite la atribución a Anonymous, sin describir comprobación independiente."
+        },
+        {
+          "source_id": "jfX0sneOkuIx_ZCBlb2sx",
+          "quote": "A la fecha de la publicación de esta nota, El Estímulo comprobó que ninguna de estas páginas web puede ser visualizada ni dentro, ni fuera del país. ",
+          "shows": "El medio declara comprobación propia de la indisponibilidad de los portales listados, incluido CONATEL."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El artículo contiene la fecha imposible «Hasta el 31 de agosto» aunque fue publicado el 2. Eso limita la cronología, no elimina su declaración explícita de comprobación."
+    },
+    {
+      "id": "5xd-GbXZCXHIOY7XjyAU0",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-row95-x-tamarasuju-1437833506390937607": "relay"
+        }
+      },
+      "justification": "TheFreedomPost conserva el comunicado de TeamHDP y el aviso de Suju sobre documentos; no indica autenticar archivos. Infobae depende de Israel Hayom y del relato de hackers, aunque incorpora contexto sobre personas nombradas. Data_leak/C y autoría reivindicada baja son razonables. El segundo post de Suju también muestra incrustado el aviso documental y debe contar como relay, no sólo contexto.",
+      "checked_sources": [
+        "audit-src-5xd-GbXZCXHIOY7XjyAU0-6",
+        "audit-row95-x-tamarasuju-1437828567921045505",
+        "audit-row95-x-tamarasuju-1437833506390937607",
+        "nwUZ9cRxUM1CVdiD06TaO"
+      ],
+      "unreachable_sources": [
+        "audit-src-5xd-GbXZCXHIOY7XjyAU0-5",
+        "zrauAoYmwMcfz2WnsSrWJ"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-5xd-GbXZCXHIOY7XjyAU0-6",
+          "quote": "Ahora el grupo de Hackers conocido como el Team HDP también realizó su comunicado. ",
+          "shows": "La noticia atribuye el comunicado a Team HDP sin acreditar autenticación documental propia."
+        },
+        {
+          "source_id": "audit-row95-x-tamarasuju-1437828567921045505",
+          "quote": "Estos documentos conseguidos x Hackers informan sobre + de 200 agentes del #DGCIM en labores d espionaje, inteligencia, actos d sabotaje contra Gobierdo de Duque en Territorio Colombiano según exponen. ",
+          "shows": "Suju difunde el contenido atribuido a hackers y solicita atención política, sin verificar su procedencia."
+        },
+        {
+          "source_id": "audit-row95-x-tamarasuju-1437833506390937607",
+          "quote": "Estos documentos conseguidos x Hackers informan sobre + de 200 agentes del #DGCIM en labores d espionaje, inteligencia, actos d sabotaje contra Gobierdo de Duque en Territorio Colombiano según exponen. ",
+          "shows": "La página del seguimiento conserva el aviso anterior sobre documentos; también retransmite evidencia alegada."
+        },
+        {
+          "source_id": "nwUZ9cRxUM1CVdiD06TaO",
+          "quote": "Los piratas informáticos, conocidos con el nombre Team HDP , realizaron el hackeo de las bases de datos de la Dirección General de Contrainteligencia Militar (DGCIM) en cooperación con ex funcionarios de inteligencia venezolanos, según reveló este martes un artículo del periodista Damian Pachter publicado en el medio israelí Israel Ayom. La DGCIM es el más poderoso organismo de Inteligencia del régimen, acusado de violaciones de los derechos humanos y detenciones arbitrarias. ",
+          "shows": "Infobae identifica su dependencia de otro medio y del relato de actores, no una validación de acceso."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La fase de octubre trata otra temática documental; debe evitarse presentar sus acusaciones personales como autenticación de los documentos de septiembre."
+    },
+    {
+      "id": "digitel-third-cyberattack-claim-2024-09-02",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VenariX sólo afirma que Digitel fue hackeada por tercera vez y enumera CyberHuntersOp, Anonymous y GhostSec. El post de YourAnonGreen falla; el reclamo de White_Hunters disponible corresponde a agosto y no recupera el efecto del episodio de septiembre. Sin activo o efecto especificado, undetermined/C y las tres atribuciones mediáticas bajas siguen justificadas.",
+      "checked_sources": [
+        "discovery-source-32ffb039aa85b79daddec1d9",
+        "discovery-source-68435d10e52391cef36e71ed",
+        "discovery-source-d46d65f8dffb93849ef3c8c5"
+      ],
+      "unreachable_sources": [
+        "discovery-source-d668cf5b62bf062e5d731b13",
+        "discovery-source-ab38b0fe9ee18a312cc5b069"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-32ffb039aa85b79daddec1d9",
+          "quote": "ha sido nuevamente hackeada por #CyberHuntersOp #Anonymous #GhostSec... Es el tercer #ciberataque registrado por #VenariX...",
+          "shows": "La alerta no identifica sistema afectado ni efecto concreto de este tercer supuesto ataque."
+        },
+        {
+          "source_id": "discovery-source-68435d10e52391cef36e71ed",
+          "quote": "ha sido nuevamente hackeada por #CyberHuntersOp #Anonymous #GhostSec... Es el tercer #ciberataque registrado por #VenariX...\\nMas ℹ️➡️ http://venarix.com\",\"raw_text\":{\"text\":\"🚨 #DIGITEL #Venezuela 🇻🇪 (@DigitelTIM) ha sido nuevamente hackeada por #CyberHuntersO",
+          "shows": "El espejo repite exactamente la atribución del monitor, sin detalle técnico adicional."
+        },
+        {
+          "source_id": "discovery-source-d46d65f8dffb93849ef3c8c5",
+          "quote": "Digitel ha sido el objetivo de nuestro equipo de élite, demostrando una vez más el poder… / X ",
+          "shows": "El mensaje anterior de agosto aporta contexto de campaña; no describe el reclamo exacto del tercer episodio."
+        }
+      ],
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "id": "saime-claim-2026-08-21",
+      "verdict": "change",
+      "changes": {
+        "evidence_reason_es": "Cuentas de monitoreo difundieron una presunta publicación de unos 35 millones de registros atribuida al SAIME; otra también menciona al SENIAT. No consta autenticación de los datos ni confirmación de las instituciones.",
+        "evidence_reason_en": "Monitoring accounts circulated an alleged publication of about 35 million records attributed to SAIME; another also names SENIAT. There is no recorded authentication of the data or confirmation from the institutions."
+      },
+      "justification": "Dark Web Informer declara que no verificó la autenticidad, origen ni alcance del lote y MonThreat reproduce una atribución conjunta a SENIAT y SAIME. Los enlaces de enero y mayo son contexto de otras alegaciones. Data_leak/C y facilitador bajo siguen siendo prudentes; reformulo la razón para no dar por verificados rótulos o fechas de una imagen que fetch.py devuelve ilegible.",
+      "checked_sources": [
+        "discovery-source-0b04771a0584b60910302b3b",
+        "discovery-source-78d1af987a31126484a2e884",
+        "discovery-source-b5cba1b54bae9d8392f60815",
+        "discovery-source-ac7ac83b4edb2d7bf481ea8e",
+        "discovery-source-4ad9965489b140ab853ba16d",
+        "discovery-source-00637faff84191951596e369",
+        "discovery-source-f2fbb62cdd90e302e0fd54ec",
+        "deep-source-8ba836bf7e10624ab7baf59e"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-0b04771a0584b60910302b3b",
+          "quote": "The claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified.",
+          "shows": "El monitor niega validación independiente del conjunto atribuido al SAIME."
+        },
+        {
+          "source_id": "discovery-source-78d1af987a31126484a2e884",
+          "quote": "No puede Asignar, Cambiar, Modificar, Re-agendar, Anular o Cancelar las citas para pasaporte SAIME.",
+          "shows": "La página consular contiene instrucciones de trámites, sin evidencia de filtración."
+        },
+        {
+          "source_id": "discovery-source-b5cba1b54bae9d8392f60815",
+          "quote": "A cybersecurity event of unprecedented scale surfaced in May 2026 under the banner of [OPERATION HECATOMBE VENEZUELA] . The threat actor group L4TAMFUCKERS has announced the alleged compromise and massive data exfiltration of three foundational Venezuelan government pillars: SAIME (Administrative Identification), SAREN (Registries and Notaries), and Carnet Fronterizo (Border Identification).",
+          "shows": "El artículo se refiere a una operación de mayo y no valida la oferta de agosto."
+        },
+        {
+          "source_id": "discovery-source-ac7ac83b4edb2d7bf481ea8e",
+          "quote": "Threat Actor Allegedly Leaks 36 Million Venezuelan Citizen Records Including Identity Cards, Names, Sex, Marital Status, and Birthdates\" / X ",
+          "shows": "El estado de enero refiere otro reclamo de registros, sin establecer identidad con este lote."
+        },
+        {
+          "source_id": "discovery-source-4ad9965489b140ab853ba16d",
+          "quote": "En el caso del Saime, los supuestos atacantes afirman haber extraído una base de datos biográfica con alrededor de 35.2 millones de registros. Entre los datos presuntamente comprometidos figuran números de cédula, nombres completos, sexo, fecha de nacimiento, profesión y fechas de registro en el sistema.",
+          "shows": "La noticia reproduce lo que afirman atacantes en otra campaña; no autentica el conjunto de agosto."
+        },
+        {
+          "source_id": "discovery-source-00637faff84191951596e369",
+          "quote": "����\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000��\u0000C\u0000\u0005\u0003\u0004\u0004\u0004\u0003\u0005\u0004\u0004\u0004\u0005\u0005\u0005\u0006\u0007 \b\u0007\u0007\u0007\u0007\u000f \u0011\u000f\u0012\u0012\u0011\u000f\u0011\u0011\u0013\u0016\u001c\u0017\u0013\u0014\u001a\u0015\u0011\u0011\u0018!\u0018\u001a\u001d\u001d\u001f\u001f\u001f\u0013\u0017\"$\"\u001e$\u001c\u001e\u001f\u001e��\u0000C\u0001\u0005\u0005\u0005\u0007\u0006\u0007\u000e\b\b\u000e\u001e\u0014\u0011\u0014\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e��\u0000\u0011\b\u0002�\u0004�\u0003\u0001\"\u0000\u0002\u0011\u0001\u0003\u0011\u0001��\u0000\u001c\u0000\u0000",
+          "shows": "La respuesta JPEG no contiene texto legible del anuncio: no pude verificar su autor, rótulos o fechas."
+        },
+        {
+          "source_id": "discovery-source-f2fbb62cdd90e302e0fd54ec",
+          "quote": "The claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified.\\n⠀\\n💥 No delays. No guessing. No redactions. Get the intel threat actors see, the moment they post it. http://darkwebinformer.com/pricing\",\"ra",
+          "shows": "El espejo conserva la advertencia explícita de falta de verificación independiente."
+        },
+        {
+          "source_id": "deep-source-8ba836bf7e10624ab7baf59e",
+          "quote": "The listing, posted on August 21, 2026, alleges that the data originates from both the Servicio Nacional de Administración Tributaria (SENIAT) and the Servicio Administrativo de Identificación, Migración y Extranjería (SAIME). The actor asserts that the leak includes detailed registration records for Venezuelan citizens as well as foreign residents.",
+          "shows": "MonThreat atribuye el lote tanto a SENIAT como a SAIME y sigue calificándolo como alegación."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Víctima incierta: MonThreat nombra SENIAT y SAIME. La imagen se obtuvo como bytes ilegibles, de modo que no pude comprobar malconguerra2 ni la discrepancia de fechas; no propongo cambiar el vínculo histórico sin evidencia contraria."
+    },
+    {
+      "id": "YkOLVXE64yOarrtO_HMfE",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "data_leak",
+        "rsit_category": "information_content_security",
+        "rsit_subcategory": "data_leak",
+        "evidence_reason_es": "El actor afirmó controlar el SEBIN y sus redes sociales; notas de prensa también reportaron exposición de información de informantes, sin autenticarla ni obtener confirmación del SEBIN.",
+        "evidence_reason_en": "The actor claimed control of SEBIN and its social networks; press reports also described exposure of informant information, without authenticating it or obtaining SEBIN confirmation."
+      },
+      "justification": "La publicación primaria promete revelaciones y reclama control de redes, pero Publimetro y Diario de Yucatán además reportan exposición de nombres, teléfonos y mensajes. El segundo conserva un post periodístico sobre informantes expuestos. Según la precedencia de datos divulgados tras acceso, el efecto reportado exige data_leak; sigue siendo C porque la prensa depende de actores y no valida esos datos.",
+      "checked_sources": [
+        "audit-row219-whitehunters-1824852297823785296",
+        "AWZk6dRBTsfzlQUkPrNfO",
+        "_IRePdDU9ArS6J3BdlfQL"
+      ],
+      "unreachable_sources": [
+        "wGyrSfQoOvU_yKAxzcRRg"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row219-whitehunters-1824852297823785296",
+          "quote": "Sus redes sociales están totalmente tomadas por nosotros. Así que si pensaban que podían ocultarse en sus redes y mensajes secretos, piensen otra… / X ",
+          "shows": "El actor reivindica control de cuentas y amenaza revelaciones; es una afirmación de parte."
+        },
+        {
+          "source_id": "AWZk6dRBTsfzlQUkPrNfO",
+          "quote": "Estas declaraciones se confirman con la publicación realizada por el grupo en su cuenta oficial en X, donde exponen toda la información que poseen a su alcance, como nombres de informantes, direcciones, teléfonos y mensajes secretos: “Sus redes sociales están totalmente tomadas por nosotros. Así que si pensaban que podían ocultarse en sus redes y mensajes secretos, piensen otra vez”. ",
+          "shows": "El artículo describe exposición de información de informantes pero la deriva de publicaciones del actor."
+        },
+        {
+          "source_id": "_IRePdDU9ArS6J3BdlfQL",
+          "quote": "En sus redes sociales exhibieron información como nombres de informantes, direcciones, teléfonos y mensajes secretos entre miembros del equipo de Maduro.",
+          "shows": "La noticia reporta divulgación de datos y mensajes, efecto más específico que acceso genérico."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El título centrado en control debería reflejar también la exposición alegada. La nueva clasificación no confirma autenticidad, acceso ni identidades de informantes."
+    },
+    {
+      "id": "-k2Fh_FSvb55wDs3ndX5O",
+      "verdict": "change",
+      "changes": {
+        "add_actor_links": [
+          {
+            "attacker_id": "pcUsH_IKGdLyiovuK9clD",
+            "incident_role": "perpetrator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low",
+            "claim_source_id": "ncIug5tzL3Ik4PW4LSwd5",
+            "observed_summary_es": "White_Hunters reivindica el derribo municipal y etiqueta CyberHuntersOp; el reclamo no verifica autoría técnica.",
+            "observed_summary_en": "White_Hunters claims the municipal takedown and tags CyberHuntersOp; the claim does not verify technical authorship."
+          }
+        ]
+      },
+      "justification": "White_Hunters declara el portal municipal derribado por sus fuerzas y etiqueta Anonymous y CyberHuntersOp; WorldsGt transmite otro reclamo de derribo con colaboradores. Ninguno aporta observación externa, de modo que dos/C se conserva. Falta añadir Cyber Hunters, mientras el vínculo existente con Anonymous sí tiene apoyo textual; el estado AnonGTReloaded sólo muestra suspensión.",
+      "checked_sources": [
+        "bi_DYnfKSItCxnGiOQsoV",
+        "ncIug5tzL3Ik4PW4LSwd5",
+        "5uACWf_En9ZUvur7Juq8I"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "bi_DYnfKSItCxnGiOQsoV",
+          "quote": "This post is from a suspended account.\n Log in or sign up for X\n See what’s happening and join the conversation\n Continue with phone Continue with Apple Continue with Google \n or \n Log in with username or email \n Relevant people\n What’s happening\n Show more Te",
+          "shows": "No se recupera la reivindicación de esta cuenta; sólo una pantalla de suspensión."
+        },
+        {
+          "source_id": "ncIug5tzL3Ik4PW4LSwd5",
+          "quote": "La página web de la Alcaldía de San Fernando ha sido DERRIBADA por nuestras fuerzas. ⚡ El sitio http://alcaldiadesanfernando.gob.)ve ya no está operativo y su infraestructura ha sido comprometida.",
+          "shows": "El actor declara el derribo; la misma publicación contiene la etiqueta CyberHuntersOp."
+        },
+        {
+          "source_id": "5uACWf_En9ZUvur7Juq8I",
+          "quote": "Ahora cae la Alcaldía De San Fernando, parte del dictador de @NicolasMaduro , quien no ha tenido paz desde que #Anonymous inició esta cruzada, seguirlos por la libertad de #Venezuela …",
+          "shows": "WorldsGt reivindica la caída en el contexto de Anonymous sin especificar ataque distribuido."
+        },
+        {
+          "source_id": "ncIug5tzL3Ik4PW4LSwd5",
+          "quote": "#Anonymous #CyberHuntersOp\n¡No hay refugio para la corrupción! ✊💥\"\n Conversation\n 𝐀𝐒𝐓𝐑𝐀 ⚝ ζ̶̡͜͡ ℂ𝕐𝔹𝔼ℝ ℍ𝕌ℕ𝕋𝔼ℝ𝕊 ͜͡ζ̶̢",
+          "shows": "La reivindicación del derribo nombra explícitamente a CyberHuntersOp y permite el vínculo de Cyber Hunters."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "noticiero-digital-ddos-2019-08-30",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "atomic-source-f62994d0d219d789eae802a5": "relay"
+        }
+      },
+      "justification": "Crónica.Uno cita al director Juan Eduardo Smith describiendo 50 millones de peticiones, base saturada y casi cinco días inaccesible, suficiente para A y ddos. Freedom House también identifica a Noticiero Digital entre víctimas y remite a un informe de octubre; es un resumen secundario de esos ataques y no mero contexto general. No hay sustento para añadir autor concreto.",
+      "checked_sources": [
+        "atomic-source-d78cfde62341e9fa4f5f05b2",
+        "atomic-source-f62994d0d219d789eae802a5"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "atomic-source-d78cfde62341e9fa4f5f05b2",
+          "quote": "Juan Eduardo Smith, director de Noticiero Digital , confirmó lo señalado por Venezuela Hosting: “Somos afectados cada cierto tiempo, vía lo que llaman ataques de DDoS. El último ocurrió entre el 30 de agosto y el 3 de septiembre. Un ataque que subió las peticiones a la página  a 50 millones en un solo día. Eso nos llevó la base de datos a 100 %. Por supuesto, la página era inaccesible. El último fue el más fuerte en bastante tiempo. Nos sacó del aire casi cinco días completos”.  ",
+          "shows": "Las palabras preservadas del director reconocen directamente indisponibilidad y ataque DDoS en las fechas del registro."
+        },
+        {
+          "source_id": "atomic-source-f62994d0d219d789eae802a5",
+          "quote": "Digital media sites including Crónica.uno, Noticiero Digital, CNVE24, and El Pitazo have been victims of distributed denial-of-service (DDoS) attacks. According to an October 2019 report, the armed forces are likely behind the attacks, through coordination between CANTV and the Cyber Defense Room of CEOFANB. Websites belonging to news site CNVE24 received over one thousand attacks for more than 12 hours in September 2019, while El Pitazo was offline for several hours after a DDoS attack in July. 1 ",
+          "shows": "Freedom House incluye al medio entre víctimas y remite a un reporte de octubre; no verifica técnicamente este ataque."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "upel-el-farado-2025-05-28",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Dark Web Informer llama presunta a la filtración UPEL y mantiene el detalle del artículo tras una suscripción. Su perfil posterior de el_farado enumera expresamente el reclamo del 28 de mayo, pero no aporta un anuncio primario ni comprobación del lote. Por eso data_leak/C, orígenes relay y papel de facilitador atribuido por un medio con baja confianza son coherentes.",
+      "checked_sources": [
+        "discovery-source-83a9140addc14d66bce2954c",
+        "discovery-source-2aecc6a2dcf28328072b846e",
+        "discovery-source-3a716c180a5c726d7d3300bf",
+        "discovery-source-72d33dee8e62e951c589587d",
+        "discovery-source-2cc39863753c76c890b85c14"
+      ],
+      "unreachable_sources": [
+        "discovery-source-e42ae5a2f88fcf826eb0db44"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-83a9140addc14d66bce2954c",
+          "quote": "Dark Web Informer on X: \"🚨🇻🇪Alleged Data Breach of Universidad Pedagógica Experimental Libertador (UPEL)\nhttps://t.co/Vh75pS60EN\" / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n Dark Web I",
+          "shows": "El monitor sólo anuncia una presunta filtración, sin describir validación del conjunto."
+        },
+        {
+          "source_id": "discovery-source-2aecc6a2dcf28328072b846e",
+          "quote": "This post is for subscribers on the Plus, Pro and Elite tiers only\n Subscribe now \n Already have an account? Sign in \n This post is for subscribers on the Plus, Pro and Elite tiers\n Subscribe \n Already have an account? Sign In \n Related\n Data Breaches \n SENA C",
+          "shows": "El contenido detallado no es accesible públicamente; la cabecera no confirma que la filtración ocurrió."
+        },
+        {
+          "source_id": "discovery-source-3a716c180a5c726d7d3300bf",
+          "quote": "Alleged Data Breach of Universidad Pedagógica Experimental Libertador (UPEL)\\n\\nhttps://darkwebinformer.com/alleged-data-breach-of-universidad-pedagogica-experimental-libertador-upel/\",\"raw_text\":{\"text\":\"🚨🇻🇪Alleged Data Breach of Universidad Pedagógica Experi",
+          "shows": "El JSON reproduce el mismo anuncio de Dark Web Informer, no otra investigación."
+        },
+        {
+          "source_id": "discovery-source-72d33dee8e62e951c589587d",
+          "quote": "Threat Actor: el_farado\n• Total Matches: 30\n• First Seen: 2024-11-23\n• Last Seen: 2025-08-31\n• Data Start: 2024-10-02\n• Countries: 🇺🇸 USA, 🇮🇳 India, 🇮🇹 Italy, 🇵🇾 Paraguay, 🇿🇦 South Africa\n• Industries: Education, Financial Services, Software Development, Reta…",
+          "shows": "El perfil del monitor nombra al actor y enumera UPEL entre sus reclamos, sin demostrar extracción."
+        },
+        {
+          "source_id": "discovery-source-2cc39863753c76c890b85c14",
+          "quote": "Libertador Experimental Pedagogical University Education Data Breach - http://upel.edu.ve\\n\\n• 2025-05-24 🇮🇳 Alleged Sale of Sensitive Documents from India - Data Leak\\n\\n• 2025-05-24 🇦🇪 ITCAN Technology & Digital Marketing Data Breach - http://itcan.ae\\n\\n• 2",
+          "shows": "El espejo conserva la entrada UPEL del perfil de reclamos del mismo monitor."
+        }
+      ],
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "id": "I6lWDrc43DlisHCs75Nvd",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El único estado VECERT de la oferta atribuida a ShinchanReal devuelve 503; no pude reabrir el anuncio ni comprobar qué entidad originó esos registros. El expediente describe una oferta de datos y no una intrusión demostrada: mantengo data_leak/C y facilitador de baja confianza, sin elevar el nivel ni deducir una víctima institucional.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "yGOKx7WYUa6PWvSwSL_vK"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "No hay organización víctima identificada: revisar la asignación de víctima antes de publicar. La cifra aproximada de registros y el alias sólo pueden conservarse como afirmaciones históricas no revalidadas."
+    },
+    {
+      "id": "iDKUp2AqJZ74hN_hRyyTQ",
+      "verdict": "change",
+      "changes": {
+        "evidence_reason_es": "White_Hunters reivindicó el derribo del portal Patria y varios medios repitieron el reclamo sin medición independiente. Una declaración presidencial sobre un intento de ataque al día siguiente no confirma la caída de este episodio.",
+        "evidence_reason_en": "White_Hunters claimed the Patria portal takedown and several outlets repeated the claim without independent measurement. A presidential statement about an attempted attack the following day does not confirm the outage in this episode."
+      },
+      "justification": "La reivindicación de White_Hunters dice DERRIBADO y se conserva en varios medios, sin datos de una prueba propia de disponibilidad. La Prensa de Monagas sí cita a Maduro, pero sus palabras dicen intentaron atacar el 2 de agosto, no reconocen la caída reivindicada el día anterior. Mantengo dos/C y ese enlace como contexto, explicitando la distinción en la razón.",
+      "checked_sources": [
+        "NKbm8O3q8q7cYKlPA-ct6",
+        "pending-source-ebb4464138f16125390e7c52",
+        "pending-source-267b1fb539064a5064136fef",
+        "deep-source-179cdb9b0c4ea5e30ec079e9",
+        "deep-source-4940c5b815360a8be9f92aa5",
+        "deep-source-8da16525ed6acd7b15e10ead"
+      ],
+      "unreachable_sources": [
+        "1CESpKUcG40QSwcSj8zfn"
+      ],
+      "evidence": [
+        {
+          "source_id": "NKbm8O3q8q7cYKlPA-ct6",
+          "quote": "Por esta razón, en redes sociales se ha reportado que el sitio web del Gran Polo Patriótico , la coalición del chavismo , también ha sido derrumbado, al igual que el portal de la Plataforma Patria .",
+          "shows": "El medio atribuye la caída de Patria a reportes de redes sociales, sin comprobación propia."
+        },
+        {
+          "source_id": "pending-source-ebb4464138f16125390e7c52",
+          "quote": "El sitio web del Gran Polo Patriótico, la coalición chavista, fue derrumbado, al igual que el portal de la Plataforma Patria y el del Tribunal Supremo de Justicia de Venezuela. ",
+          "shows": "La nota enumera sitios alegadamente derribados sin publicar mediciones que acrediten esta caída."
+        },
+        {
+          "source_id": "pending-source-267b1fb539064a5064136fef",
+          "quote": "«Hoy intentaron atacar el Sistema Patria donde se apoya con el sistema de bono a millones de venezolano y donde se tiene el servicio para los transportista», indicó Maduro, durante una rueda de prensa realizada en el Palacio de Miraflores, en Caracas. ",
+          "shows": "Preserva una declaración presidencial sobre un intento posterior; no reconoce el derribo del 1 de agosto."
+        },
+        {
+          "source_id": "deep-source-179cdb9b0c4ea5e30ec079e9",
+          "quote": "El sitio web de Patria ( patria.org.ve ) ha sido DERRIBADO por #CyberHuntersOp . 🌐🔥",
+          "shows": "El propio actor reivindica el derribo y nombra CyberHuntersOp; no especifica flooding distribuido."
+        },
+        {
+          "source_id": "deep-source-4940c5b815360a8be9f92aa5",
+          "quote": "El sitio web de Patria ( https://t.co/uSfuNHpfvU ) ha sido DERRIBADO por #CyberHuntersOp . 🌐🔥 #DOWN @agusantonetti ",
+          "shows": "El medio conserva un post del actor sobre Patria, sin validar el efecto por su cuenta."
+        },
+        {
+          "source_id": "deep-source-8da16525ed6acd7b15e10ead",
+          "quote": "En redes sociales se ha reportado que el sitio web del Gran Polo Patriótico , la coalición del chavismo , también ha sido derrumbado, al igual que el portal de la Plataforma Patria .",
+          "shows": "Publimetro indica expresamente que la caída de Patria procede de reportes en redes."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "conviasa-portal-claim-2024-08-11",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "atomic-source-6f5e78657bde3516d1c71d37": "relay"
+        },
+        "add_actor_links": [
+          {
+            "attacker_id": "pcUsH_IKGdLyiovuK9clD",
+            "incident_role": "perpetrator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low",
+            "claim_source_id": "atomic-source-b5b2ee38aecd5228a8326af4",
+            "observed_summary_es": "White_Hunters reivindica el derribo de conviasa.aero bajo CyberHuntersOp; no hay atribución técnica independiente.",
+            "observed_summary_en": "White_Hunters claims the conviasa.aero takedown under CyberHuntersOp; there is no independent technical attribution."
+          },
+          {
+            "attacker_id": "Y6U2rKAq9xx95wyOVClM8",
+            "incident_role": "perpetrator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low",
+            "claim_source_id": "atomic-source-b5b2ee38aecd5228a8326af4",
+            "observed_summary_es": "La reivindicación del derribo de Conviasa incluye Anonymous; la atribución queda limitada a ese reclamo.",
+            "observed_summary_en": "The Conviasa takedown claim includes Anonymous; attribution remains limited to that claim."
+          }
+        ]
+      },
+      "justification": "El estado de White_Hunters nombra conviasa.aero, Anonymous y CyberHuntersOp en un derribo explícito: faltan ambos vínculos bajos. Orinoco Tribune relata la denuncia ministerial del 11 y la recuperación del 21, por lo que es relay relevante, no sólo contexto. Mantengo A según la declaración precisa conservada en el expediente, aunque Últimas Noticias falla y Agenzia Nova devuelve bytes ilegibles.",
+      "checked_sources": [
+        "atomic-source-b5b2ee38aecd5228a8326af4",
+        "atomic-source-b276f0e3ed0daa0e4dc14a08",
+        "atomic-source-6f5e78657bde3516d1c71d37"
+      ],
+      "unreachable_sources": [
+        "atomic-source-55eb9d6f8b4151064e052de1"
+      ],
+      "evidence": [
+        {
+          "source_id": "atomic-source-b5b2ee38aecd5228a8326af4",
+          "quote": "¡SITIO WEB DERRIBADO! 🌐 El portal conviasa(.)aero \n#Anonymous #CyberHuntersOp\nNunca está de más recordar que Conviasa ha estado involucrada en operaciones de transporte ilegal que facilitan el ingreso clandestino de personas a Ch… / X \n Post \n Log in Sign up \n",
+          "shows": "El actor identifica el portal y reivindica derribo con las etiquetas Anonymous y CyberHuntersOp."
+        },
+        {
+          "source_id": "atomic-source-b276f0e3ed0daa0e4dc14a08",
+          "quote": "�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003��˒\u001cǲ(����\b\u0016\u000f��de���\u00014�n4@\u0012\\x-4�&�nTfTU\u0002Y��|�\u0003Xm���\u001d�L\u0013�\u0006�f��d���=���Lf�\\IWfgk��ڳu�� � r��|GfeVW7H�n��U�\u0011�\u001e\u001e\u001e�\u001e\u0011\u001e\u001e�?z����\u000f/\u001f����\u001e��H�~2���c���\u0003\u0002?��9�-�y� ��5�E��a�ٍ\u0007��G?1�",
+          "shows": "La respuesta archivada parece contenido comprimido mal decodificado; no permite comprobar las palabras ministeriales."
+        },
+        {
+          "source_id": "atomic-source-6f5e78657bde3516d1c71d37",
+          "quote": "On August 11, the Venezuelan minister for transport, Ramón Velásquez, reported that the website of the airline Conviasa, as well as the payment systems of the metro and metrobus companies in several cities in the country, were victims of cyber attacks by the “hacktivist” group Anonymous.",
+          "shows": "La noticia vuelve a narrar la denuncia del episodio concreto y su recuperación; no constituye observación técnica independiente."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La confirmación A se conserva apoyada en la descripción histórica inequívoca de la declaración, no en una nueva lectura de Últimas Noticias o Agenzia Nova. El origen victim_or_authority de esas dos fuentes no pudo revalidarse. Orinoco cita literalmente una frase ministerial sobre vigilancia, pero la ocurrencia y recuperación aparecen como paráfrasis, por eso relay."
+    },
+    {
+      "id": "EwWcUg5YIegfIpO7gTf0p",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Daily Dark Web enumera ABRAS entre objetivos de GlorySec y presenta la operación como lo anunciado por el grupo: sigue siendo relay, no comprobación de desfiguración. La captura Wayback no pasa la recuperación de fetch.py, pero el expediente delimita una observación archivada concreta con marcas GlorySec. Mantengo B/defacement por esa preservación histórica explícita, con menor confianza en esta revisión.",
+      "checked_sources": [
+        "audit-src-abras-dailydarkweb-20260705"
+      ],
+      "unreachable_sources": [
+        "EfH1eDvOvPmW6TC_FgBKX"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-abras-dailydarkweb-20260705",
+          "quote": "According to GlorySec, all these sites are now offline due to their intervention. Here is the comprehensive list of the affected sites :",
+          "shows": "El agregador atribuye los efectos de la campaña a lo dicho por GlorySec, sin comprobación específica de Abras."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Wayback devuelve sólo 34 caracteres y fetch.py lo marca fallido. No interpreto esa limitación técnica como refutación de la captura histórica; B no se revalidó en vivo. La lista de mayo no prueba que la alteración de abril y la campaña posterior fueran un único episodio."
+    }
+  ]
+}

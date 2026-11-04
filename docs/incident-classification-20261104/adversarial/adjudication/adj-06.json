@@ -1,0 +1,27 @@
+{
+	"batch": "06",
+	"default": "accept",
+	"decisions": {
+		"Sn0Bjgf3qBb0yHMdJUQSi": {
+			"decision": "accept",
+			"note": "Forum offer; thread does not claim the intrusion. Seller = facilitator (GUIDE 5). Cross-batch consistency pass pending."
+		},
+		"VXbVQQ0ZLMSuH-O4VfyAl": {
+			"decision": "accept",
+			"note": "Same rule: offer/sale only."
+		},
+		"W1NaT2JPiU9DW5LfA4FpZ": {
+			"decision": "accept",
+			"note": "Same rule: offer/sale only."
+		},
+		"UacgPE1qSXFFVjeMZhRG0": {
+			"decision": "accept",
+			"note": "Verbatim CEO statements preserved by outlets = victim_or_authority (cross-batch rule)."
+		},
+		"WZYm6RNXHoKdCgg3r-V9r": {
+			"decision": "accept",
+			"note": "No DoS mechanism stated; outage."
+		}
+	},
+	"note": "Availability subtypes are finalised by the global RSIT normalisation pass."
+}

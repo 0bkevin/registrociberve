@@ -1,0 +1,31 @@
+{
+	"batch": "08",
+	"default": "accept",
+	"decisions": {
+		"anonvz-policia-vargas-op15o-defacement-2013-10-16": {
+			"decision": "accept",
+			"note": "TechWorm states its own observation of the defaced pages."
+		},
+		"apjDVNLwF8JrAcYON7jGY": {
+			"decision": "accept",
+			"note": "WIRED relies on former officials of the alleged perpetrator; no independent verification of effect."
+		},
+		"aygrHrU0JLPmwCje8YHt9": {
+			"decision": "accept",
+			"note": "No DoS mechanism stated."
+		},
+		"banavih-dataset-sale-2026-06-23": {
+			"decision": "accept",
+			"note": "Attribution comes from the monitor, not an actor claim."
+		},
+		"bcv-15gb-forum-title-2026-08-09": {
+			"decision": "accept",
+			"note": "Monitor label only; alias mismatch."
+		},
+		"bmSXVuWY5VBnF6U9yJtf-": {
+			"decision": "accept",
+			"note": "Reason clarified: mitigated attempt, no outage confirmed."
+		}
+	},
+	"note": "Availability subtypes are finalised by the global RSIT normalisation pass."
+}

@@ -23,6 +23,7 @@ tar \
 	--exclude='./local-dumps' \
 	--exclude='./docs/incident-audit-*' \
 	--exclude='./docs/incident-discovery-*' \
+	--exclude='./docs/incident-classification-*' \
 	--exclude='./scripts/data-audits' \
 	--exclude='./.antigravitycli' \
 	--exclude='./.firecrawl' \

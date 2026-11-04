@@ -4,6 +4,15 @@ The production target is Appwrite Cloud in the New York region. It uses the
 GitHub Student Education organization and does not require the paid Appwrite
 PostgreSQL add-on.
 
+> **Observed 2026-11-04 (read-only, Appwrite console).** Production has moved past the release described below:
+>
+> - Active deployment: `6ae91734a128280cc4fa`, deployed 2026-11-02.
+> - `APPWRITE_SNAPSHOT_FILE_ID`: `runtime-followup-20261102` (SHA-256 `18a93484…1c76`).
+> - `APPWRITE_ARCHIVE_TABLE_ID`: `registry_followup_20261102`.
+> - Contents: 470 records (396 included) and 1,963 sources.
+>
+> The two 2026-11-02 releases (thundernet, followup) are not recorded in this repository.
+
 ## Resources
 
 - Project: `Registro CiberVE` (`6a9a7e24002d7090b4bd`)

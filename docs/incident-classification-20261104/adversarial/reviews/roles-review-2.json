@@ -1,0 +1,484 @@
+{
+  "items": [
+    {
+      "key": "Yb_FnBUQT8m13YftC7m1L::hzZuA28kxDmr21I5NkLrE",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "audit-src-ipsfa-vecert-20260904",
+      "quote": "Threat actor \"cantpwn,\" in collaboration with \"GordonFreeman,\" has published the complete database of the Armed Forces Social Welfare Institute (IPSFA) on cybercrime forums.",
+      "why": "VECERT names GordonFreeman as a collaborator in publication. Its general exfiltration language does not say this collaborator performed access or extraction; only the monitor supplies the attribution."
+    },
+    {
+      "key": "Yb_FnBUQT8m13YftC7m1L::DRewHfKimb6srsh64wlpg",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "audit-src-ipsfa-vecert-20260904",
+      "quote": "Threat actor \"cantpwn,\" in collaboration with \"GordonFreeman,\" has published the complete database of the Armed Forces Social Welfare Institute (IPSFA) on cybercrime forums.",
+      "why": "The readable allegation identifies cantpwn as the publisher of the IPSFA database. It does not attribute the underlying intrusion or extraction to cantpwn, and no original actor post is recovered."
+    },
+    {
+      "key": "YkOLVXE64yOarrtO_HMfE::pcUsH_IKGdLyiovuK9clD",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "audit-row219-whitehunters-1824852297823785296",
+      "quote": "Ahora tenemos el control total del SEBIN. Sí, ¡el SEBIN!",
+      "why": "The actor-controlled White_Hunters post explicitly claims total control of SEBIN and says its social networks are taken by the group. That is a self-claim of compromise, irrespective of verification."
+    },
+    {
+      "key": "YvNY4Ytg7xzP5-S27OeHl::Z1i8aqpXvu2pFhslmjy6h",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "audit-row136-evidence-foresiet-x-20240619",
+      "quote": "Notorious threat group GlorySec infiltrates Kingbike.ve , leaking 407K+ lines of primary database files via WORM malware.",
+      "why": "Foresiet explicitly attributes infiltration of Kingbike to GlorySec, consistent with the preserved account of the group scavenging a PC. This goes beyond offering a database and remains an unverified actor-attributed claim."
+    },
+    {
+      "key": "Z0HiCp8XQUAwE2ppKVhLQ::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "CUsbjdlq9auoOWGRBTHI5",
+      "quote": "VECERT calificó el patrón de BT Travel y QuoVadis —dos agencias de viaje vulneradas en menos de 24 horas por el mismo actor— como una «campaña dirigida contra la infraestructura turística del país» .",
+      "why": "The original QuoVadis forum post only displays data, but the readable coverage expressly alleges that the same named actor breached both travel agencies. That stronger allegation supports perpetrator, while the reported self-attribution remains low confidence."
+    },
+    {
+      "key": "_Sv247H41DZLCE3n6F8l6::VC1DRxEdE-EKLoLXd-cyO",
+      "incident_role": "perpetrator",
+      "attribution_basis": "researcher_assessment",
+      "attribution_confidence": "medium",
+      "evidence_kind": "page",
+      "source_id": "yzLi03SSWRluuFt-SbZZF",
+      "quote": "Packrat has systematically targeted high profile political figures, journalists, and others in several countries with malware and phishing.",
+      "why": "Citizen Lab links malware samples, infrastructure and phishing operations to the cluster it names Packrat. This is reasoned independent attribution of campaign activity, supporting perpetrator and medium confidence under section 5 without identifying a state sponsor."
+    },
+    {
+      "key": "aNllpBe1_T6ztaV7wCyzg::rcx75ESvPaSE5Xsbfnq4m",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "yeeKSlr3Ac_09EiC_g9pd",
+      "quote": "October 8, 2025: The database is first posted for sale on Darkforums.st by “iDaddy.”",
+      "why": "The report describes iDaddy advertising and selling the KFC dataset. Calling the material stolen does not establish that this seller stole it; the documented actor claim concerns a sale, so facilitator applies."
+    },
+    {
+      "key": "bGTC2o7fJirGLxWk_LbO4::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "X0TcZiOWWLHg387AuCYCF",
+      "quote": "All the information on Venezuela's 163.5k militia members, including photos and complete information, military headquarters, militia ID, full names and surnames, and identification cards.",
+      "why": "The Milicia thread advertises information, formats, a contact and a sample link under malconguerra2. It does not claim that the author accessed a system or extracted the material, so publication supports facilitator only."
+    },
+    {
+      "key": "bNj0BhOusDCN5Ju0lkGDc::hzZuA28kxDmr21I5NkLrE",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "audit-src-bcv-vecert-x-20260705",
+      "quote": "The threat actor GordonFreeman claims unauthorized access to the Banco Central de Venezuela (BCV) Webmail System, potentially granting access to sensitive internal communications and institutional data within Venezuela’s central banking authority.",
+      "why": "The monitor expressly preserves GordonFreeman’s claim of unauthorized webmail access. Unlike a dataset offer, this claims possession of system access and therefore supports perpetrator, without validating the credential or login."
+    },
+    {
+      "key": "banavih-dataset-sale-2026-06-23::attacker-l4t4mfuck3rs",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "banavih-dataset-sale-2026-06-23-source-2",
+      "quote": "Threat actor group \"L4T4MFUCK3R$\" claims to be selling the complete BANAVIH database, associated with Venezuela's National Housing and Habitat Bank.",
+      "why": "DailyDarkWeb attributes a BANAVIH database sale claim to the group. Neither that offer nor the stated volume alleges that the group itself performed an intrusion or extraction, so the collective is a facilitator."
+    },
+    {
+      "key": "banavih-dataset-sale-2026-06-23::hzZuA28kxDmr21I5NkLrE",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "banavih-dataset-sale-2026-06-23-source-1",
+      "quote": "A threat actor claims to be selling the full BANAVIH dataset, allegedly containing around 54k folders totaling ~5.8GB.",
+      "why": "The BANAVIH text describes a dataset sale, while the packet identifies GordonFreeman only as a leader mentioned in the captured offer. No readable statement makes him the intruder or extractor; the nominal monitor attribution remains low."
+    },
+    {
+      "key": "banavih-dataset-sale-2026-06-23::DRewHfKimb6srsh64wlpg",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "banavih-dataset-sale-2026-06-23-source-1",
+      "quote": "A threat actor claims to be selling the full BANAVIH dataset, allegedly containing around 54k folders totaling ~5.8GB.",
+      "why": "cantpwn is the offer’s visible author according to the record. The readable sale claim concerns possession and brokerage of the BANAVIH corpus, not a claim of obtaining access or performing extraction."
+    },
+    {
+      "key": "bcv-15gb-forum-title-2026-08-09::ezEMQqr4H6OKpploHQqxi",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "stored_note",
+      "source_id": "discovery-source-e5dc0aa1e0569e2de218ba7b",
+      "quote": "The redacted report excerpt attributes to BlackHexBrotherHxxd a statement that BCV was compromised and 15 GB of scanned medical data obtained.",
+      "why": "The only available source note preserves an actor-attributed statement of BCV compromise, rather than merely a sale. That supports perpetrator as an allegation, with low confidence because the monitor label and message alias are not proven equivalent."
+    },
+    {
+      "key": "bcv-employee-medical-records-2025-06-10::go-aVVatCKaBhyd1Gmhoo",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-d704488cf695d9749407b86b",
+      "quote": "A threat actor operating under the alias Cypher404x has claimed responsibility for leaking 15 GB of sensitive employee medical data allegedly exfiltrated from the Banco Central de Venezuela (BCV) .",
+      "why": "Cypher404x claims responsibility for leaking the data. The passive description that it was allegedly exfiltrated does not identify Cypher404x as the extractor or intruder; the accessible text supports publication and thus facilitator."
+    },
+    {
+      "key": "bolipuertos-saime-28-30m-2026-08::discovery-fraknyes",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-6a5a256f1117488bbab99b84",
+      "quote": "CENTRALIZED CYBER-INTELLIGENCE MONITORING HAS DETECTED A POST ON CLANDESTINE FORUMS BY THE THREAT ACTOR \"Fraknyes,\" WHO CLAIMS TO HAVE OBTAINED PRIVILEGED (ROOT) ACCESS TO THE INFRASTRUCTURE OF Bolivariana de Puertos (Bolipuertos S.A.)",
+      "why": "VECERT explicitly names Fraknyes as claiming root access to Bolipuertos infrastructure. Claimed system access meets the perpetrator rule independently of whether the advertised SAIME records are authentic or newly obtained."
+    },
+    {
+      "key": "c-pMalXMyanDpySaZtJXj::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "KbjukYY2l3QMYakI-4mcl",
+      "quote": "DOWNLOAD SAMPLE FILE HERE 10K RAFFLES AND PAYMENTS",
+      "why": "The raffles post provides apparent sample records and download offers under malconguerra2. The readable author text does not claim intrusion or extraction from the platforms; making samples available supports facilitator."
+    },
+    {
+      "key": "cn6r31fd9pAfncxYnCb30::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "Cac3SQs-dWQfI6dnI-JG3",
+      "quote": "SENIAT (Venezuela): A 30 GB database dump containing 24 million records from the Venezuelan tax authority was distributed freely by malconguerra2.",
+      "why": "The forum cache is a browser gateway, but the readable monitoring report identifies malconguerra2 as freely distributing the SENIAT dump. Distribution does not allege that the same account carried out access or extraction."
+    },
+    {
+      "key": "conviasa-sensitive-data-disclosure-claim-2024-08-05::pcUsH_IKGdLyiovuK9clD",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-0fb4166db7026a3af5cea50a",
+      "quote": "El grupo #CyberHunters ha publicado #dataleak sensible...",
+      "why": "VenariX attributes publication of sensitive data to CyberHunters. The separate reference to a 2023 hack names TeamHDP, not this actor in this event; publication alone supports facilitator with monitor-based attribution."
+    },
+    {
+      "key": "credicard-frog-claim-2024-11-13::discovery-frog-credicard",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-3b33e27faaee99ed4c4241a9",
+      "quote": "frog Has Allegedly Leaked Data of Consorcio Credicard",
+      "why": "The accessible DWI title attributes a leak to frog, while the substantive article is subscriber-only. The readable wording alleges publication, with no claim that frog breached Credicard or extracted the database."
+    },
+    {
+      "key": "crespo-claim-2026-10-03::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-395e25e27e6f07b1fa31a5d0",
+      "quote": "A 22 GB collection attributed to the Alcaldía Bolivariana de Crespo has been posted online, combining structured government records with tens of thousands of PDF documents.",
+      "why": "The Crespo report documents a posted collection, advertised counts and an offered sample. It does not claim malconguerra2 performed an intrusion or extraction; the actor link is only the nominal monitoring attribution."
+    },
+    {
+      "key": "culture-photos-claim-2026-09-07::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-cb0e1f66e720cf046f6a519b",
+      "quote": "Cyber ​​intelligence monitoring has identified a new post attributed to the actor malconguerra2, who claims to have obtained and published a set of photographs allegedly belonging to the Ministry of Popular Power for Culture of Venezuela.",
+      "why": "Obtaining and publishing photographs describes holding a dataset, equivalent to acquired material under the rule. The text does not say malconguerra2 accessed ministry systems or extracted these images, so facilitator applies."
+    },
+    {
+      "key": "dark-caracal-venezuela-comms-2026-06::discovery-dark-caracal",
+      "incident_role": "perpetrator",
+      "attribution_basis": "researcher_assessment",
+      "attribution_confidence": "medium",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-3be8f307972f84668a896018",
+      "quote": "In June 2026, Arctic Wolf Labs investigated a targeted intrusion affecting a communications organization in Venezuela. We assess with medium confidence that this activity is linked to Dark Caracal,",
+      "why": "Arctic Wolf directly investigated the Venezuelan intrusion and attributes the activity to Dark Caracal with published malware and infrastructure reasoning. This supports perpetrator and medium researcher-assessment confidence, not a self-claim."
+    },
+    {
+      "key": "eK5BJtAAjsb4kUVuZREJP::QyjeyMJJhxKT79dL8j_0w",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "cRrDNC2fk49h6SDvYzOPt",
+      "quote": "Hacked By: HvcKMvsoneria33 :catspin:",
+      "why": "Despite the PNB post being framed as an archive offer, its author explicitly adds “Hacked By” and the same alias. This is a target-linked self-attribution of hacking, so perpetrator takes precedence over the sale wording."
+    },
+    {
+      "key": "education-400k-claim-2026-07-20::ezEMQqr4H6OKpploHQqxi",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-cb19869c05b8006a91a5ba33",
+      "quote": "Social Impact: The hacktivist group claims responsibility for an attack against the infrastructure of the Venezuelan Ministry of Education, declaring the exfiltration of 400,000 lines of data containing sensitive information on each of the employees registered with that government agency.",
+      "why": "The case #14901 section names BlackHexBrotherHood and expressly reports its responsibility claim for an attack and exfiltration. That is stronger than a dataset listing and supports perpetrator, while the automated unvalidated claim keeps confidence low."
+    },
+    {
+      "key": "ej9E2UltcECjRGdlqq_mW::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "Fjh9luJDcZyotfaVwEfx4",
+      "quote": "Confidential information, students, professors, graduates, bachelor's degree holders, and diploma recipients from the National Experimental University of Security, found documents, identity cards, grades, academic degrees, parents' documents, QR codes for academic degrees, diplomas, birth certificates, tests, CVs, complete list of admitted students, graduates, exam questions, and much more, total size 1TB.",
+      "why": "The UNES author enumerates material and a claimed total size, with sample links. “Found documents” does not claim unauthorized system access or extraction by this actor; this is a data offer supporting facilitator."
+    },
+    {
+      "key": "fHn-CfDb6wWFj3ftxdkNJ::dLxOUSMLBhPz4XbJnI_QI",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "pPnCspywCjGovO1_9mJAu",
+      "quote": "The listing allegedly contains 3 million user records in JSON format.",
+      "why": "The report names [Mod] Tanaka alongside a forum listing of records. Neither this text nor the generic Brinztech discussion attributes extraction to Tanaka specifically, so the supported role is publisher/facilitator and the basis is media_report."
+    },
+    {
+      "key": "goal-empresas-data-offer-2023-04-26::discovery-chucky-goal-claim",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-9f588ef765e6d0c186948f15",
+      "quote": "Threat actor claims to leak 1,300,000 rows of data.",
+      "why": "The GOAL post and the captured “Leaked by Chucky” label concern releasing a database. No readable claim attributes hacking, access or extraction to Chucky; facilitator describes the documented publication claim."
+    },
+    {
+      "key": "government-access-claim-2024-12-31::discovery-traphousemob",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-896c6558cceb33644ac17138",
+      "quote": "A Threat Actor Claims to be Selling Access to the Venezuela Government",
+      "why": "This is a sale of access rather than a sale of records. The packet associates the captured offer with TrapHouseMob; claiming to hold the offered government access meets the explicit perpetrator rule for access sellers."
+    },
+    {
+      "key": "guaicaipuro-claim-2026-09-14::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-74643159f33a7c318df9eb7d",
+      "quote": "A forum actor using the handle malconguerra2 claims to have obtained approximately 50 GB of data associated with the municipality, including personal information records and confidential government documents.",
+      "why": "The Guaicaipuro statement claims obtaining a collection of data, not obtaining access to a system or performing extraction. Dataset acquisition and publication alone fall under facilitator, even with apparent institutional samples."
+    },
+    {
+      "key": "h-as78_M4ksA25eSk-9pk::kXe3rWqW7XtPz21WpuabN",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "235y5e2cQWXvYcJ-vfVVQ",
+      "quote": "The group — which calls itself Guacamaya, named for a type of bird — posted the files from five public and private mining companies and two public agencies responsible for environmental oversight, one in Colombia and the other in Guatemala.",
+      "why": "The readable Oryx-related coverage identifies Guacamaya as the publisher of the multi-target release. The explicit access video described later concerns an earlier March hack, not Oryx; neither journalist document review nor publication establishes an Oryx intrusion claim by this actor."
+    },
+    {
+      "key": "hAsK2KN8_jZWSVyXbT7bv::Y6U2rKAq9xx95wyOVClM8",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "crY6jNFUf_J5g5MfwVuCk",
+      "quote": "And on Saturday Anonymous announced that they had extracted the database of the United Socialist Party of Venezuela (PSUV) – the communist party database!",
+      "why": "The article preserves Anonymous’s announcement that it extracted the PSUV database. That expressly attributes extraction to the group, satisfying perpetrator without requiring technical confirmation or a recovered primary post."
+    },
+    {
+      "key": "hmCHt9azYwsS4glqtZiNw::QyjeyMJJhxKT79dL8j_0w",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "h3U3sUqylHXLU1wMZSW0w",
+      "quote": "Hacked By: @ HvcKMvsoneria33 👽🌎BlackHexBrotherHood🌎👽 \"The All-Seeing Eye Is Blind to Its Own Ignorance\" Tlg Ch",
+      "why": "The SIGDME thread explicitly says “Hacked By” followed by the author alias. That is a self-claim of hacking the named target, stronger than the surrounding data publication; the account ban does not independently disprove this claim."
+    },
+    {
+      "key": "hogares-patria-claim-2026-05-12::discovery-nolimitssystem",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-9c6789da793b45fd98cd0934",
+      "quote": "Publication of new cases of alleged breaches (“CASE #6055” and “CASE #6054”).",
+      "why": "The readable Hogares alert describes publication of case listings and references to compromised data, rather than a statement that NoLimitsSystem carried out access or extraction. Its association comes from a monitoring card, so facilitator and media_report fit the available text."
+    },
+    {
+      "key": "hogares-patria-claim-2026-05-12::discovery-nemorishacking",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-9c6789da793b45fd98cd0934",
+      "quote": "Publication of new cases of alleged breaches (“CASE #6055” and “CASE #6054”).",
+      "why": "NemorisHacking is associated with messages and publication of cases in the monitor alert. Generic offensive targeting and compromised-data references do not identify this group as the Hogares intruder; the documented role is publication/facilitation with low monitor attribution."
+    },
+    {
+      "key": "iiwunlOOwoRd-OiN89pXM::PK6nehW4a9v8orQ3_MTNw",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "se9Gb7kBdICvlO23fiPqD",
+      "quote": "Gracias por los códigos 😂 @Mincyt_VE Saludos al equipo de desarrolladores ahora tienen mucho trabajo..",
+      "why": "The actor thanks MINCYT for code and publishes repository screenshots. This implies holding or seeing material but does not state that the actor intruded, bypassed authorization or extracted code; facilitator is supported by the actual readable self-claim."
+    },
+    {
+      "key": "inces-j1nx5-data-sale-2026-06-24::attacker-j1nx5",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "inces-j1nx5-data-sale-2026-06-24-source-2",
+      "quote": "A threat actor claims to be selling a 2M+ record INCES dataset containing registered user information across multiple files.",
+      "why": "The INCES claim attributed to J1NX5 is a dataset sale with field descriptions. It does not claim that J1NX5 breached INCES or performed extraction; record count and sensitivity cannot substitute for an intrusion claim."
+    },
+    {
+      "key": "inea-database-sale-2026-07-13::attacker-l4t4mfuck3rs",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-2c728b5d50e5782c202f0682",
+      "quote": "The collective \"L4TAMFUCK3R$\" announces the complete compromise of the National Institute of Aquatic Spaces (INEA), claiming the exfiltration of data from 114,000 mariners and more than 13,000 shipping companies.",
+      "why": "VECERT explicitly attributes a complete-compromise and exfiltration announcement to L4TAMFUCK3R$. This reported self-claim is stronger than the sale alone and supports perpetrator for the collective, with no independent technical attribution."
+    },
+    {
+      "key": "inea-database-sale-2026-07-13::hzZuA28kxDmr21I5NkLrE",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-2c728b5d50e5782c202f0682",
+      "quote": "The threat actor using the alias GordonFreeman, acting on behalf of the collective L4TAMFUCK3R$ (and invoking the hacktivist campaign OpHecatombeVzla), has announced the alleged complete compromise of the core systems of the National Institute of Aquatic Spaces (INEA) of Venezuela.",
+      "why": "The report names GordonFreeman as announcing complete compromise of INEA core systems. That expressly ties this individual alias to the intrusion claim rather than just a dataset offer, supporting perpetrator at low actor-claim confidence."
+    },
+    {
+      "key": "insopesca-64gb-documents-claim-2026-07-21::ezEMQqr4H6OKpploHQqxi",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-b5b216972afe7399d6a32b7a",
+      "quote": "El Instituto Socialista de la Pesca y Acuicultura (INSOPESCA) Ha Sido Hackeado Obteniendo 64GB de Datos Escaneados Con Documentos Sensibles Pxwned BlackHexBrotherHood!",
+      "why": "The actor-controlled post explicitly says INSOPESCA was hacked and signs the compromise claim with BlackHexBrotherHood. The subsequent download offer does not reduce that direct intrusion self-attribution to mere facilitation."
+    },
+    {
+      "key": "insopesca-saren-credentials-2026-09-24::discovery-d1strict9619",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-1206f2285e40e3a257300230",
+      "quote": "1. CREDENTIAL EXPOSURE (ACTOR: D1STRICT9619)",
+      "why": "The monitor places D1STRICT9619 under credential exposure and lists Insopesca and SAREN alerts. It does not allege the actor obtained unauthorized access or stole the credentials; exposure/holding supports facilitator with monitor-only attribution."
+    },
+    {
+      "key": "intt-40m-records-claim-2023-08-25::vkTBRBHSOzCVdcOhyH66K",
+      "incident_role": "perpetrator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-1ab50c8d1ac591d8f2a8ab20",
+      "quote": "Hackearon las base de datos del Intt el #TeamHDP plataforma caída !!",
+      "why": "BreakingNews explicitly alleges TeamHDP hacked the INTT databases. That supports perpetrator for this named group, independently of the later x01x00 data-holder claim; no actor-controlled statement or technical attribution is recovered."
+    },
+    {
+      "key": "intt-40m-records-claim-2023-08-25::discovery-x01x00",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-dce5a6d86dfc91bd1fc24e50",
+      "quote": "An individual by x01x00 has allegedly obtained 40 million personal records, presumably stolen from the Instituto Nacional de Transporte Terrestre",
+      "why": "VenariX describes x01x00 as having obtained records, not as the person who stole or extracted them. The separate TeamHDP hacking allegation cannot be transferred between aliases; this dataset-holder attribution supports facilitator."
+    },
+    {
+      "key": "intt-claim-2025-11-29::QyjeyMJJhxKT79dL8j_0w",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-8918a688be604daf10ffa7aa",
+      "quote": "A threat actor has posted for sale a purported database from Venezuela's National Institute of Land Transportation (INTT), containing 8.5 million records, including information on citizens and public figures.",
+      "why": "The INTT alert names HvcKMvsoneria33 as the author of a database sale. This particular claim contains no “Hacked By” statement or allegation of extraction by the seller, so claims in the actor’s other incidents must not change this facilitator decision."
+    },
+    {
+      "key": "jfLw0wzIKIkOI8K-75zz4::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "NoozHPHt27zgTZTyN00SD",
+      "quote": "Confidential information, profile photos of police officers, signatures, traffic tickets, personal data of citizens, payment QR codes, phone numbers, email addresses.",
+      "why": "The Chacao forum post enumerates allegedly confidential material, formats and a hidden sample. It does not claim that malconguerra2 intruded into police systems or extracted these files; publishing the offer supports facilitator."
+    },
+    {
+      "key": "kapustkiy-funvisis-estudiosydesastres-2017-01-14::V8t9py0U0yzCEt5iV8T4E",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "audit-src-funvisis-kapustkiy-paste-2017",
+      "quote": "Hacked By Kapustkiy from New World Hackers.",
+      "why": "The archived actor paste labels Estudios y Desastres as a target and introduces the material with an explicit “Hacked By Kapustkiy” claim. This is self-attributed hacking, not merely reposting records, even though provenance remains unverified."
+    },
+    {
+      "key": "kapustkiy-gdc-data-breach-2017-01-14::V8t9py0U0yzCEt5iV8T4E",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "audit-src-gdc-kapustkiy-paste-2017",
+      "quote": "Hacked By Kapustkiy from New World Hackers.",
+      "why": "The actor paste names GDC and includes an LFI path and apparent passwd output under Kapustkiy’s hacking self-attribution. Security Affairs also preserves his direct LFI claim; these support perpetrator without treating the output as forensic authentication."
+    },
+    {
+      "key": "kapustkiy-sunaval-data-breach-2017-01-14::V8t9py0U0yzCEt5iV8T4E",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "audit-src-sunaval-kapustkiy-paste-2017",
+      "quote": "Hacked By Kapustkiy from New World Hackers.",
+      "why": "The archived paste explicitly self-attributes hacking to Kapustkiy and includes a separate target section for snv.gob.ve. This supports perpetrator for the SNV/SUNAVAL claim, without assigning an unproven technique or separate artifact to sunaval.gob.ve."
+    },
+    {
+      "key": "kfc-malconguerra2-claim-2026-10-13::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "kfc-malconguerra2-claim-2026-10-13-source-original",
+      "quote": "VEN EZU ELA KFC 1.55 MILLION INFORMATION CONFIDENTIAL DATA 17.5GB - 13/10/2026",
+      "why": "The October KFC thread offers alleged confidential data and apparent JSON samples under malconguerra2. Its text does not claim that this actor accessed KFC systems or performed extraction, and earlier KFC claims cannot supply that missing allegation."
+    }
+  ]
+}

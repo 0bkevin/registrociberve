@@ -34,7 +34,11 @@ type IncidentRecord = {
 		short_description: string | null;
 		detailed_description: string | null;
 		incident_type: string | null;
+		rsit_type: string | null;
 		incident_category: string | null;
+		evidence_level: string | null;
+		evidence_level_reason: string | null;
+		attribution_note: string | null;
 		classification_rationale: string | null;
 		classification_confidence: string | null;
 		impact_level: string | null;
@@ -125,6 +129,7 @@ type IncidentRecord = {
 		published_at_raw: string | null;
 		source_type: string | null;
 		evidence_role: string | null;
+		evidence_origin: string | null;
 		certainty: string | null;
 		supported_claims: string[];
 		uncertainty_explanation: string | null;
@@ -168,8 +173,12 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'title', i.title,
 					'short_description', i.description,
 					'detailed_description', i.description,
-					'incident_type', c.subcategory,
+					'incident_type', i.incident_type,
+					'rsit_type', c.subcategory,
 					'incident_category', c.category,
+					'evidence_level', i.evidence_level,
+					'evidence_level_reason', i.evidence_level_reason,
+					'attribution_note', i.attribution_note,
 					'classification_rationale', c.rationale,
 					'classification_confidence', c.confidence_level,
 					'impact_level', severity.severity_level
@@ -298,12 +307,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					FROM incident_attackers ia
 					WHERE ia.incident_id = i.id
 					ORDER BY
-						CASE ia.incident_role
-							WHEN 'claimed_actor' THEN 0
-							WHEN 'attributed_actor' THEN 1
-							WHEN 'suspected_actor' THEN 2
-							ELSE 3
-						END,
+						CASE ia.incident_role WHEN 'perpetrator' THEN 0 ELSE 1 END,
+						CASE ia.attribution_confidence WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END,
 						ia.name ASC NULLS LAST,
 						ia.attacker_id ASC
 					LIMIT 1
@@ -322,12 +327,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					FROM (
 						SELECT ia.*, row_number() OVER (
 							ORDER BY
-								CASE ia.incident_role
-									WHEN 'claimed_actor' THEN 0
-									WHEN 'attributed_actor' THEN 1
-									WHEN 'suspected_actor' THEN 2
-									ELSE 3
-								END,
+								CASE ia.incident_role WHEN 'perpetrator' THEN 0 ELSE 1 END,
+								CASE ia.attribution_confidence WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END,
 								ia.name ASC NULLS LAST,
 								ia.attacker_id ASC
 						) AS ord
@@ -379,6 +380,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						'published_at_raw', NULL::text,
 						'source_type', source_category,
 						'evidence_role', evidence_purpose,
+						'evidence_origin', evidence_origin,
 						'certainty', confidence_level,
 						'supported_claims', COALESCE(supported_claims, '[]'::jsonb),
 						'uncertainty_explanation', uncertainty_explanation,
@@ -408,8 +410,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'registry_total', (SELECT count(*)::int FROM main_registry_incidents),
 					'same_type_count', (
 						SELECT count(*)::int
-						FROM registry_incident_primary_classifications same_type
-						WHERE same_type.subcategory = c.subcategory
+						FROM main_registry_incidents same_type
+						WHERE same_type.incident_type = i.incident_type
 					),
 					'same_year_count', (
 						SELECT count(*)::int
@@ -524,6 +526,18 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					recordType: 'incident',
 					recordId: translatedRecord.incident.id,
 					fieldName: 'registry_reason'
+				}),
+				fieldRef(translatedRecord.incident, 'evidence_level_reason', {
+					context: 'Why the incident has this evidence level',
+					recordType: 'incident',
+					recordId: translatedRecord.incident.id,
+					fieldName: 'evidence_level_reason'
+				}),
+				fieldRef(translatedRecord.incident, 'attribution_note', {
+					context: 'Why the incident is not attributed to an actor',
+					recordType: 'incident',
+					recordId: translatedRecord.incident.id,
+					fieldName: 'attribution_note'
 				}),
 				fieldRef(translatedRecord.incident, 'title', {
 					context: 'Incident title',

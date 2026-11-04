@@ -213,7 +213,7 @@ type Dict = {
 		facets: {
 			type: string;
 			sector: string;
-			org: string;
+			evidence: string;
 			actor: string;
 			year: string;
 			sources: string;
@@ -282,6 +282,9 @@ type Dict = {
 		categoryGuideTitle: string;
 		categoryGuideLede: string;
 		categoryGuideRows: { category: string; meaning: string }[];
+		evidenceGuideTitle: string;
+		evidenceGuideLede: string;
+		evidenceGuideRows: { level: string; meaning: string }[];
 		limitationsTitle: string;
 		limitations: string[];
 		referencesTitle: string;
@@ -435,7 +438,7 @@ const es: Dict = {
 		entry: 'Entrada',
 		sources: 'Fuentes',
 		unknownTarget: 'Objetivo desconocido',
-		unknownActor: 'Actor desconocido',
+		unknownActor: 'No atribuido',
 		undated: 'Sin fecha',
 		empty: 'Aún no hay entradas en el registro.',
 		sourceCount: (count) => (count === 1 ? '1 fuente' : `${formatNumber(count, 'es')} fuentes`)
@@ -539,7 +542,7 @@ const es: Dict = {
 		facets: {
 			type: 'Tipo',
 			sector: 'Sector',
-			org: 'Tipo de organización',
+			evidence: 'Nivel de evidencia',
 			actor: 'Actor',
 			year: 'Año',
 			sources: 'Con fuentes'
@@ -600,7 +603,7 @@ const es: Dict = {
 		lede:
 			'Este informe explica cómo RegistroCiberVE define, clasifica y documenta incidentes de ciberseguridad que afectan a Venezuela. El criterio central es separar hechos verificables, inferencias y reclamos de terceros.',
 		updatedLabel: 'Actualizado',
-		updatedDate: '8 de septiembre de 2026',
+		updatedDate: '4 de noviembre de 2026',
 		tocTitle: 'Contenido',
 		summaryTitle: 'Resumen',
 		summaryParagraphs: [
@@ -635,10 +638,12 @@ const es: Dict = {
 			},
 			{
 				id: 'taxonomia',
-				title: 'Taxonomía y vector',
+				title: 'Tipo de incidente y nivel de evidencia',
 				paragraphs: [
-					'La clasificación principal usa una estructura de categoría y subcategoría inspirada en la European Union Agency for Cybersecurity (ENISA), la comunidad Task Force Computer Security Incident Response Teams (TF-CSIRT) y la Reference Security Incident Taxonomy (RSIT). Ese marco permite ordenar los casos por familias de incidente y no solo por nombre común del ataque (European Union Agency for Cybersecurity, n.d.).',
-					'El vector describe cómo empezó o se observó el incidente. Este campo usa categorías compatibles con la Cybersecurity and Infrastructure Security Agency (CISA) y NIST, como web, correo o phishing, attrition o fuerza bruta, medios removibles, uso indebido, suplantación o desconocido. Si la fuente no permite inferir el punto de entrada, el vector queda como desconocido (Cybersecurity and Infrastructure Security Agency, n.d., 2017; Nelson et al., 2025).'
+					'Cada incidente tiene uno de ocho tipos públicos: filtración o venta de datos, interrupción de servicio, ransomware o extorsión, desfiguración o alteración, toma de cuentas, intrusión o acceso no autorizado, fraude o suplantación, y sin determinar. El tipo describe lo que el actor afirmó o las fuentes reportaron como objetivo o efecto, aunque no esté verificado. Una lista corta y fija sigue la práctica de los registros públicos de incidentes y evita que la incertidumbre se mezcle con el tipo (CyberPeace Institute, n.d.).',
+					'Detrás del tipo público se conserva una clasificación detallada con los pares oficiales de clase y tipo de la Reference Security Incident Taxonomy (RSIT) de la European Union Agency for Cybersecurity (ENISA) y la comunidad Task Force Computer Security Incident Response Teams (TF-CSIRT), con la terminología en español de la Guía Nacional de Notificación y Gestión de Ciberincidentes. La base de datos rechaza subcategorías fuera de esa lista (European Union Agency for Cybersecurity, n.d.; Consejo Nacional de Ciberseguridad, 2020).',
+					'El nivel de evidencia es una dimensión separada del tipo y de la atribución. A · Confirmado: la víctima o una autoridad reconoció el incidente. B · Corroborado: una fuente independiente del actor observó o verificó el efecto. C · No verificado: sólo consta la afirmación del actor o reportes que la repiten. D · Disputado: la víctima, una autoridad o un análisis independiente contradice la afirmación. Cada nivel se justifica con una razón breve (CyberPeace Institute, n.d.).',
+					'Cada fuente se marca según su origen: víctima o autoridad, verificación independiente, repetición del reclamo, publicación del actor o contexto. Un medio o un rastreador que sólo repite un reclamo no lo corrobora. El vector de entrada se conserva cuando la fuente lo permite, pero no se usa como filtro público porque la mayoría de los casos públicos no lo documenta (Nelson et al., 2025).'
 				]
 			},
 			{
@@ -646,16 +651,16 @@ const es: Dict = {
 				title: 'Impacto y severidad',
 				paragraphs: [
 					'El impacto se registra por dimensión. El esquema distingue confidencialidad, integridad, disponibilidad, datos, personas, sistemas, dinero y disponibilidad del servicio. También conserva conteos, tipos de datos expuestos, tipos de archivos, sistemas afectados, identificadores Common Vulnerabilities and Exposures (CVE) y una descripción de impacto cuando la fuente lo permite. Esta separación evita que una etiqueta general oculte el efecto real del incidente (Agrafiotis et al., 2018).',
-					'La severidad se registra como una evaluación compuesta. Considera impacto funcional, impacto de información, recuperabilidad, alcance afectado, impacto en servicios críticos y confianza pública. El modelo toma criterios de CISA, del National Cyber Incident Scoring System (NCISS) y de NIST Special Publication (SP) 800-61, pero no emite un puntaje oficial de riesgo nacional (Cybersecurity and Infrastructure Security Agency, n.d., 2017; Nelson et al., 2025).'
+					'La severidad se registra como una evaluación documental compuesta: impacto funcional, impacto de información, recuperabilidad, alcance afectado, impacto en servicios críticos y confianza pública, con criterios de la Cybersecurity and Infrastructure Security Agency (CISA), del National Cyber Incident Scoring System (NCISS) y de NIST Special Publication (SP) 800-61. No es un puntaje oficial de riesgo nacional y no se usa como filtro público mientras la mayoría de los casos no permita evaluarla (Cybersecurity and Infrastructure Security Agency, n.d., 2017; Nelson et al., 2025).'
 				]
 			},
 			{
 				id: 'sujetos',
 				title: 'Víctimas y actores',
 				paragraphs: [
-					'La víctima se clasifica por tipo de víctima, criticidad, servicio público y rol dentro del incidente. Esto permite distinguir una organización afectada directamente, un grupo de personas cuyos datos fueron expuestos, una plataforma usada como infraestructura o usuarios impactados de forma indirecta.',
+					'La víctima se clasifica por sector, tipo de víctima, criticidad, servicio público y rol dentro del incidente. El sector usa una lista propia pensada para un registro con fuerte presencia de instituciones públicas: gobierno, defensa y seguridad, banca, telecomunicaciones, medios, energía, salud, educación, comercio e industria, transporte, tecnología, sociedad civil y personas. Esto permite distinguir una organización afectada directamente, un grupo de personas cuyos datos fueron expuestos, una plataforma usada como infraestructura o usuarios impactados de forma indirecta.',
 					'El Cybersecurity Framework (CSF) 2.0 de NIST se usa como lenguaje de apoyo para conectar la clasificación con resultados de gestión de riesgo, recuperación, comunicación e impacto en servicios. En este registro, ayuda a separar impacto operativo, alcance y confianza pública; la definición de la víctima queda en los campos del modelo (Pascoe et al., 2024).',
-					'El actor se trata como una hipótesis documentada. Por eso se separan tipo de actor, forma, motivación, confianza de atribución, base de atribución y fuente del reclamo. Un reclamo de actor queda registrado como reclamo. Una evaluación técnica, una declaración de la víctima y una nota de prensa conservan pesos probatorios distintos.'
+					'El actor se trata como una hipótesis documentada. Su rol distingue al autor señalado del facilitador, como un intermediario o quien republica una filtración. La base de atribución indica quién lo señala: el propio actor, la víctima, una autoridad, investigadores, la prensa o fuentes en disputa. La confianza es baja, media o alta, y una reivindicación del propio actor siempre tiene confianza baja. Si ninguna fuente identifica al actor, el incidente queda como no atribuido, sin un actor genérico.'
 				]
 			},
 			{
@@ -687,7 +692,7 @@ const es: Dict = {
 			{
 				dimension: 'Identificación',
 				criterion:
-					'El título y la descripción identifican qué ocurrió. La categoría, subcategoría, vector e impacto se documentan en dimensiones separadas para no mezclar hechos observables con evaluación analítica.',
+					'El título y la descripción identifican qué ocurrió. El tipo, la clasificación RSIT, el nivel de evidencia, el impacto y la atribución se documentan en dimensiones separadas para no mezclar hechos observables con evaluación analítica.',
 				references: 'NIST SP 800-61'
 			},
 			{
@@ -699,31 +704,31 @@ const es: Dict = {
 			{
 				dimension: 'Clasificación',
 				criterion:
-					'Categoría, subcategoría, taxonomía, versión, fuente y justificación se registran en una tabla propia. Solo una clasificación queda marcada como primaria.',
-				references: 'ENISA/TF-CSIRT RSIT'
+					'Un tipo público entre ocho y un par oficial de clase y tipo RSIT, con taxonomía, versión, fuente y justificación. La base de datos sólo admite pares oficiales y una clasificación primaria por incidente.',
+				references: 'ENISA/TF-CSIRT RSIT; Guía Nacional de Notificación'
 			},
 			{
-				dimension: 'Vector',
+				dimension: 'Nivel de evidencia',
 				criterion:
-					'El vector indica el punto de inicio observado o inferido. Se guarda con detalle, confianza y fuente para no confundir método de entrada con impacto.',
-				references: 'CISA NCISS; NIST SP 800-61'
+					'Confirmado, corroborado, no verificado o disputado, con una razón breve. Cada fuente registra su origen: víctima o autoridad, verificación independiente, repetición del reclamo, publicación del actor o contexto.',
+				references: 'CyberPeace Institute; ISO/IEC 27035'
 			},
 			{
 				dimension: 'Impacto y severidad',
 				criterion:
-					'Impactos por dimensión, datos expuestos, sistemas afectados, identificadores CVE, alcance, recuperabilidad y confianza pública se registran como campos separados.',
+					'Impactos por dimensión, datos expuestos, sistemas afectados, identificadores CVE, alcance, recuperabilidad, confianza pública y vector de entrada se registran como campos separados.',
 				references: 'CISA NCISS; NIST SP 800-61; Agrafiotis et al.'
 			},
 			{
 				dimension: 'Víctima',
 				criterion:
-					'Tipo de víctima, criticidad, servicio público y rol se registran por separado para distinguir sujeto afectado, infraestructura y grupo de titulares de datos.',
+					'Sector, tipo de víctima, criticidad, servicio público y rol se registran por separado para distinguir sujeto afectado, infraestructura y grupo de titulares de datos.',
 				references: 'NIST CSF 2.0; CISA NCISS'
 			},
 			{
 				dimension: 'Actor',
 				criterion:
-					'Tipo de actor, forma, motivación, confianza, base de atribución y fuente del reclamo se registran como campos distintos.',
+					'Tipo de actor, forma (grupo, individuo, marca o movimiento), motivación, rol, base de atribución, confianza y fuente del reclamo se registran como campos distintos.',
 				references: 'CISA NCISS; NIST SP 800-61'
 			},
 			{
@@ -739,64 +744,77 @@ const es: Dict = {
 				references: 'ISO/IEC 27035; FIRST CSIRT Services Framework'
 			}
 		],
-		categoryGuideTitle: 'Guía de categorías',
+		categoryGuideTitle: 'Tipos de incidente',
 		categoryGuideLede:
-			'Estas categorías corresponden al campo de clasificación primaria. Describen la familia del incidente. La subcategoría, el vector, el impacto y la severidad se registran aparte para separar causa, técnica y consecuencia.',
+			'Estos tipos corresponden al filtro público. Clasifican lo que se afirmó o reportó como objetivo o efecto, aunque no esté verificado; la certeza se expresa con el nivel de evidencia.',
 		categoryGuideRows: [
 			{
-				category: 'Contenido abusivo',
+				category: 'Filtración o venta de datos',
 				meaning:
-					'Casos donde el daño principal está en el contenido publicado o distribuido, como spam, acoso, extorsión pública o material dañino.'
+					'Datos robados, publicados, ofrecidos en venta o expuestos, incluidas credenciales y bases de datos ofrecidas en foros.'
 			},
 			{
-				category: 'Código malicioso',
+				category: 'Interrupción de servicio',
 				meaning:
-					'Incidentes donde malware, ransomware, troyanos, scripts maliciosos u otro código dañino son el mecanismo central.'
+					'Un servicio, sitio, red o plataforma quedó o se afirma que quedó indisponible o degradado: denegación de servicio, caídas, derribos o sabotaje.'
 			},
 			{
-				category: 'Recolección de información',
+				category: 'Ransomware o extorsión',
 				meaning:
-					'Actividad de reconocimiento, enumeración, escaneo o recopilación previa de datos cuando está documentada como parte del incidente.'
+					'Cifrado por ransomware o extorsión de una marca de ransomware, incluido el listado de una víctima en un sitio de filtración.'
 			},
 			{
-				category: 'Intentos de intrusión',
-				meaning:
-					'Acciones para acceder sin autorización cuando la intrusión no está confirmada o solo se observan intentos.'
+				category: 'Desfiguración o alteración',
+				meaning: 'Contenido público alterado sin autorización, como la desfiguración de un sitio web o mensajes insertados.'
 			},
 			{
-				category: 'Intrusiones',
-				meaning:
-					'Acceso no autorizado confirmado, compromiso de cuenta, explotación exitosa o presencia dentro de un sistema.'
+				category: 'Toma de cuentas',
+				meaning: 'Cuentas de redes sociales, correo, mensajería u otros servicios tomadas por terceros.'
 			},
 			{
-				category: 'Disponibilidad',
+				category: 'Intrusión o acceso no autorizado',
 				meaning:
-					'Interrupciones o degradaciones de servicio, incluyendo denegación de servicio, caídas de sitio o afectación operativa.'
+					'Acceso no autorizado a sistemas, paneles, repositorios o redes, infección con malware o venta de accesos, sin que la publicación de datos sea el efecto principal.'
 			},
 			{
-				category: 'Seguridad del contenido de información',
-				meaning:
-					'Exposición, filtración, modificación, eliminación o publicación no autorizada de información.'
+				category: 'Fraude o suplantación',
+				meaning: 'Phishing, suplantación de marcas o dominios, transacciones fraudulentas o uso indebido de recursos.'
 			},
 			{
-				category: 'Fraude',
+				category: 'Sin determinar',
 				meaning:
-					'Suplantación, engaño, abuso de identidad, estafa o uso fraudulento de sistemas y cuentas.'
+					'Las fuentes no dicen qué ocurrió, por ejemplo un «ciberataque» genérico sin efecto descrito o una lista de objetivos sin efecto reclamado.'
+			}
+		],
+		evidenceGuideTitle: 'Niveles de evidencia',
+		evidenceGuideLede:
+			'El nivel de evidencia indica qué tan sólida es la prueba pública de que el incidente ocurrió. No indica quién lo hizo: la atribución se registra aparte.',
+		evidenceGuideRows: [
+			{
+				level: 'A · Confirmado',
+				meaning:
+					'La víctima, su vocero o una autoridad competente reconoció el incidente o sus efectos, directamente o en una cita textual.'
 			},
 			{
-				category: 'Vulnerable',
+				level: 'B · Corroborado',
 				meaning:
-					'Sistemas expuestos o vulnerabilidades relevantes cuando el registro documenta el riesgo o la exposición, no necesariamente una explotación confirmada.'
+					'Sin reconocimiento oficial, pero una fuente independiente del actor observó o verificó el efecto: capturas archivadas, mediciones, periodistas o investigadores que revisaron los datos.'
 			},
 			{
-				category: 'Otro o indeterminado',
+				level: 'C · No verificado',
 				meaning:
-					'Casos verificables que no encajan en las categorías anteriores o donde la evidencia no permite una clasificación más precisa.'
+					'Sólo consta la afirmación del actor o reportes que la repiten sin verificarla, como rastreadores de sitios de filtración o notas que citan el reclamo.'
+			},
+			{
+				level: 'D · Disputado',
+				meaning:
+					'La víctima o una autoridad lo desmintió, o un análisis independiente encontró datos reciclados, fabricados o un reclamo falso.'
 			}
 		],
 		limitationsTitle: 'Alcance y límites',
 		limitations: [
 			'El registro usa fuentes públicas. Cuando la evidencia es insuficiente, el campo queda como desconocido o con baja confianza.',
+			'El nivel de evidencia describe las fuentes públicas disponibles, no la verdad técnica del incidente. Un reconocimiento oficial confirma que la víctima o la autoridad admite el hecho, no su causa ni su autoría.',
 			'La severidad expresa una evaluación documental del registro, distinta de una declaración oficial de emergencia o riesgo nacional.',
 			'La atribución se mantiene separada del incidente. Un reclamo del actor, una declaración de la víctima y una evaluación técnica conservan pesos probatorios distintos.'
 		],
@@ -955,7 +973,7 @@ const en: Dict = {
 		entry: 'Entry',
 		sources: 'Sources',
 		unknownTarget: 'Unknown target',
-		unknownActor: 'Unknown actor',
+		unknownActor: 'Unattributed',
 		undated: 'Undated',
 		empty: 'No entries on the record yet.',
 		sourceCount: (count) => (count === 1 ? '1 source' : `${formatNumber(count, 'en')} sources`)
@@ -1059,7 +1077,7 @@ const en: Dict = {
 		facets: {
 			type: 'Type',
 			sector: 'Sector',
-			org: 'Organization type',
+			evidence: 'Evidence level',
 			actor: 'Actor',
 			year: 'Year',
 			sources: 'With sources'
@@ -1120,7 +1138,7 @@ const en: Dict = {
 		lede:
 			'This report explains how RegistroCiberVE defines, classifies, and documents cybersecurity incidents affecting Venezuela. The central criterion is to keep verifiable facts, inferences, and third-party claims separate.',
 		updatedLabel: 'Updated',
-		updatedDate: 'September 8, 2026',
+		updatedDate: 'November 4, 2026',
 		tocTitle: 'Contents',
 		summaryTitle: 'Summary',
 		summaryParagraphs: [
@@ -1155,10 +1173,12 @@ const en: Dict = {
 			},
 			{
 				id: 'taxonomy',
-				title: 'Taxonomy and vector',
+				title: 'Incident type and evidence level',
 				paragraphs: [
-					'The primary classification uses a category and subcategory structure inspired by the European Union Agency for Cybersecurity (ENISA), the Task Force Computer Security Incident Response Teams (TF-CSIRT) community, and the Reference Security Incident Taxonomy (RSIT). That framework helps organize cases by incident family, not only by common attack name (European Union Agency for Cybersecurity, n.d.).',
-					'The vector describes how the incident began or was observed. This field uses categories compatible with the Cybersecurity and Infrastructure Security Agency (CISA) and NIST, such as web, email or phishing, attrition or brute force, removable media, improper usage, impersonation, or unknown. When the source does not support an entry point, the vector remains unknown (Cybersecurity and Infrastructure Security Agency, n.d., 2017; Nelson et al., 2025).'
+					'Each incident has one of eight public types: data leak or sale, service disruption, ransomware or extortion, defacement or tampering, account takeover, intrusion or unauthorised access, fraud or impersonation, and undetermined. The type describes what the actor claimed or the sources reported as the objective or effect, even when it is unverified. A short, fixed list follows the practice of public incident registries and keeps uncertainty out of the type (CyberPeace Institute, n.d.).',
+					'Behind the public type, the registry keeps a detailed classification using the official class/type pairs of the Reference Security Incident Taxonomy (RSIT) from the European Union Agency for Cybersecurity (ENISA) and the Task Force Computer Security Incident Response Teams (TF-CSIRT) community, with Spanish terminology from Spain\'s national incident notification guide. The database rejects subcategories outside that list (European Union Agency for Cybersecurity, n.d.; Consejo Nacional de Ciberseguridad, 2020).',
+					'The evidence level is separate from type and attribution. A · Confirmed: the victim or an authority acknowledged the incident. B · Corroborated: a source independent of the actor observed or verified the effect. C · Unverified: only the actor\'s claim or reports repeating it exist. D · Disputed: the victim, an authority, or an independent analysis contradicts the claim. Each level is justified with a short reason (CyberPeace Institute, n.d.).',
+					'Each source is marked by origin: victim or authority, independent verification, relay of the claim, the actor\'s own post, or context. A media outlet or tracker that only repeats a claim does not corroborate it. The entry vector is kept when the source supports it, but it is not a public filter because most public cases do not document it (Nelson et al., 2025).'
 				]
 			},
 			{
@@ -1166,16 +1186,16 @@ const en: Dict = {
 				title: 'Impact and severity',
 				paragraphs: [
 					'Impact is recorded by dimension. The schema distinguishes confidentiality, integrity, availability, data, people, systems, money, and service availability. It also keeps counts, exposed data types, file types, affected systems, Common Vulnerabilities and Exposures (CVE) identifiers, and an impact description when the source supports one. This separation prevents a general label from hiding the actual effect of the incident (Agrafiotis et al., 2018).',
-					'Severity is recorded as a composite assessment. It considers functional impact, information impact, recoverability, affected scope, critical service impact, and public confidence. The model borrows criteria from CISA, the National Cyber Incident Scoring System (NCISS), and NIST Special Publication (SP) 800-61, but it does not issue an official national risk score (Cybersecurity and Infrastructure Security Agency, n.d., 2017; Nelson et al., 2025).'
+					'Severity is recorded as a composite documentary assessment: functional impact, information impact, recoverability, affected scope, critical service impact, and public confidence, using criteria from the Cybersecurity and Infrastructure Security Agency (CISA), the National Cyber Incident Scoring System (NCISS), and NIST Special Publication (SP) 800-61. It is not an official national risk score and is not a public filter while most cases cannot be assessed (Cybersecurity and Infrastructure Security Agency, n.d., 2017; Nelson et al., 2025).'
 				]
 			},
 			{
 				id: 'subjects',
 				title: 'Victims and actors',
 				paragraphs: [
-					'The victim is classified by kind, criticality, public service status, and role in the incident. This makes it possible to distinguish a directly affected organization, a data subject group, a platform used as infrastructure, or users affected indirectly.',
+					'The victim is classified by sector, kind, criticality, public service status, and role in the incident. Sectors use the registry\'s own list, designed for a registry with many public institutions: government, defense and security, finance, telecommunications, media, energy, health, education, commerce and industry, transport, technology, civil society, and individuals. This makes it possible to distinguish a directly affected organization, a data subject group, a platform used as infrastructure, or users affected indirectly.',
 					'NIST Cybersecurity Framework (CSF) 2.0 is used as supporting language to connect classification with risk management, recovery, communication, and service-impact outcomes. In this registry, it helps separate operational impact, scope, and public confidence; the victim definition remains in the model fields (Pascoe et al., 2024).',
-					'The actor is treated as a documented hypothesis. Actor type, form, motivation, attribution confidence, attribution basis, and claim source are stored separately. An actor claim remains a claim. A technical assessment, a victim statement, and a media report keep different evidentiary weight.'
+					'The actor is treated as a documented hypothesis. Its role distinguishes the alleged perpetrator from a facilitator, such as a broker or someone republishing a leak. The attribution basis records who names the actor: the actor itself, the victim, an authority, researchers, the media, or disputed sources. Confidence is low, medium, or high, and an actor\'s own claim is always low confidence. When no source identifies an actor, the incident is shown as unattributed, without a generic actor.'
 				]
 			},
 			{
@@ -1207,7 +1227,7 @@ const en: Dict = {
 			{
 				dimension: 'Identification',
 				criterion:
-					'Title and description identify what happened. Category, subcategory, vector, and impact are documented as separate dimensions so observable facts are not mixed with analytical assessment.',
+					'Title and description identify what happened. Type, RSIT classification, evidence level, impact, and attribution are documented as separate dimensions so observable facts are not mixed with analytical assessment.',
 				references: 'NIST SP 800-61'
 			},
 			{
@@ -1219,31 +1239,31 @@ const en: Dict = {
 			{
 				dimension: 'Classification',
 				criterion:
-					'Category, subcategory, taxonomy, version, source, and rationale live in their own table. Only one classification is marked primary.',
-				references: 'ENISA/TF-CSIRT RSIT'
+					'One of eight public types plus an official RSIT class/type pair, with taxonomy, version, source, and rationale. The database only accepts official pairs and one primary classification per incident.',
+				references: 'ENISA/TF-CSIRT RSIT; Spanish national notification guide'
 			},
 			{
-				dimension: 'Vector',
+				dimension: 'Evidence level',
 				criterion:
-					'The vector records the observed or inferred entry point. Detail, confidence, and source are stored to avoid confusing entry method with impact.',
-				references: 'CISA NCISS; NIST SP 800-61'
+					'Confirmed, corroborated, unverified, or disputed, with a short reason. Each source records its origin: victim or authority, independent verification, relay of the claim, the actor\'s own post, or context.',
+				references: 'CyberPeace Institute; ISO/IEC 27035'
 			},
 			{
 				dimension: 'Impact and severity',
 				criterion:
-					'Impact dimensions, exposed data, affected systems, CVE identifiers, scope, recoverability, and public confidence are recorded as separate fields.',
+					'Impact dimensions, exposed data, affected systems, CVE identifiers, scope, recoverability, public confidence, and entry vector are recorded as separate fields.',
 				references: 'CISA NCISS; NIST SP 800-61; Agrafiotis et al.'
 			},
 			{
 				dimension: 'Victim',
 				criterion:
-					'Victim kind, criticality, public service status, and role are stored separately to distinguish the affected subject, infrastructure, and data subject group.',
+					'Sector, victim kind, criticality, public service status, and role are stored separately to distinguish the affected subject, infrastructure, and data subject group.',
 				references: 'NIST CSF 2.0; CISA NCISS'
 			},
 			{
 				dimension: 'Actor',
 				criterion:
-					'Actor type, form, motivation, confidence, attribution basis, and claim source are stored as distinct fields.',
+					'Actor type, form (group, individual, brand or umbrella), motivation, role, attribution basis, confidence, and claim source are stored as distinct fields.',
 				references: 'CISA NCISS; NIST SP 800-61'
 			},
 			{
@@ -1259,64 +1279,77 @@ const en: Dict = {
 				references: 'ISO/IEC 27035; FIRST CSIRT Services Framework'
 			}
 		],
-		categoryGuideTitle: 'Category guide',
+		categoryGuideTitle: 'Incident types',
 		categoryGuideLede:
-			'These categories correspond to the primary classification field. They describe the incident family. Subcategory, vector, impact, and severity are recorded separately to distinguish cause, technique, and consequence.',
+			'These types are the public filter. They classify what was claimed or reported as the objective or effect, even when unverified; certainty is expressed by the evidence level.',
 		categoryGuideRows: [
 			{
-				category: 'Abusive content',
+				category: 'Data leak or sale',
 				meaning:
-					'Cases where the main harm lies in content that was published or distributed, such as spam, harassment, public extortion, or harmful material.'
+					'Data stolen, published, offered for sale, or exposed, including credentials and databases offered on forums.'
 			},
 			{
-				category: 'Malicious code',
+				category: 'Service disruption',
 				meaning:
-					'Incidents where malware, ransomware, trojans, malicious scripts, or other harmful code are the central mechanism.'
+					'A service, website, network, or platform was, or is claimed to have been, made unavailable or degraded: denial of service, outages, takedowns, or sabotage.'
 			},
 			{
-				category: 'Information gathering',
+				category: 'Ransomware or extortion',
 				meaning:
-					'Reconnaissance, enumeration, scanning, or prior data collection when documented as part of the incident.'
+					'Ransomware encryption or extortion by a ransomware brand, including a victim listing on a leak site.'
 			},
 			{
-				category: 'Intrusion attempts',
-				meaning:
-					'Actions intended to gain unauthorized access when intrusion is not confirmed or only attempted activity is observed.'
+				category: 'Defacement or tampering',
+				meaning: 'Public content altered without authorization, such as a website defacement or injected messages.'
 			},
 			{
-				category: 'Intrusions',
-				meaning:
-					'Confirmed unauthorized access, account compromise, successful exploitation, or presence inside a system.'
+				category: 'Account takeover',
+				meaning: 'Social media, email, messaging, or other service accounts taken over by third parties.'
 			},
 			{
-				category: 'Availability',
+				category: 'Intrusion or unauthorised access',
 				meaning:
-					'Service interruptions or degradation, including denial of service, website outages, or operational disruption.'
+					'Unauthorized access to systems, panels, repositories, or networks, malware infection, or sale of access, where publishing data is not the main effect.'
 			},
 			{
-				category: 'Information content security',
-				meaning:
-					'Unauthorized exposure, leakage, modification, deletion, or publication of information.'
+				category: 'Fraud or impersonation',
+				meaning: 'Phishing, brand or domain impersonation, fraudulent transactions, or misuse of resources.'
 			},
 			{
-				category: 'Fraud',
+				category: 'Undetermined',
 				meaning:
-					'Impersonation, deception, identity abuse, scams, or fraudulent use of systems and accounts.'
+					'The sources do not say what happened, for example a generic "cyberattack" with no effect described or a target list with no claimed effect.'
+			}
+		],
+		evidenceGuideTitle: 'Evidence levels',
+		evidenceGuideLede:
+			'The evidence level shows how strong the public evidence is that the incident happened. It does not say who did it: attribution is recorded separately.',
+		evidenceGuideRows: [
+			{
+				level: 'A · Confirmed',
+				meaning:
+					'The victim, its spokesperson, or a competent authority acknowledged the incident or its effects, directly or in a verbatim quote.'
 			},
 			{
-				category: 'Vulnerable',
+				level: 'B · Corroborated',
 				meaning:
-					'Exposed systems or relevant vulnerabilities when the record documents risk or exposure, not necessarily confirmed exploitation.'
+					'No official acknowledgement, but a source independent of the actor observed or verified the effect: archived captures, measurements, journalists, or researchers who checked the data.'
 			},
 			{
-				category: 'Other or undetermined',
+				level: 'C · Unverified',
 				meaning:
-					'Verifiable cases that do not fit the previous categories or where evidence does not support a more precise classification.'
+					'Only the actor\'s claim exists, or reports that repeat it without verifying it, such as leak-site trackers or articles citing the claim.'
+			},
+			{
+				level: 'D · Disputed',
+				meaning:
+					'The victim or an authority denied it, or an independent analysis found recycled or fabricated data or a false claim.'
 			}
 		],
 		limitationsTitle: 'Scope and limits',
 		limitations: [
 			'The registry uses public sources. When evidence is insufficient, the field remains unknown or low confidence.',
+			'The evidence level describes the public sources available, not the technical truth of the incident. An official acknowledgement confirms that the victim or authority admits the event, not its cause or attribution.',
 			'Severity expresses a documentary assessment by the registry, distinct from an official emergency declaration or national risk rating.',
 			'Attribution remains separate from the incident. An actor claim, a victim statement, and a technical assessment carry different evidentiary weight.'
 		],
@@ -1378,89 +1411,201 @@ export function formatNumber(value: number, lang: Lang) {
 
 const SECTOR_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
-		communication_services: 'Comunicaciones',
-		consumer_discretionary: 'Consumo discrecional',
-		consumer_staples: 'Consumo básico',
-		education: 'Educación',
-		energy: 'Energía',
-		financials: 'Finanzas',
-		government: 'Gobierno',
-		health_care: 'Salud',
-		industrials: 'Industria',
-		information_technology: 'Tecnología',
-		materials: 'Materiales',
-		utilities: 'Servicios públicos',
+		government: 'Gobierno y administración pública',
+		defense_security: 'Defensa y seguridad',
+		finance: 'Banca y finanzas',
+		telecommunications: 'Telecomunicaciones',
+		media: 'Medios de comunicación',
+		energy_utilities: 'Energía y servicios básicos',
+		health: 'Salud',
+		education: 'Educación e investigación',
+		commerce_industry: 'Comercio e industria',
+		transport: 'Transporte y logística',
+		technology: 'Tecnología',
+		civil_society: 'Sociedad civil y política',
+		individuals: 'Personas',
 		other: 'Otro',
 		unknown: 'Desconocido'
 	},
 	en: {
-		communication_services: 'Communications',
-		consumer_discretionary: 'Consumer discretionary',
-		consumer_staples: 'Consumer staples',
-		education: 'Education',
-		energy: 'Energy',
-		financials: 'Financials',
-		government: 'Government',
-		health_care: 'Health care',
-		industrials: 'Industrials',
-		information_technology: 'Information technology',
-		materials: 'Materials',
-		utilities: 'Utilities',
+		government: 'Government and public administration',
+		defense_security: 'Defense and security',
+		finance: 'Banking and finance',
+		telecommunications: 'Telecommunications',
+		media: 'Media',
+		energy_utilities: 'Energy and utilities',
+		health: 'Health',
+		education: 'Education and research',
+		commerce_industry: 'Commerce and industry',
+		transport: 'Transport and logistics',
+		technology: 'Technology',
+		civil_society: 'Civil society and politics',
+		individuals: 'Individuals',
 		other: 'Other',
 		unknown: 'Unknown'
 	}
 };
 
+/** Public incident types (incidents.incident_type). */
 const TYPE_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
-		leak_of_confidential_information: 'Filtración de información confidencial',
-		unauthorised_modification_of_information: 'Modificación no autorizada de información',
-		phishing: 'Suplantación',
-		distributed_denial_of_service: 'Denegación de servicio distribuida',
-		infected_system: 'Sistema infectado',
-		unprivileged_account_compromise: 'Compromiso de cuenta no privilegiada',
-		system_compromise: 'Compromiso de sistema',
-		exploitation_of_known_vulnerabilities: 'Explotación de vulnerabilidades conocidas',
-		outage: 'Interrupción de servicio',
-		uncategorised: 'Sin categorizar',
-		undetermined: 'Indeterminado',
-		ransomware: 'Secuestro de datos',
-		data_breach: 'Filtración de datos',
-		defacement: 'Desfiguración web',
-		ddos: 'Denegación de servicio distribuida',
-		malware: 'Programa malicioso',
-		credential_leak: 'Filtración de credenciales',
-		account_takeover: 'Robo de cuentas',
-		supply_chain: 'Cadena de suministro',
-		vulnerability_exploitation: 'Explotación de vulnerabilidad',
+		data_leak: 'Filtración o venta de datos',
 		service_disruption: 'Interrupción de servicio',
-		other: 'Otro',
+		ransomware: 'Ransomware o extorsión',
+		defacement: 'Desfiguración o alteración',
+		account_takeover: 'Toma de cuentas',
+		intrusion: 'Intrusión o acceso no autorizado',
+		fraud: 'Fraude o suplantación',
+		undetermined: 'Sin determinar',
 		unknown: 'Desconocido'
 	},
 	en: {
-		leak_of_confidential_information: 'Leak of confidential information',
-		unauthorised_modification_of_information: 'Unauthorised modification of information',
-		phishing: 'Phishing',
-		distributed_denial_of_service: 'Distributed denial of service',
-		infected_system: 'Infected system',
-		unprivileged_account_compromise: 'Unprivileged account compromise',
-		system_compromise: 'System compromise',
-		exploitation_of_known_vulnerabilities: 'Exploitation of known vulnerabilities',
-		outage: 'Service outage',
-		uncategorised: 'Uncategorised',
-		undetermined: 'Undetermined',
-		ransomware: 'Ransomware',
-		data_breach: 'Data breach',
-		defacement: 'Defacement',
-		ddos: 'DDoS',
-		malware: 'Malware',
-		credential_leak: 'Credential leak',
-		account_takeover: 'Account takeover',
-		supply_chain: 'Supply chain',
-		vulnerability_exploitation: 'Vulnerability exploitation',
+		data_leak: 'Data leak or sale',
 		service_disruption: 'Service disruption',
-		other: 'Other',
+		ransomware: 'Ransomware or extortion',
+		defacement: 'Defacement or tampering',
+		account_takeover: 'Account takeover',
+		intrusion: 'Intrusion or unauthorised access',
+		fraud: 'Fraud or impersonation',
+		undetermined: 'Undetermined',
 		unknown: 'Unknown'
+	}
+};
+
+/** Official ENISA RSIT types, with the Spanish national guide's wording. */
+const RSIT_TYPE_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		spam: 'Spam',
+		harmful_speech: 'Discurso de odio',
+		violence: 'Contenido violento o sexual inadecuado',
+		infected_system: 'Sistema infectado',
+		c2_server: 'Servidor de mando y control',
+		malware_distribution: 'Distribución de malware',
+		malware_configuration: 'Configuración de malware',
+		scanner: 'Escaneo de redes',
+		sniffing: 'Análisis de paquetes',
+		social_engineering: 'Ingeniería social',
+		exploit: 'Explotación de vulnerabilidades conocidas',
+		brute_force: 'Intento de acceso con vulneración de credenciales',
+		ids_alert: 'Ataque desconocido',
+		privileged_account_compromise: 'Compromiso de cuenta con privilegios',
+		unprivileged_account_compromise: 'Compromiso de cuenta sin privilegios',
+		application_compromise: 'Compromiso de aplicaciones',
+		system_compromise: 'Compromiso de sistema',
+		burglary: 'Robo',
+		dos: 'Denegación de servicio (DoS)',
+		ddos: 'Denegación de servicio distribuida (DDoS)',
+		misconfiguration: 'Mala configuración',
+		sabotage: 'Sabotaje',
+		outage: 'Interrupción',
+		unauthorised_information_access: 'Acceso no autorizado a información',
+		unauthorised_information_modification: 'Modificación no autorizada de información',
+		data_loss: 'Pérdida de datos',
+		data_leak: 'Fuga de información',
+		unauthorised_use_of_resources: 'Uso no autorizado de recursos',
+		copyright: 'Derechos de autor',
+		masquerade: 'Suplantación',
+		phishing: 'Phishing',
+		weak_crypto: 'Criptografía débil',
+		ddos_amplifier: 'Amplificador DDoS',
+		potentially_unwanted_accessible: 'Servicio con acceso potencial no deseado',
+		information_disclosure: 'Revelación de información',
+		vulnerable_system: 'Sistema vulnerable',
+		other: 'Otros',
+		undetermined: 'Sin determinar',
+		unknown: 'Desconocido'
+	},
+	en: {
+		spam: 'Spam',
+		harmful_speech: 'Harmful speech',
+		violence: 'Violence',
+		infected_system: 'Infected system',
+		c2_server: 'Command and control server',
+		malware_distribution: 'Malware distribution',
+		malware_configuration: 'Malware configuration',
+		scanner: 'Scanning',
+		sniffing: 'Sniffing',
+		social_engineering: 'Social engineering',
+		exploit: 'Exploitation of known vulnerabilities',
+		brute_force: 'Login attempts',
+		ids_alert: 'New attack signature',
+		privileged_account_compromise: 'Privileged account compromise',
+		unprivileged_account_compromise: 'Unprivileged account compromise',
+		application_compromise: 'Application compromise',
+		system_compromise: 'System compromise',
+		burglary: 'Burglary',
+		dos: 'Denial of service (DoS)',
+		ddos: 'Distributed denial of service (DDoS)',
+		misconfiguration: 'Misconfiguration',
+		sabotage: 'Sabotage',
+		outage: 'Outage',
+		unauthorised_information_access: 'Unauthorised access to information',
+		unauthorised_information_modification: 'Unauthorised modification of information',
+		data_loss: 'Data loss',
+		data_leak: 'Leak of confidential information',
+		unauthorised_use_of_resources: 'Unauthorised use of resources',
+		copyright: 'Copyright',
+		masquerade: 'Masquerade',
+		phishing: 'Phishing',
+		weak_crypto: 'Weak cryptography',
+		ddos_amplifier: 'DDoS amplifier',
+		potentially_unwanted_accessible: 'Potentially unwanted accessible service',
+		information_disclosure: 'Information disclosure',
+		vulnerable_system: 'Vulnerable system',
+		other: 'Uncategorised',
+		undetermined: 'Undetermined',
+		unknown: 'Unknown'
+	}
+};
+
+const EVIDENCE_LEVEL_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		confirmed: 'Confirmado',
+		corroborated: 'Corroborado',
+		claimed: 'No verificado',
+		disputed: 'Disputado',
+		unknown: 'Desconocido'
+	},
+	en: {
+		confirmed: 'Confirmed',
+		corroborated: 'Corroborated',
+		claimed: 'Unverified',
+		disputed: 'Disputed',
+		unknown: 'Unknown'
+	}
+};
+
+const EVIDENCE_LEVEL_DESCRIPTIONS: Record<Lang, Record<string, string>> = {
+	es: {
+		confirmed: 'La víctima o una autoridad reconoció el incidente.',
+		corroborated: 'Una fuente independiente del actor observó o verificó el efecto.',
+		claimed: 'Sólo consta la afirmación del actor o reportes que la repiten.',
+		disputed: 'La víctima, una autoridad o un análisis independiente contradice la afirmación.'
+	},
+	en: {
+		confirmed: 'The victim or an authority acknowledged the incident.',
+		corroborated: 'A source independent of the actor observed or verified the effect.',
+		claimed: "Only the actor's claim or reports repeating it exist.",
+		disputed: 'The victim, an authority, or an independent analysis contradicts the claim.'
+	}
+};
+
+const EVIDENCE_ORIGIN_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		victim_or_authority: 'Víctima o autoridad',
+		independent: 'Verificación independiente',
+		relay: 'Repite el reclamo',
+		actor: 'Publicación del actor',
+		context: 'Contexto',
+		unknown: 'Sin clasificar'
+	},
+	en: {
+		victim_or_authority: 'Victim or authority',
+		independent: 'Independent verification',
+		relay: 'Relays the claim',
+		actor: "Actor's own post",
+		context: 'Context',
+		unknown: 'Unclassified'
 	}
 };
 
@@ -1492,20 +1637,14 @@ const ACTOR_TYPE_LABELS: Record<Lang, Record<string, string>> = {
 const ACTOR_FORM_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
 		group: 'Grupo',
-		alias: 'Alias',
-		coalition: 'Coalición',
-		forum_user: 'Usuario de foro',
-		leak_site_operator: 'Operador de sitio de filtración',
-		automated_source: 'Fuente automatizada',
+		individual: 'Individuo o alias',
+		brand: 'Marca o movimiento',
 		unknown: 'Desconocida'
 	},
 	en: {
 		group: 'Group',
-		alias: 'Alias',
-		coalition: 'Coalition',
-		forum_user: 'Forum user',
-		leak_site_operator: 'Leak-site operator',
-		automated_source: 'Automated source',
+		individual: 'Individual or alias',
+		brand: 'Brand or umbrella',
 		unknown: 'Unknown'
 	}
 };
@@ -1513,16 +1652,16 @@ const ACTOR_FORM_LABELS: Record<Lang, Record<string, string>> = {
 const MOTIVATION_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
 		financial: 'Financiera',
-		political: 'Política',
+		political: 'Política o ideológica',
 		espionage: 'Espionaje',
-		disruption: 'Disrupción',
+		notoriety: 'Notoriedad',
 		unknown: 'Desconocida'
 	},
 	en: {
 		financial: 'Financial',
-		political: 'Political',
+		political: 'Political or ideological',
 		espionage: 'Espionage',
-		disruption: 'Disruption',
+		notoriety: 'Notoriety',
 		unknown: 'Unknown'
 	}
 };
@@ -1554,19 +1693,21 @@ const INCIDENT_VECTOR_LABELS: Record<Lang, Record<string, string>> = {
 
 const ATTRIBUTION_BASIS_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
-		actor_claim: 'Reclamo del actor',
+		actor_claim: 'Reivindicación del actor',
 		victim_statement: 'Declaración de la víctima',
-		researcher_assessment: 'Evaluación de investigador',
-		technical_evidence: 'Evidencia técnica',
+		authority_statement: 'Declaración de una autoridad',
+		researcher_assessment: 'Evaluación de investigadores',
 		media_report: 'Reporte de prensa',
+		contested: 'Atribución disputada',
 		unknown: 'Desconocida'
 	},
 	en: {
 		actor_claim: 'Actor claim',
 		victim_statement: 'Victim statement',
+		authority_statement: 'Authority statement',
 		researcher_assessment: 'Researcher assessment',
-		technical_evidence: 'Technical evidence',
 		media_report: 'Media report',
+		contested: 'Contested attribution',
 		unknown: 'Unknown'
 	}
 };
@@ -1750,11 +1891,11 @@ const INCIDENT_CATEGORY_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
 		abusive_content: 'Contenido abusivo',
 		malicious_code: 'Código malicioso',
-		information_gathering: 'Recolección de información',
-		intrusion_attempts: 'Intentos de intrusión',
-		intrusions: 'Intrusiones',
+		information_gathering: 'Obtención de información',
+		intrusion_attempts: 'Intento de intrusión',
+		intrusions: 'Intrusión',
 		availability: 'Disponibilidad',
-		information_content_security: 'Seguridad del contenido de información',
+		information_content_security: 'Compromiso de la información',
 		fraud: 'Fraude',
 		vulnerable: 'Vulnerabilidad',
 		other: 'Otro',
@@ -1784,19 +1925,13 @@ const CONFIDENCE_LABELS: Record<Lang, Record<string, string>> = {
 
 const INCIDENT_ROLE_LABELS: Record<Lang, Record<string, string>> = {
 	es: {
-		claimed_actor: 'Actor que se atribuye el hecho',
-		attributed_actor: 'Actor atribuido',
-		suspected_actor: 'Actor presunto',
+		perpetrator: 'Autor señalado',
 		facilitator: 'Facilitador',
-		other: 'Otro',
 		unknown: 'Desconocido'
 	},
 	en: {
-		claimed_actor: 'Self-claimed actor',
-		attributed_actor: 'Attributed actor',
-		suspected_actor: 'Suspected actor',
+		perpetrator: 'Alleged perpetrator',
 		facilitator: 'Facilitator',
-		other: 'Other',
 		unknown: 'Unknown'
 	}
 };
@@ -2057,6 +2192,17 @@ export const sectorLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(SECTOR_LABELS, lang, value);
 export const typeLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(TYPE_LABELS, lang, value);
+export const rsitTypeLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(RSIT_TYPE_LABELS, lang, value);
+export const EVIDENCE_LEVELS = ['confirmed', 'corroborated', 'claimed', 'disputed'] as const;
+export const evidenceLevelLetter = (value: string | null | undefined) =>
+	({ confirmed: 'A', corroborated: 'B', claimed: 'C', disputed: 'D' })[value ?? ''] ?? '?';
+export const evidenceLevelLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(EVIDENCE_LEVEL_LABELS, lang, value);
+export const evidenceLevelDescription = (value: string | null | undefined, lang: Lang) =>
+	EVIDENCE_LEVEL_DESCRIPTIONS[lang][value ?? ''] ?? '';
+export const evidenceOriginLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(EVIDENCE_ORIGIN_LABELS, lang, value);
 export const actorTypeLabel = (value: string | null | undefined, lang: Lang) =>
 	lookup(ACTOR_TYPE_LABELS, lang, value);
 export const actorFormLabel = (value: string | null | undefined, lang: Lang) =>

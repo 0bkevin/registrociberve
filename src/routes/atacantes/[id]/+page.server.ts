@@ -93,7 +93,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						'id', i_list.id::text,
 						'title', i_list.title,
 						'short_description', i_list.description,
-						'incident_type', c_list.subcategory,
+						'incident_type', i_list.incident_type,
+						'evidence_level', i_list.evidence_level,
 						'impact_level', severity_list.severity_level,
 						'incident_date', COALESCE(t_list.primary_timeline_date, t_list.attacker_claimed_at, t_list.publicly_reported_at)::text,
 						'victim_name', iv.name,
@@ -104,7 +105,6 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				) AS items
 				FROM registry_incident_attackers ia_list
 				JOIN main_registry_incidents i_list ON i_list.id = ia_list.incident_id
-				LEFT JOIN registry_incident_primary_classifications c_list ON c_list.incident_id = i_list.id
 				LEFT JOIN registry_incident_severity_assessments severity_list ON severity_list.incident_id = i_list.id
 				LEFT JOIN registry_incident_date_summaries t_list ON t_list.incident_id = i_list.id
 				LEFT JOIN LATERAL (

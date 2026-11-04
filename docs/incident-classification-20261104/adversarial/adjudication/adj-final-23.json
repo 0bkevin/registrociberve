@@ -1,0 +1,11 @@
+{
+	"batch": "23",
+	"default": "accept",
+	"note": "Changes accepted after reading quotes unless listed.",
+	"decisions": {
+		"S0g7rEt8ONiUsG1p7zbUn": {
+			"decision": "reject",
+			"note": "The only substantive source is Anonymous Venezuela announcing TVES is off the air (#OffTheAir) and thanking them for a 'servicio inútil': an actor-claimed takedown. GUIDE: dos = claimed attack; outage is for non-malicious or unknown-cause unavailability with no claimant. Keep dos and the current reason."
+		}
+	}
+}

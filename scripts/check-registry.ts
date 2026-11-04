@@ -74,18 +74,42 @@ try {
 	await sql`INSERT INTO incident_evidence_sources (id, incident_id, display_order, title)
 		VALUES ('registry-source-fixture', 'registry-scope-fixture', 1, 'Fixture evidence')`;
 	await sql`SAVEPOINT invalid_decision`;
-	await assert.rejects(sql`UPDATE incidents SET registry_status = 'included' WHERE id = 'registry-scope-fixture'`, /incidents_registry_decision_check/);
+	await assert.rejects(sql`UPDATE incidents SET registry_status = 'included', evidence_level_reason = 'Test evidence reason'
+		WHERE id = 'registry-scope-fixture'`, /incidents_registry_decision_check/);
 	await sql`ROLLBACK TO SAVEPOINT invalid_decision`;
-	await sql`UPDATE incidents SET registry_status = 'included', registry_reason_code = 'registry_criteria_met',
+	// Migration 0014: a published record must explain its evidence level.
+	await sql`SAVEPOINT missing_evidence_reason`;
+	await assert.rejects(sql`UPDATE incidents SET registry_status = 'included', registry_reason_code = 'registry_criteria_met',
 		registry_reason = 'Test decision', registry_decided_at = now(), registry_decided_by = 'integration test'
+		WHERE id = 'registry-scope-fixture'`, /incidents_evidence_reason_check/);
+	await sql`ROLLBACK TO SAVEPOINT missing_evidence_reason`;
+	await sql`UPDATE incidents SET registry_status = 'included', registry_reason_code = 'registry_criteria_met',
+		registry_reason = 'Test decision', registry_decided_at = now(), registry_decided_by = 'integration test',
+		evidence_level_reason = 'Test evidence reason'
 		WHERE id = 'registry-scope-fixture'`;
+	// Only official RSIT class/type pairs, and claim-only attribution stays low confidence.
+	await sql`SAVEPOINT invalid_rsit`;
+	await assert.rejects(sql`INSERT INTO incident_classifications (id, incident_id, category, subcategory)
+		VALUES ('registry-classification-fixture', 'registry-scope-fixture', 'availability', 'unverified_ddos_claim')`,
+		/incident_classifications_rsit_pair_check/);
+	await sql`ROLLBACK TO SAVEPOINT invalid_rsit`;
+	await sql`INSERT INTO incident_classifications (id, incident_id, category, subcategory, is_primary)
+		VALUES ('registry-classification-fixture', 'registry-scope-fixture', 'availability', 'ddos', true)`;
+	await sql`INSERT INTO attackers (id, name) VALUES ('registry-attacker-fixture', 'Fixture actor')`;
+	await sql`SAVEPOINT invalid_attribution`;
+	await assert.rejects(sql`INSERT INTO incident_attackers (incident_id, attacker_id, incident_role, attribution_basis, attribution_confidence)
+		VALUES ('registry-scope-fixture', 'registry-attacker-fixture', 'perpetrator', 'actor_claim', 'medium')`,
+		/incident_attackers_attribution_check/);
+	await sql`ROLLBACK TO SAVEPOINT invalid_attribution`;
+	await sql`INSERT INTO incident_attackers (incident_id, attacker_id, incident_role, attribution_basis, attribution_confidence)
+		VALUES ('registry-scope-fixture', 'registry-attacker-fixture', 'perpetrator', 'actor_claim', 'low')`;
 	assert.equal((await sql`SELECT count(*)::int AS n FROM main_registry_incidents WHERE id = 'registry-scope-fixture'`)[0].n, 1);
 	assert.equal((await sql`SELECT count(*)::int AS n FROM registry_incident_evidence_sources WHERE id = 'registry-source-fixture'`)[0].n, 1);
 	await sql`UPDATE incidents SET registry_status = 'excluded', registry_reason_code = 'outside_scope' WHERE id = 'registry-scope-fixture'`;
 	assert.equal((await sql`SELECT count(*)::int AS n FROM registry_incident_evidence_sources WHERE id = 'registry-source-fixture'`)[0].n, 0);
 	assert.equal((await sql`SELECT count(*)::int AS n FROM incident_evidence_sources WHERE id = 'registry-source-fixture'`)[0].n, 1);
 	await sql`ROLLBACK`;
-	console.log('PASS: all 12 related scopes, pending-by-default, decision constraints, reversible inclusion and evidence preservation.');
+	console.log('PASS: all 12 related scopes, pending-by-default, decision and classification constraints, reversible inclusion and evidence preservation.');
 } finally {
 	await sql.end();
 }

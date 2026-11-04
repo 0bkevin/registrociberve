@@ -14,6 +14,7 @@
 
 	import ChipList from '$lib/components/ChipList.svelte';
 	import EntityMark from '$lib/components/EntityMark.svelte';
+	import EvidenceBadge from '$lib/components/EvidenceBadge.svelte';
 	import ExpandableText from '$lib/components/ExpandableText.svelte';
 	import ProfileList from '$lib/components/ProfileList.svelte';
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
@@ -32,6 +33,9 @@
 		copy,
 		criticalityLabel,
 		criticalServiceImpactLabel,
+		evidenceLevelLabel,
+		evidenceLevelLetter,
+		evidenceOriginLabel,
 		evidenceRoleLabel,
 		eventTypeLabel,
 		formatDate,
@@ -48,6 +52,7 @@
 		recoverabilityLabel,
 		sectorLabel,
 		severityLabel,
+		rsitTypeLabel,
 		sourceTypeLabel,
 		typeLabel,
 		victimKindLabel
@@ -75,7 +80,11 @@
 				short_description: string | null;
 				detailed_description: string | null;
 				incident_type: string | null;
+				rsit_type: string | null;
 				incident_category: string | null;
+				evidence_level: string | null;
+				evidence_level_reason: string | null;
+				attribution_note: string | null;
 				classification_rationale: string | null;
 				classification_confidence: string | null;
 				impact_level: string | null;
@@ -176,6 +185,7 @@
 				published_at_raw: string | null;
 				source_type: string | null;
 				evidence_role: string | null;
+				evidence_origin: string | null;
 				certainty: string | null;
 				supported_claims: string[];
 				uncertainty_explanation: string | null;
@@ -280,8 +290,9 @@
 	// same es/en pattern the page already uses for detail and share labels.
 	const analysisLabels = $derived({
 		classification: lang === 'es' ? 'Clasificación y severidad' : 'Classification & severity',
-		category: lang === 'es' ? 'Categoría' : 'Category',
-		subtype: lang === 'es' ? 'Subtipo' : 'Subtype',
+		category: lang === 'es' ? 'Clase RSIT' : 'RSIT class',
+		subtype: lang === 'es' ? 'Tipo RSIT' : 'RSIT type',
+		evidence: lang === 'es' ? 'Evidencia' : 'Evidence',
 		confidence: lang === 'es' ? 'Confianza' : 'Confidence',
 		severity: lang === 'es' ? 'Evaluación de severidad' : 'Severity assessment',
 		functionalImpact: lang === 'es' ? 'Impacto funcional' : 'Functional impact',
@@ -430,7 +441,7 @@
 	const shareImage = $derived.by(() => ({
 		lang,
 		kind: outsideRegistry ? registry[record.incident.registry_status] : (lang === 'es' ? 'Incidente' : 'Incident'),
-		eyebrow: `${typeLabel(record.incident.incident_type, lang)} · ${incidentDateLabel}`,
+		eyebrow: `${typeLabel(record.incident.incident_type, lang)} · ${evidenceLevelLetter(record.incident.evidence_level)} ${evidenceLevelLabel(record.incident.evidence_level, lang)} · ${incidentDateLabel}`,
 		title: shareTitle,
 		description: record.incident.short_description,
 		metrics: [
@@ -522,6 +533,7 @@
 					<ShieldAlert class="size-3.5" />
 					{typeLabel(record.incident.incident_type, lang)}
 				</span>
+				<EvidenceBadge level={record.incident.evidence_level} {lang} size="md" />
 				<span
 					class="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase"
 				>
@@ -548,6 +560,12 @@
 				lessLabel={t.incident.showLess}
 				class="mt-3 text-base leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg"
 			/>
+			{#if record.incident.evidence_level_reason}
+				<p class="mt-4 max-w-prose text-sm leading-relaxed text-muted-foreground">
+					<span class="font-semibold text-foreground">{analysisLabels.evidence}:</span>
+					{record.incident.evidence_level_reason}
+				</p>
+			{/if}
 		</header>
 
 		<div class="mt-10 grid grid-cols-1 items-start gap-10 sm:mt-14 lg:grid-cols-[1fr_320px] lg:gap-16">
@@ -659,10 +677,10 @@
 										<dd class="mt-1 text-base font-bold text-foreground">{incidentCategoryLabel(record.incident.incident_category, lang)}</dd>
 									</div>
 								{/if}
-								{#if record.incident.incident_type}
+								{#if record.incident.rsit_type}
 									<div class="min-w-0">
 										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{analysisLabels.subtype}</dt>
-										<dd class="mt-1 text-base font-bold text-foreground">{typeLabel(record.incident.incident_type, lang)}</dd>
+										<dd class="mt-1 text-base font-bold text-foreground">{rsitTypeLabel(record.incident.rsit_type, lang)}</dd>
 									</div>
 								{/if}
 								{#if record.incident.classification_confidence && record.incident.classification_confidence !== 'unknown'}
@@ -830,6 +848,11 @@
 									</div>
 
 									<div class="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end">
+										{#if source.evidence_origin}
+											<span class="rounded-md border border-foreground/20 px-2.5 py-1 text-[10px] font-bold tracking-wider text-foreground uppercase">
+												{evidenceOriginLabel(source.evidence_origin, lang)}
+											</span>
+										{/if}
 										<span class="rounded-md bg-muted px-2.5 py-1 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
 											{evidenceRoleLabel(source.evidence_role, lang)}
 										</span>
@@ -994,9 +1017,9 @@
 							{/if}
 						</div>
 					</div>
-					{#if record.attacker.summary}
+					{#if record.attacker.summary ?? (!record.attacker.id ? record.incident.attribution_note : null)}
 						<ExpandableText
-							text={record.attacker.summary}
+							text={record.attacker.summary ?? record.incident.attribution_note ?? ''}
 							lines={5}
 							moreLabel={t.incident.showMore}
 							lessLabel={t.incident.showLess}
@@ -1025,7 +1048,7 @@
 							...(record.attacker.attribution_confidence && record.attacker.attribution_confidence !== 'unknown'
 								? [{ label: detailLabels.attributionConfidence, value: confidenceLabel(record.attacker.attribution_confidence, lang) }]
 								: []),
-							...(record.attacker.attack_vector
+							...(record.attacker.attack_vector && record.attacker.attack_vector !== 'unknown'
 								? [{ label: t.incident.attackVector, value: incidentVectorLabel(record.attacker.attack_vector, lang), detail: record.attacker.attack_vector_detail }]
 								: []),
 							...(record.attacker.malware_family

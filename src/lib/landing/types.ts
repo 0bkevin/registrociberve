@@ -11,6 +11,7 @@ export type RecentIncident = {
 	id: string;
 	title: string;
 	incident_type: string | null;
+	evidence_level: string | null;
 	victim_id: string | null;
 	victim_name: string | null;
 	attacker_id: string | null;

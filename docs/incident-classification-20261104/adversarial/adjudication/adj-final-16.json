@@ -1,0 +1,11 @@
+{
+	"batch": "16",
+	"default": "accept",
+	"note": "Changes accepted after reading quotes unless listed.",
+	"decisions": {
+		"bcv-employee-medical-records-2025-06-10": {
+			"decision": "reject",
+			"note": "\"has claimed responsibility for leaking 15 GB\": claiming responsibility for the incident keeps perpetrator/actor_claim (earlier roles ruling)."
+		}
+	}
+}

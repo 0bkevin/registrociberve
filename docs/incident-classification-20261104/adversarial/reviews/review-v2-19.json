@@ -1,0 +1,495 @@
+{
+  "batch": "19",
+  "reviews": [
+    {
+      "id": "vT6v3obnUnH4c1alcyngv",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "BreachSense identifica expresamente el reclamo como no verificado y separa las credenciales externas del episodio. Ransomware.live conserva la asociación con 8base, sin examinar el contenido robado. Procede ransomware de extorsión, RSIT data_leak y C; ambos son relays y la atribución por reivindicación permanece baja.",
+      "checked_sources": [
+        "D56vwkUaY9Rm-XWvIoxuB",
+        "xjW_Pi0pUNmnnlSLfLr9P"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "D56vwkUaY9Rm-XWvIoxuB",
+          "quote": "This platform indexes only publicly visible information posted by ransomware operators and",
+          "shows": "El rastreador indexa anuncios; no acredita el compromiso de GENICA."
+        },
+        {
+          "source_id": "xjW_Pi0pUNmnnlSLfLr9P",
+          "quote": "Breach claims on this page are published by threat actors and haven't been verified by Breachsense.",
+          "shows": "El propio monitor niega haber verificado el reclamo."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "venezuela-creditcard-270k-claim-2026-09-17",
+      "verdict": "change",
+      "changes": {
+        "evidence_reason_es": "La página del publicador ofrece un volcado atribuido a Credicard y muestra registros aparentes; no hay autenticación independiente ni confirmación de la empresa.",
+        "evidence_reason_en": "The publisher's page offers a dump attributed to Credicard and displays apparent records; there is no independent authentication or company confirmation.",
+        "actor_links": [
+          {
+            "attacker_id": "discovery-shinleaks-publisher",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "Shinleaks dice haber adquirido el conjunto y ofrece vender el archivo completo, con campos y muestra visibles: ya no es exacto reducir la evidencia a metadatos. Esa adquisición y reventa justifican facilitador, no autor de la intrusión. La muestra del vendedor no autentica los datos, por lo que mantengo data_leak/C y origen actor; VECERT no fue accesible.",
+      "checked_sources": [
+        "discovery-source-25ff7e65e405498741371d92"
+      ],
+      "unreachable_sources": [
+        "discovery-source-b719009dddc448a003e5885f"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-25ff7e65e405498741371d92",
+          "quote": "Hello! We've acquired a comprehensive data dump out of Venezuela, targeting the financial network Credicard (www.credicard.com.ve).",
+          "shows": "Se presenta como adquirente del volcado, sin reivindicar haber comprometido la red."
+        },
+        {
+          "source_id": "discovery-source-25ff7e65e405498741371d92",
+          "quote": "For the full dataset, just check out the details below. Heads up — we don't do partial sales. We only offer the complete package!",
+          "shows": "La página del publicador constituye una oferta directa de reventa."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "venezuela-data-claim-2024-10-02",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La ficha abierta de DWI limita el cuerpo a suscriptores y sólo expone el anuncio geográfico. El espejo reproduce el mismo enlace y mensaje, sin aportar examen de datos. La ausencia de institución identificada no cambia el efecto alegado de filtración: data_leak y C son adecuados, con relays y sin atribución inventada.",
+      "checked_sources": [
+        "discovery-source-8ed5f7480ae6205bf25a1935",
+        "discovery-source-e22126c7a138b605e8336737"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-8ed5f7480ae6205bf25a1935",
+          "quote": "This post is for subscribers on the Plus, Pro and Elite tiers only",
+          "shows": "La vista pública no permite comprobar corpus, víctima ni verificación."
+        },
+        {
+          "source_id": "discovery-source-e22126c7a138b605e8336737",
+          "quote": "\"created_at\":\"Wed Oct 02 14:40:13 +0000 2024\",\"created_timestamp\":1727880013",
+          "shows": "El espejo fecha el mismo post de difusión, sin constituir una comprobación adicional."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Entidad víctima desconocida; no asignar el reclamo al Gobierno por la sola referencia al país."
+    },
+    {
+      "id": "venezuela-government-website-access-sale-2024-10-16",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El teaser recuperado habla de venta de acceso y oculta los detalles tras suscripción. Eso sustenta intrusion/application_compromise como objeto anunciado, sin convertirlo en una filtración ni demostrar acceso funcional. DWI actúa como relay, C sigue siendo el techo y no hay identidad para añadir un actor o víctima concretos.",
+      "checked_sources": [
+        "discovery-source-72ab24534ac636ed1f94ced6"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-72ab24534ac636ed1f94ced6",
+          "quote": "🚨 Title: Alleged access sale of Venezuela Government Website",
+          "shows": "La oferta alegada es de acceso web, sin publicación de datos como efecto principal."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "venezuelan-citizens-36m-2026-01-27",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El post visible de DWI califica de alegación los 36 millones y enumera campos personales; el espejo conserva el mismo texto y dos referencias de imagen, sin validar su contenido. No se identifica sistema institucional. Mantengo data_leak/C, relays y contexto sin elevar la cifra a personas únicas ni trasladar la atribución de la alerta de 32 millones.",
+      "checked_sources": [
+        "discovery-source-4c177b98bc6480941989541c",
+        "discovery-source-9e3f4752bce082f652350339"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-4c177b98bc6480941989541c",
+          "quote": "Including Identity Cards, Names, Sex, Marital Status, and Birthdates",
+          "shows": "Describe el contenido que el monitor dice filtrado, sin afirmar autenticación."
+        },
+        {
+          "source_id": "discovery-source-9e3f4752bce082f652350339",
+          "quote": "\"created_at\":\"Tue Jan 27 21:29:23 +0000 2026\",\"created_timestamp\":1769549363",
+          "shows": "El espejo preserva fecha de difusión de la misma alegación."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El texto recuperado no nombra malconguerra2; el señalamiento sobre la imagen sigue sin resolver y no permite crear un vínculo nuevo."
+    },
+    {
+      "id": "vk4PihG4SEcsLET7wuBhN",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Libre Expression describe la demanda y campos exhibidos por los extorsionadores, sin explicar una autenticación de esos registros. El tracker sitúa unexca-edu-ve bajo Blacktor pero declara no consultar material sustraído. La amenaza de publicar datos corresponde a ransomware/data_leak; son relays de un reclamo C y no una atribución técnica de confianza media.",
+      "checked_sources": [
+        "gsGlRe7MfGEvi9CbyHBed",
+        "audit-row98-libre-expression-20211231"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "gsGlRe7MfGEvi9CbyHBed",
+          "quote": "unexca-edu-ve\n Group \n Blacktor \n Discovered \n 2021-12-30 10:10 UTC",
+          "shows": "El tracker vincula nominalmente UNEXCA con la marca Blacktor."
+        },
+        {
+          "source_id": "audit-row98-libre-expression-20211231",
+          "quote": "La somme de 30 000 $ est demandée. Des coordonnées sont affichées et mentionnent numéro de carte d’identité, prénom, nom, date de naissance…",
+          "shows": "El artículo relata una exigencia y datos aparentes, sin validar a los afectados."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "vzT55FukOj3wYLicagotp",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El estado de HdpYes se pudo leer y contiene una amenaza retórica y el enlace sencamer.gob.ve, sin declarar una intrusión concreta. El artículo con la captura ya devuelve 404. La interpretación de alteración pública conservada en el expediente basta para mantener defacement como alegación C, sin exigir autenticidad para definir el tipo ni elevar el origen del medio a independiente.",
+      "checked_sources": [
+        "kjbc3Gr2rf090gBG9Ty2L"
+      ],
+      "unreachable_sources": [
+        "-QPJWcdOrC6e8PAjnQ1E3"
+      ],
+      "evidence": [
+        {
+          "source_id": "kjbc3Gr2rf090gBG9Ty2L",
+          "quote": "Abuelo irrael recuerda mi caida son virtuales pero la tuya sera en la vida real #TeamHDP",
+          "shows": "Es un mensaje de la cuenta reclamante, no una comprobación externa de la modificación."
+        }
+      ],
+      "confidence": "low",
+      "notes": "La captura decisiva para el efecto sólo subsiste en las notas: el medio no fue recuperable. No rebajar el tipo a undetermined por falta de confirmación."
+    },
+    {
+      "id": "wcAQHylD5wbWVfmaup-69",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "HookPhish deriva su registro de feeds y mezcla en el resumen texto de Banco Activo; su campo objetivo sigue siendo Venezuela Re. SOS sólo la enumera en servicios financieros, sin un hallazgo específico. Son dos vías de difusión de una alegación de la marca extorsiva, suficientes para ransomware/C pero no para B ni para asignar Banco Activo como segunda víctima; el vínculo de baja confianza es prudente.",
+      "checked_sources": [
+        "efiVu5s5T3mO3BMRwbKZu",
+        "6b9Cu4DCT5pkwF_gpBUT7"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "efiVu5s5T3mO3BMRwbKZu",
+          "quote": "All breach data reported here is sourced from publicly available threat intelligence feeds for awareness purposes only.",
+          "shows": "HookPhish reconoce que reproduce feeds, sin verificación directa del incidente."
+        },
+        {
+          "source_id": "6b9Cu4DCT5pkwF_gpBUT7",
+          "quote": "Servicios financieros : incluidas Oriental de Seguros (Panamá) y Venezuela Re",
+          "shows": "La mención concreta de Venezuela Re es una lista de victimología, sin análisis del caso."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "wxNW_F-CnDGVwIoTMux9c",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "claimed",
+        "source_origins": {
+          "FKZ76sj8oK0zlDr_qKCY3": "context",
+          "audit-src-babuk2-halcyon-20260706": "context"
+        },
+        "evidence_reason_es": "Los monitores reproducen un reclamo de Babuk sobre un objetivo ambiguo; los análisis sobre datos reciclados de la campaña no refutan este listado concreto y no hay confirmación de la víctima.",
+        "evidence_reason_en": "Monitors reproduce a Babuk claim about an ambiguous target; analyses of recycled campaign data do not refute this specific listing and there is no victim confirmation."
+      },
+      "justification": "VenariX expresa incertidumbre sobre el dominio y plantea Bolipuertos como posibilidad, no como víctima establecida. Halcyon escribe el 18 de marzo, antes del post del 19; BankInfoSecurity cita reutilización en otras víctimas sin analizar este documento. No hay refutación específica que justifique D: esos análisis son contexto aquí, y corresponde ransomware/data_leak C con atribución baja.",
+      "checked_sources": [
+        "BGivsJ7SJ9oWt9SzoqhBk",
+        "FKZ76sj8oK0zlDr_qKCY3",
+        "audit-src-babuk2-halcyon-20260706"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "BGivsJ7SJ9oWt9SzoqhBk",
+          "quote": "However, their post references a site that may not exist (www[.]gob[.]ve), so it’s unclear which branch was allegedly impacted.",
+          "shows": "La duda del monitor atañe a la identificación del objetivo, sin demostrar falsedad del incidente."
+        },
+        {
+          "source_id": "FKZ76sj8oK0zlDr_qKCY3",
+          "quote": "Whether or not the group is actually wielding any type of ransomware isn't clear.",
+          "shows": "El artículo cuestiona el uso de ransomware a nivel general, sin refutar el listado venezolano."
+        },
+        {
+          "source_id": "audit-src-babuk2-halcyon-20260706",
+          "quote": "Many of the victims listed in their announcements were already targeted by other ransomware groups such as RansomHub, FunkSec, LockBit, and even the original Babuk team.",
+          "shows": "La reutilización se documenta para muchas víctimas; no se establece para el objetivo de este registro."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "x6g47Hnsww7c61Fvzux1L",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DarkEye afirma que rootkik filtró CANGURO, pero no presenta en el texto una comprobación de empleados o datos. El boletín chino dice expresamente que no juzga autenticidad y atribuye la venta al vendedor. Eso describe una filtración/oferta C, no corroboración independiente. Mantengo ambos relays, el RSIT data_leak y el vínculo de reivindicación con confianza baja.",
+      "checked_sources": [
+        "SXt5FMktt2gfSdPDXnQDA",
+        "NI9FIaJbsqJwOiwIiGEKX"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "SXt5FMktt2gfSdPDXnQDA",
+          "quote": "The breach exposed over 50,000 emails, phone numbers, and personal information of the company’s employees and executives.",
+          "shows": "El monitor repite alcance y campos alegados sin explicar su validación."
+        },
+        {
+          "source_id": "NI9FIaJbsqJwOiwIiGEKX",
+          "quote": "本章仅随机选取全球 5 个数据泄露事件。以下为监测到的情报数据，0.zone系统不做真实性判断与检测。",
+          "shows": "El boletín declara que no juzga ni verifica la autenticidad de sus eventos monitorizados."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "xI-WLDZtAkOK6KaI8NQG7",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El hilo de malconguerra2 permite leer registros aparentes y promete una muestra descargable tras registro; nada valida su origen. Versión Final cita a VECERT y dice que Ridery no ha confirmado. Su mención de una extorsión simulada en marzo no refuta esta oferta de mayo. Data_leak/C, origen actor para el foro y relay para el periódico siguen ajustados; el crédito ambiguo no permite inventar coautoría.",
+      "checked_sources": [
+        "Tm9vzfb-rZNEdVVLeV12I",
+        "cs3wTeLDcN1TQbQt-2e0G"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "Tm9vzfb-rZNEdVVLeV12I",
+          "quote": "DOWNLOAD SAMPLE FILE HERE \n Hidden Content \n You must register or login to view this content.",
+          "shows": "La descarga de la oferta está restringida; los registros inline siguen sin autenticación."
+        },
+        {
+          "source_id": "cs3wTeLDcN1TQbQt-2e0G",
+          "quote": "De momento, Ridery no ha confirmado los hechos.",
+          "shows": "El reportaje no aporta reconocimiento de la víctima ni comprobación técnica propia."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Sp33dM4x recibe crédito sin explicación suficiente para cambiar el papel del publicador o añadir un actor."
+    },
+    {
+      "id": "xOkfzaH2hlJhkrEkMEFh0",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La página recuperada asocia el dominio a J y marca un posible duplicado, advirtiendo además que una empresa puede figurar por ataques distintos. No examina el contenido supuestamente robado; Hackmanac estuvo bloqueado. La ficha de extorsión documentada conserva ransomware/data_leak C y atribución baja. La nueva aparición bajo L no demuestra por sí sola una segunda intrusión ni falsedad.",
+      "checked_sources": [
+        "lQw1JiD74s8V-6LN5e_Fs"
+      ],
+      "unreachable_sources": [
+        "audit-row253-hackmanac"
+      ],
+      "evidence": [
+        {
+          "source_id": "lQw1JiD74s8V-6LN5e_Fs",
+          "quote": "This victim has been identified as a duplicate of another entry in our database. However, this may not always be the case:",
+          "shows": "La marca de duplicado del tracker es cautelar y no acredita ni desmiente un nuevo compromiso."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "No fue posible volver a examinar en texto la captura J ni el listado Hackmanac; no convertir la telemetría infostealer actual en prueba de este episodio."
+    },
+    {
+      "id": "xhCPSqAGEU7BS7q4GTMxp",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "No se pudo recuperar el video ni su archivo: fetch.py informa un cuerpo insuficiente. La descripción conservada identifica una venta de datos SUVE, pero carece de material primario o validación. Mantengo provisionalmente data_leak/C y relay, ya que la incertidumbre de acceso a la fuente no cambia el efecto alegado. La eliminación del actor desconocido cumple la guía.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "kW_aTB_0VYsycWcQ5GGlL"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "No pude reexaminar la narración ni resolver las cifras divergentes; no atribuir a GordonFreeman sin fuente recuperable."
+    },
+    {
+      "id": "xhQeffEyhlDdt_LmLdurp",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VE sin Filtro publica pruebas DNS contra varios resolutores y describe la copia que captaba datos. Kaspersky contrasta resolución dentro y fuera del país y reconoce el clon como phishing. Eso verifica el efecto y sostiene fraud/phishing B, sin necesitar una admisión oficial. Las razones técnicas de VE sin Filtro permiten atribución estatal por valoración investigadora media; DFRLab no fue accesible para repetir el cotejo de registros.",
+      "checked_sources": [
+        "mM_U5O6lyFyoCywdYm06h",
+        "audit-row81-kaspersky-20190213"
+      ],
+      "unreachable_sources": [
+        "fFcdkt3v4bxc0_29zvYaV"
+      ],
+      "evidence": [
+        {
+          "source_id": "mM_U5O6lyFyoCywdYm06h",
+          "quote": "Even when we sent requests to non-existent DNS servers, the same fake IP address was returned.",
+          "shows": "Los investigadores observaron respuestas inyectadas aun para resolutores inexistentes."
+        },
+        {
+          "source_id": "audit-row81-kaspersky-20190213",
+          "quote": "Now, the scariest part is that these two different domains with different owners are resolved within Venezuela to the same IP address, which belongs to the fake domain owner:",
+          "shows": "Kaspersky observó la convergencia DNS que dirigía ambos dominios al sitio engañoso."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La comprobación propia del mecanismo no verifica escala ni cadena de custodia de todas las listas posteriores."
+    },
+    {
+      "id": "xvcenso-ghostsec-claim-2024-08-20",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VenariX usa hackea sin describir caída, alteración, acceso a una aplicación o extracción. El espejo no añade detalle de efecto; la URL GhostSec sólo devuelve una notificación de suspensión. Sería especulativo convertirlo en compromiso de sistema. Mantengo undetermined/other y C, con el monitor como relay y atribución reclamada baja, sin usar la página suspendida como confirmación.",
+      "checked_sources": [
+        "discovery-source-b7fd53346a3dace5543fe6ab",
+        "discovery-source-9f5febc0976b87f9660b006a",
+        "discovery-source-a508614c9a2390bbd27506f6"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-b7fd53346a3dace5543fe6ab",
+          "quote": "#GhostSec #hackea el XV Censo Nacional de Población y Vivienda de #Venezuela",
+          "shows": "El anuncio genérico no identifica qué efecto técnico se reivindica."
+        },
+        {
+          "source_id": "discovery-source-9f5febc0976b87f9660b006a",
+          "quote": "\"created_at\":\"Tue Aug 20 11:27:09 +0000 2024\",\"created_timestamp\":1724153229",
+          "shows": "El espejo fecha la difusión del monitor, sin aportar un efecto adicional."
+        },
+        {
+          "source_id": "discovery-source-a508614c9a2390bbd27506f6",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "La página fue recuperada, pero no contiene el reclamo original de GhostSec."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La respuesta HTTP de GhostSec es una página de suspensión; no se pudo leer el contenido original."
+    },
+    {
+      "id": "y3gqgb0mfajM5DddGQAF4",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DailyDarkWeb presenta expresamente los tres conjuntos como supuestos y reconoce que no se validaron origen, escala o autenticidad. Correo del Caroní atribuye la noticia a monitores y mantiene esa limitación. Foro y TalCual dieron 404, por lo que no pude reexaminar la firma de los actores. No hay base para elevar C; el efecto alegado sigue siendo data_leak y la atribución de baja confianza se conserva provisionalmente.",
+      "checked_sources": [
+        "xsfNlJ2wYqe3HckP_YIe3",
+        "Y1aVW_H9KocspfbMI_CB9"
+      ],
+      "unreachable_sources": [
+        "FjYVAgpGTgvaWARHgPS-M",
+        "AWVe4Q0pcBV29dtmws6jY"
+      ],
+      "evidence": [
+        {
+          "source_id": "xsfNlJ2wYqe3HckP_YIe3",
+          "quote": "At this time, the claims remain unverified, and there is no independent confirmation regarding the authenticity, scale, or origin of the alleged datasets.",
+          "shows": "El monitor no ofrece una corroboración independiente de la filtración."
+        },
+        {
+          "source_id": "Y1aVW_H9KocspfbMI_CB9",
+          "quote": "Una serie de presuntas filtraciones de datos sensibles vinculadas a instituciones del Estado venezolano y a la plataforma financiera Cashea comenzó a circular en foros, según alertas difundidas por servicios de monitoreo como Vecert Analyzer y Dark Web Intelligence.",
+          "shows": "La noticia deriva de alertas de monitores; Cashea es otra alegación y no confirma la operación."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La unidad compuesta es el relato del reclamante, no prueba de una sola intrusión; no trasladar Cashea a las víctimas de Hecatombe."
+    },
+    {
+      "id": "yC9mE1ejGFUg0IC43kjrQ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Alph4_Sec atribuye a Deface Peru una filtración y acceso al correo; no relata haber autenticado credenciales ni documentos. La publicación es un relay, y el efecto principal anunciado permite data_leak/data_leak aunque también se alegue acceso. No existe reconocimiento institucional para A ni verificación para B. Eliminar el marcador desconocido es correcto, pero deja sin vínculo al reclamante nombrado.",
+      "checked_sources": [
+        "yGyYohByU0r_A6hPrrkUt"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "yGyYohByU0r_A6hPrrkUt",
+          "quote": "El grupo Deface Peru ha llevado a cabo un ataque contra la Policía Nacional Bolivariana (PNB), logrando filtrar información confidencial y publicar credenciales de acceso al correo institucional.",
+          "shows": "El informante nombra al supuesto autor y al efecto de filtración, sin explicar validación propia."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Falta un vínculo nominal a Deface Peru; no se puede crear en este formato ni conservar Actor desconocido como sustituto."
+    },
+    {
+      "id": "yDe8rVkO47Pc8XPtqUHk5",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ransomware.live muestra estarseguros.com con Braincipher y una fecha de descubrimiento; el descargo indica que no consulta contenido robado. Los recuentos infostealer actuales no demuestran este reclamo. Ransomfeed devolvió bloqueo. El listado extorsivo permite ransomware/data_leak C, con origen relay y atribución baja, sin inferir posesión de 230 GB ni un incidente mexicano por la etiqueta actual.",
+      "checked_sources": [
+        "kWyvKpw-SfjlkdlMwgGaB"
+      ],
+      "unreachable_sources": [
+        "audit-row241-ransomfeed-19392"
+      ],
+      "evidence": [
+        {
+          "source_id": "kWyvKpw-SfjlkdlMwgGaB",
+          "quote": "estarseguros.com\n Group \n Braincipher \n Discovered \n 2024-12-12 09:56 UTC",
+          "shows": "La página preserva el emparejamiento víctima/marca y la fecha de detección del listado."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ytYUi4iVfC_IynX2CYZoq",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El texto recuperado del post amenaza con revelar secretos del TSJ y afirma exposición bajo la etiqueta estilizada del grupo. No muestra verificación ajena al reclamante y VECERT quedó bloqueado. Considerando las capturas de volcado documentadas, data_leak con RSIT de acceso no autorizado es admisible sin exigir descarga pública para el tipo. La confianza de atribución baja y el nivel C evitan autenticar la identidad o los datos.",
+      "checked_sources": [
+        "tsj-cheo070777-x-1986182680522690952"
+      ],
+      "unreachable_sources": [
+        "vecert-dates-source-c60761ca6b07978cc57515e1"
+      ],
+      "evidence": [
+        {
+          "source_id": "tsj-cheo070777-x-1986182680522690952",
+          "quote": "Están Expuestos y Vulnerables. Tus Secretos Serán el Fusil que Derribe tu Dictadura. La Libertad Ya no Tiene Retorno.",
+          "shows": "El mensaje es una alegación amenazante de exposición, sin reconocimiento de la institución."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El texto de fetch.py no permite inspeccionar los originales de las dos imágenes: la interpretación del aparente volcado se mantiene con esa limitación."
+    },
+    {
+      "id": "z1UOTv9AWk0dA6BlG_-sY",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "YourAnonTV reivindica haber derribado los sitios y enlaza mmprij.gob.ve, lo que define interrupción alegada sin probar DDoS. El Diario describe problemas posteriores del trámite de antecedentes y una hipótesis de host; no enlaza ese problema con la acción anunciada ni ofrece admisión oficial. Mantengo outage/C y El Diario como contexto del otro servicio, con atribución de reivindicación baja.",
+      "checked_sources": [
+        "IAhbTycKCjmSeS908TVxM",
+        "gGwlppJFSJkdBQF0sDNkW"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "IAhbTycKCjmSeS908TVxM",
+          "quote": "#Anonymous has taken down the websites of the Venezuelan Ministry of Interior and Justice ( mmprij.gob.ve ),",
+          "shows": "El propio reclamante afirma derribo; no describe un método DDoS ni prueba éxito."
+        },
+        {
+          "source_id": "gGwlppJFSJkdBQF0sDNkW",
+          "quote": "La usuaria anónima que se identifica como Mccoam en X (Twitter), y quien ofrece información para la gestión de trámites en Venezuela, indicó que la página no está cargando por problemas en el host.",
+          "shows": "El artículo refiere una explicación no oficial del fallo del subservicio, sin vincularlo al reclamo."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Una respuesta en X afirma que podía entrar, pero no adjunta comprobación; no basta para D y tampoco demuestra que no hubiera una interrupción previa."
+    }
+  ]
+}
