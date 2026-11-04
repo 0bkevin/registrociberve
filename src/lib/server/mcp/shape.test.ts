@@ -150,6 +150,7 @@ test('statistics keep requested sections, cap every list and report undated inci
 	]);
 	expect(compact.undated_incidents).toBe(1);
 	expect(compact.truncated_lists).toEqual({ byYear: { returned: 2, total: 3 } });
+	expect(compact.ranked_top_n).toEqual({});
 
 	const extra = shapeStatistics(stats, ['filterOptions'], 2);
 	expect(extra.filterOptions).toEqual({ sectors: ['a', 'b'] });
@@ -162,6 +163,23 @@ test('external URLs keep only safe http(s) links', () => {
 	expect(externalUrl('javascript:alert(1)')).toBeNull();
 	expect(externalUrl('https://user:pass@example.org/')).toBeNull();
 	expect(externalUrl(null)).toBeNull();
+});
+
+test('statistics flag top-N rankings and return exact sums as numbers', () => {
+	const shaped = shapeStatistics(
+		{
+			byAttacker: [{ label: 'a', count: 3 }],
+			impactSummary: { total_exposed_records: '1500', huge: '99999999999999999999', max_exposed_records: null }
+		},
+		['byAttacker', 'impactSummary'],
+		25
+	);
+	expect(shaped.ranked_top_n).toEqual({ byAttacker: 12 });
+	expect(shaped.impactSummary).toEqual({
+		total_exposed_records: 1500,
+		huge: '99999999999999999999',
+		max_exposed_records: null
+	});
 });
 
 test('incident records drop free text the public page never displays', () => {

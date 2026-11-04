@@ -46,7 +46,7 @@ Use it responsibly:
 - Respect the registry scope. list_incidents, statistics and counts cover only the main registry (records with registry_status "included"). Records "pending_verification" or "excluded" are kept outside it with an editorial reason (see list_claims_and_exclusions); never count them as confirmed incidents.
 - Treat missing values as unknown, not as "no". "unknown" severity or vector means the registry has no reliable value.
 - Victims are organizations harmed by an incident. Do not speculate beyond the evidence, and do not help anyone find, obtain or use leaked data. Source links exist for verification only.
-- Lists are paginated and capped. Say when a result is partial (has_more, truncated_lists) instead of presenting it as complete.
+- Lists are paginated and capped. Say when a result is partial (has_more, truncated_lists, ranked_top_n) instead of presenting it as complete.
 
 The source data is in Spanish. Pass lang "en" to receive stored English translations where they exist; untranslated text stays in Spanish. Enumerated values (sector, severity, incident_type, etc.) are stable snake_case codes in both languages.`;
 
@@ -350,7 +350,7 @@ export function createRegistryMcpServer({ origin, platform }: ToolContext) {
 		'get_statistics',
 		{
 			title: 'Get registry statistics',
-			description: `Aggregate statistics over main-registry incidents, optionally filtered. Returns these sections by default: ${DEFAULT_STATISTICS_SECTIONS.join(', ')}. Request others (e.g. byMonth, sectorTypeMatrix, typesByMonth, filterOptions for valid filter values) through "sections". Lists are capped at max_rows; truncated_lists reports what was cut. byYear covers every dated incident in scope and undated_incidents the rest; byMonth covers only the last 24 months unless from/to is set.`,
+			description: `Aggregate statistics over main-registry incidents, optionally filtered. Returns these sections by default: ${DEFAULT_STATISTICS_SECTIONS.join(', ')}. Request others (e.g. byMonth, sectorTypeMatrix, typesByMonth, filterOptions for valid filter values) through "sections". Lists are capped at max_rows; truncated_lists reports what was cut. byVictim, byAttacker, topPublishers, exposedDataTypes and actorSectorMatrix are top-N rankings (see ranked_top_n), not complete lists; use summary for totals. byYear covers every dated incident in scope and undated_incidents the rest; byMonth covers only the last 24 months unless from/to is set.`,
 			inputSchema: {
 				from: isoDate.describe('Start date (YYYY-MM-DD) of the incident date range.'),
 				to: isoDate.describe('End date (YYYY-MM-DD) of the incident date range.'),

@@ -225,6 +225,18 @@ export const DEFAULT_STATISTICS_SECTIONS = [
 	'officialResponse'
 ] as const;
 
+/**
+ * Sections the statistics queries already cut to a top-N ranking. Their rows
+ * are the most frequent entries, not every entity in scope.
+ */
+export const RANKED_STATISTICS_SECTIONS: Partial<Record<string, number>> = {
+	byVictim: 12,
+	byAttacker: 12,
+	topPublishers: 15,
+	exposedDataTypes: 15,
+	actorSectorMatrix: 40
+};
+
 /** Larger sections that are only returned on explicit request. */
 export const EXTRA_STATISTICS_SECTIONS = [
 	'byMonth',
@@ -263,9 +275,13 @@ export function shapeStatistics(
 	stats: Record<string, unknown>,
 	sections: readonly StatisticsSection[],
 	maxRows: number
-): Record<string, unknown> & { truncated_lists: Record<string, { returned: number; total: number }> } {
+): Record<string, unknown> & {
+	truncated_lists: Record<string, { returned: number; total: number }>;
+	ranked_top_n: Record<string, number>;
+} {
 	const output: Record<string, unknown> = {};
 	const truncated: Record<string, { returned: number; total: number }> = {};
+	const ranked: Record<string, number> = {};
 
 	const cap = (key: string, value: unknown) => {
 		if (!Array.isArray(value) || value.length <= maxRows) return value;
@@ -290,8 +306,21 @@ export function shapeStatistics(
 			if (Number.isFinite(total)) output.undated_incidents = Math.max(0, total - dated);
 		}
 
+		if (section === 'impactSummary' && value && typeof value === 'object') {
+			// Large sums arrive as bigint strings; expose them as numbers when exact.
+			output.impactSummary = Object.fromEntries(
+				Object.entries(value).map(([key, field]) => {
+					const number = typeof field === 'string' && /^\d+$/.test(field) ? Number(field) : NaN;
+					return [key, Number.isSafeInteger(number) ? number : field];
+				})
+			);
+			continue;
+		}
+
+		const limit = RANKED_STATISTICS_SECTIONS[section];
+		if (limit !== undefined) ranked[section] = limit;
 		output[section] = cap(section, value);
 	}
 
-	return { ...output, truncated_lists: truncated };
+	return { ...output, truncated_lists: truncated, ranked_top_n: ranked };
 }
