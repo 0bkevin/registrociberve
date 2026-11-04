@@ -5,6 +5,7 @@ import { expect, test } from 'bun:test';
 import {
 	DEFAULT_STATISTICS_SECTIONS,
 	excerpt,
+	externalUrl,
 	recordUrl,
 	shapeIncidentList,
 	shapeStatistics,
@@ -152,4 +153,12 @@ test('statistics keep requested sections, cap every list and report undated inci
 	const extra = shapeStatistics(stats, ['filterOptions'], 2);
 	expect(extra.filterOptions).toEqual({ sectors: ['a', 'b'] });
 	expect(extra.truncated_lists).toEqual({ 'filterOptions.sectors': { returned: 2, total: 3 } });
+});
+
+test('external URLs keep only safe http(s) links', () => {
+	expect(externalUrl('https://example.org/a')).toBe('https://example.org/a');
+	expect(externalUrl('http://example.org/')).toBe('http://example.org/');
+	expect(externalUrl('javascript:alert(1)')).toBeNull();
+	expect(externalUrl('https://user:pass@example.org/')).toBeNull();
+	expect(externalUrl(null)).toBeNull();
 });

@@ -13,6 +13,7 @@ import type { VictimRecord } from '$lib/server/records/victim';
 import type { IncidentListResult } from '$lib/server/incidents';
 import type { SearchResults } from '$lib/server/search';
 import { localizedUrl } from '$lib/seo';
+import { safeExternalUrl } from '$lib/security/url';
 import type { Lang } from '$lib/ui';
 
 export type UrlContext = { origin: string; lang: Lang };
@@ -25,6 +26,10 @@ export const recordUrl = (
 	const base = kind === 'incident' ? '/incidentes' : kind === 'victim' ? '/victimas' : '/atacantes';
 	return localizedUrl(`${base}/${encodeURIComponent(id)}`, origin, lang);
 };
+
+/** External links pass the same check the website applies before rendering them. */
+export const externalUrl = (value: string | null | undefined) =>
+	safeExternalUrl(value, { allowHttp: true }) ?? null;
 
 const urlOrNull = (kind: 'incident' | 'victim' | 'attacker', id: string | null, ctx: UrlContext) =>
 	id ? recordUrl(kind, id, ctx) : null;
@@ -69,6 +74,7 @@ export function shapeIncidentList(result: IncidentListResult, ctx: UrlContext) {
 			({ country: _country, impact_summary: _impact, short_description, ...incident }) => ({
 				...incident,
 				description_excerpt: excerpt(short_description),
+				primary_evidence_url: externalUrl(incident.primary_evidence_url),
 				url: recordUrl('incident', incident.id, ctx),
 				victim_url: urlOrNull('victim', incident.victim_id, ctx)
 			})
@@ -94,7 +100,13 @@ export function shapeIncident(record: IncidentRecord, ctx: UrlContext) {
 			description,
 			url: recordUrl('incident', incident.id, ctx)
 		},
-		victim: victim.id ? { ...victimFields, url: recordUrl('victim', victim.id, ctx) } : null,
+		victim: victim.id
+			? {
+					...victimFields,
+					website_url: externalUrl(victimFields.website_url),
+					url: recordUrl('victim', victim.id, ctx)
+				}
+			: null,
 		additional_victims: record.additional_victims.map(({ logo_path: _logo, ...item }) => ({
 			...item,
 			url: urlOrNull('victim', item.id, ctx)
@@ -109,8 +121,14 @@ export function shapeIncident(record: IncidentRecord, ctx: UrlContext) {
 		severity: record.severity,
 		timeline: record.timeline,
 		impact: record.impact,
-		sources: record.sources.map(({ published_at_raw: _raw, ...source }) => source),
-		verification: verificationFields
+		sources: record.sources.map(({ published_at_raw: _raw, ...source }) => ({
+			...source,
+			url: externalUrl(source.url)
+		})),
+		verification: {
+			...verificationFields,
+			best_source_url: externalUrl(verificationFields.best_source_url)
+		}
 	};
 }
 
@@ -128,7 +146,11 @@ export function shapeVictim(record: VictimRecord, ctx: UrlContext) {
 	} = record.victim;
 
 	return {
-		victim: { ...victim, url: recordUrl('victim', victim.id, ctx) },
+		victim: {
+			...victim,
+			website_url: externalUrl(victim.website_url),
+			url: recordUrl('victim', victim.id, ctx)
+		},
 		summary: record.summary,
 		incidents: record.incidents.map(({ attacker_type: attackerRole, ...incident }) => ({
 			...incident,
