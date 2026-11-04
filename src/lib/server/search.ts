@@ -1,4 +1,5 @@
 import { createDb, dbSql as sql } from '$lib/server/db';
+import { containsPattern } from '$lib/server/db/like';
 import { hasDatabaseConnection } from '$lib/server/db/runtime';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 import type { Lang } from '$lib/ui';
@@ -52,7 +53,7 @@ export async function searchAll(
 	const q = query?.trim() ?? '';
 	if (!q || q.length > MAX_QUERY_LENGTH || !hasDatabaseConnection(platform)) return empty();
 
-	const pat = `%${q}%`;
+	const pat = containsPattern(q);
 	const connection = createDb(platform);
 
 	try {

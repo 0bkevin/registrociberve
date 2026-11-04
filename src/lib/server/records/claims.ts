@@ -1,4 +1,5 @@
 import { createDb, dbSql as sql } from '$lib/server/db';
+import { containsPattern } from '$lib/server/db/like';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 import type { RegistryStatus } from '$lib/registry';
 import type { Lang } from '$lib/ui';
@@ -45,7 +46,7 @@ export async function loadClaimPage(
 	const connection = createDb(platform);
 	const where = sql`i.registry_status <> 'included'
 		${status === 'all' ? sql`` : sql`AND i.registry_status = ${status}`}
-		${search ? sql`AND concat_ws(' ', i.title, i.description, i.registry_reason) ILIKE ${`%${search}%`}` : sql``}`;
+		${search ? sql`AND concat_ws(' ', i.title, i.description, i.registry_reason) ILIKE ${containsPattern(search)}` : sql``}`;
 	try {
 		const [summary] = await connection.db.execute<{ total: number }>(sql`
 			SELECT count(*)::int AS total FROM incidents i WHERE ${where}
