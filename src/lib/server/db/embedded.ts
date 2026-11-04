@@ -31,7 +31,12 @@ async function createDatabase() {
 }
 
 function database() {
-	databasePromise ??= createDatabase();
+	// A failed load (e.g. memory pressure while unpacking the snapshot) must not
+	// be memoized, or every later request would fail until the process restarts.
+	databasePromise ??= createDatabase().catch((cause) => {
+		databasePromise = undefined;
+		throw cause;
+	});
 	return databasePromise;
 }
 
