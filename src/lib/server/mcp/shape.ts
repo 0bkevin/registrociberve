@@ -84,15 +84,26 @@ export function shapeIncidentList(result: IncidentListResult, ctx: UrlContext) {
 
 export function shapeIncident(record: IncidentRecord, ctx: UrlContext) {
 	const { incident, victim, attacker, verification } = record;
+	// Free text leaves the server only where the public page displays it. The
+	// page never shows analyst review notes (internal workflow logs: sessions,
+	// tooling) or ambiguity notes, nor the decision timestamp; best_source_url
+	// duplicates an entry in `sources`.
 	const {
 		detailed_description: _detailed,
 		classification_id: _classificationId,
+		registry_decided_at: _decidedAt,
 		short_description: description,
 		...incidentFields
 	} = incident;
 	const { social_links: _social, logo_path: _victimLogo, ...victimFields } = victim;
 	const { logo_path: _attackerLogo, attack_vector_id: _vectorId, ...attackerFields } = attacker;
-	const { review_recommendation: _recommendation, ...verificationFields } = verification;
+	const {
+		review_recommendation: _recommendation,
+		review_notes: _reviewNotes,
+		ambiguities_conflicts: _ambiguities,
+		best_source_url: _bestSource,
+		...verificationFields
+	} = verification;
 
 	return {
 		incident: {
@@ -125,10 +136,7 @@ export function shapeIncident(record: IncidentRecord, ctx: UrlContext) {
 			...source,
 			url: externalUrl(source.url)
 		})),
-		verification: {
-			...verificationFields,
-			best_source_url: externalUrl(verificationFields.best_source_url)
-		}
+		verification: verificationFields
 	};
 }
 

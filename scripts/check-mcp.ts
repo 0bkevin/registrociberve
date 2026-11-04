@@ -161,6 +161,11 @@ if (words.length === 2) {
 	assert.ok(both.total >= 1, `"${words.join(' ')}" (reversed title words) finds at least its source incident`);
 }
 
+// Internal review notes and process metadata never leave the server.
+const verification = (await call<{ verification: object }>('get_incident', { id: search.incidents[0].id })).verification;
+for (const hidden of ['review_notes', 'ambiguities_conflicts', 'best_source_url']) {
+	assert.ok(!(hidden in verification), `get_incident must not expose ${hidden}`);
+}
 
 await client.close();
 

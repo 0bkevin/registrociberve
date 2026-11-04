@@ -6,6 +6,7 @@ import {
 	DEFAULT_STATISTICS_SECTIONS,
 	excerpt,
 	externalUrl,
+	shapeIncident,
 	recordUrl,
 	shapeIncidentList,
 	shapeStatistics,
@@ -161,4 +162,34 @@ test('external URLs keep only safe http(s) links', () => {
 	expect(externalUrl('javascript:alert(1)')).toBeNull();
 	expect(externalUrl('https://user:pass@example.org/')).toBeNull();
 	expect(externalUrl(null)).toBeNull();
+});
+
+test('incident records drop free text the public page never displays', () => {
+	const record = {
+		incident: { id: 'i1', title: 'T', short_description: 'D', detailed_description: 'D', classification_id: 'c1', registry_decided_at: '2026-10-13' },
+		victim: { id: null, social_links: [], logo_path: null },
+		additional_victims: [],
+		attacker: { id: null, logo_path: null, attack_vector_id: null },
+		additional_attackers: [],
+		severity: {},
+		timeline: { events: [] },
+		impact: {},
+		sources: [{ id: 's1', url: 'javascript:alert(1)', published_at_raw: null }],
+		verification: {
+			official_statement_exists: false,
+			best_source_url: 'https://example.org',
+			missing_evidence: ['official confirmation'],
+			ambiguities_conflicts: ['Root re-rendered the post'],
+			review_notes: ['Owner cli-340, session 01a0562e, gpt-5.6-luna/xhigh'],
+			review_recommendation: null
+		}
+	} as unknown as Parameters<typeof shapeIncident>[0];
+
+	const shaped = shapeIncident(record, ctx);
+	const text = JSON.stringify(shaped);
+	expect(shaped.verification).toEqual({ official_statement_exists: false, missing_evidence: ['official confirmation'] });
+	expect(shaped.incident).not.toHaveProperty('registry_decided_at');
+	expect(shaped.incident.description).toBe('D');
+	expect(shaped.sources[0].url).toBeNull();
+	expect(text).not.toMatch(/session|luna|Root re-rendered|example\.org/);
 });
