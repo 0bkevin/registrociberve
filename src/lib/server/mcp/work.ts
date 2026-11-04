@@ -1,5 +1,5 @@
 /**
- * Bounded work queue for MCP tool calls.
+ * Bounded work queue and result cache for MCP tool calls.
  *
  * Production serves the registry from an in-memory PGlite snapshot that the
  * public website shares. PGlite runs PostgreSQL as WebAssembly on Node's main
@@ -9,6 +9,8 @@
  * closed for a rest period proportional to the work (a duty cycle), so page
  * requests with several sequential queries run in the gaps instead of waiting
  * behind every queued MCP call. Excess calls are turned away quickly.
+ * The cache serves repeated calls without touching the database; it is only
+ * safe while the data is immutable.
  */
 
 export class WorkQueueFullError extends Error {
@@ -83,5 +85,37 @@ export function createWorkQueue({
 			}
 		},
 		stats: () => ({ active, queued: waiting.length })
+	};
+}
+
+/** Least-recently-used cache bounded by the total size of its string values. */
+export function createResultCache({ maxChars, maxEntries }: { maxChars: number; maxEntries: number }) {
+	const entries = new Map<string, string>();
+	let size = 0;
+
+	return {
+		get(key: string) {
+			const value = entries.get(key);
+			if (value === undefined) return undefined;
+			entries.delete(key);
+			entries.set(key, value);
+			return value;
+		},
+		set(key: string, value: string) {
+			if (value.length > maxChars) return;
+			const previous = entries.get(key);
+			if (previous !== undefined) {
+				size -= previous.length;
+				entries.delete(key);
+			}
+			entries.set(key, value);
+			size += value.length;
+			for (const [oldest, oldValue] of entries) {
+				if (size <= maxChars && entries.size <= maxEntries) break;
+				entries.delete(oldest);
+				size -= oldValue.length;
+			}
+		},
+		stats: () => ({ entries: entries.size, chars: size })
 	};
 }

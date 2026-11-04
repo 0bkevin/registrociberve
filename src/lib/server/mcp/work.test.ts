@@ -2,7 +2,7 @@
 
 import { expect, test } from 'bun:test';
 
-import { createWorkQueue, WorkQueueFullError } from './work';
+import { createResultCache, createWorkQueue, WorkQueueFullError } from './work';
 
 const deferred = () => {
 	let resolve!: () => void;
@@ -65,4 +65,18 @@ test('a failing task releases its slot', async () => {
 	expect(queue.run(() => Promise.reject(new Error('boom')))).rejects.toThrow('boom');
 	await Bun.sleep(1);
 	expect(await queue.run(async () => 'ok')).toBe('ok');
+});
+
+test('the result cache evicts least-recently-used entries by size', () => {
+	const cache = createResultCache({ maxChars: 10, maxEntries: 10 });
+	cache.set('a', '1234');
+	cache.set('b', '1234');
+	expect(cache.get('a')).toBe('1234');
+	cache.set('c', '1234');
+	expect(cache.get('b')).toBeUndefined();
+	expect(cache.get('a')).toBe('1234');
+	expect(cache.get('c')).toBe('1234');
+	cache.set('huge', '12345678901');
+	expect(cache.get('huge')).toBeUndefined();
+	expect(cache.stats()).toEqual({ entries: 2, chars: 8 });
 });

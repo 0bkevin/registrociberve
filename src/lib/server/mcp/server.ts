@@ -18,6 +18,7 @@ import { loadIncidentRecord } from '$lib/server/records/incident';
 import { loadVictimRecord } from '$lib/server/records/victim';
 import { searchAll } from '$lib/server/search';
 import { loadStatistics, parseStatisticsFilters } from '$lib/server/statistics';
+import { usesEmbeddedDatabase } from '$lib/server/db/runtime';
 import { withStoredTranslationsOnly } from '$lib/server/translation';
 import type { Lang } from '$lib/ui';
 
@@ -32,7 +33,7 @@ import {
 	shapeStatistics,
 	shapeVictim
 } from './shape';
-import { createWorkQueue, WorkQueueFullError } from './work';
+import { createResultCache, createWorkQueue, WorkQueueFullError } from './work';
 
 export const MCP_SERVER_NAME = 'registrociberve';
 export const MCP_SERVER_VERSION = '1.0.0';
@@ -64,6 +65,9 @@ const MAX_RESULT_CHARS = 200_000;
 // After each call the slot rests as long as the call took, so MCP uses at
 // most about half of the database's time.
 const workQueue = createWorkQueue({ concurrency: 1, maxQueued: 8, maxWaitMs: 5_000, restRatio: 1 });
+// The production snapshot is immutable, so identical calls can be served from
+// memory. A live development database is never cached.
+const resultCache = createResultCache({ maxChars: 8_000_000, maxEntries: 500 });
 
 const lang = z
 	.enum(['es', 'en'])
@@ -110,14 +114,29 @@ const BUSY_MESSAGE =
 	'The registry is busy serving other requests. Wait a few seconds and retry; avoid issuing many calls in parallel.';
 
 /**
- * Runs a tool body through the shared work queue, with uniform logging and
- * without leaking internal errors to the client.
+ * Runs a tool body through the cache and the shared work queue, with uniform
+ * logging and without leaking internal errors to the client. `args` are the
+ * validated tool arguments and form the cache key.
  */
-async function run(tool: string, body: () => Promise<CallToolResult>): Promise<CallToolResult> {
+async function run(
+	tool: string,
+	args: unknown,
+	body: () => Promise<CallToolResult>
+): Promise<CallToolResult> {
 	const started = Date.now();
+	const cacheable = usesEmbeddedDatabase();
+	const key = `${tool}\u0000${JSON.stringify(args ?? {})}`;
+
+	const cached = cacheable ? resultCache.get(key) : undefined;
+	if (cached !== undefined) {
+		console.info(`[mcp] ${tool} ok cached ${Date.now() - started}ms`);
+		return JSON.parse(cached) as CallToolResult;
+	}
+
 	try {
 		// Never trigger runtime machine translation (a paid call plus a database write).
 		const result = await workQueue.run(() => withStoredTranslationsOnly(body));
+		if (cacheable) resultCache.set(key, JSON.stringify(result));
 		console.info(`[mcp] ${tool} ${result.isError ? 'error' : 'ok'} ${Date.now() - started}ms`);
 		return result;
 	} catch (cause) {
@@ -148,6 +167,10 @@ export function createRegistryMcpServer({ origin, platform }: ToolContext) {
 		{ instructions: MCP_INSTRUCTIONS }
 	);
 	const urls = (l: Lang) => ({ origin, lang: l });
+	// Results embed public URLs built from the request origin, so the origin is
+	// part of the cache key: a forged Host header can never poison other callers.
+	const tool = (name: string, args: unknown, body: () => Promise<CallToolResult>) =>
+		run(name, { origin, args }, body);
 
 	server.registerTool(
 		'search_registry',
@@ -162,7 +185,7 @@ export function createRegistryMcpServer({ origin, platform }: ToolContext) {
 			annotations: { title: 'Search the registry', ...READ_ONLY }
 		},
 		({ query, lang }) =>
-			run('search_registry', async () =>
+			tool('search_registry', { query, lang }, async () =>
 				ok(shapeSearchResults(await searchAll(query, lang, platform), urls(lang)))
 			)
 	);
@@ -191,7 +214,7 @@ export function createRegistryMcpServer({ origin, platform }: ToolContext) {
 			annotations: { title: 'List main-registry incidents', ...READ_ONLY }
 		},
 		(input) =>
-			run('list_incidents', async () => {
+			tool('list_incidents', input, async () => {
 				const result = await loadIncidentPage(
 					{
 						search: input.query ?? null,
@@ -222,7 +245,7 @@ export function createRegistryMcpServer({ origin, platform }: ToolContext) {
 			annotations: { title: 'List filter values', ...READ_ONLY }
 		},
 		() =>
-			run('list_filter_values', async () => {
+			tool('list_filter_values', {}, async () => {
 				const options = await loadIncidentOptions(platform);
 				return ok({
 					incident_types: options.typeOptions,
@@ -244,7 +267,7 @@ export function createRegistryMcpServer({ origin, platform }: ToolContext) {
 			annotations: { title: 'Get an incident', ...READ_ONLY }
 		},
 		({ id, lang }) =>
-			run('get_incident', async () => {
+			tool('get_incident', { id, lang }, async () => {
 				const record = await loadIncidentRecord(id, lang, platform);
 				return record ? ok(shapeIncident(record, urls(lang))) : failure(`No incident with id "${id}".`);
 			})
@@ -260,7 +283,7 @@ export function createRegistryMcpServer({ origin, platform }: ToolContext) {
 			annotations: { title: 'Get a victim organization', ...READ_ONLY }
 		},
 		({ id, lang }) =>
-			run('get_victim', async () => {
+			tool('get_victim', { id, lang }, async () => {
 				const record = await loadVictimRecord(id, lang, platform);
 				return record ? ok(shapeVictim(record, urls(lang))) : failure(`No victim with id "${id}".`);
 			})
@@ -276,7 +299,7 @@ export function createRegistryMcpServer({ origin, platform }: ToolContext) {
 			annotations: { title: 'Get a threat actor', ...READ_ONLY }
 		},
 		({ id, lang }) =>
-			run('get_threat_actor', async () => {
+			tool('get_threat_actor', { id, lang }, async () => {
 				const record = await loadAttackerRecord(id, lang, platform);
 				return record ? ok(shapeAttacker(record, urls(lang))) : failure(`No threat actor with id "${id}".`);
 			})
@@ -297,7 +320,7 @@ export function createRegistryMcpServer({ origin, platform }: ToolContext) {
 			annotations: { title: 'List claims and exclusions', ...READ_ONLY }
 		},
 		({ status, query, page, lang }) =>
-			run('list_claims_and_exclusions', async () =>
+			tool('list_claims_and_exclusions', { status, query, page, lang }, async () =>
 				ok(shapeClaimPage(await loadClaimPage({ status, search: query, page }, lang, platform), urls(lang)))
 			)
 	);
@@ -350,7 +373,7 @@ export function createRegistryMcpServer({ origin, platform }: ToolContext) {
 			annotations: { title: 'Get registry statistics', ...READ_ONLY }
 		},
 		(input) =>
-			run('get_statistics', async () => {
+			tool('get_statistics', input, async () => {
 				// The date range and requirement codes go through the website's
 				// validating parser; enum values were already checked by zod.
 				const params = new URLSearchParams();
