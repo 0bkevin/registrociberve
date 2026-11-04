@@ -68,6 +68,9 @@ const workQueue = createWorkQueue({ concurrency: 1, maxQueued: 8, maxWaitMs: 5_0
 // The production snapshot is immutable, so identical calls can be served from
 // memory. A live development database is never cached.
 const resultCache = createResultCache({ maxChars: 8_000_000, maxEntries: 500 });
+// Identical calls that arrive while one is running share its result instead of
+// each missing the cache and queueing the same work (cache stampede).
+const inFlight = new Map<string, Promise<CallToolResult>>();
 
 const lang = z
 	.enum(['es', 'en'])
@@ -133,14 +136,32 @@ async function run(
 		return JSON.parse(cached) as CallToolResult;
 	}
 
-	try {
+	const pending = inFlight.get(key);
+	if (pending) {
+		const result = await pending;
+		console.info(`[mcp] ${tool} ${result.isError ? 'error' : 'ok'} shared ${Date.now() - started}ms`);
+		return result;
+	}
+
+	// One settled promise for the owner and every caller that joins it. Failures
+	// (busy queue, database errors) resolve to a safe error, are logged once and
+	// are never cached; tool-level errors such as "not found" are cacheable.
+	let failed = false;
+	const execution = workQueue
 		// Never trigger runtime machine translation (a paid call plus a database write).
-		const result = await workQueue.run(() => withStoredTranslationsOnly(body));
-		if (cacheable) resultCache.set(key, JSON.stringify(result));
+		.run(() => withStoredTranslationsOnly(body))
+		.catch((cause: unknown) => {
+			failed = true;
+			return failureFor(tool, cause);
+		});
+	inFlight.set(key, execution);
+	try {
+		const result = await execution;
+		if (cacheable && !failed) resultCache.set(key, JSON.stringify(result));
 		console.info(`[mcp] ${tool} ${result.isError ? 'error' : 'ok'} ${Date.now() - started}ms`);
 		return result;
-	} catch (cause) {
-		return failureFor(tool, cause);
+	} finally {
+		inFlight.delete(key);
 	}
 }
 
