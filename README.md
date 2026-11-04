@@ -66,3 +66,15 @@ bun run deploy
 
 See [docs/deployment/appwrite.md](docs/deployment/appwrite.md) for the resource
 IDs, snapshot refresh procedure, validation checklist, and cost controls.
+
+## MCP server
+
+The site serves a public, read-only MCP endpoint at `/mcp` so LLM clients such
+as Claude and Codex can query and cite the registry:
+
+```sh
+claude mcp add --transport http registrociberve https://registrociberve.com/mcp
+```
+
+See [docs/mcp.md](docs/mcp.md) for the tools, the read-only guarantees and
+operations.
