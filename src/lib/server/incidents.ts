@@ -1,4 +1,5 @@
 import { createDb, dbSql as sql, type DbSql } from '$lib/server/db';
+import { matchAllTerms, searchTerms } from '$lib/server/db/like';
 import type { Lang } from '$lib/ui';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
@@ -146,34 +147,26 @@ const toList = (value: FacetParam): string[] => {
 		.slice(0, MAX_FACET_VALUES);
 };
 
-const incidentWhere = (filters: IncidentListFilters): DbSql => {
-	const search = normalizeText(filters.search);
-	const types = toList(filters.type);
-	const sectors = toList(filters.sector);
-	const orgTypes = toList(filters.orgType);
-	const actors = toList(filters.actor);
-	const years = toList(filters.year)
-		.map((v) => Number(v))
-		.filter((v) => Number.isInteger(v));
-	const hasSources = filters.hasSources === true;
-
-	return sql`
-			(
-				${search} = ''
-				OR (COALESCE(i.title, '') || ' ' || COALESCE(i.description, '')) ILIKE ${`%${search}%`}
+/**
+ * One search term matched against an incident (`i`): title and description,
+ * classification, vectors, victims and attackers. Terms are ANDed by
+ * matchAllTerms.
+ */
+const searchMatch = (pattern: string): DbSql => sql`
+				(COALESCE(i.title, '') || ' ' || COALESCE(i.description, '')) ILIKE ${pattern}
 				OR EXISTS (
 					SELECT 1
 					FROM registry_incident_primary_classifications c_search
 					WHERE
 						c_search.incident_id = i.id
-						AND concat_ws(' ', c_search.category, c_search.subcategory) ILIKE ${`%${search}%`}
+						AND concat_ws(' ', c_search.category, c_search.subcategory) ILIKE ${pattern}
 				)
 				OR EXISTS (
 					SELECT 1
 					FROM registry_incident_primary_vectors vec_search
 					WHERE
 						vec_search.incident_id = i.id
-						AND concat_ws(' ', vec_search.vector, vec_search.vector_detail) ILIKE ${`%${search}%`}
+						AND concat_ws(' ', vec_search.vector, vec_search.vector_detail) ILIKE ${pattern}
 				)
 				OR EXISTS (
 					SELECT 1
@@ -181,13 +174,13 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 					WHERE
 						v_search.incident_id = i.id
 						AND (
-							(COALESCE(v_search.name, '') || ' ' || COALESCE(v_search.industry, '')) ILIKE ${`%${search}%`}
+							(COALESCE(v_search.name, '') || ' ' || COALESCE(v_search.industry, '')) ILIKE ${pattern}
 							OR (
 								COALESCE(v_search.sector::text, '') || ' ' ||
 								COALESCE(v_search.organization_type::text, '') || ' ' ||
 								COALESCE(v_search.victim_kind::text, '') || ' ' ||
 								COALESCE(v_search.criticality::text, '')
-							) ILIKE ${`%${search}%`}
+							) ILIKE ${pattern}
 						)
 				)
 				OR EXISTS (
@@ -200,17 +193,31 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 							(
 								COALESCE(a_search.name, '') || ' ' ||
 								COALESCE(a_search.observed_summary, '')
-							) ILIKE ${`%${search}%`}
+							) ILIKE ${pattern}
 							OR (
 								COALESCE(a_search.incident_role::text, '') || ' ' ||
 								COALESCE(a_search.attribution_basis::text, '') || ' ' ||
 								COALESCE(at_search.actor_type::text, '') || ' ' ||
 								COALESCE(at_search.actor_form::text, '') || ' ' ||
 								COALESCE(at_search.motivation::text, '')
-							) ILIKE ${`%${search}%`}
+							) ILIKE ${pattern}
 						)
 				)
-			)
+			`;
+
+const incidentWhere = (filters: IncidentListFilters): DbSql => {
+	const search = normalizeText(filters.search);
+	const types = toList(filters.type);
+	const sectors = toList(filters.sector);
+	const orgTypes = toList(filters.orgType);
+	const actors = toList(filters.actor);
+	const years = toList(filters.year)
+		.map((v) => Number(v))
+		.filter((v) => Number.isInteger(v));
+	const hasSources = filters.hasSources === true;
+
+	return sql`
+			(${matchAllTerms(searchTerms(search), searchMatch)})
 			${
 				types.length
 					? sql`AND EXISTS (

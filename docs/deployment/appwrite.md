@@ -121,6 +121,9 @@ TURNSTILE_SECRET_KEY=<secret>
 TURNSTILE_ALLOWED_HOSTNAMES=registrociberve.com,www.registrociberve.com
 ```
 
+Optional MCP variables: `MCP_ENDPOINT=off` disables the public `/mcp` endpoint,
+and `MCP_RATE_LIMIT_PER_MINUTE` (default 60) tunes its per-client budget.
+
 Keep `TURNSTILE_SECRET_KEY` secret. Appwrite automatically supplies the Site
 project ID, endpoint, and scoped API key to the SSR runtime.
 
@@ -139,6 +142,13 @@ Before changing production DNS, verify all of these on the generated
 /api/search?q=venezuela
 /sitemap.xml
 /robots.txt
+```
+
+Then run the read-only MCP smoke check against the same domain (see
+[the MCP guide](../mcp.md)):
+
+```sh
+bun run scripts/check-mcp.ts https://<generated-domain>.appwrite.network
 ```
 
 Confirm HTTP 200 responses, inspect Appwrite Site logs for runtime errors, and

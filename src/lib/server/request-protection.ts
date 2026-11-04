@@ -98,7 +98,7 @@ function isJsonRequest(request: Request) {
 	return contentType.split(';')[0]?.trim() === 'application/json';
 }
 
-async function readTextWithLimit(request: Request, maxBytes: number) {
+export async function readTextWithLimit(request: Request, maxBytes: number) {
 	const declaredLength = Number(request.headers.get('content-length') ?? 0);
 	if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
 		throw new RangeError('Request body is too large.');
