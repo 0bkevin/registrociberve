@@ -1,5 +1,5 @@
 import { createDb, dbSql as sql, type DbSql } from '$lib/server/db';
-import { containsPattern } from '$lib/server/db/like';
+import { matchAllTerms, searchTerms } from '$lib/server/db/like';
 import type { Lang } from '$lib/ui';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
@@ -147,22 +147,13 @@ const toList = (value: FacetParam): string[] => {
 		.slice(0, MAX_FACET_VALUES);
 };
 
-const incidentWhere = (filters: IncidentListFilters): DbSql => {
-	const search = normalizeText(filters.search);
-	const types = toList(filters.type);
-	const sectors = toList(filters.sector);
-	const orgTypes = toList(filters.orgType);
-	const actors = toList(filters.actor);
-	const years = toList(filters.year)
-		.map((v) => Number(v))
-		.filter((v) => Number.isInteger(v));
-	const hasSources = filters.hasSources === true;
-	const pattern = containsPattern(search);
-
-	return sql`
-			(
-				${search} = ''
-				OR (COALESCE(i.title, '') || ' ' || COALESCE(i.description, '')) ILIKE ${pattern}
+/**
+ * One search term matched against an incident (`i`): title and description,
+ * classification, vectors, victims and attackers. Terms are ANDed by
+ * matchAllTerms.
+ */
+const searchMatch = (pattern: string): DbSql => sql`
+				(COALESCE(i.title, '') || ' ' || COALESCE(i.description, '')) ILIKE ${pattern}
 				OR EXISTS (
 					SELECT 1
 					FROM registry_incident_primary_classifications c_search
@@ -212,7 +203,21 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 							) ILIKE ${pattern}
 						)
 				)
-			)
+			`;
+
+const incidentWhere = (filters: IncidentListFilters): DbSql => {
+	const search = normalizeText(filters.search);
+	const types = toList(filters.type);
+	const sectors = toList(filters.sector);
+	const orgTypes = toList(filters.orgType);
+	const actors = toList(filters.actor);
+	const years = toList(filters.year)
+		.map((v) => Number(v))
+		.filter((v) => Number.isInteger(v));
+	const hasSources = filters.hasSources === true;
+
+	return sql`
+			(${matchAllTerms(searchTerms(search), searchMatch)})
 			${
 				types.length
 					? sql`AND EXISTS (
