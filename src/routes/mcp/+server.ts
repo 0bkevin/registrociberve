@@ -21,6 +21,8 @@ import type { RequestHandler } from './$types';
  */
 const MAX_BODY_BYTES = 64 * 1024;
 const DEFAULT_RATE_LIMIT_PER_MINUTE = 60;
+/** get_statistics runs dozens of aggregate queries; it gets its own, smaller budget. */
+const STATISTICS_CALLS_PER_MINUTE = 12;
 
 const enabled = () => env.MCP_ENDPOINT?.trim().toLowerCase() !== 'off';
 
@@ -54,6 +56,12 @@ function originAllowed(origin: string | null, own: string) {
 		.filter(Boolean);
 	return extra.includes(origin);
 }
+
+const isToolCall = (message: unknown, name: string) =>
+	!!message &&
+	typeof message === 'object' &&
+	(message as { method?: unknown }).method === 'tools/call' &&
+	(message as { params?: { name?: unknown } }).params?.name === name;
 
 const isJson = (request: Request) =>
 	(request.headers.get('content-type') ?? '').split(';')[0]?.trim().toLowerCase() === 'application/json';
@@ -93,6 +101,18 @@ export const POST: RequestHandler = async (event) => {
 		}
 		if (Array.isArray(parsedBody)) {
 			return jsonRpcError(400, 'Batch requests are not supported. Send one JSON-RPC message per request.', {}, -32600);
+		}
+		if (isToolCall(parsedBody, 'get_statistics')) {
+			const statsLimit = checkRateLimit(event, {
+				namespace: 'mcp-statistics',
+				limit: STATISTICS_CALLS_PER_MINUTE,
+				windowMs: 60 * 1000
+			});
+			if (!statsLimit.ok) {
+				return jsonRpcError(429, 'Too many get_statistics calls. Reuse earlier results or retry later.', {
+					'retry-after': statsLimit.response.headers.get('retry-after') ?? '60'
+				});
+			}
 		}
 	}
 
