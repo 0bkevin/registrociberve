@@ -126,15 +126,15 @@ bun run docs/incident-classification-20261104/prepare-snapshot.ts /path/to/runti
 
 The archive bytes differ between runs because the dump embeds timestamps. The content, counts and diff are identical. Record the SHA-256 of the archive that is actually published.
 
-## Release (not yet performed)
+## Release (2026-11-05)
+
+Released as Appwrite deployment `6aebc8750c77239a7914`, with:
+
+- runtime `runtime-classification-20261104` (SHA-256 `b8e56454…1d46`, verified after re-download);
+- archive table `registry_classification_20261104` (9,400 rows, every payload verified).
+
+After activation, the live `/api/incidents` reports 396 incidents, with IDs identical to the previous release. The details are in [the Appwrite runbook](../deployment/appwrite.md).
 
 The app and the data must ship together. The new app refuses a runtime without migration 0014 (`embedded.ts`), and the old app cannot read the new enum values.
-
-Releasing needs explicit authorization and a scoped Appwrite key. Follow the 2026-10-27 runbook:
-
-1. Upload the prepared runtime to `database-backups` as `runtime-classification-20261104`, download it again and verify the SHA-256.
-2. Import the canonical rows into a new private archive table, `registry_classification_20261104`, and verify them payload by payload.
-3. Set `APPWRITE_SNAPSHOT_FILE_ID` and `APPWRITE_ARCHIVE_TABLE_ID`, then build and activate.
-4. Check the live `/api/incidents` totals: 396 incidents and 1,674 sources.
 
 **Rollback:** reactivate deployment `6ae91734a128280cc4fa`, which embeds `runtime-followup-20261102`. Then restore the Site variables `APPWRITE_SNAPSHOT_FILE_ID=runtime-followup-20261102` and `APPWRITE_ARCHIVE_TABLE_ID=registry_followup_20261102`.

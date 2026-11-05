@@ -4,37 +4,49 @@ The production target is Appwrite Cloud in the New York region. It uses the
 GitHub Student Education organization and does not require the paid Appwrite
 PostgreSQL add-on.
 
-> **Observed 2026-11-04 (read-only, Appwrite console).** Production has moved past the release described below:
->
-> - Active deployment: `6ae91734a128280cc4fa`, deployed 2026-11-02.
-> - `APPWRITE_SNAPSHOT_FILE_ID`: `runtime-followup-20261102` (SHA-256 `18a93484…1c76`).
-> - `APPWRITE_ARCHIVE_TABLE_ID`: `registry_followup_20261102`.
-> - Contents: 470 records (396 included) and 1,963 sources.
->
-> The two 2026-11-02 releases (thundernet, followup) are not recorded in this repository.
+## Current release (2026-11-05)
+
+Deployment `6aebc8750c77239a7914` was activated on 2026-11-05. It ships the [classification model](../incident-classification-20261104/README.md) together with migration 0014.
+
+- **Runtime:** `runtime-classification-20261104`, SHA-256 `b8e5645453abdbc7800c525a82a91a87a79217be48e82984ced7777552211d46`. After upload it was downloaded again and the hash matched. It was prepared by `prepare-snapshot.ts` from `runtime-followup-20261102`.
+- **Archive:** `registry_classification_20261104`, 9,400 rows. Every payload was compared with the runtime, with 0 mismatches and 0 extras.
+- **Site variables:** `APPWRITE_SNAPSHOT_FILE_ID=runtime-classification-20261104` and `APPWRITE_ARCHIVE_TABLE_ID=registry_classification_20261104`.
+- **Live check after activation:**
+  - `/api/incidents` reports 396 incidents, with IDs identical to the previous release;
+  - evidence levels are 71 A, 48 B, 274 C and 3 D;
+  - every validation route returns 200;
+  - the Site logs show no 5xx responses.
+
+**Rollback:**
+
+1. Reactivate deployment `6ae91734a128280cc4fa` (2026-11-02), which embeds `runtime-followup-20261102`.
+2. Set `APPWRITE_SNAPSHOT_FILE_ID=runtime-followup-20261102` and `APPWRITE_ARCHIVE_TABLE_ID=registry_followup_20261102`.
+
+Both resources are unchanged. The two 2026-11-02 releases (thundernet, followup) were made outside this repository. Their resources are `runtime-thundernet-20261102` / `registry_thundernet_20261102` and `runtime-followup-20261102` / `registry_followup_20261102`.
+
+The sections below describe the 2026-10-27 release and the general procedure.
 
 ## Resources
 
 - Project: `Registro CiberVE` (`6a9a7e24002d7090b4bd`)
 - Site: `Registro CiberVE` (`registrociberve`), SvelteKit SSR on Node 22
 - TablesDB database: `registrociberve`
-- Current reviewed archive table: `registry_kfc_20261027`
-- Previous archive table (rollback): `registry_intech_20261017`
+- Current reviewed archive table: `registry_classification_20261104`
+- Previous archive table (rollback): `registry_followup_20261102`
 - Preserved pre-audit archive table: `postgres_rows`
 - Write tables: `incident_submissions`, `record_correction_reports`
 - Storage bucket: `database-backups`
 - Reviewed source dump: `kfc-reviewed-20261013` (local preparation/restore artifact)
 - Preserved original source dump: `prod-20260829`
-- Current runtime snapshot: `runtime-kfc-20261027`
-- Previous runtime snapshot (rollback): `runtime-intech-20261017`
+- Current runtime snapshot: `runtime-classification-20261104`
+- Previous runtime snapshot (rollback): `runtime-followup-20261102`
 - Pre-release backup: `backup-pre-20261008`
 - Preserved original runtime snapshot: `runtime-20260829`
 
 All database tables and storage files are private. The Site's runtime key has
 only the `rows.write` scope required by the two public forms.
 
-The current production release is deployment `6ae0698a551cd0ca9631`,
-activated 2026-10-27. It serves runtime `runtime-kfc-20261027` (SHA-256
+The 2026-10-27 release was deployment `6ae0698a551cd0ca9631`. It served runtime `runtime-kfc-20261027` (SHA-256
 `00f8d776ff898863c4a6960019b65457973c46609ace170525505bcdc7a4ed33`) and archive
 `registry_kfc_20261027` (8,881 rows, payload-verified). It removes the 135
 reviewed victim-site sources described in the [source cleanup](../source-cleanup-20261027/README.md)
@@ -122,8 +134,8 @@ Required Site variables:
 ```txt
 APPWRITE_EMBEDDED_DATABASE=on
 APPWRITE_DATABASE_ID=registrociberve
-APPWRITE_ARCHIVE_TABLE_ID=registry_intech_20261017
-APPWRITE_SNAPSHOT_FILE_ID=runtime-intech-20261017
+APPWRITE_ARCHIVE_TABLE_ID=registry_classification_20261104
+APPWRITE_SNAPSHOT_FILE_ID=runtime-classification-20261104
 GT_RUNTIME_FALLBACK=off
 PUBLIC_TURNSTILE_SITE_KEY=<public key>
 TURNSTILE_SECRET_KEY=<secret>
