@@ -7,6 +7,7 @@ export type IncidentRow = {
 	title: string | null;
 	short_description: string | null;
 	incident_type: string | null;
+	evidence_level: string | null;
 	impact_level: string | null;
 	victim_id: string | null;
 	victim_name: string | null;
@@ -35,7 +36,7 @@ export type IncidentListFilters = {
 	search?: string | null;
 	type?: FacetParam;
 	sector?: FacetParam;
-	orgType?: FacetParam;
+	evidence?: FacetParam;
 	actor?: FacetParam;
 	year?: FacetParam;
 	hasSources?: boolean | null;
@@ -133,7 +134,7 @@ const sortColumnsFor = (sort: string): DbSql => {
 /**
  * The shared filter predicate, reused verbatim by both the count and the page
  * queries so the two can never drift. Every facet is expressed against `i.id`
- * (free-text, classification, sector, org type, actor, year, and has-sources),
+ * (free-text, type, evidence level, sector, actor, year, and has-sources),
  * so the fragment drops into any `FROM main_registry_incidents i` scope without extra joins.
  */
 // Multi-select facets arrive as comma-joined strings (or arrays); split, trim,
@@ -150,7 +151,7 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 	const search = normalizeText(filters.search);
 	const types = toList(filters.type);
 	const sectors = toList(filters.sector);
-	const orgTypes = toList(filters.orgType);
+	const evidenceLevels = toList(filters.evidence);
 	const actors = toList(filters.actor);
 	const years = toList(filters.year)
 		.map((v) => Number(v))
@@ -161,6 +162,7 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 			(
 				${search} = ''
 				OR (COALESCE(i.title, '') || ' ' || COALESCE(i.description, '')) ILIKE ${`%${search}%`}
+				OR i.incident_type::text ILIKE ${`%${search}%`}
 				OR EXISTS (
 					SELECT 1
 					FROM registry_incident_primary_classifications c_search
@@ -213,10 +215,12 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 			)
 			${
 				types.length
-					? sql`AND EXISTS (
-						SELECT 1 FROM registry_incident_primary_classifications fc
-						WHERE fc.incident_id = i.id AND fc.subcategory IN (${valueList(types)})
-					)`
+					? sql`AND i.incident_type::text IN (${valueList(types)})`
+					: sql``
+			}
+			${
+				evidenceLevels.length
+					? sql`AND i.evidence_level::text IN (${valueList(evidenceLevels)})`
 					: sql``
 			}
 			${
@@ -224,14 +228,6 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 					? sql`AND EXISTS (
 						SELECT 1 FROM registry_incident_victims fv
 						WHERE fv.incident_id = i.id AND fv.sector::text IN (${valueList(sectors)})
-					)`
-					: sql``
-			}
-			${
-				orgTypes.length
-					? sql`AND EXISTS (
-						SELECT 1 FROM registry_incident_victims fo
-						WHERE fo.incident_id = i.id AND fo.organization_type::text IN (${valueList(orgTypes)})
 					)`
 					: sql``
 			}
@@ -265,24 +261,26 @@ export async function loadIncidentOptions(platform?: App.Platform | null) {
 	const connection = createDb(platform);
 
 	try {
-		const [types, sectors, orgTypes, actors, years] = await Promise.all([
+		// Enum columns sort in their declared order, which is the public display order.
+		const [types, evidenceLevels, sectors, actors, years] = await Promise.all([
 			connection.db.execute<{ value: string }>(sql`
-				SELECT DISTINCT subcategory AS value
-				FROM registry_incident_primary_classifications
-				WHERE subcategory IS NOT NULL
-				ORDER BY subcategory ASC
+				SELECT incident_type::text AS value
+				FROM main_registry_incidents
+				GROUP BY incident_type
+				ORDER BY incident_type
 			`),
 			connection.db.execute<{ value: string }>(sql`
-				SELECT DISTINCT sector AS value
+				SELECT evidence_level::text AS value
+				FROM main_registry_incidents
+				GROUP BY evidence_level
+				ORDER BY evidence_level
+			`),
+			connection.db.execute<{ value: string }>(sql`
+				SELECT sector::text AS value
 				FROM registry_incident_victims
 				WHERE sector IS NOT NULL
-				ORDER BY sector ASC
-			`),
-			connection.db.execute<{ value: string }>(sql`
-				SELECT DISTINCT organization_type AS value
-				FROM registry_incident_victims
-				WHERE organization_type IS NOT NULL
-				ORDER BY organization_type ASC
+				GROUP BY sector
+				ORDER BY sector
 			`),
 			// Actors ranked by how many incidents they appear in: the menu surfaces
 			// the most active first, capped so a long tail never floods the list.
@@ -307,7 +305,7 @@ export async function loadIncidentOptions(platform?: App.Platform | null) {
 		return {
 			typeOptions: types.map((row) => row.value),
 			sectorOptions: sectors.map((row) => row.value),
-			orgTypeOptions: orgTypes.map((row) => row.value),
+			evidenceOptions: evidenceLevels.map((row) => row.value),
 			actorOptions: actors.map((row) => row.value),
 			yearOptions: years.map((row) => row.value)
 		};
@@ -378,7 +376,8 @@ export async function loadIncidentPage(
 				i.id::text AS id,
 				i.title,
 				i.description AS short_description,
-				c.subcategory AS incident_type,
+				i.incident_type::text AS incident_type,
+				i.evidence_level::text AS evidence_level,
 				severity.severity_level AS impact_level,
 				v.victim_id,
 				v.name AS victim_name,
@@ -417,7 +416,6 @@ export async function loadIncidentPage(
 				ORDER BY a_item.name ASC NULLS LAST, a_item.attacker_id ASC
 				LIMIT 1
 			) a ON true
-			LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 			LEFT JOIN registry_incident_severity_assessments severity ON severity.incident_id = i.id
 			LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
 			LEFT JOIN registry_incident_impacts imp ON imp.incident_id = i.id

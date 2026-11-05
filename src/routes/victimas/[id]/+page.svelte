@@ -6,6 +6,7 @@
 	import AreaTrend from '$lib/components/charts/AreaTrend.svelte';
 	import BarList from '$lib/components/charts/BarList.svelte';
 	import EntityMark from '$lib/components/EntityMark.svelte';
+	import EvidenceBadge from '$lib/components/EvidenceBadge.svelte';
 	import ProfileList from '$lib/components/ProfileList.svelte';
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
 	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
@@ -31,6 +32,7 @@
 		title: string | null;
 	short_description: string | null;
 	incident_type: string | null;
+	evidence_level: string | null;
 	impact_level: string | null;
 	incident_date: string | null;
 		attacker_name: string | null;
@@ -712,8 +714,11 @@
 									<div class="min-w-0 flex-1">
 										<!-- kicker: type + date -->
 										<div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-											<span class="truncate text-[11px] font-bold tracking-wider text-brand uppercase">
-												{typeLabel(incident.incident_type, lang)}
+											<span class="flex min-w-0 items-center gap-2">
+												<span class="truncate text-[11px] font-bold tracking-wider text-brand uppercase">
+													{typeLabel(incident.incident_type, lang)}
+												</span>
+												<EvidenceBadge level={incident.evidence_level} {lang} />
 											</span>
 											<time class="tnum shrink-0 text-xs text-muted-foreground">
 												{formatDate(incident.incident_date, lang) ?? t.recent.undated}

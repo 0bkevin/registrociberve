@@ -27,6 +27,7 @@
 		...remainingSections.map((section) => ({ id: section.id, title: section.title })),
 		{ id: 'model', title: t.about.methodologyTitle },
 		{ id: 'categories', title: t.about.categoryGuideTitle },
+		{ id: 'evidence-levels', title: t.about.evidenceGuideTitle },
 		{ id: 'limits', title: t.about.limitationsTitle },
 		{ id: 'references', title: t.about.referencesTitle },
 		{ id: 'author', title: t.about.authorTitle }
@@ -48,6 +49,16 @@
 			id: 'cisa-notification',
 			text: 'Cybersecurity and Infrastructure Security Agency. (2017). Federal Incident Notification Guidelines.',
 			url: 'https://www.cisa.gov/federal-incident-notification-guidelines'
+		},
+		{
+			id: 'ccn-guia-nacional',
+			text: 'Consejo Nacional de Ciberseguridad. (2020). Guía nacional de notificación y gestión de ciberincidentes. Instituto Nacional de Ciberseguridad (INCIBE).',
+			url: 'https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_nacional_notificacion_gestion_ciberincidentes.pdf'
+		},
+		{
+			id: 'cyberpeace-methodology',
+			text: 'CyberPeace Institute. (n.d.). Data and methodology. Cyber Attacks in Times of Conflict Platform.',
+			url: 'https://cyberconflicts.protect.ngo/faq/data-and-methodology'
 		},
 		{
 			id: 'enisa-rsit',
@@ -216,7 +227,7 @@
 						<thead>
 							<tr class="border-b border-border text-left">
 								<th class="w-52 py-3 pr-5 font-semibold text-foreground">
-									{ui.lang === 'es' ? 'Categoría' : 'Category'}
+									{ui.lang === 'es' ? 'Tipo' : 'Type'}
 								</th>
 								<th class="py-3 font-semibold text-foreground">
 									{ui.lang === 'es' ? 'Qué significa' : 'Meaning'}
@@ -235,8 +246,37 @@
 				</div>
 			</section>
 
-			<section id="limits" class="scroll-mt-24 border-b border-border py-10">
+			<section id="evidence-levels" class="scroll-mt-24 border-b border-border py-10">
 				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 3)}</p>
+				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.evidenceGuideTitle}</h2>
+				<p class="mt-5 text-base leading-relaxed text-muted-foreground">{t.about.evidenceGuideLede}</p>
+
+				<div class="mt-7 max-w-full overflow-x-auto border-y border-border">
+					<table class="w-full min-w-[40rem] border-collapse text-sm">
+						<thead>
+							<tr class="border-b border-border text-left">
+								<th class="w-52 py-3 pr-5 font-semibold text-foreground">
+									{ui.lang === 'es' ? 'Nivel' : 'Level'}
+								</th>
+								<th class="py-3 font-semibold text-foreground">
+									{ui.lang === 'es' ? 'Qué significa' : 'Meaning'}
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each t.about.evidenceGuideRows as row (row.level)}
+								<tr class="border-b border-border last:border-b-0">
+									<td class="py-4 pr-5 font-medium align-top text-foreground">{row.level}</td>
+									<td class="py-4 leading-relaxed align-top text-muted-foreground">{row.meaning}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<section id="limits" class="scroll-mt-24 border-b border-border py-10">
+				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 4)}</p>
 				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.limitationsTitle}</h2>
 				<ul class="mt-5 space-y-3">
 					{#each t.about.limitations as limitation}
@@ -249,7 +289,7 @@
 			</section>
 
 			<section id="references" class="scroll-mt-24 pt-10">
-				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 4)}</p>
+				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 5)}</p>
 				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.referencesTitle}</h2>
 				<p class="mt-5 text-sm leading-relaxed text-muted-foreground">{t.about.referencesLede}</p>
 				<ol class="mt-7 space-y-4">
@@ -269,7 +309,7 @@
 			</section>
 
 			<section id="author" class="mt-10 scroll-mt-24 border-t border-border pt-10">
-				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 5)}</p>
+				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 6)}</p>
 				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.authorTitle}</h2>
 				<div class="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center">
 					<img

@@ -1,0 +1,489 @@
+{
+  "batch": "16",
+  "reviews": [
+    {
+      "id": "rtCGQ9FrPXuD-ZK0-OJkF",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DeXpose presenta una amenaza de publicación condicionada a demandas, mientras Ransomware.live advierte que sólo indexa información pública y no examina el contenido robado. Eso sostiene extorsión de LockBit, RSIT data_leak y nivel C; ninguno confirma cifrado ni permite elevar la atribución.",
+      "checked_sources": [
+        "srcEl8nau4uU0gZNol9gI",
+        "vosojdINzwfoS1VVMoR_d"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "srcEl8nau4uU0gZNol9gI",
+          "quote": "The attackers have threatened to publish sensitive company data unless their demands are met.",
+          "shows": "Describe extorsión alegada, sin una verificación del acceso."
+        },
+        {
+          "source_id": "vosojdINzwfoS1VVMoR_d",
+          "quote": "This platform indexes only publicly visible information posted by ransomware operators and",
+          "shows": "El rastreador conserva reclamos, no autentica los datos subyacentes."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "s-PhzpICS_APwyswtsr5w",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SOCRadar devolvió 403, por lo que no pude comprobar su ficha actual. Los antecedentes sólo sostienen un listado bajo Orion en un rastreador de ransomware; no hay fundamento nuevo para sustituir la clasificación de extorsión ni elevar C. La ambigüedad de Orion queda abierta, con atribución de baja confianza.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "jBKBgEdfgqks-jl9B9lcA"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "No se resolvió mediante la página la duda sobre la naturaleza de Orion Leaks."
+    },
+    {
+      "id": "s7OT_fxdSGCYVNRKlOOiu",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-row89-espacio-publico-20200913": "victim_or_authority",
+          "MzvAHRSk3qPLGmx9AO0o-": "victim_or_authority"
+        }
+      },
+      "justification": "El mensaje recuperado de La Gran Aldea reconoce DDoS y acceso limitado, de modo que A y availability/ddos son adecuados. Espacio Público conserva literalmente ese aviso: por la regla de citas de víctimas debe ser victim_or_authority. TalCual, hoy 404, también conserva el aviso según su descripción explícita; no es una mera repetición de un atacante.",
+      "checked_sources": [
+        "audit-row89-x-lagranaldea-20200911",
+        "audit-row89-espacio-publico-20200913"
+      ],
+      "unreachable_sources": [
+        "DpjIXZTsiwsCaMFSy5gMx",
+        "MzvAHRSk3qPLGmx9AO0o-"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row89-x-lagranaldea-20200911",
+          "quote": "Nuestro portal lagranaldea.com está recibiendo un ataque DDoS, por lo que el acceso a la página se encuentra limitado.",
+          "shows": "La propia víctima reconoce el efecto y denomina DDoS al ataque."
+        },
+        {
+          "source_id": "audit-row89-espacio-publico-20200913",
+          "quote": "Nuestro portal https://t.co/KP28jIGaZF está recibiendo un ataque DDoS, por lo que el acceso a la página se encuentra limitado.",
+          "shows": "La ONG reproduce una declaración identificable de la víctima, que cuenta como origen oficial."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "sHT52nWrOjrrm_Y6wGYHT",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Diario Contraste atribuye la venta a MDGhost y reconoce el silencio de Credicard y reguladores. VECERT enumera campos de una muestra del atacante, pero no explica cotejo con registros auténticos y mantiene el asunto bajo investigación. La venta justifica data_leak/C y atribución baja, sin convertir el análisis descriptivo en corroboración.",
+      "checked_sources": [
+        "a6qpuwMmGR_bfCdYcMD84",
+        "audit-src-mdghost-vecert-20260704"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "a6qpuwMmGR_bfCdYcMD84",
+          "quote": "Hasta ahora, Credicard no ha emitido ningún comunicado que confirme o desmienta la filtración",
+          "shows": "El medio no ofrece reconocimiento oficial ni desmentido."
+        },
+        {
+          "source_id": "audit-src-mdghost-vecert-20260704",
+          "quote": "The data sample provided by the attacker reveals a profound exposure of personal and financial information:",
+          "shows": "Se describe material atribuido al atacante, sin explicar una autenticación externa."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "saime-claim-2026-08-21",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DWI excluye expresamente una comprobación independiente de autenticidad y procedencia. ThreatMon conserva la atribución doble SENIAT/SAIME como alegación del foro, por lo que tampoco resuelve la identidad institucional. La difusión de una base es data_leak/C; no aparece fundamento para fortalecer el vínculo técnico con malconguerra2.",
+      "checked_sources": [
+        "discovery-source-0b04771a0584b60910302b3b",
+        "deep-source-8ba836bf7e10624ab7baf59e"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-0b04771a0584b60910302b3b",
+          "quote": "The claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified.",
+          "shows": "El propio difusor descarta haber verificado los datos."
+        },
+        {
+          "source_id": "deep-source-8ba836bf7e10624ab7baf59e",
+          "quote": "The actor asserts that the leak includes detailed registration records for Venezuelan citizens as well as foreign residents.",
+          "shows": "ThreatMon presenta los contenidos como afirmaciones del actor, no hallazgos propios."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La víctima sigue siendo una atribución incierta; la discrepancia SENIAT/SAIME no equivale por sí misma a refutación."
+    },
+    {
+      "id": "saime-documents-sale-2025-05-01",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El X recuperado de DWI sólo anuncia documentos venezolanos y una identificación nacional como muestra; no acredita adquisición ni identifica al vendedor o SAIME en su cuerpo. El PDF de UMSM no produjo texto recuperable. Mantengo data_leak/C y ausencia de actor, con reserva sobre la asociación institucional basada en metadatos.",
+      "checked_sources": [
+        "discovery-source-376b9980af50c7b8ebbfedf5"
+      ],
+      "unreachable_sources": [
+        "discovery-source-8dcea92a0efb7e216ab0448a"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-376b9980af50c7b8ebbfedf5",
+          "quote": "Alleged Sale of Sensitive Venezuela Citizen Documents\nSample: National ID",
+          "shows": "El anuncio es de documentos, pero el texto no nombra al organismo de origen."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "No trasladar al reclamo de DWI las cantidades de la oferta comparativa de FalconFeeds."
+    },
+    {
+      "id": "saime-foreign-ids-2026-08",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT dice que detectó una oferta y deja pendiente decidir su veracidad y origen; DailyDarkWeb declara que todo procede de un anuncio de foro sin verificar. La alegación concreta es publicación/venta de registros E-, coherente con data_leak y C. Los consejos sobre API no demuestran vector ni atribución técnica adicional.",
+      "checked_sources": [
+        "discovery-source-d1362f3f013852b7d286270c",
+        "discovery-source-5001083ecdb6c60fd8a14bb5"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-d1362f3f013852b7d286270c",
+          "quote": "The signal is classified as strictly preventative and unconfirmed, remaining under evaluation to determine its veracity, exact origin",
+          "shows": "La alerta admite que veracidad y procedencia todavía no están establecidas."
+        },
+        {
+          "source_id": "discovery-source-5001083ecdb6c60fd8a14bb5",
+          "quote": "Analyst Note: The claims originate solely from an underground forum advertisement and have not been independently verified.",
+          "shows": "El segundo monitor tampoco aporta corroboración de la extracción."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "sandy-aveledo-ddos-2023-ipys",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La descarga de IPYS dejó en el caché la estructura de un PDF, sin pasaje legible sobre Sandy Aveledo; Aporrea respondió 403. No pude resolver la duda sobre observación propia del monitor. Con los antecedentes disponibles mantengo C y el DDoS reportado, sin presentar el archivo descargado como corroboración independiente ni atribuir un autor.",
+      "checked_sources": [
+        "audit-src-sandy-aveledo-ddos-2023-ipys-1"
+      ],
+      "unreachable_sources": [
+        "audit-src-sandy-aveledo-ddos-2023-ipys-2"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-sandy-aveledo-ddos-2023-ipys-1",
+          "quote": "334 0 obj > endobj xref \n334 48 \n0000000016 00000 n \n0000003305 00000 n",
+          "shows": "El caché contiene estructura PDF y no texto legible del informe; esta cita documenta la limitación de recuperación, no el ataque."
+        }
+      ],
+      "confidence": "low",
+      "notes": "fetch.py marca OK el PDF crudo; no fue posible leer el informe como texto. La posible elevación a B permanece sin resolver."
+    },
+    {
+      "id": "sebin-cicpc-rosters-2026-04-19",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DWI vincula expresamente a GordonFreeman y Shukaku_Daemon con una operación alegada y una publicación gratuita. DailyDarkWeb admite falta de prueba fuerte y contempla agregación de filtraciones anteriores. Por ello data_leak/C describe la publicación alegada; ninguno de los dos textos autoriza corroboración ni confianza media de autoría.",
+      "checked_sources": [
+        "discovery-source-7daee73231ffed7cb1ed16e0",
+        "discovery-source-fbe01830e535f3c18841c913"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-7daee73231ffed7cb1ed16e0",
+          "quote": "The actors claim the data was obtained during a joint pentesting operation against multiple Venezuelan government entities",
+          "shows": "La adquisición se atribuye al relato de los dos actores y no a comprobaciones externas."
+        },
+        {
+          "source_id": "discovery-source-fbe01830e535f3c18841c913",
+          "quote": "No strong technical proof or full sample shown\nCould be:\nPartial government dataset\nAggregated leak from previous breaches",
+          "shows": "El segundo difusor mantiene reservas concretas sobre autenticidad y origen."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "seguros-la-occidental-gunra-claim-2026-09-04",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VenariX presenta a La Occidental como posible víctima publicada por Gunra, no como intrusión constatada. GalaxyWarden declara expresamente que el listado es una afirmación extorsiva sin verificación propia. La prioridad de marca de ransomware y RSIT data_leak se cumplen; el nivel C y el vínculo de baja confianza evitan convertir el listado en prueba técnica.",
+      "checked_sources": [
+        "discovery-source-fadb0cd50432426493f502a3",
+        "deep-source-499cc25b06146ef2dd8e02bc"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-fadb0cd50432426493f502a3",
+          "quote": "El grupo Gunra ha publicado en su blog a Seguros La Occidental 🇻🇪 ( webpage.laoccidental.com ) como posible víctima de un #ciberataque #ransomware",
+          "shows": "El monitor sólo informa de una posible víctima listada por la marca."
+        },
+        {
+          "source_id": "deep-source-499cc25b06146ef2dd8e02bc",
+          "quote": "Occidental was listed on Gunra's leak site. Gunra claims to have stolen internal data. This is the group's claim, not a confirmed finding.",
+          "shows": "El artículo limita explícitamente su alcance al reclamo del grupo."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "seniat-defacement-claim-2025-11-22",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT sí menciona anuncios de defacement, de modo que el tipo puede conservarse aunque no se haya demostrado modificación real. El texto de cheo070777 reivindica otras publicaciones de nóminas y registros en primera persona, pero no enlaza de manera verificable ambos episodios. No trasladaría esas filtraciones al tipo de este aviso ni elevaría C o la confianza de los aliases.",
+      "checked_sources": [
+        "discovery-source-a7a604cd17b4995492993abe",
+        "deep-source-1ffe4a73cc6999318d90e071"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-a7a604cd17b4995492993abe",
+          "quote": "The actor shared multiple posts showcasing:\n⚠️ Defacement announcements\n📲 Screenshots & video snippets via Telegram",
+          "shows": "La modalidad alegada incluye desfiguración; no se basa exclusivamente en el título."
+        },
+        {
+          "source_id": "deep-source-1ffe4a73cc6999318d90e071",
+          "quote": "Hemos filtrado los registros mercantiles y las nóminas completas de los funcionarios Activos y Operativos de Venezuela",
+          "shows": "Es una reivindicación de divulgación, sin demostración de continuidad con el aviso de defacement."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "cheo070777 habla como participante; si se estableciera que corresponde al mismo episodio, su origen sería actor en lugar de context."
+    },
+    {
+      "id": "sgf5Vxt1KYeSkhSxSgcue",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Breachsense identifica a Funksec y advierte explícitamente que las afirmaciones no fueron verificadas por su servicio; además separa la exposición de credenciales del listado. RedPacket no cargó por 403. La marca extorsiva justifica ransomware/data_leak, pero la advertencia del rastreador sostiene C y no corroboración ni atribución independiente.",
+      "checked_sources": [
+        "audit-src-lamundial-breachsense-20260705"
+      ],
+      "unreachable_sources": [
+        "audit-src-lamundial-redpacket-20260705"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-lamundial-breachsense-20260705",
+          "quote": "Breach claims on this page are published by threat actors and haven't been verified by Breachsense.",
+          "shows": "El rastreador declara que no verificó las alegaciones que recoge."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "siverc-malconguerra2-2026-06-22",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El foro muestra el hilo firmado por malconguerra2 con categorías de documentos y bloques JSON aparentes. DWI encabeza su inventario como lo que afirma el vendedor, sin describir cotejo independiente. Esto sostiene publicación alegada de datos, RSIT data_leak y C, con autoría del reclamo de baja confianza; ver registros no autentica su origen.",
+      "checked_sources": [
+        "source-siverc-darkforums-20260622",
+        "source-siverc-darkwebinformer-20260622"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "source-siverc-darkforums-20260622",
+          "quote": "HISTORY OF REGISTERED PRODUCTS,\nDOCUMENTS: INVOICES, CERTIFICATES OF ANALYSIS, DIGITAL TAX IDENTIFICATION NUMBER (RIF) RECEIPT, INSTALLATION CERTIFICATE",
+          "shows": "El anunciante describe documentación y registros ofrecidos, no una venta de acceso."
+        },
+        {
+          "source_id": "source-siverc-darkwebinformer-20260622",
+          "quote": "What the seller claims is inside:\n▪️ Company representative names, surnames, and ID card numbers",
+          "shows": "DWI atribuye los contenidos al vendedor y no expone una autenticación externa."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "sucre-site-marker-claim-2023-06-05",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VenariX afirma que el sitio fue desfigurado y el espejo conserva un único adjunto fotográfico de ese mismo post. Ningún texto explica si VenariX obtuvo la captura del servidor o del atacante. La alegación de alteración justifica defacement/C; el espejo no es observación adicional y el marcador no permite fortalecer la atribución a aDriv4.",
+      "checked_sources": [
+        "discovery-source-54c7bef3cde440f99a3d94c1",
+        "discovery-source-b4b22cac72596d6019c3a125"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-54c7bef3cde440f99a3d94c1",
+          "quote": "The official website of the Gobernación del Estado Sucre in Venezuela 🇻🇪 ( @SucreGobierno ), edosucre.gob.ve , has been defaced...",
+          "shows": "El post contiene una afirmación de desfiguración sin describir método de verificación."
+        },
+        {
+          "source_id": "discovery-source-b4b22cac72596d6019c3a125",
+          "quote": "\"type\":\"photo\",\"id\":\"1665826853301395458\",\"url\":\"https://pbs.twimg.com/media/Fx40snhWIAIBVaE.jpg?name=orig\",\"width\":1674,\"height\":962",
+          "shows": "Los metadatos confirman un adjunto de la misma publicación; no una segunda captura independiente."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "syaXlJl-MeXqCHWSKKOoI",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "aRa2ULK3LKhAAkQ_5yYTT": "context"
+        }
+      },
+      "justification": "El mensaje oficial recuperado de CEV reconoce el hackeo y trabajos de recuperación; sustenta A sin identificar técnica y permite mantener outage con el antecedente de IPYS. Univision sólo incluye a la CEV en la oleada. El Pitazo hoy devuelve 403 y su ficha no conserva ninguna afirmación inspeccionada: corresponde a contexto de procedencia, no a relay que respalde el hecho.",
+      "checked_sources": [
+        "audit-src-cev-x-840260732440719360",
+        "B1XJqHTxdKTQjypVUX8UW"
+      ],
+      "unreachable_sources": [
+        "cJSYdiqTflfiRnOibm96c",
+        "aRa2ULK3LKhAAkQ_5yYTT"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-cev-x-840260732440719360",
+          "quote": "Lamentamos informar que la pagina web de la Conferencia Episcopal Venezolana ha sido hackeada. Trabajamos por su recuperación",
+          "shows": "La víctima reconoce un incidente y una recuperación en curso."
+        },
+        {
+          "source_id": "B1XJqHTxdKTQjypVUX8UW",
+          "quote": "hasta el sitio de la Conferencia Episcopal de Venezuela (CEV), que es permanentemente fustigada por el gobierno venezolano.",
+          "shows": "El artículo incluye a CEV, pero no verifica modalidad ni adjudica un operador para ella."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "tax-stamp-malconguerra2-2026-07-03",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El hilo muestra a malconguerra2 como publicador y ofrece registros de timbres; VECERT describe un repositorio JSON en venta y lo conserva como no confirmado. Su lectura de esquemas no demuestra autenticidad ni qué entidad operaba el sistema. Data_leak/C sigue siendo adecuado aunque la víctima exacta y la procedencia regional permanezcan abiertas.",
+      "checked_sources": [
+        "source-taxstamp-darkforums-20260703",
+        "source-taxstamp-vecert-x-20260703"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "source-taxstamp-darkforums-20260703",
+          "quote": "by malconguerra2 - Friday July 3, 2026 at 12:00 AM",
+          "shows": "El foro documenta autoría del anuncio, no la identidad del intruso ni fecha cierta de adquisición."
+        },
+        {
+          "source_id": "source-taxstamp-vecert-x-20260703",
+          "quote": "The attacker is offering a 1.5 GB JSON repository containing 1.5 million confidential records.",
+          "shows": "La acción alegada es una oferta de datos y no una venta de acceso."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "No deducir una sola entidad afectada de las referencias a Miranda, SIARTEC y SENIAT; el análisis de tokens de VECERT tampoco demuestra explotación."
+    },
+    {
+      "id": "tbguardians-antv-2017-07-31",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "PanAm Post y el reportaje histórico de El Pitazo respondieron 403; no obtuve páginas legibles de ninguno. Mantengo la decisión prudente basada en la mención periodística registrada, que no individualiza efecto para ANTV. El mantenimiento de meses antes no basta para declarar falsa una alegación posterior ni para subirla a B; autoría mediática baja sigue siendo lo máximo defendible.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "tbguardians-antv-2017-07-31-source-2",
+        "audit-src-antv-preexisting-maintenance-2016"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "No pude resolver la posible confusión entre mantenimiento previo y ataque posterior."
+    },
+    {
+      "id": "tbguardians-armada-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "defacement",
+        "rsit_category": "information_content_security",
+        "rsit_subcategory": "unauthorised_information_modification",
+        "evidence_reason_es": "Un sitio técnico incluye los dominios de la Armada en una lista de portales cuyo contenido habría sido reemplazado; la prensa también la menciona entre los objetivos, sin verificación individual ni reconocimiento de la Armada.",
+        "evidence_reason_en": "A technical site includes the Navy's domains in a list of portals whose content was reportedly replaced; press reports also name it among the targets, without individual verification or acknowledgement by the Navy."
+      },
+      "justification": "IT Projects define el ataque como Deface, explica el reemplazo de portadas y ofrece inmediatamente la lista de portales atacados, incluidos ambos dominios de Armada. Esa es una modalidad alegada suficiente para el tipo; exigir captura confunde tipo con verificación. BBC/Los Angeles Times no individualiza su comprobación para Armada: mantengo C y atribución mediática baja.",
+      "checked_sources": [
+        "tbguardians-armada-2017-08-07-source-2",
+        "tbguardians-armada-2017-08-07-source-4"
+      ],
+      "unreachable_sources": [
+        "tbguardians-armada-2017-08-07-source-3"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-armada-2017-08-07-source-2",
+          "quote": "En los portales atacados reemplazaron los páginas principales dejando mensajes donde se invitaba a unirse",
+          "shows": "El artículo asigna alteración de contenido a los portales que enumera, incluidos los dominios navales."
+        },
+        {
+          "source_id": "tbguardians-armada-2017-08-07-source-4",
+          "quote": "el Ejército, la Armada y oficinas de Identificación y Extranjería (Saime) y el del control de divisas (Cencoex).",
+          "shows": "BBC incluye Armada, pero sus observaciones posteriores de disponibilidad no la individualizan."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tbguardians-asamblea-nacional-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "tbguardians-asamblea-nacional-2017-08-07-source-1": "victim_or_authority",
+          "tbguardians-asamblea-nacional-2017-08-07-source-6": "victim_or_authority",
+          "tbguardians-asamblea-nacional-2017-08-07-source-4": "independent"
+        }
+      },
+      "justification": "AsambleaVE reconoce el hackeo y Fran Monroy enumera Asamblea entre las caídas. Versión Final conserva el aviso literal de la víctima y debe contar como origen oficial; El Pitazo lo preserva según su ficha, aunque hoy está bloqueado. Runrun conserva observaciones del mensaje visible y del periodista, por lo que supera un relay del atacante. Defacement/A y autoría mediática baja se mantienen.",
+      "checked_sources": [
+        "audit-src-asamblea-2017-x-894585636493066240",
+        "audit-src-asamblea-2017-x-894596214196404225",
+        "tbguardians-asamblea-nacional-2017-08-07-source-6",
+        "tbguardians-asamblea-nacional-2017-08-07-source-4"
+      ],
+      "unreachable_sources": [
+        "tbguardians-asamblea-nacional-2017-08-07-source-1",
+        "tbguardians-asamblea-nacional-2017-08-07-source-3"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-asamblea-2017-x-894585636493066240",
+          "quote": "#ALERTA Informamos que página web de la Asamblea Nacional fue hackeada",
+          "shows": "Es un reconocimiento directo y específico de la víctima."
+        },
+        {
+          "source_id": "audit-src-asamblea-2017-x-894596214196404225",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "El periodista aporta una observación contemporánea de indisponibilidad para Asamblea."
+        },
+        {
+          "source_id": "tbguardians-asamblea-nacional-2017-08-07-source-6",
+          "quote": "\"#ALERTA Informamos que página web de la Asamblea Nacional fue hackeada\", se indicó en la red social.",
+          "shows": "El medio preserva literalmente el reconocimiento oficial y debe clasificarse según esa procedencia."
+        },
+        {
+          "source_id": "tbguardians-asamblea-nacional-2017-08-07-source-4",
+          "quote": "dice el mensaje inicial que se lee al abrir los sitios en internet del Consejo Nacional Electoral (CNE), el Tribunal Supremo de Justicia (TSJ), la Asamblea Nacional (AN, Parlamento), entre otras.",
+          "shows": "La crónica describe contenido visible en el portal legislativo y no sólo una lista de objetivos."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tbguardians-bancaribe-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La única URL de Bancaribe devolvió 403; no pude contrastar el artículo actual. La mención registrada no asigna al banco una alteración, caída ni acceso concreto, y los mensajes de campaña descritos no lo nombran. Conservar other/undetermined y C evita inferir el efecto de otros objetivos; la atribución editorial de baja confianza sigue limitada a esa lista.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "tbguardians-bancaribe-2017-08-07-source-1"
+      ],
+      "evidence": [],
+      "confidence": "low"
+    }
+  ]
+}

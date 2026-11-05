@@ -1,0 +1,3 @@
+{ "batch": "22", "default": "accept", "decisions": {
+	"VJP6uzzISiTQmDVWfIijq": { "decision": "reject", "note": "The record is a cyber incident; the blackout is real but its cyber cause is exactly what is contested. A would imply a confirmed cyberattack. D stays." }
+} }

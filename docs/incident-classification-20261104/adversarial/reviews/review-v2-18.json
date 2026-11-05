@@ -1,0 +1,541 @@
+{
+  "batch": "18",
+  "reviews": [
+    {
+      "id": "tbguardians-movistar-web-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Fran Monroy's fetched post explicitly names Movistar among pages down, and Runrun.es embeds that same report. This supports an observed portal outage at B, without proving DDoS or mobile-network effects. The low media-based actor attribution remains appropriately qualified.",
+      "checked_sources": [
+        "audit-src-movistar-x-894596214196404225",
+        "tbguardians-movistar-web-2017-08-07-source-1"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-movistar-x-894596214196404225",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "Journalist's contemporaneous report includes Movistar."
+        },
+        {
+          "source_id": "tbguardians-movistar-web-2017-08-07-source-1",
+          "quote": "El periodista especializado en tecnología, Fran Monroy, informó a través de Twitter",
+          "shows": "Runrun attributes the target list to the journalist rather than a separate measurement."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tbguardians-mppeuct-2017-07-31",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Espacio Público names the full ministry in a list attributed to the group's Twitter account. Its general assertion of illegal entry gives no individual portal state, while the 16:00 availability observation singles out other institutions. C and undetermined remain defensible; PanAm could not be retrieved.",
+      "checked_sources": [
+        "tbguardians-mppeuct-2017-07-31-source-1"
+      ],
+      "unreachable_sources": [
+        "tbguardians-mppeuct-2017-07-31-source-2"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-mppeuct-2017-07-31-source-1",
+          "quote": "Los The Binary Guardians ingresaron a las páginas web de manera ilegal y fueron listando en su cuenta en Twitter los sitios vulnerados:",
+          "shows": "The ministry list is relayed from the actor; no ministry-specific effect is demonstrated."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "tbguardians-pnb-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "BBC Mundo's article preserved by the LA Times explicitly says it checked portals and found the Policía Nacional site still offline. That independently observed effect sustains B and availability/outage, while neither mechanism nor technical attribution follows. The EFE page returned 403.",
+      "checked_sources": [
+        "tbguardians-pnb-2017-08-07-source-4"
+      ],
+      "unreachable_sources": [
+        "tbguardians-pnb-2017-08-07-source-3"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-pnb-2017-08-07-source-4",
+          "quote": "Según pudo comprobar BBC Mundo, varios de los portales atacados ya habían vuelto funcionar aunque muchos otros permanecían fuera de línea como el Cencoex, y el sitio de la Policía Nacional de Venezuela.",
+          "shows": "BBC states a first-hand availability check identifying PNB."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tbguardians-presidencia-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "defacement",
+        "rsit_category": "information_content_security",
+        "rsit_subcategory": "unauthorised_information_modification",
+        "evidence_reason_es": "Un sitio técnico incluye presidencia.gob.ve en una lista de portales cuyo contenido habría sido reemplazado; un medio también informó su restauración. No hay verificación independiente del contenido alterado ni confirmación de la Presidencia.",
+        "evidence_reason_en": "A technical site includes presidencia.gob.ve in a list of portals whose content was reportedly replaced; an outlet also reported its restoration. There is no independent verification of the altered content or confirmation from the Presidency."
+      },
+      "justification": "IT Projects calls the incident Deface, describes homepage replacement and explicitly lists Presidencia.gob.ve. This is enough to classify the reported effect even without proving it. IBTimes separately reports restoration of the president's homepage but gives no independent acquisition; retain C and low media attribution.",
+      "checked_sources": [
+        "tbguardians-presidencia-2017-08-07-source-2",
+        "tbguardians-presidencia-2017-08-07-source-4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "tbguardians-presidencia-2017-08-07-source-2",
+          "quote": "En los portales atacados reemplazaron los páginas principales dejando mensajes donde se invitaba a unirse",
+          "shows": "The list including Presidencia is explicitly associated with altered homepages, making the claimed type defacement."
+        },
+        {
+          "source_id": "tbguardians-presidencia-2017-08-07-source-4",
+          "quote": "While a number of the compromised websites remained offline late into Monday 7 August, the homepage dedicated to the president was later restored.",
+          "shows": "Reports recovery but does not establish a measured outage or independent defacement verification."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "tbguardians-saime-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "defacement",
+        "rsit_category": "information_content_security",
+        "rsit_subcategory": "unauthorised_information_modification",
+        "evidence_reason_es": "Un sitio técnico enumera saime.gob.ve entre los portales de una campaña descrita como reemplazo de páginas principales; otros medios repiten su inclusión. No hay verificación independiente de ese efecto en SAIME ni confirmación del organismo.",
+        "evidence_reason_en": "A technical site lists saime.gob.ve among the portals of a campaign described as homepage replacement; other outlets repeat its inclusion. There is no independent verification of that effect at SAIME or confirmation from the agency."
+      },
+      "justification": "The fetched IT Projects article puts saime.gob.ve in its attacked-portals list directly after describing Deface and replacement of homepages. The claim therefore specifies a type, although it remains unverified. BBC only names SAIME among targets and checks other portals, so it does not raise SAIME to B.",
+      "checked_sources": [
+        "tbguardians-saime-2017-08-07-source-2",
+        "tbguardians-saime-2017-08-07-source-4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "tbguardians-saime-2017-08-07-source-2",
+          "quote": "El ataque fue del tipo Deface, con carácter reivindicativo político, lo que sería hacktivismo.",
+          "shows": "The article specifies the claimed modality for its list, including SAIME."
+        },
+        {
+          "source_id": "tbguardians-saime-2017-08-07-source-4",
+          "quote": "la Policía Nacional (PNB), el Ejército, la Armada y oficinas de Identificación y Extranjería (Saime)",
+          "shows": "BBC includes SAIME as a target but does not independently test its effect."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "tbguardians-tsj-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "tbguardians-tsj-2017-08-07-source-5": "independent"
+        }
+      },
+      "justification": "Runrun's EFE text describes the message seen on opening the TSJ site, rather than merely repeating a hacker's assertion. Its origin should therefore be independent just like the equivalent EFE cable. Monroy also names TSJ as down. B and defacement hold despite the El Economista failure; attribution remains low.",
+      "checked_sources": [
+        "audit-src-tsj-x-894596214196404225",
+        "tbguardians-tsj-2017-08-07-source-5"
+      ],
+      "unreachable_sources": [
+        "tbguardians-tsj-2017-08-07-source-3"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-tsj-2017-08-07-source-5",
+          "quote": "dice el mensaje inicial que se lee al abrir los sitios en internet del Consejo Nacional Electoral (CNE), el Tribunal Supremo de Justicia (TSJ)",
+          "shows": "EFE's reproduced reporting describes viewed altered content on the specific court site."
+        },
+        {
+          "source_id": "audit-src-tsj-x-894596214196404225",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.",
+          "shows": "Separately reports TSJ's availability loss."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tbguardians-viceministerio-africa-2017-08-07",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "defacement",
+        "rsit_category": "information_content_security",
+        "rsit_subcategory": "unauthorised_information_modification",
+        "evidence_reason_es": "Un sitio técnico incluye viceministerioparaafrica.gob.ve en una lista de portales cuyo contenido habría sido reemplazado durante la campaña. No hay captura independiente del portal ni confirmación del organismo.",
+        "evidence_reason_en": "A technical site includes viceministerioparaafrica.gob.ve in a list of portals whose content was reportedly replaced during the campaign. There is no independent capture of the portal or confirmation from the agency."
+      },
+      "justification": "The archived IT Projects page explicitly lists viceministerioparaafrica.gob.ve beneath its account of homepage replacement with political messages. That is a reported defacement effect, sufficient for type under the GUIDE even though it supplies no independent victim-specific verification. Keep C and the low media attribution; El Pitazo is blocked.",
+      "checked_sources": [
+        "tbguardians-viceministerio-africa-2017-08-07-source-2"
+      ],
+      "unreachable_sources": [
+        "tbguardians-viceministerio-africa-2017-08-07-source-1"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-viceministerio-africa-2017-08-07-source-2",
+          "quote": "En los portales atacados reemplazaron los páginas principales dejando mensajes donde se invitaba a unirse",
+          "shows": "Describes the claimed effect for the attacked-domain list that includes the viceministry."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "tbguardians-vtv-2017-07-31",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CNN's preserved WRAL article says it checked VTV and found it out of service around 11:00, which independently corroborates a temporary outage. HispanTV reports normal operation later but derives the attack allegation from another outlet. Neither proves a broadcast-signal compromise, and low actor-claim attribution is correct.",
+      "checked_sources": [
+        "tbguardians-vtv-2017-07-31-source-1",
+        "tbguardians-vtv-2017-07-31-source-4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "tbguardians-vtv-2017-07-31-source-1",
+          "quote": "CNN comprobó que la de VTV aún estaba fuera de servicio hacia las 11 de la mañana (hora local), aunque las demás funcionaban.",
+          "shows": "Independent target-specific observation supports B/outage."
+        },
+        {
+          "source_id": "tbguardians-vtv-2017-07-31-source-4",
+          "quote": "De momento, las dos páginas han vuelto a funcionar con normalidad.",
+          "shows": "Later recovery reporting limits the outage claim."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "teamhdp-bancamiga-account-data-claim-2024-08-04",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Data Confirmada introduces the alleged 8,000 accounts and points to HdpYes messages without explaining validation. Ciudad Gótica repeats Data Confirmada and explicitly admits incomplete verification. Publication of bank-labelled material does not authenticate a bank breach: data_leak/C and low claimed responsibility remain appropriate.",
+      "checked_sources": [
+        "audit-src-teamhdp-bancamiga-account-data-claim-2024-08-04-1",
+        "audit-src-teamhdp-bancamiga-account-data-claim-2024-08-04-2"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-teamhdp-bancamiga-account-data-claim-2024-08-04-1",
+          "quote": "Esto al parecer ha sido el principal motivo por el cual el reconocido grupo de Hackers Venezolanos reveló datos de al menos 8.000 cuentas bancarias de esta entidad financiera.",
+          "shows": "Reports the claimed disclosure without validation method."
+        },
+        {
+          "source_id": "audit-src-teamhdp-bancamiga-account-data-claim-2024-08-04-2",
+          "quote": "Aunque aún no se ha confirmado la veracidad de toda la información",
+          "shows": "The dependent outlet acknowledges a verification gap."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "teamhdp-tsj-access-claim-2024-08-04",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ciudad Gótica describes videos with apparent access data that seem to correspond to TSJ, not independently established intrusion or a verified database disclosure. The archived claimant post could not be retrieved, but its stored provenance is clear. Intrusion/C remains justified and TeamHDP's actor-claim link must remain low.",
+      "checked_sources": [
+        "audit-src-teamhdp-tsj-access-claim-2024-08-04-1"
+      ],
+      "unreachable_sources": [
+        "audit-row170-hdpyes-1820226112070537420"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-teamhdp-tsj-access-claim-2024-08-04-1",
+          "quote": "videos con aparentes datos de acceso que parecen corresponder al sitio web del Tribunal Supremo de Justicia (TSJ) de Venezuela.",
+          "shows": "Only apparent access evidence is reported, without testing credentials."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "televen-satellite-admin-claim-2024-08-09",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "FxTwitter preserves White_Hunters' assertion of being inside Televen and controlling an administrator device, explicitly naming both CyberHuntersOp and Anonymous. Intrusion is defensible as the principal claim despite alleged disconnection. Televen's TDA notice and normal-website notice concern different surfaces and cannot confirm or dispute that access; retain C.",
+      "checked_sources": [
+        "discovery-source-0431f06d36ddadf72cb4503e",
+        "discovery-source-34feb2c3e837d1b396980329",
+        "discovery-source-ad1133f5ab761fc8ff95687d"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-0431f06d36ddadf72cb4503e",
+          "quote": "Estamos dentro de #TELEVEN y hemos desconectado el circuito de red en el satélite!",
+          "shows": "Actor claims access plus disconnection; the same post names Anonymous."
+        },
+        {
+          "source_id": "discovery-source-34feb2c3e837d1b396980329",
+          "quote": "debido a problemas técnicos ajenos a nuestra planta no nos encontramos al aire por el servicio de Televisión Digital Abierta (TDA).",
+          "shows": "Acknowledges a TDA problem without establishing the alleged administrator compromise."
+        },
+        {
+          "source_id": "discovery-source-ad1133f5ab761fc8ff95687d",
+          "quote": "Corporación Televen informa que su página web Televen.com funciona con total normalidad",
+          "shows": "Website status is not a denial of satellite-device access."
+        }
+      ],
+      "confidence": "high",
+      "notes": "The primary post does name Anonymous. Keep the satellite claim distinct from the TDA and web-maintenance record."
+    },
+    {
+      "id": "tourism-ministry-2026-06",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DailyDarkWeb says a threat actor claims to sell the Mintur database and repeatedly labels the contents alleged. The FxTwitter response reproduces that publication, not an examination of the purported records. This is a data-sale claim at C; generic analyst comments about tourism data cannot raise its evidence level.",
+      "checked_sources": [
+        "discovery-source-b11bff305518f79c7758fd25",
+        "discovery-source-f38a56bfd552e43e77c2d53d"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-b11bff305518f79c7758fd25",
+          "quote": "Threat actor claims to be selling a database allegedly originating from mintur.gob.ve",
+          "shows": "The monitor attributes the sale to an unnamed claimant."
+        },
+        {
+          "source_id": "discovery-source-f38a56bfd552e43e77c2d53d",
+          "quote": "Exposed data allegedly includes contact information, email addresses, phone numbers, tourism inquiries, and booking-related records",
+          "shows": "The mirror retains the allegation qualifiers and adds no authentication."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tu67M26YKuaan8PUYVc5t",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DWI reports GordonFreeman distributing alleged payroll data under the L4TAMFUCK3R$ banner and explicitly calls the claim unverified. The inaccessible forum does not undermine the documented existence of the allegation, but no fetched source tests its API extraction or employee counts. Data leak/C and both low claim links remain sound.",
+      "checked_sources": [
+        "audit-src-tu67M26YKuaan8PUYVc5t-2"
+      ],
+      "unreachable_sources": [
+        "wFln1fzZx5N2-s7fNJMyi"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-tu67M26YKuaan8PUYVc5t-2",
+          "quote": "claiming to have extracted payroll data via a query API following a full compromise of a government system.",
+          "shows": "The API extraction is expressly presented as the actor's claim."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tuyeros-sale-claim-2026-01-09",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "discovery-geeksforgeeks-alias",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "DWI and its mirror describe a $300 data-sale offer naming GeeksforGeeks. They do not say this alias performed the underlying extraction; the evidenced role is offering the material, so facilitator with low media attribution better fits section 5. The claimed sale still belongs to data_leak/C, not ransomware or verified theft.",
+      "checked_sources": [
+        "discovery-source-00017d03a2059cc972987534",
+        "discovery-source-dc727077b35245583e8fcf3b"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-00017d03a2059cc972987534",
+          "quote": "Threat actor allegedly selling data from https://t.co/44e2CFsTcj",
+          "shows": "Describes a sale allegation rather than substantiated extraction."
+        },
+        {
+          "source_id": "discovery-source-dc727077b35245583e8fcf3b",
+          "quote": "Threat actor allegedly selling data from http://tuyerosnetworks.com",
+          "shows": "The mirror identifies the offered dataset's target, without verifying seller responsibility for compromise."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "u7ljGln6-R5Ofk7VVcVJG",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VE sin Filtro describes false DNS responses, the look-alike domain and differences in its registration form. Those are investigator observations supporting B and fraud/phishing, rather than merely a relay. Its published reasoning ties the redirection to state-owned CANTV, supporting medium researcher attribution while leaving government direction and submitted-data totals unproved.",
+      "checked_sources": [
+        "a2qkZp2ugNcLKvfFw_9xB"
+      ],
+      "unreachable_sources": [
+        "-ySLdO_3RXt_kqdt7QdsW"
+      ],
+      "evidence": [
+        {
+          "source_id": "a2qkZp2ugNcLKvfFw_9xB",
+          "quote": "By 19:26 2020-04-26 (VET), at the latest, CANTV’s DNS server began to reply with this false information",
+          "shows": "Gives a timed technical observation identifying the DNS infrastructure."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ucab-credentials-2026-09-20",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "discovery-linxprodx",
+            "action": "keep",
+            "incident_role": "perpetrator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "VECERT's fetched alert associates UCAB's Human Talent portal with a global credential dump while marking its status unreviewed and unconfirmed. This sustains data_leak/C and relay origins. LinxProdX is attributed by VECERT, with no preserved self-attribution here, so the link basis should be media_report at low confidence.",
+      "checked_sources": [
+        "discovery-source-7bd95cf1e43f84d39b9e46e4",
+        "discovery-source-65d3d35a57dde6ccea337f00"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-7bd95cf1e43f84d39b9e46e4",
+          "quote": "[STATUS: MALICIOUS ACTIVITY / UNREVIEWED / UNCONFIRMED / SOURCE: CYBERCRIME FORUMS / DATE: SEPTEMBER 20, 2026]",
+          "shows": "The alert disclaims confirmation of the reported credentials."
+        },
+        {
+          "source_id": "discovery-source-65d3d35a57dde6ccea337f00",
+          "quote": "Centralized cyber-intelligence monitoring has detected a massive collection and leak of access credentials for WordPress login panels (/wp-login.php), attributed to the threat actor LinxProdX.",
+          "shows": "The monitor supplies attribution without presenting an actor-authored claim or technical assessment."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "university-access-claim-2026-01-03",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "discovery-dead-unidentified-alias",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "DWI identifies dead as the seller of alleged MySQL access and says there are no samples. The mirrored post adds no proof of a working connection or the university's identity. An access offer is intrusion/C, but the supported actor role is an access broker rather than a demonstrated intruder; use facilitator and low media attribution.",
+      "checked_sources": [
+        "discovery-source-58bc60817b99f7d3083226b2",
+        "discovery-source-655cf28aeb6bb557a16f28c9"
+      ],
+      "unreachable_sources": [
+        "vecert-dates-source-9aae10def4190246bb6b8717"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-58bc60817b99f7d3083226b2",
+          "quote": "Threat actor claims to be selling MySQL database access to a Venezuelan university on a dark web forum.",
+          "shows": "The reported activity is initial-access brokering, without victim identification."
+        },
+        {
+          "source_id": "discovery-source-655cf28aeb6bb557a16f28c9",
+          "quote": "The seller is offering direct database access to an unnamed Venezuelan university with claimed annual revenue of $325.3 million.",
+          "shows": "Seller and commercial claims are all the dependent mirror establishes."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The university remains unidentified; do not infer it from the revenue figure."
+    },
+    {
+      "id": "unnamed-venezuela-equipment-supplier-rdp-2026-07-24",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "discovery-initvector-alias",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "The live DWI page now contains the full text and says the advertised access includes an AD user account, remote tools and roughly 2TB of accessible data, explicitly unverified. FxTwitter remains truncated. This is an intrusion/access-sale claim, not a published-data leak; InitVector's documented seller role warrants facilitator and low media attribution.",
+      "checked_sources": [
+        "discovery-source-987cdc62be355f190757afa8",
+        "discovery-source-af7d279b0ab32ef8c6b94557"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-987cdc62be355f190757afa8",
+          "quote": "The advertised access allegedly includes an Active Directory user account on a Windows Server 2012 R2 system",
+          "shows": "Specifies alleged access without independently validating it or identifying the company."
+        },
+        {
+          "source_id": "discovery-source-af7d279b0ab32ef8c6b94557",
+          "quote": "A forum actor claims to be selling remote access to the network of a Venezuelan company that supplies industrial, agricultural, and household equipment.",
+          "shows": "Mirror supports an access broker role, not proof of the underlying intruder."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The live X text is longer than the stored dossier and mirror; it still says the claim is unverified. No basis to identify GENPAR as victim."
+    },
+    {
+      "id": "upel-el-farado-2025-05-28",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DWI's UPEL page exposes only basic metadata and a subscriber gate; its generic promise of verified posts is not validation of this incident. The later mirrored overview explicitly lists UPEL under el_farado's threat-actor claims, supporting low media attribution but no independent confirmation. Data_leak/C and relay origins therefore hold.",
+      "checked_sources": [
+        "discovery-source-2aecc6a2dcf28328072b846e",
+        "discovery-source-2cc39863753c76c890b85c14"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-2aecc6a2dcf28328072b846e",
+          "quote": "This post is for subscribers on the Plus, Pro and Elite tiers only",
+          "shows": "The public page does not expose the substantive claim evidence."
+        },
+        {
+          "source_id": "discovery-source-2cc39863753c76c890b85c14",
+          "quote": "Claim URLs are provided to paid platform subscribers. Consider subscribing at http://darkwebinformer.com.",
+          "shows": "The actor overview relays claims without making original sources or validation public."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "v42LSGfpbVEBlqV9138Mb",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "claimed",
+        "evidence_reason_es": "Las fuentes legibles reproducen la reivindicación de Cyber Hunters y Anonymous sobre el portal del CICPC. La página archivada del medio al que se atribuye una comprobación independiente devolvió texto ilegible, por lo que esa observación no pudo verificarse en esta revisión.",
+        "evidence_reason_en": "The readable sources reproduce Cyber Hunters and Anonymous's claim about the CICPC portal. The archived page of the outlet credited with an independent check returned unreadable text, so that observation could not be verified in this review."
+      },
+      "justification": "White_Hunters names CICPC in its CyberHunters/Anonymous claim, and Hexa Legal expressly attributes its list to that account. El Estímulo returned corrupted binary text on both attempts, not a readable observation. I propose C conservatively pending recovery of the reported check; outage remains the claimed effect and actor confidence stays low.",
+      "checked_sources": [
+        "audit-row153-whitehunters-1819230517708882210",
+        "tq5T4xvl5XlBw7d7shvGK"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row153-whitehunters-1819230517708882210",
+          "quote": "El grupo #CyberHunters y #Anonymous ha explotado más de 325 sitios web en Venezuela",
+          "shows": "Primary self-attribution is readable but does not establish cause or observed availability."
+        },
+        {
+          "source_id": "tq5T4xvl5XlBw7d7shvGK",
+          "quote": "Anonymous publicó a través de la cuenta de X de Cyber Hunters ( @White_Hunters ) una lista de portales del gobierno venezolano que supuestamente fueron hackeados por ellos",
+          "shows": "Hexa identifies its information as the actor's target list, not an independent check."
+        }
+      ],
+      "confidence": "low",
+      "notes": "66tIBaFrKjkBDfMxgXWmu was attempted twice with fetch.py (second with --force); status says ok but saved text is corrupted binary, so it is neither claimed as checked nor listed as an HTTP-unreachable source. Stored notes describe an independent observation, which would restore B if readable evidence is recovered. Cyber Hunters is named alongside Anonymous but has no actor link; no new link invented."
+    }
+  ]
+}

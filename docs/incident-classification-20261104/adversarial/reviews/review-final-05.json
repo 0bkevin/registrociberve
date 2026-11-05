@@ -1,0 +1,645 @@
+{
+  "batch": "05",
+  "reviews": [
+    {
+      "id": "kfc-malconguerra2-claim-2026-10-13",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El hilo de DarkForums contiene el anuncio de malconguerra2 y un bloque JSON presentado como muestra, pero ninguna autenticación de clientes o procedencia. DailyDarkWeb describe una oferta de octubre de 2025, no valida la de 2026. Mantengo filtración/C y el papel de facilitador: publicar un conjunto no acredita haberlo extraído.",
+      "checked_sources": [
+        "kfc-malconguerra2-claim-2026-10-13-source-original",
+        "kfc-malconguerra2-claim-2026-10-13-source-ddw-2025"
+      ],
+      "unreachable_sources": [
+        "kfc-malconguerra2-claim-2026-10-13-source-vecert-12367"
+      ],
+      "evidence": [
+        {
+          "source_id": "kfc-malconguerra2-claim-2026-10-13-source-original",
+          "quote": "by malconguerra2 - Tuesday October 13, 2026 at 10:37 PM \n malconguerra2 \n V.I.P \n Posts: 50 \n Threads: 44 \n Joined: Sep 2025 \n Reputation: \n 6 \n #1 \n 13-10-26, 10:37 PM \n VEN EZU E",
+          "shows": "Identifica al anunciante del hilo; no acredita autoría de una intrusión."
+        },
+        {
+          "source_id": "kfc-malconguerra2-claim-2026-10-13-source-ddw-2025",
+          "quote": "According to a post dated October 8, 2025, the threat actor is offering a database containing 1,067,291 records related to customers and their orders.\n The actor claims the 405 MB",
+          "shows": "Se refiere a octubre de 2025 y sirve sólo de antecedente para este anuncio."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La página recuperada sí muestra SAMPLE JSON y campos de pedidos; el dossier limita su observación anterior a metadatos. No autentica esos valores. La posible reutilización de ofertas de 2025/julio de 2026 sigue sin resolverse. VECERT inaccesible."
+    },
+    {
+      "id": "culture-photos-claim-2026-09-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT y Dark Web Informer describen retratos y un supuesto conjunto ministerial, pero ambos niegan verificación independiente de su origen. La copia de FxTwitter conserva el mismo aviso y no añade un observador. Se sostienen data_leak/C, las procedencias relay y la vinculación de malconguerra2 como publicador, sin atribuirle extracción probada.",
+      "checked_sources": [
+        "discovery-source-cb0e1f66e720cf046f6a519b",
+        "discovery-source-1b84d419259bb851ff8c8d8d",
+        "discovery-source-2cb798d7066bc0f2817e9e51"
+      ],
+      "unreachable_sources": [
+        "discovery-source-068caf0edc7cd937645c38a4"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-cb0e1f66e720cf046f6a519b",
+          "quote": "Cyber ​​intelligence monitoring has identified a new post attributed to the actor malconguerra2, who claims to have obtained and published a set of photographs allegedly belonging",
+          "shows": "El monitor relata un post ajeno y no autentica la procedencia de las fotos."
+        },
+        {
+          "source_id": "discovery-source-1b84d419259bb851ff8c8d8d",
+          "quote": "⚠️ The incident remains UNCONFIRMED INDEPENDENTLY. The publication demonstrates the existence of the claim and a visual sample, but does not yet confirm the exact origin of the ima",
+          "shows": "La copia del mismo aviso conserva sus límites de verificación."
+        },
+        {
+          "source_id": "discovery-source-2cb798d7066bc0f2817e9e51",
+          "quote": "The actor published a preview showing numerous individual portrait images and claims the complete collection contains more than 26,000 files.\n⠀\nA sample download is also advertised",
+          "shows": "La vista previa se describe como material del reclamante, no como fotos ministeriales autenticadas."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Imago no pudo recuperarse. La expresión obtained no basta por sí sola para convertir al publicador en autor de una intrusión."
+    },
+    {
+      "id": "tbguardians-cencoex-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "BBC Mundo, reproducida por Los Angeles Times, afirma expresamente que comprobó CENCOEX fuera de línea. IT Projects sólo asigna defacement a una lista general de campaña. La observación individual sostiene interrupción/B; dos corresponde a la campaña de ataque alegada, sin introducir DDoS. La atribución periodística de baja confianza sigue siendo adecuada.",
+      "checked_sources": [
+        "tbguardians-cencoex-2017-08-07-source-2",
+        "tbguardians-cencoex-2017-08-07-source-4"
+      ],
+      "unreachable_sources": [
+        "tbguardians-cencoex-2017-08-07-source-1",
+        "tbguardians-cencoex-2017-08-07-source-3"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-cencoex-2017-08-07-source-2",
+          "quote": "El ataque fue del tipo Deface, con carácter reivindicativo político, lo que sería hacktivismo.\n En los portales atacados reemplazaron los páginas principales dejando mensajes donde",
+          "shows": "Describe la modalidad general de campaña; no demuestra alteración particular de CENCOEX."
+        },
+        {
+          "source_id": "tbguardians-cencoex-2017-08-07-source-4",
+          "quote": "Según pudo comprobar BBC Mundo, varios de los portales atacados ya habían vuelto funcionar aunque muchos otros permanecían fuera de línea como el Cencoex, y el sitio de la Policía",
+          "shows": "Documenta una comprobación periodística de indisponibilidad del portal individual."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La confirmación del portavoz del CNE en BBC corresponde a otra víctima, no a CENCOEX. Dos fuentes quedaron inaccesibles."
+    },
+    {
+      "id": "sHT52nWrOjrrm_Y6wGYHT",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Diario Contraste y Versión Final repiten una venta atribuida a MDGhost y dicen que no hay respuesta confirmatoria de Credicard. Aunque VECERT enumera campos de una supuesta muestra, no acredita su autenticidad. Conservo filtración/C y relay en las tres fuentes. Los medios sí atribuyen al actor el compromiso de infraestructura, por lo que perpetrator/media_report/low es defendible.",
+      "checked_sources": [
+        "a6qpuwMmGR_bfCdYcMD84",
+        "n7o42Qki7Dnasf1RFnT1I",
+        "audit-src-mdghost-vecert-20260704"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "a6qpuwMmGR_bfCdYcMD84",
+          "quote": "Una posible filtración masiva de datos está generando alarma en el sistema financiero venezolano. Un grupo de amenazas conocido como «MDGhost», asociado a The BlackH4t, afirma habe",
+          "shows": "Relata la alegación de compromiso y venta atribuida a MDGhost, sin comprobación propia."
+        },
+        {
+          "source_id": "n7o42Qki7Dnasf1RFnT1I",
+          "quote": "Hasta el momento, el Consorcio Credicard no ha emitido un comunicado público confirmando o negando la autenticidad de la presunta filtración.\n Tampoco se conocen pronunciamientos d",
+          "shows": "Reconoce que ni víctima ni reguladores habían confirmado la autenticidad."
+        },
+        {
+          "source_id": "audit-src-mdghost-vecert-20260704",
+          "quote": "Threat actor MDGhost (associated with The BlackH4t) has put up for sale a database containing over 5,000,000 r… / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n VECERT Analyze",
+          "shows": "VECERT informa de una oferta ajena, no de una validación del conjunto."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El aviso contiene May 14, 2026 aunque su fecha visible es May 13. No se infiere un segundo actor por la asociación nominal con The BlackH4t."
+    },
+    {
+      "id": "Gl-XwlbP22xVEbQyv4m8i",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La ficha de Dark Web Informer atribuye el anuncio JSON de 315.000 a malconguerra2; su X anterior describe 320.000 y LinkedIn repite la ficha posterior. Nada recuperado verifica procedencia o extracción. Mantengo filtración/C, fuentes relay y facilitador de baja confianza; dos anuncios distintos no demuestran que alguno sea falso.",
+      "checked_sources": [
+        "dpQfw9tH3-DEwPiA5G47l",
+        "3ksWMVOIuQa4WJbOam3CA",
+        "WoccProi4FTOGfPnZ-Bxp"
+      ],
+      "unreachable_sources": [
+        "audit-src-fevp-cst-20260706"
+      ],
+      "evidence": [
+        {
+          "source_id": "dpQfw9tH3-DEwPiA5G47l",
+          "quote": "A threat actor using the handle malconguerra2 posted a listing claiming to have leaked confidential data from the Venezuelan School of Planning Foundation (FEVP / Escuela Venezolan",
+          "shows": "Describe una publicación atribuida al alias, sin probar quién extrajo los registros."
+        },
+        {
+          "source_id": "3ksWMVOIuQa4WJbOam3CA",
+          "quote": "The alleged breach contains 320,000 records of university students from socialist entities, including cédula… / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n Dark Web Informe",
+          "shows": "El aviso previo utiliza otro conteo y categorías, sin validación independiente."
+        },
+        {
+          "source_id": "WoccProi4FTOGfPnZ-Bxp",
+          "quote": "A 217 MB dataset with 315,000 records from Venezuela&#039;s School of Planning Foundation (FEVP) leaked by threat actor malconguerra2, exposing sensitive info including national ID",
+          "shows": "La publicación LinkedIn agrega el mismo relato de 315.000, sin comprobación propia."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El X recuperado no nombra a GordonFreeman en su texto visible; el dossier lo sitúa en la imagen de otro anuncio. No añado su enlace a este incidente ni fusiono ambos conjuntos sin una cita verificable que lo justifique. Cybersecurity Times inaccesible."
+    },
+    {
+      "id": "kfc-vleakz-claim-2026-07-20",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El resumen de VECERT presenta el caso 14898 como preparación de divulgación y dice que el dump de vLeakz está listo pero sin confirmar. FxTwitter reproduce ese resumen. Darknetsearch relata el antecedente de iDaddy, sin enlazarlo a julio. Conservo data_leak/C y el rol facilitador/media_report/low: la posesión alegada no equivale a intrusión demostrada.",
+      "checked_sources": [
+        "discovery-source-5330297df1df2fd841968d23",
+        "discovery-source-386248f28980a6a46af5f45f",
+        "discovery-source-19363a8762a21456de6c30df"
+      ],
+      "unreachable_sources": [
+        "discovery-source-2eac1c9b82c12d2496554bb3"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-5330297df1df2fd841968d23",
+          "quote": "Case #14898 — 🇻🇪 Preparation for a data leak of KFC Venezuela customers\nThreat Actor: vLeakz\nSocial Impact: The early warning signal regarding the KFC mass-consumption franchise in",
+          "shows": "El caso concreto describe una amenaza con supuesto dump preparado, no una publicación autenticada."
+        },
+        {
+          "source_id": "discovery-source-386248f28980a6a46af5f45f",
+          "quote": "The Kaduu team’s discovery of the KFC Venezuela data breach exemplifies the value of such proactive defense.\n 🛠️ How KFC Venezuela Might Respond \n Although KFC Venezuela has not ye",
+          "shows": "El artículo trata el antecedente contextual de KFC, no verifica la amenaza de vLeakz."
+        },
+        {
+          "source_id": "discovery-source-19363a8762a21456de6c30df",
+          "quote": "Case #14898 — 🇻🇪 Preparation for a data leak of KFC Venezuela customers\\n\\nThreat Actor: vLeakz\\n\\nSocial Impact: The early warning signal regarding the KFC mass-consumption franch",
+          "shows": "El espejo conserva el mismo aviso de VECERT, no una segunda corroboración."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El original de vLeakz no está entre las fuentes; Cybersecuritynews no cargó. No se puede resolver la relación entre las ofertas KFC mediante cantidades o alias."
+    },
+    {
+      "id": "anonvz-policia-vargas-op15o-defacement-2013-10-16",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-anonvz-policia-vargas-op15o-defacement-2013-10-16-3": "context"
+        }
+      },
+      "justification": "HackRead afirma que todos los portales enumerados aún mostraban la página alterada, incluyendo Vargas; TechWorm también describe páginas visibles. Eso sostiene defacement/B y autoría sólo reivindicada. Sin embargo, el supuesto post contemporáneo de elhacker devuelve un índice de noticias actuales: su origen debe ser contexto, no relay probatorio de este caso.",
+      "checked_sources": [
+        "audit-src-anonvz-policia-vargas-op15o-defacement-2013-10-16-1",
+        "audit-src-anonvz-policia-vargas-op15o-defacement-2013-10-16-2",
+        "audit-src-anonvz-policia-vargas-op15o-defacement-2013-10-16-3",
+        "audit-src-anonvz-policia-vargas-op15o-defacement-2013-10-16-4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-anonvz-policia-vargas-op15o-defacement-2013-10-16-1",
+          "quote": "At the time of publishing this article, all websites were hacked and displaying deface page left by the hackers. \n Follow @HackRead \n Comments\n comments\n Tweet \n Share \n ‹ Previous",
+          "shows": "La observación declarada al publicar sostiene corroboración del contenido alterado."
+        },
+        {
+          "source_id": "audit-src-anonvz-policia-vargas-op15o-defacement-2013-10-16-2",
+          "quote": "La secci�n que deseas visualizar no existe (Error 404 NOT FOUND) o a�n no ha sido creada.\n Si crees que es es un error puedes contactar con el administrador en webmaster@elhacker.n",
+          "shows": "La respuesta visible es una página de error y no prueba el ataque policial."
+        },
+        {
+          "source_id": "audit-src-anonvz-policia-vargas-op15o-defacement-2013-10-16-3",
+          "quote": "Un ciberataque altera las c�maras frigor�ficas del banco central de sangre de Francia \n Piratean la temperatura de frigor�ficos y congeladores de decenas de supermercados de B�lgic",
+          "shows": "El destino ofrece noticias actuales ajenas a Vargas, no la republicación histórica."
+        },
+        {
+          "source_id": "audit-src-anonvz-policia-vargas-op15o-defacement-2013-10-16-4",
+          "quote": "At the time of writing the Article, most of the websites were still showing the deface page. \n The group tweeted and posted several messages by their official Accounts on social ne",
+          "shows": "La nota declara observación de páginas aún alteradas, aunque no preserva un espejo policial."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El enlace elhacker de trucos es un 404 servido con HTTP 200; el foro ahora muestra noticias de 2026. TechWorm imprime September 13, 2018 pese a su ruta 2013/10: revisar la cronología editorial sin trasladarla a fecha de ataque."
+    },
+    {
+      "id": "h5WDJHHBBnm67pkYOUoEW",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VenariX sólo usa hackea y nombra SEDATEZ, sin afirmar caída, modificación o robo de datos. El estado de Wond3rGhost muestra suspensión y no permite leer la reivindicación. Mantengo undetermined/C: convertir ese verbo genérico en acceso técnico introduciría un efecto ausente. El enlace GhostSec conserva alcance de reivindicación y confianza baja.",
+      "checked_sources": [
+        "uOlgfCTb9RK2PkYsq4Qlr",
+        "rfe08gmzrJhywF1yAqpaq"
+      ],
+      "unreachable_sources": [
+        "Vz-iIDvzEY4iplIYEhkgD"
+      ],
+      "evidence": [
+        {
+          "source_id": "uOlgfCTb9RK2PkYsq4Qlr",
+          "quote": "Conversation\n This post is from a suspended account.\n Log in or sign up for X\n See what’s happening and join the conversation\n Continue with phone Continue with Apple Continue with",
+          "shows": "El estado muestra una cuenta suspendida; no conserva texto técnico del reclamo."
+        },
+        {
+          "source_id": "rfe08gmzrJhywF1yAqpaq",
+          "quote": "#GhostSec #hackea el Servicio desconcentrado de administración tributaria del Estado Zulia (@sedatez_GBZ). #SEDATEZ supervisa la administración tributaria dentro del Estado #Zulia",
+          "shows": "La única descripción recuperada no especifica efecto, método ni alcance del supuesto hackeo."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Hackmanac no cargó; su fecha y actor almacenados corresponden a otro reclamo. La procedencia actor de Wond3rGhost describe la autoría histórica del enlace, no evidencia actualmente visible."
+    },
+    {
+      "id": "venezuela-14m-listing-claim-2025-12",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Los dos intentos de fetch fallaron: no se recuperó el índice VECERT ni el hilo LeakBase. Los metadatos guardados permiten conservar únicamente una referencia a datos ciudadanos, clasificada C, sin respaldar una intrusión o autenticar 14 millones. No encuentro base nueva para modificar tipo, motivos u origen; tampoco para añadir un actor sin cita recuperada.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "vecert-dates-source-49dd473ef510c852337b451f",
+        "vecert-dates-source-574c81d6c509888e284a1d6a"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "Posible duplicado de h_NN8qpojaznBv2BaSF-Q por el mismo hilo LeakBase 47050; requiere reconciliación editorial. El alias show_more sólo consta en metadatos y no puede añadirse bajo la regla de cita verificada. El incidente sigue excluido del conteo."
+    },
+    {
+      "id": "FCX7Qi7Qkl7nFghFkr96v",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Breachsense advierte que no ha verificado las afirmaciones de actores y liga Amazing Global a LockBit; CCInfo lo enumera en su tabla semanal. Ransomware.live muestra otra entrada bajo Dispossessor y avisa que es duplicada, sin resolver si hubo un ataque adicional. Mantengo ransomware/C y la atribución LockBit basada en reivindicación, con confianza baja.",
+      "checked_sources": [
+        "3bjwWziVc8EpuUEQ87plc",
+        "jJW_w7WRjdXYb-ynlLoBE",
+        "audit-row104-ccinfo-week50-2022"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "3bjwWziVc8EpuUEQ87plc",
+          "quote": "Data Breach Report Victim amazing-global.com Claimed By LockBit Date Discovered Dec 12, 2022 Description Amazing Global de Venezuela is a company working in the field of informatio",
+          "shows": "La propia ficha declara que las alegaciones de actores no están verificadas."
+        },
+        {
+          "source_id": "jJW_w7WRjdXYb-ynlLoBE",
+          "quote": "This victim has been identified as a duplicate of another entry in our database. However, this may not always be the case: the same organization can be targeted multiple times by t",
+          "shows": "El tracker advierte sobre duplicidad, sin afirmar un segundo compromiso independiente."
+        },
+        {
+          "source_id": "audit-row104-ccinfo-week50-2022",
+          "quote": "amazing-global.com\n LockBit \n amazing-global.com \n Venezuela \n 12-12-2022 09:04 \n k-toko.com\n LockBit \n k-toko.com \n Japan \n 12-12-2022 08:43 \n 2networkit\n Cuba \n 2networkit.com",
+          "shows": "La tabla semanal asocia el dominio con LockBit y sirve como relay de la lista."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La entrada Dispossessor no prueba una nueva intrusión. No existe Dispossessor en el índice de actores consultado, por lo que no se propone un enlace nuevo; tampoco debe sustituirse LockBit por ese nombre sin resolver la republicación."
+    },
+    {
+      "id": "venezuela-government-website-access-sale-2024-10-16",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Dark Web Informer deja visible una fecha, país y una referencia a venta de acceso, mientras exige suscripción para el detalle. Esto describe acceso alegado a una aplicación web, no venta de datos ni una víctima identificable. Se sostienen intrusion/application_compromise y C, una fuente relay y ausencia de enlaces de actor.",
+      "checked_sources": [
+        "discovery-source-72ab24534ac636ed1f94ced6"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-72ab24534ac636ed1f94ced6",
+          "quote": "🔗 DarkWebInformer.com - Cyber Threat Intelligence\n📅 Date: 2024-10-16 10:06:43\n🚨 Title: Alleged access sale of Venezuela Government Website\n🛡️ Victim Country: Venezuela\n This post i",
+          "shows": "La ficha pública delimita el anuncio y luego oculta los detalles bajo suscripción."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Falta entidad o dominio de víctima. No se deben importar webshell, precio o sector agrícola de una oferta cercana del 18 de octubre sin identificador común."
+    },
+    {
+      "id": "YAgw_eo4-h0swB4zTV7no",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El autor privilege presenta un dump INCES con 18.888 líneas y enumera columnas, pero el área útil está oculta tras registro. Los comentarios de agradecimiento no autentican datos. Mantengo filtración/C y origen actor; el rol facilitador es correcto porque el texto visible no declara que privilege realizara la intrusión o extracción.",
+      "checked_sources": [
+        "nkXNiLzRguPwWOuG4RvD8"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "nkXNiLzRguPwWOuG4RvD8",
+          "quote": "Exclusive Venezuelan government DB dump \nTarget: inces.gob.ve (Instituto Nacional de Capacitación y Educación Socialista)  \nDump size: 18,888 lines  \nYear: 2024  \nStatus: UNRELEASE",
+          "shows": "El cuerpo ofrece un volcado y campos alegados; el contenido oculto no demuestra su autenticidad."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El título Hashes no establece el formato real de Password. UNRELEASED es una declaración del anunciante, no prueba de que hubo divulgación completa."
+    },
+    {
+      "id": "559BhbLZt_nMSVYGLDlMs",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El post de AnonymousVene10 dice que la señal fue cancelada, enlaza la ruta radio-en-vivo de Miraflores y atribuye la acción a CyberHuntersOp. No relata flooding distribuido ni aporta un observador externo. Mantengo interrupción/dos/C y el enlace Cyber Hunters como perpetrador reivindicado de baja confianza, sin convertir etiquetas y menciones en coautores.",
+      "checked_sources": [
+        "htcwUjYVUilD72lTQTRpw"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "htcwUjYVUilD72lTQTRpw",
+          "quote": "La señal de TV ha sido cancelada.miraflorestv.com.ve/radio-en-vivo/ 📻🎙️ ¡JAJAJA! #RadioEnVivo #ULTIMAHORA \nBy:☠️ @CyberHuntersOp #Anonymous \n #GhostSec \n #CyberHuntersOp \n🔹 @SkullH",
+          "shows": "La publicación reivindica un corte de la señal y lo atribuye a CyberHuntersOp, sin demostrar DDoS."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El emisor es Anonymous Venezuela y atribuye la acción a Cyber Hunters dentro de la campaña. Las numerosas menciones de cuentas no justifican añadir enlaces de perpetradores. La captura descrita en el dossier no equivale a medición independiente."
+    },
+    {
+      "id": "tu67M26YKuaan8PUYVc5t",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Dark Web Informer reproduce una alegación explícita de extracción por API tras comprometer un sistema y la atribuye a GordonFreeman bajo L4TAMFUCK3R$. El foro no cargó en esta revisión; IDKMANAGER analiza un conjunto ecuatoriano distinto. Mantengo filtración/C y ambos enlaces reivindicados de baja confianza, sin trasladar la conclusión de reciclaje a las nóminas venezolanas.",
+      "checked_sources": [
+        "audit-src-tu67M26YKuaan8PUYVc5t-2",
+        "audit-src-tu67M26YKuaan8PUYVc5t-3"
+      ],
+      "unreachable_sources": [
+        "wFln1fzZx5N2-s7fNJMyi"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-tu67M26YKuaan8PUYVc5t-2",
+          "quote": "A threat actor known as GordonFreeman, posting under the banner L4TAMFUCK3R$, is distributing a dataset allegedly tied to multiple Venezuelan government ministries, claiming to hav",
+          "shows": "Atribuye la extracción al actor y marca el reclamo como no verificado."
+        },
+        {
+          "source_id": "audit-src-tu67M26YKuaan8PUYVc5t-3",
+          "quote": "El reciente anuncio de una supuesta filtración de 14.8 millones de registros y 10.6 millones de imágenes atribuida al Registro Civil de Ecuador (DIGERCIC) por el actor “GordonFreem",
+          "shows": "La evaluación de datos reciclados corresponde a DIGERCIC/Ecuador, no a estos ministerios."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "No se recuperó nuevamente el foro; el origen actor y la descripción del motivo conservan el soporte histórico documentado, no una lectura actual. Los dos enlaces no prueban dos operadores ni tres incidentes por ministerio."
+    },
+    {
+      "id": "QuzKZquBrCgGtzx2rzXUJ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Los estados de Argentina, Brasil y México sí preservan reconocimientos de intervención de sus portales; Cancillería denuncia la manipulación. Infobae, RT, Espacio Público y AP conservan palabras oficiales, por lo que sus orígenes victim_or_authority son correctos. Se sostiene defacement/A; la lista ampliada de países no prueba cada dominio ni identifica al atacante.",
+      "checked_sources": [
+        "sKqSr1-yZ2Zr1XnaxDfcL",
+        "8Iwuhy0WqKUR2NpKAycTC",
+        "audit-src-QuzKZquBrCgGtzx2rzXUJ-4",
+        "audit-src-QuzKZquBrCgGtzx2rzXUJ-5",
+        "audit-src-QuzKZquBrCgGtzx2rzXUJ-6",
+        "audit-embassies-x-argentina-1093532120486735872",
+        "audit-embassies-x-brazil-1093538664456556544",
+        "audit-embassies-x-brazil-1093543395837071361",
+        "audit-embassies-x-mexico-1093550750993735680",
+        "audit-embassies-x-cancilleria-1093598062528868353"
+      ],
+      "unreachable_sources": [
+        "7FybbwZsu55hzH6qC1IOa"
+      ],
+      "evidence": [
+        {
+          "source_id": "sKqSr1-yZ2Zr1XnaxDfcL",
+          "quote": "Tal fue el caso de María Lourdes Urbaneja , embajadora venezolana en México, quien a través de Twitter se expresó el respecto: \"Quiero denunciar que nuestra página ha sido hackeada",
+          "shows": "Preserva una declaración directa de la embajadora mexicana sobre alteración e información falsa."
+        },
+        {
+          "source_id": "8Iwuhy0WqKUR2NpKAycTC",
+          "quote": "Horas después de que la información falsa fuese divulgada, las embajadas venezolanas denunciaron un 'hackeo' de sus sitios de internet y reiteraron su apoyo al presidente Nicolás M",
+          "shows": "La noticia reproduce confirmaciones oficiales y distingue los comunicados falsificados."
+        },
+        {
+          "source_id": "audit-src-QuzKZquBrCgGtzx2rzXUJ-4",
+          "quote": "La Embajadora de Venezuela en México a través de un video expresó “quiero denunciar que nuestra página ha sido hackeada y se ha publicado información falsa. Ratifico mi absoluta le",
+          "shows": "Cita literalmente a la embajadora afectada, por lo que aplica la regla de palabras preservadas."
+        },
+        {
+          "source_id": "audit-src-QuzKZquBrCgGtzx2rzXUJ-5",
+          "quote": "The Venezuelan foreign ministry is saying that its websites have been hacked in several countries.\n \"We have decided to stop publishing online content until cybersecurity has been",
+          "shows": "AP conserva palabras del ministerio sobre el hackeo y suspensión de publicación."
+        },
+        {
+          "source_id": "audit-src-QuzKZquBrCgGtzx2rzXUJ-6",
+          "quote": "As Venezuela’s economic and political crisis deepens, President Maduro’s regime has sought to tighten its grip on power and clamp down on dissent. Changes aiming to strengthen the",
+          "shows": "El informe anual es contexto general; no sustituye las declaraciones individuales de las embajadas."
+        },
+        {
+          "source_id": "audit-embassies-x-argentina-1093532120486735872",
+          "quote": "@EmbaVen_Arg informa que la página web de la institución fue hackeada. Ante ello, nuestro equipo diplomático ratifica su ABSOLUTA LEALTAD al Pdte @NicolasMaduro y su rechazo a esta",
+          "shows": "La misión argentina reconoce que su propia página fue hackeada."
+        },
+        {
+          "source_id": "audit-embassies-x-brazil-1093538664456556544",
+          "quote": "@EmbVen_Brasil informa que la página web de la institución fue hackeada. Ante ello, nuestro equipo diplomático ratifica su ABSOLUTA LEALTAD al Pte @NicolasMaduro y su rechazo a est",
+          "shows": "La misión brasileña preserva su reconocimiento en español."
+        },
+        {
+          "source_id": "audit-embassies-x-brazil-1093543395837071361",
+          "quote": "@EmbVen_Brasil informa que seu site foi hackeado. Nossa equipe diplomática ratifica sua ABSOLUTA LEALDADE ao Presidente @NicolasMaduro e seu rechaço a estas ações ilegais que apena",
+          "shows": "La versión portuguesa reconoce el hackeo del sitio de la misión."
+        },
+        {
+          "source_id": "audit-embassies-x-mexico-1093550750993735680",
+          "quote": "@EmbaVenMexico informa que su página web fue hackeada publicándose información falsa sobre la embajadora María Lourdes Urbaneja. La Jefa de misión y el equipo diplomático que la ac",
+          "shows": "La misión mexicana reconoce la alteración y la publicación de información falsa."
+        },
+        {
+          "source_id": "audit-embassies-x-cancilleria-1093598062528868353",
+          "quote": "El hackeo e intervención de portales web es un delito informático internacional que busca continuar los ataques a la República Bolivariana de Venezuela, boicoteando servicios diplo",
+          "shows": "La Cancillería reconoce y denuncia la intervención de los portales."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Efecto Cocuyo inaccesible. Se sostiene retirar el actor desconocido. No se extiende la confirmación a acceso interno, datos sustraídos ni a todos los países enumerados."
+    },
+    {
+      "id": "pIBNukPRjrEvDna3HhDuH",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Espacio Público describe solicitudes simultáneas desde más de 1.800 IP y remite expresamente al relato de El Pitazo; no es una verificación nueva. El reporte primario no cargó, pero el dossier conserva un reconocimiento inequívoco de la víctima para esas fechas, suficiente para mantener A. LJR y Voces del Sur pertenecen a episodios distintos y siguen siendo contexto.",
+      "checked_sources": [
+        "HrR4eWXDIW2BbKmibx27Q",
+        "RJ6CJAw100F5EWTHqOe5-",
+        "kZ5fSm2PpCvEVjzn7xfjW"
+      ],
+      "unreachable_sources": [
+        "wuEEHrAYmenMwOuJdMl5L",
+        "audit-elpitazo-ddos-20180629-primary",
+        "audit-elpitazo-ddos-20180629-redesayuda"
+      ],
+      "evidence": [
+        {
+          "source_id": "HrR4eWXDIW2BbKmibx27Q",
+          "quote": "El pasado fin de semana la web de El Pitazo   fue víctima de ataques DDoS desde las 8:50 pm del viernes hasta las 6:40 am del sábado, los responsables del hecho sobrecargaron el se",
+          "shows": "Documenta el relato de solicitudes distribuidas y la ventana viernes-sábado, compatible con DDoS."
+        },
+        {
+          "source_id": "RJ6CJAw100F5EWTHqOe5-",
+          "quote": "El Pitazo director César Batiz said a series of two attacks kept the publication offline for 17 hours on March 9. The first attack sought to stop the site from appearing in Google",
+          "shows": "Trata el corte del 9 de marzo de 2017 y no corrobora junio de 2018."
+        },
+        {
+          "source_id": "kZ5fSm2PpCvEVjzn7xfjW",
+          "quote": "Un nuevo ciberataque de denegación de servicios (DDoS) contra El Pitazo tumbó su página web y dejó sin servicio a los usuarios desde el viernes 9 hasta la mañana del sábado 10 de n",
+          "shows": "El episodio narrado se sitúa en noviembre y debe quedar fuera de la prueba del evento de junio."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Primario, IPYS y PDF RedesAyuda no cargaron. Retengo A con confianza media por el reconocimiento específico previamente documentado, sin fingir nueva lectura. El pie de Espacio Público tiene error de mes; no cambia la ventana del cuerpo. Se mantiene eliminar el marcador de actor desconocido."
+    },
+    {
+      "id": "gA28R8GIKXbbXHuY5xZIl",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "corroborated",
+        "source_origins": {
+          "4p8fQuGHyen718r__oCF7": "independent"
+        },
+        "evidence_reason_es": "El Nacional informó que comprobó la inaccesibilidad del portal y describió su contenido alterado con una captura web; no consta confirmación del Ministerio Público ni verificación de la autoría.",
+        "evidence_reason_en": "El Nacional reported checking that the portal was inaccessible and described its altered content with a web screenshot; no confirmation from the Public Ministry or verification of authorship is on record."
+      },
+      "justification": "El Nacional no se limita al tuit: informa que el sitio oficial no abre y rotula una captura del portal desde Google, además de describir pestañas modificadas. Ese reporte de observación pública permite B, sin confirmar método o acceso interno. Mantengo defacement y TeamHDP/actor_claim/low; los demás artículos y el post siguen siendo relay y actor respectivamente.",
+      "checked_sources": [
+        "L4v4mjz1NneTjG1c_tMBC",
+        "BA_gpT3IWqGRd-N6ULCvd",
+        "_7mmXiIU4dnQ9MRhphMUD",
+        "4p8fQuGHyen718r__oCF7",
+        "WyffVVgvgle8oVKnmLlDL",
+        "audit-row115-sistemfail-x-1654262977858609154"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "L4v4mjz1NneTjG1c_tMBC",
+          "quote": "El sitio web del Ministerio Público de Venezuela sufrió un ataque cibernético en horas de la noche de este jueves. El inicio de este portal fue modificado con mensajes que exigen e",
+          "shows": "Describe contenido alterado, sin un reconocimiento del organismo."
+        },
+        {
+          "source_id": "BA_gpT3IWqGRd-N6ULCvd",
+          "quote": "A su vez, los hackers de la plataforma del Ministerio Público dejaron dos cuentas en Twitter en la que mencionan que pertenecen a un “TeamHDP”. En una de ellas señala la usurpación",
+          "shows": "Reproduce identidades y mensajes de la reivindicación de TeamHDP."
+        },
+        {
+          "source_id": "_7mmXiIU4dnQ9MRhphMUD",
+          "quote": "Utilizando la plataforma Twitter, la noche de este jueves @FailSistem (sistema fallido) publicó una captura de pantalla que pareciera ser la entrada al sitio web del MP, en la que",
+          "shows": "Explica que la captura reproducida procede de la cuenta reclamante."
+        },
+        {
+          "source_id": "4p8fQuGHyen718r__oCF7",
+          "quote": "El sitio web oficial del MP no abre a través de ningún buscador luego del ataque.\n Ministerio Público #Hacked by #TeamHDP #MejoresSalariosParaElPueblo https://t.co/rbYL4A9Qfx pic.t",
+          "shows": "El medio informa una comprobación de acceso fallido y rotula su captura web; aporta observación independiente del efecto."
+        },
+        {
+          "source_id": "WyffVVgvgle8oVKnmLlDL",
+          "quote": "La tarde de este jueves, se conoció que el grupo hacker TeamHDP ejecutó el robo informatico del portal web oficial del Ministerio Público venezolano (Fiscalía), según se constata.",
+          "shows": "Atribuye públicamente la alteración al grupo sin presentar reconocimiento oficial."
+        },
+        {
+          "source_id": "audit-row115-sistemfail-x-1654262977858609154",
+          "quote": "SistemFail\n @comandpsa \n Ministerio Público #Hacked by #TeamHDP \n #MejoresSalariosParaElPueblo \n mp.gob.ve/web/guest/noti… \n 11:13 PM · May 4, 2023 · 16.2K\n Views\n 9 \n 128 \n 148",
+          "shows": "El estado conserva la reivindicación de TeamHDP y su fecha."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La observación periodística respalda efectos públicos, no extracción ni acceso interno. La alegación separada del Sistema Patria no debe transferirse a este incidente."
+    },
+    {
+      "id": "6OU7kNt2-w73Di7TIs9li",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Xcitium llama confirmados a varios ataques en una introducción, pero al individualizar Cisneros sólo relata lo que los atacantes presumían haber robado. Ransomware.live ofrece una descripción y plazo de contacto del actor, no datos validados. Mantengo ransomware/data_leak/C y Nova como perpetrador reivindicado con confianza baja; el texto comercial no eleva la evidencia.",
+      "checked_sources": [
+        "hYzB829cbnTB9UrHkKHK6",
+        "audit-row296-ransomwarelive"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "hYzB829cbnTB9UrHkKHK6",
+          "quote": "Cisneros Group (Global, January 11, 2026): The attackers focused on this large media and entertainment conglomerate, boasting that they had gained access to the company’s systems a",
+          "shows": "La sección individual expone la jactancia del actor, no un peritaje del compromiso."
+        },
+        {
+          "source_id": "audit-row296-ransomwarelive",
+          "quote": "Founded in 1929, Cisneros is a global media and entertainment enterprise headquartered in Miami, Florida. The company specializes in broadcasting, digital advertising, and real est",
+          "shows": "El tracker conserva una descripción con amenaza y plazo, sin acreditar el acceso o robo."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La empresa tiene sede en Miami; la etiqueta Venezuela no localiza el incidente. La extracción textual actual no muestra 500GB, aunque el dossier documenta su lectura en la tarjeta preservada. No se afirma haber inspeccionado esa imagen nuevamente."
+    },
+    {
+      "id": "n33-luis-carlos-diaz-twitter-2011-09",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "corroborated",
+        "source_origins": {
+          "audit-src-n33-luis-carlos-diaz-twitter-2011-09-1": "independent"
+        },
+        "evidence_reason_es": "El CPJ documentó tras entrevistar a Luis Carlos Díaz su relato de intrusiones repetidas en Twitter, parafraseado por el monitor; no se preserva una declaración literal que reconozca esos compromisos ni evidencia técnica de autoría.",
+        "evidence_reason_en": "CPJ documented Luis Carlos Díaz’s account of repeated Twitter intrusions after interviewing him, paraphrased by the monitor; no verbatim statement acknowledging those compromises or technical evidence of attribution is preserved."
+      },
+      "justification": "CPJ entrevistó a Díaz y narra en estilo indirecto que su Twitter fue hackeado repetidamente. La cita literal que sigue habla de ataques online y amenazas, pero no reconoce de forma literal el compromiso de Twitter. Bajo §8 es un monitor que contactó a la víctima y la parafrasea: corresponde independent/B, manteniendo toma de cuenta y atribución de víctima con confianza baja.",
+      "checked_sources": [
+        "audit-src-n33-luis-carlos-diaz-twitter-2011-09-1"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-n33-luis-carlos-diaz-twitter-2011-09-1",
+          "quote": "Luis Carlos Díaz, an independent journalist and blogger, told CPJ that N33 had hacked his Twitter account several times over the past year. “The attacks online can be vicious,” sai",
+          "shows": "CPJ relata la entrevista y luego cita amenazas; el reconocimiento específico de Twitter aparece parafraseado."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El registro está excluido como serie sin episodios delimitados; el cambio de evidencia no implica admitirlo al conteo. El comentario general de un legislador sobre ausencia de pruebas no refuta específicamente el testimonio de Díaz."
+    },
+    {
+      "id": "anonvz-atmb-op15o-defacement-2013-10-16",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-2": "context"
+        }
+      },
+      "justification": "Zone-H conserva fecha y dominio del espejo de octubre, mientras HackRead declara haber visto los sitios mostrando contenido alterado. El otro espejo se fecha en julio y no amplía el alcance de octubre. Se sostienen defacement/B y Anonymous Venezuela como reivindicación de baja confianza; el enlace del foro elhacker ahora sirve noticias ajenas y debe pasar de relay a contexto.",
+      "checked_sources": [
+        "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-1",
+        "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-2",
+        "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-3",
+        "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-1",
+          "quote": "At the time of publishing this article, all websites were hacked and displaying deface page left by the hackers. \n Follow @HackRead \n Comments\n comments\n Tweet \n Share \n ‹ Previous",
+          "shows": "El reporte contemporáneo afirma que los dominios enumerados seguían mostrando páginas alteradas."
+        },
+        {
+          "source_id": "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-2",
+          "quote": "Un ciberataque altera las c�maras frigor�ficas del banco central de sangre de Francia \n Piratean la temperatura de frigor�ficos y congeladores de decenas de supermercados de B�lgic",
+          "shows": "El foro devuelve un índice de noticias actuales, sin la supuesta republicación de este incidente."
+        },
+        {
+          "source_id": "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-3",
+          "quote": "This is a CACHE (mirror) page of the site when it was saved by our robot on 2013-10-16 05:57:49\n Home \n News \n Events \n Archive \n Archive \n Onhold \n Notify \n Stats \n Register \n Log",
+          "shows": "La ficha de captura ancla el espejo de etm.mil.ve a octubre de 2013."
+        },
+        {
+          "source_id": "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-4",
+          "quote": "This is a CACHE (mirror) page of the site when it was saved by our robot on 2013-07-24 06:44:49\n Home \n News \n Events \n Archive \n Archive \n Onhold \n Notify \n Stats \n Register \n Log",
+          "shows": "La captura corresponde a julio de 2013, otro evento del dominio atmb."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El texto de Zone-H recuperado es la envoltura del espejo y no expone la firma R4lph; no afirmo haberla visto en esta revisión. ColombianH es notificador, no debe convertirse automáticamente en perpetrador. HackRead sostiene B independientemente del contenido interno no extraído."
+    }
+  ]
+}

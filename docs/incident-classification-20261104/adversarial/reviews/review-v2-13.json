@@ -1,0 +1,643 @@
+{
+  "batch": "13",
+  "reviews": [
+    {
+      "id": "lBwyzh4PJw43goq0TcTXq",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "pkVPb5NV0RazU_5moWdbC": "victim_or_authority",
+          "Act8fOXJMYthrrKlxgXpq": "victim_or_authority",
+          "ycOJW_0TWxENAhvQZoKaU": "victim_or_authority"
+        }
+      },
+      "justification": "La recuperación anunciada en X por Chataing sostiene A y el efecto es la pérdida de una cuenta personal, no una filtración autenticada. Espacio Público y El Carabobeño reproducen literalmente su aviso de hackeo, y La Región cita su biografía temporal: esos tres orígenes deben ser de víctima según la regla transversal.",
+      "checked_sources": [
+        "pkVPb5NV0RazU_5moWdbC",
+        "Act8fOXJMYthrrKlxgXpq",
+        "ycOJW_0TWxENAhvQZoKaU",
+        "audit-src-luis-chataing-recovery-x-698299471181058049"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "pkVPb5NV0RazU_5moWdbC",
+          "quote": "“En este momento mi cuenta en Twitter @LuisChataing se encuentra hackeada”, reza el mensaje en la gráfica.",
+          "shows": "Conserva una declaración textual de la víctima que reconoce la toma."
+        },
+        {
+          "source_id": "Act8fOXJMYthrrKlxgXpq",
+          "quote": "El también locutor publicó una imagen con la descripción \"En este momento mi cuenta en Twitter @LuisChataing se encuentra hackeada\".",
+          "shows": "El medio preserva la misma confirmación literal del afectado."
+        },
+        {
+          "source_id": "ycOJW_0TWxENAhvQZoKaU",
+          "quote": "“Esta cuenta es temporal mientras recupero @LuisChataing de los delincuentes que usurpan mi identidad”, dice.",
+          "shows": "Cita directa de la biografía de la cuenta temporal del afectado."
+        },
+        {
+          "source_id": "audit-src-luis-chataing-recovery-x-698299471181058049",
+          "quote": "ESTOY DE VUELTA! CUENTA RECUPERADA! Gracias a todos por su apoyo!",
+          "shows": "El titular reconoce la recuperación tras la pérdida de control."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El PDF de Redes Ayuda se recuperó como texto binario ilegible; no se utiliza como prueba."
+    },
+    {
+      "id": "la-gran-aldea-ddos-2023-11-23",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-la-gran-aldea-ddos-2023-11-23-2": "victim_or_authority",
+          "audit-row125-ipys-x-1727808146373066821": "victim_or_authority"
+        }
+      },
+      "justification": "El post oficial de La Gran Aldea reconoce ataques al portal y Espacio Público conserva palabras del director sobre millones de consultas automatizadas. A y DDoS son adecuados como incidente reconocido; la entrevista y el post de IPYS que incorpora el aviso oficial cuentan como fuentes de víctima, no como mediciones independientes.",
+      "checked_sources": [
+        "audit-row125-lga-x-1727784085957829029",
+        "audit-src-la-gran-aldea-ddos-2023-11-23-2",
+        "audit-row125-ipys-x-1727808146373066821",
+        "audit-src-la-gran-aldea-ddos-2023-11-23-1"
+      ],
+      "unreachable_sources": [
+        "audit-row125-talcual-20231124"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row125-lga-x-1727784085957829029",
+          "quote": "Nuestro equipo se encuentra trabajando para que el website siga funcionando con normalidad",
+          "shows": "El propio medio reconoce la respuesta al ataque de su portal."
+        },
+        {
+          "source_id": "audit-src-la-gran-aldea-ddos-2023-11-23-2",
+          "quote": "Hernández dijo que están recibiendo “millones de consultas de bots” desde el mediodía del 23 de noviembre.",
+          "shows": "Preserva una cita directa del director sobre el tráfico recibido."
+        },
+        {
+          "source_id": "audit-row125-ipys-x-1727808146373066821",
+          "quote": "#Atención 🔴 En estos momentos nuestro portal está sufriendo ataques que buscan silenciar el trabajo periodístico",
+          "shows": "El post de IPYS incorpora el reconocimiento oficial de la víctima."
+        },
+        {
+          "source_id": "audit-src-la-gran-aldea-ddos-2023-11-23-1",
+          "quote": "Cuando el webmaster identificó el ataque, activó el escudo de Cloudflare para proteger al portal.",
+          "shows": "Describe la mitigación según entrevista; no aporta telemetría pública."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "laFbAljfAswiIYmvspnoK",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Vigilante describe una inspección propia y enumera la Asamblea entre once portales caídos, suficiente para B y outage. El reclamo de YourAnonTV aporta la atribución únicamente como declaración del actor; no prueba DDoS. El Estímulo llegó como contenido binario ilegible, pero sus notas previas describen otra observación explícita y no justifican rebajar la decisión.",
+      "checked_sources": [
+        "lvYHXu_s9dRUBKRPyBrcv",
+        "CeDTQIIZLJ5KCBvveRYW7"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "lvYHXu_s9dRUBKRPyBrcv",
+          "quote": "En una inspección realizada por El Vigilante , alrededor de las 10.00 de la mañana de este jueves 1 de agosto, 13 de estas páginas web continúan con normal funcionamiento, mientras que las otras 11 se encuentran caídas.",
+          "shows": "El medio declara una verificación propia y luego lista asambleanacional.gob.ve."
+        },
+        {
+          "source_id": "CeDTQIIZLJ5KCBvveRYW7",
+          "quote": "The website of the National Assembly of Venezuela - Asamblea Nacional ( asambleanacional.gov.ve ) has been taken down by #Anonymous",
+          "shows": "El post reivindica la caída y usa .gov.ve, sin demostrar causa técnica."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El Estímulo se intentó con fetch.py y figura OK, pero su texto cacheado es binario ilegible; no se cuenta como comprobación ni como fallo HTTP."
+    },
+    {
+      "id": "laboratorio-vargas-2026-05",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "FxTwitter reproduce el aviso de DailyDarkWeb con una advertencia expresa sobre la falta de validación del término positive. VECERT también declara que no encontró muestras públicas. Ambos son difusión de un reclamo médico, por lo que data_leak/C y los orígenes relay se sostienen sin identificar a una empresa farmacéutica por semejanza de nombre.",
+      "checked_sources": [
+        "discovery-source-ff188cb5410ec57c32c6480c",
+        "coverage-source-23746b995d4afdc69d925c87"
+      ],
+      "unreachable_sources": [
+        "discovery-source-12736120f67223d640acc937"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-ff188cb5410ec57c32c6480c",
+          "quote": "though the exact meaning of “positive” is unclear and has not been independently validated.",
+          "shows": "El monitor reconoce que ni la interpretación de los resultados está validada."
+        },
+        {
+          "source_id": "coverage-source-23746b995d4afdc69d925c87",
+          "quote": "It is critical to note that no public samples have been detected to validate the authenticity of this breach; therefore, the incident remains technically unconfirmed.",
+          "shows": "No aporta comprobación independiente de los datos anunciados."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Se mantiene sin resolver la identidad de la víctima y sin crear un enlace para Alameda_Slim."
+    },
+    {
+      "id": "ldlp-dgcim-db-destruction-claim-2020-09",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Miami Diario cita una afirmación concreta de destrucción de la base DGCIM, mientras El Político advierte que no hay confirmación independiente. La destrucción es el objetivo alegado y prevalece sobre las capturas de acceso; sabotage/C expresa ese reclamo sin convertir las imágenes del actor en validación técnica.",
+      "checked_sources": [
+        "audit-src-ldlp-dgcim-db-destruction-claim-2020-09-1",
+        "audit-src-ldlp-dgcim-db-destruction-claim-2020-09-2"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-ldlp-dgcim-db-destruction-claim-2020-09-1",
+          "quote": "Nosotros, los Libertadores de la Patria, somos patriotas de palabra y cumplimos lo que decimos. El martes, destruimos la base de datos del DGCIM .",
+          "shows": "El efecto reivindicado es destrucción y no mera intrusión."
+        },
+        {
+          "source_id": "audit-src-ldlp-dgcim-db-destruction-claim-2020-09-2",
+          "quote": "Hasta el momento no ha habido reacción del régimen chavista, ni confirmación independiente.",
+          "shows": "La cobertura explicita que no verificó la operación anunciada."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ldlp-sebin-db-destruction-claim-2020-03",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El post recuperado de LDLP sitúa en marzo la destrucción reivindicada de la base SEBIN. Por la Calle del Medio lo reproduce y reconoce que no hay postura oficial. Ese objetivo alegado justifica sabotage y C aunque el material de acceso no pruebe destrucción; no corresponde inferir una filtración ni subir la atribución.",
+      "checked_sources": [
+        "audit-row86-ldlp-x-20200918",
+        "audit-src-ldlp-sebin-db-destruction-claim-2020-03-1"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row86-ldlp-x-20200918",
+          "quote": "Les advertimos anteriormente que íbamos a hacer responsables a los que han abusado de nuestro pueblo y cumplimos nuestro primer objetivo en Marzo: la destrucción de la base de datos del SEBIN.",
+          "shows": "La operación se presenta como destrucción, no como acceso solamente."
+        },
+        {
+          "source_id": "audit-src-ldlp-sebin-db-destruction-claim-2020-03-1",
+          "quote": "Hasta el momento no ha habido pronunciamiento o alguna postura oficial por parte de los voceros.",
+          "shows": "La nota no contiene una confirmación del organismo afectado."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "lulzsecperu-psuv-twitter-takeover-2014-02-14",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-lulzsecperu-psuv-twitter-takeover-2014-02-14-1": "victim_or_authority"
+        }
+      },
+      "justification": "Los mensajes de El Aissami y Rodríguez reconocen la pérdida de control de @PartidoPSUV, por lo que A y toma de cuenta se mantienen. La Voz conserva íntegro el comunicado partidista y su atribución a LulzSecPeru: debe etiquetarse como víctima, mientras victim_statement/low sigue reflejando una acusación sin razonamiento técnico.",
+      "checked_sources": [
+        "audit-src-lulzsecperu-psuv-twitter-takeover-2014-02-14-1",
+        "audit-src-lulzsecperu-psuv-twitter-takeover-2014-02-14-4",
+        "audit-src-lulzsecperu-psuv-twitter-takeover-2014-02-14-5",
+        "audit-src-lulzsecperu-psuv-twitter-takeover-2014-02-14-3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-lulzsecperu-psuv-twitter-takeover-2014-02-14-1",
+          "quote": "El Partido Socialista Unido de Venezuela informa a los medios de comunicación nacionales, internacionales, alternativos y comunitarios que nuestra cuenta oficial en la red social twitter (@PartidoPSUV) fue hackeada la noche de este viernes.",
+          "shows": "Es una declaración institucional literal preservada por prensa."
+        },
+        {
+          "source_id": "audit-src-lulzsecperu-psuv-twitter-takeover-2014-02-14-4",
+          "quote": "La cuenta del @PartidoPSUV ha sido hackeada... Toda la información que se difunde a través de esta cuenta es falsa.",
+          "shows": "El dirigente reconoce la toma y desautoriza el contenido publicado."
+        },
+        {
+          "source_id": "audit-src-lulzsecperu-psuv-twitter-takeover-2014-02-14-5",
+          "quote": "la cuenta @partidopsuv ha sido hackeada como parte de la guerra sucia del imperio contra la Revolución",
+          "shows": "Segunda declaración oficial que reconoce el compromiso de la cuenta."
+        },
+        {
+          "source_id": "audit-src-lulzsecperu-psuv-twitter-takeover-2014-02-14-3",
+          "quote": "La imagen de perfil del partido fue reemplazada por un pájaro con cabeza de Chavez",
+          "shows": "El medio describe alteraciones visibles de la cuenta tomada."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "m4gbJkgk3rEA1rMW9tuzW",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "Mkb_g-mU8hbWorFySu-LS": "relay"
+        }
+      },
+      "justification": "CryptoSlate atribuye el hallazgo a NFTherder y no relata comprobación propia del acceso: su origen debe ser relay. El archivo del perfil y la alerta contemporánea de IPYS sí sostienen la cuenta alterada. Conservo A porque las notas describen inequívocamente el aviso de Instagram preservado por IPYS, aunque esa página hoy rechaza el acceso.",
+      "checked_sources": [
+        "Mkb_g-mU8hbWorFySu-LS",
+        "audit-row99-ipys-x-1533537929569751042",
+        "audit-row99-nftherder-x-1534839844005978112",
+        "audit-row99-wayback-eluniversal-20220609",
+        "audit-row99-web3-20220609"
+      ],
+      "unreachable_sources": [
+        "7rf7V0QcsuXx4O6DTLT-2",
+        "G_t28LU8AMNePncVqpnuu"
+      ],
+      "evidence": [
+        {
+          "source_id": "Mkb_g-mU8hbWorFySu-LS",
+          "quote": "According to @NFTherder, the attacker took control of El Universal’s account",
+          "shows": "La nota deriva la noticia del analista y no explica verificación propia."
+        },
+        {
+          "source_id": "audit-row99-ipys-x-1533537929569751042",
+          "quote": "Los atacantes modificaron el nombre, la información de la biografía y las imágenes del perfil.",
+          "shows": "La alerta contemporánea documenta los cambios de identidad de la cuenta."
+        },
+        {
+          "source_id": "audit-row99-nftherder-x-1534839844005978112",
+          "quote": "and has been spamming Goblingtown scam nft tweets ever since. I mean, they only have 5 million followers",
+          "shows": "Observación del uso fraudulento de una cuenta de gran alcance."
+        },
+        {
+          "source_id": "audit-row99-wayback-eluniversal-20220609",
+          "quote": "dₒwₙ dₒwₙ ₜₒ gₒbₗᵢₙ ₜₒwₙ goblintowm.wtf Joined May 2007",
+          "shows": "El perfil archivado conserva el nombre alterado y el enlace fraudulento."
+        },
+        {
+          "source_id": "audit-row99-web3-20220609",
+          "quote": "However, most scammers rotate wallets, and this likely doesn't reflect the total damage from the scam.",
+          "shows": "La cifra de una billetera no representa un total de pérdidas."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La confirmación preservada por IPYS no pudo releerse; se conserva por la descripción explícita del artefacto en el expediente. El PDF se recuperó, pero no se usa sin texto legible."
+    },
+    {
+      "id": "mBbxRG7QfiiMi5_7OY6UD",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ransomware.live identifica ceaca.net bajo Thegentlemen y aporta una descripción venezolana; BreachSense lo incluye en su índice de marzo. Son listados de monitoreo, sin validación del compromiso. La categoría ransomware incluye esta extorsión de marca y C evita convertir su publicación o el aviso FortiBleed separado en confirmación.",
+      "checked_sources": [
+        "abdAiGjRFFn7nflnKQwNz",
+        "JVdy45M2ZdBxCo8lJpZHB"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "abdAiGjRFFn7nflnKQwNz",
+          "quote": "Our team provides compassionate treatment with a deep respect for human life and patient well-being",
+          "shows": "El rastreador aporta descripción comercial del objetivo, no prueba del ataque."
+        },
+        {
+          "source_id": "JVdy45M2ZdBxCo8lJpZHB",
+          "quote": "Data Breach Report Victim ceaca.net Threat Actor TheGentlemen Date Discovered Mar 17, 2026 Description CEACA is a",
+          "shows": "El índice registra el reclamo atribuido a TheGentlemen, sin validación técnica."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "mSbWQM0bLBm_nDhFKDGFT",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El hilo INTT devuelve 404 y HackNotice una barrera 403; no pude releer registros ni obtener nueva confirmación. El material documentado previamente es una oferta de datos del foro, compatible con data_leak/C. Publicar ese hilo permite conservar al alias como facilitador, sin equiparar su identidad con la etiqueta colectiva.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "E2XGocX1qzvs_AHCxZLkJ",
+        "source-intt-hacknotice-20260608"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "La posible identidad compartida entre GordonFreeman y L4TAMFUCK3R$ no se demuestra con las fuentes accesibles."
+    },
+    {
+      "id": "maiquetia-flight-screen-claim-2021-07-06",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "atomic-source-2ac7daf4edd70e70e3b15548": "victim_or_authority",
+          "pending-source-1a0aa47003baa2a43447bfd1": "victim_or_authority",
+          "atomic-source-53318ccde1aa62f6a8f4b3f6": "independent"
+        }
+      },
+      "justification": "IAIM niega tanto el hackeo como la pertenencia de la imagen a su sistema, lo que sostiene D para la desfiguración alegada. Fe y Alegría e Impacto preservan esa negativa textualmente y deben contar como declaraciones de víctima. ObservatorioFN afirma una consulta propia a organismos de seguridad: es verificación periodística atribuida, aunque anónima y contradicha, no mera repetición del actor.",
+      "checked_sources": [
+        "atomic-source-9818988950bf1d5e76397227",
+        "atomic-source-d39c93b4a39da8d3641aff27",
+        "atomic-source-53318ccde1aa62f6a8f4b3f6",
+        "atomic-source-2ac7daf4edd70e70e3b15548",
+        "pending-source-1a0aa47003baa2a43447bfd1"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "atomic-source-9818988950bf1d5e76397227",
+          "quote": "la imagen que anda circulando en las redes no corresponde a las de nuestro Sistema de Información de vuelos.",
+          "shows": "El organismo niega la procedencia de la imagen difundida."
+        },
+        {
+          "source_id": "atomic-source-d39c93b4a39da8d3641aff27",
+          "quote": "brindando Información en tiempo real a los pasajeros que transitan por la principal puerta de entrada a Venezuela.",
+          "shows": "Alega funcionamiento de las pantallas en el momento de su actualización."
+        },
+        {
+          "source_id": "atomic-source-53318ccde1aa62f6a8f4b3f6",
+          "quote": "Verificamos con organismos de seguridad del @IAIM_VE y en efecto se reportó la incidencia.",
+          "shows": "El verificador afirma consulta propia a fuentes, sin identificarlas."
+        },
+        {
+          "source_id": "atomic-source-2ac7daf4edd70e70e3b15548",
+          "quote": "“Desde el aeropuerto internacional de Maiquetía desmentimos que las pantallas de vuelos de nuestros terminales se encuentren hackeadas”",
+          "shows": "La radio conserva directamente el desmentido institucional."
+        },
+        {
+          "source_id": "pending-source-1a0aa47003baa2a43447bfd1",
+          "quote": "«Las pantallas de información de del Aeropuerto Internacional de Maiquetía se encuentran totalmente operativas",
+          "shows": "Impacto reproduce palabras de la institución sobre sus pantallas."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "mining-ministry-l4tamfuck3r-2026-06-21",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DailyDarkWeb atribuye expresamente al actor la cantidad de diez mil registros y las entidades mineras; no explica validación de muestras. El foro original ya devuelve 404. Con lo recuperado, la divulgación sigue como reclamo C y los monitores como relay; el alias publicador puede mantenerse como facilitador sin resolver su identidad con la marca.",
+      "checked_sources": [
+        "source-mining-dailydarkweb-20260621"
+      ],
+      "unreachable_sources": [
+        "source-mining-darkforums-20260621",
+        "source-mining-gm7-20260622"
+      ],
+      "evidence": [
+        {
+          "source_id": "source-mining-dailydarkweb-20260621",
+          "quote": "According to the actor, approximately 10,000 employee records were exfiltrated.",
+          "shows": "El monitor presenta el volumen como afirmación del actor, no dato validado."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "mnCvSu9BwIRwg9pLNi2io",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DeXpose presenta a Flor de Aragua como empresa china y repite www.unre.com; el rastreador conserva el mismo dominio. Esa inconsistencia impide dar por confirmado el objetivo venezolano, pero sigue siendo una entrada extorsiva de Devman, por lo que ransomware/C y actor_claim/low describen correctamente lo alegado.",
+      "checked_sources": [
+        "7tyshklOPASQra2f3Dtxd",
+        "KpzKs4-at7VqCrXVDfCmu"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "7tyshklOPASQra2f3Dtxd",
+          "quote": "Productos Lácteos Flor de Aragua CA\n www.unre.com\n Group \n Devman \n Discovered \n 2025-12-16 12:49 UTC",
+          "shows": "El rastreador conserva la alegación y el dominio ajeno, sin validar el ataque."
+        },
+        {
+          "source_id": "KpzKs4-at7VqCrXVDfCmu",
+          "quote": "Productos Lácteos Flor de Aragua CA ( www.unre.com ), a key player in China’s dairy industry.",
+          "shows": "La nota replica un vínculo geográfico incompatible con la empresa venezolana."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El conflicto de identidad sigue abierto; no sustituir el dominio reclamado por flordearagua.com."
+    },
+    {
+      "id": "mppsp-l4tamfuck3r-2026-06-22",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "00SEC describe una exposición de fotos y datos del registro de empleados penitenciarios, atribuyéndola a L4TAMFUCK3R$, pero no publica un proceso de validación. Tanto DarkForums como HackNotice están inaccesibles. El tipo es divulgación de datos y el nivel C sigue siendo prudente; la publicación atribuida a GordonFreeman no demuestra que sea el mismo operador de la marca.",
+      "checked_sources": [
+        "source-mppsp-00sec-20260623"
+      ],
+      "unreachable_sources": [
+        "source-mppsp-darkforums-20260622",
+        "source-mppsp-hacknotice-20260624"
+      ],
+      "evidence": [
+        {
+          "source_id": "source-mppsp-00sec-20260623",
+          "quote": "黑客论坛曝光委内瑞拉监狱服务部（MPPPSP）注册系统数据泄露，包含2.29万张员工照片及个人数据。泄露了政府员工的照片、个人信息等敏感数据。",
+          "shows": "El monitor relata una publicación de foro sobre fotos de empleados sin autenticarla."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "mud-unidadvenezuela-defacement-2017-07-29",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "mud-unidadvenezuela-defacement-2017-07-29-source-4": "victim_or_authority",
+          "mud-unidadvenezuela-defacement-2017-07-29-source-3": "victim_or_authority"
+        }
+      },
+      "justification": "Unidad Venezuela reconoce directamente el hackeo y Diario República describe contenido político y mantenimiento posterior: defacement/A está sustentado. La Prensa inserta el aviso oficial completo, y 2001 conserva frases de la respuesta de la organización; ambos deben contar como declaraciones de víctima preservadas, aunque no prueben método ni responsable.",
+      "checked_sources": [
+        "audit-src-mud-x-891105337172013057",
+        "mud-unidadvenezuela-defacement-2017-07-29-source-2",
+        "mud-unidadvenezuela-defacement-2017-07-29-source-3",
+        "mud-unidadvenezuela-defacement-2017-07-29-source-4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-mud-x-891105337172013057",
+          "quote": "#ATENCION nuestra página unidadvenezuela.org ha sido hackeada, esto no detendrá nuestra lucha por la democracia. Atentos a nuestras RS",
+          "shows": "Reconocimiento oficial del incidente por la organización afectada."
+        },
+        {
+          "source_id": "mud-unidadvenezuela-defacement-2017-07-29-source-2",
+          "quote": "Posteriormente, la página reflejó un mensaje que indicó que se encontraba “bajo mantenimiento temporal”.",
+          "shows": "El relato describe un cambio observable del contenido del portal."
+        },
+        {
+          "source_id": "mud-unidadvenezuela-defacement-2017-07-29-source-3",
+          "quote": "Asimismo, aseveraron que el Gobierno demuestra una vez más que \"le teme a la voluntad del pueblo de Venezuela\".",
+          "shows": "El medio reproduce palabras de la víctima en su respuesta al incidente."
+        },
+        {
+          "source_id": "mud-unidadvenezuela-defacement-2017-07-29-source-4",
+          "quote": "#ATENCION nuestra página https://t.co/zdFID4Tk59 ha sido hackeada, esto no detendrá nuestra lucha por la democracia. Atentos a nuestras RS",
+          "shows": "El artículo incorpora íntegro el reconocimiento del canal oficial."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La discrepancia entre 28 y 29 de julio permanece documentada. Los PDF se recuperaron como binario y no se usan como lectura verificable."
+    },
+    {
+      "id": "mud-unidadvenezuela-defacement-2017-08-06",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "mud-unidadvenezuela-defacement-2017-08-06-source-3": "victim_or_authority"
+        }
+      },
+      "justification": "Los dos posts de Unidad Venezuela dicen nuevamente y de nuevo, confirmando un segundo episodio. El Carabobeño describe un video de Mélenchon y reproduce esos posts: mantiene defacement/A, pero su origen debe reconocer la declaración de víctima que preserva. No hay base para añadir actor ni inferir afectación de datos internos.",
+      "checked_sources": [
+        "mud-unidadvenezuela-defacement-2017-08-06-source-3",
+        "audit-src-mud-aug06-x-894367375495229441",
+        "audit-src-mud-aug06-x-894367788168597504"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "mud-unidadvenezuela-defacement-2017-08-06-source-3",
+          "quote": "URGENTE: nuevamente la página de la Unidad ha sido hackeada. Sepan que esto NO detiene nuestra lucha por una Venezuela libre y democrática.",
+          "shows": "El artículo preserva una confirmación textual de la organización."
+        },
+        {
+          "source_id": "audit-src-mud-aug06-x-894367375495229441",
+          "quote": "Sepan que esto NO detiene nuestra lucha por una Venezuela libre y democrática.",
+          "shows": "Forma parte del reconocimiento del nuevo hackeo en el canal oficial."
+        },
+        {
+          "source_id": "audit-src-mud-aug06-x-894367788168597504",
+          "quote": "Página web de la Unidad unidadvenezuela.org fue hackeada de nuevo. La lucha por la democracia es EN LAS CALLES y ahí seguimos.",
+          "shows": "La víctima identifica el dominio y distingue la repetición del episodio."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "multi-country-telecom-tv-zamora-2026-09",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DailyDarkWeb dice que el conjunto puede mezclar material viejo o accesos inconexos y niega que su anuncio confirme redes productivas comprometidas. FxTwitter conserva el mismo texto, sin independencia. El efecto alegado es publicación de material, por lo que data_leak/C es correcto y no permite contar una intrusión separada de TV Zamora.",
+      "checked_sources": [
+        "discovery-source-a41f291c525f5691a21e6424",
+        "discovery-source-7c61c17e3ea22270f3c64ad5"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-a41f291c525f5691a21e6424",
+          "quote": "We assess this as an unverified threat-actor claim involving alleged multi-country telecom infrastructure data, NOT confirmation of compromises of the named carriers’ production networks.",
+          "shows": "El propio monitor limita el anuncio a una alegación sin validar redes."
+        },
+        {
+          "source_id": "discovery-source-7c61c17e3ea22270f3c64ad5",
+          "quote": "Multi-flag “network infrastructure” dumps are commonly mixed, outdated, or assembled from unrelated footholds and credential theft rather than a single coordinated breach of each named carrier.",
+          "shows": "El espejo conserva la advertencia sobre mezcla y antigüedad del material."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "myZNaYd_6UdR73jF7T73K",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El post de AnonymousVene10 usa hemos logrado extraer y acredita a Ilasan; Publimetro atribuye a ese hacker la obtención y Crónica republica la narración. Ninguna página relata autenticación de documentos. Esto sostiene divulgación alegada/C y atribución baja; el lenguaje colectivo y la cobertura impiden concluir que Anonymous fuera únicamente un redistribuidor.",
+      "checked_sources": [
+        "audit-row212-anonvene10-1824579525344367044",
+        "BP7C1JVd5y9PwnuLz96Xa",
+        "i6SZ8ZBoTc2VbXLvsfs9Y",
+        "EwUR-Ijnku906SVOS2Jl3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row212-anonvene10-1824579525344367044",
+          "quote": "BY:@IlasanKurosaki hemos logrado extraer Documento Super Clasificado de las Bases de Datos del CEOFANB",
+          "shows": "La cuenta reivindica extracción con crédito al operador, sin verificación."
+        },
+        {
+          "source_id": "BP7C1JVd5y9PwnuLz96Xa",
+          "quote": "La información fue obtenida por un hacker conocido como Ilasan Kurosaki , quien lideró la incursión en los sistemas informáticos de las Fuerzas Armadas de Venezuela.",
+          "shows": "La nota atribuye la obtención al hacker y no explica autenticación propia."
+        },
+        {
+          "source_id": "i6SZ8ZBoTc2VbXLvsfs9Y",
+          "quote": "Los grupos de hackers Cyber Hunters y Anonymous expusieron una serie de documentos confidenciales pertenecientes a la Armada Bolivariana de Venezuela.",
+          "shows": "Republica la misma narración de Publimetro, sin aportar validación adicional."
+        },
+        {
+          "source_id": "EwUR-Ijnku906SVOS2Jl3",
+          "quote": "This post is from a suspended account.\n Log in or sign up for X",
+          "shows": "La respuesta recuperada es una barrera por suspensión, no el contenido histórico."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El alias Ilasan Kurosaki carece de enlace propio; no se inventa uno. El post original suspendido figura OK en fetch.py pero no demuestra su contenido."
+    },
+    {
+      "id": "n33-berenice-gomez-twitter-2011-09",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "confirmed",
+        "evidence_reason_es": "Una organización de libertad de expresión preservó la declaración conjunta de Berenice Gómez y Leonardo Padrón al denunciar el despojo de sus cuentas ante el CICPC; no consta el método de acceso.",
+        "evidence_reason_en": "A freedom-of-expression organisation preserved Berenice Gómez and Leonardo Padrón's joint statement when reporting the takeover of their accounts to CICPC; the access method is not on record.",
+        "source_origins": {
+          "audit-src-n33-berenice-gomez-twitter-2011-09-2": "victim_or_authority"
+        }
+      },
+      "justification": "La nota de Espacio Público no se limita a enumerar víctimas: atribuye a Gómez y Padrón una declaración conjunta al presentar su denuncia. Esa voz directa preservada cumple la regla de A y contradice la razón actual que niega declaraciones conservadas. CPJ entrevista fuentes sobre amenazas y el informe anual distingue sus dos correos y Twitter; no se demuestra extracción ni atribución forense.",
+      "checked_sources": [
+        "audit-src-n33-berenice-gomez-twitter-2011-09-1",
+        "audit-src-n33-berenice-gomez-twitter-2011-09-2",
+        "audit-src-n33-berenice-gomez-twitter-2011-09-3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-n33-berenice-gomez-twitter-2011-09-1",
+          "quote": "Gómez and Padrón both confirmed to CPJ that their legal cases have gone nowhere.",
+          "shows": "CPJ contactó a los afectados sobre sus denuncias, aportando investigación propia."
+        },
+        {
+          "source_id": "audit-src-n33-berenice-gomez-twitter-2011-09-2",
+          "quote": "“vinimos a poner la denuncia hoy domingo, pues estamos apostando porque en este país hay justicia”.",
+          "shows": "La organización conserva palabras conjuntas de Gómez y Padrón tras el despojo."
+        },
+        {
+          "source_id": "audit-src-n33-berenice-gomez-twitter-2011-09-3",
+          "quote": "03 de septiembre \n Berenice Gómez \n Periodista \n Correo electrónico (2) y twitter",
+          "shows": "El registro anual individualiza la fecha y las cuentas afectadas de Gómez."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "n33-ibeyise-pacheco-twitter-2011-09",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-n33-ibeyise-pacheco-twitter-2011-09-3": "context"
+        }
+      },
+      "justification": "CPJ identifica a Pacheco en la campaña y Espacio Público la incluye entre quienes perdieron cuentas, suficiente documentación periodística para mantener B. La cita conjunta sobre la denuncia corresponde a Gómez y Padrón, no a Pacheco. El texto anual recuperado para esta fuente solo muestra estadísticas generales de libertad de expresión, sin el registro individual prometido; su aporte visible es contextual.",
+      "checked_sources": [
+        "audit-src-n33-ibeyise-pacheco-twitter-2011-09-1",
+        "audit-src-n33-ibeyise-pacheco-twitter-2011-09-2",
+        "audit-src-n33-ibeyise-pacheco-twitter-2011-09-3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-n33-ibeyise-pacheco-twitter-2011-09-1",
+          "quote": "N33 took credit for hacking the Twitter accounts of Ibéyise Pacheco, a prominent opposition journalist, and writer Leonardo Padrón.",
+          "shows": "CPJ conserva la reivindicación de campaña, sin una confirmación literal de Pacheco."
+        },
+        {
+          "source_id": "audit-src-n33-ibeyise-pacheco-twitter-2011-09-2",
+          "quote": "Los periodistas Ibéyise Pacheco, Berenice “la bicha” Gómez y Jesús Torrealba “Radar de los Barrios”",
+          "shows": "La documentación contemporánea identifica a Pacheco entre las víctimas."
+        },
+        {
+          "source_id": "audit-src-n33-ibeyise-pacheco-twitter-2011-09-3",
+          "quote": "El promedio acumulado del período 2002-2011 es de 201 violaciones por año y la cifra registrada en el año 2011 está entre las 3 más altas desde el año 2002.",
+          "shows": "El cuerpo recuperado ofrece contexto estadístico general, no evidencia de esta toma."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La misma URL anual produjo un texto más extenso con tabla individual bajo el id de Berenice; el caché de este id contiene solo el resumen general. No se traslada automáticamente evidencia entre ids."
+    }
+  ]
+}

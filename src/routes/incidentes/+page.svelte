@@ -16,7 +16,15 @@
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { registryCopy } from '$lib/registry';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
-	import { copy, formatDate, orgTypeLabel, sectorLabel, typeLabel } from '$lib/i18n';
+	import EvidenceBadge from '$lib/components/EvidenceBadge.svelte';
+	import {
+		copy,
+		evidenceLevelLabel,
+		evidenceLevelLetter,
+		formatDate,
+		sectorLabel,
+		typeLabel
+	} from '$lib/i18n';
 	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor, localizedPath } from '$lib/seo';
 
 	type Incident = {
@@ -24,6 +32,7 @@
 		title: string | null;
 		short_description: string | null;
 		incident_type: string | null;
+		evidence_level: string | null;
 		victim_name: string | null;
 		sector: string | null;
 		organization_type: string | null;
@@ -42,14 +51,14 @@
 		hasMore: boolean;
 		typeOptions: string[];
 		sectorOptions: string[];
-		orgTypeOptions: string[];
+		evidenceOptions: string[];
 		actorOptions: string[];
 		yearOptions: number[];
 		filters: {
 			search: string;
 			type: string;
 			sector: string;
-			org: string;
+			evidence: string;
 			actor: string;
 			year: string;
 			sources: boolean;
@@ -97,7 +106,7 @@
 	let search = $state(initialData.filters.search);
 	let typeFilter = $state<string[]>(parseList(initialData.filters.type));
 	let sectorFilter = $state<string[]>(parseList(initialData.filters.sector));
-	let orgFilter = $state<string[]>(parseList(initialData.filters.org));
+	let evidenceFilter = $state<string[]>(parseList(initialData.filters.evidence));
 	let actorFilter = $state<string[]>(parseList(initialData.filters.actor));
 	let yearFilter = $state<string[]>(parseList(initialData.filters.year));
 	let sourcesOnly = $state(initialData.filters.sources);
@@ -117,7 +126,7 @@
 	let requestId = 0;
 
 	// ── Facet model ─────────────────────────────────────────────────────────
-	type FacetKey = 'type' | 'sector' | 'org' | 'actor' | 'year';
+	type FacetKey = 'type' | 'evidence' | 'sector' | 'actor' | 'year';
 
 	const facetMeta = $derived([
 		{
@@ -128,18 +137,18 @@
 			toLabel: (v: string) => typeLabel(v, lang)
 		},
 		{
+			key: 'evidence' as const,
+			label: td.facets.evidence,
+			values: evidenceFilter,
+			options: data.evidenceOptions.map(String),
+			toLabel: (v: string) => `${evidenceLevelLetter(v)} · ${evidenceLevelLabel(v, lang)}`
+		},
+		{
 			key: 'sector' as const,
 			label: td.facets.sector,
 			values: sectorFilter,
 			options: data.sectorOptions.map(String),
 			toLabel: (v: string) => sectorLabel(v, lang)
-		},
-		{
-			key: 'org' as const,
-			label: td.facets.org,
-			values: orgFilter,
-			options: data.orgTypeOptions.map(String),
-			toLabel: (v: string) => orgTypeLabel(v, lang)
 		},
 		{
 			key: 'actor' as const,
@@ -176,7 +185,7 @@
 			arr.includes(value) ? arr.filter((v) => v !== value) : [...arr, value];
 		if (key === 'type') typeFilter = next(typeFilter);
 		else if (key === 'sector') sectorFilter = next(sectorFilter);
-		else if (key === 'org') orgFilter = next(orgFilter);
+		else if (key === 'evidence') evidenceFilter = next(evidenceFilter);
 		else if (key === 'actor') actorFilter = next(actorFilter);
 		else if (key === 'year') yearFilter = next(yearFilter);
 	}
@@ -184,7 +193,7 @@
 	function clearFacet(key: FacetKey) {
 		if (key === 'type') typeFilter = [];
 		else if (key === 'sector') sectorFilter = [];
-		else if (key === 'org') orgFilter = [];
+		else if (key === 'evidence') evidenceFilter = [];
 		else if (key === 'actor') actorFilter = [];
 		else if (key === 'year') yearFilter = [];
 	}
@@ -193,7 +202,7 @@
 		search = '';
 		typeFilter = [];
 		sectorFilter = [];
-		orgFilter = [];
+		evidenceFilter = [];
 		actorFilter = [];
 		yearFilter = [];
 		sourcesOnly = false;
@@ -276,7 +285,7 @@
 			search,
 			typeFilter.join(','),
 			sectorFilter.join(','),
-			orgFilter.join(','),
+			evidenceFilter.join(','),
 			actorFilter.join(','),
 			yearFilter.join(','),
 			sourcesOnly,
@@ -289,7 +298,7 @@
 		f0.search,
 		parseList(f0.type).join(','),
 		parseList(f0.sector).join(','),
-		parseList(f0.org).join(','),
+		parseList(f0.evidence).join(','),
 		parseList(f0.actor).join(','),
 		parseList(f0.year).join(','),
 		f0.sources,
@@ -302,7 +311,7 @@
 		if (search.trim()) params.set('search', search.trim());
 		if (typeFilter.length) params.set('type', typeFilter.join(','));
 		if (sectorFilter.length) params.set('sector', sectorFilter.join(','));
-		if (orgFilter.length) params.set('org', orgFilter.join(','));
+		if (evidenceFilter.length) params.set('evidence', evidenceFilter.join(','));
 		if (actorFilter.length) params.set('actor', actorFilter.join(','));
 		if (yearFilter.length) params.set('year', yearFilter.join(','));
 		if (sourcesOnly) params.set('sources', '1');
@@ -739,8 +748,11 @@
 							<div class="min-w-0 flex-1">
 								<!-- kicker: type label + date -->
 								<div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-									<span class="truncate text-[11px] font-bold tracking-wider text-brand uppercase">
-										{typeLabel(incident.incident_type, lang)}
+									<span class="flex min-w-0 items-center gap-2">
+										<span class="truncate text-[11px] font-bold tracking-wider text-brand uppercase">
+											{typeLabel(incident.incident_type, lang)}
+										</span>
+										<EvidenceBadge level={incident.evidence_level} {lang} />
 									</span>
 									<time class="tnum shrink-0 text-xs text-muted-foreground">
 										{formatDate(rawDate(incident), lang) ?? t.recent.undated}

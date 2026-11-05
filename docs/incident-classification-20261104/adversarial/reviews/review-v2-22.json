@@ -1,0 +1,590 @@
+{
+  "batch": "22",
+  "reviews": [
+    {
+      "id": "VByz7ekOn7CLSRN3UAkeO",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Iguana conserva una lista atribuida expresamente a Jiménez que nombra a Petróleos de Venezuela. La regla admite listas oficiales preservadas por terceros para A, aunque no permitan deducir un efecto concreto: por eso mantengo undetermined y la eliminación del actor genérico. Ciudad CCS tampoco individualiza un mecanismo para PDVSA.",
+      "checked_sources": [
+        "audit-row205-laiguana-20240812",
+        "EsV7tTWRJl1Zd_MJ59kxt"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row205-laiguana-20240812",
+          "quote": "A continuación la lista de instituciones atacadas, según la ministra Jiménez:\n – Presidencia de la República\n– Centro Nacional Electoral\n– Petróleos de Venezuela Sociedad Anónima",
+          "shows": "Preserva el listado oficial y la inclusión de PDVSA, sin atribuirle efecto o autor."
+        },
+        {
+          "source_id": "EsV7tTWRJl1Zd_MJ59kxt",
+          "quote": "Precisó que 25 instituciones recibieron ataques directos y que 40 se encuentran en investigación.",
+          "shows": "Distingue instituciones declaradas atacadas de aquellas todavía investigadas."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "VJP6uzzISiTQmDVWfIijq",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "confirmed",
+        "evidence_reason_es": "Una declaración presidencial preservada por un medio público reconoce la interrupción eléctrica; mediciones independientes documentan su alcance. La causa cibernética alegada por el Gobierno fue cuestionada por ingenieros y no cuenta con prueba técnica pública.",
+        "evidence_reason_en": "A presidential statement preserved by a public outlet acknowledges the power interruption; independent measurements document its extent. The cyber cause alleged by the Government was challenged by engineers and lacks public technical proof."
+      },
+      "justification": "Alba Ciudad conserva palabras presidenciales que reconocen la pérdida del control y el servicio. NetBlocks mide el efecto y AP entrevista ingenieros que objetan la hipótesis remota. El GUIDE exige A cuando se reconoce parte del efecto; D confunde la disputa causal con la existencia de la interrupción. Mantengo sabotage como objetivo alegado, sin validarlo técnicamente. Guardian devolvió un bloqueo, sin contenido probatorio.",
+      "checked_sources": [
+        "audit-row83-ap-20190312",
+        "audit-row83-netblocks-20190313",
+        "audit-row83-guardian-20190313",
+        "wntm5h09WmSIjU0t8gON_"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row83-ap-20190312",
+          "quote": "Three engineers consulted by The Associated Press with direct knowledge of the Guri's operating systems say it is almost impossible.",
+          "shows": "Ingenieros con conocimiento directo cuestionan el ataque remoto, sin negar el apagón."
+        },
+        {
+          "source_id": "audit-row83-netblocks-20190313",
+          "quote": "NetBlocks diffscans, which map the entire IP address space of a country in real time, show internet outages corresponding to power cuts in the region.",
+          "shows": "La medición independiente verifica indisponibilidad, no una causa cibernética."
+        },
+        {
+          "source_id": "audit-row83-guardian-20190313",
+          "quote": "A required part of this site couldn’t load. This may be due to a browser",
+          "shows": "El contenido es un intersticial y no permite corroborar la explicación del artículo."
+        },
+        {
+          "source_id": "wntm5h09WmSIjU0t8gON_",
+          "quote": "“Las pantallas quedaron negras, se perdió el mapa de conducción. Así estuvimos más de 36 horas”, indicó Maduro.",
+          "shows": "La autoridad reconoce una afectación concreta y duradera del sistema."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "VNvbd-yqaglj6w9jKrcrN",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El estado de White_Hunters recuperado sólo dice «Permisito señores» y muestra el dominio: no reivindica una caída ni acceso. Paginaweb desarrolla consecuencias hipotéticas sin comprobaciones. Mantengo C y tipo indeterminado; identificar al publicador no justifica inventar una relación de perpetrador. La verificación de Cocuyo no se recuperó en esta revisión.",
+      "checked_sources": [
+        "mHqgrsZfTeWzIHM8FubPc",
+        "Qzl8jPz3KncxWMv82lfU7"
+      ],
+      "unreachable_sources": [
+        "nTmNwCGIDMZVLkVR-9XM9"
+      ],
+      "evidence": [
+        {
+          "source_id": "mHqgrsZfTeWzIHM8FubPc",
+          "quote": "Permisito señores: \nhttps:(//www.banfanb.com.)ve/",
+          "shows": "La referencia textual no especifica acción, efecto ni responsabilidad por un ataque."
+        },
+        {
+          "source_id": "Qzl8jPz3KncxWMv82lfU7",
+          "quote": "El ataque al BANFANB pone en evidencia la vulnerabilidad de los sistemas digitales del gobierno venezolano. Este hecho podría generar:",
+          "shows": "El artículo plantea efectos posibles, sin observación propia de afectación."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ZERY3QpFnFaM1xKZ0gt0x",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CNN Chile afirma que comprobó la caída de presidencia.gob.ve al cierre de edición, suficiente para B y availability/outage. La copia de El Estímulo llega como datos ilegibles y no la uso para sostener una segunda comprobación. No hay prueba de DDoS ni atribución técnica; el vínculo periodístico con Anonymous conserva confianza baja.",
+      "checked_sources": [
+        "oQGHunudJ8g9BJWidP6FN",
+        "FR5F9mUenREem0puKctC4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "oQGHunudJ8g9BJWidP6FN",
+          "quote": "Hasta el cierre de esta edición, el sitio presidencia.gob.ve estaba caído",
+          "shows": "CNN informa una observación de disponibilidad hecha al publicar."
+        },
+        {
+          "source_id": "FR5F9mUenREem0puKctC4",
+          "quote": "�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003�Qt�w\u000e� pU�(�ͱ�\u0002\u0000\u0000\u0000��\u0014�A\n� \u0010\u0005Ы Ӻ�Kv\u0017��\n�\u000e�\u0004\u001d?z�����Q\u0012Ø����ĳD��j1�Yt�\b�\u0016�S�Yb\bV\b�[d��\u0001\u0000\u0000��4�1\n�0 \u0005н�(�����8z\u0002=@h?4�VѠ�\u0017\u0004��\\,� H � �F\u0015�F�8 -� d�.� ��\u0000\u0000\u0000\u0000���\u0002\u0000\u0000\u0000��\"�vC�\nC3j�",
+          "shows": "La recuperación contiene caracteres binarios ilegibles; no aporta texto utilizable de la noticia."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Duplicado indicado de IbISe63LmwqifGSslOdws; la fuente CNN sí basta para B."
+    },
+    {
+      "id": "ZOwEqnbK63nHE7LiUxpR8",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "sgB_2Jq_NMeXg6F6wdJ_k": "victim_or_authority"
+        }
+      },
+      "justification": "The Cyber Express no se limita a retransmitir un reclamo: preserva una respuesta directa del portavoz de Smartmatic que explica por qué la imagen no acredita su compromiso. Debe contar como víctima conforme a la regla transversal. VE sin Filtro y Cazadores examinan Odoo y la terminología de campaña, apoyando D. El tipo conserva la divulgación electoral alegada y el actor genérico retirado no debe restaurarse.",
+      "checked_sources": [
+        "sgB_2Jq_NMeXg6F6wdJ_k",
+        "audit-row127-vesinfiltro-x-1757222133397180922",
+        "audit-row127-cazadores-20240216",
+        "audit-row127-cazadores-x-1758560361135968279"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "sgB_2Jq_NMeXg6F6wdJ_k",
+          "quote": "Smartmatic has never had any access to electoral rolls in Venezuela.",
+          "shows": "El portavoz citado contradice que la tabla pruebe una brecha de Smartmatic."
+        },
+        {
+          "source_id": "audit-row127-vesinfiltro-x-1757222133397180922",
+          "quote": "Esta imagen es una captura de pantalla de un software llamado Odoo, el cual parece estar siendo utilizado por una campaña política.",
+          "shows": "El análisis identifica una aplicación de campaña en vez de un sistema electoral."
+        },
+        {
+          "source_id": "audit-row127-cazadores-20240216",
+          "quote": "Las otras capturas de pantalla contienen errores ortográficos como ‘Resmunen por Estado’,",
+          "shows": "La verificación examina detalles editables de la imagen que debilitan la supuesta autenticidad."
+        },
+        {
+          "source_id": "audit-row127-cazadores-x-1758560361135968279",
+          "quote": "Smartmatic no es proveedor del CNE desde 2017 y las capturas compartidas son de un software no relacionado con votaciones sino con la gestión empresarial, en este caso, posiblemente de un partido político.",
+          "shows": "El hilo preserva la conclusión y su explicación, consistente con el desmentido técnico."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "_Sv247H41DZLCE3n6F8l6",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Citizen Lab aporta análisis de muestras e infraestructura regional atribuida al conjunto Packrat, suficiente para B y malware_distribution en este registro de campaña. Su apartado venezolano limita expresamente la inferencia de infección local. SecurityWeek depende de ese estudio; no lo cuento como una segunda investigación. La atribución al conjunto técnico admite medium, sin atribuir patrocinio gubernamental.",
+      "checked_sources": [
+        "yzLi03SSWRluuFt-SbZZF",
+        "-A30tluOawjZJlIuOu4lW"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "yzLi03SSWRluuFt-SbZZF",
+          "quote": "We found no evidence that PanCaliente or venezuela365 was ever used to seed malware or conduct phishing attempts, either directly, or as a pretext for malicious content.",
+          "shows": "Impide trasladar las infecciones regionales a estos sitios venezolanos concretos."
+        },
+        {
+          "source_id": "-A30tluOawjZJlIuOu4lW",
+          "quote": "Researchers believe Packrat began its activity in 2008 and up until 2013 it used various pieces of malware to targeted users in Brazil, although there are no confirmed victims from this period.",
+          "shows": "La cobertura depende de investigadores y reconoce límites de victimización incluso en la actividad histórica."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Clasificación regional conservada; no debe leerse como confirmación de una infección venezolana."
+    },
+    {
+      "id": "corpoelec-cpnb-blackhex-metadata-2026-09-24",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El texto completo de VECERT sitúa ambos dominios en la sección de DDoS y recomienda mitigación del tráfico de denegación a entidades venezolanas. Esa conexión contextual permite el tipo de interrupción alegada y ddos, aunque no haya mediciones. El espejo sólo duplica el aviso expresamente no confirmado; C y la atribución periodística baja son adecuados.",
+      "checked_sources": [
+        "discovery-source-ec1a6a79fce5e99a84c257b2",
+        "discovery-source-c11542217a27c7195656ae02"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-ec1a6a79fce5e99a84c257b2",
+          "quote": "Infrastructure teams at affected government entities in the UAE and Venezuela must activate malicious traffic mitigation systems at the edge layer (Cloudflare / WAF) to absorb the denial-of-service traffic reported by hacktivist groups.",
+          "shows": "El contexto del aviso sí conecta la actividad venezolana con tráfico de denegación alegado."
+        },
+        {
+          "source_id": "discovery-source-c11542217a27c7195656ae02",
+          "quote": "It is strictly noted that the veracity of these exposures and incidents has not been officially confirmed by the affected organizations.",
+          "shows": "El espejo conserva la advertencia que impide tratar el aviso como confirmación."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "credicard-claim-2024-10-04",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La ficha de octubre en Dark Web Informer deja visible una alegación de datos de Credicard, pero bloquea el detalle tras la suscripción. No ofrece comprobación de una muestra ni reconocimiento empresarial. La ficha de noviembre tampoco permite comparar corpus. El tipo data_leak y C describen lo disponible sin inferir ransomware o un actor específico.",
+      "checked_sources": [
+        "discovery-source-95a6ea92fbf64d3728d1df40",
+        "discovery-source-eb080122aa32318f0d418f30"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-95a6ea92fbf64d3728d1df40",
+          "quote": "This post is for subscribers on the Plus, Pro and Elite tiers only",
+          "shows": "El cuerpo restringido no muestra validación ni autor del reclamo de octubre."
+        },
+        {
+          "source_id": "discovery-source-eb080122aa32318f0d418f30",
+          "quote": "🚨 Title: Database of Consorcio Credicard allegedly leaked",
+          "shows": "La ficha posterior también usa lenguaje de alegación, sin prueba pública del corpus."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La relación con noviembre sigue abierta; no hay base pública para afirmar duplicidad."
+    },
+    {
+      "id": "credicard-frog-claim-2024-11-13",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "discovery-frog-credicard",
+            "action": "keep",
+            "incident_role": "perpetrator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "La vista pública del artículo de noviembre identifica a frog en el encabezado y describe una base supuestamente filtrada. No conserva una declaración original de frog ni un enlace verificable a ella: quien atribuye en la evidencia accesible es DarkWebInformer, por lo que corresponde media_report. Las dos fichas permanecen como alegaciones C, sin comprobación de autenticidad.",
+      "checked_sources": [
+        "discovery-source-3b33e27faaee99ed4c4241a9",
+        "discovery-source-b80c44586ad059f371fa4f01"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-3b33e27faaee99ed4c4241a9",
+          "quote": "🚨 Title: Database of Consorcio Credicard allegedly leaked",
+          "shows": "El texto visible describe una filtración alegada sin preservar una reivindicación original."
+        },
+        {
+          "source_id": "discovery-source-b80c44586ad059f371fa4f01",
+          "quote": "This post is for subscribers on the Plus, Pro and Elite tiers only",
+          "shows": "La ficha previa tampoco permite comparar fuentes originales ni el material atribuido."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "No se puede resolver la relación con la ficha de octubre desde el contenido público."
+    },
+    {
+      "id": "defense-sale-hvc-claim-2025-10",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "No pude recuperar el índice de VECERT (403) ni el hilo, que termina en una página de venta del dominio. No atribuyo ninguna validación a esos intentos. El título histórico de oferta de una base permite conservar data_leak/C con confianza baja; el texto actual ya advierte la ausencia del cuerpo. No se deben crear vínculos nuevos a partir del alias del índice.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "vecert-dates-source-9595c59a695b72572ba5426b",
+        "vecert-dates-source-abf60e3a18ec41fe54167401"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "El nombre del Ministerio y el alias no prueban autenticidad ni permiten incorporar un actor nuevo en esta revisión."
+    },
+    {
+      "id": "el-pitazo-whatsapp-phishing-2023-05-26",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-el-pitazo-whatsapp-2023-05-26-x-1664380346111074314": "relay"
+        }
+      },
+      "justification": "La tarjeta inicial de El Pitazo incluye en sus respuestas una descripción específica de llamadas que piden códigos, así que A y phishing se sostienen sin inventar cuentas tomadas. El estado de IPYS atribuye explícitamente su información a la alerta del medio y no muestra una comprobación adicional: para ese estado corresponde relay. La nota extensa de Voces del Sur devolvió 429.",
+      "checked_sources": [
+        "audit-src-el-pitazo-whatsapp-2023-05-26-x-1664352479255855116",
+        "audit-src-el-pitazo-whatsapp-2023-05-26-x-1664380346111074314",
+        "audit-src-el-pitazo-whatsapp-2023-05-26-x-1666150123183697920"
+      ],
+      "unreachable_sources": [
+        "audit-src-el-pitazo-whatsapp-phishing-2023-05-26-1"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-el-pitazo-whatsapp-2023-05-26-x-1664352479255855116",
+          "quote": "Están llamando a integrantes e invitados de nuestros #CaféConElPitazo haciéndose pasar por el medio de comunicación e intentando #hackear el #WhatsApp de la persona solicitando códigos y demás información.",
+          "shows": "La víctima describe las solicitudes de códigos y la suplantación de manera directa."
+        },
+        {
+          "source_id": "audit-src-el-pitazo-whatsapp-2023-05-26-x-1664380346111074314",
+          "quote": "@ElPitazoTV alertó que desde el #26May desconocidos han suplantado su identidad para solicitar códigos de WhatsApp e información a integrantes e invitados de “Un Café con El Pitazo”",
+          "shows": "IPYS se presenta como transmisor de la alerta del medio, sin validación propia descrita."
+        },
+        {
+          "source_id": "audit-src-el-pitazo-whatsapp-2023-05-26-x-1666150123183697920",
+          "quote": "Desde el equipo de El Pitazo queremos alertar a nuestros infociudadanos y lectores sobre una situación que sigue sucediendo.",
+          "shows": "La segunda alerta confirma que el medio seguía advirtiendo a sus lectores."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "esZJ-HeGTrF-4CoKzRqjS",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "-dEJg_vUjjU_FnxMuIUgs": "victim_or_authority"
+        },
+        "actor_links": [
+          {
+            "attacker_id": "YlIO8gSl4r2WfR50iA0gN",
+            "action": "keep",
+            "incident_role": "perpetrator",
+            "attribution_basis": "authority_statement",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "El comunicado del MPPEE nombra subestaciones y líneas fuera de servicio, sosteniendo A para el corte. CyberScoop examina daños visibles y no confirma causalidad informática. La atribución oficial carece de razonamiento técnico publicado que justifique medium conforme al apartado 5; propongo low. El Estímulo reproduce directamente el comunicado, de modo que su origen debe preservar esa voz de la víctima.",
+      "checked_sources": [
+        "PCV8-GDfsje86l-PBh9rc",
+        "UVIehe_v47BCdHLArx66T",
+        "-dEJg_vUjjU_FnxMuIUgs"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "PCV8-GDfsje86l-PBh9rc",
+          "quote": "El ataque afectó gravemente las subestaciones Panamericana 69 Kv y Escuela Militar 4.8 kV, dejando fuera de servicio las líneas",
+          "shows": "La víctima reconoce afectación concreta de disponibilidad eléctrica."
+        },
+        {
+          "source_id": "UVIehe_v47BCdHLArx66T",
+          "quote": "Neither the Pentagon nor Cyber Command has yet to publicly confirm that a cyberattack caused the grid outage.",
+          "shows": "La cobertura especializada distingue participación militar y causalidad cibernética no confirmada."
+        },
+        {
+          "source_id": "-dEJg_vUjjU_FnxMuIUgs",
+          "quote": "“El hecho constituye una agresión directa contra la soberanía nacional y un atentado contra la estabilidad institucional y la vida cotidiana de los venezolanos”, señala el comunicado",
+          "shows": "La noticia preserva una cita explícita de la víctima, no sólo una paráfrasis editorial."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fvf-attempts-and-data-leak-denial-2026-04",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Diario conserva el comunicado atribuido a FVF que reconoce intentos reiterados y rechaza compromiso de datos. El investigador chum1ng0 sostiene que observó un almacenamiento público y lo notificó; no reivindica una intrusión maliciosa. A corresponde a los intentos reconocidos, no a la exposición negada. La razón actual distingue ambas versiones y el tipo intrusion con ids_alert evita afirmar acceso exitoso.",
+      "checked_sources": [
+        "deep-source-79b19616948004075426fa06",
+        "deep-source-5776d9adebec6da38314ad09",
+        "discovery-source-550a59bd92d71c56f9c3a651"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "deep-source-79b19616948004075426fa06",
+          "quote": "“Nuestros sistemas se encuentran debidamente protegidos ante cualquier maniobra externa que pretenda acceder de forma indebida a información sensible o confidencial, garantizando en todo momento la continuidad y seguridad de nuestras operaciones”, indicó la FVF en un comunicado.",
+          "shows": "Preserva la voz de la víctima y su negativa a un acceso exitoso."
+        },
+        {
+          "source_id": "deep-source-5776d9adebec6da38314ad09",
+          "quote": "Yo divulgué de forma responsable esta vulnerabilidad precisamente para que la corrigieran y protegieran la información de los afectados.",
+          "shows": "El investigador se presenta como notificante y no como autor de un robo."
+        },
+        {
+          "source_id": "discovery-source-550a59bd92d71c56f9c3a651",
+          "quote": "También afirmó que que tales intentos han sido reiterativos durante las últimas semanas, pero no lograron ingresar a la “plataforma tecnológica” de la FVF.",
+          "shows": "La noticia limita la confirmación a intentos, sin acceso consumado."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La exposición alegada y los intentos no deben confundirse con un único acceso comprobado."
+    },
+    {
+      "id": "fvf-metadata-2026-07-22",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El aviso de julio lista el dominio fvf.com.ve y BlackHexBrotherHood, pero esa fila no tiene verbo que describa un efecto. La sospecha de exfiltración del encabezado cubre señales heterogéneas y no basta para asignar una filtración a FVF. El espejo reproduce la misma advertencia de validación pendiente: mantengo undetermined/C y el vínculo nominal de confianza baja.",
+      "checked_sources": [
+        "discovery-source-b2262d8d0aff496765092d6b",
+        "discovery-source-c19514c6a224a6b0535a0b27"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-b2262d8d0aff496765092d6b",
+          "quote": "🇻🇪 fvf.com.ve (Venezuelan Football Federation - Venezuela) | Actor: BlackHexBrotherHood",
+          "shows": "La entrada identifica objetivo y alias sin especificar acción ni resultado."
+        },
+        {
+          "source_id": "discovery-source-c19514c6a224a6b0535a0b27",
+          "quote": "All the events mentioned are categorized strictly as preventive in nature and are currently undergoing validation.",
+          "shows": "El espejo mantiene el carácter preventivo, sin añadir verificación independiente."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "h_NN8qpojaznBv2BaSF-Q",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La URL de LeakBase no recuperó el hilo; el comunicado del Departamento de Justicia sí documenta el cierre general del foro y la incautación de dominios. Eso explica la pérdida de acceso, pero no verifica ninguna base venezolana. Conservo el reclamo histórico de datos como C y sin actor, con confianza baja: el número del slug no es una cantidad corroborada.",
+      "checked_sources": [
+        "audit-row284-doj-seizure"
+      ],
+      "unreachable_sources": [
+        "2UQdygrRVkCUZj4LGbF3W"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row284-doj-seizure",
+          "quote": "Specifically, the United States and other countries shut down LeakBase, seized its data and two of the domains used by the forum, posted seizure banners on the LeakBase sites,",
+          "shows": "La autoridad confirma la incautación del foro, sin confirmar el contenido del hilo venezolano."
+        }
+      ],
+      "confidence": "low",
+      "notes": "Posible duplicado del mismo hilo 47050; no se puede comparar contenido desaparecido."
+    },
+    {
+      "id": "inea-cypher404x-2025-06-17",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El estado de Dark Web Informer describe una venta alegada de datos de INEA y el espejo conserva el mismo texto con fecha de publicación y referencias a cuatro fotos. No hay texto de validación propia ni voz de INEA. El efecto alegado es una venta de datos, de modo que data_leak/C y origen relay son correctos; no recuperé una reivindicación de Cypher404x que permita añadirle responsabilidad.",
+      "checked_sources": [
+        "discovery-source-ef0df99243df31b26afde213",
+        "discovery-source-d83e3d3201bc6d449c2bee0e"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-ef0df99243df31b26afde213",
+          "quote": "INEA) \n 2:58 PM · Jun 17, 2025 · 3,955\n Views\n 1 \n 8",
+          "shows": "La tarjeta fecha la publicación del aviso, no el robo ni su autenticidad."
+        },
+        {
+          "source_id": "discovery-source-d83e3d3201bc6d449c2bee0e",
+          "quote": "\"created_at\":\"Tue Jun 17 14:58:58 +0000 2025\",\"created_timestamp\":1750172338",
+          "shows": "Los metadatos del espejo son los del mismo estado de junio, no una fuente de corroboración."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "insopesca-saren-credentials-2026-09-24",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El texto de VECERT identifica expresamente alertas de exposición de credenciales para insopesca.gob.ve y saren.gob.ve. La advertencia de que no se verificó el material permanece en X y en el espejo. Corresponde data_leak/C, sin asumir contraseñas válidas, uso posterior o interrupción. D1STRICT9619 figura bajo el encabezado de la sección, por lo que el vínculo nominal media_report/low respeta el alcance.",
+      "checked_sources": [
+        "discovery-source-1206f2285e40e3a257300230",
+        "discovery-source-203cdd710f7993c71094a9c9"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-1206f2285e40e3a257300230",
+          "quote": "Entities in Venezuela 🇻🇪 (Reports #15613, #15610): Credential exposure alerts detected for insopesca.gob.ve (01:05) and saren.gob.ve (September 23 at 17:15).",
+          "shows": "Las dos entidades aparecen en la sección de exposición de credenciales."
+        },
+        {
+          "source_id": "discovery-source-203cdd710f7993c71094a9c9",
+          "quote": "It is strictly noted that the veracity of these exposures and incidents has not been officially confirmed by the affected organizations.",
+          "shows": "El mismo aviso descarta tratar estas entradas como confirmaciones de la víctima."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ivoo-later-index-2026-04-15",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT bloquea la página de anonmoose y no pude verificar el contenido del índice de abril. Brinztech sí recupera una venta alegada publicada en agosto de 2025, sin relacionarla con ese alias. No traslado su efecto ni sus cantidades a abril de 2026: undetermined/C conserva la limitación del registro. La asociación periodística del alias sigue con confianza baja y no verifica autoría.",
+      "checked_sources": [
+        "discovery-source-32057cc0b67e92c3c2f79997"
+      ],
+      "unreachable_sources": [
+        "discovery-source-9337a6ce6dd50a6f2fabcdad"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-32057cc0b67e92c3c2f79997",
+          "quote": "A 76.5MB database dump, allegedly from the Venezuelan electronics retailer IVOO Electronics, is being sold on a hacker forum for $500 USD.",
+          "shows": "La nota sólo aporta una oferta alegada del caso anterior, no una nueva acción de anonmoose."
+        }
+      ],
+      "confidence": "low",
+      "notes": "No es posible demostrar identidad o separación entre la señal de abril y la oferta de 2025."
+    },
+    {
+      "id": "kntYvGJCHQ9uzqYrbLQaB",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-row91-radiofe-denial-20210708": "victim_or_authority"
+        }
+      },
+      "justification": "El observatorio afirma una comprobación con seguridad aeroportuaria y El Carabobeño relata actuaciones judiciales en Porlamar. IAIM niega expresamente la imagen de Maiquetía y publica operatividad. Mantengo B con cautela para el resumen de dos objetivos: el desmentido no abarca Porlamar. Radio Fe y Alegría preserva literalmente la voz oficial, así que debe figurar como victim_or_authority. El PDF recuperado es binario sin texto del artículo utilizable.",
+      "checked_sources": [
+        "audit-row91-ultimasnoticias-20210708",
+        "audit-row91-x-ovfn-1412879092102230016",
+        "audit-row91-x-iaim-denial-1412983624652238848",
+        "audit-row91-x-iaim-operational-1412984181215334402",
+        "audit-row91-radiofe-denial-20210708",
+        "xkJUkJ4KqBmGAQodylvnZ"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row91-ultimasnoticias-20210708",
+          "quote": "%PDF-1.3\n%����\n21 0 obj\n >\nendobj\n22 0 obj\n[/Separation /Blanco /DeviceCMYK >]\nendobj\n25 0 obj\n >\nstream\nx���{LSw\u0014�o)�.(V�z �jWg\u001cfj|,(� �P\u0003� ij���r\u001e��9Ζ椫,�\u001e ��",
+          "shows": "El recuperador guarda datos de un PDF sin extraer la noticia; no valida el reporte judicial por sí mismo."
+        },
+        {
+          "source_id": "audit-row91-x-ovfn-1412879092102230016",
+          "quote": "Verificamos con organismos de seguridad del @IAIM_VE y en efecto se reportó la incidencia.",
+          "shows": "El verificador declara una consulta propia, aunque la contradiga la administración del aeropuerto."
+        },
+        {
+          "source_id": "audit-row91-x-iaim-denial-1412983624652238848",
+          "quote": "la imagen que anda circulando en las redes no corresponde a las de nuestro Sistema de Información de vuelos.",
+          "shows": "La víctima rechaza la pertenencia de la imagen viral a su sistema."
+        },
+        {
+          "source_id": "audit-row91-x-iaim-operational-1412984181215334402",
+          "quote": "se encuentran totalmente operativas, brindando Información en tiempo real a los pasajeros que transitan por la principal puerta de entrada a Venezuela.",
+          "shows": "IAIM documenta su afirmación de funcionamiento al momento del aviso, no continuidad histórica."
+        },
+        {
+          "source_id": "audit-row91-radiofe-denial-20210708",
+          "quote": "“Desde el aeropuerto internacional de Maiquetía desmentimos que las pantallas de vuelos de nuestros terminales se encuentren hackeadas”, se muestra en el post oficial",
+          "shows": "La noticia reproduce directamente el desmentido de la víctima y debe preservar ese origen."
+        },
+        {
+          "source_id": "xkJUkJ4KqBmGAQodylvnZ",
+          "quote": "Agentes del Servicio Bolivariano de Inteligencia Nacional (Sebin) capturaron a Humberto Félix Aviso Salazar por su presunta participación",
+          "shows": "La cobertura de Porlamar informa una acusación y detención, sin probar culpabilidad ni lo ocurrido en Maiquetía."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El registro agregado está excluido y dividido en derivados; B no debe transferirse al derivado de Maiquetía como si su contradicción estuviera resuelta."
+    },
+    {
+      "id": "lEYcKC9qiUkcrX7Fg-uky",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "XasWpNoi1klmDVDpn_gG0": "victim_or_authority"
+        }
+      },
+      "justification": "El reproductor de VTV no entregó contenido, pero Ciudad CCS conserva una cita directa de Jiménez que reconoce ataques al CFG jueves y viernes. La regla de declaraciones oficiales preservadas permite mantener A aun sin el video. No se describe el efecto específico del CFG, por lo que undetermined sigue siendo correcto y no corresponde asignarle el mecanismo de SNI o Cantv. La cita directa exige corregir el origen de Ciudad CCS.",
+      "checked_sources": [
+        "XasWpNoi1klmDVDpn_gG0",
+        "bS7wQeL2YFVizbeRSZg0H"
+      ],
+      "unreachable_sources": [
+        "audit-row208-vtv-dailymotion-x94b3xw"
+      ],
+      "evidence": [
+        {
+          "source_id": "XasWpNoi1klmDVDpn_gG0",
+          "quote": "“Igualmente el día jueves y viernes recibimos ataques al Consejo Federal de Gobierno y a la Bolsa de Valores de Caracas. Los ataques han ido a las estructuras sensibles del Estado y también a servicios públicos y privados. Buscan afectar la cotidianidad”, declaró.",
+          "shows": "El medio preserva la declaración oficial del ataque, sin detallar efecto o activo del CFG."
+        },
+        {
+          "source_id": "bS7wQeL2YFVizbeRSZg0H",
+          "quote": "También fueron atacados el Consejo Federal de Gobierno y la Bolsa de Valores de Caracas.",
+          "shows": "La agencia confirma la difusión del señalamiento, pero no añade comprobación del sistema afectado."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

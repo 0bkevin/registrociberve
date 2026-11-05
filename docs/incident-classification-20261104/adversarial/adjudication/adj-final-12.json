@@ -1,0 +1,16 @@
+{
+	"batch": "12",
+	"default": "accept",
+	"note": "Changes accepted after reading quotes unless listed.",
+	"decisions": {
+		"AdGPxFaW1lzp3ODk2XZFQ": {
+			"decision": "modify",
+			"drop_fields": [
+				"incident_type",
+				"rsit_category",
+				"rsit_subcategory"
+			],
+			"note": "A covers the acknowledged outage; Qilin extortion rests on anonymous sources via a monitor and a separate Qilin extortion record exists. Keep service_disruption; accept reason and origins."
+		}
+	}
+}

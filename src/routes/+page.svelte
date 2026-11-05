@@ -21,6 +21,7 @@
 	} from '$lib/i18n';
 	import type { LandingData } from '$lib/landing/types';
 	import EntityMark from '$lib/components/EntityMark.svelte';
+	import EvidenceBadge from '$lib/components/EvidenceBadge.svelte';
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
@@ -476,8 +477,11 @@
 
 							<!-- the entry: type, the title in full voice, then target → actor -->
 							<div class="min-w-0">
-								<span class="inline-flex items-center rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-bold tracking-wide text-brand uppercase">
-									{typeLabel(it.incident_type, lang)}
+								<span class="flex flex-wrap items-center gap-2">
+									<span class="inline-flex items-center rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-bold tracking-wide text-brand uppercase">
+										{typeLabel(it.incident_type, lang)}
+									</span>
+									<EvidenceBadge level={it.evidence_level} {lang} />
 								</span>
 								<h3 class="mt-2.5 text-base leading-snug font-semibold text-foreground transition-colors group-hover:text-brand sm:text-lg">
 									{it.title}

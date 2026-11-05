@@ -1,0 +1,825 @@
+{
+  "batch": "08",
+  "reviews": [
+    {
+      "id": "YSgFEhfY81-uC4lXb1QyO",
+      "verdict": "change",
+      "changes": {
+        "add_actor_links": [
+          {
+            "attacker_id": "Y6U2rKAq9xx95wyOVClM8",
+            "incident_role": "perpetrator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low",
+            "claim_source_id": "discovery-source-0099276f713fb8b86d08167a",
+            "observed_summary_es": "VenariX atribuye a Anonymous el ataque contra La Iguana TV; la víctima confirma una interrupción breve, pero no identifica al responsable ni el método.",
+            "observed_summary_en": "VenariX attributes the attack on La Iguana TV to Anonymous; the victim confirms a brief interruption but identifies neither the perpetrator nor the method."
+          }
+        ]
+      },
+      "justification": "La Iguana describe su propia recuperación después de una indisponibilidad breve: esto sostiene A y availability/dos sin demostrar distribución del tráfico. VenariX sí nombra a Anonymous, relación ausente que puede añadirse como atribución mediática baja, sin adoptar su diagnóstico DDoS ni su afirmación de continuidad.",
+      "checked_sources": [
+        "audit-row218-laiguana-firstparty-20240811",
+        "RrB5drGaalto31O3N5veP",
+        "discovery-source-0099276f713fb8b86d08167a"
+      ],
+      "unreachable_sources": [
+        "d_mGULSVMbFD24827lahQ"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row218-laiguana-firstparty-20240811",
+          "quote": "El sitio web se mantuvo fuera de línea por breve tiempo, pues gracias al equipo tecnológico especializado en baneo cibernético regresó a sus usuarios para mantenerlos informados, derecho humano fundamental de todo ciudadano.",
+          "shows": "Reconocimiento directo de la víctima de la caída y recuperación."
+        },
+        {
+          "source_id": "RrB5drGaalto31O3N5veP",
+          "quote": "�\b\u0000\u0000\u0000\u0000\u0000\u0000���v�8�(z��@�W��(�����ӿ-��\u001d;\u001e�$>ޔDI�)R� O�Z�\u001d�\u0013����w�W�훳�Λ�'9U\u0005��$Y���םn� P\u0000\n�BU\u0001(\u0000/~X�m\u001e��;0^>{�XG��r�k瘡�����ɱ���\u0018�2��\\�u������u�Z.Xv�(����",
+          "shows": "El fetch devolvió bytes comprimidos ilegibles, no un texto periodístico evaluable; no corrobora el evento."
+        },
+        {
+          "source_id": "discovery-source-0099276f713fb8b86d08167a",
+          "quote": "VenariX en Español on X: \"#LaIguanaTV (@la_iguanatv), una plataforma de noticias en #Venezuela 🇻🇪, ha sido víctima de ataques #DDoS por parte de #Anonymous durante el fin de semana... El sitio web continúa caído...",
+          "shows": "VenariX nombra a Anonymous y afirma DDoS y persistencia de la caída; es un relato derivado, no una medición."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El archivo de Agaton parece gzip sin descomprimir; se contabiliza como fetch OK por su metadato, pero no permite comprobar el cuerpo ni su origen. NICALEAKS no fue accesible. La atribución añadida no resuelve la discrepancia entre recuperación y caída continuada."
+    },
+    {
+      "id": "nx4NOkggZBo1YjurOQKWj",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "49c83fc297273ee2676dc": "victim_or_authority",
+          "b2ed24cf31e3511c9af9d": "victim_or_authority",
+          "6ea142dc6f40e7590f405": "independent"
+        },
+        "evidence_reason_es": "La empresa confirmó en su informe técnico la exfiltración de información de Merchant Web. El volumen anunciado por malconguerra2 no está validado y su publicación del conjunto no demuestra que realizara la extracción.",
+        "evidence_reason_en": "The company confirmed the exfiltration of Merchant Web information in its technical report. The volume advertised by malconguerra2 is not validated, and publishing the dataset does not establish that this account performed the extraction."
+      },
+      "justification": "El informe de Cashea describe credenciales externas y extracción desde Merchant Web, suficiente para mantener data_leak/A. APOK cita literalmente la contención y Con-cafe preserva el comunicado en imagen, por lo que les aplica la regla de palabras preservadas. Caleidoscopio transmite un análisis de muestras de VE Sin Filtro. El publicador del foro sigue siendo facilitador: ofrecer el material no identifica al extractor.",
+      "checked_sources": [
+        "xKJ0GBtri9LMHOi73soWU",
+        "f1MtIDn76_SPK8swB1A06",
+        "HZ4ExcpeubsFzpSw1qi5V",
+        "y6El4e_qjGh7uB6XcEWBh",
+        "49c83fc297273ee2676dc",
+        "6ea142dc6f40e7590f405",
+        "7babf60e3b8a382b6ccd7",
+        "b2ed24cf31e3511c9af9d",
+        "cashea-darkforums-ru-repost-20260508",
+        "cashea-official-technical-report-2026",
+        "discovery-source-7a662b095e6de399cbb8a83f",
+        "discovery-source-82dcede04102c3f20353e17e",
+        "discovery-source-388a34c773c755398196b468",
+        "discovery-source-1234832f191917dbe51464ea"
+      ],
+      "unreachable_sources": [
+        "QJ3kM9hrfWaCpFbCpGrwh",
+        "0ruHkqSbt6LfGpBG8MOhA",
+        "92fed252ed08cb972b99c",
+        "9c358545876631b0e668f",
+        "53d78edf1218cba7549f8",
+        "548e3db3d97e37d952584",
+        "vecert-dates-source-033646eb65b71ab87b7c4269",
+        "vecert-dates-source-4190ec35741d9f5295a6dd1c",
+        "vecert-dates-source-8b5f61a6d0ea155be53171b4"
+      ],
+      "evidence": [
+        {
+          "source_id": "xKJ0GBtri9LMHOi73soWU",
+          "quote": "UPDATE DATA 21/02/2026, COMPLETE INFORMATION CONFIDENTIAL APP CASHEA VENEZUELA.",
+          "shows": "El texto del foro anuncia un conjunto y muestras, sin probar quién lo extrajo."
+        },
+        {
+          "source_id": "f1MtIDn76_SPK8swB1A06",
+          "quote": "“Las cuentas de nuestros usuarios y aliados no fueron vulneradas. Todos sus accesos y contraseñas están protegidos. Además, la app está 100 % operativa . Puedes seguir comprando, pagando y usando Cashea con total normalidad”, indicó la plataforma en la misiva.",
+          "shows": "El Diario conserva palabras de Cashea sobre el alcance excluido y la continuidad operativa."
+        },
+        {
+          "source_id": "HZ4ExcpeubsFzpSw1qi5V",
+          "quote": "El incidente, detectado el pasado 21 de febrero, fue reportado inicialmente por el monitor de ciberseguridad VECERTRadar, señalando que un actor de amenazas identificado como \"malconguerra2\" publicó una base de datos de 46,5 GB en formato JSON.",
+          "shows": "2001 atribuye el volumen y el publicador al monitor VECERT; esa parte es retransmisión."
+        },
+        {
+          "source_id": "y6El4e_qjGh7uB6XcEWBh",
+          "quote": "Cashea App data leak has sent shockwaves across Venezuela’s fintech ecosystem after confidential records allegedly surfaced on underground forums in February 2026. According to posts attributed to malconguerra2 on BreachForums, the incident involves one of the largest exposures of financial and transactional data in the country to date 🚨. The breach reportedly affects users, merchants, and internal store records tied to the popular buy-now-pay-later platform operated by Cashea App. With more than 79 million transaction history records allegedly compromised, this Venezuela data breach raises urgent questions about data protection, regulatory oversight, and user safety. Below, we break down what happened, what data was exposed, and why this Cashea App data leak matters far beyond the dark corners of cybercrime forums.",
+          "shows": "DarknetSearch depende de publicaciones del actor y no valida independientemente el conjunto."
+        },
+        {
+          "source_id": "49c83fc297273ee2676dc",
+          "quote": "Cashea, por su parte, afirmó en su comunicado oficial que el incidente «ya fue contenido» por su equipo técnico y que la aplicación sigue 100% operativa .",
+          "shows": "APOK conserva una cita directa del comunicado de la víctima sobre contención."
+        },
+        {
+          "source_id": "6ea142dc6f40e7590f405",
+          "quote": "La organización VE Sin Filtro, del programa Conexión Segura y Libre, analizó una muestra de la data filtrada y detalló el contenido expuesto. Los datos comprometidos abarcan nombre completo, número de cédula, número de teléfono de clientes que realizaron compras, detalles de productos adquiridos, historial de transacciones recientes, límites de crédito y, en algunos casos, números de cuenta bancaria.",
+          "shows": "Se documenta análisis independiente de una muestra por VE Sin Filtro, aunque no confirma todo el volumen."
+        },
+        {
+          "source_id": "7babf60e3b8a382b6ccd7",
+          "quote": "Recently, a “robotic-like” user, @VecertRadar, reported a massive data breach at Cashea. The leak was forensic in its damage, exposing 29 million store records, 15,227 partner business details, and a complete history of 79 million transactions. Shortly after, the “catch-up arc” of Venezuelan tech hit another snag: Yummy, the nation’s super-app pioneer, suffered a targeted strike on its Yummy Rides vertical, compromising rider data. When tourism wholesalers like BT Travel Solutions are also hit, a pattern emerges.",
+          "shows": "Caracas Chronicles remite a la alerta de VECERT sin indicar validación propia."
+        },
+        {
+          "source_id": "b2ed24cf31e3511c9af9d",
+          "quote": "Hoy, con el comunicado oficial en la mano (ese que ves en la imagen), toca bajarle dos rayitas al drama pero mantener un ojo abierto.",
+          "shows": "Con-cafe declara que preserva en imagen el comunicado oficial que analiza; aplica la regla de comunicado preservado."
+        },
+        {
+          "source_id": "cashea-darkforums-ru-repost-20260508",
+          "quote": "RE-POST UPDATE  DATA 21/02/2026, COMPLETE INFORMATION CONFIDENTIAL APP CASHEA VENEZUELA.",
+          "shows": "La segunda publicación se identifica como republicación de datos del 21 de febrero, sin demostrar otro incidente."
+        },
+        {
+          "source_id": "cashea-official-technical-report-2026",
+          "quote": "En Cashea tomamos muy en serio la protección de la información de nuestra comunidad. El 21 de febrero de 2026 identificamos una exfiltración de datos asociada a nuestros usuarios y aliados comerciales.",
+          "shows": "La propia empresa reconoce exfiltración de datos de usuarios y comercios."
+        },
+        {
+          "source_id": "discovery-source-7a662b095e6de399cbb8a83f",
+          "quote": "Dark Web Intelligence on X: \"🇻🇪 A threat actor is claiming to possess and sell a massive alleged dataset associated with Cashea, a Venezuelan financial and installment-payment application.",
+          "shows": "DailyDarkWeb presenta una oferta alegada, no una investigación de las muestras."
+        },
+        {
+          "source_id": "discovery-source-82dcede04102c3f20353e17e",
+          "quote": "{\"code\":200,\"message\":\"OK\",\"tweet\":{\"url\":\"https://x.com/DailyDarkWeb/status/2052959333613269046\",\"id\":\"2052959333613269046\",\"text\":\"🇻🇪 A threat actor is claiming to possess and sell a massive alleged dataset associated with Cashea, a Venezuelan financial and installment-payment application.\\n\\nAccording to the forum post, the actor claims the dataset contains:\\n• Approximately 79 million records\\n• Around 46.5 GB of allegedly confidential data\\n• Customer transaction history\\n• Merchant and store-related information\\n• Application and account-related records\\n• Alleged recent transaction samples dated February 2026\\n\\nThe actor also warns buyers about scammers allegedly redistributing incomplete samples while claiming to possess the full dataset.\\n\\nAt this time:\\n• The claims remain unverified\\n• There is no independent confirmation that Cashea systems were breached\\n• The authenticity, scope, and origin of the alleged data have not been confirmed\\n\\nIf legitimate, exposure of fintech and transaction-related data could present serious risks including:\\n• Financial fraud and account abuse\\n• Identity theft\\n• Transaction profiling and targeted scams\\n• Phishing campaigns impersonating financial services\\n• Social engineering targeting merchants and customers\\n\\nUsers should remain cautious of:\\n• Suspicious payment-related notifications\\n• Unexpected login or verification requests\\n• SMS, email, or WhatsApp scams referencing transactions or purchases\\n\\nDaily Dark Web is continuing to monitor underground channels for additional validation, technical indicators, or official statements regarding the alleged dataset.\\n\\n#DDW #Intelligence #CyberSecurity #DataLeak #DarkWeb #ThreatIntelligence #Venezuela #Fintech #Privacy #DataBreach\",\"raw_text\":{\"text\":\"🇻🇪 A threat actor is claiming to possess and sell a massive alleged dataset associated with Cashea, a Venezuelan financial and installment-payment application.\\n\\nAccording to the forum post, the actor claims the dataset contains:\\n• Approximately 79 million records\\n• Around 46.5 GB of allegedly confidential data\\n• Customer transaction history\\n• Merchant and store-related information\\n• Application and account-related records\\n• Alleged recent transaction samples dated February 2026\\n\\nThe actor also warns buyers about scammers allegedly redistributing incomplete samples while claiming to possess the full dataset.\\n\\nAt this time:\\n• The claims remain unverified\\n• There is no independent confirmation that Cashea systems were breached\\n• The authenticity, scope, and origin of the alleged data have not been confirmed\\n\\nIf legitimate, exposure of fintech and transaction-related data could present serious risks including:\\n• Financial fraud and account abuse\\n• Identity theft\\n• Transaction profiling and targeted scams\\n• Phishing campaigns impersonating financial services\\n• Social engineering targeting merchants and customers\\n\\nUsers should remain cautious of:\\n• Suspicious payment-related notifications\\n• Unexpected login or verification requests\\n• SMS, email, or WhatsApp scams referencing transactions or purchases\\n\\nDaily Dark Web is continuing to monitor underground channels for additional validation, technical indicators, or official statements regarding the alleged dataset.\\n\\n#DDW #Intelligence #CyberSecurity #DataLeak #DarkWeb #ThreatIntelligence #Venezuela #Fintech #Privacy #DataBreach\",\"display_text_range\":[0,1597],\"facets\":[{\"type\":\"media\",\"indices\":[278,301],\"id\":\"2052959330668802050\",\"display\":\"pic.x.com/AKnV28UZMs\",\"original\":\"https://t.co/AKnV28UZMs\",\"replacement\":\"https://x.com/DailyDarkWeb/status/2052959333613269046/photo/1\"},{\"type\":\"hashtag\",\"indices\":[1482,1486],\"original\":\"DDW\"},{\"type\":\"hashtag\",\"indices\":[1487,1500],\"original\":\"Intelligence\"},{\"type\":\"hashtag\",\"indices\":[1501,1515],\"original\":\"CyberSecurity\"},{\"type\":\"hashtag\",\"indices\":[1516,1525],\"original\":\"DataLeak\"},{\"type\":\"hashtag\",\"indices\":[1526,1534],\"original\":\"DarkWeb\"},{\"type\":\"hashtag\",\"indices\":[1535,1554],\"original\":\"ThreatIntelligence\"},{\"type\":\"hashtag\",\"indices\":[1555,1565],\"original\":\"Venezuela\"},{\"type\":\"hashtag\",\"indices\":[1566,1574],\"original\":\"Fintech\"},{\"type\":\"hashtag\",\"indices\":[1575,1583],\"original\":\"Privacy\"},{\"type\":\"hashtag\",\"indices\":[1584,1595],\"original\":\"DataBreach\"}]},\"author\":{\"screen_name\":\"DailyDarkWeb\",\"url\":\"https://x.com/DailyDarkWeb\",\"id\":\"1507666230102138882\",\"followers\":216434,\"following\":0,\"likes\":12429,\"media_count\":17349,\"name\":\"Dark Web Intelligence\",\"description\":\"Cyber Intel 24/7. 🔔 Subscribe for sources and more. Welcome to the Dark Side. \\n\\nSession ID: 051068fee6cdbbdaf0d7bff81e8e90b073abfd04d5bc574ce0dd93a7a41fc8a773\",\"raw_description\":{\"text\":\"Cyber Intel 24/7. 🔔 Subscribe for sources and more. Welcome to the Dark Side. \\n\\nSession ID: 051068fee6cdbbdaf0d7bff81e8e90b073abfd04d5bc574ce0dd93a7a41fc8a773\",\"facets\":[]},\"location\":\"Dark Web\",\"banner_url\":\"https://pbs.twimg.com/profile_banners/1507666230102138882/1648304697\",\"avatar_url\":\"https://pbs.twimg.com/profile_images/1507666522008915969/T-CQnTJy_200x200.jpg\",\"joined\":\"Sat Mar 26 10:30:30 +0000 2022\",\"protected\":false,\"website\":{\"url\":\"http://dailydarkweb.net\",\"display_url\":\"dailydarkweb.net\"},\"verification\":{\"verified\":true,\"verified_at\":null,\"type\":\"individual\"},\"avatar_color\":null},\"replies\":0,\"retweets\":0,\"likes\":7,\"bookmarks\":0,\"quotes\":0,\"created_at\":\"Sat May 09 03:50:21 +0000 2026\",\"created_timestamp\":1778298621,\"possibly_sensitive\":false,\"views\":3446,\"is_note_tweet\":true,\"community_note\":null,\"lang\":\"en\",\"replying_to\":null,\"replying_to_status\":null,\"media\":{\"all\":[{\"type\":\"photo\",\"id\":\"2052959330668802050\",\"url\":\"https://pbs.twimg.com/media/HH2TolrWcAIw93Z.jpg?name=orig\",\"width\":2048,\"height\":782}],\"photos\":[{\"type\":\"photo\",\"id\":\"2052959330668802050\",\"url\":\"https://pbs.twimg.com/media/HH2TolrWcAIw93Z.jpg?name=orig\",\"width\":2048,\"height\":782}]},\"twitter_card\":\"summary_large_image\",\"color\":null,\"provider\":\"twitter\",\"reposted_by\":null}}",
+          "shows": "La API preserva el mismo aviso de DailyDarkWeb; no es una corroboración adicional."
+        },
+        {
+          "source_id": "discovery-source-388a34c773c755398196b468",
+          "quote": "Dark Web Intelligence on X: \"🇻🇪 A threat actor is advertising an alleged large-scale transactional dataset associated with Cashea, a Venezuelan fintech and installment-payment platform.",
+          "shows": "La alerta posterior describe una oferta de datos transaccionales; no autentica su relación exacta con este corpus."
+        },
+        {
+          "source_id": "discovery-source-1234832f191917dbe51464ea",
+          "quote": "{\"code\":200,\"message\":\"OK\",\"tweet\":{\"url\":\"https://x.com/DailyDarkWeb/status/2053137328609153187\",\"id\":\"2053137328609153187\",\"text\":\"🇻🇪 A threat actor is advertising an alleged large-scale transactional dataset associated with Cashea, a Venezuelan fintech and installment-payment platform.\\n\\nAccording to the forum post, the actor claims the dataset contains:\\n• More than 600 GB of allegedly uncompressed data \\n• Approximately 79 million transaction records \\n• Email addresses and phone numbers \\n• Identity card information \\n• Consumption and purchasing habits \\n• Business intelligence and analytics-related data \\n• Alleged records tied to over 100 Venezuelan companies between 2022–2026 \\n\\nThe actor also claims the dataset could be used for statistical analysis, business intelligence, and dashboard generation.\\n\\nAt this time:\\n• The claims remain unverified \\n• There is no independent confirmation that Cashea systems were breached \\n• The authenticity, scale, and origin of the alleged dataset have not been confirmed \\n\\nIf legitimate, exposure of transaction and identity-related records could create serious risks including:\\n• Financial fraud \\n• Identity theft \\n• Transaction profiling and behavioral analysis \\n• Highly targeted phishing campaigns \\n• Social engineering against customers and merchants \\n\\nParticularly concerning are claims involving:\\n• Identity document information \\n• Consumer purchasing behavior \\n• Large-scale transaction histories \\n• Cross-company business intelligence data \\n\\nUsers should remain cautious of suspicious payment-related messages, verification requests, or communications referencing purchases, financing activity, or account updates.\\n\\nDaily Dark Web is continuing to monitor underground channels for additional validation, technical indicators, or official statements regarding the alleged dataset.\\n\\n#DDW #Intelligence #CyberSecurity #DataLeak #DarkWeb #ThreatIntelligence #Venezuela #Fintech #Privacy #DataBreach\",\"raw_text\":{\"text\":\"🇻🇪 A threat actor is advertising an alleged large-scale transactional dataset associated with Cashea, a Venezuelan fintech and installment-payment platform.\\n\\nAccording to the forum post, the actor claims the dataset contains:\\n• More than 600 GB of allegedly uncompressed data \\n• Approximately 79 million transaction records \\n• Email addresses and phone numbers \\n• Identity card information \\n• Consumption and purchasing habits \\n• Business intelligence and analytics-related data \\n• Alleged records tied to over 100 Venezuelan companies between 2022–2026 \\n\\nThe actor also claims the dataset could be used for statistical analysis, business intelligence, and dashboard generation.\\n\\nAt this time:\\n• The claims remain unverified \\n• There is no independent confirmation that Cashea systems were breached \\n• The authenticity, scale, and origin of the alleged dataset have not been confirmed \\n\\nIf legitimate, exposure of transaction and identity-related records could create serious risks including:\\n• Financial fraud \\n• Identity theft \\n• Transaction profiling and behavioral analysis \\n• Highly targeted phishing campaigns \\n• Social engineering against customers and merchants \\n\\nParticularly concerning are claims involving:\\n• Identity document information \\n• Consumer purchasing behavior \\n• Large-scale transaction histories \\n• Cross-company business intelligence data \\n\\nUsers should remain cautious of suspicious payment-related messages, verification requests, or communications referencing purchases, financing activity, or account updates.\\n\\nDaily Dark Web is continuing to monitor underground channels for additional validation, technical indicators, or official statements regarding the alleged dataset.\\n\\n#DDW #Intelligence #CyberSecurity #DataLeak #DarkWeb #ThreatIntelligence #Venezuela #Fintech #Privacy #DataBreach\",\"display_text_range\":[0,1838],\"facets\":[{\"type\":\"media\",\"indices\":[276,299],\"id\":\"2053137325836701703\",\"display\":\"pic.x.com/LYtEPu66A9\",\"original\":\"https://t.co/LYtEPu66A9\",\"replacement\":\"https://x.com/DailyDarkWeb/status/2053137328609153187/photo/1\"},{\"type\":\"hashtag\",\"indices\":[1723,1727],\"original\":\"DDW\"},{\"type\":\"hashtag\",\"indices\":[1728,1741],\"original\":\"Intelligence\"},{\"type\":\"hashtag\",\"indices\":[1742,1756],\"original\":\"CyberSecurity\"},{\"type\":\"hashtag\",\"indices\":[1757,1766],\"original\":\"DataLeak\"},{\"type\":\"hashtag\",\"indices\":[1767,1775],\"original\":\"DarkWeb\"},{\"type\":\"hashtag\",\"indices\":[1776,1795],\"original\":\"ThreatIntelligence\"},{\"type\":\"hashtag\",\"indices\":[1796,1806],\"original\":\"Venezuela\"},{\"type\":\"hashtag\",\"indices\":[1807,1815],\"original\":\"Fintech\"},{\"type\":\"hashtag\",\"indices\":[1816,1824],\"original\":\"Privacy\"},{\"type\":\"hashtag\",\"indices\":[1825,1836],\"original\":\"DataBreach\"}]},\"author\":{\"screen_name\":\"DailyDarkWeb\",\"url\":\"https://x.com/DailyDarkWeb\",\"id\":\"1507666230102138882\",\"followers\":216434,\"following\":0,\"likes\":12429,\"media_count\":17349,\"name\":\"Dark Web Intelligence\",\"description\":\"Cyber Intel 24/7. 🔔 Subscribe for sources and more. Welcome to the Dark Side. \\n\\nSession ID: 051068fee6cdbbdaf0d7bff81e8e90b073abfd04d5bc574ce0dd93a7a41fc8a773\",\"raw_description\":{\"text\":\"Cyber Intel 24/7. 🔔 Subscribe for sources and more. Welcome to the Dark Side. \\n\\nSession ID: 051068fee6cdbbdaf0d7bff81e8e90b073abfd04d5bc574ce0dd93a7a41fc8a773\",\"facets\":[]},\"location\":\"Dark Web\",\"banner_url\":\"https://pbs.twimg.com/profile_banners/1507666230102138882/1648304697\",\"avatar_url\":\"https://pbs.twimg.com/profile_images/1507666522008915969/T-CQnTJy_200x200.jpg\",\"joined\":\"Sat Mar 26 10:30:30 +0000 2022\",\"protected\":false,\"website\":{\"url\":\"http://dailydarkweb.net\",\"display_url\":\"dailydarkweb.net\"},\"verification\":{\"verified\":true,\"verified_at\":null,\"type\":\"individual\"},\"avatar_color\":null},\"replies\":0,\"retweets\":6,\"likes\":20,\"bookmarks\":3,\"quotes\":5,\"created_at\":\"Sat May 09 15:37:39 +0000 2026\",\"created_timestamp\":1778341059,\"possibly_sensitive\":false,\"views\":4151,\"is_note_tweet\":true,\"community_note\":null,\"lang\":\"en\",\"replying_to\":null,\"replying_to_status\":null,\"media\":{\"all\":[{\"type\":\"photo\",\"id\":\"2053137325836701703\",\"url\":\"https://pbs.twimg.com/media/HH41hRWXkAcf24_.jpg?name=orig\",\"width\":1678,\"height\":462}],\"photos\":[{\"type\":\"photo\",\"id\":\"2053137325836701703\",\"url\":\"https://pbs.twimg.com/media/HH41hRWXkAcf24_.jpg?name=orig\",\"width\":1678,\"height\":462}]},\"twitter_card\":\"summary_large_image\",\"color\":null,\"provider\":\"twitter\",\"reposted_by\":null}}",
+          "shows": "El espejo API repite la segunda alerta de 600 GB, sin verificar autenticidad ni nueva intrusión."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La corrección de Con-cafe se basa en la preservación explícita del comunicado en imagen, no en tratar su paráfrasis como cita. Las fuentes inaccesibles conservan sus orígenes provisionales; no se afirma haberlos verificado. Las alertas de 600 GB quedan como contexto por no estar probada la identidad del corpus."
+    },
+    {
+      "id": "venezuela-creditcard-270k-claim-2026-09-17",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La página de Shinchan utiliza “acquired” y ofrece un paquete completo; no se atribuye explícitamente la intrusión. C y el rol facilitador son adecuados. El post VECERT de enero nombra a ShinchanReal y el de mayo a MDGhost con otro volumen: no prueban que esos actores sean el publicador nominal ni que los corpus sean idénticos.",
+      "checked_sources": [
+        "discovery-source-25ff7e65e405498741371d92",
+        "discovery-source-fc9f3aebd74a7dc09212781f",
+        "discovery-source-b5f755005c1bea9953c354fd"
+      ],
+      "unreachable_sources": [
+        "discovery-source-b719009dddc448a003e5885f"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-25ff7e65e405498741371d92",
+          "quote": "Hello! We've acquired a comprehensive data dump out of Venezuela, targeting the financial network Credicard (www.credicard.com.ve). As outlined in the sample section, the leak exposes a variety of sensitive records, including a substantial amount of user email addresses. A full breakdown of the compromised dataset is detailed below. For those looking to acquire the complete archive, reach out via the provided point of contact.",
+          "shows": "Oferta directa del publicador con adquisición alegada, sin autenticación de procedencia."
+        },
+        {
+          "source_id": "discovery-source-fc9f3aebd74a7dc09212781f",
+          "quote": "A dataset containing approximately 270,000 records of Venezuelan credit card and personal information has been advertised on underground forums by the actor ShinchanReal. The dataset is presented as containing financially sensitive and personally identifiable information (PII), posing a high risk of fraud and financial abuse.",
+          "shows": "El monitor atribuye una oferta a ShinchanReal; no demuestra continuidad con la página nominal fechada después."
+        },
+        {
+          "source_id": "discovery-source-b5f755005c1bea9953c354fd",
+          "quote": "Threat actor MDGhost (associated with The BlackH4t) has put up for sale a database containing over 5,000,000 r… / X",
+          "shows": "Este post describe otro vendedor y cinco millones de registros, por lo que sólo aporta contexto."
+        }
+      ],
+      "confidence": "high",
+      "notes": "No se fusionan Shinchan/Shinleaks con ShinchanReal. La alerta de enero precede a la fecha de julio de la página; la coincidencia 270K no resuelve identidad o duplicación. El índice VECERT fue inaccesible."
+    },
+    {
+      "id": "u7ljGln6-R5Ofk7VVcVJG",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VE sin Filtro aporta hora de respuestas DNS manipuladas, dominio de destino y comparación funcional del formulario: es observación técnica propia y sostiene B/phishing. Freedom House cita expresamente ese informe en vez de repetir la medición. La atribución al Gobierno se apoya en el control de CANTV y semejanzas técnicas; medium como valoración del investigador no significa una orden estatal demostrada.",
+      "checked_sources": [
+        "a2qkZp2ugNcLKvfFw_9xB",
+        "vKU9UQI9cm7cxTUHIGE3n"
+      ],
+      "unreachable_sources": [
+        "-ySLdO_3RXt_kqdt7QdsW"
+      ],
+      "evidence": [
+        {
+          "source_id": "a2qkZp2ugNcLKvfFw_9xB",
+          "quote": "By 19:26 2020-04-26 (VET), at the latest, CANTV’s DNS server began to reply with this false information . The server redirects the web browser to the domain heroesdesaludve.co, controlled by attackers, with a page almost identical to the original.",
+          "shows": "El investigador fecha la observación DNS y describe el salto hacia un dominio impostor."
+        },
+        {
+          "source_id": "vKU9UQI9cm7cxTUHIGE3n",
+          "quote": "According to an April 2020 preliminary report by VeSinFiltro, during the previous month the government had launched a phishing attack against the Héroes de la Salud platform, which had been developed by Guaidó’s team to allow health workers to register for economic aid. The attack, assisted by CANTV, directed users to a look-alike website that asked registrants for personal information, including their identity card number, work and home addresses, and images of official documents. 6 In addition to jeopardizing users’ privacy, the attack could place registrants in danger of layoffs or other types of retaliation, as the majority of health personnel are employed in the public sector.",
+          "shows": "Freedom House identifica a VE Sin Filtro como origen del relato técnico, sin describir medición propia."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Efecto Cocuyo fue inaccesible. La referencia introductoria a marzo en el informe contradice su fecha técnica explícita de abril; no altera el mecanismo observado."
+    },
+    {
+      "id": "W-il9FSVwlPWd8kJoAUUm",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El X de BaphyHack ofrece datos y el foro presenta una serie de filtraciones con una vulnerabilidad abierta. Daily Dark Web atribuye al publicador la explotación de esa vulnerabilidad: esto permite conservar perpetrator como alegación de baja confianza, aunque la oferta de X sola sólo justificaría facilitador. No hay comprobación de muestras; C y data_leak son apropiados, y las dos noticias son relay.",
+      "checked_sources": [
+        "ZqWrougcEtY3TBujL1DIw",
+        "S0VDVOUFHmOmG-ik1T7Cz",
+        "audit-src-credix-telecom360-20260904",
+        "coverage-source-b13c2762ff7ed56e1da3acb1"
+      ],
+      "unreachable_sources": [
+        "PE0cZhhwLI5YCX47SQ5H0"
+      ],
+      "evidence": [
+        {
+          "source_id": "ZqWrougcEtY3TBujL1DIw",
+          "quote": "Baphy Hack on X: \"Selling Credix (Venezuela) data. 0.5 bucks each line, +16k users",
+          "shows": "X prueba una oferta, sin autenticar el conjunto ni el acceso."
+        },
+        {
+          "source_id": "S0VDVOUFHmOmG-ik1T7Cz",
+          "quote": "Sup dogs, today im bringing you a real treat. We're continuing our series of leaks from Venezuela. We pick up with Credix, a credit service provided by the internet subsidiary Fibextelecom, a service that currently has a massive security hole wide open.",
+          "shows": "El publicador vincula Credix con una serie de filtraciones y una vulnerabilidad abierta."
+        },
+        {
+          "source_id": "audit-src-credix-telecom360-20260904",
+          "quote": "Más tarde, la misma empresa informó una brecha de seguridad superada en la plataforma Credix, que le permitió a un hacker obtener unos 12 megas de archivos, en los que, aparentemente, había 44 mil 548 líneas de data.",
+          "shows": "Telecomunicaciones360 atribuye la información a Vecert y no describe comprobación propia."
+        },
+        {
+          "source_id": "coverage-source-b13c2762ff7ed56e1da3acb1",
+          "quote": "Credix, a credit service provided by the Venezuelan internet subsidiary Fibextelecom, has allegedly been compromised due to a severe, unpatched security vulnerability. The breach was published on a hacker forum, where an unidentified actor claimed to have exploited an open security hole to exfiltrate massive amounts of customer data.",
+          "shows": "El medio relata que el actor afirmó explotar la vulnerabilidad; la atribución técnica sigue siendo una alegación."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Las cifras +16K usuarios de febrero y 44.548 filas de abril no demuestran un mismo corpus. Reddit fue inaccesible. La condición perpetrator depende de la alegación de explotación recogida por Daily Dark Web, no de la venta por sí sola."
+    },
+    {
+      "id": "Nu_y5Vb7UuC8pJM4cDnCe",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "EFE, Correo del Caroní y Cuba en Resumen conservan las palabras del ministro sobre el colapso y las recargas; la desaparición del Instagram original no elimina ese reconocimiento preservado. A y dos se sostienen por el efecto reconocido sin técnica distribuida establecida. Anonymous es atribuido por el ministro responsable del transporte, de modo que victim_statement/low no constituye autoría independiente.",
+      "checked_sources": [
+        "XB5uVX8ddSJtjc6h5CqyT",
+        "-BBN5IQrGi76vsFwo16u8",
+        "uFTNXDWF1SWOQizcKvvmv",
+        "T6WUUKY4b4isO-OkQHYk-",
+        "discovery-source-ef26e67e2f589c384d5e1f2e"
+      ],
+      "unreachable_sources": [
+        "bn1yzLC6tpbhsrjT27hJ7",
+        "audit-metro-minister-instagram-20240811"
+      ],
+      "evidence": [
+        {
+          "source_id": "XB5uVX8ddSJtjc6h5CqyT",
+          "quote": "“Denunciamos nuevamente que hemos sido blanco de ataques por el colectivo hacktivista Anonymous, contra el portal web de nuestra línea aérea bandera @laconviasa, que hemos logrado neutralizar con nuestros equipos técnicos” señaló el ministro a traves de su cuenta oficial en Instagram.",
+          "shows": "Noticia058 preserva la declaración del ministro responsable de las entidades afectadas."
+        },
+        {
+          "source_id": "-BBN5IQrGi76vsFwo16u8",
+          "quote": "Afirmó que la situación “generó un colapso en el servicio, sin embargo hemos actuado para resguardar toda la información, en garantía de nuestros usuarios y restablecer la recarga de tarjetas”.",
+          "shows": "El ministro reconoce el colapso del servicio y la restitución de recargas en cita directa."
+        },
+        {
+          "source_id": "uFTNXDWF1SWOQizcKvvmv",
+          "quote": "«Del mismo modo, contra el Sistema de Cobro Pasaje en el @cametrodecaracas, Valencia, Los Teques, Maracaibo, IFE y Metrobús, lo que generó un colapso en el servicio. Sin embargo, hemos actuado para resguardar toda la información, en garantía de nuestros usuarios y restablecer la recarga de tarjetas», resaltó.",
+          "shows": "La reproducción cita expresamente el sistema de cobro de Caracas y el efecto operativo."
+        },
+        {
+          "source_id": "T6WUUKY4b4isO-OkQHYk-",
+          "quote": "Esto «generó un colapso en el servicio, sin embargo, hemos actuado para resguardar toda la información, en garantía de nuestros usuarios y restablecer la recarga de tarjetas», prosiguió.",
+          "shows": "EFE preserva el reconocimiento del colapso y la actuación para restablecer recargas."
+        },
+        {
+          "source_id": "discovery-source-ef26e67e2f589c384d5e1f2e",
+          "quote": "VenariX en Español on X: \"#Anonymous lanza ataques #DDoS contra el #Metro de #Caracas (@metro_caracas), es el sistema de transporte que sirve a la ciudad de Caracas en #Venezuela 🇻🇪 y a su área metropolitana...",
+          "shows": "VenariX llama DDoS al ataque sin aportar aquí observación del tráfico."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Instagram y Últimas Noticias no fueron recuperables. Los cuatro medios legibles reproducen un mismo reconocimiento, no cuatro peritajes independientes. Se mantiene dos por el mecanismo no especificado en la declaración más fuerte."
+    },
+    {
+      "id": "mSbWQM0bLBm_nDhFKDGFT",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "No cargaron ni DarkForums ni HackNotice: esta revisión no pudo inspeccionar los registros aparentes ni comprobar otra redacción del reclamo. El material almacenado sólo describe publicación de datos y una etiqueta L4TAMFUCK3RS, sin reconocimiento del INTT. Mantener C/data_leak y ambos vínculos como facilitadores es prudente; no hay base recuperada para convertir al publicador o la etiqueta en extractores.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "E2XGocX1qzvs_AHCxZLkJ",
+        "source-intt-hacknotice-20260608"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "Las dos fuentes fueron intentadas con fetch.py y resultaron inaccesibles. No se verificaron en esta pasada ni el texto ni los orígenes; no se interpreta la etiqueta grupal como alias de GordonFreeman."
+    },
+    {
+      "id": "f2FjqgqffnxCQajaprD-f",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "disputed",
+        "evidence_reason_es": "El banco reconoció la interrupción, pero la explicación de ciberataque atribuida al Gobierno está disputada por reportes que plantean obsolescencia y fallas internas. Las fuentes no resuelven la causa con evidencia técnica.",
+        "evidence_reason_en": "The bank acknowledged the interruption, but the cyberattack explanation attributed to the government is disputed by reports raising obsolescence and internal failures. The sources do not resolve the cause with technical evidence.",
+        "source_origins": {
+          "audit-row96-bloomberglinea-20210929": "victim_or_authority"
+        }
+      },
+      "justification": "El Diario preserva una versión alternativa atribuida a un técnico sobre obsolescencia; Bloomberg recoge críticas a la infraestructura y cita directamente a Delcy Rodríguez. El banco sí reconoce trabajos de restitución, pero eso confirma la falla, no su causa cibernética. La regla expresa de causa disputada exige D manteniendo service_disruption/dos como alegación; Bloomberg no es mero contexto porque preserva la explicación oficial de este incidente.",
+      "checked_sources": [
+        "audit-row96-x-bdv-1438498590901612549",
+        "audit-row96-eldiario-restoration-20210919",
+        "FjSGKF2qrro_MPuEM7lgp",
+        "74lwH0Qp3qurHLiFfYihe",
+        "jB17mCnkZb-o8db0-M7EV",
+        "audit-row96-x-bdv-1439937378857127939",
+        "audit-row96-bloomberglinea-20210929"
+      ],
+      "unreachable_sources": [
+        "audit-row96-efectococuyo-outage-20210916",
+        "SF1KpwKdENHowafIcETlB",
+        "ZJkMBdnk02bVLO_3uSZkF",
+        "UGVOckSnulDsJCcFKsifS"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row96-x-bdv-1438498590901612549",
+          "quote": "Estimados usuarios trabajamos para reestablecer nuestra plataforma en las próximas horas. Asimismo informamos que hoy jueves #16Sep nuestra red de oficinas no prestará servicio comercial",
+          "shows": "El banco reconoce necesidad de restablecimiento y suspensión de atención comercial."
+        },
+        {
+          "source_id": "audit-row96-eldiario-restoration-20210919",
+          "quote": "Luis Trincado también compartió en su cuenta personal de esta red social una opinión sobre lo que realmente sucedió en la plataforma. De acuerdo con la fuente, que sería un técnico del Banco de Venezuela, “la falta de inversión y la obsolescencia de los equipos es la principal razón de las fallas en el servicio, además de la falta de personal capacitado».",
+          "shows": "Se recoge una explicación técnica alternativa de falta de inversión, obsolescencia y personal."
+        },
+        {
+          "source_id": "FjSGKF2qrro_MPuEM7lgp",
+          "quote": "Según el documento, se trató de un 'hackeo masivo que pretendía hacer desaparecer y alterar la data bancaria del sistema financiero y, con ello, vulnerar la integridad del patrimonio económico' de los clientes de la entidad, que 'se vieron imposibilitados para hacer uso de los servicios, realizar operaciones y disponer de los recursos en sus cuentas'.",
+          "shows": "El comunicado gubernamental alega hackeo y afectación del servicio, sin demostrar forensemente la causa."
+        },
+        {
+          "source_id": "74lwH0Qp3qurHLiFfYihe",
+          "quote": "Detallas que el hackeo masivo tenía la finalidad de “desaparecer y alterar la data bancaria del sistema financiero, y con ello, vulnerar la integridad del patrimonio económico de los clientes del Banco de Venezuela”.",
+          "shows": "Primicia preserva la versión gubernamental sobre alteración pretendida, no prueba de alteración efectiva."
+        },
+        {
+          "source_id": "jB17mCnkZb-o8db0-M7EV",
+          "quote": "Banco de Venezuela on Twitter: \"#Comunicado || Nuestro talento humano continúa con las labores de restablecimiento de nuestros canales y servicios financieros",
+          "shows": "El banco confirma trabajos para recuperar servicios, no identifica por este texto un mecanismo."
+        },
+        {
+          "source_id": "audit-row96-x-bdv-1439937378857127939",
+          "quote": "Banco de Venezuela on X: \"#Comunicado || Reafirmamos el compromiso de atender a nuestro pueblo\" / X",
+          "shows": "Este post oficial es genérico y su texto accesible no prueba por sí mismo restitución completa o causa."
+        },
+        {
+          "source_id": "audit-row96-bloomberglinea-20210929",
+          "quote": "“Se buscaba degradar el funcionamiento de los servidores del banco. Tuvo su origen severo en EE.UU. con el fin de desestabilizar la plataforma. ¿Qué ocurrió? El Banco de Venezuela, sus sistemas, detectan el ataque y deciden protegerse y suspende los servicios”, dijo Rodríguez.",
+          "shows": "Bloomberg conserva palabras de una autoridad competente sobre la explicación cibernética específica."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La interrupción real no está negada. D se aplica a la causa cibernética cuestionada, según GUIDE §8. Varias fuentes fueron inaccesibles y no aportan corroboración nueva. Se mantiene eliminada la relación con el actor desconocido."
+    },
+    {
+      "id": "sgf5Vxt1KYeSkhSxSgcue",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Breachsense se autodefine como publicación de reclamos no verificados, identifica Funksec y da una fecha de descubrimiento. Esto sostiene el tratamiento de extorsión de marca como ransomware, con RSIT data_leak y C; no permite inferir cifrado ni autenticar archivos. El vínculo del grupo sigue siendo autoatribución baja y el origen relay está bien asignado.",
+      "checked_sources": [
+        "audit-src-lamundial-breachsense-20260705"
+      ],
+      "unreachable_sources": [
+        "audit-src-lamundial-redpacket-20260705",
+        "0Gye6F6wvR1bg74GnAWfY"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-lamundial-breachsense-20260705",
+          "quote": "Data Breach Report Victim lamundialdeseguros.com Claimed By Funksec Date Discovered Dec 14, 2024 Description La Mundial de Seguros is a well-established company with over fifty years in the Venezuelan insurance market, ensuring solvency, efficiency, and commitment to its mission. Leak Size Unknown Breach claims on this page are published by threat actors and haven't been verified by Breachsense.",
+          "shows": "El tracker nombra víctima y Funksec y advierte explícitamente que los reclamos no han sido verificados."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "RedPacket y Hackmanac no fueron recuperables. Las cuentas y credenciales de otras brechas que Breachsense muestra ahora no validan el incidente FunkSec de 2024."
+    },
+    {
+      "id": "4HlvGdU617QavQC3F1knn",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "4jF9oQZf5hHMRdFomElbZ": "victim_or_authority",
+          "qxi6v1Ku5y2la1p6M8Llb": "independent",
+          "3AGX9SKyB7y9GamPO_7UO": "independent"
+        }
+      },
+      "justification": "Lucena conserva un reconocimiento explícito de recuperación tras la violación, suficiente para A. VICE describe el reemplazo de portada y entrevista al grupo; CNN conversa con la cuenta atribuida y documenta la toma social. WRAL preserva el mismo tuit oficial que CNN, por lo que debe tener el mismo origen oficial; HispanTV conserva una captura de la portada. El par de modificación y la fila secundaria de cuenta ordinaria son coherentes, sin atribución forense al grupo.",
+      "checked_sources": [
+        "sA_OspNiSC4K_hb4NgzEe",
+        "fA9GPVtv7IrBMGCM3nlKH",
+        "lc5Nb_vYco1sn4Je6F6T7",
+        "pOqGFSJ92PfL0oS1_h-xd",
+        "qxi6v1Ku5y2la1p6M8Llb",
+        "4jF9oQZf5hHMRdFomElbZ",
+        "NDUOTqgIE09jq54XNBriM",
+        "3AGX9SKyB7y9GamPO_7UO",
+        "RVxHRPbjfOptct5clmvKK",
+        "W0Mxxk4hAJmY9RkiuYZ4T",
+        "709kYP1g6CnR4io3ZHINV",
+        "ZKW8m-HDN-oXr3whhM0Hj",
+        "u4hBB_o8LdKw5yTo3yOEQ",
+        "audit-src-cne-x-891958190342119424",
+        "audit-src-cne-x-891997783590408193"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "sA_OspNiSC4K_hb4NgzEe",
+          "quote": "La pantalla de inicio del sitio desplegaba las iniciales del Consejo marcadas con las palabras 'hacked' (que en inglés significa 'pirateado'), además de un vínculo a la página de Twitter de 'The Binary Guardians', grupo que habría efectuado el ciberataque.",
+          "shows": "RT describe contenido visible en la portada alterada del CNE."
+        },
+        {
+          "source_id": "fA9GPVtv7IrBMGCM3nlKH",
+          "quote": "El ataque de hackers a portales oficiales fue reivindicado por un grupo autodenominado \"The Binary Guardians\", quienes expresaron que lo hicieron para mostrar su rechazo al gobierno de Nicolás Maduro.",
+          "shows": "Semana fecha otra oleada: es contexto y no confirmación del episodio de julio."
+        },
+        {
+          "source_id": "lc5Nb_vYco1sn4Je6F6T7",
+          "quote": "#CNE Ya esta activa la pagina web de nuestro CNE luego de una violación por parte de grupo delictivos que la mantenían inactiva.",
+          "shows": "El Tiempo preserva las palabras de Lucena reconociendo la violación y recuperación."
+        },
+        {
+          "source_id": "pOqGFSJ92PfL0oS1_h-xd",
+          "quote": "Así abre el manifiesto de The Binary Guardians , el grupo de hackers que dejó en suspenso la página web oficial del Consejo Nacional Electoral de Venezuela la madrugada del lunes 31 de julio. Durante más de cuatro horas, el homepage del órgano rector del Poder Electoral de ese país —encargado de determinar los resultados de las votaciones para la controvertida Asamblea Nacional Constituyente— fue reemplazado por una serie de declaraciones de insurrección informática:",
+          "shows": "VICE describe directamente la sustitución de la portada por mensajes políticos."
+        },
+        {
+          "source_id": "qxi6v1Ku5y2la1p6M8Llb",
+          "quote": "La pantalla de inicio del sitio Web del Consejo Nacional Electoral (CNE) de Venezuela, hackeado por el grupo The Binary Guardians, 31 de julio de 2017.",
+          "shows": "El pie de captura conserva la portada desfigurada como observación del efecto."
+        },
+        {
+          "source_id": "4jF9oQZf5hHMRdFomElbZ",
+          "quote": "#CNE Ya esta activa la pagina web de nuestro CNE luego de una violación por parte de grupo delictivos que la mantenían inactiva.",
+          "shows": "WRAL reproduce el reconocimiento textual oficial, no sólo un reclamo del grupo."
+        },
+        {
+          "source_id": "NDUOTqgIE09jq54XNBriM",
+          "quote": "#CNE Ya esta activa la pagina web de nuestro CNE luego de una violación por parte de grupo delictivos que la mantenían inactiva.",
+          "shows": "CNN preserva el mismo reconocimiento de Lucena."
+        },
+        {
+          "source_id": "3AGX9SKyB7y9GamPO_7UO",
+          "quote": "CNN en Español habló vía Twitter con el grupo de hackers que asegura que su “lucha es digital” y mientras “tú trancas las calles, nosotros trancamos las redes”.",
+          "shows": "CNN contacta directamente al grupo y documenta sus mensajes; aporta observación más allá de un agregador."
+        },
+        {
+          "source_id": "RVxHRPbjfOptct5clmvKK",
+          "quote": "CARACAS.- Unos 40 portales de internet de instituciones estatales de Venezuela fueron afectados este lunes por un ataque cibernético, del cual se responsabilizó un grupo que colgó panfletos en los sitios llamando a una insurrección armada.",
+          "shows": "Emol trata la oleada posterior del 7 de agosto, contexto temporal distinto."
+        },
+        {
+          "source_id": "W0Mxxk4hAJmY9RkiuYZ4T",
+          "quote": "Los servicios del portal aparecían suspendidos, los supuestos hackers dejaron el siguiente mensaje para el Gobierno de Maduro: \"¿Qué creen, que no sabemos que hicieron fraude? (…) No somos estúpidos\".",
+          "shows": "RCN describe el portal suspendido y el mensaje que ocupaba su contenido."
+        },
+        {
+          "source_id": "709kYP1g6CnR4io3ZHINV",
+          "quote": "Reuters writes: \"The country's CNE elections authority, which ran the July 31 vote for the new 545-member 'constituent assembly,' was among the sites hacked. Its hacked page featured a flyer in favor of Operation David, and a video showing a clip from Charlie Chaplin film The Great Dictator.\"",
+          "shows": "NPR/South Carolina cita el reporte de Reuters sobre la oleada posterior."
+        },
+        {
+          "source_id": "ZKW8m-HDN-oXr3whhM0Hj",
+          "quote": "Reuters writes: “The country’s CNE elections authority, which ran the July 31 vote for the new 545-member 'constituent assembly,' was among the sites hacked. Its hacked page featured a flyer in favor of Operation David, and a video showing a clip from Charlie Chaplin film The Great Dictator.”",
+          "shows": "GBH reproduce la misma cobertura NPR/Reuters, sin observación separada del episodio de julio."
+        },
+        {
+          "source_id": "u4hBB_o8LdKw5yTo3yOEQ",
+          "quote": "The hacked sites included the Venezuelan government , the National Electoral Council and the Venezuelan navy.",
+          "shows": "BBC enumera objetivos de otra oleada, contexto para la campaña."
+        },
+        {
+          "source_id": "audit-src-cne-x-891958190342119424",
+          "quote": "Radio Fe y Alegría Noticias on X: \"#Ahora 5:43am Amanece hackeada la página del @CNE_Venezuela con un mensaje de quienes se identifican como \"The Binary Guardians\" #31Jul\" / X",
+          "shows": "Radio Fe y Alegría observa contemporáneamente la portada desfigurada con identificación pública del grupo."
+        },
+        {
+          "source_id": "audit-src-cne-x-891997783590408193",
+          "quote": "Tibisay Lucena on X: \"#CNE Ya esta activa la pagina web de nuestro CNE luego de una violación por parte de grupo delictivos que la mantenían inactiva.\" / X",
+          "shows": "El post de Lucena proporciona reconocimiento directo de afectación y recuperación."
+        }
+      ],
+      "confidence": "high",
+      "notes": "No se necesita privileged_account_compromise para una cuenta social sin privilegios administrativos de sistema. Las piezas del 7–8 de agosto son otro episodio y ya están como contexto. El vínculo TBG permanece actor_claim/low aunque la entrevista acredita contacto con quienes se presentan como el grupo."
+    },
+    {
+      "id": "Hfe-CbghBy43rhmmfR1mw",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "vkTBRBHSOzCVdcOhyH66K",
+            "action": "keep",
+            "incident_role": "perpetrator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "El post de SistemFail describe una configuración que expone cuentas y no dice que él la haya causado o extraído los datos. NTN24 y otros medios sí le adjudican expresamente autoría. Por eso puede mantenerse perpetrator como alegación mediática baja, pero actor_claim identifica mal quién hace esa atribución. Las cifras y capturas no reciben validación externa: C/data_leak y los orígenes se mantienen.",
+      "checked_sources": [
+        "Gm4nRmn3ElIUz5gQXrOGb",
+        "BSG3sEbCyRosRx-MMNRMQ",
+        "793U3pFcTH-XDfWCgdJ3v",
+        "audit-row116-sistemfail-x-1654269939790782464"
+      ],
+      "unreachable_sources": [
+        "VWWy7N6cXZ_jTVTAA6Hjy"
+      ],
+      "evidence": [
+        {
+          "source_id": "Gm4nRmn3ElIUz5gQXrOGb",
+          "quote": "El grupo que expresa la autoría del ataque es el conocido como “Sistem Fail” quien lo dio a conocer en su cuenta @FailSistema de la red social Twitter.",
+          "shows": "NTN24 atribuye la autoría al grupo, diferenciable de lo que afirma el texto directo del post."
+        },
+        {
+          "source_id": "BSG3sEbCyRosRx-MMNRMQ",
+          "quote": "El grupo que expresa la autoría del hecho es el conocido como «Sistem Fail» quien lo dio a conocer en su cuenta @FailSistema de la red social Twitter.",
+          "shows": "Somos Noticia Col repite la atribución sin describir una comprobación de los datos."
+        },
+        {
+          "source_id": "793U3pFcTH-XDfWCgdJ3v",
+          "quote": "El grupo que expresa la autoría del hecho es el conocido como «Sistem Fail» quien lo dio a conocer en su cuenta @FailSistema de la red social Twitter.",
+          "shows": "Falcón Informativa reproduce la misma atribución periodística, no peritaje."
+        },
+        {
+          "source_id": "audit-row116-sistemfail-x-1654269939790782464",
+          "quote": "SistemFail on X: \"Error de configuración en “Sistema Patria” filtra más de 90 mil cuentas a la red y a disposición de piratas informáticos. @SistemaPatria",
+          "shows": "La declaración directa informa exposición por configuración; no afirma que el publicador ejecutara la intrusión."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El post exacto ahora resuelve a @comandpsa y muestra SistemFail. Esto no cambia su naturaleza de fuente del publicador; no se propone fusionar identidades por ese cambio de handle."
+    },
+    {
+      "id": "-4-TxxGJejKYA34DiKXSu",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La URL exacta entrega únicamente el aviso de suspensión de cuenta. No permite conocer víctima, efecto o autor del supuesto reclamo; undetermined y C expresan ese vacío sin elevarlo a un DDoS. La razón bilingüe describe fielmente la limitación. Sin embargo, el vínculo perpetrator con Anonymous tampoco puede sostenerse a partir del texto recuperado y requiere decisión del orquestador.",
+      "checked_sources": [
+        "ET6z5wWHPjx5svvIXI3sP"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "ET6z5wWHPjx5svvIXI3sP",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "La página es una barrera de cuenta suspendida y no expone contenido sustantivo del incidente."
+        }
+      ],
+      "confidence": "low",
+      "notes": "Revisar eliminación del vínculo Anonymous: la única página no contiene ese nombre ni una reivindicación. Tampoco acredita que el objetivo fuera Lotería de Caracas. El formato autorizado no contempla aquí eliminar un vínculo real; se señala para adjudicación del orquestador."
+    },
+    {
+      "id": "porlamar-flight-screen-claim-2021-07-06",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Diario presenta el caso como verdadero, pero su verificación por mensajes reenviados corresponde a Maiquetía, mientras Porlamar depende de la noticia de detención. El Carabobeño cita fuentes judiciales no identificadas. Mantener C y modificación de contenido evita transferir la verificación o la negación de otro aeropuerto a éste. Ninguna fuente examinable establece culpabilidad del detenido.",
+      "checked_sources": [
+        "atomic-source-01a6abfe47b97608182ce88a",
+        "atomic-source-4c0e0f73033c166e90d57d5e",
+        "atomic-source-0e5fad028c6a5a3ab910ab88",
+        "atomic-source-2e81c97385436bc7a569d831",
+        "atomic-source-60b1845fc3700725b2c408bd"
+      ],
+      "unreachable_sources": [
+        "atomic-source-ebe41498c37291189ed53270"
+      ],
+      "evidence": [
+        {
+          "source_id": "atomic-source-01a6abfe47b97608182ce88a",
+          "quote": "El Observatorio Venezolano de Fake News preguntó a los organismos de seguridad del Aeropuerto Internacional de Maiquetía si los mensajes aparecieron en sus pantallas. A través de unos mensajes reenviados al medio, se evidencia el reporte, en el cual catalogaron la aparición de estos mensajes como un “saboteo” a la red.",
+          "shows": "La comprobación periodística descrita se hizo sobre Maiquetía y no valida por sí misma Porlamar."
+        },
+        {
+          "source_id": "atomic-source-4c0e0f73033c166e90d57d5e",
+          "quote": "%PDF-1.3\n%����\n21 0 obj\n >\nendobj\n22 0 obj\n[/Separation /Blanco /DeviceCMYK >]\nendobj\n25 0 obj\n >\nstream\nx���{LSw\u0014�o)�.(V�z �jWg\u001cfj|,(� �P\u0003� ij���r\u001e�",
+          "shows": "El fetch devolvió la estructura binaria de un PDF sin extracción de texto periodístico; no permite evaluar el artículo."
+        },
+        {
+          "source_id": "atomic-source-0e5fad028c6a5a3ab910ab88",
+          "quote": "Agentes del Servicio Bolivariano de Inteligencia Nacional (Sebin) capturaron a Humberto Félix Aviso Salazar por su presunta participación en el \"hackeo\" a las pantallas del  Aeropuerto Internacional “General en Jefe Santiago Mariño”, ubicado en Porlamar (Nueva Esparta), dijeron fuentes del sistema judicial.",
+          "shows": "El reporte se basa en fuentes judiciales anónimas para la captura y supuesta participación."
+        },
+        {
+          "source_id": "atomic-source-2e81c97385436bc7a569d831",
+          "quote": "“Desde el aeropuerto internacional de Maiquetía desmentimos que las pantallas de vuelos de nuestros terminales se encuentren hackeadas”, se muestra en el post oficial que se refiere a este incidente reportado este miércoles 7 de julio por la tarde.",
+          "shows": "La negación oficial preservada se refiere exclusivamente a Maiquetía, por eso es contexto en esta fila."
+        },
+        {
+          "source_id": "atomic-source-60b1845fc3700725b2c408bd",
+          "quote": "Se conoció que una situación similar ocurrió en el aeropuerto Santiago Mariño, en Porlamar.",
+          "shows": "El Tiempo sólo añade para Porlamar una referencia breve sin verificación individual del efecto."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El PDF figura como fetch OK pero contiene bytes sin decodificar, no texto legible. No se utiliza para confirmar una acusación. Efecto Cocuyo no cargó. El Diario nombra @ThePinguinHDP, ausente por nombre/alias en attackers-index; no se inventa ni fusiona un actor. La negación de Maiquetía no cambia el nivel de este otro objetivo."
+    },
+    {
+      "id": "G1GVPdn0UIpFp3QyHuWVw",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT afirma que GordonFreeman anuncia la base; Brinztech deriva de fuentes del dark web y los dos textos de Ringmast4r la incluyen entre supuestas brechas de ese alias. Ninguno muestra validación bancaria o una muestra comprobada, así que C y data_leak siguen siendo correctos. El rol perpetrator se conserva sólo por la alegación expresa de brecha de los compiladores, con basis media_report y low; la venta aislada justificaría únicamente facilitador.",
+      "checked_sources": [
+        "aBqJf90i-UbBJ-8MBMGwM",
+        "audit-src-bancrecer-brinztech-20260705",
+        "audit-src-bancrecer-vecert-x-20260705",
+        "audit-src-bancrecer-github-20260705"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "aBqJf90i-UbBJ-8MBMGwM",
+          "quote": "This is the most telling one. Gordon Freeman’s known breaches:",
+          "shows": "Ringmast4r atribuye una serie de supuestas brechas a Gordon Freeman sin demostrar forensemente la del banco."
+        },
+        {
+          "source_id": "audit-src-bancrecer-brinztech-20260705",
+          "quote": "The dark web news reports a severe data privacy and financial sector incident involving Bancrecer Venezuela (Bancrecer S.A. Banco Microfinanciero). A threat actor on a prominent hacker forum is currently advertising the sale of a database allegedly containing 65,000 records extracted from the institution’s network.",
+          "shows": "Brinztech presenta una venta alegada procedente de un foro; no expone una autenticación."
+        },
+        {
+          "source_id": "audit-src-bancrecer-vecert-x-20260705",
+          "quote": "The threat actor \"GordonFreeman\" is advertising a database containing the PII (Personally Identifiable Information) of approximately 65k customers. This data poses a high risk for targeted phishing (smishing), account takeover (ATO), and social engineering attacks against Venezuelan banking users.",
+          "shows": "VECERT documenta un anuncio atribuido al alias, sin probar que lo extrajera."
+        },
+        {
+          "source_id": "audit-src-bancrecer-github-20260705",
+          "quote": "Feb 11, 2026: Bancrecer Venezuela — 65,000 banking records (account numbers, phone numbers, full names)",
+          "shows": "GitHub cataloga Bancrecer como una supuesta brecha dentro de un perfil de Gordon Freeman."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Substack y GitHub son el mismo proyecto y no corroboradores independientes. Si se descarta la acusación de los compiladores como insuficiente, el rol debe reducirse a facilitador; la venta de VECERT por sí sola no demuestra intrusión. No se adopta su hipótesis de vínculo con TeamHDP."
+    },
+    {
+      "id": "qkl4sB9dwLXkDRlrWlHfg",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El aviso de VenariX dice hackea pero no especifica acceso ni efecto comprobable. El canal SISGECCOM habla de una falla técnica y pérdida de cupos en una jornada distinta, sin vincularlo a agosto o a Anonymous. Undetermined/C y relay/context siguen reflejando el alcance real. El vínculo Anonymous está sustentado únicamente por la atribución de VenariX, por eso media_report/low es la base adecuada.",
+      "checked_sources": [
+        "MJfJ6cEw6E7hlh6kbtd52",
+        "pending-source-f634a8487652fa2e098e0d3f"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "MJfJ6cEw6E7hlh6kbtd52",
+          "quote": "VenariX en Español on X: \"#Anonymous #hackea el Sistema de Gestión de Combustible (https://t.co/VAwJtvliyw), es una plataforma en línea implementada en #Bolívar, #Venezuela 🇻🇪, para gestionar la distribución de combustible subsidiado...",
+          "shows": "VenariX atribuye un hackeo genérico a Anonymous sin describir técnicamente la acción."
+        },
+        {
+          "source_id": "pending-source-f634a8487652fa2e098e0d3f",
+          "quote": "Buenas noches usuarios SISGECCOM con vehículo terminal de placa 1 y 2. Lamentamos informales que debido a una falla técnica con nuestro servidor principal de base de datos nos vimos en la obligación de reiniciar la jornada para 1 y 2 quedando eliminados los cupos obtenidos la tarde de hoy. Por tal motivo los invitamos a ingresar nuevamente al sistema cuando se les indique para obtener nuevamente su cupo de cola virtual. Pedimos disculpas por las molestias ocasionadas. Nuestro equipo de soporte trabaja arduamente para que esto no vuelva a ocurrir en el futuro.",
+          "shows": "El canal informa una falla técnica de base de datos en otro aviso operativo, sin corroborar el reclamo de agosto."
+        }
+      ],
+      "confidence": "high",
+      "notes": "No se transforma el aviso posterior del servidor en confirmación de esta supuesta intrusión. El lenguaje genérico hackea no resuelve intrusion frente a undetermined sin un efecto descrito."
+    },
+    {
+      "id": "tbguardians-inces-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "IT Projects explica una sustitución de portadas y enumera INCES entre los objetivos; Maduradas dice que también se reportó INCE. Eso describe el efecto alegado que corresponde a defacement, sin demostrarlo para este portal mediante observación individual. C y ambos orígenes relay son defendibles; la atribución a TBG procede de la cobertura y se mantiene media_report/low.",
+      "checked_sources": [
+        "tbguardians-inces-2017-08-07-source-1",
+        "tbguardians-inces-2017-08-07-source-2"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "tbguardians-inces-2017-08-07-source-1",
+          "quote": "En los portales atacados reemplazaron los páginas principales dejando mensajes donde se invitaba a unirse “a las unidades militares y/o policiales declaradas en rebeldía”, colgaron el video del discurso final del El Gran Dictador de Charles Chaplin.",
+          "shows": "La cobertura describe sustitución de páginas por mensajes y video; sostiene el tipo alegado."
+        },
+        {
+          "source_id": "tbguardians-inces-2017-08-07-source-2",
+          "quote": "También se reportó el hackeo en las páginas web de Cantv, Movilnet, TSJ, Cicpc, INCE e INTT .",
+          "shows": "Maduradas enumera INCE entre los portales reportados, sin aportar aquí un artefacto particular de ese objetivo."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La lista incluye http://INCES.GOB.VE. Las publicaciones sociales insertadas en Maduradas sobre CNE y Asamblea no demuestran el estado de INCES."
+    },
+    {
+      "id": "U6WPMk6VEh1tRm8iDLgiE",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Dark Web Informer distingue expresamente lo que los actores afirman sobre acceso y 165 GB, y ASEC avisa que su informe resume publicaciones de foros cuya veracidad puede no comprobarse. No hay validación del corpus o efecto operativo. Data_leak/C sigue la publicación alegada tras acceso; GordonFreeman y Shukaku_Daemon son señalados conjuntamente y sólo con media_report/low.",
+      "checked_sources": [
+        "SGTLicw4-Dn9UVnbCp9rI",
+        "cc0rQ9ytKPQ0STzNbjFTV"
+      ],
+      "unreachable_sources": [
+        "720gppq3YRJc_XnL4WJ8s"
+      ],
+      "evidence": [
+        {
+          "source_id": "SGTLicw4-Dn9UVnbCp9rI",
+          "quote": "the April 2026 Dark Web Breach Incident Trend Report is compiled from data breach cases posted on the deep web and dark web forums. some information is included in cases where it is difficult to fully verify the factuality of the information due to the nature of the source.",
+          "shows": "ASEC reconoce que sintetiza casos de foros de veracidad difícil de verificar, no peritajes de Conviasa."
+        },
+        {
+          "source_id": "cc0rQ9ytKPQ0STzNbjFTV",
+          "quote": "The threat actors claim this was a joint operation that fully compromised Conviasa's MAPAS-2 network and KIU reservation/dispatch terminals, placing them at the core of the airline's flight dispatch and administrative systems.",
+          "shows": "El monitor describe la alegación conjunta de acceso a sistemas; no afirma haberlo autenticado."
+        }
+      ],
+      "confidence": "high",
+      "notes": "HackNotice fue inaccesible. La amenaza de apagado futuro no prueba interrupción realizada. La exigencia de contacto se conserva como contexto de extorsión, sin demostrar ejecución de ransomware por una marca de extorsión."
+    },
+    {
+      "id": "GnyVTR6fkOJCKE2zgnFtE",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El cuerpo recuperado de ASTRA enumera el dominio de SAREN, emojis y muchas menciones; no declara un efecto técnico. Por eso undetermined/C y la razón bilingüe son fieles al texto. El vínculo perpetrator, sin embargo, atribuye más de lo que la publicación reivindica: el formato no permite eliminarlo aquí y debe resolverlo el orquestador.",
+      "checked_sources": [
+        "67r6qzN0i5gIthPFw5eke"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "67r6qzN0i5gIthPFw5eke",
+          "quote": "𝐀𝐒𝐓𝐑𝐀 ⚝ ζ̶̡͜͡ ℂ𝕐𝔹𝔼ℝ ℍ𝕌ℕ𝕋𝔼ℝ𝕊 ͜͡ζ̶̢ on X: \"https://www.saren.gob(.)ve/ 👉👌",
+          "shows": "La publicación nombra el objetivo y acompaña etiquetas y menciones, sin afirmar ataque, filtración o caída."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Recomiendo retirar el vínculo perpetrator de Cyber Hunters: publicar el dominio no es reivindicar un ataque. La respuesta de otro usuario “Chau Saren” tampoco prueba efecto ni autoría. Las etiquetas Anonymous y GhostSec no justifican nuevos vínculos."
+    },
+    {
+      "id": "560eMcWQgGkFvLRncyAXL",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El foro no se limita a regalar un archivo: añade la firma “BreachedBy: HvcKMvsoneria33”, lo que sí constituye autoatribución de la brecha y permite perpetrator/actor_claim/low bajo la excepción a la regla de vendedores. Hacker Alert sólo indexa el título y autor. No hay autenticación externa de origen militar, así que data_leak/C y actor/relay se sostienen.",
+      "checked_sources": [
+        "be3d5Tpw5VzGu0bPwPJnc",
+        "uOqSwT-lajPdTohhhH3mM"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "be3d5Tpw5VzGu0bPwPJnc",
+          "quote": "I bring you a military data leak from Venezuela with 30k records and also 3k records with images of uniformed personnel! Totally free!",
+          "shows": "El publicador anuncia registros militares e imágenes sin validación independiente."
+        },
+        {
+          "source_id": "be3d5Tpw5VzGu0bPwPJnc",
+          "quote": "BreachedBy: HvcKMvsoneria33 \nTlg: t.me/HvcKMvSoneria33",
+          "shows": "La firma del post atribuye explícitamente la brecha al alias, no sólo la redistribución."
+        },
+        {
+          "source_id": "uOqSwT-lajPdTohhhH3mM",
+          "quote": "GUID: {ea480491bbd6cc95166652e68261108c}",
+          "shows": "El índice aporta un identificador del listado, pero no evidencia técnica de extracción."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La cita corta BreachedBy se acompaña de otra cita más larga para verificar el alcance de la autoatribución. El índice no es independiente por su etiqueta CRITICAL. Se observa divergencia de fecha entre encabezado del foro y fecha de mensaje; no se fecha con ello un compromiso."
+    },
+    {
+      "id": "91NlaY9zG5I1e1Hnjleqm",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ransomware.live conserva Industrias Iberia, Thegentlemen y la hora de descubrimiento; HookPhish vuelve a presentar la misma descripción comercial y fecha del feed. Ninguno verifica ejecución, cifrado o extracción. El listado de una marca de ransomware basta para el tipo ransomware con RSIT data_leak y C, sin convertir su título afirmativo en confirmación ni subir la atribución baja.",
+      "checked_sources": [
+        "N2OxAddT-dQ4yk4TpKJzw",
+        "eT1g2MgSQsbvEgtNRvlAt"
+      ],
+      "unreachable_sources": [
+        "Vft_eEYrIY-rZ96nCt21H"
+      ],
+      "evidence": [
+        {
+          "source_id": "N2OxAddT-dQ4yk4TpKJzw",
+          "quote": "industriasiberia.com zoominfo.com/c/industrias-iberia/371428987 Industrias Iberia is a food production company that takes food safety seriously. They work hard to make sure every food product they create and sell meets the highest safety standards. From processing to packaging, the team checks each step to protect consumers and deliver top-quality food items. Based in Venezuela, they supply local markets with safe, reliable food products that families can trust",
+          "shows": "El tracker identifica la empresa venezolana en su descripción y la relaciona con el grupo y fecha del listado."
+        },
+        {
+          "source_id": "eT1g2MgSQsbvEgtNRvlAt",
+          "quote": "In the latest cybersecurity news , Industrias Iberia — a company operating in the ES — has fallen victim to a ransomware attack conducted by the group thegentlemen . This data breach , discovered on 2026-02-24 18:56:57.647458 , underscores the increasing need for proactive cybersecurity defenses as we continue through 2026.",
+          "shows": "HookPhish afirma un ataque pero reproduce los campos del feed sin explicar comprobación independiente."
+        }
+      ],
+      "confidence": "high",
+      "notes": "RedPacket fue inaccesible; la advertencia concreta de esa fuente en la razón sólo puede conservarse como antecedente documentado. La descripción venezolana contrasta con la etiqueta ES de HookPhish. No se encontró evidencia que hiciera de este listado un caso disputado."
+    }
+  ]
+}

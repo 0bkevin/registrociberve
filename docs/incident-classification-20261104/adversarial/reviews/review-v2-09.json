@@ -1,0 +1,568 @@
+{
+  "batch": "09",
+  "reviews": [
+    {
+      "id": "caraota-digital-cyberattack-2017-03-08",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Bravo's recovered X post acknowledges the attack, and Caracas Chronicles describes redirection followed by an outage. PROVEA attributes the virus description to the coordinator without forensic detail. Application compromise fits the redirection better than importing DDoS from other victims; A rests on the victim representative, with no identifiable perpetrator.",
+      "checked_sources": [
+        "audit-src-caraota-x-isnardobravo-839510794006052864",
+        "audit-src-caraota-digital-cyberattack-2017-03-08-2",
+        "audit-src-caraota-digital-cyberattack-2017-03-08-1"
+      ],
+      "unreachable_sources": [
+        "audit-src-caraota-efectococuyo-2017-03-09"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-caraota-x-isnardobravo-839510794006052864",
+          "quote": "No podrán impedir que sigamos informando #CaraotaEsLibertadYPeriodismo",
+          "shows": "The coordinator speaks as the affected outlet and publicly acknowledges hostile interference."
+        },
+        {
+          "source_id": "audit-src-caraota-digital-cyberattack-2017-03-08-2",
+          "quote": "first redirecting it to another address and later, knocking it down.",
+          "shows": "The target-specific effects include redirection and subsequent loss of availability, without a DDoS diagnosis."
+        },
+        {
+          "source_id": "audit-src-caraota-digital-cyberattack-2017-03-08-1",
+          "quote": "razón por la cual se vio afectado todo el sitio.",
+          "shows": "The account describes site-wide effects attributed to the coordinator, rather than publishing technical artifacts."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The inaccessible Efecto Cocuyo page prevents fresh verification of the Google warning; the remaining victim acknowledgement still supports A."
+    },
+    {
+      "id": "cazadores-fake-news-ddos-2023-09-14",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-cazadores-fake-news-ddos-2023-09-14-1": "victim_or_authority",
+          "audit-row124-radio-20230915": "victim_or_authority"
+        },
+        "evidence_reason_es": "La cuenta oficial del medio confirmó la indisponibilidad temporal y describió el episodio como su segundo ataque DDoS en menos de una semana; no publicó telemetría ni identificó al autor.",
+        "evidence_reason_en": "The outlet's official account confirmed temporary unavailability and described the episode as its second DDoS attack in less than a week; it published no telemetry and identified no perpetrator."
+      },
+      "justification": "The full Cazadores X text itself calls this the second DDoS attack, contradicting the reason's implication that this label comes only from later reports. Espacio Público quotes director González and Radio Fe y Alegría embeds the victim warning, so both qualify as preserved victim statements. Availability/ddos and A remain supported; removal of the unknown actor is appropriate.",
+      "checked_sources": [
+        "audit-row124-cazadores-x-1702374805490536740",
+        "audit-src-cazadores-fake-news-ddos-2023-09-14-1",
+        "audit-row124-radio-20230915"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row124-cazadores-x-1702374805490536740",
+          "quote": "Este es el segundo ataque DDoS que recibe nuestro sitio web en menos de una semana.",
+          "shows": "The victim's own statement labels the current episode DDoS, although it supplies no traffic measurements."
+        },
+        {
+          "source_id": "audit-src-cazadores-fake-news-ddos-2023-09-14-1",
+          "quote": "pero el ataque de hoy no proviene de la misma fuente, al parecer",
+          "shows": "The article preserves a direct statement from the named victim director about this episode."
+        },
+        {
+          "source_id": "audit-row124-radio-20230915",
+          "quote": "Nuestro sitio web https://t.co/LGevUj6or7 está bajo ataque desde hace algunas horas. Temporalmente se encuentra inaccesible.",
+          "shows": "The article embeds the victim account's warning and therefore carries a first-party acknowledgement."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "cbICNMuWzPEeKup0ZPSvQ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "ZONE.CI's table explicitly offers FortiOS Admin plus CLI access for an unnamed Venezuelan bank. It compiles forum and monitoring material and offers speculative vulnerability links rather than testing that access. Intrusion/system compromise describes the advertised effect, C captures the evidential limit, and miyako's facilitator role fits an access broker with low claim-based attribution.",
+      "checked_sources": [
+        "ROyGBJ1VbBx51wM2jivDv"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "ROyGBJ1VbBx51wM2jivDv",
+          "quote": "| 8 | Venezuelan Bank | 委内瑞拉 | 银行业 | FortiOS 防火墙，Admin + CLI | Medium |",
+          "shows": "The bank is only a generic target row in an access-sale list; it alleges administrative control without independent validation."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "cl0oyIFIaFHFDvRUDZ3Hr",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ransomware.live associates Rio supermarket with Qilin but expressly says it does not inspect the underlying stolen content. This is a ransomware-brand listing, for which ransomware/data_leak is the GUIDE's intended classification even without proven encryption. C and a relay origin are warranted; the failed Reddit retrieval adds no independent confirmation or stronger actor attribution.",
+      "checked_sources": [
+        "yUocNoOQ08cqxrYEQV4Mk"
+      ],
+      "unreachable_sources": [
+        "ydJ7ejWixmGkEIQNtN2sN"
+      ],
+      "evidence": [
+        {
+          "source_id": "yUocNoOQ08cqxrYEQV4Mk",
+          "quote": "This platform indexes only publicly visible information posted by ransomware operators and open web sources without accessing or obtaining the underlying stolen content .",
+          "shows": "The tracker documents a public listing rather than validating leaked data or independently demonstrating compromise."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "cn6r31fd9pAfncxYnCb30",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The Daily Tech Feed's SENIAT entry describes an alleged dump and names malconguerra2, while offering no authentication procedure. The forum fetch returns a browser-verification gateway rather than the advertised records. Nothing retrieved warrants B or A; data_leak/C and actor-versus-relay origins remain sensible, with the actor link retaining low confidence rather than implying a validated intrusion.",
+      "checked_sources": [
+        "KU2altDDbKLtlg0GyEal4",
+        "Cac3SQs-dWQfI6dnI-JG3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "KU2altDDbKLtlg0GyEal4",
+          "quote": "Please keep this page open while we verify your browser. You'll continue automatically when the check is complete.",
+          "shows": "The successful HTTP fetch exposes only a gateway; it provides no readable claim or tax-record evidence."
+        },
+        {
+          "source_id": "Cac3SQs-dWQfI6dnI-JG3",
+          "quote": "A threat actor has freely distributed an alleged 30 GB database dump attributed to Venezuelas SENIAT tax authority, claiming 24 million unique records.",
+          "shows": "The digest relays the alleged distribution and quantities without reporting independent validation."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Forum transport succeeded but substantive content was blocked; the stored statement that its body shows records could not be freshly verified."
+    },
+    {
+      "id": "cnve24-attack-report-2019-09-14",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SNTP reports CNVE24's account indirectly, and Crónica Uno quotes that SNTP alert rather than a named CNVE24 spokesperson. Neither fetched page establishes independent measurement or a direct victim quotation. C and relay origins therefore hold; generic dos avoids turning the attributed request count into a demonstrated distributed mechanism, and there is no basis for an actor link.",
+      "checked_sources": [
+        "atomic-source-752559f625f63d94a57b0c2b",
+        "atomic-source-375e8a24322365020f1e55ae"
+      ],
+      "unreachable_sources": [
+        "atomic-source-51f469fcab3a4a54fe671858"
+      ],
+      "evidence": [
+        {
+          "source_id": "atomic-source-752559f625f63d94a57b0c2b",
+          "quote": "De acuerdo al conteo, han recibido más de 1000 ataques a su plataforma online. #14Sep",
+          "shows": "SNTP attributes a count without furnishing measurement or the victim's original statement."
+        },
+        {
+          "source_id": "atomic-source-375e8a24322365020f1e55ae",
+          "quote": "Sin embargo, el 14 de septiembre, el SNTP emitió un alerta sobre la situación del Centro de Noticias Venezuela 24 (CNVE24)",
+          "shows": "The newspaper identifies SNTP as its source for this target rather than independently verifying the outage."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "cofavic-web-attack-2016-12-20",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "COFAVIC's March tweet explicitly acknowledges an earlier attack within three months, and Front Line Defenders supplies the December 20 date. That combination supports a cautious A for occurrence, although it cannot establish December's specific effects. Undetermined remains appropriate because the prior episode lacks a separately described effect; no actor can be linked from these accounts.",
+      "checked_sources": [
+        "deep-source-caf8080fc051f7e3f1aea7f3",
+        "atomic-source-286c2fd6dde6a812eeca9fc6"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "deep-source-caf8080fc051f7e3f1aea7f3",
+          "quote": "su página web fue atacada por 2da vez en menos de 3 meses, inhabilitándola temporalmente.Trabajamos en su restauración",
+          "shows": "The victim acknowledges recurrence, while the disabling and restoration language concerns March."
+        },
+        {
+          "source_id": "atomic-source-286c2fd6dde6a812eeca9fc6",
+          "quote": "Esta no es la primera vez que COFAVIC ha sido blanco de hackers. El 20 de diciembre de 2016, el sitio web de la organización sufrió un ataque similar.",
+          "shows": "The specific date is supplied by a retrospective institutional account, not by the victim tweet."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Exact identification of the earlier attack depends on FLD; do not transfer March's recovery time to December."
+    },
+    {
+      "id": "cofavic-web-attack-2017-03-20",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "atomic-source-79894b344787aa19ee2eacf6": "victim_or_authority"
+        }
+      },
+      "justification": "The March COFAVIC tweet directly reports temporary disabling and restoration, which supports service_disruption/dos and A without establishing a distributed mechanism. PROVEA reproduces that complete official tweet with its author and date; its relay label misses a preserved victim acknowledgement. No attribution evidence identifies an operator.",
+      "checked_sources": [
+        "atomic-source-3edddf9f5debe697c0123422",
+        "atomic-source-79894b344787aa19ee2eacf6"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "atomic-source-3edddf9f5debe697c0123422",
+          "quote": "su página web fue atacada por 2da vez en menos de 3 meses, inhabilitándola temporalmente.Trabajamos en su restauración",
+          "shows": "The victim reports an actual availability effect and ongoing restoration, sufficient for A."
+        },
+        {
+          "source_id": "atomic-source-79894b344787aa19ee2eacf6",
+          "quote": ". @COFAVIC informa que su página web fue atacada por 2da vez en menos de 3 meses, inhabilitándola temporalmente.Trabajamos en su restauración",
+          "shows": "PROVEA preserves the victim statement verbatim, requiring victim_or_authority under the cross-batch rule."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "comanditos-phishing-2024",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "discovery-source-eba496d4612496ec7fcbce36": "victim_or_authority",
+          "discovery-source-da7442c7ee5fa34527bb646a": "victim_or_authority"
+        }
+      },
+      "justification": "VE sin Filtro describes inspecting the deceptive form, including its extra email and street-activity fields. Cazadores and El Diario preserve Rocha's acknowledgement of a parallel registration page and people signing up there. Fraud/phishing and A are justified despite the unavailable original video; the two readable articles should carry the preserved victim origin. No verified operator follows from the spokesperson's political attribution.",
+      "checked_sources": [
+        "discovery-source-278f78570f4bf31d23ba3bf9",
+        "discovery-source-eba496d4612496ec7fcbce36",
+        "discovery-source-da7442c7ee5fa34527bb646a"
+      ],
+      "unreachable_sources": [
+        "discovery-source-1272208c08d8d299afce9790",
+        "discovery-source-0872bb0a92226db9bac501c0"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-278f78570f4bf31d23ba3bf9",
+          "quote": "este formulario fraudulento obliga a los usuarios a compartir su dirección de correo electrónico desde el cual se está llenando el formulario.",
+          "shows": "The researcher independently describes a data-harvesting difference in the imitation form."
+        },
+        {
+          "source_id": "discovery-source-eba496d4612496ec7fcbce36",
+          "quote": "un link y una página paralela tramposa y engañosa , con unas cuentas falsas para confundir a la gente, donde algunos inocentemente comenzaron a registrarse",
+          "shows": "The article directly quotes the campaign spokesperson acknowledging deceptive registration."
+        },
+        {
+          "source_id": "discovery-source-da7442c7ee5fa34527bb646a",
+          "quote": "El régimen creó una página alternativa al registro, es decir un link y una página paralela y tramposa y engañosa con unas cuentas falsas para confundir a la gente",
+          "shows": "El Diario also carries the named victim spokesperson's direct statement, beyond relaying a researcher alert."
+        }
+      ],
+      "confidence": "high",
+      "notes": "The annual-report PDF fetched successfully but its cache contains raw PDF bytes rendered as text, so it furnished no readable evidence and is not claimed as checked."
+    },
+    {
+      "id": "contraloria-estado-barinas-shell-box-market-access-listing-2026-05-21",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT names the Barinas domain in an advertised access catalogue but explicitly flags the claim as unverified. FxTwitter reproduces that same warning and its dependence on advertising and SEO metrics. Intrusion/application compromise describes the alleged web access, C and relay origins fit the absence of validation, and SHELL-BOX MARKET is properly a low-confidence facilitator rather than a demonstrated intruder.",
+      "checked_sources": [
+        "discovery-source-13cf7647bf6313f58022eaf1",
+        "discovery-source-890f5b360e0ade16dc280518"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-13cf7647bf6313f58022eaf1",
+          "quote": "[STATUS: THREAT UNDER INVESTIGATION / UNVERIFIED / TELEGRAM MONITORING]",
+          "shows": "The monitor expressly qualifies its report rather than claiming authenticated access to the target."
+        },
+        {
+          "source_id": "discovery-source-890f5b360e0ade16dc280518",
+          "quote": "The alert is based on advertising activity and SEO/domain audit metrics disclosed by the actor himself on forums and underground channels on May 21, 2026.",
+          "shows": "The mirror states that the evidence derives from the seller's advertising, not an independently tested webshell."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Unrelated present-day SEO links cannot be used to authenticate this particular May access offer."
+    },
+    {
+      "id": "conviasa-portal-claim-2024-08-02",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "atomic-source-0a112955ee8092114be6d625": "victim_or_authority"
+        }
+      },
+      "justification": "The archived EFE copy directly quotes Velásquez acknowledging an attack on Conviasa. Aviacionline contains the same ministerial acknowledgement as well as attributed user outage observations, so victim_or_authority is the stronger origin. These support A and service_disruption/dos without proving DDoS or data compromise. The missing Anonymous link is an editorial attribution gap, not permission to invent one.",
+      "checked_sources": [
+        "atomic-source-ff4d367eb00137753c390eea",
+        "atomic-source-0a112955ee8092114be6d625"
+      ],
+      "unreachable_sources": [
+        "atomic-source-ff5f3d83a882fca679f173c4"
+      ],
+      "evidence": [
+        {
+          "source_id": "atomic-source-ff4d367eb00137753c390eea",
+          "quote": "Denunciamos que, desde Conviasa, hemos sido blanco de un ciberataque perpetrado por el colectivo hacktivista Anonymous",
+          "shows": "The named minister and airline president acknowledges an attack; his attribution is an unproven official allegation."
+        },
+        {
+          "source_id": "atomic-source-0a112955ee8092114be6d625",
+          "quote": "hoy denunciamos que desde Conviasa hemos sido blanco de un ciberataque perpetrado por el colectivo hacktivista Anonymous.",
+          "shows": "Aviacionline preserves the victim president's direct statement and thus qualifies as victim_or_authority."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Anonymous could be recorded only as authority_statement/low if a valid existing link is supplied; no new link invented."
+    },
+    {
+      "id": "conviasa-portal-claim-2024-08-11",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "White_Hunters explicitly claims a Conviasa take-down, which supports the availability type but cannot independently prove it. Orinoco Tribune preserves ministerial remarks and reports subsequent recovery, consistent with the stored official acknowledgement. A can remain with medium confidence because the original report failed and the Nova archive is unreadable; no fetched evidence justifies a DDoS label or verified actor attribution.",
+      "checked_sources": [
+        "atomic-source-b5b2ee38aecd5228a8326af4",
+        "atomic-source-6f5e78657bde3516d1c71d37"
+      ],
+      "unreachable_sources": [
+        "atomic-source-55eb9d6f8b4151064e052de1"
+      ],
+      "evidence": [
+        {
+          "source_id": "atomic-source-b5b2ee38aecd5228a8326af4",
+          "quote": "¡SITIO WEB DERRIBADO! 🌐 El portal conviasa(.)aero",
+          "shows": "The claimant alleges a service take-down, not a data release or encryption event."
+        },
+        {
+          "source_id": "atomic-source-6f5e78657bde3516d1c71d37",
+          "quote": "We have a team that remains alert 24 hours a day to prevent any attempt to attack the property of the Venezuelan people",
+          "shows": "The recovery account preserves named ministerial remarks concerning the attack, while providing no independent traffic evidence."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Nova returned compressed/binary garbage in its text cache, not a readable article, despite fetch status OK. Missing White_Hunters and Anonymous links should be considered separately; do not invent links. Orinoco's quotation is general, so the specific neutralisation claim still relies on stored reporting."
+    },
+    {
+      "id": "conviasa-sensitive-data-disclosure-claim-2024-08-05",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "claimed",
+        "evidence_reason_es": "Un monitor atribuyó a CyberHunters una publicación de datos de Conviasa sin autenticar el material. Las declaraciones oficiales posteriores sobre una nómina divulgada no identifican este reclamo ni su conjunto de datos.",
+        "evidence_reason_en": "A monitor attributed a publication of Conviasa data to CyberHunters without authenticating the material. Later official statements about a disclosed payroll do not identify this claim or its dataset.",
+        "source_origins": {
+          "discovery-source-b77733ec5746f2ffeb857a89": "context",
+          "pending-source-d4dda72e0338f0ac54fbeb1d": "context",
+          "deep-source-c9ce57ce002fc2d2e41a3c24": "context",
+          "deep-source-614f551f577a941aa371be1f": "context"
+        }
+      },
+      "justification": "The VenariX mirror asserts publication by CyberHunters, while teleSUR and Prensa Mercosur quote a minister about a released payroll without identifying the August 5 post, attachments, or actor. Acknowledging some Conviasa disclosure cannot authenticate this narrowly bounded publication. Keep data_leak and the low media-based actor link, lower to C, and retain the broader official accounts as context for this record.",
+      "checked_sources": [
+        "discovery-source-0fb4166db7026a3af5cea50a",
+        "deep-source-c9ce57ce002fc2d2e41a3c24",
+        "deep-source-614f551f577a941aa371be1f"
+      ],
+      "unreachable_sources": [
+        "discovery-source-b77733ec5746f2ffeb857a89",
+        "pending-source-d4dda72e0338f0ac54fbeb1d"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-0fb4166db7026a3af5cea50a",
+          "quote": "El grupo #CyberHunters ha publicado #dataleak sensible...",
+          "shows": "The monitor asserts sensitive-data publication by CyberHunters without showing authentication or an airline acknowledgement."
+        },
+        {
+          "source_id": "deep-source-c9ce57ce002fc2d2e41a3c24",
+          "quote": "han robado información de unos portales. Recientemente, se publicó la nómina de (la aerolínea estatal) Conviasa",
+          "shows": "The minister acknowledges payroll publication generally, without identifying the CyberHunters post or its corpus."
+        },
+        {
+          "source_id": "deep-source-614f551f577a941aa371be1f",
+          "quote": "han secuestrado información de nuestros portales; la nómina de Conviasa, por ejemplo, fue publicada en las redes sociales",
+          "shows": "The later ministerial quotation concerns a payroll but supplies no link to the specific August 5 allegation."
+        }
+      ],
+      "confidence": "high",
+      "notes": "The downgrade concerns the identity of this specific event, not whether the minister made a broader disclosure acknowledgement."
+    },
+    {
+      "id": "correo-caroni-webattack-2017-03-10",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Two recovered Correo del Caroní posts acknowledge hostile interference and explain staying offline to protect information. Espacio Público contemporaneously reports site failures. These support A and an availability incident, while generic dos avoids a technical claim of distributed flooding. The precautionary shutdown does not establish data theft, and removal of the unidentified actor remains appropriate.",
+      "checked_sources": [
+        "audit-src-correo-caroni-x-840276614407737344",
+        "audit-src-correo-caroni-x-840350307318153216",
+        "audit-src-correo-caroni-x-840329390814830594"
+      ],
+      "unreachable_sources": [
+        "audit-src-correo-caroni-webattack-2017-03-10-1",
+        "audit-src-correo-caroni-webattack-2017-03-10-2"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-correo-caroni-x-840276614407737344",
+          "quote": "Nuestro sitio web fue blanco de ataques cibernéticos que nos obligan a estar fuera de línea durante estas horas.",
+          "shows": "The victim explicitly connects reported attacks to loss of availability."
+        },
+        {
+          "source_id": "audit-src-correo-caroni-x-840350307318153216",
+          "quote": "Para salvaguardar la información estamos fuera de línea. Regresamos mañana.",
+          "shows": "The victim explains a precautionary offline state, without acknowledging stolen or altered data."
+        },
+        {
+          "source_id": "audit-src-correo-caroni-x-840329390814830594",
+          "quote": "#AHORA | Sitio web del @CorreodelCaroni presenta fallas luego de hackeo. Es el tercer medio en tres días. 6:31pm.",
+          "shows": "The contemporaneous observer records site failures but provides no method or operator evidence."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "correo-caroni-whatsapp-impersonation-2023-08-14",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Correo del Caroní's own article reports calls asking group members for verification codes and rejects the callers' claimed affiliation. IPYS repeats the reports among several outlets. This confirms the reported phishing attempt, not a completed WhatsApp takeover, so fraud/phishing and A are appropriate with the outlet as victim source, IPYS as relay, and no identified actor.",
+      "checked_sources": [
+        "atomic-source-00aca2c2ab4844ae0a446373",
+        "atomic-source-b10a6c06dd8f09d87ccf6d55"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "atomic-source-00aca2c2ab4844ae0a446373",
+          "quote": "les solicitaban la confirmación de un código, lo que suponen tenía como finalidad hackear sus cuentas de WhatsApp.",
+          "shows": "Code solicitation is reported, while account compromise is only the suspected purpose."
+        },
+        {
+          "source_id": "atomic-source-b10a6c06dd8f09d87ccf6d55",
+          "quote": "denunciaron ser víctimas de suplantación de identidad por desconocidos en WhatsApp durante los último días. #16Ago",
+          "shows": "IPYS repeats victim reports and does not establish a successful takeover or identify the callers."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "credix-sale-claim-2026-07-29",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT's July warning and its FxTwitter mirror describe the same underground offer, with an explicitly unconfirmed status. Visual coherence of names and addresses is not a published authentication of Credix provenance. The main effect is a data sale, warranting data_leak/C and relay origins; the masked seller cannot safely be equated with BaphyHack from earlier offers, so no actor link is preferable.",
+      "checked_sources": [
+        "discovery-source-8cdfc10cb4b6dc7160c6534b",
+        "discovery-source-3a49c41fa85decadcbf36120"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-8cdfc10cb4b6dc7160c6534b",
+          "quote": "[STATUS: UNCONFIRMED / ALLEGED EXFILTRATION / SOURCE: UNDERGROUND MARKET / DATE: JULY 29, 2026]",
+          "shows": "The monitor expressly limits this to an unconfirmed underground claim."
+        },
+        {
+          "source_id": "discovery-source-3a49c41fa85decadcbf36120",
+          "quote": "According to the tabular samples displayed by the attacker in the file preview:",
+          "shows": "The evidence is a seller-displayed preview, without a reported check against genuine customer records."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "crespo-claim-2026-10-03",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Dark Web Informer describes an advertised Crespo collection and explicitly says authentication remains outstanding; FxTwitter adds only a copy of that text and metadata. Data_leak/C and relay origins fit the actual material. The fetched text does not name malconguerra2, so I cannot freshly verify the existing media-based actor link; the dossier locates the alias only in an attached screenshot, making a note more defensible than inventing a replacement.",
+      "checked_sources": [
+        "discovery-source-395e25e27e6f07b1fa31a5d0",
+        "discovery-source-7c3b7faa523ae75b206044bd"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-395e25e27e6f07b1fa31a5d0",
+          "quote": "The authenticity and full scope of the exposed dataset have not yet been independently confirmed.",
+          "shows": "The monitor does not claim independent authentication despite describing samples."
+        },
+        {
+          "source_id": "discovery-source-7c3b7faa523ae75b206044bd",
+          "quote": "Additional samples include municipal documents such as vehicle solvency certificates bearing Crespo government branding and official signatures.",
+          "shows": "The mirror describes apparently branded documents, not a provenance check or identified intruder."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The malconguerra2 attribution remains unverified in the fetched text; inspect the cited screenshot before treating this link as more than a low-confidence media attribution."
+    },
+    {
+      "id": "culture-photos-claim-2026-09-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT reports that malconguerra2 claims both obtaining and publishing photographs, then explicitly leaves their repository and active access unresolved. That is sufficient to classify the alleged effect as data_leak, but it does not independently validate the ministry origin. C, relay origins, and a low-confidence actor claim fit; the failed Imago republication adds no basis for a stronger rating.",
+      "checked_sources": [
+        "discovery-source-cb0e1f66e720cf046f6a519b"
+      ],
+      "unreachable_sources": [
+        "discovery-source-068caf0edc7cd937645c38a4"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-cb0e1f66e720cf046f6a519b",
+          "quote": "The publication demonstrates the existence of the claim and a visual sample, but does not yet confirm the exact origin of the images",
+          "shows": "The monitor observes a claim and preview without validating the photographs' institutional provenance."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "dark-caracal-venezuela-comms-2026-06",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Arctic Wolf explicitly says it investigated a Venezuelan communications intrusion and observed both GoCaracal builds with Bandook. Its conclusion explains the converging tooling and infrastructure supporting medium attribution. This is independently observed malware deployment, supporting intrusion/infected_system and B rather than an actor's unverified claim; lack of a victim acknowledgement prevents A. The inaccessible secondary article does not weaken that primary technical evidence.",
+      "checked_sources": [
+        "discovery-source-3be8f307972f84668a896018"
+      ],
+      "unreachable_sources": [
+        "discovery-source-1d481ece9c63d90e7e4c5f5f"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-3be8f307972f84668a896018",
+          "quote": "During the investigated intrusion, this access-focused implant was associated with the subsequent deployment of a Delphi loader containing Bandook and an extended GoCaracal build with broader post-compromise capabilities.",
+          "shows": "The researcher reports event-specific malware observations, rather than inferring compromise from malware capabilities alone."
+        },
+        {
+          "source_id": "discovery-source-3be8f307972f84668a896018",
+          "quote": "Our assessment is based on the convergence of multiple evidence types, including the use of Bandook, recurring Delphi loader characteristics, Spanish-language financial lures, malicious SVG files",
+          "shows": "Published technical reasoning supports a medium researcher assessment of attribution, independently of the B evidence level."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "datalink-records-sale-2025-03-14",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "discovery-empire-datalink-claim",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "Dark Web Informer's public overview attributes a forum sale to Empire and quotes a price, while the FxTwitter copy merely advertises that article. Neither establishes Empire as the original intruder or describes independent record authentication. Data_leak/C and relay origins hold, but the actor's supported role is seller, which section 5 classifies as facilitator; low claim-based confidence remains appropriate.",
+      "checked_sources": [
+        "discovery-source-421152cb868696ac8668326c",
+        "discovery-source-4be0572856807f2ca86626d4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-421152cb868696ac8668326c",
+          "quote": "The seller has priced the dataset at $100 , with transactions to be completed via XMR (Monero) only .",
+          "shows": "The supported activity is marketing a dataset, which establishes a seller role rather than authorship of an intrusion."
+        },
+        {
+          "source_id": "discovery-source-4be0572856807f2ca86626d4",
+          "quote": "🚨🇻🇪Threat Actor \\\"Empire\\\" Allegedly Selling 32,934 Records from Venezuelan Telecom Firm Datalink",
+          "shows": "The mirrored promotional headline repeats an alleged sale and adds no independent authentication of the dataset."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

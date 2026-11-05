@@ -1,0 +1,11 @@
+{
+	"batch": "03",
+	"default": "accept",
+	"note": "Changes accepted after reading quotes unless listed.",
+	"decisions": {
+		"terroahover-cantv-forum-claim-2026-09-13": {
+			"decision": "reject",
+			"note": "Orchestrator read the full DarkForums post: TerroahOver is the original poster of CANTV infrastructure data and writes \"Sus sistemas debiles no son brecha dura para TerroahOver y TerroahGroup ... Terroah está aquí\". That is an implicit claim of the intrusion by the poster, not a resale of an earlier leak, so GUIDE §5 keeps perpetrator/actor_claim/low (consistent with the roles-round ruling)."
+		}
+	}
+}

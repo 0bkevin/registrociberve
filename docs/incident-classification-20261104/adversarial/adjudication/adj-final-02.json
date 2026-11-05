@@ -1,0 +1,18 @@
+{
+	"batch": "02",
+	"default": "accept",
+	"decisions": {
+		"tCJ7XuydwX_ysN_I_Eg8c": {
+			"decision": "reject",
+			"note": "Americas Quarterly reports Díaz in indirect speech (\"said that N33 had hacked\"); not preserved verbatim words (GUIDE 8)."
+		},
+		"3v6KbObMmFodn3p-T9gK8": {
+			"decision": "accept",
+			"note": "Verified quote names Anonymous Venezuela as poster. Follow-ups: generic Anonymous link and CAEJERB vs CATROPAEJ victim mismatch."
+		},
+		"UacgPE1qSXFFVjeMZhRG0": {
+			"decision": "accept",
+			"note": "VECERT: \"The threat actor claims to have compromised the platform\" = claim of intrusion (GUIDE 5)."
+		}
+	}
+}

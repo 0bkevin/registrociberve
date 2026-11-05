@@ -19,12 +19,21 @@ async function createDatabase() {
 	await client.exec('SET search_path TO public, drizzle');
 	// Never serve this release against a pre-inclusion snapshot. Migrations are
 	// applied to the reviewed source before snapshot generation, not at runtime.
-	const { rows } = await client.query<{ ready: boolean }>(
-		"SELECT to_regclass('public.main_registry_incidents') IS NOT NULL AS ready"
-	);
+	const { rows } = await client.query<{ ready: boolean; classified: boolean }>(`
+		SELECT
+			to_regclass('public.main_registry_incidents') IS NOT NULL AS ready,
+			EXISTS (
+				SELECT 1 FROM information_schema.columns
+				WHERE table_schema = 'public' AND table_name = 'main_registry_incidents' AND column_name = 'evidence_level'
+			) AS classified
+	`);
 	if (!rows[0]?.ready) {
 		await client.close();
 		throw new Error('The embedded snapshot predates registry inclusion. Rebuild it from the reviewed database after migration 0010 and the approved decisions.');
+	}
+	if (!rows[0]?.classified) {
+		await client.close();
+		throw new Error('The embedded snapshot predates the classification model. Prepare it with docs/incident-classification-20261104/prepare-snapshot.ts (migration 0014).');
 	}
 
 	return drizzle(client, { schema });

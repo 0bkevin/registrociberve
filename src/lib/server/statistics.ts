@@ -30,6 +30,7 @@ export type StatsRequirement =
 export type StatsFilters = {
 	range: StatsRange | null;
 	type: string[];
+	level: string[];
 	vector: string[];
 	sector: string[];
 	org: string[];
@@ -57,6 +58,7 @@ export type StatsFilters = {
 
 export type StatsFilterOptions = {
 	types: string[];
+	evidenceLevels: string[];
 	vectors: string[];
 	sectors: string[];
 	orgTypes: string[];
@@ -93,6 +95,7 @@ const EVIDENCE_FILTERS = new Set([
 	'two_plus_high_confidence',
 	'actor_claim_no_official'
 ]);
+const EVIDENCE_LEVELS = new Set(['confirmed', 'corroborated', 'claimed', 'disputed']);
 const EXPOSED_BUCKETS = new Set(['under_100k', '100k_1m', '1m_10m', '10m_plus']);
 const IMPACT_DIMENSIONS = new Set([
 	'confidentiality',
@@ -142,6 +145,7 @@ export function parseStatisticsFilters(params: URLSearchParams): StatsFilters {
 	return {
 		range: parseRange(params),
 		type: toList(params.get('type')),
+		level: toList(params.get('level'), 4).filter((value) => EVIDENCE_LEVELS.has(value)),
 		vector: toList(params.get('vector')),
 		sector: toList(params.get('sector')),
 		org: toList(params.get('org')),
@@ -369,6 +373,7 @@ const hasStatsFilters = (filters: StatsFilters) =>
 	Boolean(
 		filters.range ||
 			filters.type.length ||
+			filters.level.length ||
 			filters.vector.length ||
 			filters.sector.length ||
 			filters.org.length ||
@@ -397,6 +402,7 @@ const hasStatsFilters = (filters: StatsFilters) =>
 async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptions> {
 	const [
 		types,
+		evidenceLevels,
 		vectors,
 		sectors,
 		orgTypes,
@@ -411,10 +417,16 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 		sourceCategories
 	] = await Promise.all([
 		query<{ value: string }[]>`
-			SELECT DISTINCT subcategory AS value
-			FROM registry_incident_primary_classifications
-			WHERE subcategory IS NOT NULL
-			ORDER BY value ASC
+			SELECT incident_type::text AS value
+			FROM main_registry_incidents
+			GROUP BY incident_type
+			ORDER BY incident_type
+		`,
+		query<{ value: string }[]>`
+			SELECT evidence_level::text AS value
+			FROM main_registry_incidents
+			GROUP BY evidence_level
+			ORDER BY evidence_level
 		`,
 		query<{ value: string }[]>`
 			SELECT DISTINCT COALESCE(vector::text, 'unknown') AS value
@@ -508,6 +520,7 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 
 	return {
 		types: types.map((row) => row.value),
+		evidenceLevels: evidenceLevels.map((row) => row.value),
 		vectors: vectors.map((row) => row.value),
 		sectors: sectors.map((row) => row.value),
 		orgTypes: orgTypes.map((row) => row.value),
@@ -554,8 +567,16 @@ export async function loadStatistics(
 			${
 				filters.type.length
 					? sql`AND EXISTS (
-						SELECT 1 FROM registry_incident_primary_classifications ft
-						WHERE ft.incident_id = ${id} AND ft.subcategory = ANY(${textArray(filters.type)})
+						SELECT 1 FROM main_registry_incidents ft
+						WHERE ft.id = ${id} AND ft.incident_type::text = ANY(${textArray(filters.type)})
+					)`
+					: sql``
+			}
+			${
+				filters.level.length
+					? sql`AND EXISTS (
+						SELECT 1 FROM main_registry_incidents flevel
+						WHERE flevel.id = ${id} AND flevel.evidence_level::text = ANY(${textArray(filters.level)})
 					)`
 					: sql``
 			}
@@ -935,6 +956,7 @@ export async function loadStatistics(
 			recentWindows,
 			bySector,
 			byAttackType,
+			byEvidenceLevel,
 			byVector,
 			bySeverity,
 			byAffectedScope,
@@ -1028,12 +1050,18 @@ export async function loadStatistics(
 				ORDER BY count DESC, label ASC
 			`,
 			query<CountRow[]>`
-				SELECT COALESCE(c.subcategory, 'undetermined') AS label, count(DISTINCT i.id)::int AS count
+				SELECT i.incident_type::text AS label, count(DISTINCT i.id)::int AS count
 				FROM main_registry_incidents i
-				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY label
 				ORDER BY count DESC, label ASC
+			`,
+			query<CountRow[]>`
+				SELECT i.evidence_level::text AS label, count(*)::int AS count
+				FROM main_registry_incidents i
+				WHERE true ${scope('i.id')}
+				GROUP BY i.evidence_level
+				ORDER BY i.evidence_level
 			`,
 			query<CountRow[]>`
 				SELECT COALESCE(v.vector::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
@@ -1356,10 +1384,9 @@ export async function loadStatistics(
 				LIMIT 15
 			`,
 			query<SectorTypeRow[]>`
-				SELECT COALESCE(v.sector::text, 'unknown') AS sector, COALESCE(c.subcategory, 'undetermined') AS incident_type, count(DISTINCT i.id)::int AS count
+				SELECT COALESCE(v.sector::text, 'unknown') AS sector, i.incident_type::text AS incident_type, count(DISTINCT i.id)::int AS count
 				FROM main_registry_incidents i
 				LEFT JOIN registry_incident_victims v ON v.incident_id = i.id
-				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY sector, incident_type
 				ORDER BY count DESC, sector ASC, incident_type ASC
@@ -1381,11 +1408,10 @@ export async function loadStatistics(
 				SELECT
 					EXTRACT(YEAR FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS year,
 					EXTRACT(MONTH FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS month,
-					COALESCE(c.subcategory, 'undetermined') AS type,
+					i.incident_type::text AS type,
 					count(DISTINCT i.id)::int AS count
 				FROM main_registry_incidents i
 				LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
-				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				WHERE COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) IS NOT NULL
 					${scope('i.id')}
 				GROUP BY year, month, type
@@ -1395,33 +1421,30 @@ export async function loadStatistics(
 				SELECT
 					COALESCE(at.actor_type::text, 'unknown') AS actor_type,
 					COALESCE(v.sector::text, 'unknown') AS sector,
-					COALESCE(c.subcategory, 'undetermined') AS incident_type,
+					i.incident_type::text AS incident_type,
 					count(DISTINCT i.id)::int AS count
 				FROM main_registry_incidents i
 				JOIN registry_incident_attackers ia ON ia.incident_id = i.id
 				LEFT JOIN attackers at ON at.id = ia.attacker_id
 				JOIN registry_incident_victims v ON v.incident_id = i.id
-				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY actor_type, sector, incident_type
 				ORDER BY count DESC
 			`,
 			query<OrgTypeRow[]>`
-				SELECT COALESCE(v.organization_type::text, 'unknown') AS org_type, COALESCE(c.subcategory, 'undetermined') AS incident_type, count(DISTINCT i.id)::int AS count
+				SELECT COALESCE(v.organization_type::text, 'unknown') AS org_type, i.incident_type::text AS incident_type, count(DISTINCT i.id)::int AS count
 				FROM main_registry_incidents i
 				LEFT JOIN registry_incident_victims v ON v.incident_id = i.id
-				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY org_type, incident_type
 				ORDER BY count DESC, org_type ASC, incident_type ASC
 			`,
 			query<DelayByTypeRow[]>`
 				SELECT
-					COALESCE(c.subcategory, 'undetermined') AS type,
+					i.incident_type::text AS type,
 					(d.publicly_reported_at - d.primary_timeline_date)::int AS days
 				FROM main_registry_incidents i
 				JOIN registry_incident_date_summaries d ON d.incident_id = i.id
-				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				WHERE d.primary_timeline_date IS NOT NULL
 					AND d.publicly_reported_at IS NOT NULL
 					AND d.publicly_reported_at - d.primary_timeline_date >= 0
@@ -1543,6 +1566,7 @@ export async function loadStatistics(
 			recentWindows,
 			bySector,
 			byAttackType,
+			byEvidenceLevel,
 			byVector,
 			bySeverity,
 			byAffectedScope,

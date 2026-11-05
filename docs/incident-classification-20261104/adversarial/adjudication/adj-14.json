@@ -1,0 +1,11 @@
+{ "batch": "14", "default": "accept", "decisions": {
+	"n33-leonardo-padron-twitter-2011-09": { "decision": "reject", "note": "CPJ quote concerns the stalled legal case, not an acknowledgement of the takeover; A already rests on the AP interview." },
+	"noticiero-digital-ddos-2019-08-30": { "decision": "accept", "note": "Director quoted verbatim: named victim spokesperson -> A under the cross-batch rule." },
+	"nx4NOkggZBo1YjurOQKWj": { "decision": "accept", "note": "Direct company quote preserved." },
+	"okXI2zOvXk-o1qPBtdR6l": { "decision": "accept", "note": "Infobae quotes both victim notices." },
+	"pQcmzVHdaOhBiJ1COLl7h": { "decision": "accept", "note": "Anonymous channel re-published a claim naming CyberHuntersOp: facilitator." },
+	"palpitar-instagram-claim-2022-12-15": { "decision": "accept", "note": "Director's preserved testimony." },
+	"palpitar-instagram-claim-2022-12-20": { "decision": "accept", "note": "Director explicitly says the account was hacked on the 20th; reason rebased on readable source." },
+	"palpitar-instagram-claim-2022-12-25": { "decision": "accept", "note": "Reason no longer claims unverifiable details." },
+	"pcsfoOIJN7m2d4mOfQzfZ": { "decision": "accept", "note": "Offer only: facilitator (consistent with malconguerra2 rulings)." }
+} }

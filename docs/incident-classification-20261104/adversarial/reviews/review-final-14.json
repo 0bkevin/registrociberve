@@ -1,0 +1,734 @@
+{
+  "batch": "14",
+  "reviews": [
+    {
+      "id": "sucre-site-marker-claim-2023-06-05",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VenariX describes a defacement, and its API mirror repeats that same report rather than independently inspecting the server. Altered public content therefore fits the modification pair at C. The aDriv4 self-attribution remains low confidence; the attached JPEG cannot be read as an image in this fetch cache.",
+      "checked_sources": [
+        "discovery-source-54c7bef3cde440f99a3d94c1",
+        "discovery-source-b4b22cac72596d6019c3a125",
+        "discovery-source-af4b6e652fcb7ff608b20105",
+        "discovery-source-af8f7dc96e685dca81627755"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-54c7bef3cde440f99a3d94c1",
+          "quote": "The official website of the Gobernación del Estado Sucre in Venezuela 🇻🇪 (@SucreGobierno), https://t.co/ZY9hM61wqg, has been defaced...\" / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n VenariX on X: \"The official website of the Gobern",
+          "shows": "The monitoring account reports defacement without describing independent verification."
+        },
+        {
+          "source_id": "discovery-source-b4b22cac72596d6019c3a125",
+          "quote": "The official website of the Gobernación del Estado Sucre in Venezuela 🇻🇪 (@SucreGobierno), http://edosucre.gob.ve, has been defaced...\",\"raw_text\":{\"text\":\"The official website of the Gobernación del Estado Sucre in Venezuela 🇻🇪 (@SucreGobi",
+          "shows": "The mirror carries the same monitoring claim and is not a second observation."
+        },
+        {
+          "source_id": "discovery-source-af4b6e652fcb7ff608b20105",
+          "quote": "����\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000��\u0000C\u0000\u0005\u0003\u0004\u0004\u0004\u0003\u0005\u0004\u0004\u0004\u0005\u0005\u0005\u0006\u0007 \b\u0007\u0007\u0007\u0007\u000f \u0011\u000f\u0012\u0012\u0011\u000f\u0011\u0011\u0013\u0016\u001c\u0017\u0013\u0014\u001a\u0015\u0011\u0011\u0018!\u0018\u001a\u001d\u001d\u001f\u001f\u001f\u0013\u0017\"$\"\u001e$\u001c\u001e\u001f\u001e��\u0000C\u0001\u0005\u0005\u0005\u0007\u0006\u0007\u000e\b\b\u000e\u001e\u0014\u0011\u0014\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e��\u0000\u0011\b\u0003�\u0006�\u0003\u0001\"\u0000\u0002\u0011\u0001\u0003\u0011\u0001��\u0000\u001b\u0000\u0001\u0000\u0002\u0003\u0001\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0007\u0001\u0002\u0005\u0003\u0006��\u0000\u001a\u0001\u0001\u0001\u0000\u0003\u0001\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0002\u0004\u0005\u0003\u0006��\u0000 \u0003\u0001\u0000\u0002\u0010",
+          "shows": "The cache contains decoded JPEG bytes, not legible image text; this excerpt cannot authenticate the marker or actor."
+        },
+        {
+          "source_id": "discovery-source-af8f7dc96e685dca81627755",
+          "quote": "Cumaná, Sucre, Venezuela, 30 de septiembre de 2024 (ND58).- En un emotivo acto que destacó el compromiso con el deporte en el estado Sucre, se llevó a cabo la reinauguración del complejo de piscinas Francisco «Tiburón» Sánchez, ubicado en e",
+          "shows": "This is an unrelated swimming-complex news item, useful only as institutional background."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "JPEG retrieval is technically successful but fetch.py saved corrupted binary text. The actor-origin classification and marker attribution cannot be freshly verified from these bytes; retain the documented interpretation with this limitation."
+    },
+    {
+      "id": "KddkP6mISkqkJQgIZhvs3",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Notitarde preserves Soto’s words about detecting the irregularity, notifying authorities and recovering funds. Those victim statements substantiate the financial loss acknowledgement even though Instagram failed. Fraud/resource misuse at A is supported; neither the amount nor a technical intrusion method is established, and removing the unknown-actor placeholder is appropriate.",
+      "checked_sources": [
+        "6u7X3W6LnUj9qh62VZuIw"
+      ],
+      "unreachable_sources": [
+        "fCWFBrhph2hocKhVcuTT1",
+        "Y2HrlvLClnN7hjxu8FqhI"
+      ],
+      "evidence": [
+        {
+          "source_id": "6u7X3W6LnUj9qh62VZuIw",
+          "quote": "“Inmediatamente después de detectar esta irregularidad, se activaron los mecanismos de seguridad correspondientes y se notificó a las autoridades competentes”, detalló Soto, quien indicó que actualmente, la Fiscalía del Estado ha iniciado u",
+          "shows": "The mayor is quoted directly describing the response and cooperation on fund recovery, preserving victim acknowledgement."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "3UxDQPLI0ZjHhmId6QvN6",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT explicitly connects Omoikane’s assertion to internal access or sensitive information exposure, but does not say it verified either. That access allegation supports intrusion/system compromise at C rather than a confirmed vulnerability or leak. The secondary repost is unavailable; media-report attribution at low confidence remains proportionate.",
+      "checked_sources": [
+        "audit-src-omoikane-vecert-20260704"
+      ],
+      "unreachable_sources": [
+        "audit-src-banco-plaza-gm7-20260705"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-omoikane-vecert-20260704",
+          "quote": "A threat actor operating under the alias Omoikane has reported identifying security weaknesses allegedly affecting Banco Plaza, a financial institution… / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n VECERT Analyzer on X: \"🚨 Threat I",
+          "shows": "The monitor relays alleged weaknesses and internal access without technical validation."
+        }
+      ],
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "id": "Yb_FnBUQT8m13YftC7m1L",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The Arr3ch0 post embeds VECERT’s report and repeats its IPSFA publication allegation. Neither fetched account authenticates records or describes testing a sample. Data leak at C is warranted; naming cantpwn and GordonFreeman as publishers supports facilitator links, not proof they performed the extraction.",
+      "checked_sources": [
+        "3AEwPUA9RCCMYoPqvNosL",
+        "audit-src-ipsfa-vecert-20260904"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "3AEwPUA9RCCMYoPqvNosL",
+          "quote": "\"Cantpwn\", en colaboración con \"Gordon Freeman\", ha publicado la base de datos completa del Instituto de Previsión Social de la Fuerza Armada -IPSFA- en foros de ciberdelincuencia.\nDatos expuestos:\nLa filtración contiene no solo registros b",
+          "shows": "The account repeats the publication allegation and does not establish who extracted the material."
+        },
+        {
+          "source_id": "audit-src-ipsfa-vecert-20260904",
+          "quote": "One of the most critical data exfiltrations regarding defense security in Venezuela has been detected. Threat actor \"cantpwn,\" in collaboration with \"GordonFreeman,\" has published the complete database of… / X \n Post \n Log in Sign up \n Post",
+          "shows": "The monitor names the two alleged publishers but supplies no independent authentication of the database."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "contraloria-estado-barinas-shell-box-market-access-listing-2026-05-21",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT frames SHELL-BOX as an access marketplace and explicitly labels its alert unverified. The two API versions preserve that report rather than validate a working shell. This fits application access for sale at C and a facilitator with low-confidence claim attribution. Spam visible on the live institution page has no demonstrated temporal or causal connection to the advertised access.",
+      "checked_sources": [
+        "discovery-source-13cf7647bf6313f58022eaf1",
+        "discovery-source-890f5b360e0ade16dc280518",
+        "discovery-source-07b8c464d55ff4f5853387a2",
+        "discovery-source-1ae70f432576fe1614feaee3",
+        "discovery-source-c5723d508214d90f0fde435e"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-13cf7647bf6313f58022eaf1",
+          "quote": "The clandestine cybercrime marketplace operating under the alias SHELL-BOX MARKET has published an update to its catalog of compromised assets that have not yet been sold. Evidence obtained through monitoring encrypted Telegram channels rev",
+          "shows": "The monitoring account describes a marketplace catalogue, not verified access execution."
+        },
+        {
+          "source_id": "discovery-source-890f5b360e0ade16dc280518",
+          "quote": "Verification Status: SUSPECTED / NOT VERIFIED. The incident remains under investigation. The alert is based on advertising activity and SEO/domain audit metrics disclosed by the actor himself on forums and underground channels on May 21, 20",
+          "shows": "The API version expressly records that the offer is unverified."
+        },
+        {
+          "source_id": "discovery-source-07b8c464d55ff4f5853387a2",
+          "quote": "BLACK MARKET OFFERS ILLEGITIMATE ACCESS TO GOVERNMENT AND CORPORATE PORTALS\\u003Cbr\\u003E\\u003Cbr\\u003E[STATUS: THREAT UNDER INVESTIGATION \\/ UNVERIFIED \\/ TELEGRAM MONITORING]\\u003Cbr\\u003E\\u003Cbr\\u003EThe clandestine cybercrime… \\u003Ca ",
+          "shows": "The embed is another representation of the same monitor alert."
+        },
+        {
+          "source_id": "discovery-source-1ae70f432576fe1614feaee3",
+          "quote": "����\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000��\u0000C\u0000\u0005\u0003\u0004\u0004\u0004\u0003\u0005\u0004\u0004\u0004\u0005\u0005\u0005\u0006\u0007 \b\u0007\u0007\u0007\u0007\u000f \u0011\u000f\u0012\u0012\u0011\u000f\u0011\u0011\u0013\u0016\u001c\u0017\u0013\u0014\u001a\u0015\u0011\u0011\u0018!\u0018\u001a\u001d\u001d\u001f\u001f\u001f\u0013\u0017\"$\"\u001e$\u001c\u001e\u001f\u001e��\u0000C\u0001\u0005\u0005\u0005\u0007\u0006\u0007\u000e\b\b\u000e\u001e\u0014\u0011\u0014\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e��\u0000\u0011\b\u0003�\u0004�\u0003\u0001\"\u0000\u0002\u0011\u0001\u0003\u0011\u0001��\u0000\u001c\u0000\u0001\u0000\u0002\u0003\u0001\u0001\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0003\u0002\u0004\u0005\u0006\u0007\b��\u0000\u0019\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0002\u0003\u0004\u0005��\u0000 \u0003\u0001\u0000\u0002\u0010",
+          "shows": "Only decoded JPEG bytes are available; the cache does not permit reading the advertised screenshot."
+        },
+        {
+          "source_id": "discovery-source-c5723d508214d90f0fde435e",
+          "quote": "Ingin bermain di website divisi303, silahkan link alternatif yang kami sediakan https://divisi303.org/ \n Bingung Mencari Link Alternatif Website divisi303, silahkan cek disini https://divisi303.club/ \n Ingin bermain hongkong lotto, silahkan",
+          "shows": "The current home page exposes unrelated promotional links, which do not authenticate the May access offer."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The live portal includes gambling and commercial spam, potentially a separate content-integrity issue. It cannot date or prove this particular listing. The image source is a binary-text fetch, not a freshly inspected screenshot."
+    },
+    {
+      "id": "QytqLv_c8jB6pY3EyC7by",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The White_Hunters post names mindefensa.gob.ve among five compromised military portals. Publimetro attributes the takedown statement to Cyber Hunters and Anonymous, with no independent measurement of this target. Thus service disruption/dos at C is defensible and both actor-claim links stay low. The generic Maduro quotation does not identify this ministry or confirm the five-site claim.",
+      "checked_sources": [
+        "audit-row167-whitehunters-1820524622192038076",
+        "dqdUvsSjtaxt7Ot3X5pkT",
+        "RXKlKLQsPMJwrwp9AdknX"
+      ],
+      "unreachable_sources": [
+        "wBBhrscZjXFJkRaDYYQWU"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row167-whitehunters-1820524622192038076",
+          "quote": "📢 LOS SITIOS DE LAS FUERZAS ARMADAS BOLIVARIANAS HAN SIDO COMPROMETIDOS POR @CyberHuntersOp y #Anonymous @YourAnonCentral\nhttps://t.co/1tKpEKWkyz 🕵️‍♂️\nhttps://t.co/VUUAo5V3Gs 🛡️\nhttps://t.c… / X \n Post \n Log in Sign up \n Post \n Log in Sign",
+          "shows": "The actor itself claims compromise and lists the military targets."
+        },
+        {
+          "source_id": "dqdUvsSjtaxt7Ot3X5pkT",
+          "quote": "Durante los días siguientes a las elecciones, Cyber Hunters comunicó públicamente que habían atacado 25 páginas del gobierno venezolano, con la amenaza de continuar con más acciones, lo que finalmente se tradujo en la caída de más de medio ",
+          "shows": "Notigram repeats campaign and modem claims without reporting a target-specific measurement."
+        },
+        {
+          "source_id": "RXKlKLQsPMJwrwp9AdknX",
+          "quote": "El grupo Cyber Hunters aseguró que, en colaboración con Anonymous , lograron derribar los sitios web de las Fuerzas Armadas Bolivarianas en el marco de una operación contra la reelección de Nicolás Maduro como presidente de Venezuela.\n Segú",
+          "shows": "Publimetro explicitly attributes the takedown to what the hackers said, not its own verification."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Tags and mentions of other groups on the actor post are not explicit attribution of this ministry attack; no extra actor links are justified."
+    },
+    {
+      "id": "portuguesa-al-dia-ddos-2023-ipys",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The IPYS URL retrieved a PDF as decoded binary, while TalCual failed. Consequently the annual report’s methodology cannot be rechecked from readable page text here. The stored target-specific account clearly supports a reported DDoS, but does not establish independent observation or victim contact; retaining C is safer than promoting this item solely because IPYS is a monitor.",
+      "checked_sources": [
+        "audit-src-portuguesa-al-dia-ddos-2023-ipys-1"
+      ],
+      "unreachable_sources": [
+        "audit-src-portuguesa-al-dia-ddos-2023-ipys-2"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-portuguesa-al-dia-ddos-2023-ipys-1",
+          "quote": "%PDF-1.7 %���� \n334 0 obj > endobj xref \n334 48 \n0000000016 00000 n \n0000003305 00000 n \n0000003436 00000 n \n0000004793 00000 n \n0000005548 00000 n \n0000005585 00000 n \n0000006198 00000 n \n0000006312 00000 n \n0000006569 00000 n \n0000007613 ",
+          "shows": "The saved response is raw PDF structure rather than readable incident evidence; no fresh verification of the report text is possible."
+        }
+      ],
+      "confidence": "low",
+      "notes": "Fetch reports success for the PDF, but the saved text is not an extracted report. Both its relay origin and C level are retained with limited confidence rather than inferring verification from publisher reputation."
+    },
+    {
+      "id": "tbguardians-farmatodo-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Fran Monroy’s contemporaneous post explicitly includes Farmatodo among sites currently down, and Runrun preserves it. That is a journalist’s observation supporting B for availability, without proving the attackers caused it. IT Projects generalizes defacement across the campaign but provides no Farmatodo-specific alteration artifact, so it does not displace dos or justify raising actor confidence.",
+      "checked_sources": [
+        "tbguardians-farmatodo-2017-08-07-source-2",
+        "tbguardians-farmatodo-2017-08-07-source-3",
+        "audit-src-farmatodo-x-894596214196404225"
+      ],
+      "unreachable_sources": [
+        "tbguardians-farmatodo-2017-08-07-source-1"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-farmatodo-2017-08-07-source-2",
+          "quote": "La gran mayoría de las páginas atacadas eran propiedad del gobierno venezolano. Pero curiosamente incluyeron algunas empresas privadas en el deface: Directv.com.ve, Farmatodo.com.ve, Mercadolibre.com.ve y despegar.com.ve\n Todos los portales",
+          "shows": "IT Projects includes Farmatodo in a campaign list without demonstrating its individual technical effect."
+        },
+        {
+          "source_id": "tbguardians-farmatodo-2017-08-07-source-3",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.\n — Fran Monroy Moret (@fmonroy) August 7, 2017 \n “Hoy más que nunca te necesitamos, soldado. Estaremos luchando p",
+          "shows": "Runrun preserves the journalist’s contemporaneous list including Farmatodo."
+        },
+        {
+          "source_id": "audit-src-farmatodo-x-894596214196404225",
+          "quote": "#Festihackers hasta ahora caídas TSJ, CNE, Asamblea, Movistar, Digitel, Cantv, Mercado Libre, Farmatodo, Despegar y otras más.\" / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n Fran Monroy Moret on X: \"#Festihackers hasta ahora caídas ",
+          "shows": "The original journalist post documents reported unavailability, independently of a perpetrator’s own claim."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "QwSu217YhKyZ1zsGiEx9k",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "White_Hunters explicitly says the WebPI portal was neutralized, which is an attack/takedown claim and fits dos at C. No fetched independent source establishes the event. The EsLaRed PDF and El Estímulo response are binary in this cache, so they cannot be used here to validate the target-specific screenshots or infer a distributed mechanism.",
+      "checked_sources": [
+        "-hIdyjcXEgw56xGA5O-8W",
+        "t19_M0Y4_-hLCsW_yfpvM",
+        "PuLu9cnVRAt2WC00uwfLg"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "-hIdyjcXEgw56xGA5O-8W",
+          "quote": "%PDF-1.7 \n%���� \n1 0 obj \n >/Metadata 3676 0 R/ViewerPreferences 3677 0 R>> \nendobj \n2 0 obj \n > \nendobj \n3 0 obj \n >/ExtGState >/XObject >/ProcSet[/PDF/Text/ImageB/ImageC/ImageI] >>/MediaBox[ 0 0 612 792] /Contents 4 0 R/Group >/Tabs/S/Str",
+          "shows": "The response is PDF metadata and binary streams, not a readable SAPI incident observation."
+        },
+        {
+          "source_id": "t19_M0Y4_-hLCsW_yfpvM",
+          "quote": "�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003�Qt�w\u000e� pU�(�ͱ�\u0002\u0000\u0000\u0000��\u0014�A\n� \u0010\u0005Ы Ӻ�Kv\u0017��\n�\u000e�\u0004\u001d?z�����Q\u0012Ø����ĳD��j1�Yt�\b�\u0016�S�Yb\bV\b�[d��\u0001\u0000\u0000��4�1\n�0 \u0005н�(�����8z\u0002=@h?4�VѠ�\u0017\u0004��\\,� H � �F\u0015�F�8 -� d�.� ��\u0000\u0000\u0000\u0000���\u0002\u0000\u0000\u0000��\"�vC�\nC3j�\u000e6\bb;\u0000\u0000\u0000���\u0002\u0000\u0000\u0000��B�=71/3-���\u0012+�3KR��S��f�\u0001\u0000\u0000\u0000���V[o�6\u0014~﯈�\u0002�D",
+          "shows": "The stored response contains undecoded compressed bytes; it provides no readable target-specific evidence."
+        },
+        {
+          "source_id": "PuLu9cnVRAt2WC00uwfLg",
+          "quote": "El sitio web webpi(.sapi.gob.)ve pertenece al Servicio Autónomo de Propiedad Intelectual (SAPI) de Venezuela. El portal ha sido neutralizado. 🌐 El ciberespacio es nuestro terreno y no daremos tregua a a la injusticia.\n#Democra… / X \n Post \n",
+          "shows": "The actor directly asserts that SAPI’s WebPI portal was neutralized."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Two context sources technically fetched but are unreadable binary text. The actor quote supports the claimed effect; no screenshot was authenticated in this pass."
+    },
+    {
+      "id": "ulp-batch-digitel-royal-intt-2026-10-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT calls these ULP compilations derived from infostealer infections and explicitly says organizational infection scope is unconfirmed. Its API mirror repeats that distinction. The fetched CONATEL page is general news navigation, not an acknowledgement. Data leak at C and TerroahOver as a low-confidence facilitator therefore fit the record without turning domain mentions into institutional server breaches.",
+      "checked_sources": [
+        "discovery-source-1f4bce2c70992fd311c99033",
+        "discovery-source-63601e04607ea2e9a8facdf6",
+        "discovery-source-ac840adcec8e317d55fdfdcb"
+      ],
+      "unreachable_sources": [
+        "discovery-source-8b78937db23ae4a69334464b",
+        "pending-source-70f8ee9d65f7f0b3772affd6"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-1f4bce2c70992fd311c99033",
+          "quote": "The centralized cyber-intelligence system has recorded a series of posts made by the actor TerroahOver, supported by visual evidence. It is noted that these events do not stem from direct database leaks from institutional servers, but rathe",
+          "shows": "The alert distinguishes credential compilations from direct institutional database leaks."
+        },
+        {
+          "source_id": "discovery-source-63601e04607ea2e9a8facdf6",
+          "quote": "It is clarified that the veracity and scope of the infections within each organization remain unconfirmed.\\n\\nThreat Actor: TerroahOver.\\n\\nNature of Incident: Infostealer log dumps structured as text files or databases organized in EMAIL;P",
+          "shows": "The mirrored alert explicitly leaves infection reality and scope unconfirmed."
+        },
+        {
+          "source_id": "discovery-source-ac840adcec8e317d55fdfdcb",
+          "quote": "Conatel en la CIGED 2026: Tecnología e Inteligencia Artificial deben estar al servicio de la vida​ \n 17 de octubre de 2026 / Prensa Conatel \n Noticia \n Modernización de las telecomunicaciones: Conatel presenta avances en la CIGED 2026 \n 16 ",
+          "shows": "The official page is unrelated news, not confirmation of the credential compilation."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "caraota-digital-cyberattack-2017-03-08",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Isnardo Bravo’s original post directly acknowledges an attack against Caraota, and PROVEA reports redirection and a virus while Caracas Chronicles repeats Bravo’s account. Those accounts support a reported web compromise, not target-specific DDoS. A remains justified by the victim coordinator even though Efecto Cocuyo and the OAS document failed to load; no real actor is identified.",
+      "checked_sources": [
+        "audit-src-caraota-digital-cyberattack-2017-03-08-1",
+        "audit-src-caraota-digital-cyberattack-2017-03-08-2",
+        "audit-src-caraota-x-isnardobravo-839510794006052864"
+      ],
+      "unreachable_sources": [
+        "audit-src-caraota-efectococuyo-2017-03-09",
+        "audit-src-caraota-iachr-rele2017-es"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-caraota-digital-cyberattack-2017-03-08-1",
+          "quote": "En las primeras horas del miércoles en la mañana,  Caraota Digital cuantificó dos ataques a su portal web. El primero, vinculaba a los  usuarios hacia una página de ventas  y otro, el día miércoles que  tumbaría la página por más de 13 hora",
+          "shows": "The article reports redirection and extended unavailability rather than independently establishing a DDoS vector."
+        },
+        {
+          "source_id": "audit-src-caraota-digital-cyberattack-2017-03-08-2",
+          "quote": "Both Caraota Digital and El Pitazo  say they’ve been targeted. Isnardo Bravo, Coordinator-General of Caraota Digital said in a radio interview that there were two attacks against the site this week, first redirecting it to another address a",
+          "shows": "The outlet relays the coordinator’s description of two attacks including redirection."
+        },
+        {
+          "source_id": "audit-src-caraota-x-isnardobravo-839510794006052864",
+          "quote": "Desde la madrugada de este miércoles @CaraotaDigital fue atacada. No podrán impedir que sigamos informando #CaraotaEsLibertadYPeriodismo\" / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n Isnardo Bravo on X: \"Desde la madrugada de este ",
+          "shows": "The coordinator personally acknowledges the attack against his outlet."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The Google-warning source was unreachable in this pass. Keep the existing reason because it describes the preserved prior finding, but its Google component was not freshly checked."
+    },
+    {
+      "id": "KMOTtP5b7zIPSWQwOa2uP",
+      "verdict": "change",
+      "changes": {
+        "evidence_reason_es": "Una cuenta vinculada a Anonymous publicó una captura de un aparente error 500 del portal; no afirmó haber causado un ataque ni hay confirmación o medición independiente.",
+        "evidence_reason_en": "An account associated with Anonymous posted a screenshot of an apparent 500 error on the portal; it did not claim to have caused an attack, and there is no confirmation or independent measurement."
+      },
+      "justification": "The archived post only tells Globovisión that its page has problems. Hashtags do not turn that remark into a denial-of-service claim or establish responsibility. Availability/outage and C remain appropriate, with no actor link; the reason should describe the publishing account rather than imply it was the operator of an attack.",
+      "checked_sources": [
+        "h7ueXtM35AA4JUkSwuBmL"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "h7ueXtM35AA4JUkSwuBmL",
+          "quote": "\"text\":\"Hola @globovision tienen problemas con su página 🥲\\n\\n#Anonymous 🌐\\n#OpFreeVenezuela 🇻🇪\\n#CyberHuntersOp🏹 \\n#HastaElFinalVenezuela✊🏻\\n#17Ag🔥\\n\\n🔹@CyberHuntersCO \\n🔹@YourAnonTV\\n🔹 @Woman_HuntersCL\\n🔹 @YourAnonCentral\\n🔹 @Astaroth_WH\\",
+          "shows": "The preserved post comments on page problems; it does not explicitly claim an attack."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "cTc8wvbkLsG_FDGy5Rb6W",
+      "verdict": "change",
+      "changes": {
+        "rsit_subcategory": "ddos",
+        "evidence_reason_es": "El actor reivindicó el derribo del portal y un monitor lo describió como DDoS; no hay confirmación de la gobernación ni medición independiente que establezca el mecanismo.",
+        "evidence_reason_en": "The actor claimed to have taken down the portal, and a monitor described it as DDoS; there is no state-government confirmation or independent measurement establishing the mechanism."
+      },
+      "justification": "The original mstrbotnet post implies a takedown, but the additional VenariX source explicitly labels the same Táchira target as DDoS. Under the GUIDE, a relayed attack claim can supply the distributed label without verifying it. Change the subtype to ddos while retaining C and low-confidence attribution; the campaign article is still background.",
+      "checked_sources": [
+        "C52C-Tw72D3qPRbjqQPz6",
+        "rI5945zqubKhHJRHofuN7",
+        "discovery-source-bdf5d977d50792e4d2db3ec0"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "C52C-Tw72D3qPRbjqQPz6",
+          "quote": "http://www.tachira).(gob).(ve/ 😂\nni modo me decia que la bajara y yo pos ni modo\n@White_Hunters\n@AnonymousVene10\n@Anonymouscolect\n@Astaroth_WH\n@AnonGTReloaded\n@mstrbotnet\n@YourAnonANhack\n@IlasanKurosaki\n@WorldsAnOnymoGt\n@azaelx64\n@Wond3rGho",
+          "shows": "The actor post identifies the Táchira domain in its takedown claim."
+        },
+        {
+          "source_id": "rI5945zqubKhHJRHofuN7",
+          "quote": "Hackers pertenecientes a Anonymous declararon la “guerra” al gobierno de Nicolás Maduro y se han adjudicado la caída de al menos 325 páginas gubernamentales en los últimos dos días. \n A través de la cuenta de X de Cyber Hunters ( @White_Hun",
+          "shows": "The article discusses the broader campaign rather than measuring Táchira’s availability."
+        },
+        {
+          "source_id": "discovery-source-bdf5d977d50792e4d2db3ec0",
+          "quote": "#Anonymous lanza ataques #DDoS a la Gobernación del Estado #Táchira ( @Gob_Tachira ), un ente gubernamental estatal en #Venezuela 🇻🇪... \n #CyberAtaque \n@FreddyBernal \nMás ℹ️ registrate gratis en #VenariX ➡️ venarix.com \n 12:29 PM · Aug 12, ",
+          "shows": "The monitor explicitly calls the alleged attack on the same state government a DDoS."
+        }
+      ],
+      "confidence": "high",
+      "notes": "VenariX uses the broad Anonymous label; this does not establish a separate operator beyond the existing Cyber Hunters link."
+    },
+    {
+      "id": "tAywzFCALYrs94_kFuqHZ",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "9JGd3Qt-193W8bd6TGVG1": "victim_or_authority",
+          "audit-src-tAywzFCALYrs94_kFuqHZ-6": "independent"
+        },
+        "evidence_reason_es": "Medios preservaron la declaración del ministro Manuel Fernández de que 61 páginas oficiales habían sido atacadas en 48 horas; la prensa describió DDoS y desfiguraciones, sin verificar de forma completa los resultados por dominio.",
+        "evidence_reason_en": "News outlets preserved Minister Manuel Fernández’s statement that 61 official websites had been attacked within 48 hours; the press described DDoS attacks and defacements without fully verifying per-domain outcomes."
+      },
+      "justification": "GlobalPost/PRX and Emol preserve Fernández’s acknowledgement of 61 attacked government pages, so A is warranted for the aggregate campaign. The PRI redirect has the identical minister quote and cannot remain mere context. Con-Cafe additionally says it saw one site return online. The reason should separate aggregate official acknowledgement from media descriptions of mechanisms and incompletely verified per-domain outcomes.",
+      "checked_sources": [
+        "kqh3dATVnXT49Mdc6WE2e",
+        "9JGd3Qt-193W8bd6TGVG1",
+        "1IlCImr1zaPbqn4Ext79F",
+        "SFc6mcNMY3zRrVtOvmOmr",
+        "audit-src-tAywzFCALYrs94_kFuqHZ-6",
+        "audit-src-tAywzFCALYrs94_kFuqHZ-8",
+        "audit-src-tAywzFCALYrs94_kFuqHZ-9",
+        "audit-src-tAywzFCALYrs94_kFuqHZ-10",
+        "audit-src-tAywzFCALYrs94_kFuqHZ-11"
+      ],
+      "unreachable_sources": [
+        "JcxhtQj1Z4Xhc9yuYFPKj",
+        "audit-src-tAywzFCALYrs94_kFuqHZ-7"
+      ],
+      "evidence": [
+        {
+          "source_id": "kqh3dATVnXT49Mdc6WE2e",
+          "quote": "\"In the past 48 hours they've attacked 61 [web] pages of the government,\" Science and Technology Minister Manuel Fernandez told the VTV television network. He called the attacks a \"cyberwar\" declared by Anonymous \"or whoever uses that name.",
+          "shows": "The minister’s preserved words acknowledge the aggregate attack campaign."
+        },
+        {
+          "source_id": "9JGd3Qt-193W8bd6TGVG1",
+          "quote": "\"In the past 48 hours they've attacked 61 [web] pages of the government,\" Science and Technology Minister Manuel Fernandez told the VTV television network. He called the attacks a \"cyberwar\" declared by Anonymous \"or whoever uses that name.",
+          "shows": "This redirected duplicate contains the same authority acknowledgement, not only background."
+        },
+        {
+          "source_id": "1IlCImr1zaPbqn4Ext79F",
+          "quote": "La estatal Compañía Anónima Nacional Teléfonos de Venezuela (Cantv) negó este viernes\ncategóricamente haber bloqueado imágenes en la red social Twitter como\nhabían reportado usuarios de esa red social y fue confirmado un vocero de la\ncompañ",
+          "shows": "The article concerns Twitter-image blocking and the separate PSUV account event, not verification of this web campaign."
+        },
+        {
+          "source_id": "SFc6mcNMY3zRrVtOvmOmr",
+          "quote": "“Cuando entreviste a estos chicos, LulzSecPeru era diferente de los principales grupos hacktivistas como Anonymous o incluso el LulzSec original” . Aunque integraban una versión local del colectivo de intrusos cibernéticos LulzSec, que agru",
+          "shows": "This actor profile distinguishes LulzSecPeru from other labels but does not establish this campaign’s individual effects."
+        },
+        {
+          "source_id": "audit-src-tAywzFCALYrs94_kFuqHZ-6",
+          "quote": "La organización de Anonymous a través de la cuenta en Twitter @YourAnonNews se acredita los ataques a las webs de Conatel.gob.ve / Mpprij.gob.ve / Fgma.gov.ve / Merida.gov.ve / sudebip.mpf.gob.ve / funtha.gov.ve . Uno de los sitios hasta es",
+          "shows": "The outlet relays the target list and also says it observed one site return online."
+        },
+        {
+          "source_id": "audit-src-tAywzFCALYrs94_kFuqHZ-8",
+          "quote": "Agregó que han registrado cuatro tipos de ataques, y que los más frecuentes han sido la \"denegación de servicios\" y la \"desfiguración\".\nEl secretario de Estado atribuyó las intervenciones a una \"guerra informática\" contra las autoridades em",
+          "shows": "The report preserves the minister’s acknowledgement and description of common attack types."
+        },
+        {
+          "source_id": "audit-src-tAywzFCALYrs94_kFuqHZ-9",
+          "quote": "#TangoDown Web de Nicolas Maduro i.imgur.com/yVIxSyH.png #OpVenezuela \n 6:23 PM · Feb 13, 2014 · \n 2 \n 11",
+          "shows": "Anonymous Perú publishes a direct target takedown claim."
+        },
+        {
+          "source_id": "audit-src-tAywzFCALYrs94_kFuqHZ-10",
+          "quote": "#TangoDown, quieren mitigar, pero una imagen dice más que mil palabras http://t.co/jsB9wNaYT4\" / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n Anonymous Perú 🇵🇪 on X: \"http://t.co/NsHwTQJCzB #TangoDown, quieren mitigar, pero una image",
+          "shows": "The original account claims a takedown and refers to an image, without independent verification."
+        },
+        {
+          "source_id": "audit-src-tAywzFCALYrs94_kFuqHZ-11",
+          "quote": "#DOWN ww.aviacion.mil.ve By @Bug_Mind \n 5:50 AM · Feb 14, 2014 · \n 4",
+          "shows": "The post claims an aviation-site takedown and credits another handle."
+        }
+      ],
+      "confidence": "high",
+      "notes": "PRX and PRI are duplicate copies of the same article. The broad LulzSec reference does not authorize merging it with LulzSecPeru; the BBC actor profile is not specific enough to add that actor to this campaign."
+    },
+    {
+      "id": "-xJr6GFj08-gSOkfw7Obk",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Publimetro preserves the alleged modem manipulation statement about passwords, network settings and TR-069. That is logical sabotage, not simply a traffic flood. The accessible Misión Verdad article concerns later DDoS and IP-hijacking allegations and cannot corroborate the modem event. C and GhostSec’s low-confidence claim attribution therefore remain warranted.",
+      "checked_sources": [
+        "GTqb4ruiIQ0_6oxk6N6DA",
+        "ljGimhg0gELek5vifbsoB"
+      ],
+      "unreachable_sources": [
+        "Uma0xGN5-XtDm8n-VjOBO"
+      ],
+      "evidence": [
+        {
+          "source_id": "GTqb4ruiIQ0_6oxk6N6DA",
+          "quote": "“Hemos cambiado la contraseña, las configuraciones de red importantes y el protocolo TR-069 (por lo que CanTV no puede reconfigurar los módems remotos)”.\n ¿Quiénes son GhostSec?\n Ghost Security , también conocido como GhostSec, es un grupo ",
+          "shows": "The reported actor words describe deliberate modem reconfiguration, supporting sabotage as the claimed mechanism."
+        },
+        {
+          "source_id": "ljGimhg0gELek5vifbsoB",
+          "quote": "Desde el 28 de julio, básicamente todas las instituciones del país han estado bajo ataque, incluida la Presidencia de la República, el Consejo Nacional Electoral (CNE) y CANTV, entre otros. En específico, \"25 instituciones afectadas y 40 má",
+          "shows": "The later article discusses a broader state-institution attack campaign, not verification of GhostSec modem sabotage."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "W0C0xpPx9zGgWKjdL7i0G",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The CyberTeam URL now returns a sensitive-content gate rather than the claimed panel or blockade text. VenariX still attributes a CANTV cyberattack to CyberTeam, without independently measuring it. The dossier’s specific prior blockade account supports retaining service disruption/sabotage at C; the present fetch cannot authenticate that panel or strengthen attribution.",
+      "checked_sources": [
+        "audit-row255-cyberteam-1944778482115907774",
+        "ao2IdKXuOVfq2T68t2K0y"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row255-cyberteam-1944778482115907774",
+          "quote": "Sensitive Content\n This post is only available in the X app\n Scan to get app\n Log in or sign up for X\n See what’s happening and join the conversation\n Continue with phone Continue with Apple Continue with Google \n or \n Log in with username ",
+          "shows": "The original-post endpoint is gated and exposes no readable attack text or panel evidence."
+        },
+        {
+          "source_id": "ao2IdKXuOVfq2T68t2K0y",
+          "quote": "#CANTV (@salaprensaCantv) suma un nuevo #ciberataque, esta vez perpetuado por el grupo #hacktivista #CyberTeam...\n#CANTV es el proveedor de #Telecomunicaciones estatal de #Venezuela 🇻🇪, que ofrece servicios de telefonía fija y móvil, intern",
+          "shows": "The monitor relays attribution to CyberTeam but offers no readable confirmation of a service blockade."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Original source loaded only an app/sensitive-content gate. No fresh screenshot inspection occurred; retained classification relies on the specific prior documented claim, not on that gate."
+    },
+    {
+      "id": "RKbJ30RZbYO-8O5WqWWBV",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Freedom House identifies El Cambur among IPYS’s technical-attack cases but does not assign DDoS to every listed victim. The original IPYS alert failed and the SNTP PDF is unreadable binary in this cache. Its stored administrator interview and two-day outage account are sufficiently specific to retain B/dos, with reduced review confidence; unrelated reports about other outlets cannot strengthen it.",
+      "checked_sources": [
+        "X-3NojHv_poClGh5CUP4x",
+        "eUpR4hytrcMMvmprOKOgi",
+        "UzYJIItl02V5x2sAFwU1M",
+        "DiOuCaTLckBcfNjceTQha",
+        "audit-src-elcambur-sntp-feb2017"
+      ],
+      "unreachable_sources": [
+        "AXBQS_nW5rpC_pY47uUok",
+        "audit-src-elcambur-iachr-rele2017"
+      ],
+      "evidence": [
+        {
+          "source_id": "X-3NojHv_poClGh5CUP4x",
+          "quote": "A surge in technical attacks targeted media outlets and human rights organizations in the first part of 2017. IPYS Venezuela recorded 10 cyberattacks, including six Distributed denial-of-service (DDoS) attacks, between January and March 201",
+          "shows": "Freedom House relays IPYS’s aggregate count and names El Cambur without target-specific DDoS proof."
+        },
+        {
+          "source_id": "eUpR4hytrcMMvmprOKOgi",
+          "quote": "Omar Lugo, explicó a Espacio Público que aunque lograron levantar el ataque la página sigue estando lenta “mantuvimos los contenidos en nuestras redes sociales: Facebook, Twitter, Instagram para garantizar que nuestras audiencias continuara",
+          "shows": "This concerns El Estímulo in 2019, making it background for El Cambur’s 2017 event."
+        },
+        {
+          "source_id": "UzYJIItl02V5x2sAFwU1M",
+          "quote": "For Batiz, it’s obvious that, whoever the hackers are, they targeted El Pitazo because of the publication’s independent stance.\n “I don’t have a single doubt that it was a factor,” Batiz told the  Knight Center . “We think it’s nothing more",
+          "shows": "The interview concerns El Pitazo, not an independent observation of El Cambur."
+        },
+        {
+          "source_id": "DiOuCaTLckBcfNjceTQha",
+          "quote": "Aunque estas acometidas encienden las alarmas de los promotores de la libertad de expresión, otro punto quizás menos ruidoso es el que inquieta a los medios locales: la pobre plataforma digital con la que cuenta el país. Citando los datos d",
+          "shows": "The article supplies broader Venezuelan media infrastructure context rather than El Cambur-specific verification."
+        },
+        {
+          "source_id": "audit-src-elcambur-sntp-feb2017",
+          "quote": "%PDF-1.5 \n%���� \n1 0 obj \n >>> \nendobj \n2 0 obj \n > \nendobj \n3 0 obj \n >/XObject >/ProcSet[/PDF/Text/ImageB/ImageC/ImageI] >>/MediaBox[ 0 0 612 792] /Contents 4 0 R/Group >/Tabs/S/StructParents 0>> \nendobj \n4 0 obj \n > \nstream \nx��\\�o�F��\u001b�",
+          "shows": "Raw PDF structure is present, but the cached text does not expose the SNTP incident account for rereading."
+        }
+      ],
+      "confidence": "low",
+      "notes": "The decisive IPYS account was unreachable and SNTP is binary text. Retain B under the rule allowing clear stored notes, rather than claiming those sources were freshly verified."
+    },
+    {
+      "id": "correo-caroni-whatsapp-impersonation-2023-08-14",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "atomic-source-a52255a468d7aca85e39ed87": "victim_or_authority"
+        }
+      },
+      "justification": "Correo del Caroní directly reports calls impersonating its staff and requesting verification codes, which supports confirmed phishing attempts without asserting successful takeovers. Voces del Sur also reproduces the newspaper’s actual warning in quotation marks, so that source is victim_or_authority under the preserved-words rule. The IPYS summary post remains relay.",
+      "checked_sources": [
+        "atomic-source-00aca2c2ab4844ae0a446373",
+        "atomic-source-a52255a468d7aca85e39ed87",
+        "atomic-source-b10a6c06dd8f09d87ccf6d55"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "atomic-source-00aca2c2ab4844ae0a446373",
+          "quote": "El lunes 14 de agosto múltiples usuarios de los grupos de WhatsApp reportaron a Correo del Caroní que recibieron llamadas telefónicas, en las que personas se hacían pasar como representantes del medio, y les solicitaban la confirmación de u",
+          "shows": "The outlet reports reader complaints about impersonation calls asking for codes."
+        },
+        {
+          "source_id": "atomic-source-a52255a468d7aca85e39ed87",
+          "quote": "“Estos números están llamando a los usuarios de nuestros grupos de WhatsApp haciéndose pasar por Correo del Caroní para pedir unos códigos con el fin de hackear sus cuentas de WhatsApp”, difundió el diario a través de la red social Instagra",
+          "shows": "The monitor article preserves the victim newspaper’s warning verbatim."
+        },
+        {
+          "source_id": "atomic-source-b10a6c06dd8f09d87ccf6d55",
+          "quote": "1/5 #AvanceIPYSve | Los medios @CorreodelCaroni , @radiofeyalegria , @QPEV_ , @vamnoticias , Noticia y Punto y @Rdnoticiasven denunciaron ser víctimas de suplantación de identidad por desconocidos en WhatsApp durante los último días. #16Ago",
+          "shows": "The post summarizes several outlets’ complaints without itself preserving the target-specific victim statement."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "y3gqgb0mfajM5DddGQAF4",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Dark Web Informer names GordonFreeman, Izanagi and YoSoyGroot/L4TAMFUCKERS as claiming a connected breach. DailyDarkWeb explicitly leaves authenticity, scale and origin unverified, and the Correo copies repeat that limitation. Nothing fetched independently validates records. C/data leak and low-confidence perpetrator claims remain appropriate; the original forum failed, so its apparent samples could not be freshly inspected.",
+      "checked_sources": [
+        "G4TvBlKmqQ9Fu9M2U90JE",
+        "uGhl9zB_e6MddKxEBpy1W",
+        "KIgSOnLE1kB4wisjEgv8C",
+        "-3uQrVkRHHrAHphQTH5jI",
+        "I5LwAyiGQm8gBYyH40S6-",
+        "9fnj-KIQA3q_OOVNYkIh6",
+        "xsfNlJ2wYqe3HckP_YIe3",
+        "X8uM2UzpfmzMIR_faWBUa",
+        "18U8qDsLVTpNMwaTn21DJ",
+        "Y1aVW_H9KocspfbMI_CB9"
+      ],
+      "unreachable_sources": [
+        "AWVe4Q0pcBV29dtmws6jY",
+        "FjYVAgpGTgvaWARHgPS-M",
+        "audit-src-y3gqgb0mfajM5DddGQAF4-13",
+        "audit-src-y3gqgb0mfajM5DddGQAF4-14"
+      ],
+      "evidence": [
+        {
+          "source_id": "G4TvBlKmqQ9Fu9M2U90JE",
+          "quote": "Las alertas difundidas por Vecert Analyzer indican que los supuestos responsables del ataque afirman poseer una base de datos biográfica del Saime con 35,2 millones de registros.\n El material incluiría nombres completos, números de cédula, ",
+          "shows": "The newspaper repeats the monitoring claim and alleged record volume."
+        },
+        {
+          "source_id": "uGhl9zB_e6MddKxEBpy1W",
+          "quote": "Especialistas en seguridad informática han encendido las alarmas tras detectar la filtración de bases de datos sensibles en foros clandestinos de la web. De acuerdo con las alertas difundidas por Vecert Analyzer, diversos ciberatacantes ase",
+          "shows": "The article explicitly derives the allegation from VECERT alerts, not independent sample checking."
+        },
+        {
+          "source_id": "KIgSOnLE1kB4wisjEgv8C",
+          "quote": "La filtración de  bases de datos sensibles  en foros clandestinos activó las alarmas de los especialistas en seguridad informática. Según las alertas difundidas por Vecert Analyzer, atacantes aseguran  haber vulnerado  los sistemas del Serv",
+          "shows": "The report says attackers assert compromise, without reporting its own verification."
+        },
+        {
+          "source_id": "-3uQrVkRHHrAHphQTH5jI",
+          "quote": "Hasta el momento, ninguna de estas afirmaciones ha sido verificada de manera independiente y no existe confirmación oficial de que los sistemas de Cashea o de los organismos del Estado venezolano hayan sido vulnerados. \n Por \n TalCual \n 10 ",
+          "shows": "The syndicated article explicitly says no independent verification or official confirmation exists."
+        },
+        {
+          "source_id": "I5LwAyiGQm8gBYyH40S6-",
+          "quote": "A cybersecurity event of unprecedented scale surfaced in May 2026 under the banner of [OPERATION HECATOMBE VENEZUELA] . The threat actor group L4TAMFUCKERS has announced the alleged compromise and massive data exfiltration of three foundati",
+          "shows": "The service article describes an alleged L4TAMFUCKERS compromise, not independent validation."
+        },
+        {
+          "source_id": "9fnj-KIQA3q_OOVNYkIh6",
+          "quote": "A threat group calling itself \"L4TAMFUCKERS\" claims to have breached Venezuela's interconnected SAIME (national ident… / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n Dark Web Informer on X: \"1/2‼️🇻🇪 MAJOR CLAIM: SAIME, SAREN, and Car",
+          "shows": "The tracker attributes the connected-compromise claim and methodology to the named group."
+        },
+        {
+          "source_id": "xsfNlJ2wYqe3HckP_YIe3",
+          "quote": "At this time, the claims remain unverified, and there is no independent confirmation regarding the authenticity, scale, or origin of the alleged datasets.\nIf confirmed, exposure of this type of data could present significant risks including",
+          "shows": "The tracker explicitly leaves authenticity, scale and provenance unconfirmed."
+        },
+        {
+          "source_id": "X8uM2UzpfmzMIR_faWBUa",
+          "quote": "A pesar de que ninguna autoridad oficial ha validado la autenticidad de estos datos, expertos en ciberseguridad advierten que la información podría facilitar operaciones de ingeniería social y phishing. \n Por eso recomiendan a los ciudadano",
+          "shows": "El Nacional notes the lack of official authentication, despite discussing possible risks."
+        },
+        {
+          "source_id": "18U8qDsLVTpNMwaTn21DJ",
+          "quote": "02 零零信安暗网新闻 | 委内瑞拉SAIME + SAREN + Carnet Fronterizo 政府身份系统4850万条数据大规模泄露 发布者： GordonFreeman\n 发布日期： 2026-05-09\n 被害组织： 委内瑞拉身份、移民和外国人行政服务局(SAIME)\n 💾 数据条数 48492000 📁 数据量 6 TB 黑客论坛曝光委内瑞拉三大核心政府身份系统完整数据库，总计约4850万条记录，包括SAIME系统3520万条完整数据、SAREN出生证明134",
+          "shows": "The Chinese tracker repeats the government identity-system allegation and names GordonFreeman, without showing independent testing."
+        },
+        {
+          "source_id": "Y1aVW_H9KocspfbMI_CB9",
+          "quote": "Hasta el momento, ninguna de estas afirmaciones ha sido verificada de manera independiente y no existe confirmación oficial de que los sistemas de Cashea o de los organismos del Estado venezolano hayan sido vulnerados. \n Por \n TalCual \n 10 ",
+          "shows": "The canonical Correo copy repeats the same explicit uncertainty as its duplicate."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The two Correo del Caroní URLs are duplicated syndication, not independent corroboration. The forum, TalCual, HackNotice and UnderCode sources were unreachable; retain the original forum’s actor origin from its documented provenance. Record counts conflict across reports and should not be combined into a verified total."
+    },
+    {
+      "id": "provea-ddos-attempt-2017-03-09",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-provea-ddos-attempt-2017-03-09-4": "victim_or_authority"
+        }
+      },
+      "justification": "PROVEA’s own article states its portal was offline at least thirty minutes after an attack, and the original post acknowledges an ongoing cyberattack. Runrun embeds those same victim words, so its relay label violates the preserved-words rule. Espacio Público adds a monitor account of duration, but does not justify a distributed subtype. A/dos and removal of the unknown placeholder hold.",
+      "checked_sources": [
+        "audit-src-provea-ddos-attempt-2017-03-09-1",
+        "audit-src-provea-ddos-attempt-2017-03-09-4",
+        "audit-src-provea-ddos-attempt-2017-03-09-5",
+        "audit-src-provea-x-839873063508402178",
+        "audit-src-provea-x-839878224184246272"
+      ],
+      "unreachable_sources": [
+        "audit-src-provea-ddos-attempt-2017-03-09-2",
+        "audit-src-provea-ddos-attempt-2017-03-09-3"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-provea-ddos-attempt-2017-03-09-1",
+          "quote": "De igual forma, en horas del mediodía del Jueves 9 de marzo,  Provea  denunciaría haber sido atacada digitalmente, por lo que estuvo offline por al menos 30 minutos. Bajo la misma modalidad de ataque, la  ONG Acción Solidaria  saldría del a",
+          "shows": "The victim organization’s article acknowledges the attack and at least thirty minutes offline."
+        },
+        {
+          "source_id": "audit-src-provea-ddos-attempt-2017-03-09-4",
+          "quote": "Estamos sufriendo un ataque cibernetico a nuestro sitio web. Nuestros técnicos trabajan para mantener el sitio en línea\n — PROVEA (@_Provea) 9 de marzo de 2017 \nRechazamos campaña de criminalización contra @_Provea a la que ahora se suman a",
+          "shows": "Runrun preserves PROVEA’s own first-person acknowledgement of the attack."
+        },
+        {
+          "source_id": "audit-src-provea-ddos-attempt-2017-03-09-5",
+          "quote": "El jueves 9 de marzo los portales de las ONG Acción Solidaria y Provea sufrieron sendos ataques cibernéticos. Como resultado la página web de Acción Solidaria quedó sin contenido y el sitio de Provea estuvo caído por 30 minutos.\n Feliciano ",
+          "shows": "The monitor describes PROVEA’s thirty-minute outage without establishing DDoS."
+        },
+        {
+          "source_id": "audit-src-provea-x-839873063508402178",
+          "quote": "Estamos sufriendo un ataque cibernetico a nuestro sitio web. Nuestros técnicos trabajan para mantener el sitio en línea\" / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n PROVEA on X: \"Estamos sufriendo un ataque cibernetico a nuestro s",
+          "shows": "The primary victim post acknowledges an attack while technicians work to keep the site online."
+        },
+        {
+          "source_id": "audit-src-provea-x-839878224184246272",
+          "quote": "Rechazamos campaña de criminalización contra @_Provea a la que ahora se suman ataques contra su portal web https://t.co/Qyp7NMRKYw\" / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n DefiendoDDHH on X: \"Rechazamos campaña de criminalizac",
+          "shows": "DefiendoDDHH repeats the attack report without describing independent technical observation."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+  "items": [
+    {
+      "key": "kfc-vleakz-claim-2026-07-20::discovery-vleakz",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-5330297df1df2fd841968d23",
+      "quote": "The threat actor declares that the massive data dump is ready, which will expose the Personally Identifiable Information (PII) of more than 80,000 users and customers registered on its service or delivery platforms.",
+      "why": "VECERT attributes readiness of a dump and prospective disclosure to vLeakz. It does not say vLeakz accessed or extracted KFC systems; possession and planned publication support facilitator only."
+    },
+    {
+      "key": "mSbWQM0bLBm_nDhFKDGFT::attacker-l4t4mfuck3rs",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "stored_note",
+      "source_id": "E2XGocX1qzvs_AHCxZLkJ",
+      "quote": "GordonFreeman visibly published an INTT listing labelled L4TAMFUCK3RS",
+      "why": "The inaccessible forum is preserved as a publication under this group label. Neither that note nor the incident description attributes an intrusion or extraction to the group, so the role is facilitator."
+    },
+    {
+      "key": "minhvi-shell-claim-2026-08-10::discovery-pharaoh-team",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "stored_note",
+      "source_id": "description",
+      "quote": "La descripción es genérica y la captura visible muestra metadatos SEO del 7 de agosto, sin describir una oferta, intento o uso concreto de acceso no autorizado.",
+      "why": "The Pharaoh Team association is a monitor reference with SEO metadata, not a claim to hold or exercise shell access. Within the required two-role output, a named association without an intrusion allegation supports only facilitator."
+    },
+    {
+      "key": "mining-ministry-l4tamfuck3r-2026-06-21::attacker-l4t4mfuck3rs",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "source-mining-dailydarkweb-20260621",
+      "quote": "A threat actor operating under the name \"L4TAMFUCK3R$\" claims to have breached systems associated with Venezuela's mining sector, alleging the theft of administrative employee records from multiple state-owned mining organizations.",
+      "why": "The monitor explicitly preserves the group claiming a breach and theft. This is stronger than the stored listing-only note and satisfies perpetrator without treating the claim as a verified compromise."
+    },
+    {
+      "key": "mppsp-l4tamfuck3r-2026-06-22::attacker-l4t4mfuck3rs",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "source-mppsp-00sec-20260623",
+      "quote": "黑客组织L4TAMFUCK3R$入侵了委内瑞拉监狱服务部（MPPSP）的员工注册系统，窃取并公开了22900张图像以及所有员工的个人数据，泄露信息包括身份证号、姓名、性别、出生日期、入职日期和工资等。",
+      "why": "00sec expressly alleges that L4TAMFUCK3R$ intruded into the MPPSP employee registration system and stole the material. That actor-specific intrusion allegation supports perpetrator despite lacking independent validation."
+    },
+    {
+      "key": "myZNaYd_6UdR73jF7T73K::Y6U2rKAq9xx95wyOVClM8",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "audit-row212-anonvene10-1824579525344367044",
+      "quote": "BY:@IlasanKurosaki hemos logrado extraer Documento Super Clasificado de las Bases de Datos del CEOFANB",
+      "why": "The Anonymous-associated account uses a collective claim of having extracted CEOFANB material while crediting IlasanKurosaki. That extraction claim supports perpetrator at low confidence, without identifying the technical operator."
+    },
+    {
+      "key": "ndyqDVosKyKbue15tMLH5::pcUsH_IKGdLyiovuK9clD",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "stored_note",
+      "source_id": "description",
+      "quote": "Una supuesta filtración de datos de CANTV fue anunciada por @White_Hunters, identificada como ASTRA/Cyber Hunters, el 26 de agosto de 2024 en una publicación dirigida a cuentas de CANTV, con #DATALEAKS y un enlace a Telegram.",
+      "why": "The cached X page blocks the post body. The stored account documents an announcement, Telegram link and file image, but no claim by Cyber Hunters to intrude or extract the data; publication alone supports facilitator."
+    },
+    {
+      "key": "netuno-claim-2026-09-14::discovery-terroahover",
+      "incident_role": "perpetrator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-20f56275e22bec9a91baece6",
+      "quote": "A forum actor using the handle TerroahOver, identifying with TerroahGroup, claims to have compromised infrastructure associated with NetUNO Corporation and exposed internal network-related information.",
+      "why": "The readable monitor directly attributes an infrastructure-compromise claim to TerroahOver. This exceeds possession or publication and supports perpetrator; the original forum account is not available in this record."
+    },
+    {
+      "key": "netuno-claim-2026-09-14::discovery-terroahgroup",
+      "incident_role": "perpetrator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-20f56275e22bec9a91baece6",
+      "quote": "A forum actor using the handle TerroahOver, identifying with TerroahGroup, claims to have compromised infrastructure associated with NetUNO Corporation and exposed internal network-related information.",
+      "why": "The same intrusion claim expressly identifies the claimant with TerroahGroup, linking the group to the alleged NetUNO compromise. This supports a claimed perpetrator role while leaving membership and technical participation unverified."
+    },
+    {
+      "key": "nx4NOkggZBo1YjurOQKWj::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "HZ4ExcpeubsFzpSw1qi5V",
+      "quote": "señalando que un actor de amenazas identificado como \"malconguerra2\" publicó una base de datos de 46,5 GB en formato JSON.",
+      "why": "The named allegation concerns malconguerra2 publishing a database. Cashea describes access and exfiltration by an unnamed external actor, which cannot establish that this publishing account conducted the intrusion; facilitator is supported."
+    },
+    {
+      "key": "p5tNkLSwcRYS-w5hhzwqy::hzZuA28kxDmr21I5NkLrE",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "stored_note",
+      "source_id": "bGTN3tcj8rK4Rj3RH49u6",
+      "quote": "GordonFreeman visibly claims compromise of a UISP/Ubiquiti panel attributed to CANTV ABA Ultra",
+      "why": "The original forum is inaccessible, but its preserved note explicitly says GordonFreeman claimed panel compromise. This is an intrusion claim by the publishing actor and therefore supports perpetrator, regardless of the unvalidated record counts."
+    },
+    {
+      "key": "p5tNkLSwcRYS-w5hhzwqy::attacker-l4t4mfuck3rs",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "stored_note",
+      "source_id": "bGTN3tcj8rK4Rj3RH49u6",
+      "quote": "the signature names GordonFreeman, Izanagi, cantpwn, YoSoyGroot and L4TAMFUCK3RS",
+      "why": "The preserved original claim describes a compromised CANTV panel and signs the operation with L4TAMFUCK3RS. The group is credited for that operation rather than merely named as a dataset holder, supporting perpetrator at low confidence."
+    },
+    {
+      "key": "p5tNkLSwcRYS-w5hhzwqy::audit-attacker-izanagi-20260904",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "stored_note",
+      "source_id": "observed_summary",
+      "quote": "Nombrado en la firma HACKED BY; identidad y participación técnica no verificadas.",
+      "why": "Izanagi is specifically recorded in the HACKED BY signature of the CANTV panel-compromise claim. That is an allegation of participation in the intrusion, sufficient for perpetrator but not independently verified attribution."
+    },
+    {
+      "key": "p5tNkLSwcRYS-w5hhzwqy::audit-attacker-yosoygroot-20260904",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "stored_note",
+      "source_id": "observed_summary",
+      "quote": "Nombrado en la firma HACKED BY; identidad y participación técnica no verificadas.",
+      "why": "YoSoyGroot is credited in the original CANTV claim through a HACKED BY signature, not just a distribution contact. The signature alleges participation in the compromise, supporting perpetrator with unverified identity and contribution."
+    },
+    {
+      "key": "p5tNkLSwcRYS-w5hhzwqy::DRewHfKimb6srsh64wlpg",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "stored_note",
+      "source_id": "observed_summary",
+      "quote": "Nombrado en la firma HACKED BY; identidad y participación técnica no verificadas.",
+      "why": "cantpwn is named in the HACKED BY signature attached to the CANTV compromise narrative. This attributes the hacking operation to the alias and supports perpetrator without establishing its actual technical involvement."
+    },
+    {
+      "key": "patria-claim-2026-09-02::hzZuA28kxDmr21I5NkLrE",
+      "incident_role": "perpetrator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-dab85941080a58fea97f41fb",
+      "quote": "The actor also claims to have breached the underlying Patria system rather than simply republishing an independently sourced dataset and has presented purported proof-of-compromise material.",
+      "why": "The Patria monitor expressly distinguishes a claimed system breach from redistribution. The packet links the incident claim to GordonFreeman through monitoring; this supports perpetrator on media attribution with low confidence."
+    },
+    {
+      "key": "pedidosya-credentials-2026-08-01::discovery-esquelesquad",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-33571ad497f1f899aeeb014c",
+      "quote": "The actor published a database sample and claims the full SQL dump is available for free.",
+      "why": "EsqueleSquad is described as publishing a sample and making the SQL dump available free. No readable statement alleges that the actor accessed or extracted PedidosYa systems, so distribution supports facilitator."
+    },
+    {
+      "key": "pnb-cutzinger-2026-09-04::discovery-cutzinger",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-5505e80157b93d543201c8cc",
+      "quote": "A threat actor using the name \"Cutzinger\" has posted what they claim is leaked data associated with Venezuela's Policía Nacional Bolivariana (PNB).",
+      "why": "DDW attributes posting alleged PNB data to Cutzinger. Its generic discussion of a possible compromise does not say Cutzinger performed one; LEAK BY is a publication credit, so the supported role is facilitator."
+    },
+    {
+      "key": "qTsNEjBgSvQruOcZPuepR::KCMSFpJUvgYeQgByCqFiT",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "P3qgA69IQ8IiDkoOzNSZy",
+      "quote": "A threat actor has allegedly leaked a massive database containing sensitive customer information from Digitel, a telecommunications company.",
+      "why": "The readable Digitel report describes a database leak, while the stored screenshot identifies Gatito_FBI_NZ as publisher. Neither alleges that the alias carried out access or extraction; generic breach language does not change publication into perpetration."
+    },
+    {
+      "key": "rPyrjUP4sQsDUrxICc576::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "j7qLKLkNwhGpv_UgIFgdT",
+      "quote": "UPDATE DATA 27/09/2025, Complete information on the Venezuelan National Armed Forces, including the main entities: the Bolivarian Army, the Bolivarian National Guard, the Bolivarian National Air Force, and the Bolivarian Navy of Venezuela.",
+      "why": "The forum post advertises updated armed-forces information and its contents. It does not claim that malconguerra2 accessed or extracted the source systems; sensitive biometric categories and large sizes cannot supply that missing allegation."
+    },
+    {
+      "key": "sHT52nWrOjrrm_Y6wGYHT::5HpL0rCOK2YkBXiKCBpk7",
+      "incident_role": "perpetrator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "a6qpuwMmGR_bfCdYcMD84",
+      "quote": "Un grupo de amenazas conocido como «MDGhost», asociado a The BlackH4t, afirma haber comprometido la infraestructura del Consorcio Credicard",
+      "why": "Although VECERT describes a sale, this readable media account explicitly says MDGhost claims infrastructure compromise. The stronger intrusion allegation supports perpetrator, with media_report because the original actor announcement was not recovered."
+    },
+    {
+      "key": "saime-claim-2026-08-21::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-0b04771a0584b60910302b3b",
+      "quote": "A forum user claims to have released an updated dataset allegedly obtained from Venezuela's Administrative Service for Identification, Migration and Immigration (SAIME), containing approximately 35 million citizen and resident records.",
+      "why": "The SAIME account claims release of an updated dataset allegedly obtained from the agency. Obtaining or possessing data does not itself assert intrusion or extraction by malconguerra2, and ThreatMon also describes a listing, so facilitator applies."
+    },
+    {
+      "key": "saime-foreign-ids-2026-08::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-d1362f3f013852b7d286270c",
+      "quote": "In the post, the attacker claims to possess a confidential database of 935,791 records corresponding to the Venezuelan Foreigners' Database",
+      "why": "The specific attributed action is possession and sale of foreigner records. The alert labels extraction as unconfirmed and leaves provenance unresolved, but does not say malconguerra2 personally extracted them; the named holder remains facilitator."
+    },
+    {
+      "key": "sebin-cicpc-rosters-2026-04-19::hzZuA28kxDmr21I5NkLrE",
+      "incident_role": "perpetrator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-7daee73231ffed7cb1ed16e0",
+      "quote": "The actors claim the data was obtained during a joint pentesting operation against multiple Venezuelan government entities, building on an earlier compromise of SENIAT (Venezuela's national tax authority).",
+      "why": "DWI names GordonFreeman as a participant and says the actors obtained the SEBIN/CICPC data during their joint pentesting operation. This asserts their operational acquisition, exceeding a free release alone and supporting perpetrator."
+    },
+    {
+      "key": "sebin-cicpc-rosters-2026-04-19::audit-attacker-shukaku-daemon-20260904",
+      "incident_role": "perpetrator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-7daee73231ffed7cb1ed16e0",
+      "quote": "The actors claim the data was obtained during a joint pentesting operation against multiple Venezuelan government entities, building on an earlier compromise of SENIAT (Venezuela's national tax authority).",
+      "why": "The monitor explicitly names Shukaku_Daemon as GordonFreeman's collaborator in the joint pentesting account. That links this alias to the claimed operation obtaining the records and supports perpetrator, without validating authorization or actual involvement."
+    },
+    {
+      "key": "siverc-malconguerra2-2026-06-22::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "source-siverc-darkforums-20260622",
+      "quote": "SIVERC (Venezuelan System for Registration, Control of Medicines and Evaluation of Health Products) is the official and automated platform of the National Institute of Hygiene \"Rafael Rangel\" (INHRR) used to process and obtain the Sanitary Registration of medicines and biological products in Venezuela",
+      "why": "The original SIVERC post describes the platform and lists documents, records and sample contents. It contains no assertion that malconguerra2 breached or extracted the platform; the monitor likewise describes releasing a dataset, supporting facilitator."
+    },
+    {
+      "key": "tax-stamp-malconguerra2-2026-07-03::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "source-taxstamp-vecert-x-20260703",
+      "quote": "The threat actor using the alias malconguerra2 claims to have compromised the central system for processing and issuing Electronic Tax Stamps",
+      "why": "The primary forum advertises tax-stamp data, but the readable VECERT report additionally attributes central-system compromise to malconguerra2. Under the strongest-readable-text rule, that explicit intrusion claim warrants perpetrator."
+    },
+    {
+      "key": "teamhdp-bancamiga-account-data-claim-2024-08-04::vkTBRBHSOzCVdcOhyH66K",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "audit-src-teamhdp-bancamiga-account-data-claim-2024-08-04-2",
+      "quote": "El grupo de hackers venezolano Team HDP se atribuyó la responsabilidad de la filtración, que expone información de al menos 8.000 cuentas bancarias de la institución.",
+      "why": "This account credits TeamHDP with the leak and publication of account data. Neither it nor the PDF establishes a claim that TeamHDP performed bank-system access or extraction; responsibility for disclosure alone supports facilitator."
+    },
+    {
+      "key": "teamhdp-tsj-access-claim-2024-08-04::vkTBRBHSOzCVdcOhyH66K",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "stored_note",
+      "source_id": "description",
+      "quote": "Un supuesto acceso al TSJ fue reivindicado por @HdpYes en nombre de TeamHDP el 4 de agosto de 2024, con un video de 38,09 segundos adjunto.",
+      "why": "The exact original status is unavailable, but the stored description preserves an explicit claim of TSJ access by HdpYes on behalf of TeamHDP. Claimed access supports perpetrator even though the video and credential validity cannot be verified."
+    },
+    {
+      "key": "televen-satellite-admin-claim-2024-08-09::pcUsH_IKGdLyiovuK9clD",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-0431f06d36ddadf72cb4503e",
+      "quote": "Estamos dentro de #TELEVEN y hemos desconectado el circuito de red en el satélite!",
+      "why": "Cyber Hunters' own post says it is inside Televen and has disconnected the satellite network circuit. These first-person access and action claims directly support perpetrator, regardless of whether Televen's separate notices verify the claimed effect."
+    },
+    {
+      "key": "televen-satellite-admin-claim-2024-08-09::Y6U2rKAq9xx95wyOVClM8",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-0431f06d36ddadf72cb4503e",
+      "quote": "Los sistemas no están seguros cuando #CyberHuntersOp y #Anonymous están en acción.",
+      "why": "The same first-person Televen access-and-control claim explicitly presents CyberHuntersOp and Anonymous as acting together. This is claimed participation rather than merely a detached hashtag; it supports perpetrator at low attribution confidence."
+    },
+    {
+      "key": "terroahover-cantv-forum-claim-2026-09-13::discovery-terroahover",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-fbb6c3e1ae9c750eec801e1e",
+      "quote": "Informacion de, IP, routers, cookies, puertos y demas, esto es perte de CANTV, el mayor proveedor corrupto de Venezuela",
+      "why": "The recovered forum body offers technical information attributed to CANTV. Its boast about weak systems does not state that TerroahOver entered, holds access to, or extracted those systems, so the supported role is facilitator."
+    },
+    {
+      "key": "terroahover-cantv-forum-claim-2026-09-13::discovery-terroahgroup",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-fbb6c3e1ae9c750eec801e1e",
+      "quote": "Sus sistemas debiles no son brecha dura para TerroahOver y TerroahGroup.",
+      "why": "TerroahGroup is named in a boast about weak systems alongside a technical-information listing. This describes capability rather than an accomplished intrusion or held access, and the separate NetUNO claim cannot fill that gap; facilitator applies."
+    },
+    {
+      "key": "tu67M26YKuaan8PUYVc5t::attacker-l4t4mfuck3rs",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "audit-src-tu67M26YKuaan8PUYVc5t-2",
+      "quote": "A threat actor known as GordonFreeman, posting under the banner L4TAMFUCK3R$, is distributing a dataset allegedly tied to multiple Venezuelan government ministries, claiming to have extracted payroll data via a query API following a full compromise of a government system.",
+      "why": "The readable report ties the L4TAMFUCK3R$ banner to a specific claim of API extraction following full government-system compromise. This directly exceeds dataset distribution, supporting perpetrator for the named group label."
+    },
+    {
+      "key": "tu67M26YKuaan8PUYVc5t::hzZuA28kxDmr21I5NkLrE",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "audit-src-tu67M26YKuaan8PUYVc5t-2",
+      "quote": "A threat actor known as GordonFreeman, posting under the banner L4TAMFUCK3R$, is distributing a dataset allegedly tied to multiple Venezuelan government ministries, claiming to have extracted payroll data via a query API following a full compromise of a government system.",
+      "why": "GordonFreeman is explicitly identified as the claimant who extracted payroll data after compromising a government system. That attributed acquisition mechanism establishes a perpetrator claim independently of the authenticity of ministry records."
+    },
+    {
+      "key": "ucab-credentials-2026-09-20::discovery-linxprodx",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-7bd95cf1e43f84d39b9e46e4",
+      "quote": "Centralized cyber-intelligence monitoring has detected a massive collection and leak of access credentials for WordPress login panels (/wp-login.php), attributed to the threat actor LinxProdX.",
+      "why": "The alert attributes collection and publication of a credential dump to LinxProdX. It does not allege that LinxProdX holds working UCAB access or performed an intrusion; recommendations to revoke credentials are not an access claim, so facilitator applies."
+    },
+    {
+      "key": "unes-5k-staff-title-2026-08-09::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-f544f34eb47ae7b2933fba6c",
+      "quote": "DB UNES (National Experimental University of Security) 2026 5K, TEACHING AND ADMINISTRATIVE STAFF",
+      "why": "The recovered UNES forum body lists a staff database, file formats, size and contact details. It adds a readable publication to the historical card but no claim of access or extraction by malconguerra2, supporting facilitator."
+    },
+    {
+      "key": "upel-el-farado-2025-05-28::discovery-el-farado",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "discovery-source-2cc39863753c76c890b85c14",
+      "quote": "2025-05-28 🇻🇪 Libertador Experimental Pedagogical University Education Data Breach - http://upel.edu.ve",
+      "why": "The actor roundup links el_farado to a UPEL data-breach entry, but supplies no assertion that the alias carried out intrusion or extraction. The article is a short gated alert; a generic breach label and nominal dataset association support facilitator only."
+    },
+    {
+      "key": "vnNnWMyZEUs-2cdl6WPkO::ypR_YWvGSJJY-o5u3hwZL",
+      "incident_role": "perpetrator",
+      "attribution_basis": "researcher_assessment",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "Ylhk4iO4N9YM2jm6vVkGJ",
+      "quote": "ESET Research uncovers an active malicious campaign that uses new versions of old malware, Bandook, to spy on its victims",
+      "why": "ESET describes operators running a malicious spying campaign, supported by malware analysis and telemetry. Their operational conduct supports perpetrator, while the descriptive unnamed-operator label does not identify a person or organization, keeping confidence low."
+    },
+    {
+      "key": "x6g47Hnsww7c61Fvzux1L::gyKDgcXQ9zC8BcCjPocI6",
+      "incident_role": "facilitator",
+      "attribution_basis": "media_report",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "SXt5FMktt2gfSdPDXnQDA",
+      "quote": "The threat actor rootkik has leaked data from CANGURO CA’s database.",
+      "why": "The readable monitor says rootkik leaked CANGURO data. It does not attribute source-system intrusion or extraction to rootkik, and a forum screenshot showing possession is insufficient to infer either; the supported role is facilitator."
+    },
+    {
+      "key": "xI-WLDZtAkOK6KaI8NQG7::eqjBezLkdMfDpUyTHdOXv",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "Tm9vzfb-rZNEdVVLeV12I",
+      "quote": "Ridery is the leading mobility app in Venezuela, launched in 2021, that connects users with certified drivers for safe and comfortable rides in cars, motorcycles, or vans.",
+      "why": "The Ridery forum post describes the app, publishes apparent driver records and credits Sp33dM4x. It never claims malconguerra2 obtained unauthorized access or performed extraction, so the publishing account is a facilitator."
+    },
+    {
+      "key": "y3gqgb0mfajM5DddGQAF4::attacker-l4t4mfuck3rs",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "xsfNlJ2wYqe3HckP_YIe3",
+      "quote": "A threat actor group is claiming to have breached multiple Venezuelan government-related systems, including alleged databases tied to SAIME, SAREN, and Carnet Fronterizo services.",
+      "why": "The monitor explicitly preserves a joint government-system breach claim, and the stored original identifies L4TAMFUCKERS as the operational team. The group is credited with intrusion rather than only dataset possession, supporting perpetrator."
+    },
+    {
+      "key": "y3gqgb0mfajM5DddGQAF4::hzZuA28kxDmr21I5NkLrE",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "stored_note",
+      "source_id": "observed_summary",
+      "quote": "GordonFreeman es el autor visible del hilo. El texto atribuye la operación al equipo L4TAMFUCKERS y nombra a Izanagi y YoSoyGroot; esto documenta el reclamo, no identidad o actividad técnica.",
+      "why": "The preserved original names GordonFreeman as author of the Hecatombe operation claim, whose API exploitation and exfiltration are also reported by monitors. This is self-attributed operational compromise, supporting perpetrator with low confidence."
+    },
+    {
+      "key": "y3gqgb0mfajM5DddGQAF4::audit-attacker-izanagi-20260904",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "stored_note",
+      "source_id": "observed_summary",
+      "quote": "Nombrado en la firma Hacked By; identidad y participación técnica no verificadas.",
+      "why": "Izanagi is recorded in the original Hecatombe Hacked By signature. In the context of claimed API exploitation and tunneling exfiltration, that signature alleges hacking participation rather than redistribution, supporting perpetrator without verifying identity."
+    },
+    {
+      "key": "y3gqgb0mfajM5DddGQAF4::audit-attacker-yosoygroot-20260904",
+      "incident_role": "perpetrator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "stored_note",
+      "source_id": "observed_summary",
+      "quote": "Nombrado en la firma Hacked By; identidad y participación técnica no verificadas.",
+      "why": "YoSoyGroot is credited through the Hacked By signature of the Hecatombe government-system operation. That specific hacking attribution supports perpetrator, although neither the identity nor actual technical contribution is independently established."
+    },
+    {
+      "key": "ytYUi4iVfC_IynX2CYZoq::ezEMQqr4H6OKpploHQqxi",
+      "incident_role": "facilitator",
+      "attribution_basis": "actor_claim",
+      "attribution_confidence": "low",
+      "evidence_kind": "page",
+      "source_id": "tsj-cheo070777-x-1986182680522690952",
+      "quote": "Están Expuestos y Vulnerables. Tus Secretos Serán el Fusil que Derribe tu Dictadura.",
+      "why": "The readable TSJ post threatens exposure under a BlackHexBrotherHood hashtag but does not claim the group accessed or extracted a system. Stored images show an apparent dumping tool without identifying its operator; publication of such material supports facilitator only."
+    }
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "batch": "21",
+  "reviews": [
+    {
+      "id": "navzYsYJHxV_TTY4S-w4H",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "undetermined",
+        "rsit_category": "other",
+        "rsit_subcategory": "undetermined"
+      },
+      "justification": "Los dos intentos de recuperación fallaron: VECERT devolvió 403 y Telegram no ofreció contenido suficiente. El expediente tampoco conserva una afirmación de extracción ni publicación de datos: un nombre de objetivo en un índice no permite elegir data_leak. C se mantiene por la procedencia histórica, con confianza baja.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "audit-src-blackhex-vecert-20260704",
+        "audit-src-blackhex-telegram-20260704"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "El vínculo de BlackHex como perpetrador descansa sólo en una asociación nominal del índice; no se recuperó una reivindicación directa."
+    },
+    {
+      "id": "rZcWQDlO4Uw_m-0Lfb39-",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT quedó bloqueado y Threads no entregó el mensaje, de modo que no pude resolver si las siete cuentas eran un acceso ofrecido o un volcado de claves. Conservo provisionalmente intrusion/C: la referencia a cuentas cPanel permite esa lectura, pero no demuestra autenticidad ni privilegios reales.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "audit-src-portillo-vecert-20260904",
+        "_8uNb3mddiAKP-r76KfUk"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "Falta el texto necesario para distinguir venta de acceso de publicación de credenciales. No inferir privilegios confirmados del nombre cPanel."
+    },
+    {
+      "id": "uiFaHtrkgPxXBq-hKf0Cf",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El enlace de Wond3rGhost devuelve el aviso de suspensión de la cuenta, sin contenido sobre FOGADE. Mantengo C y el tipo del reclamo histórico: la falta actual del post no refuta la alegación DDoS previamente catalogada, pero impide corroborar objetivo, efecto o atribución.",
+      "checked_sources": [
+        "DkH8T7Zd-VZ8JdfrhlHvv"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "DkH8T7Zd-VZ8JdfrhlHvv",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "Es un aviso de suspensión, no contenido verificable del supuesto reclamo contra FOGADE."
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "yc5pXXP_fzHUz_L-gWMoZ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La página exacta asociada a la embajada en Noruega sólo anuncia que la cuenta está suspendida. El contenido diplomático y el método no pueden contrastarse; conservo service_disruption/ddos como clasificación de la alegación histórica, con C y confianza baja, sin trasladar el vandalismo físico posterior a este registro.",
+      "checked_sources": [
+        "lhqVd0tgagRMZeVLIzi4j"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "lhqVd0tgagRMZeVLIzi4j",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "No recupera el mensaje ni permite confirmar una acción contra la embajada."
+        }
+      ],
+      "confidence": "low"
+    },
+    {
+      "id": "3P32wC-JM5wnfqAxAuFJI",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "gt73j56U-AbET1mL2h1R6": "victim_or_authority",
+          "audit-src-3P32wC-JM5wnfqAxAuFJI-9": "victim_or_authority"
+        }
+      },
+      "justification": "El Pitazo declara en su post que llevaba semanas bloqueado y Batiz explica directamente el efecto a LJR y Prodavinci. Esas entrevistas son declaraciones preservadas de la víctima y requieren victim_or_authority. OONI y los posts de IPYS documentan mediciones, mientras VE sin Filtro usa lenguaje preliminar; A y outage siguen siendo adecuados sin atribuir una orden concreta.",
+      "checked_sources": [
+        "gt73j56U-AbET1mL2h1R6",
+        "audit-src-3P32wC-JM5wnfqAxAuFJI-7",
+        "audit-src-3P32wC-JM5wnfqAxAuFJI-9",
+        "audit-row77-x-armando-1027628606581817344",
+        "audit-row77-x-elpitazo-1031243048586539008",
+        "audit-row77-x-vesinfiltro-1028975238216916993",
+        "audit-row77-x-ipys-1029165159535849472",
+        "audit-row77-x-ipys-1029165505406558209"
+      ],
+      "unreachable_sources": [
+        "audit-src-3P32wC-JM5wnfqAxAuFJI-8"
+      ],
+      "evidence": [
+        {
+          "source_id": "gt73j56U-AbET1mL2h1R6",
+          "quote": "\"Since the block of Aug. 1 to date, we have seen that page visits have been reduced by 50%,\"",
+          "shows": "Batiz describe directamente el impacto observado por la víctima."
+        },
+        {
+          "source_id": "audit-src-3P32wC-JM5wnfqAxAuFJI-7",
+          "quote": "Censorship methods: DNS tampering & HTTP blocking",
+          "shows": "El informe técnico identifica mecanismos de restricción de acceso, no DDoS."
+        },
+        {
+          "source_id": "audit-src-3P32wC-JM5wnfqAxAuFJI-9",
+          "quote": "Ahora –afirma Batiz– los usuarios reportan no poder ingresar a ninguno de nuestros dominios desde ABA, Digitel y Movistar.",
+          "shows": "Declaración directa del director sobre impedimentos de acceso desde redes concretas."
+        },
+        {
+          "source_id": "audit-row77-x-armando-1027628606581817344",
+          "quote": "¿Tienes problemas para ingresar a Armando.Info ? Recomendamos el uso de una VPN",
+          "shows": "La propia redacción reconoce dificultades de acceso y recomienda una solución."
+        },
+        {
+          "source_id": "audit-row77-x-elpitazo-1031243048586539008",
+          "quote": "Como desde hace más de dos semanas fue bloqueado el acceso al portal de @ElPitazoTV",
+          "shows": "Reconocimiento primario de la restricción de acceso por la víctima."
+        },
+        {
+          "source_id": "audit-row77-x-vesinfiltro-1028975238216916993",
+          "quote": "Estamos estudiando el aparente #bloqueo de armando.info @ArmandoInfo en #cantv .",
+          "shows": "El investigador describe una evaluación preliminar, no una conclusión definitiva."
+        },
+        {
+          "source_id": "audit-row77-x-ipys-1029165159535849472",
+          "quote": "fue censurado por operadores de internet privados y estatales #13A",
+          "shows": "IPYS comunica su conclusión investigadora, sin identificar una orden administrativa."
+        },
+        {
+          "source_id": "audit-row77-x-ipys-1029165505406558209",
+          "quote": "10 de los 22 test del @openobservatory que se corrieron este #13A determinaron bloqueos por HTTP",
+          "shows": "Publica el resultado cuantitativo de su campaña de medición."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "3UxDQPLI0ZjHhmId6QvN6",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "intrusion",
+        "rsit_category": "intrusions",
+        "rsit_subcategory": "system_compromise",
+        "evidence_reason_es": "Un agregador de amenazas atribuye al actor una afirmación de debilidades con referencias a acceso interno o exposición de información sensible; no aporta validación técnica ni confirmación de la entidad.",
+        "evidence_reason_en": "A threat aggregator attributes to the actor a claim of weaknesses with references to internal access or exposure of sensitive information; it provides no technical validation or confirmation from the entity."
+      },
+      "justification": "El texto completo de VECERT sí menciona internal access y sensitive information exposure, además de un conjunto restringido o cifrado. Esto excede una vulnerabilidad genérica y permite clasificar acceso alegado como intrusion; no demuestra una publicación de datos, por lo que no elijo data_leak. El agregador sigue siendo relay y la evidencia C.",
+      "checked_sources": [
+        "audit-src-omoikane-vecert-20260704"
+      ],
+      "unreachable_sources": [
+        "audit-src-banco-plaza-gm7-20260705"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-omoikane-vecert-20260704",
+          "quote": "The claim includes references to internal access or sensitive information exposure; however, the full dataset remains restricted or encrypted at this time.",
+          "shows": "La alerta sí comunica un posible efecto de acceso o exposición, aunque sin comprobarlo."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "5TNJ_DuGmxQY47w57QT0Q",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Crónica Uno conserva la entrevista a Smith con peticiones masivas, saturación de la base y casi cinco días fuera del aire; también recoge la declaración del director de Crónica Uno. Son reconocimientos de víctimas suficientes para A y DDoS. La acusación militar procede de fuentes anónimas, por lo que media_report/low evita convertirla en atribución técnica.",
+      "checked_sources": [
+        "audit-row85-cronica-20191005"
+      ],
+      "unreachable_sources": [
+        "audit-row85-voces-20191002"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row85-cronica-20191005",
+          "quote": "Un ataque que subió las peticiones a la página  a 50 millones en un solo día. Eso nos llevó la base de datos a 100 %. Por supuesto, la página era inaccesible.",
+          "shows": "El director afectado confirma saturación y pérdida de disponibilidad, suficiente para A."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "7jYdB8McRD6ph_fz_jilY",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-row215-radio-miraflores-20240814": "relay"
+        }
+      },
+      "justification": "Notitarde preserva una cita literal de Jiménez que nombra al Banco Central entre los atacados, suficiente para A conforme a la regla de listas oficiales. Radio Miraflores sólo parafrasea la inclusión del BCV y su cita literal habla de plataformas en general: para este objetivo corresponde relay. Ni Koeyú ni el listado del blog delimitan un efecto técnico del BCV; undetermined permanece.",
+      "checked_sources": [
+        "audit-row215-radio-miraflores-20240814",
+        "f25M7sxrivQm93iJshZ99",
+        "IRh-RiKR96uUxaCNlbIaR",
+        "pending-source-ecc69e284e47ec991b147654",
+        "deep-source-70f625d6cac2b2e600b8b641"
+      ],
+      "unreachable_sources": [
+        "deep-source-a9eb2ab75f667c3d64b92a82"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row215-radio-miraflores-20240814",
+          "quote": "También nombró algunos de los organismos afectados por los ciberataques:",
+          "shows": "La inclusión de organismos es narración indirecta del medio, no cita literal target-specific."
+        },
+        {
+          "source_id": "f25M7sxrivQm93iJshZ99",
+          "quote": "Entre los organismos afectados están el Consejo Nacional Electoral (CNE), Ministerio Público (MP),",
+          "shows": "Koeyú reproduce un listado agregado, sin observar por sí mismo al BCV."
+        },
+        {
+          "source_id": "IRh-RiKR96uUxaCNlbIaR",
+          "quote": "Datos ofrecidos por la ministra de Ciencia y Tecnología de Venezuela, Gabriela Jiménez,",
+          "shows": "Las cifras que acompañan la mención proceden de la ministra y no de una medición del BCV."
+        },
+        {
+          "source_id": "pending-source-ecc69e284e47ec991b147654",
+          "quote": "\"Hasta ayer estuvimos recibiendo ataques, lo hicieron con la Bolsa de Valores de Caracas, el Ministerio de Ciencia y Tecnología, Banco Central de Venezuela, el SAIME \", detalló.",
+          "shows": "La cita directa de la ministra incluye al BCV y satisface el reconocimiento agregado exigido."
+        },
+        {
+          "source_id": "deep-source-70f625d6cac2b2e600b8b641",
+          "quote": "A continuación la lista de instituciones atacadas, según la ministra Jiménez:",
+          "shows": "El blog atribuye el listado a la ministra, sin describir un evento individual."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "A01ZZ1ybmAzWdvwCA1GjZ",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "service_disruption",
+        "rsit_category": "availability",
+        "rsit_subcategory": "outage",
+        "evidence_reason_es": "Un agregador reproduce el reclamo de GlorySec de haber dejado sitios fuera de línea y su amenaza de difundir datos; no hay observación independiente de esos efectos.",
+        "evidence_reason_en": "An aggregator reproduces GlorySec’s claim of having taken sites offline and its threat to disclose data; there is no independent observation of those effects."
+      },
+      "justification": "Daily Dark Web presenta la finalidad de la operación como interrupción y atribuye al grupo que todos los objetivos están offline. La réplica de X repite seized sin verificación. El efecto principal explícito es sacar sitios de línea, por lo que outage es más fiel que system_compromise; el texto no especifica DDoS. La amenaza de datos es posterior y no cambia C.",
+      "checked_sources": [
+        "6L_6jjfA6bNolZJEeEKI4",
+        "ZK-5eW8RW4qoE6vQt5v_b"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "6L_6jjfA6bNolZJEeEKI4",
+          "quote": "According to GlorySec, all these sites are now offline due to their intervention.",
+          "shows": "La indisponibilidad es el efecto explícito atribuido al actor, no una observación del editor."
+        },
+        {
+          "source_id": "ZK-5eW8RW4qoE6vQt5v_b",
+          "quote": "GlorySec has seized over 50 Venezuelan websites for the socialistic ideas of Maduro.",
+          "shows": "El post del mismo editor divulga el reclamo sin añadir validación."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "Dk8gkWRnjcpCqNnuRGQ7d",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Cloudflare analiza políticas de exportación y repetición de AS8048; Helton publica registros BGP y APNIC/Kentik muestra dos pérdidas breves de alcance para un prefijo. Es evidencia técnica propia que justifica B y misconfiguration sin reconocimiento del operador. Los investigadores favorecen un accidente y no demuestran interceptación ni interrupción nacional; la ausencia de actor es correcta.",
+      "checked_sources": [
+        "oe7WI8yCaDwcSp-myATp1",
+        "uGXG-6TPvZ4MTs8VATCou",
+        "audit-row292-apnic"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "oe7WI8yCaDwcSp-myATp1",
+          "quote": "the data suggests this event may have been an accident caused by a lack of routing export and import policies that would prevent it.",
+          "shows": "Cloudflare ofrece una explicación técnica probabilística de configuración, no una acusación de ataque."
+        },
+        {
+          "source_id": "uGXG-6TPvZ4MTs8VATCou",
+          "quote": "Cloudflare shows that a leak happened, but not the actual network prefixes.",
+          "shows": "Helton distingue el detector inicial de la investigación de prefijos que realiza con datos BGP."
+        },
+        {
+          "source_id": "audit-row292-apnic",
+          "quote": "we can see two brief outages represented below by two dips in reachability at 15:35 and 16:31 UTC",
+          "shows": "Kentik aporta observación independiente de efectos breves, sin generalizar al país entero."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "Fa9VLCaHV-Kxy55gRytle",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "undetermined",
+        "rsit_category": "other",
+        "rsit_subcategory": "undetermined"
+      },
+      "justification": "El enlace del 2 de agosto no conserva más que un aviso de suspensión; el post de White_Hunters que sí carga es del 5 y habla genéricamente de sitios comprometidos. No describe DDoS ni establece que sea la misma acción anterior. Sin efecto recuperable para el evento del 2, corresponde undetermined, manteniendo C como referencia histórica.",
+      "checked_sources": [
+        "vGyjTzjf5Y-b8XJHOuu1n",
+        "audit-row156-whitehunters-1820524622192038076"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "vGyjTzjf5Y-b8XJHOuu1n",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "La URL inicial no permite reconstruir una técnica o efecto concreto."
+        },
+        {
+          "source_id": "audit-row156-whitehunters-1820524622192038076",
+          "quote": "LOS SITIOS DE LAS FUERZAS ARMADAS BOLIVARIANAS HAN SIDO COMPROMETIDOS POR @CyberHuntersOp",
+          "shows": "Es una afirmación posterior genérica que no recupera el supuesto DDoS del 2 de agosto."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "No convertir el reclamo del 5 de agosto en prueba de continuidad o identidad con el del 2."
+    },
+    {
+      "id": "Fa_h1SB76ewehMBM1payZ",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "kkGf9hX6d_TlPDrjRnzKL": "victim_or_authority"
+        }
+      },
+      "justification": "La cuenta de COFAVIC reconoce que el segundo ataque dejó su web temporalmente inutilizable. PROVEA conserva literalmente el mismo mensaje y lo atribuye con fecha a COFAVIC, de modo que debe recibir origen de víctima aunque sea otra publicación. A y outage quedan respaldados; retirar el marcador de actor evita una atribución ficticia.",
+      "checked_sources": [
+        "audit-src-cofavic-x-843907585304616960",
+        "kkGf9hX6d_TlPDrjRnzKL"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-cofavic-x-843907585304616960",
+          "quote": "informa que su página web fue atacada por 2da vez en menos de 3 meses, inhabilitándola temporalmente.Trabajamos en su restauración",
+          "shows": "La propia organización confirma la inhabilitación y restauración en curso."
+        },
+        {
+          "source_id": "kkGf9hX6d_TlPDrjRnzKL",
+          "quote": "— COFAVIC (@COFAVIC) 20 de marzo de 2017",
+          "shows": "PROVEA atribuye explícitamente el mensaje reproducido a la víctima, no a un actor reclamante."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "GnyVTR6fkOJCKE2zgnFtE",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El post de White_Hunters muestra el dominio de SAREN, emojis y numerosas menciones, sin verbo que describa una operación o resultado. Undetermined/C representa adecuadamente esa referencia de campaña; ningún hashtag acredita DDoS o participación técnica de los grupos etiquetados. El enlace de actor debe interpretarse sólo como procedencia nominal del mensaje.",
+      "checked_sources": [
+        "67r6qzN0i5gIthPFw5eke"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "67r6qzN0i5gIthPFw5eke",
+          "quote": "https://www.saren.gob(.)ve/ 👉👌\n☠️ @CyberHuntersOp #Anonymous #GhostSec",
+          "shows": "El núcleo del mensaje sólo identifica un dominio y etiquetas, sin efecto declarado."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Perpetrator presupone una acción que el texto no reivindica: revisar la retirada de este vínculo fuera del esquema de cambios permitido; no sustituirlo por facilitator sin evidencia."
+    },
+    {
+      "id": "IUeoBfj5zimDjHx88totF",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La página de X de NIC.ve contiene el dominio y las etiquetas de campaña, pero ninguna declaración de DDoS. La captura de mantenimiento descrita en el expediente permite conservar outage/C como efecto aparente, con confianza limitada porque el texto recuperado no contiene la imagen. Identificar al publicador no basta para añadirle responsabilidad; la eliminación del marcador es correcta.",
+      "checked_sources": [
+        "zNiCn1dU1-sNLi5Zog7Ix"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "zNiCn1dU1-sNLi5Zog7Ix",
+          "quote": "https://www.nic(.)ve 👉👌\n☠️ @CyberHuntersOp #Anonymous #GhostSec",
+          "shows": "El texto identifica el objetivo, pero no afirma mecanismo o responsabilidad por un ataque."
+        }
+      ],
+      "confidence": "low",
+      "notes": "La extracción textual no permite comprobar visualmente el aviso de mantenimiento; no elevé su nivel ni añadí actor."
+    },
+    {
+      "id": "ItKOkD4lOVEbH6puUooMj",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Red Uno atribuye el hackeo de 325 sitios al propio colectivo, por lo que sigue siendo relay. La copia archivada de El Estímulo fue devuelta como caracteres corruptos, sin texto utilizable; no la considero verificación actual. Su descripción almacenada sí identifica explícitamente una comprobación periodística de indisponibilidad: conservo B/outage provisionalmente, sin validar DDoS ni intranet.",
+      "checked_sources": [
+        "7BzSEWoM8mGPykCQDvnhk",
+        "vpsJpb0WK0QhMBEjgUpjI"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "7BzSEWoM8mGPykCQDvnhk",
+          "quote": "�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003�Qt�w\u000e� pU�(�ͱ�\u0002\u0000\u0000\u0000��\u0014�A\n� \u0010\u0005Ы Ӻ�Kv\u0017��\n�\u000e�\u0004\u001d?z�����Q\u0012Ø����ĳD��j1�Yt�\b�\u0016�S�Yb\bV\b�[d��\u0001\u0000\u0000��4�1\n�0 \u0005н�(�����8z\u0002=@",
+          "shows": "La respuesta guardada es ilegible; no exhibe evidencia sustantiva aunque fetch.py marque éxito."
+        },
+        {
+          "source_id": "vpsJpb0WK0QhMBEjgUpjI",
+          "quote": "se ha atribuido el hackeo de 325 sitios web del gobierno de Venezuela y organismos afines a Nicolás Maduro",
+          "shows": "La cobertura reproduce una atribución del actor, sin una observación técnica independiente."
+        }
+      ],
+      "confidence": "low",
+      "notes": "Duplicado ya identificado de v42LSGfpbVEBlqV9138Mb. La misma URL viva aparece legible en la fuente XQ32hjWm2ZqAfSqPJtMbj del incidente TVES y contiene la comprobación explícita del medio; no se sustituyó ni modificó la caché de este source_id."
+    },
+    {
+      "id": "KMOTtP5b7zIPSWQwOa2uP",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La captura archivada devuelve datos estructurados del tweet que pregunta a Globovisión por problemas con su página. Eso conserva el señalamiento del publicador, sin una explicación técnica ni confirmación de la emisora. Outage/C es prudente para el error aparente descrito; el texto no permite subir a DDoS o atribuir el fallo. No hay base para sustituir el actor marcador por un operador probado.",
+      "checked_sources": [
+        "h7ueXtM35AA4JUkSwuBmL"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "h7ueXtM35AA4JUkSwuBmL",
+          "quote": "Hola @globovision tienen problemas con su página 🥲",
+          "shows": "El contenido sólo señala problemas de página y no reivindica expresamente una técnica de ataque."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "LAnRXIoRdrXP4aAWAreyh",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Daily Dark Web atribuye la propagación por USB a una declaración de GlorySec y TrendAI describe acceso alegado a cien empresas al presentar el material del grupo. No publican validación de ejecución o testimonios de víctimas. Intrusion con malware_distribution y C reflejan el supuesto gusano sin convertir una captura del actor en observación independiente; actor_claim/low es correcto.",
+      "checked_sources": [
+        "vjb6wKTcPaLLoac1f3OJC",
+        "9HHdHZNHKOxw7l54zzIZ9"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "vjb6wKTcPaLLoac1f3OJC",
+          "quote": "The group claims to have deployed worm-type malware via USB sticks, resulting in the infiltration of over 100 companies’ systems.",
+          "shows": "La distribución del gusano y su alcance se presentan como afirmaciones del grupo."
+        },
+        {
+          "source_id": "9HHdHZNHKOxw7l54zzIZ9",
+          "quote": "In another case, GlorySec placed malware on USB sticks in a Venezuelan city and allegedly gained access to systems in “100 different companies”.",
+          "shows": "El informe sigue calificando el acceso de alegado, sin aportar análisis independiente del malware."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "S0g7rEt8ONiUsG1p7zbUn",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "service_disruption",
+        "rsit_category": "availability",
+        "rsit_subcategory": "outage",
+        "evidence_reason_es": "La cuenta del actor afirma que TVES quedará fuera del aire digital; sus capturas no verifican la causa ni existe corroboración independiente de esa afectación.",
+        "evidence_reason_en": "The actor’s account claims that TVES will be taken off the digital air; its screenshots do not verify the cause and there is no independent corroboration of that impact."
+      },
+      "justification": "El mensaje recuperado de AnonymousVene10 concluye explícitamente que TVES estará OffTheAir, después de anunciar el fin de su concesión digital. Aunque la formulación es retórica, sí declara un efecto de disponibilidad y el GUIDE exige clasificar ese objetivo sin exigir un mecanismo probado. El Estímulo trata otros portales y no corrobora TVES; corresponde outage/C.",
+      "checked_sources": [
+        "44AwM-r1eJvZpsLzPQNIS",
+        "XQ32hjWm2ZqAfSqPJtMbj"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "44AwM-r1eJvZpsLzPQNIS",
+          "quote": "por tal motivo informamos que estarán #OffTheAir",
+          "shows": "La cuenta expresa una consecuencia de indisponibilidad digital, suficiente para identificar el tipo reclamado."
+        },
+        {
+          "source_id": "XQ32hjWm2ZqAfSqPJtMbj",
+          "quote": "A la fecha de la publicación de esta nota, El Estímulo comprobó que ninguna de estas páginas web puede ser visualizada ni dentro, ni fuera del país.",
+          "shows": "La comprobación del medio se refiere a su lista de portales gubernamentales, que no incluye TVES."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La identidad de la cuenta reclamante se conserva en la fuente; no se inventa un actor link nuevo."
+    },
+    {
+      "id": "T9lpRuxr4raFg57LPuaoA",
+      "verdict": "change",
+      "changes": {
+        "evidence_reason_es": "Una declaración del gobernador preservada por la prensa reconoce víctimas de fraude bancario y una investigación del CICPC; la cobertura con publicaciones oficiales incrustadas describe phishing mediante páginas espejo. El monto de 10 millones de dólares es un cálculo oficial no auditado.",
+        "evidence_reason_en": "A statement by the governor preserved by the press acknowledges victims of banking fraud and a CICPC investigation; coverage with embedded official posts describes phishing through mirror pages. The USD 10 million amount is an unaudited official estimate."
+      },
+      "justification": "Globovisión conserva declaraciones literales de Bernal sobre cuentas vaciadas y seguimiento electrónico, junto con los embeds de Rico y Bernal y la explicación de pantallas espejo. Esto sostiene A/fraude y una atribución oficial con explicación investigadora, sin demostrar brecha del banco. El texto recuperado no muestra la cifra de más de 200 afectados y su frase sobre detenidos es internamente inconsistente; retiro esos conteos del motivo.",
+      "checked_sources": [
+        "IoLCNeZz-CY_Zjc3Ia0Fa",
+        "audit-src-T9lpRuxr4raFg57LPuaoA-7"
+      ],
+      "unreachable_sources": [
+        "audit-src-T9lpRuxr4raFg57LPuaoA-6"
+      ],
+      "evidence": [
+        {
+          "source_id": "IoLCNeZz-CY_Zjc3Ia0Fa",
+          "quote": "\"En criollo, le vaciaban las cuentas bancarias a las personas, pero no solamente a las personas, incluso también a algunas instituciones\",",
+          "shows": "La cita del gobernador reconoce fraude consumado contra personas e instituciones."
+        },
+        {
+          "source_id": "audit-src-T9lpRuxr4raFg57LPuaoA-7",
+          "quote": "José Luis Figuera Espinett, encargado de crear páginas fraudulentas;",
+          "shows": "La cobertura identifica creación de páginas falsas como función alegada, coherente con phishing."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "TOOkbj2cZAwK894SMniaH",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "9LdPCJG8gUNXnTNUrQqyq": "victim_or_authority"
+        }
+      },
+      "justification": "Los dos posts oficiales de Televen separan la falla TDA de la web que funcionaba normalmente, lo que sustenta D frente a la insinuación de ataque web. Primera Edición conserva literalmente el comunicado técnico del canal y debe contar como origen de víctima; su otra nota sólo reproduce el mensaje del reclamante. Telegram devolvió un contenedor de embed sin texto del mensaje, por lo que no confirma su contenido.",
+      "checked_sources": [
+        "TbcGhjMHP5iaun2Wn6SE-",
+        "9LdPCJG8gUNXnTNUrQqyq",
+        "audit-row163-televen-tda-1821946279770894737",
+        "audit-row163-anonymousvzla-telegram-321",
+        "audit-row163-televen-web-normal-1822047192644829395"
+      ],
+      "unreachable_sources": [
+        "audit-row163-noticiaaldia-20240809"
+      ],
+      "evidence": [
+        {
+          "source_id": "TbcGhjMHP5iaun2Wn6SE-",
+          "quote": "Hola @Canal_Televen estamos haciendo mantenimiento a su página. No se preocupen",
+          "shows": "El medio preserva la insinuación del actor sin demostrar vínculo con la avería de televisión."
+        },
+        {
+          "source_id": "9LdPCJG8gUNXnTNUrQqyq",
+          "quote": "debido a problemas técnicos, ajenos a nuestra planta, no nos encontramos al aíre por el servicio de televisión digital abierta.",
+          "shows": "El artículo reproduce literalmente la explicación técnica de la víctima."
+        },
+        {
+          "source_id": "audit-row163-televen-tda-1821946279770894737",
+          "quote": "debido a problemas técnicos ajenos a nuestra planta no nos encontramos al aire por el servicio de Televisión Digital Abierta (TDA).",
+          "shows": "La propia emisora reconoce un fallo TDA sin atribuirlo a actividad cibernética."
+        },
+        {
+          "source_id": "audit-row163-anonymousvzla-telegram-321",
+          "quote": "<script async src=\"https://telegram.org/js/telegram-widget.js?24\" data-telegram-post=\"AnonymousVzla/321\" data-width=\"100%\"></script>",
+          "shows": "Sólo se recuperó el contenedor del widget, sin el mensaje del actor; no se usa como prueba del reclamo."
+        },
+        {
+          "source_id": "audit-row163-televen-web-normal-1822047192644829395",
+          "quote": "Corporación Televen informa que su página web Televen.com funciona con total normalidad,",
+          "shows": "La declaración de la víctima contradice interpretar la insinuación como una caída web confirmada."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

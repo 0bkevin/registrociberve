@@ -46,9 +46,8 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					ORDER BY year ASC, month ASC
 				`),
 				connection.db.execute<CountRow>(sql`
-					SELECT COALESCE(c.subcategory, 'undetermined') AS label, count(*)::int AS count
+					SELECT i.incident_type::text AS label, count(*)::int AS count
 					FROM main_registry_incidents i
-					LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 					GROUP BY label
 					ORDER BY count DESC, label ASC
 				`),
@@ -79,7 +78,8 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					SELECT
 						i.id::text AS id,
 						i.title,
-						c.subcategory AS incident_type,
+						i.incident_type::text AS incident_type,
+						i.evidence_level::text AS evidence_level,
 						v.victim_id,
 						v.name AS victim_name,
 						v.logo_path AS victim_logo_path,
@@ -106,7 +106,6 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 						SELECT count(id)::int AS evidence_count
 						FROM registry_incident_evidence_sources WHERE incident_id = i.id
 					) evidence ON true
-					LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 					ORDER BY
 						COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) DESC NULLS LAST,
 						i.title ASC

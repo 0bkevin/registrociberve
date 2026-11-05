@@ -1,0 +1,6 @@
+{
+	"batch": "19",
+	"default": "accept",
+	"note": "Changes accepted after reading quotes unless listed.",
+	"decisions": {}
+}

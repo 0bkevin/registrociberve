@@ -10,6 +10,8 @@
 	import {
 		actorTypeLabel,
 		criticalityLabel,
+		evidenceLevelLabel,
+		evidenceLevelLetter,
 		incidentVectorLabel,
 		monthLabel,
 		motivationLabel,
@@ -60,6 +62,7 @@
 	type FacetOption = { value: string; label: string };
 	type FacetParam =
 		| 'type'
+		| 'level'
 		| 'vector'
 		| 'severity'
 		| 'scope'
@@ -97,6 +100,7 @@
 		recentWindows: TrendWindow[];
 		bySector: CountRow[];
 		byAttackType: CountRow[];
+		byEvidenceLevel: CountRow[];
 		byVector: CountRow[];
 		bySeverity: CountRow[];
 		byAffectedScope: CountRow[];
@@ -145,6 +149,7 @@
 		kpiTrends: Record<KpiMetric, { series: number[]; labels?: { year: number; month: number }[]; delta: number }>;
 		filterOptions: {
 			types: string[];
+			evidenceLevels: string[];
 			vectors: string[];
 			sectors: string[];
 			orgTypes: string[];
@@ -161,6 +166,7 @@
 	};
 
 	type LabelKind =
+		| 'level'
 		| 'bucket'
 		| 'confidence'
 		| 'criticality'
@@ -278,6 +284,7 @@
 		const raw = value ?? 'unknown';
 		if (kind === 'sector') return sectorLabel(raw, lang);
 		if (kind === 'type') return typeLabel(raw, lang);
+		if (kind === 'level') return `${evidenceLevelLetter(raw)} · ${evidenceLevelLabel(raw, lang)}`;
 		if (kind === 'data_type') return technicalDescriptorLabel(raw, lang);
 		if (kind === 'org') return orgTypeLabel(raw, lang);
 		if (kind === 'vector') return incidentVectorLabel(raw, lang);
@@ -322,11 +329,12 @@
 	function attributionBasisLabel(value: string | null | undefined) {
 		const raw = value ?? 'unknown';
 		const labels: Record<string, string> = {
-			actor_claim: es ? 'Reclamo del actor' : 'Actor claim',
+			actor_claim: es ? 'Reivindicación del actor' : 'Actor claim',
 			victim_statement: es ? 'Declaración de la víctima' : 'Victim statement',
+			authority_statement: es ? 'Declaración de una autoridad' : 'Authority statement',
 			researcher_assessment: es ? 'Evaluación de investigadores' : 'Researcher assessment',
-			technical_evidence: es ? 'Evidencia técnica' : 'Technical evidence',
 			media_report: es ? 'Reporte de medios' : 'Media report',
+			contested: es ? 'Atribución disputada' : 'Contested attribution',
 			unknown: es ? 'Desconocida' : 'Unknown'
 		};
 		return labels[raw] ?? humanize(raw);
@@ -761,6 +769,7 @@
 		| 'response'
 		| 'responseDelay'
 		| 'types'
+		| 'evidenceLevels'
 		| 'vectors'
 		| 'affectedScope'
 		| 'sectors'
@@ -802,6 +811,8 @@
 		response: (d) => donut(responseRowsOf(d), tokens, fmt),
 		responseDelay: (d) => horizontalBar(responseDelayOf(d).rows, tokens, fmt),
 		types: (d) => horizontalBar(toFilterRows(d.byAttackType, 'type', 'type', 8), tokens, fmt),
+		// Ordinal A–D scale: keep the evidence order, never rank by count.
+		evidenceLevels: (d) => horizontalBar(toFilterRows(d.byEvidenceLevel, 'level', 'level', 4), tokens, fmt),
 		vectors: (d) => horizontalBar(toFilterRows(d.byVector, 'vector', 'vector', 8), tokens, fmt),
 		affectedScope: (d) => horizontalBar(toFilterRows(d.byAffectedScope, 'scope', 'scope', 9), tokens, fmt),
 		sectors: (d) => horizontalBar(toFilterRows(d.bySector, 'sector', 'sector', 8), tokens, fmt),
@@ -870,6 +881,7 @@
 	const pageTo = $derived(page.url.searchParams.get('to') ?? '');
 	const facetParams: readonly FacetParam[] = [
 		'type',
+		'level',
 		'vector',
 		'severity',
 		'scope',
@@ -901,6 +913,7 @@
 			.filter((value) => value && value !== 'all');
 	}
 	const pageTypes = $derived(listParam('type'));
+	const pageLevels = $derived(listParam('level'));
 	const pageVectors = $derived(listParam('vector'));
 	const pageSeverity = $derived(listParam('severity'));
 	const pageScope = $derived(listParam('scope'));
@@ -926,6 +939,7 @@
 	const pageMust = $derived(listParam('must'));
 	const activeFacetCount = $derived(
 		pageTypes.length +
+			pageLevels.length +
 			pageVectors.length +
 			pageSeverity.length +
 			pageScope.length +
@@ -955,6 +969,7 @@
 	let filtersOpen = $state(false);
 	const filterOptions = $derived({
 		type: asOptions(data.filterOptions.types, (value) => typeLabel(value, lang)),
+		level: asOptions(data.filterOptions.evidenceLevels, (value) => labelFor(value, 'level')),
 		vector: asOptions(data.filterOptions.vectors, (value) => incidentVectorLabel(value, lang)),
 		severity: asOptions(data.filterOptions.severityLevels, (value) => labelFor(value, 'impact')),
 		scope: asOptions(data.filterOptions.affectedScopes, affectedScopeLabel),
@@ -1239,6 +1254,7 @@
 		groupTarget: es ? 'Objetivo y actor' : 'Target and actor',
 		groupEvidence: es ? 'Evidencia e impacto' : 'Evidence and impact',
 		filterType: es ? 'Tipo' : 'Type',
+		filterLevel: es ? 'Nivel de evidencia' : 'Evidence level',
 		filterVector: es ? 'Vector' : 'Vector',
 		filterSeverity: es ? 'Impacto' : 'Impact',
 		filterScope: es ? 'Alcance' : 'Scope',
@@ -1278,6 +1294,7 @@
 			: 'Flow from actor type to affected sector and incident type.',
 		types: es ? 'Tipos de incidente' : 'Incident types',
 		vectors: es ? 'Vectores principales' : 'Primary vectors',
+		evidenceLevels: es ? 'Nivel de evidencia' : 'Evidence level',
 		affectedScope: es ? 'Alcance afectado' : 'Affected scope',
 		sectors: es ? 'Sectores afectados' : 'Affected sectors',
 		criticality: es ? 'Criticidad del objetivo' : 'Target criticality',
@@ -1332,6 +1349,7 @@
 	});
 	const selectedFilterChips = $derived.by<FilterChip[]>(() => [
 		...chipsFor('type', t.filterType, pageTypes, filterOptions.type),
+		...chipsFor('level', t.filterLevel, pageLevels, filterOptions.level),
 		...chipsFor('vector', t.filterVector, pageVectors, filterOptions.vector),
 		...chipsFor('severity', t.filterSeverity, pageSeverity, filterOptions.severity),
 		...chipsFor('scope', t.filterScope, pageScope, filterOptions.scope),
@@ -1372,6 +1390,7 @@
 		response: t.response,
 		responseDelay: t.responseDelayTitle,
 		types: t.types,
+		evidenceLevels: t.evidenceLevels,
 		vectors: t.vectors,
 		affectedScope: t.affectedScope,
 		sectors: t.sectors,
@@ -1627,6 +1646,16 @@
 									onchange={(values) => setPageList('type', values)}
 								/>
 								<FacetFilter
+									label={t.filterLevel}
+									options={filterOptions.level}
+									selected={pageLevels}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('level', values)}
+								/>
+								<FacetFilter
 									label={t.filterVector}
 									options={filterOptions.vector}
 									selected={pageVectors}
@@ -1852,7 +1881,7 @@
 			{@render marker('02', t.m2)}
 			<div class="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
 				{@render chart('types', t.types, 'h-64')}
-				{@render chart('vectors', t.vectors, 'h-64')}
+				{@render chart('evidenceLevels', t.evidenceLevels, 'h-64')}
 				{@render chart('sectors', t.sectors, 'h-64')}
 			</div>
 			<div class="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-2">
