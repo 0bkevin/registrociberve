@@ -80,9 +80,9 @@ for (const path of ['/', '/incidentes', '/estadisticas', '/victimas', '/atacante
 	assert.match(html, /<h1[\s>]/);
 }
 // Campaign detail pages (ES and EN) render cleanly and EN marks untranslated incidents.
-const campaignEs = await (await get('/campanas/campaign-binary-guardians-2017')).text();
+const campaignEs = await (await get('/campanas/campaign-the-binary-guardians-2017')).text();
 assert.match(campaignEs, /The Binary Guardians/);
-const campaignEn = await (await get('/en/campanas/campaign-binary-guardians-2017')).text();
+const campaignEn = await (await get('/campanas/campaign-the-binary-guardians-2017?lang=en')).text();
 assert.match(campaignEn, /The Binary Guardians/);
 assert.match(campaignEn, /lang="es"/);
 // Entity pages must not reintroduce non-included relationships.
