@@ -1,0 +1,392 @@
+{
+	"design": "stratified random sample, strata = primary ENISA RSIT category, proportional allocation (largest remainder), min 2 per stratum",
+	"prng": "mulberry32",
+	"seed": 20261219,
+	"fraction": 0.2,
+	"snapshot": {
+		"file": "runtime-taxonomy-20261219.tar.gz",
+		"sha256": "b7275dd3fa9a0ca37254e687df7f0481e9e5665296321616f890f44ddb6de5de"
+	},
+	"population": 440,
+	"n": 88,
+	"strata": {
+		"availability": {
+			"population": 107,
+			"sampled": 21
+		},
+		"fraud": {
+			"population": 12,
+			"sampled": 2
+		},
+		"information_content_security": {
+			"population": 261,
+			"sampled": 52
+		},
+		"intrusions": {
+			"population": 45,
+			"sampled": 9
+		},
+		"malicious_code": {
+			"population": 5,
+			"sampled": 2
+		},
+		"other": {
+			"population": 10,
+			"sampled": 2
+		}
+	},
+	"units": [
+		{
+			"id": "iokDDdcnSNeqTLe9VmXjx",
+			"stratum": "availability"
+		},
+		{
+			"id": "tbguardians-movistar-web-2017-08-07",
+			"stratum": "availability"
+		},
+		{
+			"id": "O740EjEPPUgOUv0LihwoI",
+			"stratum": "availability"
+		},
+		{
+			"id": "correo-caroni-webattack-2017-03-10",
+			"stratum": "availability"
+		},
+		{
+			"id": "cMpIdctbNs0jR8dNfP_l8",
+			"stratum": "availability"
+		},
+		{
+			"id": "Q7uresNMeJZxrUY5Re6gR",
+			"stratum": "availability"
+		},
+		{
+			"id": "zI5xgWyHPz3Mk4IuJND7X",
+			"stratum": "availability"
+		},
+		{
+			"id": "BQ5j35c4hnNSKMOyYWFQU",
+			"stratum": "availability"
+		},
+		{
+			"id": "tbguardians-digitel-web-2017-08-07",
+			"stratum": "availability"
+		},
+		{
+			"id": "IbISe63LmwqifGSslOdws",
+			"stratum": "availability"
+		},
+		{
+			"id": "Qnj6u3vQ3OjZQuMJ_pcsd",
+			"stratum": "availability"
+		},
+		{
+			"id": "tbguardians-cantv-2017-08-07",
+			"stratum": "availability"
+		},
+		{
+			"id": "cofavic-web-attack-2017-03-20",
+			"stratum": "availability"
+		},
+		{
+			"id": "eBe3lGlKUH5OIODTc-3sy",
+			"stratum": "availability"
+		},
+		{
+			"id": "h1xlgiXHX-rD_tmmynI_j",
+			"stratum": "availability"
+		},
+		{
+			"id": "el-pitazo-ddos-2017-03-09",
+			"stratum": "availability"
+		},
+		{
+			"id": "accion-solidaria-webattack-2017-03-09",
+			"stratum": "availability"
+		},
+		{
+			"id": "sandy-aveledo-ddos-2023-ipys",
+			"stratum": "availability"
+		},
+		{
+			"id": "QwSu217YhKyZ1zsGiEx9k",
+			"stratum": "availability"
+		},
+		{
+			"id": "AdGPxFaW1lzp3ODk2XZFQ",
+			"stratum": "availability"
+		},
+		{
+			"id": "v42LSGfpbVEBlqV9138Mb",
+			"stratum": "availability"
+		},
+		{
+			"id": "xhQeffEyhlDdt_LmLdurp",
+			"stratum": "fraud"
+		},
+		{
+			"id": "correo-caroni-whatsapp-impersonation-2023-08-14",
+			"stratum": "fraud"
+		},
+		{
+			"id": "38mBgBtIPdLiMlBsVbFBR",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "mSbWQM0bLBm_nDhFKDGFT",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "goal-empresas-data-offer-2023-04-26",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "6OU7kNt2-w73Di7TIs9li",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "kqvO4WH3hsXzWVg3Pf32L",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "followup-armada-revelations-database-offer-2026-10-11",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "vecert-ucv-terroahover-claim-2026-11-23",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "xI-WLDZtAkOK6KaI8NQG7",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "primero-justicia-2024-followup",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "yC9mE1ejGFUg0IC43kjrQ",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "vecert-mincyt-x00x01x00-claim-2026-11-28",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "netuno-claim-2026-09-14",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "ddw-miticket-11k-2025-11-14",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "ej9E2UltcECjRGdlqq_mW",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "venezuela-data-claim-2024-10-02",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "datalink-records-sale-2025-03-14",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "kfc-vleakz-claim-2026-07-20",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "okXI2zOvXk-o1qPBtdR6l",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "GJsVEnOBA9CbIpL6nTfIK",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "cl0oyIFIaFHFDvRUDZ3Hr",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "mining-ministry-l4tamfuck3r-2026-06-21",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "tourism-ministry-2026-06",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "UacgPE1qSXFFVjeMZhRG0",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "patria-claim-2026-09-02",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "pedidosya-credentials-2026-08-01",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "zunfxYaPfhkTDjMHTM_3f",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "LgLyuj0rXfmED2tutNLiZ",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "Z0HiCp8XQUAwE2ppKVhLQ",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "bGTC2o7fJirGLxWk_LbO4",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "venezuelan-citizens-36m-2026-01-27",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "zQ-WNupgcJNafnEQ5mj8X",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "vecert-digitel-svlazvr33-claim-2026-12-11",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "vecert-saime-biometric-ransomware-2026-11-29",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "tu67M26YKuaan8PUYVc5t",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "Wsjt1BbW2PvA7Ck3Ue65K",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "nx4NOkggZBo1YjurOQKWj",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "rPyrjUP4sQsDUrxICc576",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "W-il9FSVwlPWd8kJoAUUm",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "tbguardians-ejercito-2017-08-07",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "pcsfoOIJN7m2d4mOfQzfZ",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "armada-database-forum-claim-2024-08-01",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "vecert-mppe-gordonfreeman-offer-2026-11-14",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "qTsNEjBgSvQruOcZPuepR",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "UtEfx9noKIrz-w9RUZGW9",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "tbguardians-intt-2017-08-07",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "YkOLVXE64yOarrtO_HMfE",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "c-pMalXMyanDpySaZtJXj",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "s-PhzpICS_APwyswtsr5w",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "psuv-nueva-esparta-defacement-claim-2024-08-21",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "education-400k-claim-2026-07-20",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "tbguardians-movilnet-web-2017-08-07",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "Sn0Bjgf3qBb0yHMdJUQSi",
+			"stratum": "information_content_security"
+		},
+		{
+			"id": "unnamed-venezuela-equipment-supplier-rdp-2026-07-24",
+			"stratum": "intrusions"
+		},
+		{
+			"id": "bNj0BhOusDCN5Ju0lkGDc",
+			"stratum": "intrusions"
+		},
+		{
+			"id": "iiwunlOOwoRd-OiN89pXM",
+			"stratum": "intrusions"
+		},
+		{
+			"id": "4nlch1dTjv2LHI_Pb_srO",
+			"stratum": "intrusions"
+		},
+		{
+			"id": "n33-ibeyise-pacheco-twitter-2011-09",
+			"stratum": "intrusions"
+		},
+		{
+			"id": "kapustkiy-gdc-data-breach-2017-01-14",
+			"stratum": "intrusions"
+		},
+		{
+			"id": "KaUxFIx9PHUTIAWyM6l7T",
+			"stratum": "intrusions"
+		},
+		{
+			"id": "go4OXc2UOWw2XMqkFSBAZ",
+			"stratum": "intrusions"
+		},
+		{
+			"id": "televen-satellite-admin-claim-2024-08-09",
+			"stratum": "intrusions"
+		},
+		{
+			"id": "ransomware-genica-lockbit5-claim-2026-11-21",
+			"stratum": "malicious_code"
+		},
+		{
+			"id": "ransomware-thermo-group-medusalocker-claim-2026-11-11",
+			"stratum": "malicious_code"
+		},
+		{
+			"id": "xvcenso-ghostsec-claim-2024-08-20",
+			"stratum": "other"
+		},
+		{
+			"id": "h5WDJHHBBnm67pkYOUoEW",
+			"stratum": "other"
+		}
+	]
+}
