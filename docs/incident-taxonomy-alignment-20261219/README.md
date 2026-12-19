@@ -33,7 +33,7 @@ only.
 ## Method
 
 1. **Dossiers.** Run `export-dossiers.ts RUNTIME.tar.gz OUT_DIR` against the
-   production runtime `runtime-vecert-20261219` (SHA-256 `1f5aa1f2…`). It writes
+   production runtime `runtime-vecert-20261219-r2` (SHA-256 `df27ff42…`). It writes
    one dossier per public incident: the registry description, type, RSIT pair,
    legacy vector, impact, actors and stored sources with their claims. It also
    splits the 440 incidents into 8 batches of 55. The output is
@@ -74,23 +74,23 @@ only.
      `docs/incident-registry-counts.json`.
 
    Pass `WRITE_MANIFEST=1` to record a new manifest. The run is in
-   `prepare-report.json`; the output was `runtime-taxonomy-20261219`
-   (SHA-256 `25fc77b3…`). The archive bytes differ on every run, so the count
+   `prepare-report.json`; the output was `runtime-taxonomy-20261219-r2`
+   (SHA-256 `ac6d4856…`). The archive bytes differ on every run, so the count
    manifest, not the hash, is the reproducibility check.
 
 ```sh
-bun docs/incident-taxonomy-alignment-20261219/export-dossiers.ts .tmp/runtime-vecert-20261219.tar.gz .tmp/dossiers
-for b in 1 2 3 4 5 6 7 8; do bun docs/incident-taxonomy-alignment-20261219/coding/validate.ts .tmp/dossiers/batch-$b.json docs/incident-taxonomy-alignment-20261219/coding/output/batch-$b.json; done
+bun docs/incident-taxonomy-alignment-20261219/export-dossiers.ts .tmp/runtime-vecert-20261219-r2.tar.gz .tmp/dossiers-r2
+for b in 1 2 3 4 5 6 7 8; do bun docs/incident-taxonomy-alignment-20261219/coding/validate.ts .tmp/dossiers-r2/batch-$b.json docs/incident-taxonomy-alignment-20261219/coding/output/batch-$b.json; done
 bun docs/incident-taxonomy-alignment-20261219/build-apply-sql.ts
-bun docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts .tmp/runtime-vecert-20261219.tar.gz .tmp/runtime-taxonomy-20261219.tar.gz
+bun docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts .tmp/runtime-vecert-20261219-r2.tar.gz .tmp/runtime-taxonomy-20261219-r2.tar.gz
 ```
 
 ## Results (440 public incidents)
 
 | Dimension | Rows | Incidents covered |
 |---|---|---|
-| Assets | 484 (one primary each) | 440 |
-| ATT&CK techniques | 119 (32 distinct; 77 medium, 42 low confidence) | 92 |
+| Assets | 486 (one primary each) | 440 |
+| ATT&CK techniques | 121 (32 distinct; 77 medium, 44 low confidence) | 94 |
 | Campaigns | 10 campaigns, 62 links | 61 |
 | Secondary RSIT effects | 45 (plus 1 pre-existing) | 43 |
 
@@ -98,10 +98,10 @@ bun docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts .tmp/runtime-v
 
   | Asset | Incidents |
   |---|---|
-  | website | 159 |
+  | website | 158 |
   | database | 85 |
   | unknown | 83 |
-  | internal_system | 37 |
+  | internal_system | 38 |
   | documents | 34 |
   | social_account | 19 |
   | network_infrastructure | 9 |
@@ -114,8 +114,8 @@ bun docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts .tmp/runtime-v
 
   | Tactic | Incidents |
   |---|---|
-  | impact | 73 |
-  | initial-access | 14 |
+  | impact | 74 |
+  | initial-access | 15 |
   | reconnaissance | 9 |
   | stealth | 6 |
   | collection | 2 |
@@ -138,7 +138,7 @@ bun docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts .tmp/runtime-v
 
   The full list is in `prepare-report.json`.
 
-Most incidents (348 of 440) have no documented technique. That is expected:
+Most incidents (346 of 440) have no documented technique. That is expected:
 open sources usually report the effect, not the method. Technique coverage
 must be read with that denominator, and techniques must not be extrapolated to
 uncoded incidents.

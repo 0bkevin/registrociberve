@@ -2,7 +2,7 @@
  * Prepare and verify the taxonomy-aligned runtime snapshot locally. Never writes to Appwrite.
  * bun run docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts INPUT.tar.gz OUTPUT.tar.gz
  *
- * INPUT must be the production runtime runtime-vecert-20261219 (the file the live
+ * INPUT must be the production runtime runtime-vecert-20261219-r2 (the file the live
  * Site's APPWRITE_SNAPSHOT_FILE_ID pointed to on 2026-12-19). The script applies
  * migration 0015 and apply-taxonomy.sql, then proves that existing rows are
  * untouched (only inserts in the allowed tables) and that a reload is identical.
@@ -11,7 +11,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
-const INPUT_SHA256 = '1f5aa1f23e267a67cfd066be360a0fe6ee5f3283285fed67864d7dcffa2ae292';
+const INPUT_SHA256 = 'df27ff42b38d79785bc4ec0b03a46d37d96e40c367b33a23c5ecfb35e3991d94';
 const [input, output] = process.argv.slice(2);
 if (!input || !output || input === output) {
 	throw new Error('Usage: bun run docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts INPUT OUTPUT');
@@ -19,7 +19,7 @@ if (!input || !output || input === output) {
 const dir = 'docs/incident-taxonomy-alignment-20261219';
 const digest = (value: Uint8Array | string) => createHash('sha256').update(value).digest('hex');
 const bytes = Buffer.from(await Bun.file(input).arrayBuffer());
-assert.equal(digest(bytes), INPUT_SHA256, 'Unexpected input snapshot (expected production runtime-vecert-20261219)');
+assert.equal(digest(bytes), INPUT_SHA256, 'Unexpected input snapshot (expected production runtime-vecert-20261219-r2)');
 
 const migrationTag = '0015_taxonomy_alignment';
 const migration = await Bun.file(`drizzle/${migrationTag}.sql`).text();

@@ -1,28 +1,28 @@
 {
-	"input": ".tmp/runtime-vecert-20261219.tar.gz",
-	"output": ".tmp/runtime-taxonomy-20261219.tar.gz",
-	"sha256": "25fc77b347b663b5364cf6920bc55be306b4b17382f44a18fffe86e8aa35d8a1",
+	"input": ".tmp/runtime-vecert-20261219-r2.tar.gz",
+	"output": ".tmp/runtime-taxonomy-20261219-r2.tar.gz",
+	"sha256": "ac6d4856399fc2fc8fc7f84255df41cf4e644aabb8dbde0f1ad9815e2ae1a08a",
 	"inserted": {
 		"drizzle.__drizzle_migrations": 1,
 		"public.incident_classifications": 45,
 		"public.record_translations": 10,
 		"public.campaigns": 10,
-		"public.incident_assets": 484,
-		"public.incident_attack_techniques": 119,
+		"public.incident_assets": 486,
+		"public.incident_attack_techniques": 121,
 		"public.incident_campaigns": 62
 	},
 	"counts": {
 		"tables": {
 			"attackers": 136,
 			"campaigns": 10,
-			"incident_assets": 484,
-			"incident_attack_techniques": 119,
+			"incident_assets": 486,
+			"incident_attack_techniques": 121,
 			"incident_attackers": 451,
 			"incident_campaigns": 62,
 			"incident_chronology_events": 906,
 			"incident_classifications": 561,
 			"incident_date_summaries": 514,
-			"incident_evidence_sources": 2065,
+			"incident_evidence_sources": 2070,
 			"incident_impacts": 431,
 			"incident_severity_assessments": 514,
 			"incident_submissions": 0,
@@ -41,7 +41,7 @@
 		},
 		"publicScope": {
 			"incidents": 440,
-			"sources": 1776,
+			"sources": 1781,
 			"events": 759,
 			"victims": 290,
 			"attackers": 118
@@ -49,10 +49,10 @@
 	},
 	"distributions": {
 		"primaryAsset": {
-			"website": 159,
+			"website": 158,
 			"database": 85,
 			"unknown": 83,
-			"internal_system": 37,
+			"internal_system": 38,
 			"documents": 34,
 			"social_account": 19,
 			"network_infrastructure": 9,
@@ -62,10 +62,10 @@
 			"ot_ics": 1
 		},
 		"allAssets": {
-			"website": 164,
-			"database": 93,
+			"website": 163,
+			"database": 94,
 			"unknown": 83,
-			"internal_system": 44,
+			"internal_system": 46,
 			"documents": 40,
 			"social_account": 21,
 			"email": 14,
@@ -82,9 +82,9 @@
 			"T1190 Exploit Public-Facing Application": 7,
 			"T1485 Data Destruction": 6,
 			"T1684.001 Impersonation": 6,
+			"T1078 Valid Accounts": 5,
 			"T1598 Phishing for Information": 5,
-			"T1078 Valid Accounts": 4,
-			"T1486 Data Encrypted for Impact": 3,
+			"T1486 Data Encrypted for Impact": 4,
 			"T1499 Endpoint Denial of Service": 3,
 			"T1598.004 Spearphishing Voice": 3,
 			"T1491.001 Internal Defacement": 2,
@@ -110,8 +110,8 @@
 			"T1606 Forge Web Credentials": 1
 		},
 		"tactics": {
-			"impact": 73,
-			"initial-access": 14,
+			"impact": 74,
+			"initial-access": 15,
 			"reconnaissance": 9,
 			"stealth": 6,
 			"collection": 2,
@@ -122,10 +122,10 @@
 			"lateral-movement": 1
 		},
 		"techniqueConfidence": {
-			"low": 42,
+			"low": 44,
 			"medium": 77
 		},
-		"incidentsWithTechnique": 92,
+		"incidentsWithTechnique": 94,
 		"campaigns": {
 			"The Binary Guardians (2017)": 33,
 			"Anonymous y Cyber Hunters, campaña poselectoral (2024)": 13,

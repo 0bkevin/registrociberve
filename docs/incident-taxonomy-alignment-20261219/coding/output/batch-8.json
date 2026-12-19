@@ -199,11 +199,12 @@
   "id": "vecert-girardot-registro-civil-terroahover-claim-2026-10-24",
   "assets": [
    {
-    "asset_type": "website",
+    "asset_type": "internal_system",
     "primary": true,
     "evidence": {
-     "where": "description",
-     "quote": "sistema web de citas y actas del Registro Civil del Municipio Girardot"
+     "where": "source",
+     "source_id": "l0rdmalware-girardot-x-20261024",
+     "quote": "el sistema de citas y actas del Registro Civil del municipio Girardot"
     }
    }
   ],
@@ -366,25 +367,15 @@
     "primary": true,
     "evidence": {
      "where": "source",
-     "source_id": "darkforums-mppe-392288-20261113",
-     "quote": "Selling Ministry of Education Database"
+     "source_id": "dailydarkweb-mppe-392288-20261114",
+     "quote": "Venezuela Ministry of Education 392,288 employee database listing"
     }
    }
   ],
-  "techniques": [
-   {
-    "attack_id": "T1190",
-    "tactic": "initial-access",
-    "evidence": {
-     "where": "source",
-     "source_id": "darkforums-mppe-392288-20261113",
-     "quote": "alegando explotación de un IDOR en API interna"
-    },
-    "note": "Afirmación del propio vendedor; la API se describe como interna y la exposición pública no está establecida."
-   }
-  ],
+  "techniques": [],
   "campaigns": [],
-  "secondary_rsit": []
+  "secondary_rsit": [],
+  "note": "La vulnerabilidad IDOR solo aparece en la descripción e impacto tras retirarse la fuente de DarkForums; no se codifica T1190."
  },
  {
   "id": "vecert-unerg-malconguerra2-claim-2026-11-19",
@@ -394,14 +385,14 @@
     "primary": true,
     "evidence": {
      "where": "description",
-     "quote": "vinculados en reportes de monitoreo al subdominio valhalla.miunerg.com"
+     "quote": "fragmentos de respuestas API («CARNET_JSON» y «USERS_JSON») vinculados al subdominio valhalla.miunerg.com"
     }
    }
   ],
   "techniques": [],
   "campaigns": [],
   "secondary_rsit": [],
-  "note": "El vínculo con el subdominio web proviene de reportes de monitoreo, no de confirmación técnica."
+  "note": "Subdominio web y respuestas API descritos en la ficha; sin confirmación técnica."
  },
  {
   "id": "vecert-ciea-xvst-claim-2026-11-20",
@@ -578,23 +569,35 @@
     "asset_type": "internal_system",
     "primary": false,
     "evidence": {
-     "where": "description",
-     "quote": "afirmó haber accedido y cifrado servidores y bases de datos"
+     "where": "source",
+     "source_id": "blackhex-saime-x-20261129",
+     "quote": "el cifrado de sistemas del SAIME"
     }
    }
   ],
-  "techniques": [],
+  "techniques": [
+   {
+    "attack_id": "T1486",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-saime-x-20261129",
+     "quote": "alegando el cifrado de sistemas del SAIME"
+    },
+    "note": "Afirmación exclusiva del actor; el cifrado no cuenta con confirmación oficial ni verificación forense."
+   }
+  ],
   "campaigns": [],
   "secondary_rsit": [
    {
     "pair": "malicious_code/infected_system",
     "evidence": {
-     "where": "description",
-     "quote": "afirmó haber accedido y cifrado servidores y bases de datos"
+     "where": "source",
+     "source_id": "blackhex-saime-x-20261129",
+     "quote": "alegando el cifrado de sistemas del SAIME"
     }
    }
-  ],
-  "note": "El cifrado es solo afirmación del actor recogida en la descripción; ninguna fuente lo enuncia, por lo que no se codifica T1486."
+  ]
  },
  {
   "id": "vecert-sigesp-alcaldias-blackhex-2026-11-29",
@@ -821,10 +824,20 @@
     }
    }
   ],
-  "techniques": [],
+  "techniques": [
+   {
+    "attack_id": "T1190",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-saren-x-20261207",
+     "quote": "mediante una presunta vulnerabilidad IDOR"
+    },
+    "note": "Afirmación exclusiva del actor; vulnerabilidad IDOR sin confirmación oficial ni verificación forense."
+   }
+  ],
   "campaigns": [],
-  "secondary_rsit": [],
-  "note": "La vulnerabilidad IDOR solo aparece en la descripción e impacto, no en una fuente; no se codifica T1190."
+  "secondary_rsit": []
  },
  {
   "id": "vecert-milicia-dbhunter-x293-claim-2026-12-09",
@@ -885,9 +898,38 @@
      "where": "description",
      "quote": "señalando específicamente el subdominio sigesa.inac.gob.ve"
     }
+   },
+   {
+    "asset_type": "database",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-inac-x-20261211",
+     "quote": "acceso a bases de datos y servidores del INAC"
+    }
+   },
+   {
+    "asset_type": "internal_system",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-inac-x-20261211",
+     "quote": "acceso a bases de datos y servidores del INAC"
+    }
    }
   ],
-  "techniques": [],
+  "techniques": [
+   {
+    "attack_id": "T1078",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-inac-x-20261211",
+     "quote": "a partir de una supuesta configuración publicada por error con contraseñas"
+    },
+    "note": "Afirmación exclusiva del actor sobre contraseñas en configuración expuesta."
+   }
+  ],
   "campaigns": [],
   "secondary_rsit": [],
   "note": "La inyección SQL solo aparece en la descripción, no en una fuente; no se codifica T1190."

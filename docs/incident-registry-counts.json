@@ -2,14 +2,14 @@
 	"tables": {
 		"attackers": 136,
 		"campaigns": 10,
-		"incident_assets": 484,
-		"incident_attack_techniques": 119,
+		"incident_assets": 486,
+		"incident_attack_techniques": 121,
 		"incident_attackers": 451,
 		"incident_campaigns": 62,
 		"incident_chronology_events": 906,
 		"incident_classifications": 561,
 		"incident_date_summaries": 514,
-		"incident_evidence_sources": 2065,
+		"incident_evidence_sources": 2070,
 		"incident_impacts": 431,
 		"incident_severity_assessments": 514,
 		"incident_submissions": 0,
@@ -28,7 +28,7 @@
 	},
 	"publicScope": {
 		"incidents": 440,
-		"sources": 1776,
+		"sources": 1781,
 		"events": 759,
 		"victims": 290,
 		"attackers": 118
