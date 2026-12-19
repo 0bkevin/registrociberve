@@ -244,6 +244,20 @@ type Dict = {
 		loadError: string;
 		retry: string;
 	};
+	campaigns: {
+		metaTitle: string;
+		metaDescription: string;
+		title: string;
+		lede: string;
+		count: (n: number) => string;
+		kicker: string;
+		back: string;
+		dateRange: string;
+		statCampaigns: string;
+		statIncidents: string;
+		empty: string;
+		detailDescription: (name: string, incidents: number) => string;
+	};
 	entity: {
 		actorsMetaTitle: string;
 		actorsMetaDescription: string;
@@ -580,6 +594,21 @@ const es: Dict = {
 		endOfResults: 'Fin del registro',
 		loadError: 'No se pudieron cargar más incidentes.',
 		retry: 'Reintentar'
+	},
+	campaigns: {
+		metaTitle: 'Campañas',
+		metaDescription: 'Operaciones coordinadas que agrupan incidentes cibernéticos documentados en Venezuela, con alias, fechas y los incidentes vinculados por fuentes públicas.',
+		title: 'Campañas',
+		lede: 'Operaciones con nombre que agrupan varios incidentes. Un incidente solo se vincula cuando una fuente lo relaciona con la campaña.',
+		count: (n) => (n === 1 ? '1 campaña' : `${n} campañas`),
+		kicker: 'Campaña',
+		back: 'Todas las campañas',
+		dateRange: 'Periodo',
+		statCampaigns: 'campañas',
+		statIncidents: 'incidentes vinculados',
+		empty: 'No hay campañas registradas.',
+		detailDescription: (name, incidents) =>
+			`${name} agrupa ${incidents === 1 ? '1 incidente documentado' : `${incidents} incidentes documentados`} en RegistroCiberVE.`
 	},
 	entity: {
 		actorsMetaTitle: 'Actores de amenaza',
@@ -1145,6 +1174,21 @@ const en: Dict = {
 		endOfResults: 'End of the record',
 		loadError: 'Unable to load more incidents.',
 		retry: 'Try again'
+	},
+	campaigns: {
+		metaTitle: 'Campaigns',
+		metaDescription: 'Coordinated operations that group documented cyber incidents in Venezuela, with aliases, dates and the incidents public sources link to them.',
+		title: 'Campaigns',
+		lede: 'Named operations that group several incidents. An incident is linked only when a source ties it to the campaign.',
+		count: (n) => (n === 1 ? '1 campaign' : `${n} campaigns`),
+		kicker: 'Campaign',
+		back: 'All campaigns',
+		dateRange: 'Period',
+		statCampaigns: 'campaigns',
+		statIncidents: 'linked incidents',
+		empty: 'No campaigns are recorded.',
+		detailDescription: (name, incidents) =>
+			`${name} groups ${incidents === 1 ? '1 documented incident' : `${incidents} documented incidents`} in RegistroCiberVE.`
 	},
 	entity: {
 		actorsMetaTitle: 'Threat actors',
