@@ -1,14 +1,14 @@
 {
 	"input": ".tmp/runtime-vecert-20261219.tar.gz",
 	"output": ".tmp/runtime-taxonomy-20261219.tar.gz",
-	"sha256": "b7275dd3fa9a0ca37254e687df7f0481e9e5665296321616f890f44ddb6de5de",
+	"sha256": "25fc77b347b663b5364cf6920bc55be306b4b17382f44a18fffe86e8aa35d8a1",
 	"inserted": {
 		"drizzle.__drizzle_migrations": 1,
 		"public.incident_classifications": 45,
 		"public.record_translations": 10,
 		"public.campaigns": 10,
 		"public.incident_assets": 484,
-		"public.incident_attack_techniques": 120,
+		"public.incident_attack_techniques": 119,
 		"public.incident_campaigns": 62
 	},
 	"counts": {
@@ -16,7 +16,7 @@
 			"attackers": 136,
 			"campaigns": 10,
 			"incident_assets": 484,
-			"incident_attack_techniques": 120,
+			"incident_attack_techniques": 119,
 			"incident_attackers": 451,
 			"incident_campaigns": 62,
 			"incident_chronology_events": 906,
@@ -84,7 +84,7 @@
 			"T1684.001 Impersonation": 6,
 			"T1598 Phishing for Information": 5,
 			"T1078 Valid Accounts": 4,
-			"T1486 Data Encrypted for Impact": 4,
+			"T1486 Data Encrypted for Impact": 3,
 			"T1499 Endpoint Denial of Service": 3,
 			"T1598.004 Spearphishing Voice": 3,
 			"T1491.001 Internal Defacement": 2,
@@ -110,7 +110,7 @@
 			"T1606 Forge Web Credentials": 1
 		},
 		"tactics": {
-			"impact": 74,
+			"impact": 73,
 			"initial-access": 14,
 			"reconnaissance": 9,
 			"stealth": 6,
@@ -123,9 +123,9 @@
 		},
 		"techniqueConfidence": {
 			"low": 42,
-			"medium": 78
+			"medium": 77
 		},
-		"incidentsWithTechnique": 93,
+		"incidentsWithTechnique": 92,
 		"campaigns": {
 			"The Binary Guardians (2017)": 33,
 			"Anonymous y Cyber Hunters, campaña poselectoral (2024)": 13,

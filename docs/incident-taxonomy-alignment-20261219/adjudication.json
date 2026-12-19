@@ -104,6 +104,11 @@
 			"incident": "iiwunlOOwoRd-OiN89pXM",
 			"attackId": "T1213.003",
 			"reason": "\"Gracias por los códigos\" does not state how the repositories were accessed."
+		},
+		{
+			"incident": "followup-inter-n0n-data-listing-2026-09-18",
+			"attackId": "T1486",
+			"reason": "SOCRadar documents operator scripts able to encrypt volumes (a capability); it does not report encryption at Inter, and the record states encryption is not established."
 		}
 	],
 	"confidenceOverrides": [
