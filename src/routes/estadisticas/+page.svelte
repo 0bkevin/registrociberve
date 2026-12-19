@@ -27,6 +27,15 @@
 	import FacetFilter from './FacetFilter.svelte';
 	import ShareMenu from './ShareMenu.svelte';
 	import { composeShareImage } from './shareImage';
+	import type { VisualDataset } from '$lib/landing/types';
+	import WeeklyActivityExplorer from './visuals/WeeklyActivityExplorer.svelte';
+	import ActorSectorOrbit from './visuals/ActorSectorOrbit.svelte';
+	import SectorCategoryMatrix from './visuals/SectorCategoryMatrix.svelte';
+	import SourcesUnitChart from './visuals/SourcesUnitChart.svelte';
+	import AttributionCrossHighlight from './visuals/AttributionCrossHighlight.svelte';
+	import CompletenessMatrix from './visuals/CompletenessMatrix.svelte';
+	import CiaImpactGrids from './visuals/CiaImpactGrids.svelte';
+	import SeverityBand from './visuals/SeverityBand.svelte';
 	import { createBreadcrumbJsonLd, localeFor } from '$lib/seo';
 	import {
 		area,
@@ -158,6 +167,7 @@
 			affectedScopes: string[];
 			sourceCategories: string[];
 		};
+		visualDataset?: VisualDataset;
 	};
 
 	type LabelKind =
@@ -1845,6 +1855,15 @@
 			<div class="mt-12">
 				{@render chart('typesRiver', t.typesTrend, 'h-72')}
 			</div>
+			{#if data.visualDataset && data.visualDataset.incidents.length > 0}
+				<div class="mt-12 border-t border-border pt-10">
+					<WeeklyActivityExplorer
+						incidents={data.visualDataset.incidents}
+						byType={data.byAttackType}
+						bySector={data.bySector}
+					/>
+				</div>
+			{/if}
 		</section>
 
 		<!-- 02 · Who and whom -->
@@ -1886,6 +1905,14 @@
 				<p class="mt-1 mb-3 max-w-2xl text-xs text-muted-foreground">{t.flowNote}</p>
 				<EChart {lang} option={chartOption('sankey', data)} class="h-96" bind:chart={pageCharts.sankey} onpointclick={applyChartClick} />
 			</figure>
+			{#if data.visualDataset && data.visualDataset.incidents.length > 0}
+				<div class="mt-12 border-t border-border pt-10">
+					<ActorSectorOrbit incidents={data.visualDataset.incidents} actors={data.visualDataset.actors} />
+				</div>
+				<div class="mt-12 border-t border-border pt-10">
+					<SectorCategoryMatrix incidents={data.visualDataset.incidents} />
+				</div>
+			{/if}
 		</section>
 
 		<!-- 03 · Evidence and sources -->
@@ -1918,6 +1945,20 @@
 			<div class="mt-10">
 				{@render chart('publishers', t.publishers, 'h-64')}
 			</div>
+			{#if data.visualDataset && data.visualDataset.incidents.length > 0}
+				<div class="mt-12 border-t border-border pt-10">
+					<SourcesUnitChart
+						evidence={data.visualDataset.evidence}
+						publishers={data.visualDataset.publishers}
+					/>
+				</div>
+				<div class="mt-12 border-t border-border pt-10">
+					<AttributionCrossHighlight incidents={data.visualDataset.incidents} />
+				</div>
+				<div class="mt-12 border-t border-border pt-10">
+					<CompletenessMatrix incidents={data.visualDataset.incidents} />
+				</div>
+			{/if}
 		</section>
 
 		<!-- 04 · Timeline and impact -->
@@ -1951,6 +1992,14 @@
 			<div class="mt-10">
 				{@render chart('dataTypes', t.dataTypes, 'h-64')}
 			</div>
+			{#if data.visualDataset && data.visualDataset.incidents.length > 0}
+				<div class="mt-12 border-t border-border pt-10">
+					<CiaImpactGrids incidents={data.visualDataset.incidents} />
+				</div>
+				<div class="mt-12 border-t border-border pt-10">
+					<SeverityBand incidents={data.visualDataset.incidents} />
+				</div>
+			{/if}
 		</section>
 
 		<!-- 05 · Response and disclosure -->
