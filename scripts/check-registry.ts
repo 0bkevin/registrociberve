@@ -59,7 +59,7 @@ try {
 		console.log('PASS: 352 included / 6 excluded / 2 pending; all evidence and related rows preserved; repeat application rejected.');
 	}
 	const views = await sql`SELECT viewname FROM pg_views WHERE schemaname = 'public' AND viewname LIKE 'registry_incident_%'`;
-	assert.equal(views.length, 12);
+	assert.equal(views.length, 15);
 	for (const { viewname } of views) {
 		const [row] = await sql.unsafe(`SELECT count(*)::int AS n FROM ${viewname} r
 			JOIN incidents i ON i.id = r.incident_id WHERE i.registry_status <> 'included'`);
@@ -109,7 +109,7 @@ try {
 	assert.equal((await sql`SELECT count(*)::int AS n FROM registry_incident_evidence_sources WHERE id = 'registry-source-fixture'`)[0].n, 0);
 	assert.equal((await sql`SELECT count(*)::int AS n FROM incident_evidence_sources WHERE id = 'registry-source-fixture'`)[0].n, 1);
 	await sql`ROLLBACK`;
-	console.log('PASS: all 12 related scopes, pending-by-default, decision and classification constraints, reversible inclusion and evidence preservation.');
+	console.log('PASS: all 15 related scopes, pending-by-default, decision and classification constraints, reversible inclusion and evidence preservation.');
 } finally {
 	await sql.end();
 }
