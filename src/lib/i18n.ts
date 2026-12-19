@@ -1,3 +1,4 @@
+import { ATTACK_TACTICS } from '$lib/taxonomy/crosswalks';
 import type { Lang } from '$lib/ui';
 
 /**
@@ -150,8 +151,16 @@ type Dict = {
 		domain: string;
 		industry: string;
 		website: string;
-		attackVector: string;
 		malwareFamily: string;
+		secondaryEffects: string;
+		affectedAssets: string;
+		primaryAsset: string;
+		attackTechniques: string;
+		attackVersionNote: (version: string) => string;
+		attackTechniquesNote: string;
+		tactic: string;
+		sourceQuote: string;
+		campaigns: (n: number) => string;
 		exposedRecords: string;
 		affectedPeople: string;
 		backActors: string;
@@ -463,8 +472,16 @@ const es: Dict = {
 		domain: 'Dominio',
 		industry: 'Industria',
 		website: 'Sitio web',
-		attackVector: 'Vector de ataque',
 		malwareFamily: 'Familia de malware',
+		secondaryEffects: 'Efectos secundarios',
+		affectedAssets: 'Activos afectados',
+		primaryAsset: 'Principal',
+		attackTechniques: 'Técnicas observadas',
+		attackVersionNote: (version) => `MITRE ATT&CK v${version}`,
+		attackTechniquesNote: 'Solo se registran técnicas descritas por una fuente; la confianza depende del origen de esa fuente.',
+		tactic: 'Táctica',
+		sourceQuote: 'Cita de la fuente',
+		campaigns: (n) => (n === 1 ? 'Campaña' : 'Campañas'),
 		exposedRecords: 'Registros expuestos',
 		affectedPeople: 'Personas afectadas',
 		backActors: 'Todos los actores',
@@ -1020,8 +1037,16 @@ const en: Dict = {
 		domain: 'Domain',
 		industry: 'Industry',
 		website: 'Website',
-		attackVector: 'Attack vector',
 		malwareFamily: 'Malware family',
+		secondaryEffects: 'Secondary effects',
+		affectedAssets: 'Affected assets',
+		primaryAsset: 'Primary',
+		attackTechniques: 'Observed techniques',
+		attackVersionNote: (version) => `MITRE ATT&CK v${version}`,
+		attackTechniquesNote: 'Only techniques described by a source are recorded; confidence follows that source’s origin.',
+		tactic: 'Tactic',
+		sourceQuote: 'Source quote',
+		campaigns: (n) => (n === 1 ? 'Campaign' : 'Campaigns'),
 		exposedRecords: 'Exposed records',
 		affectedPeople: 'Affected people',
 		backActors: 'All threat actors',
@@ -2210,6 +2235,60 @@ const MISSING_EVIDENCE_LABELS: Record<Lang, Record<string, string>> = {
 	}
 };
 
+const ASSET_TYPE_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		website: 'Sitio web',
+		database: 'Base de datos',
+		internal_system: 'Sistema interno',
+		email: 'Correo electrónico',
+		social_account: 'Cuenta en redes sociales',
+		user_device: 'Dispositivo de usuario',
+		network_infrastructure: 'Infraestructura de red',
+		ot_ics: 'Sistemas industriales (OT/ICS)',
+		cloud_hosting: 'Nube o alojamiento',
+		documents: 'Documentos',
+		people: 'Personas',
+		unknown: 'Sin determinar'
+	},
+	en: {
+		website: 'Website',
+		database: 'Database',
+		internal_system: 'Internal system',
+		email: 'Email',
+		social_account: 'Social media account',
+		user_device: 'User device',
+		network_infrastructure: 'Network infrastructure',
+		ot_ics: 'Industrial systems (OT/ICS)',
+		cloud_hosting: 'Cloud or hosting',
+		documents: 'Documents',
+		people: 'People',
+		unknown: 'Undetermined'
+	}
+};
+
+// ATT&CK v20.1 tactic names. English follows MITRE; Spanish is the registry's
+// own rendering (MITRE publishes no Spanish names).
+const ATTACK_TACTIC_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		reconnaissance: 'Reconocimiento',
+		'resource-development': 'Desarrollo de recursos',
+		'initial-access': 'Acceso inicial',
+		execution: 'Ejecución',
+		persistence: 'Persistencia',
+		'privilege-escalation': 'Escalada de privilegios',
+		stealth: 'Sigilo',
+		'defense-impairment': 'Debilitamiento de defensas',
+		'credential-access': 'Acceso a credenciales',
+		discovery: 'Descubrimiento',
+		'lateral-movement': 'Movimiento lateral',
+		collection: 'Recolección',
+		'command-and-control': 'Comando y control',
+		exfiltration: 'Exfiltración',
+		impact: 'Impacto'
+	},
+	en: Object.fromEntries(ATTACK_TACTICS.map((tactic) => [tactic.shortname, tactic.name]))
+};
+
 const humanize = (value: string) => value.replaceAll('_', ' ');
 
 function descriptorLookup(maps: Record<Lang, Record<string, string>>, value: string | null | undefined, lang: Lang) {
@@ -2294,6 +2373,10 @@ export const technicalDescriptorLabel = (value: string | null | undefined, lang:
 };
 export const missingEvidenceLabel = (value: string | null | undefined, lang: Lang) =>
 	descriptorLookup(MISSING_EVIDENCE_LABELS, value, lang);
+export const assetTypeLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(ASSET_TYPE_LABELS, lang, value);
+export const attackTacticLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(ATTACK_TACTIC_LABELS, lang, value);
 
 // --- Date formatting -------------------------------------------------------
 

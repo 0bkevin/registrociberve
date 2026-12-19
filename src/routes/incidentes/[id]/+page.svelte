@@ -6,6 +6,7 @@
 		CalendarDays,
 		Clock,
 		ExternalLink,
+		Flag,
 		Globe,
 		Info,
 		ShieldAlert,
@@ -24,10 +25,13 @@
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
 	import { safeExternalUrl } from '$lib/security/url';
+	import { attackTechniqueUrl } from '$lib/taxonomy/crosswalks';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import {
 		actorFormLabel,
 		affectedScopeLabel,
+		assetTypeLabel,
+		attackTacticLabel,
 		attributionBasisLabel,
 		confidenceLabel,
 		copy,
@@ -41,7 +45,6 @@
 		formatDate,
 		incidentCategoryLabel,
 		incidentRoleLabel,
-		incidentVectorLabel,
 		motivationLabel,
 		missingEvidenceLabel,
 		technicalDescriptorLabel,
@@ -117,8 +120,6 @@
 				attribution_confidence: string | null;
 				attribution_basis: string | null;
 				summary: string | null;
-				attack_vector: string | null;
-				attack_vector_detail: string | null;
 				malware_family: string | null;
 				logo_path: string | null;
 			};
@@ -127,6 +128,29 @@
 				name: string | null;
 				incident_role: string | null;
 				logo_path: string | null;
+			}[];
+			secondary_classifications: {
+				id: string;
+				category: string | null;
+				rsit_type: string | null;
+			}[];
+			assets: {
+				asset_type: string;
+				is_primary: boolean;
+				evidence_quote: string | null;
+			}[];
+			attack_techniques: {
+				id: string;
+				attack_id: string;
+				attack_name: string;
+				tactic: string;
+				attack_version: string;
+				confidence_level: string;
+				evidence_quote: string;
+			}[];
+			campaigns: {
+				id: string;
+				name: string;
 			}[];
 			severity: {
 				affected_scope: string | null;
@@ -326,8 +350,16 @@
 	const hasClassification = $derived(
 		!!record.incident.incident_category || !!record.incident.classification_rationale
 	);
+	const secondaryClassifications = $derived(record.secondary_classifications.filter((item) => item.rsit_type));
+	// 'unknown' is the explicit "sources do not say" asset; it carries no information.
+	const assets = $derived(record.assets.filter((asset) => asset.asset_type !== 'unknown'));
+	const techniques = $derived(record.attack_techniques);
+	const attackVersion = $derived(techniques[0]?.attack_version ?? null);
+	const hasAssetsOrCampaigns = $derived(assets.length > 0 || record.campaigns.length > 0);
 	const hasAnalysis = $derived(
 		hasClassification ||
+			hasAssetsOrCampaigns ||
+			techniques.length > 0 ||
 			hasSeverityDetail ||
 			compromisedProps.length > 0 ||
 			!!exfiltrationState ||
@@ -662,6 +694,19 @@
 										<dd class="mt-1 text-base font-bold text-foreground">{confidenceLabel(record.incident.classification_confidence, lang)}</dd>
 									</div>
 								{/if}
+								{#if secondaryClassifications.length > 0}
+									<!-- Further RSIT effects documented for the same incident, beside
+									     the primary verdict rather than replacing it. -->
+									<div class="min-w-0">
+										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t.incident.secondaryEffects}</dt>
+										{#each secondaryClassifications as effect (effect.id)}
+											<dd class="mt-1 text-base font-semibold text-foreground">
+												{rsitTypeLabel(effect.rsit_type, lang)}
+												{#if effect.category}<span class="text-sm font-normal text-muted-foreground">· {incidentCategoryLabel(effect.category, lang)}</span>{/if}
+											</dd>
+										{/each}
+									</div>
+								{/if}
 							</dl>
 							{#if record.incident.classification_rationale}
 								<ExpandableText
@@ -674,10 +719,89 @@
 							{/if}
 						{/if}
 
+						{#if hasAssetsOrCampaigns}
+							<!-- What the sources say was hit (primary first) and the named
+							     campaign(s) the incident belongs to. -->
+							<dl class="flex flex-wrap gap-x-10 gap-y-4 {hasClassification ? 'mt-8' : ''}">
+								{#if assets.length > 0}
+									<div class="min-w-0">
+										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t.incident.affectedAssets}</dt>
+										<dd class="mt-2 flex flex-wrap gap-2">
+											{#each assets as asset (asset.asset_type)}
+												<span
+													class="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium {asset.is_primary ? 'border-foreground/25 text-foreground' : 'border-border bg-muted/50 text-foreground/80'}"
+													title={asset.evidence_quote ? `${t.incident.sourceQuote}: “${asset.evidence_quote}”` : undefined}
+												>
+													{assetTypeLabel(asset.asset_type, lang)}
+													{#if asset.is_primary}<span class="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">· {t.incident.primaryAsset}</span>{/if}
+												</span>
+											{/each}
+										</dd>
+									</div>
+								{/if}
+								{#if record.campaigns.length > 0}
+									<div class="min-w-0">
+										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t.incident.campaigns(record.campaigns.length)}</dt>
+										<dd class="mt-2 flex flex-wrap gap-2">
+											{#each record.campaigns as campaign (campaign.id)}
+												<a
+													href={localizedPath(`/campanas/${encodeURIComponent(campaign.id)}`, lang)}
+													class="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm font-semibold text-brand transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring"
+												>
+													<Flag class="size-3.5 shrink-0" />
+													{campaign.name}
+												</a>
+											{/each}
+										</dd>
+									</div>
+								{/if}
+							</dl>
+						{/if}
+
+						{#if techniques.length > 0}
+							<!-- ATT&CK techniques a source describes, in matrix order, each with
+							     the tactic it served, the coder's confidence and the quote. -->
+							<div class="{hasClassification || hasAssetsOrCampaigns ? 'mt-8' : ''} rounded-xl border border-border bg-card p-4 sm:p-5">
+								<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+									<h3 class="text-sm font-bold tracking-wide text-foreground uppercase">{t.incident.attackTechniques}</h3>
+									{#if attackVersion}
+										<span class="text-xs text-muted-foreground">{t.incident.attackVersionNote(attackVersion)}</span>
+									{/if}
+								</div>
+								<ul class="mt-3 divide-y divide-border">
+									{#each techniques as technique (technique.id)}
+										<li class="py-3 last:pb-0">
+											<div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+												<a
+													href={attackTechniqueUrl(technique.attack_id)}
+													target="_blank"
+													rel="noopener noreferrer"
+													class="group inline-flex min-w-0 items-baseline gap-2 outline-none focus-visible:underline"
+												>
+													<span class="tnum font-mono text-sm font-semibold text-brand">{technique.attack_id}</span>
+													<span class="text-sm font-semibold text-foreground group-hover:text-brand">{technique.attack_name}</span>
+													<ExternalLink class="size-3 shrink-0 self-center text-muted-foreground" />
+												</a>
+											</div>
+											<p class="mt-1 text-xs text-muted-foreground">
+												{t.incident.tactic}: <span class="font-medium text-foreground/80">{attackTacticLabel(technique.tactic, lang)}</span>
+												<span aria-hidden="true">·</span>
+												{analysisLabels.confidence}: <span class="font-medium text-foreground/80">{confidenceLabel(technique.confidence_level, lang)}</span>
+											</p>
+											<blockquote class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground italic" title={technique.evidence_quote}>
+												<span class="sr-only">{t.incident.sourceQuote}:</span>“{technique.evidence_quote}”
+											</blockquote>
+										</li>
+									{/each}
+								</ul>
+								<p class="mt-4 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">{t.incident.attackTechniquesNote}</p>
+							</div>
+						{/if}
+
 						<!-- Observable impact: dimensions public sources can support, shown only
 						     where an analyst recorded a value beyond "unknown". -->
 						{#if hasSeverityDetail}
-							<div class="{hasClassification ? 'mt-8' : ''} rounded-xl border border-border bg-card p-4 sm:p-5">
+							<div class="{hasClassification || hasAssetsOrCampaigns || techniques.length > 0 ? 'mt-8' : ''} rounded-xl border border-border bg-card p-4 sm:p-5">
 								<h3 class="text-sm font-bold tracking-wide text-foreground uppercase">{analysisLabels.observedImpact}</h3>
 								<dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
 									{#each severityRows as row (row.label)}
@@ -1000,9 +1124,6 @@
 								: []),
 							...(record.attacker.attribution_confidence && record.attacker.attribution_confidence !== 'unknown'
 								? [{ label: detailLabels.attributionConfidence, value: confidenceLabel(record.attacker.attribution_confidence, lang) }]
-								: []),
-							...(record.attacker.attack_vector && record.attacker.attack_vector !== 'unknown'
-								? [{ label: t.incident.attackVector, value: incidentVectorLabel(record.attacker.attack_vector, lang), detail: record.attacker.attack_vector_detail }]
 								: []),
 							...(record.attacker.malware_family
 								? [{ label: t.incident.malwareFamily, value: humanize(record.attacker.malware_family), capitalize: true }]

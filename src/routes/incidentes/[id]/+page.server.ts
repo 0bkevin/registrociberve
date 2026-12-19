@@ -3,6 +3,7 @@ import { error } from '@sveltejs/kit';
 import { createDb, dbSql as sql } from '$lib/server/db';
 import { arrayRefs, fieldRef, translateRefs } from '$lib/server/translation';
 import type { RegistryStatus } from '$lib/registry';
+import { ATTACK_TACTICS } from '$lib/taxonomy/crosswalks';
 
 import type { PageServerLoad } from './$types';
 
@@ -69,13 +70,33 @@ type IncidentRecord = {
 		attribution_confidence: string | null;
 		attribution_basis: string | null;
 		summary: string | null;
-		attack_vector_id: string | null;
-		attack_vector: string | null;
-		attack_vector_detail: string | null;
 		malware_family: string | null;
 		logo_path: string | null;
 	};
 	additional_attackers: AdditionalAttacker[];
+	secondary_classifications: {
+		id: string;
+		category: string | null;
+		rsit_type: string | null;
+	}[];
+	assets: {
+		asset_type: string;
+		is_primary: boolean;
+		evidence_quote: string | null;
+	}[];
+	attack_techniques: {
+		id: string;
+		attack_id: string;
+		attack_name: string;
+		tactic: string;
+		attack_version: string;
+		confidence_level: string;
+		evidence_quote: string;
+	}[];
+	campaigns: {
+		id: string;
+		name: string;
+	}[];
 	severity: {
 		affected_scope: string | null;
 		critical_service_impact: string | null;
@@ -144,6 +165,9 @@ type IncidentRecord = {
 	};
 };
 
+// Techniques read in ATT&CK matrix order (initial access before impact).
+const tacticOrder = new Map<string, number>(ATTACK_TACTICS.map((tactic, index) => [tactic.shortname, index]));
+
 const stringArray = (value: unknown) => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []);
 
 export const load: PageServerLoad = async ({ locals, params, platform }) => {
@@ -199,12 +223,13 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'attribution_confidence', a.attribution_confidence,
 					'attribution_basis', a.attribution_basis,
 					'summary', a.observed_summary,
-					'attack_vector_id', vec.id::text,
-					'attack_vector', vec.vector,
-					'attack_vector_detail', vec.vector_detail,
 					'malware_family', a.observed_malware_family
 				) AS attacker,
 				COALESCE(extra_attackers.items, '[]'::jsonb) AS additional_attackers,
+				COALESCE(secondary.items, '[]'::jsonb) AS secondary_classifications,
+				COALESCE(assets.items, '[]'::jsonb) AS assets,
+				COALESCE(techniques.items, '[]'::jsonb) AS attack_techniques,
+				COALESCE(campaign_links.items, '[]'::jsonb) AS campaigns,
 				jsonb_build_object(
 					'affected_scope', severity.affected_scope,
 					'critical_service_impact', severity.critical_service_impact
@@ -326,12 +351,58 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					LIMIT 1
 				) c ON true
 				LEFT JOIN LATERAL (
-					SELECT vector.*
-					FROM incident_vectors vector
-					WHERE vector.incident_id = i.id
-					ORDER BY vector.is_primary DESC, vector.created_at ASC, vector.id ASC
-					LIMIT 1
-				) vec ON true
+					SELECT jsonb_agg(
+						jsonb_build_object(
+							'id', classification.id::text,
+							'category', classification.category,
+							'rsit_type', classification.subcategory
+						)
+						ORDER BY classification.created_at ASC, classification.id ASC
+					) AS items
+					FROM registry_incident_classifications classification
+					WHERE classification.incident_id = i.id
+						AND NOT classification.is_primary
+						AND classification.id IS DISTINCT FROM c.id
+				) secondary ON true
+				-- Taxonomy alignment (migration 0015): public-scope views only, so an
+				-- incident outside the registry shows none of these.
+				LEFT JOIN LATERAL (
+					SELECT jsonb_agg(
+						jsonb_build_object(
+							'asset_type', asset.asset_type,
+							'is_primary', asset.is_primary,
+							'evidence_quote', asset.evidence_quote
+						)
+						ORDER BY asset.is_primary DESC, asset.asset_type ASC
+					) AS items
+					FROM registry_incident_assets asset
+					WHERE asset.incident_id = i.id
+				) assets ON true
+				LEFT JOIN LATERAL (
+					SELECT jsonb_agg(
+						jsonb_build_object(
+							'id', technique.id,
+							'attack_id', technique.attack_id,
+							'attack_name', technique.attack_name,
+							'tactic', technique.tactic,
+							'attack_version', technique.attack_version,
+							'confidence_level', technique.confidence_level,
+							'evidence_quote', technique.evidence_quote
+						)
+						ORDER BY technique.attack_id ASC
+					) AS items
+					FROM registry_incident_attack_techniques technique
+					WHERE technique.incident_id = i.id
+				) techniques ON true
+				LEFT JOIN LATERAL (
+					SELECT jsonb_agg(
+						jsonb_build_object('id', campaign.id, 'name', campaign.name)
+						ORDER BY campaign.name ASC
+					) AS items
+					FROM registry_incident_campaigns link
+					JOIN campaigns campaign ON campaign.id = link.campaign_id
+					WHERE link.incident_id = i.id
+				) campaign_links ON true
 			LEFT JOIN incident_severity_assessments severity ON severity.incident_id = i.id
 			LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 			LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
@@ -459,6 +530,9 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				...record.attacker,
 				aliases: stringArray(record.attacker.aliases)
 			},
+			attack_techniques: record.attack_techniques.toSorted(
+				(a, b) => (tacticOrder.get(a.tactic) ?? Infinity) - (tacticOrder.get(b.tactic) ?? Infinity)
+			),
 			impact: {
 				...record.impact,
 				affected_systems: stringArray(record.impact.affected_systems),
@@ -544,12 +618,6 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					recordType: 'incident_classification',
 					recordId: translatedRecord.incident.classification_id,
 					fieldName: 'rationale'
-				}),
-				fieldRef(translatedRecord.attacker, 'attack_vector_detail', {
-					context: 'Incident attack vector detail',
-					recordType: 'incident_vector',
-					recordId: translatedRecord.attacker.attack_vector_id,
-					fieldName: 'vector_detail'
 				}),
 				fieldRef(translatedRecord.verification, 'review_recommendation', {
 					context: 'Incident review recommendation',
