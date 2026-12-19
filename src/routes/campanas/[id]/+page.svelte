@@ -33,6 +33,9 @@
 	const campaign = $derived(data.record.campaign);
 	const summary = $derived(data.record.summary);
 	const incidents = $derived(data.record.incidents);
+	const hasUntranslatedIncidents = $derived(
+		lang === 'en' && incidents.some((incident) => incident.title_untranslated || incident.description_untranslated)
+	);
 
 	const canonicalPath = $derived(`/campanas/${encodeURIComponent(campaign.id)}`);
 	const seoTitle = $derived(buildSeoTitle(compactText(campaign.name, c.kicker, 78)));
@@ -117,6 +120,11 @@
 		<div class="mt-10 grid grid-cols-1 items-start gap-10 sm:mt-14 lg:grid-cols-[1fr_320px] lg:gap-16">
 			<section>
 				<h2 class="mb-5 text-xl font-bold text-foreground sm:mb-7 sm:text-2xl">{t.incident.linkedIncidents}</h2>
+				{#if hasUntranslatedIncidents}
+					<p class="mb-4 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
+						Incident titles and summaries below are shown in their original Spanish where an English translation is not yet archived.
+					</p>
+				{/if}
 				<div class="space-y-3 sm:space-y-4">
 					{#each incidents as incident (incident.id)}
 						<a
@@ -135,11 +143,17 @@
 										{formatDate(incident.incident_date, lang) ?? t.recent.undated}
 									</time>
 								</div>
-								<h3 class="mt-1.5 line-clamp-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand sm:text-lg">
+								<h3
+									lang={incident.title_untranslated ? 'es' : undefined}
+									class="mt-1.5 line-clamp-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand sm:text-lg"
+								>
 									{incident.title ?? incident.id}
 								</h3>
 								{#if incident.short_description}
-									<p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground max-sm:hidden">
+									<p
+										lang={incident.description_untranslated ? 'es' : undefined}
+										class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground max-sm:hidden"
+									>
 										{incident.short_description}
 									</p>
 								{/if}

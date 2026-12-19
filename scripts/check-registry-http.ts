@@ -75,10 +75,16 @@ assert.equal(scoped.summary.total_incidents, yearList.total, 'Filtered statistic
 const sitemap = await (await get('/sitemap.xml')).text();
 for (const id of outside) assert.ok(!sitemap.includes(`/incidentes/${id}`));
 for (const id of all) assert.ok(sitemap.includes(`/incidentes/${id}`));
-for (const path of ['/', '/incidentes', '/estadisticas', '/victimas', '/atacantes', '/reclamos?lang=es']) {
+for (const path of ['/', '/incidentes', '/estadisticas', '/victimas', '/atacantes', '/campanas', '/acerca', '/reclamos?lang=es']) {
 	const html = await (await get(path)).text();
 	assert.match(html, /<h1[\s>]/);
 }
+// Campaign detail pages (ES and EN) render cleanly and EN marks untranslated incidents.
+const campaignEs = await (await get('/campanas/campaign-binary-guardians-2017')).text();
+assert.match(campaignEs, /The Binary Guardians/);
+const campaignEn = await (await get('/en/campanas/campaign-binary-guardians-2017')).text();
+assert.match(campaignEn, /The Binary Guardians/);
+assert.match(campaignEn, /lang="es"/);
 // Entity pages must not reintroduce non-included relationships.
 for (const prefix of ['/victimas', '/atacantes']) {
 	const directory = await (await get(prefix)).text();
@@ -87,7 +93,41 @@ for (const prefix of ['/victimas', '/atacantes']) {
 	const entity = await (await get(entityPath)).text();
 	for (const id of outside) assert.ok(!entity.includes(`href="/incidentes/${id}`));
 }
-// A representative included record still loads normally without exclusion metadata.
-const includedHtml = await (await get(`/incidentes/${[...all][0]}?lang=en`)).text();
+// A representative included record still loads normally without exclusion metadata
+// and must never serialize internal analyst review_notes to the client.
+const representativeId = [...all][0];
+const includedHtml = await (await get(`/incidentes/${representativeId}?lang=en`)).text();
 assert.ok(!includedHtml.includes('Outside the main registry and its statistics'));
-console.log('PASS: complete pagination, exact-ID/global search, all retained non-included detail pages, bilingual claims/filter/empty states, main and filtered statistics, sitemap, home and directories.');
+assert.ok(!includedHtml.includes('review_notes'), 'Incident HTML must not serialize review_notes');
+const includedData = await (await get(`/incidentes/${representativeId}/__data.json`)).text();
+assert.ok(!includedData.includes('review_notes'), 'Incident __data.json must not serialize review_notes');
+assert.ok(!includedData.includes('analyst_notes'), 'Incident __data.json must not serialize analyst_notes');
+// Search must index ATT&CK techniques and exclude retired legacy vectors.
+const retiredVectorSearch = await (await get('/api/incidents?search=impersonation_spoofing')).json();
+assert.equal(retiredVectorSearch.total, 0, 'Retired NIST 800-61r2 vector must not match public search');
+const techniqueSearch = await (await get('/api/incidents?search=T1491.002')).json();
+assert.ok(techniqueSearch.total > 0, 'ATT&CK technique IDs must be searchable');
+// Statistics filter normalization: lowercase technique IDs work.
+const normalizedTechniqueStats = await (await get('/estadisticas/datos?technique=t1491.002')).json();
+assert.ok(
+	normalizedTechniqueStats.summary.total_incidents > 0 &&
+		normalizedTechniqueStats.summary.total_incidents < manifest.publicScope.incidents,
+	'Lowercase ?technique=t1491.002 must normalize to T1491.002'
+);
+// Open-data export validation, ETag / 304, and Last-Modified <= now.
+await Bun.sleep(220);
+const blankStix = await fetch(`${origin}/api/stix?incident=`);
+assert.equal(blankStix.status, 400, 'Blank ?incident= must return HTTP 400');
+const nowMs = Date.now() + 5000;
+for (const exportPath of ['/api/stix', '/api/dataset?format=json', '/api/dataset?format=csv']) {
+	const res = await get(exportPath);
+	const etag = res.headers.get('etag');
+	assert.ok(etag, `${exportPath} must emit an ETag header`);
+	const lm = res.headers.get('last-modified');
+	assert.ok(lm, `${exportPath} must emit a Last-Modified header`);
+	assert.ok(Date.parse(lm) <= nowMs, `${exportPath} Last-Modified must not be in the future (${lm})`);
+	await Bun.sleep(220);
+	const notModified = await fetch(`${origin}${exportPath}`, { headers: { 'If-None-Match': etag } });
+	assert.equal(notModified.status, 304, `${exportPath} must return 304 for matching If-None-Match`);
+}
+console.log('PASS: complete pagination, exact-ID/global/taxonomy search, non-included pages, zero analyst_notes leakage, bilingual campaigns/claims, normalized statistics, open-data exports (ETag/304/Last-Modified/400), sitemap, home and directories.');

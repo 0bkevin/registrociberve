@@ -170,6 +170,35 @@
 			affectedScopes: string[];
 			sourceCategories: string[];
 		};
+		filters?: {
+			range: { from: string; to: string } | null;
+			type: string[];
+			level: string[];
+			asset: string[];
+			tactic: string[];
+			technique: string[];
+			sector: string[];
+			org: string[];
+			victim: string[];
+			criticality: string[];
+			publicService: string[];
+			actor: string[];
+			actorType: string[];
+			motivation: string[];
+			attributionConfidence: string[];
+			scope: string[];
+			source: string[];
+			sourceCount: string[];
+			lag: string[];
+			response: string[];
+			responseDelay: string[];
+			publisher: string[];
+			evidence: string[];
+			exposed: string[];
+			dataType: string[];
+			impactDim: string[];
+			must: StatsRequirement[];
+		};
 	};
 
 	type LabelKind =
@@ -891,8 +920,11 @@
 	const isEchartKey = (key: ChartKey): key is EchartKey => key in chartBuilders;
 
 	// ── Page-level filters: URL-driven so the server load re-filters ─────────
-	const pageFrom = $derived(page.url.searchParams.get('from') ?? '');
-	const pageTo = $derived(page.url.searchParams.get('to') ?? '');
+	// Derive active filters from server-parsed `data.filters` so the UI never
+	// displays chips for invalid, unnormalized, or duplicate URL parameters that
+	// the server ignored.
+	const pageFrom = $derived(data.filters?.range?.from === '1970-01-01' ? '' : (data.filters?.range?.from ?? ''));
+	const pageTo = $derived(data.filters?.range?.to === '2100-12-31' ? '' : (data.filters?.range?.to ?? ''));
 	const facetParams: readonly FacetParam[] = [
 		'type',
 		'level',
@@ -921,11 +953,63 @@
 		'impact_dim',
 		'must'
 	];
-	function listParam(name: FacetParam) {
-		return (page.url.searchParams.get(name) ?? '')
-			.split(',')
-			.map((value) => value.trim())
-			.filter((value) => value && value !== 'all');
+	function listParam(name: FacetParam): string[] {
+		const f = data.filters;
+		if (!f) return [];
+		switch (name) {
+			case 'type':
+				return f.type;
+			case 'level':
+				return f.level;
+			case 'asset':
+				return f.asset;
+			case 'tactic':
+				return f.tactic;
+			case 'technique':
+				return f.technique;
+			case 'scope':
+				return f.scope;
+			case 'sector':
+				return f.sector;
+			case 'org':
+				return f.org;
+			case 'victim':
+				return f.victim;
+			case 'criticality':
+				return f.criticality;
+			case 'public_service':
+				return f.publicService;
+			case 'actor':
+				return f.actor;
+			case 'actor_type':
+				return f.actorType;
+			case 'motivation':
+				return f.motivation;
+			case 'attribution_confidence':
+				return f.attributionConfidence;
+			case 'source':
+				return f.source;
+			case 'source_count':
+				return f.sourceCount;
+			case 'lag':
+				return f.lag;
+			case 'response':
+				return f.response;
+			case 'response_delay':
+				return f.responseDelay;
+			case 'publisher':
+				return f.publisher;
+			case 'evidence':
+				return f.evidence;
+			case 'exposed':
+				return f.exposed;
+			case 'data_type':
+				return f.dataType;
+			case 'impact_dim':
+				return f.impactDim;
+			case 'must':
+				return f.must;
+		}
 	}
 	const pageTypes = $derived(listParam('type'));
 	const pageLevels = $derived(listParam('level'));
@@ -2174,7 +2258,9 @@
 			{#if isMatrixKey(key)}
 				{@render heatCells(matrixFor(key, modalSource), modalFrom, modalTo)}
 			{:else if key === 'techniques'}
-				{@render techniqueTable(modalSource, modalFrom, modalTo)}
+				<div class="max-h-[60vh] overflow-y-auto pr-1">
+					{@render techniqueTable(modalSource, modalFrom, modalTo)}
+				</div>
 			{:else}
 				<EChart
 					{lang}

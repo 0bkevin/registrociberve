@@ -82,6 +82,8 @@ type IncidentRecord = {
 	assets: {
 		asset_type: string;
 		is_primary: boolean;
+		source_id: string | null;
+		evidence_location: string | null;
 		evidence_quote: string | null;
 	}[];
 	attack_techniques: {
@@ -91,11 +93,13 @@ type IncidentRecord = {
 		tactic: string;
 		attack_version: string;
 		confidence_level: string;
+		source_id: string | null;
 		evidence_quote: string;
 	}[];
 	campaigns: {
 		id: string;
 		name: string;
+		source_id: string | null;
 	}[];
 	severity: {
 		affected_scope: string | null;
@@ -152,7 +156,6 @@ type IncidentRecord = {
 		best_source_url: string | null;
 		missing_evidence: string[];
 		ambiguities_conflicts: string[];
-		review_notes: string[];
 		review_recommendation: string | null;
 	};
 	share_stats: {
@@ -266,7 +269,6 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'best_source_url', ver.strongest_source_url,
 					'missing_evidence', COALESCE(ver.missing_evidence_items, '[]'::jsonb),
 					'ambiguities_conflicts', COALESCE(ver.conflicting_evidence_items, '[]'::jsonb),
-					'review_notes', COALESCE(ver.analyst_notes, '[]'::jsonb),
 					'review_recommendation', NULL::text
 				) AS verification,
 				share.stats AS share_stats
@@ -371,6 +373,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						jsonb_build_object(
 							'asset_type', asset.asset_type,
 							'is_primary', asset.is_primary,
+							'source_id', asset.source_id::text,
+							'evidence_location', asset.evidence_location,
 							'evidence_quote', asset.evidence_quote
 						)
 						ORDER BY asset.is_primary DESC, asset.asset_type ASC
@@ -387,6 +391,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 							'tactic', technique.tactic,
 							'attack_version', technique.attack_version,
 							'confidence_level', technique.confidence_level,
+							'source_id', technique.source_id::text,
 							'evidence_quote', technique.evidence_quote
 						)
 						ORDER BY technique.attack_id ASC
@@ -396,7 +401,11 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				) techniques ON true
 				LEFT JOIN LATERAL (
 					SELECT jsonb_agg(
-						jsonb_build_object('id', campaign.id, 'name', campaign.name)
+						jsonb_build_object(
+							'id', campaign.id,
+							'name', campaign.name,
+							'source_id', link.source_id::text
+						)
 						ORDER BY campaign.name ASC
 					) AS items
 					FROM registry_incident_campaigns link
@@ -547,8 +556,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			verification: {
 				...record.verification,
 				missing_evidence: stringArray(record.verification.missing_evidence),
-				ambiguities_conflicts: stringArray(record.verification.ambiguities_conflicts),
-				review_notes: stringArray(record.verification.review_notes)
+				ambiguities_conflicts: stringArray(record.verification.ambiguities_conflicts)
 			}
 		};
 
@@ -688,12 +696,6 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					recordType: 'incident_verification',
 					recordId: translatedRecord.incident.id,
 					fieldName: 'conflicting_evidence_items'
-				}),
-				...arrayRefs(translatedRecord.verification.review_notes, {
-					context: 'Incident verification analyst note',
-					recordType: 'incident_verification',
-					recordId: translatedRecord.incident.id,
-					fieldName: 'analyst_notes'
 				})
 			],
 			platform

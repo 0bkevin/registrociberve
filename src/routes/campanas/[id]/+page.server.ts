@@ -95,6 +95,13 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			}
 		};
 
+		const originalIncidentText = new Map(
+			translatedRecord.incidents.map((incident) => [
+				incident.id,
+				{ title: incident.title, short_description: incident.short_description }
+			])
+		);
+
 		await translateRefs(
 			locals.lang,
 			[
@@ -122,7 +129,18 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			platform
 		);
 
-		return { record: translatedRecord };
+		const incidents = translatedRecord.incidents.map((incident) => {
+			const original = originalIncidentText.get(incident.id);
+			const title_untranslated =
+				locals.lang === 'en' && !!incident.title && incident.title === original?.title;
+			const description_untranslated =
+				locals.lang === 'en' &&
+				!!incident.short_description &&
+				incident.short_description === original?.short_description;
+			return { ...incident, title_untranslated, description_untranslated };
+		});
+
+		return { record: { ...translatedRecord, incidents } };
 	} catch (cause) {
 		if (cause && typeof cause === 'object' && 'status' in cause) {
 			throw cause;

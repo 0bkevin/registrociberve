@@ -164,17 +164,32 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 				OR i.incident_type::text ILIKE ${`%${search}%`}
 				OR EXISTS (
 					SELECT 1
-					FROM registry_incident_primary_classifications c_search
+					FROM registry_incident_classifications c_search
 					WHERE
 						c_search.incident_id = i.id
 						AND concat_ws(' ', c_search.category, c_search.subcategory) ILIKE ${`%${search}%`}
 				)
 				OR EXISTS (
 					SELECT 1
-					FROM registry_incident_primary_vectors vec_search
+					FROM registry_incident_assets asset_search
 					WHERE
-						vec_search.incident_id = i.id
-						AND concat_ws(' ', vec_search.vector, vec_search.vector_detail) ILIKE ${`%${search}%`}
+						asset_search.incident_id = i.id
+						AND asset_search.asset_type::text ILIKE ${`%${search}%`}
+				)
+				OR EXISTS (
+					SELECT 1
+					FROM registry_incident_attack_techniques tech_search
+					WHERE
+						tech_search.incident_id = i.id
+						AND concat_ws(' ', tech_search.attack_id, tech_search.attack_name, tech_search.tactic) ILIKE ${`%${search}%`}
+				)
+				OR EXISTS (
+					SELECT 1
+					FROM registry_incident_campaigns camp_link
+					JOIN campaigns camp ON camp.id = camp_link.campaign_id
+					WHERE
+						camp_link.incident_id = i.id
+						AND concat_ws(' ', camp.name, camp.aliases::text) ILIKE ${`%${search}%`}
 				)
 				OR EXISTS (
 					SELECT 1

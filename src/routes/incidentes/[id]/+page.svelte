@@ -137,6 +137,8 @@
 			assets: {
 				asset_type: string;
 				is_primary: boolean;
+				source_id: string | null;
+				evidence_location: string | null;
 				evidence_quote: string | null;
 			}[];
 			attack_techniques: {
@@ -146,11 +148,13 @@
 				tactic: string;
 				attack_version: string;
 				confidence_level: string;
+				source_id: string | null;
 				evidence_quote: string;
 			}[];
 			campaigns: {
 				id: string;
 				name: string;
+				source_id: string | null;
 			}[];
 			severity: {
 				affected_scope: string | null;
@@ -205,7 +209,6 @@
 				best_source_url: string | null;
 				missing_evidence: string[];
 				ambiguities_conflicts: string[];
-				review_notes: string[];
 				review_recommendation: string | null;
 			};
 			share_stats: {
@@ -283,6 +286,18 @@
 
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmtNum = (value: number) => nf.format(value);
+
+	const sourceById = $derived(new Map(record.sources.map((source, index) => [source.id, { source, index: index + 1 }])));
+	function sourceLabel(sourceId: string | null | undefined) {
+		if (!sourceId) return null;
+		const entry = sourceById.get(sourceId);
+		if (!entry) return null;
+		const name = entry.source.publisher_site?.trim() || entry.source.title?.trim();
+		return name ? `[${entry.index}] ${name}` : `[${entry.index}]`;
+	}
+	const assetsWithEvidence = $derived(
+		record.assets.filter((asset) => asset.evidence_quote || asset.source_id || asset.evidence_location)
+	);
 
 	// The impact section opens when there is any figure, summary, or descriptor.
 	const hasImpact = $derived(
@@ -730,13 +745,45 @@
 											{#each assets as asset (asset.asset_type)}
 												<span
 													class="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium {asset.is_primary ? 'border-foreground/25 text-foreground' : 'border-border bg-muted/50 text-foreground/80'}"
-													title={asset.evidence_quote ? `${t.incident.sourceQuote}: “${asset.evidence_quote}”` : undefined}
 												>
 													{assetTypeLabel(asset.asset_type, lang)}
 													{#if asset.is_primary}<span class="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">· {t.incident.primaryAsset}</span>{/if}
 												</span>
 											{/each}
 										</dd>
+										{#if assetsWithEvidence.length > 0}
+											<details class="mt-2.5 text-xs text-muted-foreground">
+												<summary class="cursor-pointer font-medium text-muted-foreground transition-colors hover:text-foreground">
+													{t.incident.assetEvidenceToggle}
+												</summary>
+												<ul class="mt-2 space-y-2 border-l-2 border-border pl-3">
+													{#each assetsWithEvidence as asset (asset.asset_type)}
+														{@const srcLabel = sourceLabel(asset.source_id)}
+														<li>
+															<span class="font-semibold text-foreground">{assetTypeLabel(asset.asset_type, lang)}</span>
+															{#if srcLabel && asset.source_id}
+																<span aria-hidden="true">·</span>
+																<a
+																	href={`#source-${asset.source_id}`}
+																	class="text-brand underline decoration-border underline-offset-2 hover:decoration-brand"
+																>
+																	{t.incident.evidenceSourceLabel} {srcLabel}
+																</a>
+															{:else if asset.evidence_location === 'impact'}
+																<span aria-hidden="true">·</span>
+																<span>{t.incident.evidenceFromImpact}</span>
+															{:else if asset.evidence_location === 'description'}
+																<span aria-hidden="true">·</span>
+																<span>{t.incident.evidenceFromDescription}</span>
+															{/if}
+															{#if asset.evidence_quote}
+																<p class="mt-0.5 italic">“{asset.evidence_quote}”</p>
+															{/if}
+														</li>
+													{/each}
+												</ul>
+											</details>
+										{/if}
 									</div>
 								{/if}
 								{#if record.campaigns.length > 0}
@@ -744,13 +791,24 @@
 										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t.incident.campaigns(record.campaigns.length)}</dt>
 										<dd class="mt-2 flex flex-wrap gap-2">
 											{#each record.campaigns as campaign (campaign.id)}
-												<a
-													href={localizedPath(`/campanas/${encodeURIComponent(campaign.id)}`, lang)}
-													class="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm font-semibold text-brand transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring"
-												>
-													<Flag class="size-3.5 shrink-0" />
-													{campaign.name}
-												</a>
+												{@const campSrc = sourceLabel(campaign.source_id)}
+												<span class="inline-flex flex-wrap items-center gap-1.5">
+													<a
+														href={localizedPath(`/campanas/${encodeURIComponent(campaign.id)}`, lang)}
+														class="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm font-semibold text-brand transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring"
+													>
+														<Flag class="size-3.5 shrink-0" />
+														{campaign.name}
+													</a>
+													{#if campSrc && campaign.source_id}
+														<a
+															href={`#source-${campaign.source_id}`}
+															class="text-xs text-muted-foreground underline decoration-border underline-offset-2 hover:text-brand hover:decoration-brand"
+														>
+															{t.incident.evidenceSourceLabel} {campSrc}
+														</a>
+													{/if}
+												</span>
 											{/each}
 										</dd>
 									</div>
@@ -760,7 +818,8 @@
 
 						{#if techniques.length > 0}
 							<!-- ATT&CK techniques a source describes, in matrix order, each with
-							     the tactic it served, the coder's confidence and the quote. -->
+							     the tactic it served, the coder's confidence, the source link,
+							     and the recorded excerpt. -->
 							<div class="{hasClassification || hasAssetsOrCampaigns ? 'mt-8' : ''} rounded-xl border border-border bg-card p-4 sm:p-5">
 								<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
 									<h3 class="text-sm font-bold tracking-wide text-foreground uppercase">{t.incident.attackTechniques}</h3>
@@ -770,6 +829,7 @@
 								</div>
 								<ul class="mt-3 divide-y divide-border">
 									{#each techniques as technique (technique.id)}
+										{@const techSource = sourceLabel(technique.source_id)}
 										<li class="py-3 last:pb-0">
 											<div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
 												<a
@@ -783,13 +843,22 @@
 													<ExternalLink class="size-3 shrink-0 self-center text-muted-foreground" />
 												</a>
 											</div>
-											<p class="mt-1 text-xs text-muted-foreground">
-												{t.incident.tactic}: <span class="font-medium text-foreground/80">{attackTacticLabel(technique.tactic, lang)}</span>
+											<p class="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted-foreground">
+												<span>{t.incident.tactic}: <span class="font-medium text-foreground/80">{attackTacticLabel(technique.tactic, lang)}</span></span>
 												<span aria-hidden="true">·</span>
-												{analysisLabels.confidence}: <span class="font-medium text-foreground/80">{confidenceLabel(technique.confidence_level, lang)}</span>
+												<span>{analysisLabels.confidence}: <span class="font-medium text-foreground/80">{confidenceLabel(technique.confidence_level, lang)}</span></span>
+												{#if techSource && technique.source_id}
+													<span aria-hidden="true">·</span>
+													<a
+														href={`#source-${technique.source_id}`}
+														class="font-medium text-brand underline decoration-border underline-offset-2 hover:decoration-brand"
+													>
+														{t.incident.evidenceSourceLabel} {techSource}
+													</a>
+												{/if}
 											</p>
 											<blockquote class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground italic" title={technique.evidence_quote}>
-												<span class="sr-only">{t.incident.sourceQuote}:</span>“{technique.evidence_quote}”
+												<span class="sr-only">{t.incident.recordedExcerpt}:</span>“{technique.evidence_quote}”
 											</blockquote>
 										</li>
 									{/each}
@@ -895,7 +964,8 @@
 							{#each record.sources as source (source.id)}
 								{@const href = sourceHref(source.url)}
 								<article
-									class="min-w-0 rounded-xl border border-border bg-card p-4 wrap-anywhere sm:p-5"
+									id={`source-${source.id}`}
+									class="min-w-0 scroll-mt-24 rounded-xl border border-border bg-card p-4 wrap-anywhere sm:p-5"
 								>
 									<div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
 									<div class="min-w-0 flex-1">

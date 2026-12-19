@@ -140,12 +140,14 @@ function parseRange(params: URLSearchParams): StatsRange | null {
 	return lo <= hi ? { from: lo, to: hi } : { from: hi, to: lo };
 }
 
-const toList = (value: string | null, max = 80) =>
-	(value ?? '')
-		.split(',')
-		.map((v) => v.trim())
-		.filter((v) => v !== '' && v !== 'all')
-		.slice(0, max);
+const toList = (value: string | null, max = 80) => [
+	...new Set(
+		(value ?? '')
+			.split(',')
+			.map((v) => v.trim())
+			.filter((v) => v !== '' && v !== 'all')
+	)
+].slice(0, max);
 
 export function parseStatisticsFilters(params: URLSearchParams): StatsFilters {
 	const must = toList(params.get('must'), 20).filter((value): value is StatsRequirement =>
@@ -166,9 +168,27 @@ export function parseStatisticsFilters(params: URLSearchParams): StatsFilters {
 		range: parseRange(params),
 		type: toList(params.get('type')),
 		level: toList(params.get('level'), 4).filter((value) => EVIDENCE_LEVELS.has(value)),
-		asset: toList(params.get('asset'), 12).filter((value) => ASSET_TYPES.has(value)),
-		tactic: toList(params.get('tactic'), 15).filter((value) => ATTACK_TACTIC_NAMES.has(value)),
-		technique: toList(params.get('technique'), 40).filter((value) => ATTACK_ID_RE.test(value)),
+		asset: [
+			...new Set(
+				toList(params.get('asset'), 12)
+					.map((value) => value.toLowerCase())
+					.filter((value) => ASSET_TYPES.has(value))
+			)
+		],
+		tactic: [
+			...new Set(
+				toList(params.get('tactic'), 15)
+					.map((value) => value.toLowerCase())
+					.filter((value) => ATTACK_TACTIC_NAMES.has(value))
+			)
+		],
+		technique: [
+			...new Set(
+				toList(params.get('technique'), 40)
+					.map((value) => value.toUpperCase())
+					.filter((value) => ATTACK_ID_RE.test(value))
+			)
+		],
 		sector: toList(params.get('sector')),
 		org: toList(params.get('org')),
 		victim: toList(params.get('victim')),

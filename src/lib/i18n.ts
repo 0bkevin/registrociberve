@@ -160,6 +160,11 @@ type Dict = {
 		attackTechniquesNote: string;
 		tactic: string;
 		sourceQuote: string;
+		recordedExcerpt: string;
+		evidenceSourceLabel: string;
+		evidenceFromDescription: string;
+		evidenceFromImpact: string;
+		assetEvidenceToggle: string;
 		campaigns: (n: number) => string;
 		exposedRecords: string;
 		affectedPeople: string;
@@ -499,6 +504,11 @@ const es: Dict = {
 		attackTechniquesNote: 'Solo se registran técnicas descritas por una fuente; la confianza depende del origen de esa fuente.',
 		tactic: 'Táctica',
 		sourceQuote: 'Cita de la fuente',
+		recordedExcerpt: 'Extracto registrado de la fuente',
+		evidenceSourceLabel: 'Fuente',
+		evidenceFromDescription: 'Descripción del registro',
+		evidenceFromImpact: 'Impacto del registro',
+		assetEvidenceToggle: 'Ver evidencia de activos',
 		campaigns: (n) => (n === 1 ? 'Campaña' : 'Campañas'),
 		exposedRecords: 'Registros expuestos',
 		affectedPeople: 'Personas afectadas',
@@ -1107,6 +1117,11 @@ const en: Dict = {
 		attackTechniquesNote: 'Only techniques described by a source are recorded; confidence follows that source’s origin.',
 		tactic: 'Tactic',
 		sourceQuote: 'Source quote',
+		recordedExcerpt: 'Recorded source excerpt',
+		evidenceSourceLabel: 'Source',
+		evidenceFromDescription: 'Registry description',
+		evidenceFromImpact: 'Registry impact',
+		assetEvidenceToggle: 'View asset evidence',
 		campaigns: (n) => (n === 1 ? 'Campaign' : 'Campaigns'),
 		exposedRecords: 'Exposed records',
 		affectedPeople: 'Affected people',
