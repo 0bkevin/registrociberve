@@ -18,12 +18,17 @@ CREATE TABLE incident_assets (
 	asset_type asset_type NOT NULL,
 	is_primary boolean NOT NULL DEFAULT false,
 	source_id text REFERENCES incident_evidence_sources(id) ON DELETE SET NULL,
+	evidence_location text,
 	evidence_quote text,
 	created_at timestamptz NOT NULL DEFAULT now(),
 	updated_at timestamptz NOT NULL DEFAULT now(),
 	PRIMARY KEY (incident_id, asset_type),
 	CONSTRAINT incident_assets_evidence_check CHECK (
 		asset_type = 'unknown' OR NULLIF(btrim(evidence_quote), '') IS NOT NULL
+	),
+	CONSTRAINT incident_assets_location_check CHECK (
+		(asset_type = 'unknown' AND evidence_location IS NULL)
+		OR (asset_type <> 'unknown' AND evidence_location IN ('source', 'description', 'impact'))
 	)
 );--> statement-breakpoint
 CREATE UNIQUE INDEX incident_assets_one_primary_idx ON incident_assets (incident_id) WHERE is_primary;--> statement-breakpoint

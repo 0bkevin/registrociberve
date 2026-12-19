@@ -109,6 +109,7 @@ async function distributions(db: PGlite) {
 		techniqueConfidence: await q('select confidence_level::text k, count(*)::int n from registry_incident_attack_techniques group by 1 order by 1'),
 		incidentsWithTechnique: (await db.query<{ n: number }>('select count(distinct incident_id)::int n from registry_incident_attack_techniques')).rows[0].n,
 		campaigns: await q('select c.name k, count(*)::int n from registry_incident_campaigns l join campaigns c on c.id = l.campaign_id group by 1 order by 2 desc, 1'),
+		secondaryEffectRows: (await db.query<{ n: number }>("select count(*)::int n from registry_incident_classifications where not is_primary")).rows[0].n,
 		incidentsWithSecondaryEffect: (await db.query<{ n: number }>("select count(distinct incident_id)::int n from registry_incident_classifications where not is_primary")).rows[0].n
 	};
 }

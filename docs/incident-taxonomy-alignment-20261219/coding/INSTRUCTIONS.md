@@ -134,7 +134,7 @@ path you are given:
 Then run the validator and fix every error until it prints `OK`:
 
 ```sh
-bun run /Users/0bkevin/.t3/worktrees/registrociberve/t3-ba0fa25e-9b3436f4319d4509/.tmp/coding/validate.ts <dossier batch path> <your output path>
+bun run docs/incident-taxonomy-alignment-20261219/coding/validate.ts <dossier batch path> <your output path>
 ```
 
 Work through every dossier carefully; do not template answers. Return a short

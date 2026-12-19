@@ -172,8 +172,15 @@ Migration `0015_taxonomy_alignment` adds four dimensions. The coding protocol,
 coded batches, adjudication and build are in
 `docs/incident-taxonomy-alignment-20261219/`. The rule from this guide still
 applies: never code more than the sources say. `unknown` and an empty list are
-valid, expected answers. Every coded value except an `unknown` asset carries a
-`source_id` from the same incident and a verbatim `evidence_quote`.
+valid, expected answers. Every ATT&CK technique and campaign link carries a
+same-incident `source_id` and a verbatim `evidence_quote` from that stored
+source record (title, relevance, or supported claim). Affected assets (except
+`unknown`) and secondary RSIT effects also require a verbatim quote, sourced
+either from a same-incident evidence source (`evidence_location = 'source'`,
+with `source_id`) or from registry-written `description`/`impact` fields
+(`evidence_location = 'description' | 'impact'`, with `source_id = NULL`, and
+recorded with a `[source]` / `[registry description]` / `[registry impact]`
+prefix in `incident_classifications.rationale`).
 
 ## 9. Affected assets (`incident_assets`)
 
@@ -233,7 +240,7 @@ approximation, not an identity.
 |---|---|---|
 | `actor_type` | STIX 2.1 `threat-actor-type-ov` | `criminal`→`criminal`, `hacktivist`→`activist`, `state_linked`→`nation-state`, `unknown`→`unknown`; `insider`→`insider` (custom open-vocabulary value: STIX only has accidental/disgruntled insiders and the registry does not code intent). |
 | `motivation` | STIX 2.1 `attack-motivation-ov` | `financial`→`personal-gain`, `political`→`ideology`, `notoriety`→`notoriety`, `espionage`→`organizational-gain` (espionage is a goal in STIX, not a motivation), `unknown`→none. |
-| `victim_sector` | STIX 2.1 `industry-sector-ov`; NIS2 (EU) 2022/2555 Annex I/II | See the file for the full table. Sectors outside NIS2 (defence, media, natural persons, education and others without a single equivalent) map to none. ISIC was not adopted because its Rev. 5 section letters could not be verified from a primary source. |
+| `victim_sector` | STIX 2.1 `industry-sector-ov`; NIS2 (EU) 2022/2555 Annex I/II | See the file for the full table. Sectors outside NIS2 or spanning multiple distinct NIS2 subsectors/non-NIS2 entities (such as `finance` — which mixes banks, insurers, exchanges, and payment firms — and `energy_utilities` — which mixes energy and non-energy utilities — alongside defence, media, natural persons, and education) map to `null` rather than inferring an unsupported subsector. ISIC was not adopted because its Rev. 5 section letters could not be verified from a primary source. |
 | `asset_type` | VERIS 1.4.0 `asset.assets.variety` | e.g. `website`→`S - Web application`, `database`→`S - Database`, `email`→`S - Mail`, `ot_ics`→`S - ICS`, `documents`→`M - Documents`; others map to the category's `Unknown`. |
 | `evidence_level` | Admiralty code, information credibility (1–6) | `confirmed`→1, `corroborated`→2, `disputed`→4, `claimed`→6 ("truth cannot be judged"). |
 | ENISA RSIT pair | ENISA RSIT v1.3 (MISP machinetag 1003) | Unchanged; exported as-is. |

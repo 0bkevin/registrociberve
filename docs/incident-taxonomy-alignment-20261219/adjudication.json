@@ -109,6 +109,61 @@
 			"incident": "followup-inter-n0n-data-listing-2026-09-18",
 			"attackId": "T1486",
 			"reason": "SOCRadar documents operator scripts able to encrypt volumes (a capability); it does not report encryption at Inter, and the record states encryption is not established."
+		},
+		{
+			"incident": "el-diario-cms-intrusion-2026-12-05",
+			"attackId": "T1078",
+			"reason": "The cited victim statement documents unauthorized access to editor/author profiles, not that existing valid credentials were used to log in or that this was the initial access vector. T1136 and T1485 remain."
+		}
+	],
+	"remappedSecondaryRsit": [
+		{
+			"incident": "vecert-inter-terroahover-data-claim-2026-10-20",
+			"fromPair": "availability/outage",
+			"toPair": "availability/dos",
+			"reason": "GUIDE.md §2 restricts availability/outage to non-malicious or unknown-cause unavailability and excludes claimed takedowns; TerroahOver explicitly claimed an attack and service interruption."
+		},
+		{
+			"incident": "intt-40m-records-claim-2023-08-25",
+			"fromPair": "availability/outage",
+			"toPair": "availability/dos",
+			"reason": "GUIDE.md §2 classifies claimed malicious takedowns ('plataforma caída' in an alleged attack) as availability/dos rather than availability/outage."
+		},
+		{
+			"incident": "televen-satellite-admin-claim-2024-08-09",
+			"fromPair": "availability/outage",
+			"toPair": "availability/dos",
+			"reason": "Actor claimed deliberate disconnection of a satellite network circuit; classified as claimed malicious disruption (availability/dos) under GUIDE.md §2."
+		},
+		{
+			"incident": "followup-inter-n0n-data-listing-2026-09-18",
+			"fromPair": "availability/outage",
+			"toPair": "availability/dos",
+			"reason": "SOCRadar describes a malicious network disruption against ISP Inter attributed to n0n's campaign; availability/dos matches GUIDE.md §2."
+		},
+		{
+			"incident": "caraota-digital-cyberattack-2017-03-08",
+			"fromPair": "availability/outage",
+			"toPair": "availability/dos",
+			"reason": "Caraota Digital reported a second attack that kept the portal offline for over 13 hours; classified as availability/dos under GUIDE.md §2."
+		},
+		{
+			"incident": "4HlvGdU617QavQC3F1knn",
+			"fromPair": "availability/outage",
+			"toPair": "availability/dos",
+			"reason": "CNE portal downed for several hours as part of The Binary Guardians attack; classified as availability/dos under GUIDE.md §2."
+		},
+		{
+			"incident": "tbguardians-asamblea-nacional-2017-08-07",
+			"fromPair": "availability/outage",
+			"toPair": "availability/dos",
+			"reason": "Site listed as downed during The Binary Guardians attack campaign; classified as availability/dos under GUIDE.md §2."
+		},
+		{
+			"incident": "tbguardians-tsj-2017-08-07",
+			"fromPair": "availability/outage",
+			"toPair": "availability/dos",
+			"reason": "Site listed among downed pages during The Binary Guardians attack campaign; classified as availability/dos under GUIDE.md §2."
 		}
 	],
 	"confidenceOverrides": [

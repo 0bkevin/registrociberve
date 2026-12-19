@@ -1,14 +1,14 @@
 {
 	"input": ".tmp/runtime-vecert-20261219-r2.tar.gz",
 	"output": ".tmp/runtime-taxonomy-20261219-r2.tar.gz",
-	"sha256": "ac6d4856399fc2fc8fc7f84255df41cf4e644aabb8dbde0f1ad9815e2ae1a08a",
+	"sha256": "df36e5140bcde72b18c0f5124010104d4e44f06f289a0f93d4f60c4cad18d082",
 	"inserted": {
 		"drizzle.__drizzle_migrations": 1,
 		"public.incident_classifications": 45,
 		"public.record_translations": 10,
 		"public.campaigns": 10,
 		"public.incident_assets": 486,
-		"public.incident_attack_techniques": 121,
+		"public.incident_attack_techniques": 120,
 		"public.incident_campaigns": 62
 	},
 	"counts": {
@@ -16,7 +16,7 @@
 			"attackers": 136,
 			"campaigns": 10,
 			"incident_assets": 486,
-			"incident_attack_techniques": 121,
+			"incident_attack_techniques": 120,
 			"incident_attackers": 451,
 			"incident_campaigns": 62,
 			"incident_chronology_events": 906,
@@ -82,8 +82,8 @@
 			"T1190 Exploit Public-Facing Application": 7,
 			"T1485 Data Destruction": 6,
 			"T1684.001 Impersonation": 6,
-			"T1078 Valid Accounts": 5,
 			"T1598 Phishing for Information": 5,
+			"T1078 Valid Accounts": 4,
 			"T1486 Data Encrypted for Impact": 4,
 			"T1499 Endpoint Denial of Service": 3,
 			"T1598.004 Spearphishing Voice": 3,
@@ -111,7 +111,7 @@
 		},
 		"tactics": {
 			"impact": 74,
-			"initial-access": 15,
+			"initial-access": 14,
 			"reconnaissance": 9,
 			"stealth": 6,
 			"collection": 2,
@@ -123,7 +123,7 @@
 		},
 		"techniqueConfidence": {
 			"low": 44,
-			"medium": 77
+			"medium": 76
 		},
 		"incidentsWithTechnique": 94,
 		"campaigns": {
@@ -138,6 +138,7 @@
 			"Operación Hecatombe Venezuela (2026)": 1,
 			"Operación Venezuela / #OpCantv (2011)": 1
 		},
+		"secondaryEffectRows": 47,
 		"incidentsWithSecondaryEffect": 43
 	}
 }

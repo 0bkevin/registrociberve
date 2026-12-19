@@ -40,10 +40,17 @@ only.
    reproducible byte for byte and is not committed.
 2. **Coding.** Each batch was coded by an AI coder (Claude) following
    `coding/INSTRUCTIONS.md`. The coders worked only from the dossier text,
-   without web access or outside knowledge. Every value needs a source of the
-   same incident and a verbatim quote.
+   without web access or outside knowledge. Every ATT&CK technique and campaign
+   link requires a same-incident `source_id` and a verbatim quote from that
+   stored source record; affected assets (except `unknown`) and secondary RSIT
+   effects require a verbatim quote from a stored source (`where: "source"`,
+   172/403 known assets and 42/45 added secondary RSIT rows) or from the
+   registry-written `description`/`impact` fields (`source_id = NULL`,
+   explicitly recorded in `incident_assets.evidence_location` and
+   `incident_classifications.rationale`).
 3. **Validation.** `coding/validate.ts` checks that:
-   - each quote is a verbatim substring of the cited field;
+   - each quote is an exact case-sensitive, whitespace-preserving contiguous
+     substring of the cited field;
    - the source belongs to the incident;
    - the ATT&CK ID exists in v20.1 (`coding/attack-20.1-techniques.json`,
      extracted from the official bundle) and the tactic belongs to that
@@ -59,12 +66,20 @@ only.
      Spanish and an English description;
    - "Operación David" was dropped, because it was a military raid, not a
      cyber operation;
-   - 3 techniques were dropped;
+   - 4 techniques were dropped (including `T1078` on El Diario, where the source
+     documents unauthorized profile access without establishing credential-based
+     initial access);
+   - 8 secondary `availability/outage` assignments describing claimed or
+     acknowledged malicious takedowns were remapped to `availability/dos` under
+     `GUIDE.md` §2;
    - 1 technique's confidence was lowered.
 5. **Build.** `build-apply-sql.ts` generates `apply-taxonomy.sql`. The script
    runs as a single transaction and asserts the expected counts and that every
    cited source belongs to its incident. Technique and secondary-effect
-   confidence is derived from the cited source's `evidence_origin`.
+   confidence is derived from the cited source's `evidence_origin`. Asset
+   evidence location (`source` / `description` / `impact`) and secondary RSIT
+   evidence rationales (`[source|registry description|registry impact] <quote>`)
+   are persisted in the database.
 6. **Snapshot.** `prepare-snapshot.ts IN.tar.gz OUT.tar.gz` performs these
    steps:
    - checks the input hash;
@@ -75,7 +90,7 @@ only.
 
    Pass `WRITE_MANIFEST=1` to record a new manifest. The run is in
    `prepare-report.json`; the output was `runtime-taxonomy-20261219-r2`
-   (SHA-256 `ac6d4856…`). The archive bytes differ on every run, so the count
+   (SHA-256 `df36e514…`). The archive bytes differ on every run, so the count
    manifest, not the hash, is the reproducibility check.
 
 ```sh
@@ -89,10 +104,10 @@ bun docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts .tmp/runtime-v
 
 | Dimension | Rows | Incidents covered |
 |---|---|---|
-| Assets | 486 (one primary each) | 440 |
-| ATT&CK techniques | 121 (32 distinct; 77 medium, 44 low confidence) | 94 |
+| Assets | 486 (one primary each; 172 source-backed, 231 registry-text, 83 unknown) | 440 |
+| ATT&CK techniques | 120 (32 distinct; 76 medium, 44 low confidence) | 94 |
 | Campaigns | 10 campaigns, 62 links | 61 |
-| Secondary RSIT effects | 45 (plus 1 pre-existing) | 43 |
+| Secondary RSIT effects | 47 (45 new + 2 pre-existing) | 43 |
 
 - **Primary asset:**
 
@@ -115,7 +130,7 @@ bun docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts .tmp/runtime-v
   | Tactic | Incidents |
   |---|---|
   | impact | 74 |
-  | initial-access | 15 |
+  | initial-access | 14 |
   | reconnaissance | 9 |
   | stealth | 6 |
   | collection | 2 |

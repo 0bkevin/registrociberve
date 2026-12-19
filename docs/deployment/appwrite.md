@@ -4,7 +4,24 @@ The production target is Appwrite Cloud in the New York region. It uses the
 GitHub Student Education organization and does not require the paid Appwrite
 PostgreSQL add-on.
 
-## Current release (2026-11-05)
+## Prepared release — taxonomy alignment (migration 0015, NOT yet activated)
+
+This branch prepares the [taxonomy alignment](../incident-taxonomy-alignment-20261219/README.md)
+(migration `0015_taxonomy_alignment`) on top of the current production runtime
+`runtime-vecert-20261219-r2`. It has **not** been uploaded or activated on
+Appwrite yet.
+
+- **Input runtime (current production):** `runtime-vecert-20261219-r2`, SHA-256 `df27ff42b38d79785bc4ec0b03a46d37d96e40c367b33a23c5ecfb35e3991d94` (Site deployment `6b26b3b56145a166f26e`, archive table `registry_vecert_20261219_r2`).
+- **Prepared runtime artifact:** `runtime-taxonomy-20261219-r2`, SHA-256 `df36e5140bcde72b18c0f5124010104d4e44f06f289a0f93d4f60c4cad18d082` (20 tables, 16 public registry views; 440 public incidents, 486 assets, 120 ATT&CK v20.1 techniques across 94 incidents, 10 campaigns / 62 links, 47 secondary RSIT rows across 43 incidents).
+- **Archive coverage:** `scripts/migrate-postgres-archive-to-appwrite.ts` now exports all 20 tables (including `campaigns`, `incident_assets`, `incident_attack_techniques`, `incident_campaigns`) and asserts exact parity with `docs/incident-registry-counts.json`.
+- **Pre-activation checks:**
+  1. Upload `runtime-taxonomy-20261219-r2.tar.gz` to Storage bucket `database-backups`, download again and confirm SHA-256.
+  2. Create a new private archive table (`registry_taxonomy_20261219_r2`) and run `scripts/migrate-postgres-archive-to-appwrite.ts`.
+  3. Run `scripts/check-registry-snapshot.ts` (compares all 20 tables and 16 registry views against PostgreSQL and verifies zero dangling/cross-incident `source_id` references across all 6 source-bearing tables).
+  4. Set `APPWRITE_SNAPSHOT_FILE_ID=runtime-taxonomy-20261219-r2` and `APPWRITE_ARCHIVE_TABLE_ID=registry_taxonomy_20261219_r2`, deploy, and verify `/`, `/incidentes`, `/campanas`, `/estadisticas`, `/estadisticas/datos`, `/api/stix`, `/api/dataset`, `/acerca`, and `/sitemap.xml`.
+- **Rollback pairing:** reactivate deployment `6b26b3b56145a166f26e` and restore `APPWRITE_SNAPSHOT_FILE_ID=runtime-vecert-20261219-r2` and `APPWRITE_ARCHIVE_TABLE_ID=registry_vecert_20261219_r2`.
+
+## Previous release log (2026-11-05)
 
 Deployment `6aebc8750c77239a7914` was activated on 2026-11-05. It ships the [classification model](../incident-classification-20261104/README.md) together with migration 0014.
 

@@ -20,6 +20,7 @@ type Adjudication = {
 	campaigns: { id: string; name: string; aliases: string[]; codedNames: string[]; description: string; descriptionEn: string }[];
 	droppedCampaignNames: { name: string }[];
 	droppedTechniques: { incident: string; attackId: string }[];
+	remappedSecondaryRsit?: { incident: string; fromPair: string; toPair: string }[];
 	confidenceOverrides: { incident: string; attackId: string; confidence: 'low' | 'medium' | 'high' }[];
 };
 
@@ -50,9 +51,22 @@ for (const c of adjudication.campaigns) for (const n of c.codedNames) {
 }
 const droppedNames = new Set(adjudication.droppedCampaignNames.map((d) => d.name));
 const droppedTechniques = new Set(adjudication.droppedTechniques.map((d) => `${d.incident}\u0000${d.attackId}`));
+const remappedSecondary = new Map(
+	(adjudication.remappedSecondaryRsit ?? []).map((r) => [`${r.incident}\u0000${r.fromPair}`, r.toPair])
+);
 const overrides = new Map(adjudication.confidenceOverrides.map((o) => [`${o.incident}\u0000${o.attackId}`, o.confidence]));
 const usedDrops = new Set<string>();
+const usedRemaps = new Set<string>();
 const usedOverrides = new Set<string>();
+const rationaleOf = (e: Evidence) => {
+	const prefix =
+		e.where === 'source'
+			? '[source]'
+			: e.where === 'description'
+				? '[registry description]'
+				: '[registry impact]';
+	return `${prefix} ${e.quote}`;
+};
 
 const assetRows: string[] = [];
 const techniqueRows: string[] = [];
@@ -60,7 +74,10 @@ const campaignLinkRows: string[] = [];
 const secondaryRows: string[] = [];
 for (const item of coded) {
 	for (const a of item.assets) {
-		assetRows.push(`(${q(item.id)}, ${q(a.asset_type)}::asset_type, ${a.primary}, ${q(sourceOf(a.evidence))}, ${q(a.evidence?.quote ?? null)})`);
+		const location = a.asset_type === 'unknown' ? null : (a.evidence?.where ?? null);
+		assetRows.push(
+			`(${q(item.id)}, ${q(a.asset_type)}::asset_type, ${a.primary}, ${q(sourceOf(a.evidence))}, ${q(location)}, ${q(a.evidence?.quote ?? null)})`
+		);
 	}
 	for (const t of item.techniques ?? []) {
 		const key = `${item.id}\u0000${t.attack_id}`;
@@ -86,13 +103,17 @@ for (const item of coded) {
 		campaignLinkRows.push(`(${q(item.id)}, ${q(campaignId)}, ${q(c.evidence.source_id)}, ${q(c.evidence.quote)})`);
 	}
 	for (const s of item.secondary_rsit ?? []) {
-		const [category, subcategory] = s.pair.split('/');
+		const remapKey = `${item.id}\u0000${s.pair}`;
+		const finalPair = remappedSecondary.get(remapKey) ?? s.pair;
+		if (remappedSecondary.has(remapKey)) usedRemaps.add(remapKey);
+		const [category, subcategory] = finalPair.split('/');
 		secondaryRows.push(
-			`(${q(hashId('rsit-secondary', item.id, s.pair))}, ${q(item.id)}, ${q(category)}, ${q(subcategory)}, ${q(sourceOf(s.evidence))})`
+			`(${q(hashId('rsit-secondary', item.id, finalPair))}, ${q(item.id)}, ${q(category)}, ${q(subcategory)}, ${q(sourceOf(s.evidence))}, ${q(rationaleOf(s.evidence))})`
 		);
 	}
 }
 assert.equal(usedDrops.size, adjudication.droppedTechniques.length, 'A dropped technique was not found');
+assert.equal(usedRemaps.size, (adjudication.remappedSecondaryRsit ?? []).length, 'A remapped secondary RSIT pair was not found');
 assert.equal(usedOverrides.size, adjudication.confidenceOverrides.length, 'A confidence override was not found');
 
 const campaignRows = adjudication.campaigns.map(
@@ -133,7 +154,7 @@ BEGIN
 END $$;
 
 -- 1. Affected assets (VERIS-aligned).
-INSERT INTO incident_assets (incident_id, asset_type, is_primary, source_id, evidence_quote) VALUES
+INSERT INTO incident_assets (incident_id, asset_type, is_primary, source_id, evidence_location, evidence_quote) VALUES
 ${assetRows.join(',\n')};
 
 -- 2. ATT&CK ${attack.version} techniques. Confidence derives from the cited source's
@@ -157,12 +178,13 @@ INSERT INTO record_translations (id, record_type, record_id, field_name, source_
 ${translationRows.join(',\n')};
 
 -- 4. Secondary effects as non-primary official RSIT rows.
-CREATE TEMP TABLE tx_secondary (id text, incident_id text, category text, subcategory text, source_id text) ON COMMIT DROP;
+CREATE TEMP TABLE tx_secondary (id text, incident_id text, category text, subcategory text, source_id text, rationale text) ON COMMIT DROP;
 INSERT INTO tx_secondary VALUES
 ${secondaryRows.join(',\n')};
-INSERT INTO incident_classifications (id, incident_id, taxonomy, taxonomy_version, category, subcategory, is_primary, confidence_level, source_id)
+INSERT INTO incident_classifications (id, incident_id, taxonomy, taxonomy_version, category, subcategory, is_primary, confidence_level, rationale, source_id)
 SELECT x.id, x.incident_id, 'ENISA_RSIT', '1003', x.category::incident_classification_category, x.subcategory, false,
 	CASE WHEN s.evidence_origin IN ('victim_or_authority', 'independent') THEN 'medium' WHEN s.id IS NULL THEN 'unknown' ELSE 'low' END::confidence_level,
+	x.rationale,
 	x.source_id
 FROM tx_secondary x
 LEFT JOIN incident_evidence_sources s ON s.id = x.source_id AND s.incident_id = x.incident_id;

@@ -125,11 +125,11 @@ try {
 	await sql`INSERT INTO incident_attackers (incident_id, attacker_id, incident_role, attribution_basis, attribution_confidence)
 		VALUES ('registry-scope-fixture', 'registry-attacker-fixture', 'perpetrator', 'actor_claim', 'low')`;
 	// Migration 0015 taxonomy tables follow public scope immediately.
-	await sql`INSERT INTO incident_assets (incident_id, asset_type, is_primary, source_id, evidence_quote)
-		VALUES ('registry-scope-fixture', 'website', true, 'registry-source-fixture', 'Fixture evidence')`;
-	await sql`INSERT INTO incident_attack_techniques (id, incident_id, technique_id, technique_name, tactic, confidence, source_id, evidence_quote)
-		VALUES ('registry-technique-fixture', 'registry-scope-fixture', 'T1498', 'Network Denial of Service', 'impact', 'low', 'registry-source-fixture', 'Fixture evidence')`;
-	await sql`INSERT INTO campaigns (id, slug, name) VALUES ('registry-campaign-fixture', 'registry-campaign-fixture', 'Fixture Campaign')`;
+	await sql`INSERT INTO incident_assets (incident_id, asset_type, is_primary, source_id, evidence_location, evidence_quote)
+		VALUES ('registry-scope-fixture', 'website', true, 'registry-source-fixture', 'source', 'Fixture evidence')`;
+	await sql`INSERT INTO incident_attack_techniques (id, incident_id, attack_id, attack_name, tactic, attack_version, source_id, evidence_quote, confidence_level)
+		VALUES ('registry-technique-fixture', 'registry-scope-fixture', 'T1498', 'Network Denial of Service', 'impact', '20.1', 'registry-source-fixture', 'Fixture evidence', 'low')`;
+	await sql`INSERT INTO campaigns (id, name, description) VALUES ('registry-campaign-fixture', 'Fixture Campaign', 'Fixture description')`;
 	await sql`INSERT INTO incident_campaigns (incident_id, campaign_id, source_id, evidence_quote)
 		VALUES ('registry-scope-fixture', 'registry-campaign-fixture', 'registry-source-fixture', 'Fixture evidence')`;
 	assert.equal((await sql`SELECT count(*)::int AS n FROM main_registry_incidents WHERE id = 'registry-scope-fixture'`)[0].n, 1);

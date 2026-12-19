@@ -695,6 +695,7 @@ export const incidentAssets = pgTable(
 		assetType: assetTypeEnum('asset_type').notNull(),
 		isPrimary: boolean('is_primary').notNull().default(false),
 		sourceId: text('source_id').references(() => incidentEvidenceSources.id, { onDelete: 'set null' }),
+		evidenceLocation: text('evidence_location'),
 		evidenceQuote: text('evidence_quote'),
 		...timestamps
 	},

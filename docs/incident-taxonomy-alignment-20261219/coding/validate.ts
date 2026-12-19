@@ -1,6 +1,6 @@
 /**
  * Validate a coding output against its dossier batch.
- * bun run .tmp/coding/validate.ts <batch.json> <output.json>
+ * bun run docs/incident-taxonomy-alignment-20261219/coding/validate.ts <batch.json> <output.json>
  */
 import { dirname, join } from 'node:path';
 
@@ -51,7 +51,6 @@ export const RSIT_PAIRS = new Set([
 	'vulnerable/information_disclosure', 'vulnerable/vulnerable_system', 'other/other', 'other/undetermined'
 ]);
 
-const norm = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase();
 const errors: string[] = [];
 const fail = (id: string, msg: string) => errors.push(`${id}: ${msg}`);
 
@@ -59,19 +58,18 @@ function checkEvidence(d: Dossier, ev: Evidence | undefined, label: string, sour
 	if (!ev || typeof ev !== 'object') return fail(d.id, `${label} missing evidence`);
 	const quote = typeof ev.quote === 'string' ? ev.quote : '';
 	if (quote.trim().length < 5 || quote.length > 200) return fail(d.id, `${label} quote must be 5–200 chars`);
-	const q = norm(quote);
 	if (ev.where === 'source') {
 		const src = (d.sources ?? []).find((s) => s.id === ev.source_id);
 		if (!src) return fail(d.id, `${label} source_id ${String(ev.source_id)} is not a source of this incident`);
 		const fields = [src.title ?? '', src.relevance ?? '', ...(src.claims ?? [])];
-		if (!fields.some((f) => norm(f).includes(q))) fail(d.id, `${label} quote not found verbatim in source ${src.id}: "${quote}"`);
+		if (!fields.some((f) => f.includes(quote))) fail(d.id, `${label} quote not found verbatim in source ${src.id}: "${quote}"`);
 	} else if (sourceOnly) {
 		fail(d.id, `${label} evidence must use where: "source"`);
 	} else if (ev.where === 'description') {
-		if (!norm(d.description ?? '').includes(q)) fail(d.id, `${label} quote not found in description: "${quote}"`);
+		if (!(d.description ?? '').includes(quote)) fail(d.id, `${label} quote not found verbatim in description: "${quote}"`);
 	} else if (ev.where === 'impact') {
 		const fields = [d.impact?.summary ?? '', ...(d.impact?.systems ?? [])];
-		if (!fields.some((f) => norm(f).includes(q))) fail(d.id, `${label} quote not found in impact: "${quote}"`);
+		if (!fields.some((f) => f.includes(quote))) fail(d.id, `${label} quote not found verbatim in impact: "${quote}"`);
 	} else {
 		fail(d.id, `${label} evidence.where must be source, description or impact`);
 	}
