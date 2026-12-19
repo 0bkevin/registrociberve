@@ -87,6 +87,6 @@
 			onerror={() => (failed = true)}
 		/>
 	{:else}
-		<span class="max-w-full truncate px-1">{initials}</span>
+		<span class={cn('max-w-full truncate', size === 'xs' ? 'tracking-normal' : 'px-1')}>{initials}</span>
 	{/if}
 </span>
