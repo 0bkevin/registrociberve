@@ -1,0 +1,117 @@
+{
+	"note": "Rulings applied on top of coding/output/*.json by build-apply-sql.ts. Every coded value not listed here is accepted as coded (each passed validate.ts: verbatim quote in the stored source or registry text).",
+	"campaigns": [
+		{
+			"id": "campaign-the-binary-guardians-2017",
+			"name": "The Binary Guardians (2017)",
+			"aliases": ["Campaña de The Binary Guardians contra portales gubernamentales"],
+			"codedNames": [
+				"Campaña de The Binary Guardians contra portales gubernamentales",
+				"Campaña de The Binary Guardians contra portales venezolanos (7 de agosto de 2017)"
+			],
+			"description": "Campaña reivindicada por The Binary Guardians entre el 31 de julio y el 7 de agosto de 2017 contra decenas de portales del Estado y de empresas en Venezuela. La prensa publicó listas de sitios desfigurados o caídos; varias víctimas sólo constan en esas listas.",
+			"descriptionEn": "Campaign claimed by The Binary Guardians between 31 July and 7 August 2017 against dozens of Venezuelan state and company websites. The press published lists of defaced or downed sites; several victims appear only in those lists."
+		},
+		{
+			"id": "campaign-anonymous-cyber-hunters-2024",
+			"name": "Anonymous y Cyber Hunters, campaña poselectoral (2024)",
+			"aliases": ["#OpVenezuela (2024)", "Campaña Anonymous/Cyber Hunters contra portales del gobierno venezolano (2024)"],
+			"codedNames": [
+				"Campaña Anonymous/Cyber Hunters contra portales del gobierno venezolano (2024)",
+				"#OpVenezuela"
+			],
+			"description": "Reivindicaciones de Anonymous y Cyber Hunters tras la elección presidencial de julio de 2024, que presentaron más de 325 sitios del Estado venezolano como atacados o caídos. Check Point la describió como una reanudación de #OpVenezuela.",
+			"descriptionEn": "Claims by Anonymous and Cyber Hunters after the July 2024 presidential election, which presented more than 325 Venezuelan state websites as attacked or down. Check Point described it as a renewed #OpVenezuela."
+		},
+		{
+			"id": "campaign-glorysec-opvenezuela-2024",
+			"name": "#OPVenezuela de GlorySec (2024)",
+			"aliases": ["#OPVenezuela"],
+			"codedNames": ["#OPVenezuela"],
+			"description": "Campaña anunciada por GlorySec entre abril y mayo de 2024 contra sitios web venezolanos, distinta de la campaña poselectoral de Anonymous y Cyber Hunters.",
+			"descriptionEn": "Campaign announced by GlorySec between April and May 2024 against Venezuelan websites, distinct from the post-election Anonymous and Cyber Hunters campaign."
+		},
+		{
+			"id": "campaign-glorysec-opterrorism-2024",
+			"name": "#OPTerrorism de GlorySec (2024)",
+			"aliases": ["#OPTerrorism"],
+			"codedNames": ["#OPTerrorism"],
+			"description": "Marcador de operación que GlorySec mostró en las páginas alteradas de sitios venezolanos en abril de 2024.",
+			"descriptionEn": "Operation marker that GlorySec displayed on altered pages of Venezuelan websites in April 2024."
+		},
+		{
+			"id": "campaign-n33-2011",
+			"name": "N33 (2011)",
+			"aliases": ["Campaña N33"],
+			"codedNames": ["Campaña N33"],
+			"description": "Serie de tomas de cuentas de Twitter de periodistas y figuras críticas del gobierno, reivindicadas por N33 entre agosto y septiembre de 2011.",
+			"descriptionEn": "Series of Twitter account takeovers of journalists and government critics, claimed by N33 between August and September 2011."
+		},
+		{
+			"id": "campaign-op15o-2013",
+			"name": "#Op15O (2013)",
+			"aliases": ["#Op15O"],
+			"codedNames": ["#Op15O"],
+			"description": "Operación de Anonymous Venezuela del 15 y 16 de octubre de 2013, con desfiguraciones reivindicadas de sitios policiales y militares.",
+			"descriptionEn": "Anonymous Venezuela operation of 15–16 October 2013, with claimed defacements of police and military websites."
+		},
+		{
+			"id": "campaign-opcantv-2011",
+			"name": "Operación Venezuela / #OpCantv (2011)",
+			"aliases": ["#OpCantv", "Operación Venezuela"],
+			"codedNames": ["Operación Venezuela"],
+			"description": "Operación bajo la que la cuenta smoke_ve, vinculada a SwichSmoke, publicó en julio de 2011 presuntos datos de CANTV y mensajes de Movilnet.",
+			"descriptionEn": "Operation under which the smoke_ve account, linked to SwichSmoke, published alleged CANTV data and Movilnet messages in July 2011."
+		},
+		{
+			"id": "campaign-extractivistleaks-2022",
+			"name": "ExtractivistLeaks (2022)",
+			"aliases": ["ExtractivistLeaks"],
+			"codedNames": ["ExtractivistLeaks"],
+			"description": "Publicación atribuida a Guacamaya en agosto de 2022 de correos y documentos de empresas extractivas de América Latina.",
+			"descriptionEn": "Release attributed to Guacamaya in August 2022 of e-mails and documents from Latin American extractive companies."
+		},
+		{
+			"id": "campaign-hecatombe-venezuela-2026",
+			"name": "Operación Hecatombe Venezuela (2026)",
+			"aliases": ["Operation Hecatombe", "OpHecatombeVzla"],
+			"codedNames": ["Operación Hecatombe Venezuela"],
+			"description": "Operación anunciada en mayo de 2026 por GordonFreeman, Izanagi y YoSoyGroot/L4TAMFUCKERS, que alegó la extracción de datos de registros públicos venezolanos.",
+			"descriptionEn": "Operation announced in May 2026 by GordonFreeman, Izanagi and YoSoyGroot/L4TAMFUCKERS, which alleged data extraction from Venezuelan public registries."
+		},
+		{
+			"id": "campaign-opzerocorruptionvzla-2026",
+			"name": "#OpZeroCorruptionVzla (2026)",
+			"aliases": ["#OpZeroCorruptionVzla"],
+			"codedNames": ["#OpZeroCorruptionVzla"],
+			"description": "Campaña reivindicada por BlackHexBrotherHood en diciembre de 2026 contra portales de gobiernos regionales venezolanos.",
+			"descriptionEn": "Campaign claimed by BlackHexBrotherHood in December 2026 against Venezuelan regional government websites."
+		}
+	],
+	"droppedCampaignNames": [
+		{
+			"name": "Operación David",
+			"reason": "Operación David names the August 2017 Fuerte Paramacay military raid, not a cyber operation. The defacements were made in its name; both incidents are already linked to The Binary Guardians (2017)."
+		}
+	],
+	"droppedTechniques": [
+		{
+			"incident": "kapustkiy-gdc-data-breach-2017-01-14",
+			"attackId": "T1087.001",
+			"reason": "The quote shows /etc/passwd read through LFI (already coded as T1190), not account discovery."
+		},
+		{
+			"incident": "iiwunlOOwoRd-OiN89pXM",
+			"attackId": "T1213.003",
+			"reason": "\"Gracias por los códigos\" does not state how the repositories were accessed."
+		}
+	],
+	"confidenceOverrides": [
+		{
+			"incident": "dark-caracal-venezuela-comms-2026-06",
+			"attackId": "T1566",
+			"confidence": "low",
+			"reason": "The researcher states that phishing is inferred; the original e-mail/SVG was not recovered."
+		}
+	]
+}
