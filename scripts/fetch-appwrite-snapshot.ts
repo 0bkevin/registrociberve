@@ -1,4 +1,5 @@
 import { PGlite } from '@electric-sql/pglite';
+import { REQUIRED_REGISTRY_VIEWS } from '../src/lib/server/db/registry-views';
 
 const endpoint =
 	process.env.APPWRITE_SITE_API_ENDPOINT ??
@@ -36,10 +37,12 @@ const bytes = Buffer.from(await response.arrayBuffer());
 // Reject a stale pre-inclusion archive during the build, before deployment.
 const database = await PGlite.create(undefined, { loadDataDir: new Blob([bytes]) });
 try {
-	const { rows } = await database.query<{ ready: boolean }>(
-		"SELECT to_regclass('public.main_registry_incidents') IS NOT NULL AS ready"
-	);
-	if (!rows[0]?.ready) throw new Error('Appwrite snapshot predates registry inclusion. Upload the rebuilt archive and set APPWRITE_SNAPSHOT_FILE_ID before building this release.');
+	for (const view of REQUIRED_REGISTRY_VIEWS) {
+		const { rows } = await database.query<{ present: boolean }>('SELECT to_regclass($1) IS NOT NULL AS present', [`public.${view}`]);
+		if (!rows[0]?.present) {
+			throw new Error(`Appwrite snapshot is missing required registry view (${view}). Upload the migration-0015 archive and set APPWRITE_SNAPSHOT_FILE_ID before building this release.`);
+		}
+	}
 	for (const [table, count] of Object.entries(expected.tables)) {
 		if (!/^[a-z_]+$/.test(table) || !Number.isSafeInteger(count) || count < 0) throw new Error('Invalid snapshot count manifest');
 		const { rows } = await database.query<{ count: number }>(`SELECT count(*)::int AS count FROM public."${table}"`);

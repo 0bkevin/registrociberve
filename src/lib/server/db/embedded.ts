@@ -2,6 +2,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { drizzle } from 'drizzle-orm/pglite';
 
 import { embeddedDatabaseSnapshot } from './snapshot.generated';
+import { REQUIRED_TAXONOMY_VIEWS } from './registry-views';
 import * as schema from './schema';
 
 type SqlQuery = Parameters<ReturnType<typeof drizzle>['execute']>[0];
@@ -19,6 +20,9 @@ async function createDatabase() {
 	await client.exec('SET search_path TO public, drizzle');
 	// Never serve this release against a pre-inclusion snapshot. Migrations are
 	// applied to the reviewed source before snapshot generation, not at runtime.
+	const taxonomyChecks = REQUIRED_TAXONOMY_VIEWS.map(
+		(view) => `to_regclass('public.${view}') IS NOT NULL`
+	).join(' AND ');
 	const { rows } = await client.query<{ ready: boolean; classified: boolean; aligned: boolean }>(`
 		SELECT
 			to_regclass('public.main_registry_incidents') IS NOT NULL AS ready,
@@ -26,7 +30,7 @@ async function createDatabase() {
 				SELECT 1 FROM information_schema.columns
 				WHERE table_schema = 'public' AND table_name = 'main_registry_incidents' AND column_name = 'evidence_level'
 			) AS classified,
-			to_regclass('public.registry_incident_attack_techniques') IS NOT NULL AS aligned
+			(${taxonomyChecks}) AS aligned
 	`);
 	if (!rows[0]?.ready) {
 		await client.close();
