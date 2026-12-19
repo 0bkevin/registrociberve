@@ -4,8 +4,8 @@
 	"seed": 20261219,
 	"fraction": 0.2,
 	"snapshot": {
-		"file": "runtime-taxonomy-20261219.tar.gz",
-		"sha256": "b7275dd3fa9a0ca37254e687df7f0481e9e5665296321616f890f44ddb6de5de"
+		"file": "runtime-taxonomy-20261219-r2.tar.gz",
+		"sha256": "df36e5140bcde72b18c0f5124010104d4e44f06f289a0f93d4f60c4cad18d082"
 	},
 	"population": 440,
 	"n": 88,

@@ -62,6 +62,15 @@ describe('Krippendorff alpha', () => {
 	test('systematic disagreement is negative', () => {
 		expect(nominalAlpha([['a', 'b', 'a', 'b'], ['b', 'a', 'b', 'a']]).alpha).toBeLessThan(0);
 	});
+
+	test('nominal key does not conflate number 1 and string "1"', () => {
+		const mixed: (number | string)[][] = [
+			[1, '1', 1, '1'],
+			['1', 1, '1', 1]
+		];
+		const r = nominalAlpha(mixed);
+		expect(r.alpha).toBeLessThan(0);
+	});
 });
 
 describe('MASI distance and alpha', () => {

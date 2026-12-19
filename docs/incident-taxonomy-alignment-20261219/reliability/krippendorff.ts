@@ -59,7 +59,11 @@ export type AlphaResult = {
  * Krippendorff's alpha. `key` maps a value to a string identity (needed for
  * sets); values with the same key must have distance 0.
  */
-export function alpha<T>(data: Data<T>, distance: Distance<T>, key: (v: T) => string = (v) => String(v)): AlphaResult {
+export function alpha<T>(
+	data: Data<T>,
+	distance: Distance<T>,
+	key: (v: T) => string = (v) => `${typeof v}:${String(v)}`
+): AlphaResult {
 	const nUnits = Math.max(0, ...data.map((row) => row.length));
 	const index = new Map<string, number>();
 	const values: T[] = [];
