@@ -1,0 +1,1659 @@
+[
+ {
+  "id": "FxsgaGcmW9GkdNHNtYNLa",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "supuesta base de datos de clientes de CANTV"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Operación Venezuela",
+    "evidence": {
+     "where": "source",
+     "source_id": "6yqphLgYJuPjfi4_CEMDU",
+     "quote": "Operación Venezuela / #OpCantv"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "El actor mencionó Pangolin e inyección, pero el registro no permite atribuir esa técnica al acceso; no se codifica T1190. La base de datos es alegada por el actor."
+ },
+ {
+  "id": "n33-ibeyise-pacheco-twitter-2011-09",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter"
+    }
+   },
+   {
+    "asset_type": "email",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de correo electrónico"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña N33",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-n33-ibeyise-pacheco-twitter-2011-09-1",
+     "quote": "Ibéyise Pacheco como víctima de la campaña"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Phishing solo se consideró probable a escala de campaña; no se codifica técnica para esta víctima."
+ },
+ {
+  "id": "n33-leonardo-padron-twitter-2011-09",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter"
+    }
+   },
+   {
+    "asset_type": "email",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuentas de correo electrónico"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1078",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-n33-leonardo-padron-twitter-2011-09-2",
+     "quote": "robo de contraseña y bloqueo de su cuenta de Twitter"
+    },
+    "note": "AP reporta contraseña robada usada para tomar la cuenta; el modo de robo no se estableció."
+   },
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-n33-leonardo-padron-twitter-2011-09-2",
+     "quote": "robo de contraseña y bloqueo de su cuenta de Twitter"
+    }
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "Campaña N33",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-n33-leonardo-padron-twitter-2011-09-1",
+     "quote": "N33 se atribuyó públicamente el hackeo de la cuenta de Padrón"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Phishing solo probable a escala de campaña según Twitter/Google; no se codifica T1566."
+ },
+ {
+  "id": "n33-berenice-gomez-twitter-2011-09",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter"
+    }
+   },
+   {
+    "asset_type": "email",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "dos cuentas de correo electrónico"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-n33-berenice-gomez-twitter-2011-09-2",
+     "quote": "denunciaron la pérdida de sus cuentas ante el CICPC"
+    }
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "Campaña N33",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-n33-berenice-gomez-twitter-2011-09-1",
+     "quote": "Berenice Gómez como víctima de la campaña"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Método de acceso no establecido para esta víctima."
+ },
+ {
+  "id": "n33-rocio-san-miguel-twitter-2011-09",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña N33",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-n33-rocio-san-miguel-twitter-2011-09-2",
+     "quote": "Rocío San Miguel incluida en la tabla de casos N33"
+    }
+   }
+  ],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/data_leak",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-n33-rocio-san-miguel-twitter-2011-09-1",
+     "quote": "fotografías y documentos personales, insultos y amenazas contra ella aparecieron en el feed de N33"
+    }
+   }
+  ],
+  "note": "La procedencia de los documentos publicados no se estableció; el vector individual es desconocido."
+ },
+ {
+  "id": "anonvz-atmb-op15o-defacement-2013-10-16",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público etm.mil.ve"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-3",
+     "quote": "etm.mil.ve mostró una página de desfiguración de Anonymous Venezuela"
+    }
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "#Op15O",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-anonvz-atmb-op15o-defacement-2013-10-16-1",
+     "quote": "Anonymous Venezuela reivindicó desfiguraciones de sitios policiales y militares durante #Op15O"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "HackRead enumera etm.mil.ve entre los objetivos de #Op15O; método inicial no publicado."
+ },
+ {
+  "id": "anonvz-policia-vargas-op15o-defacement-2013-10-16",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público policiamunicipalvargas.gob.ve"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-anonvz-policia-vargas-op15o-defacement-2013-10-16-1",
+     "quote": "afirma que el sitio mostraba una página de desfiguración al publicarse"
+    }
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "#Op15O",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-anonvz-policia-vargas-op15o-defacement-2013-10-16-1",
+     "quote": "HackRead reportó desfiguraciones reivindicadas por Anonymous Venezuela durante #Op15O"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Sin espejo directo; la desfiguración y el vínculo con #Op15O descansan en reportes de prensa que enumeran el dominio."
+ },
+ {
+  "id": "lulzsecperu-psuv-twitter-takeover-2014-02-14",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta oficial de Twitter @PartidoPSUV"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La descripción vincula los mensajes a #OpVenezuela, pero ninguna fuente almacenada lo dice, así que no se enlaza la campaña; método de acceso desconocido."
+ },
+ {
+  "id": "VbBnnVqDdj0gSjelvD4dy",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público www.cantv.com.ve (resultado técnico no verificado)"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Solo hay reclamos del actor («HACKEADA Y ERRADICADA», «Down») sin descripción del método ni confirmación; no se codifica defacement ni DoS."
+ },
+ {
+  "id": "lBwyzh4PJw43goq0TcTXq",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @LuisChataing"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "pkVPb5NV0RazU_5moWdbC",
+     "quote": "reporta que @LuisChataing perdió el control de su cuenta el 11 de febrero de 2016"
+    },
+    "note": "Pérdida temporal de control por el titular; método de acceso desconocido."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las conversaciones de WhatsApp publicadas no están autenticadas (una fuente las califica de ficticias), por lo que no se añade filtración secundaria."
+ },
+ {
+  "id": "go4OXc2UOWw2XMqkFSBAZ",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta personal de Facebook"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las supuestas comunicaciones privadas de correo se publicaron desde otras cuentas de Twitter y su origen no está establecido; no se añade filtración secundaria ni activo de correo. El hashtag difamatorio no es una operación cibernética nombrada."
+ },
+ {
+  "id": "EPrs1TEjQlRHlshc5LlRw",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de X/Twitter"
+    }
+   },
+   {
+    "asset_type": "network_infrastructure",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "línea Movistar y canal SMS de recuperación"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1111",
+    "tactic": "credential-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-bocaranda-dfrlab-2026",
+     "quote": "documenta mediante entrevista familiar una nueva SIM Movistar, códigos SMS y cambio de contraseña"
+    },
+    "note": "Reemplazo de SIM para recibir códigos SMS, según reportes y entrevista familiar; sin registros del operador."
+   },
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-bocaranda-dfrlab-2026",
+     "quote": "documenta mediante entrevista familiar una nueva SIM Movistar, códigos SMS y cambio de contraseña"
+    }
+   },
+   {
+    "attack_id": "T1485",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "D44g0eLoaMXTWtRZhtrhH",
+     "quote": "reporta borrado de tuits/seguidores"
+    },
+    "note": "Borrado de contenido de la cuenta reportado por la fuente."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/unauthorised_information_access",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-bocaranda-dfrlab-2026",
+     "quote": "afirma acceso a mensajes directos confidenciales"
+    }
+   }
+  ],
+  "note": "La línea Movistar se registra como segundo activo porque la SIM original dejó de funcionar; el acceso a mensajes directos no está confirmado técnicamente."
+ },
+ {
+  "id": "XIIVYe8-bv87Iia6cIQgo",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta oficial de X/Twitter @ivssoficial"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las fuentes solo describen publicaciones falsas y recuperación; no hay método de acceso ni bloqueo del titular descrito."
+ },
+ {
+  "id": "q7O1j6KMokMLjwB3XxfFi",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de X/Twitter @analitica"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "BpTjIOX9DGhe3v-OOVL6G",
+     "quote": "Analítica informó que el equipo dejó de controlar el usuario y la clave de @analitica y que sus integrantes fueron bloqueados"
+    }
+   },
+   {
+    "attack_id": "T1485",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "BpTjIOX9DGhe3v-OOVL6G",
+     "quote": "afirma que se borraron campañas de branding y publicaciones recientes"
+    },
+    "note": "Borrado de publicaciones de la cuenta según la víctima."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La supuesta intención de venta y el hacker panameño son afirmaciones no corroboradas de la víctima; método de acceso desconocido."
+ },
+ {
+  "id": "-fswzO0QKCpF_Z6Y2QZK0",
+  "assets": [
+   {
+    "asset_type": "network_infrastructure",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "enlaces internacionales de CANTV"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498.001",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "CObIogXCjHsPPbE5tvrza",
+     "quote": "dijo que tráfico de múltiples direcciones saturó un circuito y afectó otros dos de treinta enlaces internacionales de 10 Gbps"
+    },
+    "note": "Descripción de la víctima (CANTV), sin registros de red publicados."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La falla de CrediCard es un evento separado y no se codifica."
+ },
+ {
+  "id": "cofavic-web-attack-2016-12-20",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "El presunto ataque contra el sitio de COFAVIC del 20 de diciembre de 2016"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Método y efectos de diciembre desconocidos; no se heredan los efectos del ataque de marzo de 2017."
+ },
+ {
+  "id": "kapustkiy-funvisis-estudiosydesastres-2017-01-14",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "base de datos atribuida al portal"
+    }
+   },
+   {
+    "asset_type": "website",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público estudiosydesastres.gob.ve"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1190",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-kapustkiy-funvisis-estudiosydesastres-2017-01-14-1",
+     "quote": "el actor dijo que utilizó LFI contra uno de los tres sitios y SQLi contra los otros dos, sin asignar cada técnica a un dominio"
+    },
+    "note": "Reclamo del actor: LFI o SQLi, ambos explotación de aplicación web pública; sin logs que lo confirmen."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Procedencia del volcado no autenticada; se codifica la base de datos como atribuida por el actor."
+ },
+ {
+  "id": "kapustkiy-gdc-data-breach-2017-01-14",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público gdc.gob.ve"
+    }
+   },
+   {
+    "asset_type": "internal_system",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "archivo de cuentas del sistema atribuido al servidor web"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1190",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-kapustkiy-gdc-data-breach-2017-01-14-1",
+     "quote": "Security Affairs reportó que Kapustkiy atribuyó a www.gdc.gob.ve una vulnerabilidad LFI"
+    },
+    "note": "Reclamo del actor con artefacto publicado; no validado con telemetría del servidor."
+   },
+   {
+    "attack_id": "T1087.001",
+    "tactic": "discovery",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-gdc-kapustkiy-paste-2017",
+     "quote": "shows output formatted as a Unix /etc/passwd file with system and local account names"
+    },
+    "note": "Lectura de /etc/passwd según el artefacto del actor; autenticidad no confirmada."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las cifras de usuarios del mismo Pastebin corresponden a otros sitios y no se atribuyen a GDC; no se añade filtración secundaria."
+ },
+ {
+  "id": "kapustkiy-sunaval-data-breach-2017-01-14",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "base de datos atribuida a snv.gob.ve"
+    }
+   },
+   {
+    "asset_type": "website",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal snv.gob.ve"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1190",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-kapustkiy-sunaval-data-breach-2017-01-14-1",
+     "quote": "el actor dijo que usó LFI en uno de esos tres sitios y SQLi en los otros dos sin asignación por dominio"
+    },
+    "note": "Reclamo del actor: LFI o SQLi, ambos explotación de aplicación web pública; sin confirmación técnica."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "sunaval.gob.ve solo aparece como objetivo adicional en la nota, sin artefacto separado."
+ },
+ {
+  "id": "RKbJ30RZbYO-8O5WqWWBV",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público elcambur.com.ve"
+    }
+   },
+   {
+    "asset_type": "internal_system",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "proxy que generaba imágenes enlazadas a la cuenta oficial de Twitter"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El mecanismo no se identificó: la CIDH lo separa expresamente de los casos DDoS; el uso de VPN por el atacante no basta para codificar una técnica."
+ },
+ {
+  "id": "e4a8rYfSAQj2sNLYt3qey",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público aporrea.org"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498.001",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "yMbVR2sB99Wjjpc3Vczhf",
+     "quote": "dijo que el tráfico falso bloqueó a usuarios legítimos y alcanzó 17 millones de paquetes de red por segundo"
+    },
+    "note": "Telemetría resumida por la víctima; sin validación independiente."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La sospecha de un ataque pagado por motivos políticos es de la víctima y no se codifica."
+ },
+ {
+  "id": "caraota-digital-cyberattack-2017-03-08",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público caraotadigital.net"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "availability/outage",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-caraota-digital-cyberattack-2017-03-08-1",
+     "quote": "el segundo mantuvo el portal fuera de línea más de 13 horas"
+    }
+   }
+  ],
+  "note": "La redirección a una página de ventas y el «virus» no tienen técnica ATT&CK precisa ni vector publicado; la ola «DDoSgemony» es un título periodístico, no una campaña nombrada, y no clasifica a Caraota como DDoS."
+ },
+ {
+  "id": "accion-solidaria-webattack-2017-03-09",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público accionsolidaria.info"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1485",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-accion-solidaria-caracaschron-2017-03-12",
+     "quote": "quotes Rafael Uzcátegui saying the site was emptied of its content and later taken down"
+    },
+    "note": "Pérdida de contenido reportada; mecanismo no publicado."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/data_loss",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-accion-solidaria-webattack-2017-03-09-1",
+     "quote": "el reporte dice que perdió contenido publicado y seguía fuera de la red"
+    }
+   }
+  ],
+  "note": "La etiqueta DDoS de RedesAyuda no se codifica porque la CIDH separó el caso de los DDoS y no hay telemetría."
+ },
+ {
+  "id": "el-pitazo-ddos-2017-03-09",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público de El Pitazo"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-el-pitazo-ddos-2017-03-09-1",
+     "quote": "El Pitazo informó un DDoS contra su alojamiento el 9 de marzo"
+    },
+    "note": "DDoS reportado por la víctima; no se describe volumen ni tipo de inundación."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La desindexación de Google es una fase separada sin técnica ATT&CK ni par RSIT claro; la víctima dijo que no penetraron el portal."
+ },
+ {
+  "id": "provea-ddos-attempt-2017-03-09",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público de PROVEA"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "IPYS lo registró como intento de hackeo y la etiqueta DDoS/DoS de la CIDH es de grupo, por lo que no se codifica T1498."
+ },
+ {
+  "id": "correo-caroni-webattack-2017-03-10",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web de noticias"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La retirada preventiva y el escaneo de archivos no permiten determinar DDoS, explotación o malware."
+ },
+ {
+  "id": "syaXlJl-MeXqCHWSKKOoI",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La CEV solo reportó el hackeo y la caída; sin método, desfiguración ni actor. La ola de marzo de 2017 no es una campaña nombrada."
+ },
+ {
+  "id": "cofavic-web-attack-2017-03-20",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "El portal de COFAVIC quedó temporalmente inhabilitado"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La pérdida de acceso administrativo al portal se reporta sin indicar cuentas bloqueadas ni método, por lo que no se codifica T1531."
+ },
+ {
+  "id": "2eCgRljE7emYUP6n_Jzim",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sistema y base de datos del Carnet de la Patria"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1565.001",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "H2hx0b0ZSZ59ycmnKmUBT",
+     "quote": "la nota reprodujo alegaciones de modificación o anulación de afiliaciones"
+    },
+    "note": "Solo reclamo del actor reproducido por la prensa; no verificado."
+   },
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-carnet-reuters-2018",
+     "quote": "Reuters informó que el actor dijo haber eliminado cuentas de funcionarios"
+    },
+    "note": "Solo afirmación del actor recogida por Reuters."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/unauthorised_information_modification",
+    "evidence": {
+     "where": "source",
+     "source_id": "H2hx0b0ZSZ59ycmnKmUBT",
+     "quote": "la nota reprodujo alegaciones de modificación o anulación de afiliaciones"
+    }
+   }
+  ],
+  "note": "El vector de acceso es desconocido; la modificación de registros es una alegación del actor. #LaListaJustin aparece como identidad de las cuentas, no como operación nombrada que agrupe incidentes."
+ },
+ {
+  "id": "mud-unidadvenezuela-defacement-2017-07-29",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público unidadvenezuela.org"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "mud-unidadvenezuela-defacement-2017-07-29-source-2",
+     "quote": "el portal mostró una imagen de Donald Trump y el mensaje político Fuera yanquis de Venezuela, no aceptamos injerencia, la Constituyente sí va"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las fuentes separan expresamente este hecho de la campaña de The Binary Guardians; la página de mantenimiento posterior no se trata como efecto distinto del atacante."
+ },
+ {
+  "id": "4HlvGdU617QavQC3F1knn",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público del CNE"
+    }
+   },
+   {
+    "asset_type": "social_account",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta oficial de Twitter del CNE reportada como tomada"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "pOqGFSJ92PfL0oS1_h-xd",
+     "quote": "VICE observó que la portada del CNE fue reemplazada durante más de cuatro horas"
+    }
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "pOqGFSJ92PfL0oS1_h-xd",
+     "quote": "entrevistó a una persona que habló en nombre de The Binary Guardians y reclamó la campaña"
+    }
+   }
+  ],
+  "secondary_rsit": [
+   {
+    "pair": "availability/outage",
+    "evidence": {
+     "where": "source",
+     "source_id": "lc5Nb_vYco1sn4Je6F6T7",
+     "quote": "el sitio del CNE estuvo caído durante varias horas y mostró contenido de The Binary Guardians"
+    }
+   }
+  ],
+  "note": "Método de acceso al sitio y a la cuenta de Twitter desconocido; Operación David corresponde al evento separado del 7 de agosto."
+ },
+ {
+  "id": "tbguardians-antv-2017-07-31",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-antv-2017-07-31-source-2",
+     "quote": "incluye el nombre corto ANTV en una lista de páginas descritas como hackeadas"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-antv-2017-07-31-source-2",
+     "quote": "incluye el nombre corto ANTV en una lista de páginas descritas como hackeadas"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Vínculo de baja confianza: única mención en la lista de PanAm Post; Espacio Público y Freedom House no nombran ANTV y el sitio ya estaba en mantenimiento en 2016."
+ },
+ {
+  "id": "tbguardians-mppeuct-2017-07-31",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público del MPPEUCT mencionado en una reclamación no verificada"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-mppeuct-2017-07-31-source-1",
+     "quote": "publicación contemporánea que atribuye a The Binary Guardians una lista de sitios vulnerados"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Espacio Público nombra expresamente al ministerio en esa lista; no hay efecto técnico verificado."
+ },
+ {
+  "id": "tbguardians-vtv-2017-07-31",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público vtv.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-vtv-2017-07-31-source-1",
+     "quote": "CNN informó que The Binary Guardians incluyó VTV entre sus objetivos"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Indisponibilidad observada, pero la causa (DoS, desfiguración u otra) no está establecida; «#DOWN» es un reclamo del actor."
+ },
+ {
+  "id": "mud-unidadvenezuela-defacement-2017-08-06",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público unidadvenezuela.org"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "mud-unidadvenezuela-defacement-2017-08-06-source-3",
+     "quote": "describe un video con un discurso de Jean-Luc Mélenchon visible en el portal"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las fuentes no lo atribuyen a The Binary Guardians ni lo incluyen en su campaña."
+ },
+ {
+  "id": "tbguardians-armada-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público armada.mil.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-armada-2017-08-07-source-1",
+     "quote": "incluye a la Armada en una lista de al menos 25 páginas consideradas víctimas de la campaña"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "La caracterización de defacement es de la campaña general, no de este portal, por lo que no se codifica T1491.002."
+ },
+ {
+  "id": "tbguardians-asamblea-nacional-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público asambleanacional.gob.ve"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-asamblea-nacional-2017-08-07-source-3",
+     "quote": "dice que el mensaje político se veía al abrir los sitios del CNE, TSJ y Asamblea Nacional, entre otros"
+    }
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-asamblea-2017-x-894596214196404225",
+     "quote": "un periodista especializado enumeró Asamblea entre varios sitios caídos durante la campaña"
+    }
+   }
+  ],
+  "secondary_rsit": [
+   {
+    "pair": "availability/outage",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-asamblea-2017-x-894596214196404225",
+     "quote": "un periodista especializado enumeró Asamblea entre varios sitios caídos durante la campaña"
+    }
+   }
+  ],
+  "note": "Método de acceso desconocido; #Festihackers es una etiqueta periodística y no se trata como campaña separada."
+ },
+ {
+  "id": "tbguardians-bancaribe-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "Un supuesto ataque al portal de Bancaribe"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-bancaribe-2017-08-07-source-1",
+     "quote": "El Pitazo incluyó a Bancaribe en su lista de al menos 25 páginas víctimas de la campaña"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Única fuente de lista; no se determina efecto ni dominio."
+ },
+ {
+  "id": "tbguardians-cantv-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público de CANTV"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-cantv-2017-08-07-source-1",
+     "quote": "incluye CANTV en la lista de al menos 25 páginas consideradas víctimas"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "La intrusión en NIC.ve/DNS descrita por CANTV es contexto de campaña sin vínculo técnico con cantv.com.ve; no se codifica técnica."
+ },
+ {
+  "id": "tbguardians-caracas-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público caracas.gob.ve, mencionado como objetivo sin efecto confirmado"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-caracas-2017-08-07-source-1",
+     "quote": "incluye Gobierno de Caracas entre al menos 25 páginas consideradas víctimas"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Solo inclusión en listas de campaña; efecto y método no confirmados."
+ },
+ {
+  "id": "tbguardians-cencoex-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público cencoex.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-cencoex-2017-08-07-source-1",
+     "quote": "incluye Cencoex entre al menos 25 páginas consideradas víctimas"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "BBC observó el portal fuera de línea, sin causa técnica establecida."
+ },
+ {
+  "id": "tbguardians-ciara-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal ciara.gov.ve, mencionado como objetivo sin efecto confirmado"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-ciara-2017-08-07-source-1",
+     "quote": "incluye http://ciara.gov.ve en una lista parcial de páginas atacadas"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Fuente única de lista (IT Projects) de baja confianza."
+ },
+ {
+  "id": "tbguardians-cicpc-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-cicpc-x-894571514783248384",
+     "quote": "The Binary Guardians named cicpc.gob.ve"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "El «#DOWN» del actor no describe método; no se codifica DoS."
+ },
+ {
+  "id": "tbguardians-cne-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-cne-x-894575758412316672",
+     "quote": "the attached image visibly shows www.cne.gob.ve with the Operation David flyer, Chaplin video and Binary Guardians contact"
+    }
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "Operación David",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-cne-x-894577650223767552",
+     "quote": "Hackearon la web del CNE en nombre de la “Operación David”"
+    }
+   },
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-cne-2017-08-07-source-7",
+     "quote": "a Binary Guardians representative told Reuters the group hacked about 40 state websites"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "El representante de The Binary Guardians dijo apoyar pero no formar parte de Operación David; el compromiso de NIC.ve/DNS alegado por CANTV no está probado para el CNE y no se codifica."
+ },
+ {
+  "id": "tbguardians-conatel-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-conatel-x-894574036256251906",
+     "quote": "the attached 2048x1310 image visibly shows www.conatel.gob.ve serving the Operation David flyer, Chaplin video and campaign text"
+    },
+    "note": "Captura publicada por el actor; no es adquisición forense independiente."
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "Operación David",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-conatel-x-894574036256251906",
+     "quote": "the attached 2048x1310 image visibly shows www.conatel.gob.ve serving the Operation David flyer, Chaplin video and campaign text"
+    }
+   },
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-conatel-2017-08-07-source-1",
+     "quote": "The Binary Guardians was reported as claiming CONATEL in the campaign"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "La explicación NIC.ve/DNS de CANTV no prueba el método contra conatel.gob.ve."
+ },
+ {
+  "id": "tbguardians-despegar-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público de Despegar Venezuela"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-despegar-2017-08-07-source-2",
+     "quote": "it explicitly names despegar.com.ve among private-company targets and in its partial domain list"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Caída reportada por un periodista sin causa técnica."
+ },
+ {
+  "id": "tbguardians-digitel-web-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público de Digitel"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-digitel-web-2017-08-07-source-2",
+     "quote": "IBTimes says Deutsche Welle reported the Digitel and DirecTV websites as targeted"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Caída reportada por un periodista sin causa técnica; sin afectación de la red móvil."
+ },
+ {
+  "id": "tbguardians-directv-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "directv.com.ve, reported target with target-specific effect unknown"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-directv-2017-08-07-source-1",
+     "quote": "El Pitazo lists Directv among at least 25 pages it considered campaign victims"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Ninguna fuente individualiza el efecto sobre el portal; la desfiguración es caracterización general de la campaña."
+ },
+ {
+  "id": "tbguardians-ejercito-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público reportado del Ejército Bolivariano"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-ejercito-2017-08-07-source-1",
+     "quote": "El Pitazo enumeró al Ejército entre al menos 25 páginas víctimas reportadas"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Defacement e indisponibilidad solo descritos para el conjunto de la campaña; no se codifica técnica."
+ },
+ {
+  "id": "tbguardians-farmatodo-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público de Farmatodo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-farmatodo-2017-08-07-source-3",
+     "quote": "vincula esa lista con la campaña atribuida a The Binary Guardians"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Caída reportada por un periodista sin causa técnica."
+ },
+ {
+  "id": "tbguardians-fona-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público reportado de FONA"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-fona-2017-08-07-source-1",
+     "quote": "El Pitazo enumeró a FONA entre al menos 25 páginas víctimas reportadas"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Solo inclusión en listas; sin efecto técnico individual."
+ },
+ {
+  "id": "tbguardians-gobierno-en-linea-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-gobierno-en-linea-x-894576248780935168",
+     "quote": "the attached image visibly shows gobiernoenlinea.gob.ve in the browser address bar with the campaign political content"
+    },
+    "note": "Captura publicada por el actor; no es adquisición forense independiente."
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-gobierno-en-linea-2017-08-07-source-1",
+     "quote": "El Pitazo nombró Gobierno en línea entre al menos 25 páginas víctimas reportadas"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "El «#DOWN» del actor no está respaldado por medición, por lo que no se añade interrupción secundaria."
+ },
+ {
+  "id": "tbguardians-inces-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público reportado de INCES"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-inces-2017-08-07-source-1",
+     "quote": "la lista parcial publicada incluye http://INCES.GOB.VE"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Solo inclusión en listas; sin efecto técnico individual."
+ },
+ {
+  "id": "tbguardians-inpsasel-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público reportado de INPSASEL"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-inpsasel-2017-08-07-source-1",
+     "quote": "El Pitazo includes the spelling Inpsaasel among 25 reported victim pages"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Solo inclusión en listas; sin efecto técnico individual."
+ },
+ {
+  "id": "tbguardians-intt-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público reportado del INTT"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales gubernamentales",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-intt-2017-08-07-source-1",
+     "quote": "El Pitazo names the transport institute (INTT) and includes INTT in a list of 25 reported victim pages"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Solo inclusión en listas; sin efecto técnico individual."
+ }
+]
