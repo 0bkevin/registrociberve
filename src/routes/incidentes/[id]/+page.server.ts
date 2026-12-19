@@ -41,7 +41,6 @@ type IncidentRecord = {
 		attribution_note: string | null;
 		classification_rationale: string | null;
 		classification_confidence: string | null;
-		impact_level: string | null;
 	};
 	victim: {
 		id: string | null;
@@ -78,15 +77,8 @@ type IncidentRecord = {
 	};
 	additional_attackers: AdditionalAttacker[];
 	severity: {
-		severity_level: string | null;
-		functional_impact: string | null;
-		information_impact: string | null;
-		recoverability: string | null;
 		affected_scope: string | null;
 		critical_service_impact: string | null;
-		public_confidence_impact: string | null;
-		confidence_level: string | null;
-		rationale: string | null;
 	};
 	timeline: {
 		best_estimated_incident_date: string | null;
@@ -102,7 +94,6 @@ type IncidentRecord = {
 		}[];
 	};
 	impact: {
-		victim_risk_level: string | null;
 		impact_summary: string | null;
 		affected_systems: string[];
 		compromised_information: string[];
@@ -148,9 +139,7 @@ type IncidentRecord = {
 		same_type_count: number;
 		same_year_count: number | null;
 		actor_incident_count: number | null;
-		actor_high_impact_count: number | null;
 		victim_incident_count: number | null;
-		victim_high_impact_count: number | null;
 		yearly_counts: { label: string; value: number; highlight: boolean }[];
 	};
 };
@@ -180,8 +169,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'evidence_level_reason', i.evidence_level_reason,
 					'attribution_note', i.attribution_note,
 					'classification_rationale', c.rationale,
-					'classification_confidence', c.confidence_level,
-					'impact_level', severity.severity_level
+					'classification_confidence', c.confidence_level
 				) AS incident,
 				jsonb_build_object(
 					'id', v.victim_id::text,
@@ -218,15 +206,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				) AS attacker,
 				COALESCE(extra_attackers.items, '[]'::jsonb) AS additional_attackers,
 				jsonb_build_object(
-					'severity_level', severity.severity_level,
-					'functional_impact', severity.functional_impact,
-					'information_impact', severity.information_impact,
-					'recoverability', severity.recoverability,
 					'affected_scope', severity.affected_scope,
-					'critical_service_impact', severity.critical_service_impact,
-					'public_confidence_impact', severity.public_confidence_impact,
-					'confidence_level', severity.confidence_level,
-					'rationale', severity.rationale
+					'critical_service_impact', severity.critical_service_impact
 				) AS severity,
 				jsonb_build_object(
 					'best_estimated_incident_date', t.primary_timeline_date::text,
@@ -237,7 +218,6 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'events', COALESCE(events.items, '[]'::jsonb)
 				) AS timeline,
 				jsonb_build_object(
-					'victim_risk_level', severity.severity_level,
 					'impact_summary', imp.impact_description,
 					'affected_systems', COALESCE(imp.affected_system_types, '[]'::jsonb),
 					'compromised_information', COALESCE(imp.exposed_data_types, '[]'::jsonb),
@@ -429,32 +409,12 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 							WHERE actor_link.attacker_id = a.attacker_id
 						)
 					END,
-					'actor_high_impact_count', CASE
-						WHEN a.attacker_id IS NULL THEN NULL
-						ELSE (
-							SELECT count(DISTINCT actor_link.incident_id)::int
-							FROM registry_incident_attackers actor_link
-							JOIN registry_incident_severity_assessments actor_severity ON actor_severity.incident_id = actor_link.incident_id
-							WHERE actor_link.attacker_id = a.attacker_id
-								AND actor_severity.severity_level IN ('high', 'severe', 'emergency')
-						)
-					END,
 					'victim_incident_count', CASE
 						WHEN v.victim_id IS NULL THEN NULL
 						ELSE (
 							SELECT count(DISTINCT victim_link.incident_id)::int
 							FROM registry_incident_victims victim_link
 							WHERE victim_link.victim_id = v.victim_id
-						)
-					END,
-					'victim_high_impact_count', CASE
-						WHEN v.victim_id IS NULL THEN NULL
-						ELSE (
-							SELECT count(DISTINCT victim_link.incident_id)::int
-							FROM registry_incident_victims victim_link
-							JOIN registry_incident_severity_assessments victim_severity ON victim_severity.incident_id = victim_link.incident_id
-							WHERE victim_link.victim_id = v.victim_id
-								AND victim_severity.severity_level IN ('high', 'severe', 'emergency')
 						)
 					END,
 					'yearly_counts', (
@@ -583,12 +543,6 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					context: 'Incident classification rationale',
 					recordType: 'incident_classification',
 					recordId: translatedRecord.incident.classification_id,
-					fieldName: 'rationale'
-				}),
-				fieldRef(translatedRecord.severity, 'rationale', {
-					context: 'Incident severity assessment rationale',
-					recordType: 'incident_severity_assessment',
-					recordId: translatedRecord.incident.id,
 					fieldName: 'rationale'
 				}),
 				fieldRef(translatedRecord.attacker, 'attack_vector_detail', {

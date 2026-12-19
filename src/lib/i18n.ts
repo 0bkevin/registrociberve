@@ -158,7 +158,7 @@ type Dict = {
 		backTargets: string;
 		linkedIncidents: string;
 		statIncidents: string;
-		highImpact: string;
+		confirmedCount: string;
 		firstSeen: string;
 		latestSeen: string;
 		actorProfile: string;
@@ -168,7 +168,7 @@ type Dict = {
 		noIncidents: string;
 		filterSearchTargets: string;
 		filterSearchActors: string;
-		filterImpact: string;
+		filterEvidence: string;
 		filterNoMatches: string;
 		sortTargetAsc: string;
 		sortActorAsc: string;
@@ -471,7 +471,7 @@ const es: Dict = {
 		backTargets: 'Todos los objetivos',
 		linkedIncidents: 'Incidentes vinculados',
 		statIncidents: 'Incidentes',
-		highImpact: 'Alto impacto',
+		confirmedCount: 'A · Confirmados',
 		firstSeen: 'Primer registro',
 		latestSeen: 'Último registro',
 		actorProfile: 'Perfil del actor',
@@ -481,7 +481,7 @@ const es: Dict = {
 		noIncidents: 'No hay incidentes vinculados.',
 		filterSearchTargets: 'Buscar por título, objetivo o descripción',
 		filterSearchActors: 'Buscar por título, actor o descripción',
-		filterImpact: 'Impacto',
+		filterEvidence: 'Evidencia',
 		filterNoMatches: 'Ningún incidente coincide',
 		sortTargetAsc: 'Objetivo A–Z',
 		sortActorAsc: 'Actor A–Z',
@@ -1006,7 +1006,7 @@ const en: Dict = {
 		backTargets: 'All targets',
 		linkedIncidents: 'Linked incidents',
 		statIncidents: 'Incidents',
-		highImpact: 'High impact',
+		confirmedCount: 'A · Confirmed',
 		firstSeen: 'First seen',
 		latestSeen: 'Latest seen',
 		actorProfile: 'Actor profile',
@@ -1016,7 +1016,7 @@ const en: Dict = {
 		noIncidents: 'No linked incidents recorded.',
 		filterSearchTargets: 'Search by title, target, or description',
 		filterSearchActors: 'Search by title, actor, or description',
-		filterImpact: 'Impact',
+		filterEvidence: 'Evidence',
 		filterNoMatches: 'No incidents match',
 		sortTargetAsc: 'Target A–Z',
 		sortActorAsc: 'Actor A–Z',

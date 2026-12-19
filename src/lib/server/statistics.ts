@@ -41,7 +41,6 @@ export type StatsFilters = {
 	actorType: string[];
 	motivation: string[];
 	attributionConfidence: string[];
-	severity: string[];
 	scope: string[];
 	source: string[];
 	sourceCount: string[];
@@ -68,7 +67,6 @@ export type StatsFilterOptions = {
 	actorTypes: string[];
 	motivations: string[];
 	attributionConfidences: string[];
-	severityLevels: string[];
 	affectedScopes: string[];
 	sourceCategories: string[];
 };
@@ -156,7 +154,6 @@ export function parseStatisticsFilters(params: URLSearchParams): StatsFilters {
 		actorType: toList(params.get('actor_type')),
 		motivation: toList(params.get('motivation')),
 		attributionConfidence: toList(params.get('attribution_confidence')),
-		severity: toList(params.get('severity')),
 		scope: toList(params.get('scope')),
 		source: toList(params.get('source')),
 		sourceCount,
@@ -384,7 +381,6 @@ const hasStatsFilters = (filters: StatsFilters) =>
 			filters.actorType.length ||
 			filters.motivation.length ||
 			filters.attributionConfidence.length ||
-			filters.severity.length ||
 			filters.scope.length ||
 			filters.source.length ||
 			filters.sourceCount.length ||
@@ -412,7 +408,6 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 		actorTypes,
 		motivations,
 		attributionConfidences,
-		severityLevels,
 		affectedScopes,
 		sourceCategories
 	] = await Promise.all([
@@ -486,11 +481,6 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 			ORDER BY value ASC
 		`,
 		query<{ value: string }[]>`
-			SELECT DISTINCT COALESCE(severity_level::text, 'unknown') AS value
-			FROM registry_incident_severity_assessments
-			ORDER BY value ASC
-		`,
-		query<{ value: string }[]>`
 			SELECT value
 			FROM (
 				SELECT
@@ -530,7 +520,6 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 		actorTypes: actorTypes.map((row) => row.value),
 		motivations: motivations.map((row) => row.value),
 		attributionConfidences: attributionConfidences.map((row) => row.value),
-		severityLevels: severityLevels.map((row) => row.value),
 		affectedScopes: affectedScopes.map((row) => row.value),
 		sourceCategories: sourceCategories.map((row) => row.value)
 	};
@@ -586,16 +575,6 @@ export async function loadStatistics(
 						SELECT 1 FROM registry_incident_primary_vectors fvec
 						WHERE fvec.incident_id = ${id}
 							AND COALESCE(fvec.vector::text, 'unknown') = ANY(${textArray(filters.vector)})
-					)`
-					: sql``
-			}
-			${
-				filters.severity.length
-					? sql`AND EXISTS (
-						SELECT 1
-						FROM registry_incident_severity_assessments fs
-						WHERE fs.incident_id = ${id}
-							AND COALESCE(fs.severity_level::text, 'unknown') = ANY(${textArray(filters.severity)})
 					)`
 					: sql``
 			}
@@ -958,7 +937,6 @@ export async function loadStatistics(
 			byAttackType,
 			byEvidenceLevel,
 			byVector,
-			bySeverity,
 			byAffectedScope,
 			byVictimCriticality,
 			[publicServiceExposure],
@@ -1067,14 +1045,6 @@ export async function loadStatistics(
 				SELECT COALESCE(v.vector::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
 				FROM main_registry_incidents i
 				LEFT JOIN registry_incident_primary_vectors v ON v.incident_id = i.id
-				WHERE true ${scope('i.id')}
-				GROUP BY label
-				ORDER BY count DESC, label ASC
-			`,
-			query<CountRow[]>`
-				SELECT COALESCE(severity.severity_level::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
-				FROM main_registry_incidents i
-				LEFT JOIN registry_incident_severity_assessments severity ON severity.incident_id = i.id
 				WHERE true ${scope('i.id')}
 				GROUP BY label
 				ORDER BY count DESC, label ASC
@@ -1568,7 +1538,6 @@ export async function loadStatistics(
 			byAttackType,
 			byEvidenceLevel,
 			byVector,
-			bySeverity,
 			byAffectedScope,
 			byVictimCriticality,
 			publicServiceExposure,

@@ -30,7 +30,7 @@ type VictimRecord = {
 		incident_count: number;
 		first_incident_date: string | null;
 		last_incident_date: string | null;
-		high_impact_count: number;
+		confirmed_count: number;
 	};
 	share_stats: {
 		registry_total: number;
@@ -42,7 +42,6 @@ type VictimRecord = {
 		title: string | null;
 		short_description: string | null;
 		incident_type: string | null;
-		impact_level: string | null;
 		incident_date: string | null;
 		attacker_name: string | null;
 		attacker_type: string | null;
@@ -79,14 +78,13 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'incident_count', count(i.id)::int,
 					'first_incident_date', min(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text,
 					'last_incident_date', max(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text,
-					'high_impact_count', count(*) FILTER (WHERE severity.severity_level IN ('high', 'severe', 'emergency'))::int
+					'confirmed_count', count(*) FILTER (WHERE i.evidence_level = 'confirmed')::int
 				) AS summary,
 				share.stats AS share_stats,
 				COALESCE(incidents.items, '[]'::jsonb) AS incidents
 			FROM victims v
 			LEFT JOIN registry_incident_victims iv ON iv.victim_id = v.id
 			LEFT JOIN main_registry_incidents i ON i.id = iv.incident_id
-			LEFT JOIN registry_incident_severity_assessments severity ON severity.incident_id = i.id
 			LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
 			LEFT JOIN LATERAL (
 				SELECT jsonb_agg(
@@ -96,7 +94,6 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						'short_description', i_list.description,
 						'incident_type', i_list.incident_type,
 						'evidence_level', i_list.evidence_level,
-						'impact_level', severity_list.severity_level,
 						'incident_date', COALESCE(t_list.primary_timeline_date, t_list.attacker_claimed_at, t_list.publicly_reported_at)::text,
 						'attacker_name', ia.name,
 						'attacker_type', ia.incident_role
@@ -105,7 +102,6 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				) AS items
 				FROM registry_incident_victims iv_list
 				JOIN main_registry_incidents i_list ON i_list.id = iv_list.incident_id
-				LEFT JOIN registry_incident_severity_assessments severity_list ON severity_list.incident_id = i_list.id
 				LEFT JOIN registry_incident_date_summaries t_list ON t_list.incident_id = i_list.id
 				LEFT JOIN LATERAL (
 					SELECT ia_item.name, ia_item.incident_role

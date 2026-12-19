@@ -8,7 +8,6 @@ export type IncidentRow = {
 	short_description: string | null;
 	incident_type: string | null;
 	evidence_level: string | null;
-	impact_level: string | null;
 	victim_id: string | null;
 	victim_name: string | null;
 	sector: string | null;
@@ -378,7 +377,6 @@ export async function loadIncidentPage(
 				i.description AS short_description,
 				i.incident_type::text AS incident_type,
 				i.evidence_level::text AS evidence_level,
-				severity.severity_level AS impact_level,
 				v.victim_id,
 				v.name AS victim_name,
 				v.sector,
@@ -416,7 +414,6 @@ export async function loadIncidentPage(
 				ORDER BY a_item.name ASC NULLS LAST, a_item.attacker_id ASC
 				LIMIT 1
 			) a ON true
-			LEFT JOIN registry_incident_severity_assessments severity ON severity.incident_id = i.id
 			LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
 			LEFT JOIN registry_incident_impacts imp ON imp.incident_id = i.id
 			LEFT JOIN LATERAL (

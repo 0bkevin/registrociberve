@@ -39,19 +39,14 @@
 		evidenceRoleLabel,
 		eventTypeLabel,
 		formatDate,
-		functionalImpactLabel,
 		incidentCategoryLabel,
 		incidentRoleLabel,
 		incidentVectorLabel,
-		informationImpactLabel,
 		motivationLabel,
 		missingEvidenceLabel,
 		technicalDescriptorLabel,
 		orgTypeLabel,
-		publicConfidenceImpactLabel,
-		recoverabilityLabel,
 		sectorLabel,
-		severityLabel,
 		rsitTypeLabel,
 		sourceTypeLabel,
 		typeLabel,
@@ -87,7 +82,6 @@
 				attribution_note: string | null;
 				classification_rationale: string | null;
 				classification_confidence: string | null;
-				impact_level: string | null;
 			};
 			victim: {
 				id: string | null;
@@ -135,15 +129,8 @@
 				logo_path: string | null;
 			}[];
 			severity: {
-				severity_level: string | null;
-				functional_impact: string | null;
-				information_impact: string | null;
-				recoverability: string | null;
 				affected_scope: string | null;
 				critical_service_impact: string | null;
-				public_confidence_impact: string | null;
-				confidence_level: string | null;
-				rationale: string | null;
 			};
 			timeline: {
 				best_estimated_incident_date: string | null;
@@ -158,7 +145,6 @@
 				}[];
 			};
 			impact: {
-				victim_risk_level: string | null;
 				impact_summary: string | null;
 				affected_systems: string[];
 				compromised_information: string[];
@@ -203,9 +189,7 @@
 				same_type_count: number;
 				same_year_count: number | null;
 				actor_incident_count: number | null;
-				actor_high_impact_count: number | null;
 				victim_incident_count: number | null;
-				victim_high_impact_count: number | null;
 				yearly_counts: { label: string; value: number; highlight: boolean }[];
 			};
 		};
@@ -289,18 +273,14 @@
 	// Section labels for the classification & severity block, kept inline in the
 	// same es/en pattern the page already uses for detail and share labels.
 	const analysisLabels = $derived({
-		classification: lang === 'es' ? 'Clasificación y severidad' : 'Classification & severity',
+		classification: lang === 'es' ? 'Clasificación e impacto' : 'Classification & impact',
 		category: lang === 'es' ? 'Clase RSIT' : 'RSIT class',
 		subtype: lang === 'es' ? 'Tipo RSIT' : 'RSIT type',
 		evidence: lang === 'es' ? 'Evidencia' : 'Evidence',
 		confidence: lang === 'es' ? 'Confianza' : 'Confidence',
-		severity: lang === 'es' ? 'Evaluación de severidad' : 'Severity assessment',
-		functionalImpact: lang === 'es' ? 'Impacto funcional' : 'Functional impact',
-		informationImpact: lang === 'es' ? 'Impacto en la información' : 'Information impact',
-		recoverability: lang === 'es' ? 'Recuperabilidad' : 'Recoverability',
+		observedImpact: lang === 'es' ? 'Impacto observable' : 'Observable impact',
 		affectedScope: lang === 'es' ? 'Alcance afectado' : 'Affected scope',
 		criticalService: lang === 'es' ? 'Servicio crítico' : 'Critical service',
-		publicConfidence: lang === 'es' ? 'Confianza pública' : 'Public confidence',
 		alsoAffected: lang === 'es' ? 'También afectados' : 'Also affected',
 		alsoLinked: lang === 'es' ? 'Otros actores vinculados' : 'Other linked actors',
 		exfiltration: lang === 'es' ? 'Exfiltración de datos' : 'Data exfiltration',
@@ -313,16 +293,13 @@
 		hours: 'h'
 	});
 
-	// The severity dimensions that carry a real assessment (drop 'unknown'/null so
-	// the panel shows only what analysts actually recorded).
+	// Only impact dimensions observable from public sources (scope, critical
+	// service). The composite NCISS level and its victim-internal inputs are not
+	// shown: public reporting rarely supports them (methodology, "Impacto").
 	const severityRows = $derived(
 		[
-			{ label: analysisLabels.functionalImpact, value: record.severity.functional_impact, fn: functionalImpactLabel },
-			{ label: analysisLabels.informationImpact, value: record.severity.information_impact, fn: informationImpactLabel },
 			{ label: analysisLabels.affectedScope, value: record.severity.affected_scope, fn: affectedScopeLabel },
-			{ label: analysisLabels.criticalService, value: record.severity.critical_service_impact, fn: criticalServiceImpactLabel },
-			{ label: analysisLabels.publicConfidence, value: record.severity.public_confidence_impact, fn: publicConfidenceImpactLabel },
-			{ label: analysisLabels.recoverability, value: record.severity.recoverability, fn: recoverabilityLabel }
+			{ label: analysisLabels.criticalService, value: record.severity.critical_service_impact, fn: criticalServiceImpactLabel }
 		]
 			.filter((row) => row.value && row.value !== 'unknown')
 			.map((row) => ({ label: row.label, text: row.fn(row.value, lang) }))
@@ -345,11 +322,7 @@
 				: null
 	);
 
-	const hasSeverityDetail = $derived(
-		severityRows.length > 0 ||
-			!!record.severity.rationale ||
-			(!!record.severity.severity_level && record.severity.severity_level !== 'unknown')
-	);
+	const hasSeverityDetail = $derived(severityRows.length > 0);
 	const hasClassification = $derived(
 		!!record.incident.incident_category || !!record.incident.classification_rationale
 	);
@@ -701,39 +674,19 @@
 							{/if}
 						{/if}
 
-						<!-- Severity assessment: the CISA/NIST dimensions the registry records,
-						     shown only where an analyst gave a value beyond "unknown". -->
+						<!-- Observable impact: dimensions public sources can support, shown only
+						     where an analyst recorded a value beyond "unknown". -->
 						{#if hasSeverityDetail}
 							<div class="{hasClassification ? 'mt-8' : ''} rounded-xl border border-border bg-card p-4 sm:p-5">
-								<div class="flex flex-wrap items-baseline justify-between gap-2">
-									<h3 class="text-sm font-bold tracking-wide text-foreground uppercase">{analysisLabels.severity}</h3>
-									{#if record.severity.severity_level && record.severity.severity_level !== 'unknown'}
-										<span class="rounded-md bg-primary px-2.5 py-1 text-xs font-bold tracking-wide text-primary-foreground uppercase">
-											{severityLabel(record.severity.severity_level, lang)}
-										</span>
-									{/if}
-								</div>
-								{#if severityRows.length > 0}
-									<dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
-										{#each severityRows as row (row.label)}
-											<div class="min-w-0">
-												<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{row.label}</dt>
-												<dd class="mt-1 text-sm font-semibold text-foreground">{row.text}</dd>
-											</div>
-										{/each}
-									</dl>
-								{/if}
-								{#if record.severity.rationale}
-									<div class="mt-4 border-t border-border pt-4">
-										<ExpandableText
-											text={record.severity.rationale}
-											lines={5}
-											moreLabel={t.incident.showMore}
-											lessLabel={t.incident.showLess}
-											class="text-sm leading-relaxed text-foreground/75"
-										/>
-									</div>
-								{/if}
+								<h3 class="text-sm font-bold tracking-wide text-foreground uppercase">{analysisLabels.observedImpact}</h3>
+								<dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
+									{#each severityRows as row (row.label)}
+										<div class="min-w-0">
+											<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{row.label}</dt>
+											<dd class="mt-1 text-sm font-semibold text-foreground">{row.text}</dd>
+										</div>
+									{/each}
+								</dl>
 							</div>
 						{/if}
 

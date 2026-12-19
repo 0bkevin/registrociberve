@@ -64,7 +64,6 @@
 		| 'type'
 		| 'level'
 		| 'vector'
-		| 'severity'
 		| 'scope'
 		| 'sector'
 		| 'org'
@@ -102,7 +101,6 @@
 		byAttackType: CountRow[];
 		byEvidenceLevel: CountRow[];
 		byVector: CountRow[];
-		bySeverity: CountRow[];
 		byAffectedScope: CountRow[];
 		byVictimCriticality: CountRow[];
 		publicServiceExposure: {
@@ -159,7 +157,6 @@
 			actorTypes: string[];
 			motivations: string[];
 			attributionConfidences: string[];
-			severityLevels: string[];
 			affectedScopes: string[];
 			sourceCategories: string[];
 		};
@@ -390,9 +387,8 @@
 			filter: filterFor(param, r.value ?? r.label)
 		}));
 
-	// Ordinal scales (severity, criticality, confidence) keep their intrinsic
+	// Ordinal scales (criticality, confidence) keep their intrinsic
 	// order, most severe first — never a count-ranked donut.
-	const SEVERITY_ORDER = ['emergency', 'severe', 'high', 'medium', 'low', 'baseline_minor', 'baseline_negligible', 'unknown'];
 	const CRITICALITY_ORDER = ['critical', 'essential', 'important', 'ordinary', 'unknown'];
 	const CONFIDENCE_ORDER = ['high', 'medium', 'low', 'unknown'];
 	const inOrder = (rows: CountRow[], order: string[]): CountRow[] =>
@@ -785,7 +781,6 @@
 		| 'strength'
 		| 'publishers'
 		| 'lag'
-		| 'severity'
 		| 'exposed'
 		| 'dataTypes'
 		| 'impactDimensions'
@@ -853,8 +848,6 @@
 				fmt
 			),
 		lag: (d) => horizontalBar(toFilterRows(d.byTimelineLagBucket, 'lag', 'lag', 5), tokens, fmt),
-		severity: (d) =>
-			horizontalBar(toFilterRows(inOrder(d.bySeverity, SEVERITY_ORDER), 'impact', 'severity', 8), tokens, fmt),
 		exposed: (d) => horizontalBar(toFilterRows(d.exposedRecordBuckets, 'bucket', 'exposed', 5), tokens, fmt),
 		dataTypes: (d) => horizontalBar(toFilterRows(d.exposedDataTypes, 'data_type', 'data_type', 8), tokens, fmt),
 		impactDimensions: (d) => horizontalBar(toFilterRows(d.impactDimensions, 'impact_dim', 'impact_dim', 8), tokens, fmt),
@@ -883,7 +876,6 @@
 		'type',
 		'level',
 		'vector',
-		'severity',
 		'scope',
 		'sector',
 		'org',
@@ -915,7 +907,6 @@
 	const pageTypes = $derived(listParam('type'));
 	const pageLevels = $derived(listParam('level'));
 	const pageVectors = $derived(listParam('vector'));
-	const pageSeverity = $derived(listParam('severity'));
 	const pageScope = $derived(listParam('scope'));
 	const pageSectors = $derived(listParam('sector'));
 	const pageOrgTypes = $derived(listParam('org'));
@@ -941,7 +932,6 @@
 		pageTypes.length +
 			pageLevels.length +
 			pageVectors.length +
-			pageSeverity.length +
 			pageScope.length +
 			pageSectors.length +
 			pageOrgTypes.length +
@@ -971,7 +961,6 @@
 		type: asOptions(data.filterOptions.types, (value) => typeLabel(value, lang)),
 		level: asOptions(data.filterOptions.evidenceLevels, (value) => labelFor(value, 'level')),
 		vector: asOptions(data.filterOptions.vectors, (value) => incidentVectorLabel(value, lang)),
-		severity: asOptions(data.filterOptions.severityLevels, (value) => labelFor(value, 'impact')),
 		scope: asOptions(data.filterOptions.affectedScopes, affectedScopeLabel),
 		sector: asOptions(data.filterOptions.sectors, (value) => sectorLabel(value, lang)),
 		org: asOptions(data.filterOptions.orgTypes, (value) => orgTypeLabel(value, lang)),
@@ -1256,7 +1245,6 @@
 		filterType: es ? 'Tipo' : 'Type',
 		filterLevel: es ? 'Nivel de evidencia' : 'Evidence level',
 		filterVector: es ? 'Vector' : 'Vector',
-		filterSeverity: es ? 'Impacto' : 'Impact',
 		filterScope: es ? 'Alcance' : 'Scope',
 		filterSector: es ? 'Sector' : 'Sector',
 		filterOrg: es ? 'Organización' : 'Organization',
@@ -1342,7 +1330,6 @@
 		lagNote: es ? 'incidentes comparables' : 'comparable incidents',
 		impactInd: es ? 'Indicadores de impacto' : 'Impact indicators',
 		impactDimensions: es ? 'Dimensiones afectadas' : 'Affected dimensions',
-		severity: es ? 'Nivel de impacto' : 'Impact level',
 		exposed: es ? 'Registros expuestos' : 'Exposed records',
 		totalExposed: es ? 'Total reportado' : 'Total reported',
 		dataTypes: es ? 'Tipos de datos expuestos' : 'Exposed data types'
@@ -1351,7 +1338,6 @@
 		...chipsFor('type', t.filterType, pageTypes, filterOptions.type),
 		...chipsFor('level', t.filterLevel, pageLevels, filterOptions.level),
 		...chipsFor('vector', t.filterVector, pageVectors, filterOptions.vector),
-		...chipsFor('severity', t.filterSeverity, pageSeverity, filterOptions.severity),
 		...chipsFor('scope', t.filterScope, pageScope, filterOptions.scope),
 		...chipsFor('sector', t.filterSector, pageSectors, filterOptions.sector),
 		...chipsFor('org', t.filterOrg, pageOrgTypes, filterOptions.org),
@@ -1406,7 +1392,6 @@
 		strength: t.strength,
 		publishers: t.publishers,
 		lag: t.lag,
-		severity: t.severity,
 		exposed: t.exposed,
 		dataTypes: t.dataTypes,
 		impactDimensions: t.impactDimensions,
@@ -1664,16 +1649,6 @@
 									emptyLabel={t.filterEmpty}
 									class="w-full justify-between bg-background"
 									onchange={(values) => setPageList('vector', values)}
-								/>
-								<FacetFilter
-									label={t.filterSeverity}
-									options={filterOptions.severity}
-									selected={pageSeverity}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('severity', values)}
 								/>
 								<FacetFilter
 									label={t.filterScope}
@@ -1966,7 +1941,6 @@
 					{/if}
 					<EChart {lang} option={chartOption('lag', data)} class="h-44" bind:chart={pageCharts.lag} onpointclick={applyChartClick} />
 				</figure>
-				{@render chart('severity', t.severity, 'h-64')}
 				{@render chart('affectedScope', t.affectedScope, 'h-56')}
 				<div class="min-w-0">
 					{@render chart('exposed', t.exposed, 'h-52')}
