@@ -1,0 +1,879 @@
+<script lang="ts">
+	/**
+	 * The interactive dot story. One fixed canvas draws one dot per incident:
+	 * first spelling "Venezuela" along the hero's spine, then flowing down into
+	 * the sticky unit chart across five arrangements (year, category, sector,
+	 * severity, evidence). Below the hero, everything hangs from the left thread.
+	 */
+	import { onMount, type Snippet } from 'svelte';
+	import { goto } from '$app/navigation';
+	import { ArrowRight } from '@lucide/svelte';
+
+	import { formatDate, incidentCategoryLabel, monthLabel, sectorLabel, severityLabel } from '$lib/i18n';
+	import { localizedPath } from '$lib/seo';
+	import type { LandingData } from '$lib/landing/types';
+	import { RAMP, incidentTypeName, monthIndex, pct, textLink, ymd } from '$lib/landing/helpers';
+	import { useLocale } from '$lib/landing/locale.svelte';
+	import Hero from './Hero.svelte';
+	import Rail from './Rail.svelte';
+	import Node from './Node.svelte';
+	import { columnsLayout, rowsLayout, type Group, type Layout } from './layouts';
+	import { sampleWord, type Wordmark } from './wordmark';
+	import { colorResolver } from './color';
+
+	let { data, children }: { data: LandingData; children?: Snippet } = $props();
+	const l = useLocale();
+
+	const items = $derived(data.incidents);
+	const N = $derived(items.length);
+	const total = $derived(N || 1);
+	const OTHER = '__other';
+	const GREY = 'color-mix(in oklch, var(--muted-foreground) 55%, var(--background))';
+	const share = (n: number) => (n > 0 && n / total < 0.005 ? '<1%' : pct(n / total));
+	const tint = (k: number) => `color-mix(in oklch, var(--brand) ${k}%, var(--background))`;
+
+	const recentFrom = $derived.by(() => {
+		const m = data.byMonth.slice(-12)[0];
+		return m ? m.year * 12 + m.month - 1 : Infinity;
+	});
+	const isRecent = $derived(items.map((it) => (monthIndex(it.date) ?? -1) >= recentFrom));
+
+	const catTop = $derived.by(() => {
+		const m = new Map<string, number>();
+		for (const it of items) if (it.category) m.set(it.category, (m.get(it.category) ?? 0) + 1);
+		return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k]) => k);
+	});
+	const catKey = $derived(items.map((it) => (it.category && catTop.includes(it.category) ? it.category : OTHER)));
+	const catRank = (k: string) => (k === OTHER ? 99 : catTop.indexOf(k));
+	const catColor = (k: string) => (k === OTHER ? GREY : RAMP[catTop.indexOf(k)]);
+	const catName = (k: string) => (k === OTHER ? l.L('Otras categorías', 'Other categories') : incidentCategoryLabel(k, l.lang));
+	const catLegend = $derived(
+		[...catTop, OTHER]
+			.map((k) => ({ key: k, label: catName(k), color: catColor(k), count: catKey.filter((c) => c === k).length }))
+			.filter((c) => c.count)
+	);
+	const byCat = (a: number, b: number) => catRank(catKey[a]) - catRank(catKey[b]) || a - b;
+
+	type StepGroup = Group & { label: string; href?: string };
+	type Step = {
+		id: string;
+		short: string;
+		label: string;
+		kind: 'columns' | 'rows';
+		groups: StepGroup[];
+		keyOf: string[];
+		color: (i: number) => string;
+		legend: boolean;
+	};
+
+	const groupBy = (
+		keys: string[],
+		order: string[],
+		label: (k: string) => string,
+		href?: (k: string) => string | undefined,
+		sort = byCat
+	): StepGroup[] =>
+		order
+			.map((k) => ({
+				key: k,
+				label: label(k),
+				href: href?.(k),
+				items: keys.map((kk, i) => (kk === k ? i : -1)).filter((i) => i >= 0).sort(sort)
+			}))
+			.filter((g) => g.items.length);
+
+	const rankKeys = (keys: string[], exclude: string[] = []) => {
+		const m = new Map<string, number>();
+		for (const k of keys) if (!exclude.includes(k)) m.set(k, (m.get(k) ?? 0) + 1);
+		return [...m.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k);
+	};
+
+	const yearKeys = $derived(items.map((it) => String(ymd(it.date)?.[0] ?? 'undated')));
+	const yearOrder = $derived.by(() => {
+		const ys = yearKeys.filter((k) => k !== 'undated').map(Number);
+		if (!ys.length) return ['undated'];
+		const lo = Math.min(...ys);
+		const hi = Math.max(...ys);
+		return [...Array.from({ length: hi - lo + 1 }, (_, i) => String(lo + i)), 'undated'];
+	});
+	const firstYear = $derived(yearOrder[0] === 'undated' ? '' : yearOrder[0]);
+	const sectorKeys = $derived.by(() => {
+		const raw = items.map((it) => (it.sector && it.sector !== 'other' ? it.sector : OTHER));
+		const top = rankKeys(raw, [OTHER]).slice(0, 6);
+		return raw.map((k) => (top.includes(k) ? k : OTHER));
+	});
+	const SEV = ['emergency', 'severe', 'high', 'medium', 'low', 'unknown'];
+	const SEV_TINT: Record<string, number> = { emergency: 100, severe: 90, high: 78, medium: 56, low: 34 };
+	const sevKeys = $derived(items.map((it) => (it.severity && SEV.includes(it.severity) ? it.severity : 'unknown')));
+	const EVI = ['vo', 'v', 'o', 'none'];
+	const EVI_TINT: Record<string, number> = { vo: 100, v: 70, o: 46 };
+	const eviKeys = $derived(items.map((it) => (it.verified ? (it.official ? 'vo' : 'v') : it.official ? 'o' : 'none')));
+	const eviName = (k: string) =>
+		({
+			vo: l.L('Verificado, con declaración oficial', 'Verified, with official statement'),
+			v: l.L('Verificado', 'Verified'),
+			o: l.L('Con declaración oficial, sin verificar', 'Official statement, not verified'),
+			none: l.L('Sin verificación registrada', 'No verification on record')
+		})[k] ?? k;
+
+	const steps = $derived<Step[]>([
+		{
+			id: 'year',
+			short: l.L('Año', 'Year'),
+			label: l.L('Por año', 'By year'),
+			kind: 'columns',
+			groups: groupBy(
+				yearKeys,
+				yearOrder,
+				(k) => (k === 'undated' ? l.L('s/f', 'n.d.') : k),
+				(k) => (k === 'undated' ? undefined : `${localizedPath('/incidentes', l.lang)}?year=${k}`)
+			),
+			keyOf: yearKeys,
+			color: (i) => catColor(catKey[i]),
+			legend: true
+		},
+		{
+			id: 'category',
+			short: l.L('Categoría', 'Category'),
+			label: l.L('Por categoría', 'By category'),
+			kind: 'rows',
+			groups: groupBy(catKey, [...catTop, OTHER], catName),
+			keyOf: catKey,
+			color: (i) => catColor(catKey[i]),
+			legend: false
+		},
+		{
+			id: 'sector',
+			short: l.L('Sector', 'Sector'),
+			label: l.L('Por sector', 'By sector'),
+			kind: 'rows',
+			groups: groupBy(
+				sectorKeys,
+				[...rankKeys(sectorKeys, [OTHER]), OTHER],
+				(k) => (k === OTHER ? l.L('Otros sectores', 'Other sectors') : sectorLabel(k, l.lang)),
+				(k) => (k === OTHER ? undefined : `${localizedPath('/incidentes', l.lang)}?sector=${encodeURIComponent(k)}`)
+			),
+			keyOf: sectorKeys,
+			color: (i) => catColor(catKey[i]),
+			legend: true
+		},
+		{
+			id: 'severity',
+			short: l.L('Gravedad', 'Severity'),
+			label: l.L('Por gravedad', 'By severity'),
+			kind: 'rows',
+			groups: groupBy(sevKeys, SEV, (k) => severityLabel(k, l.lang), undefined, (a, b) => a - b),
+			keyOf: sevKeys,
+			color: (i) => (SEV_TINT[sevKeys[i]] ? tint(SEV_TINT[sevKeys[i]]) : GREY),
+			legend: false
+		},
+		{
+			id: 'evidence',
+			short: l.L('Evidencia', 'Evidence'),
+			label: l.L('Por evidencia', 'By evidence'),
+			kind: 'rows',
+			groups: groupBy(eviKeys, EVI, eviName, undefined, (a, b) => a - b),
+			keyOf: eviKeys,
+			color: (i) => (EVI_TINT[eviKeys[i]] ? tint(EVI_TINT[eviKeys[i]]) : GREY),
+			legend: false
+		}
+	]);
+
+	const count = (keys: string[], pred: (k: string) => boolean) => keys.filter(pred).length;
+	const peak = $derived(
+		steps[0].groups
+			.filter((g) => g.key !== 'undated')
+			.reduce((a, b) => (b.items.length > a.items.length ? b : a), steps[0].groups[0])
+	);
+	const thisYear = new Date().getFullYear();
+	const recentCount = $derived(isRecent.filter(Boolean).length);
+	const since2024Count = $derived(items.filter((it) => (ymd(it.date)?.[0] ?? 0) >= 2024).length);
+	const peakMonthText = $derived(
+		data.peakMonth?.year ? `${monthLabel(data.peakMonth.year, data.peakMonth.month, l.lang)} · ${l.fmt(data.peakMonth.count)}` : ''
+	);
+	const topType = $derived(data.byType[0]);
+	const top2CatShare = $derived(((steps[1].groups[0]?.items.length ?? 0) + (steps[1].groups[1]?.items.length ?? 0)) / total);
+	const topSector = $derived(steps[2].groups.find((g) => g.key !== OTHER));
+	const secondSector = $derived(steps[2].groups.filter((g) => g.key !== OTHER)[1]);
+	const sevHigh = $derived(count(sevKeys, (k) => ['high', 'severe', 'emergency'].includes(k)));
+	const sevMedium = $derived(count(sevKeys, (k) => k === 'medium'));
+	const verified = $derived(count(eviKeys, (k) => k === 'vo' || k === 'v'));
+	const official = $derived(count(eviKeys, (k) => k === 'vo' || k === 'o'));
+	const medianSources = $derived.by(() => {
+		const xs = items.map((i) => i.sources).sort((a, b) => a - b);
+		return xs.length ? xs[Math.floor(xs.length / 2)] : 0;
+	});
+	const lastDate = $derived(formatDate(data.recent[0]?.incident_date ?? items.findLast((i) => i.date)?.date, l.lang));
+
+	type StepFact = { label: string; value: string };
+	const copy = $derived<
+		{ fig: string; text: string; sub: string; facts: StepFact[]; link: { href: string; text: string } }[]
+	>([
+		{
+			fig: l.fmt(peak?.items.length ?? 0),
+			text: l.L(`incidentes en ${peak?.key}, el año con más casos.`, `incidents in ${peak?.key}, the busiest year.`),
+			sub: l.L(
+				`${pct(since2024Count / total)} del registro (${l.fmt(since2024Count)} casos) se concentra desde 2024${yearOrder.includes(String(thisYear)) ? `; ${thisYear} sigue en curso.` : '.'}`,
+				`${pct(since2024Count / total)} of the record (${l.fmt(since2024Count)} cases) occurred since 2024${yearOrder.includes(String(thisYear)) ? `; ${thisYear} is still in progress.` : '.'}`
+			),
+			facts: [
+				{ label: l.L('Últimos 12 meses', 'Last 12 months'), value: `${l.fmt(recentCount)} ${l.L('casos', 'cases')}` },
+				...(peakMonthText ? [{ label: l.L('Mes más activo', 'Busiest month'), value: peakMonthText }] : [])
+			],
+			link: { href: localizedPath('/estadisticas', l.lang), text: l.t.cta.statistics }
+		},
+		{
+			fig: pct((steps[1].groups[0]?.items.length ?? 0) / total),
+			text: catName(steps[1].groups[0]?.key ?? OTHER),
+			sub: l.L(
+				`Las dos categorías principales reúnen ${pct(top2CatShare)} del registro.`,
+				`The top two categories account for ${pct(top2CatShare)} of the record.`
+			),
+			facts: [
+				...(topType
+					? [{ label: l.L('Tipo más frecuente', 'Most frequent type'), value: `${incidentTypeName(topType.label, l.lang)} · ${l.fmt(topType.count)}` }]
+					: []),
+				{ label: l.L('Categorías principales', 'Main categories'), value: String(steps[1].groups.length) }
+			],
+			link: { href: localizedPath('/incidentes', l.lang), text: l.L('Ver incidentes', 'View incidents') }
+		},
+		{
+			fig: pct((topSector?.items.length ?? 0) / total),
+			text: topSector ? `${topSector.label} · ${l.fmt(topSector.items.length)} ${l.L('incidentes', 'incidents')}` : '',
+			sub: l.L('Color: categoría del incidente. Selecciona un sector para filtrar el registro.', 'Colour: incident category. Select a sector to filter the registry.'),
+			facts: [
+				{ label: l.L('Organizaciones', 'Organizations'), value: l.fmt(data.summary.organizations) },
+				...(secondSector ? [{ label: l.L('Segundo sector', 'Second sector'), value: `${secondSector.label} · ${l.fmt(secondSector.items.length)}` }] : [])
+			],
+			link: { href: localizedPath('/victimas', l.lang), text: l.L('Ver organizaciones', 'View organizations') }
+		},
+		{
+			fig: pct(sevHigh / total),
+			text: l.L('con gravedad alta o mayor.', 'rated high severity or above.'),
+			sub: l.L('Según la evaluación de impacto operativo y sensibilidad de los datos de cada caso.', 'Based on each case’s operational impact and data-sensitivity assessment.'),
+			facts: [
+				{ label: l.L('Alta, severa o emergencia', 'High, severe or emergency'), value: `${l.fmt(sevHigh)} ${l.L('de', 'of')} ${l.fmt(N)}` },
+				{ label: l.L('Gravedad media', 'Medium severity'), value: `${l.fmt(sevMedium)} (${pct(sevMedium / total)})` }
+			],
+			link: { href: localizedPath('/estadisticas', l.lang), text: l.t.cta.statistics }
+		},
+		{
+			fig: pct(verified / total),
+			text: l.L('revisados por el registro.', 'reviewed by the registry.'),
+			sub: l.L(
+				'Revisión de fuentes públicas por el equipo editorial; no implica confirmación oficial de la víctima.',
+				'Editorial review of public sources; does not imply official confirmation by the victim.'
+			),
+			facts: [
+				{ label: l.L('Declaración oficial', 'Official statement'), value: `${l.fmt(official)} (${pct(official / total)})` },
+				{ label: l.L('Fuentes por caso', 'Sources per case'), value: `${l.L('mediana', 'median')} ${medianSources}` }
+			],
+			link: { href: localizedPath('/acerca', l.lang), text: l.L('Cómo se compila', 'How it is compiled') }
+		}
+	]);
+
+	let W = $state(0);
+	let H = $state(0);
+	const layouts = $derived<Layout[]>(
+		W > 0 && H > 0
+			? steps.map((s) => (s.kind === 'columns' ? columnsLayout(N, s.groups, W, H, 14) : rowsLayout(N, s.groups, W, H, W < 500 ? 11 : 14)))
+			: []
+	);
+	let active = $state(0);
+	const lay = $derived(layouts[active]);
+	const step = $derived(steps[active]);
+
+	let t = $state(0);
+	let progress = $state<number[]>([0, 0, 0, 0, 0]);
+	let wordReady = $state(false);
+
+	let hover = $state<{ i: number; x: number; y: number; where: 'word' | 'chart' } | null>(null);
+	let tapped = -1;
+	let focus = $state<{ by: 'cat' | 'group'; key: string } | null>(null);
+	const isDim = (i: number) => (focus ? (focus.by === 'cat' ? catKey[i] !== focus.key : step.keyOf[i] !== focus.key) : false);
+
+	let wordEl = $state<HTMLElement | null>(null);
+	let storyEl = $state<HTMLElement | null>(null);
+	let boxEl = $state<HTMLElement | null>(null);
+	let canvasEl = $state<HTMLCanvasElement | null>(null);
+	let stepEls = $state<HTMLElement[]>([]);
+	let reduced = false;
+
+	let word: Wordmark | null = null;
+	let cx = new Float32Array(0);
+	let cy = new Float32Array(0);
+	let cr = new Float32Array(0);
+	let fx = new Float32Array(0);
+	let fy = new Float32Array(0);
+	let fr = new Float32Array(0);
+	let tx = new Float32Array(0);
+	let ty = new Float32Array(0);
+	let tr = new Float32Array(0);
+	let delay = new Float32Array(0);
+	let colFrom = new Float32Array(0);
+	let colTo = new Float32Array(0);
+	let colCur = new Float32Array(0);
+	let heroCol = new Float32Array(0);
+	let alpha = new Float32Array(0);
+	let alphaTo = new Float32Array(0);
+	let jx = new Float32Array(0);
+	let jy = new Float32Array(0);
+	let sx = new Float32Array(0);
+	let sy = new Float32Array(0);
+	let idelay = new Float32Array(0);
+	let moveStart = 0;
+	let introStart = -1;
+	let placed = false;
+	let res: ReturnType<typeof colorResolver> | null = null;
+
+	const MOVE = 1050;
+	const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
+	const easeOut = (k: number) => 1 - (1 - k) ** 3;
+	const clamp01 = (k: number) => (k < 0 ? 0 : k > 1 ? 1 : k);
+
+	function alloc(n: number) {
+		const f = () => new Float32Array(n);
+		[cx, cy, cr, fx, fy, fr, tx, ty, tr, delay, alpha, alphaTo, jx, jy, sx, sy, idelay] = Array.from({ length: 17 }, f);
+		colFrom = new Float32Array(n * 4);
+		colTo = new Float32Array(n * 4);
+		colCur = new Float32Array(n * 4);
+		heroCol = new Float32Array(n * 4);
+		alpha.fill(1);
+		alphaTo.fill(1);
+		for (let i = 0; i < n; i++) {
+			jx[i] = (Math.random() - 0.5) * 160;
+			jy[i] = (Math.random() - 0.5) * 70;
+			idelay[i] = (i / n) * 750 + Math.random() * 260;
+		}
+		placed = false;
+	}
+
+	function settle(now: number) {
+		const n = cx.length;
+		for (let i = 0; i < n; i++) {
+			const k = reduced ? 1 : ease(clamp01((now - moveStart - delay[i]) / MOVE));
+			cx[i] = fx[i] + (tx[i] - fx[i]) * k;
+			cy[i] = fy[i] + (ty[i] - fy[i]) * k;
+			cr[i] = fr[i] + (tr[i] - fr[i]) * k;
+			for (let c = 0; c < 4; c++) colCur[i * 4 + c] = colFrom[i * 4 + c] + (colTo[i * 4 + c] - colFrom[i * 4 + c]) * k;
+		}
+	}
+
+	function retarget(layout: Layout, s: Step, instant: boolean) {
+		if (!res || layout.dots.length !== cx.length) return;
+		const now = performance.now();
+		settle(now);
+		const n = cx.length;
+		for (let i = 0; i < n; i++) {
+			const d = layout.dots[i];
+			fx[i] = cx[i];
+			fy[i] = cy[i];
+			fr[i] = cr[i];
+			tx[i] = d.x;
+			ty[i] = d.y;
+			tr[i] = d.r;
+			const col = res.get(s.color(i));
+			for (let c = 0; c < 4; c++) {
+				colFrom[i * 4 + c] = colCur[i * 4 + c];
+				colTo[i * 4 + c] = col[c];
+			}
+			delay[i] = Math.round((d.x / Math.max(1, layout.dots.length ? W : 1)) * 380 + (i % 7) * 14);
+		}
+		if (instant || !placed) {
+			fx.set(tx);
+			fy.set(ty);
+			fr.set(tr);
+			colFrom.set(colTo);
+			colCur.set(colTo);
+			cx.set(tx);
+			cy.set(ty);
+			cr.set(tr);
+		}
+		placed = true;
+		moveStart = now;
+	}
+
+	function paintHero() {
+		if (!res) return;
+		const accent = res.get('var(--hero-accent)');
+		const older = res.get('color-mix(in oklch, var(--hero-foreground) 52%, transparent)');
+		for (let i = 0; i < isRecent.length; i++) heroCol.set(isRecent[i] ? accent : older, i * 4);
+	}
+
+	function wordFrame() {
+		if (!wordEl || !word) return null;
+		const r = wordEl.getBoundingClientRect();
+		return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, up: r.height > r.width };
+	}
+
+	function sample() {
+		if (!wordEl || !N) return;
+		const w = sampleWord(wordEl, N);
+		if (!w) return;
+		const first = !word;
+		word = w;
+		for (let i = 0; i < N; i++) {
+			const p = w.points[i];
+			sx[i] = p.x + (Math.random() - 0.5) * w.w * 0.3;
+			sy[i] = p.y + (0.4 + Math.random() * 5.5) * w.h;
+		}
+		if (first) {
+			introStart = reduced ? -1e9 : performance.now() + 120;
+			wordReady = true;
+		}
+	}
+
+	let lastKey = '';
+	$effect(() => {
+		const L = lay;
+		const s = step;
+		if (!L || !s || !res) return;
+		const key = `${s.id}:${W}x${H}`;
+		const sizeOnly = lastKey.split(':')[0] === s.id;
+		lastKey = key;
+		retarget(L, s, sizeOnly);
+	});
+	$effect(() => {
+		const f = focus;
+		const s = step;
+		if (!s || alphaTo.length !== N) return;
+		for (let i = 0; i < N; i++) alphaTo[i] = f ? (isDim(i) ? 0.14 : 1) : 1;
+	});
+
+	onMount(() => {
+		reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		res = colorResolver();
+		alloc(N);
+		paintHero();
+		if (lay && step) retarget(lay, step, true);
+
+		const ctx = canvasEl!.getContext('2d')!;
+		let dpr = 1;
+		let vw = 0;
+		let vh = 0;
+		const fit = () => {
+			dpr = Math.min(2, window.devicePixelRatio || 1);
+			vw = canvasEl!.clientWidth;
+			vh = canvasEl!.clientHeight;
+			canvasEl!.width = Math.round(vw * dpr);
+			canvasEl!.height = Math.round(vh * dpr);
+		};
+		fit();
+
+		let resampleTimer = 0;
+		document.fonts?.ready.then(() => sample());
+		const onResize = () => {
+			fit();
+			clearTimeout(resampleTimer);
+			resampleTimer = window.setTimeout(sample, 160);
+		};
+		window.addEventListener('resize', onResize);
+
+		let lastSize = '';
+		const ro = new ResizeObserver(() => {
+			if (!wordEl) return;
+			const size = `${wordEl.offsetWidth}x${wordEl.offsetHeight}`;
+			if (size === lastSize) return;
+			lastSize = size;
+			clearTimeout(resampleTimer);
+			resampleTimer = window.setTimeout(sample, 120);
+		});
+		if (wordEl) ro.observe(wordEl);
+
+		const mo = new MutationObserver(() => {
+			res?.reset();
+			paintHero();
+			if (lay && step) retarget(lay, step, true);
+		});
+		mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
+
+		let visible = true;
+		const io = new IntersectionObserver((entries) => {
+			for (const e of entries) seen.set(e.target, e.isIntersecting);
+			visible = [...seen.values()].some(Boolean);
+			if (visible && !raf) raf = requestAnimationFrame(frame);
+		});
+		const seen = new Map<Element, boolean>();
+		if (wordEl) io.observe(wordEl.closest('section') ?? wordEl);
+		if (storyEl) io.observe(storyEl);
+
+		let raf = 0;
+		const frame = (now: number) => {
+			raf = 0;
+			const n = cx.length;
+			const story = storyEl?.getBoundingClientRect();
+			const span = vh * 0.75;
+			const tt = story ? clamp01((span - story.top) / span) : 0;
+			if (Math.abs(tt - t) > 0.004 || (tt === 1 && t !== 1) || (tt === 0 && t !== 0)) t = tt;
+
+			const wide = vw >= 1024;
+			const trigger = vh * (wide ? 0.66 : 0.8);
+			let a = 0;
+			const prog = stepEls.map((el, k) => {
+				if (!el) return 0;
+				const r = el.getBoundingClientRect();
+				const c = wide ? (el.firstElementChild ?? el).getBoundingClientRect() : r;
+				if ((wide ? c.top + c.height / 2 : r.top) < trigger) a = k;
+				return clamp01((trigger - r.top) / r.height);
+			});
+			if (a !== active) {
+				active = a;
+				hover = null;
+				focus = null;
+			}
+			if (prog.some((p, k) => Math.abs(p - progress[k]) > 0.01)) progress = prog;
+
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+			ctx.clearRect(0, 0, vw, vh);
+			if (n && placed) {
+				settle(now);
+				const wf = wordFrame();
+				const br = boxEl?.getBoundingClientRect();
+				const hasWord = !!(word && wf && word.points.length === n);
+				const hw = word ? word.w / 2 : 0;
+				const hh = word ? word.h / 2 : 0;
+				for (let i = 0; i < n; i++) alpha[i] += (alphaTo[i] - alpha[i]) * 0.18;
+				let hx = 0;
+				let hy = 0;
+				let hr = 0;
+				for (let i = 0; i < n; i++) {
+					let wx = 0;
+					let wy = 0;
+					let ia = 1;
+					if (hasWord) {
+						const ik = introStart < 0 ? 1 : easeOut(clamp01((now - introStart - idelay[i]) / 1150));
+						const p = word!.points[i];
+						const lx = sx[i] + (p.x - sx[i]) * ik - hw;
+						const ly = sy[i] + (p.y - sy[i]) * ik - hh;
+						wx = wf!.up ? wf!.cx + ly : wf!.cx + lx;
+						wy = wf!.up ? wf!.cy - lx : wf!.cy + ly;
+						ia = ik;
+					}
+					const d0 = (i / n) * 0.45;
+					let k = hasWord ? clamp01((tt - d0) / 0.55) : 1;
+					k = reduced ? (tt > 0.5 ? 1 : 0) : ease(k);
+					const chx = (br?.left ?? 0) + cx[i];
+					const chy = (br?.top ?? 0) + cy[i];
+					const arc = Math.sin(Math.PI * k);
+					const x = hasWord ? wx + (chx - wx) * k + arc * jx[i] : chx;
+					const y = hasWord ? wy + (chy - wy) * k + arc * jy[i] : chy;
+					const r = hasWord ? word!.r + (cr[i] - word!.r) * k : cr[i];
+					if (x < -20 || y < -20 || x > vw + 20 || y > vh + 20) continue;
+					const o = i * 4;
+					const mix = (c: number) => heroCol[o + c] + (colCur[o + c] - heroCol[o + c]) * k;
+					const al = mix(3) * (ia + (1 - ia) * k) * (1 + (alpha[i] - 1) * k);
+					if (al <= 0.01) continue;
+					ctx.fillStyle = `rgba(${mix(0) | 0},${mix(1) | 0},${mix(2) | 0},${al.toFixed(3)})`;
+					ctx.beginPath();
+					ctx.arc(x, y, Math.max(0.6, r), 0, Math.PI * 2);
+					ctx.fill();
+					if (hover && hover.i === i) {
+						hx = x;
+						hy = y;
+						hr = r;
+					}
+				}
+				if (hover && hr) {
+					ctx.lineWidth = 1.5;
+					ctx.strokeStyle =
+						hover.where === 'word'
+							? 'rgba(255,255,255,0.95)'
+							: getComputedStyle(document.documentElement).getPropertyValue('--foreground') || '#000';
+					ctx.beginPath();
+					ctx.arc(hx, hy, Math.max(4, hr * 1.9), 0, Math.PI * 2);
+					ctx.stroke();
+					if (Math.abs(hx - hover.x) > 0.5 || Math.abs(hy - hover.y) > 0.5) hover = { ...hover, x: hx, y: hy };
+				}
+			}
+			if (visible) raf = requestAnimationFrame(frame);
+		};
+		raf = requestAnimationFrame(frame);
+
+		return () => {
+			if (raf) cancelAnimationFrame(raf);
+			clearTimeout(resampleTimer);
+			window.removeEventListener('resize', onResize);
+			ro.disconnect();
+			mo.disconnect();
+			io.disconnect();
+			res?.destroy();
+		};
+	});
+
+	let pointerType = $state('mouse');
+	function pickWord(e: PointerEvent) {
+		pointerType = e.pointerType;
+		const f = wordFrame();
+		if (!word || !f || t > 0.02 || !wordReady) return;
+		const x = f.up ? word.w / 2 - (e.clientY - f.cy) : e.clientX - f.cx + word.w / 2;
+		const y = f.up ? e.clientX - f.cx + word.h / 2 : e.clientY - f.cy + word.h / 2;
+		let best = -1;
+		let bd = (word.pitch * 1.1) ** 2;
+		word.points.forEach((p, i) => {
+			const dd = (p.x - x) ** 2 + (p.y - y) ** 2;
+			if (dd < bd) {
+				bd = dd;
+				best = i;
+			}
+		});
+		hover = best >= 0 ? { i: best, x: e.clientX, y: e.clientY, where: 'word' } : null;
+	}
+	function pickChart(e: PointerEvent) {
+		pointerType = e.pointerType;
+		if (!boxEl || !lay || t < 0.98) return;
+		const r = boxEl.getBoundingClientRect();
+		const x = e.clientX - r.left;
+		const y = e.clientY - r.top;
+		let best = -1;
+		let bd = Math.max(lay.pitch * 0.75, 7) ** 2;
+		for (let i = 0; i < cx.length; i++) {
+			const dd = (cx[i] - x) ** 2 + (cy[i] - y) ** 2;
+			if (dd < bd) {
+				bd = dd;
+				best = i;
+			}
+		}
+		hover = best >= 0 ? { i: best, x: e.clientX, y: e.clientY, where: 'chart' } : null;
+	}
+	function open() {
+		if (!hover) return;
+		if (pointerType !== 'mouse' && tapped !== hover.i) {
+			tapped = hover.i;
+			return;
+		}
+		goto(localizedPath(`/incidentes/${items[hover.i].id}`, l.lang));
+	}
+	$effect(() => {
+		const el = wordEl;
+		if (!el) return;
+		const leave = () => (hover = null);
+		el.addEventListener('pointermove', pickWord);
+		el.addEventListener('pointerdown', pickWord);
+		el.addEventListener('pointerleave', leave);
+		el.addEventListener('click', open);
+		return () => {
+			el.removeEventListener('pointermove', pickWord);
+			el.removeEventListener('pointerdown', pickWord);
+			el.removeEventListener('pointerleave', leave);
+			el.removeEventListener('click', open);
+		};
+	});
+	$effect(() => {
+		if (t > 0.02 && hover?.where === 'word') hover = null;
+	});
+
+	const hoverIt = $derived(hover ? items[hover.i] : null);
+	const ariaFor = (s: Step) => `${s.label}: ${s.groups.map((g) => `${g.label || l.L('incidentes', 'incidents')} ${g.items.length}`).join(', ')}.`;
+	const showYear = (k: string, gi: number, n: number, w: number) =>
+		w >= 26 || gi === 0 || gi === n - 1 || (Number(k) % 5 === 0 && n - 1 - gi >= 3 && gi >= 3);
+	let chartEl = $state<HTMLElement | null>(null);
+	const goStep = (k: number) => {
+		const el = stepEls[k];
+		if (!el) return;
+		if (window.innerWidth >= 1024) {
+			el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+			return;
+		}
+		const chartH = chartEl?.getBoundingClientRect().height ?? Math.round(window.innerHeight * 0.46);
+		const top = el.getBoundingClientRect().top + window.scrollY - chartH - 12;
+		window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
+	};
+	const labelsOpacity = $derived(clamp01((t - 0.82) / 0.18));
+</script>
+
+<Hero {firstYear} {lastDate} dotted={wordReady} bind:wordEl />
+
+<Rail>
+	<section bind:this={storyEl} class="story mx-auto max-w-6xl px-5 sm:px-6">
+		<div class="inner lg:grid lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-x-12">
+			<div bind:this={chartEl} class="chart sticky top-0 z-10 flex h-[46svh] flex-col border-b border-border/60 bg-background/95 pt-3 pb-2 backdrop-blur-xs sm:h-[48svh] lg:col-start-2 lg:row-start-1 lg:h-svh lg:self-start lg:border-b-0 lg:bg-background lg:pt-20 lg:pb-10 lg:backdrop-blur-none">
+				<nav aria-label={l.L('Pasos', 'Steps')} class="grid grid-cols-5 gap-1.5 sm:gap-3">
+					{#each steps as s, k (s.id)}
+						<button type="button" class="group flex min-h-[44px] min-w-0 flex-col justify-center text-left outline-none transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]" onclick={() => goStep(k)} aria-current={active === k ? 'step' : undefined}>
+							<span class="block truncate text-[10px] font-semibold transition-colors sm:text-xs {active === k ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground'}">
+								<span class="tnum hidden opacity-50 sm:inline">0{k + 1}&nbsp;</span>{s.short}
+							</span>
+							<span class="mt-1.5 block h-[3px] overflow-hidden rounded-full bg-border group-focus-visible:ring-2 group-focus-visible:ring-ring">
+								<span class="block h-full rounded-full bg-brand transition-[width] duration-150" style="width: {(k < active ? 1 : k === active ? Math.max(0.06, progress[k]) : 0) * 100}%"></span>
+							</span>
+						</button>
+					{/each}
+				</nav>
+				<div class="mt-1.5 flex h-5 items-baseline justify-between gap-3 text-xs sm:mt-3" style="opacity: {labelsOpacity}">
+					{#key step.id}
+						<p class="caption font-semibold text-foreground">{step.label}</p>
+					{/key}
+					<p class="tnum text-muted-foreground">{l.fmt(N)} · {l.L('1 punto = 1 incidente', '1 dot = 1 incident')}</p>
+				</div>
+				<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_no_noninteractive_element_interactions -->
+				<div
+					bind:this={boxEl}
+					bind:clientWidth={W}
+					bind:clientHeight={H}
+					class="relative mt-1.5 min-h-0 flex-1 sm:mt-2 {hover?.where === 'chart' ? 'cursor-pointer' : ''}"
+					role="img"
+					aria-label={ariaFor(step)}
+					onpointermove={pickChart}
+					onpointerdown={pickChart}
+					onpointerleave={(e) => {
+						if (e.pointerType === 'mouse' && hover?.where === 'chart') hover = null;
+					}}
+					onclick={open}
+				>
+					{#if lay}
+						{#key `${step.id}-${W}-${H}`}
+							<div class="labels pointer-events-none absolute inset-0" style="opacity: {labelsOpacity}">
+								{#if lay.kind === 'columns'}
+									{#each lay.boxes as b, gi (b.key)}
+										{@const g = step.groups[gi]}
+										<span class="tnum absolute -translate-x-1/2 -translate-y-full text-[10px] font-semibold sm:text-[11px] {g.key === peak?.key ? 'text-foreground' : 'text-muted-foreground'}" style="left: {b.tx}px; top: {b.ty}px">{g.items.length}</span>
+										{#if showYear(g.key, gi, lay.boxes.length, b.w)}
+											<a href={g.href} class="pointer-events-auto tnum absolute -translate-x-1/2 text-[10px] font-semibold whitespace-nowrap text-muted-foreground outline-none hover:text-brand focus-visible:text-brand sm:text-[11px]" style="left: {b.x}px; top: {b.y}px">{b.w >= 26 || gi === 0 || gi === lay.boxes.length - 1 || g.key === 'undated' ? g.label : `’${g.label.slice(2)}`}</a>
+										{/if}
+									{/each}
+									{#if lay.base}<span class="absolute inset-x-0 h-px bg-border" style="top: {lay.base + 3}px"></span>{/if}
+								{:else}
+									{#each lay.boxes as b, gi (b.key)}
+										{@const g = step.groups[gi]}
+										<!-- svelte-ignore a11y_no_static_element_interactions -->
+										<svelte:element
+											this={g.href ? 'a' : 'button'}
+											href={g.href}
+											type={g.href ? undefined : 'button'}
+											class="pointer-events-auto absolute flex max-w-full items-baseline gap-1.5 rounded text-[11px] leading-none font-semibold text-foreground outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-ring sm:gap-2 sm:text-[13px]"
+											style="left: {b.x}px; top: {b.y}px"
+											onmouseenter={() => (focus = { by: 'group', key: g.key })}
+											onmouseleave={() => (focus = null)}
+											onfocus={() => (focus = { by: 'group', key: g.key })}
+											onblur={() => (focus = null)}
+										>
+											<span class="truncate">{g.label}</span>
+											<span class="tnum font-normal text-muted-foreground">{l.fmt(g.items.length)} · {share(g.items.length)}</span>
+										</svelte:element>
+									{/each}
+								{/if}
+							</div>
+						{/key}
+					{/if}
+				</div>
+			</div>
+
+			<ol class="relative lg:col-start-1 lg:row-start-1">
+				{#each steps as s, k (s.id)}
+					{@const c = copy[k]}
+					<li bind:this={stepEls[k]} class="flex min-h-[68svh] flex-col justify-start pt-6 pb-14 lg:min-h-[96svh] lg:justify-center lg:py-16 {k === steps.length - 1 ? 'lg:min-h-[110svh]' : ''}">
+						<div class="step transition-[opacity,translate] duration-700 {active === k ? 'opacity-100' : 'lg:translate-y-3 lg:opacity-25'}">
+							<p class="relative flex items-center gap-3 text-xs font-semibold text-brand">
+								<Node on={active === k} />
+								<span class="tnum">0{k + 1}</span>
+								<span class="h-px w-8 bg-brand/40"></span>
+								<span>{s.label}</span>
+							</p>
+							<p class="figure-num tnum mt-5 text-[clamp(4.5rem,9vw,8.5rem)] leading-[0.82] font-bold tracking-[-0.05em] text-foreground">{c.fig}</p>
+							<p class="mt-4 text-lg leading-snug font-semibold text-foreground">{c.text}</p>
+							<p class="mt-2 text-sm leading-relaxed text-muted-foreground">{c.sub}</p>
+							{#if c.facts.length}
+								<dl class="mt-5 space-y-2 border-t border-border pt-3.5 text-xs">
+									{#each c.facts as fact (fact.label)}
+										<div class="flex items-baseline justify-between gap-3">
+											<dt class="text-muted-foreground">{fact.label}</dt>
+											<dd class="tnum text-right font-semibold text-foreground">{fact.value}</dd>
+										</div>
+									{/each}
+								</dl>
+							{/if}
+							{#if s.legend}
+								<ul class="mt-5 flex flex-wrap gap-1.5">
+									{#each catLegend as cat (cat.key)}
+										<li>
+											<button
+												type="button"
+												aria-pressed={focus?.by === 'cat' && focus.key === cat.key}
+												class="inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 py-1 text-xs transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring {focus?.key === cat.key ? 'bg-foreground text-background' : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'}"
+												onclick={() => (focus = focus?.by === 'cat' && focus.key === cat.key ? null : { by: 'cat', key: cat.key })}
+												onmouseenter={() => (focus = { by: 'cat', key: cat.key })}
+												onmouseleave={() => (focus = null)}
+												onfocus={() => (focus = { by: 'cat', key: cat.key })}
+												onblur={() => (focus = null)}
+											>
+												<span class="size-2 rounded-full" style="background: {cat.color}"></span>
+												{cat.label}
+											</button>
+										</li>
+									{/each}
+								</ul>
+							{/if}
+							<a href={c.link.href} class="{textLink} mt-6">{c.link.text}<ArrowRight class="size-4 transition-transform group-hover:translate-x-0.5" /></a>
+						</div>
+					</li>
+				{/each}
+			</ol>
+		</div>
+	</section>
+	{@render children?.()}
+</Rail>
+
+<canvas bind:this={canvasEl} class="pointer-events-none fixed inset-0 z-20 h-full w-full" aria-hidden="true"></canvas>
+
+{#if hover && hoverIt}
+	{@const onWine = hover.where === 'word'}
+	{@const below = hover.y < 165}
+	{@const hasActor = !!hoverIt.actor && hoverIt.actor_type !== 'unknown'}
+	<div
+		class="pointer-events-none fixed z-30 w-64 max-w-[calc(100vw-1.5rem)] rounded-lg px-3.5 py-2.5 shadow-lg sm:w-72 {onWine ? 'bg-hero-foreground text-hero' : 'bg-foreground text-background'} {below ? 'translate-y-4' : '-translate-y-full'}"
+		style="left: clamp(0.75rem, {hover.x - 128}px, calc(100vw - 16.75rem)); top: {below ? hover.y + 6 : hover.y - 14}px"
+	>
+		<p class="flex items-center justify-between gap-2 text-[10.5px] font-semibold tracking-[0.06em] uppercase opacity-70">
+			<span>{formatDate(hoverIt.date, l.lang) ?? l.t.recent.undated}</span>
+			{#if hoverIt.sources > 0}
+				<span class="tnum">{hoverIt.sources} {hoverIt.sources === 1 ? l.L('fuente', 'source') : l.L('fuentes', 'sources')}</span>
+			{/if}
+		</p>
+		<p class="mt-1 line-clamp-2 text-[13px] leading-snug font-semibold">{hoverIt.title}</p>
+		<p class="mt-1 truncate text-xs opacity-75">
+			{hoverIt.victim ?? l.t.recent.unknownTarget}{#if hasActor} · {hoverIt.actor}{/if}
+		</p>
+		{#if pointerType !== 'mouse'}
+			<p class="mt-1.5 border-t border-current/15 pt-1 text-[10.5px] font-semibold opacity-80">
+				{l.L('Toca de nuevo para abrir el caso →', 'Tap again to open case →')}
+			</p>
+		{/if}
+	</div>
+{/if}
+
+<style>
+	.inner {
+		padding-left: var(--rail-w);
+	}
+	.chart {
+		margin-left: calc(-1 * (var(--rail-w) + var(--px)));
+		margin-right: calc(-1 * var(--px));
+		padding-inline: var(--px);
+	}
+	@media (min-width: 1024px) {
+		.chart {
+			margin: 0;
+			padding-inline: 0;
+		}
+	}
+	.labels {
+		animation: fade-in 500ms ease 650ms both;
+	}
+	.caption {
+		animation: fade-in 400ms ease both;
+	}
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.labels,
+		.caption {
+			animation: none;
+		}
+		.step {
+			transition: none;
+		}
+	}
+</style>
