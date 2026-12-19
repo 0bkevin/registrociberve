@@ -1,0 +1,143 @@
+{
+	"input": ".tmp/runtime-vecert-20261219.tar.gz",
+	"output": ".tmp/runtime-taxonomy-20261219.tar.gz",
+	"sha256": "b7275dd3fa9a0ca37254e687df7f0481e9e5665296321616f890f44ddb6de5de",
+	"inserted": {
+		"drizzle.__drizzle_migrations": 1,
+		"public.incident_classifications": 45,
+		"public.record_translations": 10,
+		"public.campaigns": 10,
+		"public.incident_assets": 484,
+		"public.incident_attack_techniques": 120,
+		"public.incident_campaigns": 62
+	},
+	"counts": {
+		"tables": {
+			"attackers": 136,
+			"campaigns": 10,
+			"incident_assets": 484,
+			"incident_attack_techniques": 120,
+			"incident_attackers": 451,
+			"incident_campaigns": 62,
+			"incident_chronology_events": 906,
+			"incident_classifications": 561,
+			"incident_date_summaries": 514,
+			"incident_evidence_sources": 2065,
+			"incident_impacts": 431,
+			"incident_severity_assessments": 514,
+			"incident_submissions": 0,
+			"incident_vectors": 515,
+			"incident_verifications": 514,
+			"incident_victims": 525,
+			"incidents": 514,
+			"record_correction_reports": 0,
+			"record_translations": 2189,
+			"victims": 320
+		},
+		"registryStatuses": {
+			"included": 440,
+			"pending_verification": 18,
+			"excluded": 56
+		},
+		"publicScope": {
+			"incidents": 440,
+			"sources": 1776,
+			"events": 759,
+			"victims": 290,
+			"attackers": 118
+		}
+	},
+	"distributions": {
+		"primaryAsset": {
+			"website": 159,
+			"database": 85,
+			"unknown": 83,
+			"internal_system": 37,
+			"documents": 34,
+			"social_account": 19,
+			"network_infrastructure": 9,
+			"people": 7,
+			"email": 5,
+			"cloud_hosting": 1,
+			"ot_ics": 1
+		},
+		"allAssets": {
+			"website": 164,
+			"database": 93,
+			"unknown": 83,
+			"internal_system": 44,
+			"documents": 40,
+			"social_account": 21,
+			"email": 14,
+			"network_infrastructure": 13,
+			"people": 9,
+			"cloud_hosting": 1,
+			"ot_ics": 1,
+			"user_device": 1
+		},
+		"techniques": {
+			"T1491.002 External Defacement": 25,
+			"T1498 Network Denial of Service": 20,
+			"T1531 Account Access Removal": 11,
+			"T1190 Exploit Public-Facing Application": 7,
+			"T1485 Data Destruction": 6,
+			"T1684.001 Impersonation": 6,
+			"T1598 Phishing for Information": 5,
+			"T1078 Valid Accounts": 4,
+			"T1486 Data Encrypted for Impact": 4,
+			"T1499 Endpoint Denial of Service": 3,
+			"T1598.004 Spearphishing Voice": 3,
+			"T1491.001 Internal Defacement": 2,
+			"T1498.001 Direct Network Flood": 2,
+			"T1499.002 Service Exhaustion Flood": 2,
+			"T1565.002 Transmitted Data Manipulation": 2,
+			"T1657 Financial Theft": 2,
+			"T1091 Replication Through Removable Media": 1,
+			"T1111 Multi-Factor Authentication Interception": 1,
+			"T1113 Screen Capture": 1,
+			"T1119 Automated Collection": 1,
+			"T1133 External Remote Services": 1,
+			"T1136 Create Account": 1,
+			"T1490 Inhibit System Recovery": 1,
+			"T1505.003 Web Shell": 1,
+			"T1550.001 Application Access Token": 1,
+			"T1565.001 Stored Data Manipulation": 1,
+			"T1566 Phishing": 1,
+			"T1567 Exfiltration Over Web Service": 1,
+			"T1583.001 Domains": 1,
+			"T1585.001 Social Media Accounts": 1,
+			"T1598.003 Spearphishing Link": 1,
+			"T1606 Forge Web Credentials": 1
+		},
+		"tactics": {
+			"impact": 74,
+			"initial-access": 14,
+			"reconnaissance": 9,
+			"stealth": 6,
+			"collection": 2,
+			"credential-access": 2,
+			"persistence": 2,
+			"resource-development": 2,
+			"exfiltration": 1,
+			"lateral-movement": 1
+		},
+		"techniqueConfidence": {
+			"low": 42,
+			"medium": 78
+		},
+		"incidentsWithTechnique": 93,
+		"campaigns": {
+			"The Binary Guardians (2017)": 33,
+			"Anonymous y Cyber Hunters, campaña poselectoral (2024)": 13,
+			"N33 (2011)": 5,
+			"#OPTerrorism de GlorySec (2024)": 3,
+			"#OPVenezuela de GlorySec (2024)": 2,
+			"#Op15O (2013)": 2,
+			"#OpZeroCorruptionVzla (2026)": 1,
+			"ExtractivistLeaks (2022)": 1,
+			"Operación Hecatombe Venezuela (2026)": 1,
+			"Operación Venezuela / #OpCantv (2011)": 1
+		},
+		"incidentsWithSecondaryEffect": 43
+	}
+}
