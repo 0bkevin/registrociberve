@@ -29,6 +29,7 @@
 		{ id: 'categories', title: t.about.categoryGuideTitle },
 		{ id: 'evidence-levels', title: t.about.evidenceGuideTitle },
 		{ id: 'limits', title: t.about.limitationsTitle },
+		{ id: 'exports', title: t.about.exportsTitle },
 		{ id: 'references', title: t.about.referencesTitle },
 		{ id: 'author', title: t.about.authorTitle }
 	]);
@@ -303,8 +304,31 @@
 				</ul>
 			</section>
 
-			<section id="references" class="scroll-mt-24 pt-10">
+			<section id="exports" class="scroll-mt-24 pt-10">
 				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 5)}</p>
+				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.exportsTitle}</h2>
+				<p class="mt-5 text-sm leading-relaxed text-muted-foreground">{t.about.exportsLede}</p>
+				<ul class="mt-6 space-y-3">
+					{#each t.about.exportsItems as item (item.href)}
+						<li class="rounded-lg border border-border bg-card p-4">
+							<div class="flex flex-wrap items-baseline justify-between gap-2">
+								<a
+									href={item.href}
+									class="text-sm font-semibold text-brand underline decoration-border underline-offset-2 transition-colors hover:decoration-brand"
+								>
+									{item.label}
+								</a>
+								<span class="font-mono text-xs text-muted-foreground">{item.format}</span>
+							</div>
+							<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+						</li>
+					{/each}
+				</ul>
+				<p class="mt-4 text-xs leading-relaxed text-muted-foreground">{t.about.exportsNote}</p>
+			</section>
+
+			<section id="references" class="scroll-mt-24 pt-10">
+				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 6)}</p>
 				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.referencesTitle}</h2>
 				<p class="mt-5 text-sm leading-relaxed text-muted-foreground">{t.about.referencesLede}</p>
 				<ol class="mt-7 space-y-4">
@@ -324,7 +348,7 @@
 			</section>
 
 			<section id="author" class="mt-10 scroll-mt-24 border-t border-border pt-10">
-				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 6)}</p>
+				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 7)}</p>
 				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.authorTitle}</h2>
 				<div class="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center">
 					<img

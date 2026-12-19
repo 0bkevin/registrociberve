@@ -310,6 +310,10 @@ type Dict = {
 		evidenceGuideRows: { level: string; meaning: string }[];
 		limitationsTitle: string;
 		limitations: string[];
+		exportsTitle: string;
+		exportsLede: string;
+		exportsItems: { label: string; format: string; href: string; description: string }[];
+		exportsNote: string;
 		referencesTitle: string;
 		referencesLede: string;
 		retrievedPrefix: string;
@@ -886,6 +890,34 @@ const es: Dict = {
 			'Los activos, las técnicas, las campañas y los efectos secundarios se codificaron con modelos de inteligencia artificial, con validación automática de cada cita textual y una adjudicación documentada. La fiabilidad entre codificadores humanos todavía no se ha medido.',
 			'La atribución se mantiene separada del incidente. Un reclamo del actor, una declaración de la víctima y una evaluación técnica conservan pesos probatorios distintos.'
 		],
+		exportsTitle: 'Datos abiertos y exportación',
+		exportsLede:
+			'El registro público puede descargarse completo en formatos legibles por máquina, con correspondencias explícitas a ENISA RSIT, MITRE ATT&CK v20.1, STIX 2.1, VERIS 1.4, NIS2 y credibilidad del Almirantazgo.',
+		exportsItems: [
+			{
+				label: 'Bundle STIX 2.1',
+				format: 'application/stix+json',
+				href: '/api/stix?download=1',
+				description:
+					'Objetos incident, identity, threat-actor, attack-pattern, campaign y relaciones trazables (también disponible por incidente en /api/stix?incident=<id>).'
+			},
+			{
+				label: 'Dataset completo (JSON)',
+				format: 'application/json',
+				href: '/api/dataset?format=json&download=1',
+				description:
+					'Incidentes públicos con fuentes, activos afectados, técnicas ATT&CK, campañas y correspondencias a estándares externos.'
+			},
+			{
+				label: 'Tabla plana de incidentes (CSV)',
+				format: 'text/csv',
+				href: '/api/dataset?format=csv&download=1',
+				description:
+					'Una fila por incidente público (RFC 4180, UTF-8) lista para análisis estadístico en R, Python o hojas de cálculo.'
+			}
+		],
+		exportsNote:
+			'Las exportaciones incluyen únicamente incidentes incluidos en el registro público y conservan los textos en su idioma fuente (español).',
 		referencesTitle: 'Referencias',
 		referencesLede: 'Fuentes usadas para la definición y la estructura metodológica (APA, 7.ª edición).',
 		retrievedPrefix: 'Recuperado el 8 de julio de 2026',
@@ -1466,6 +1498,34 @@ const en: Dict = {
 			'Assets, techniques, campaigns, and secondary effects were coded with artificial intelligence models, with automatic validation of every verbatim quote and a documented adjudication. Reliability between human coders has not yet been measured.',
 			'Attribution remains separate from the incident. An actor claim, a victim statement, and a technical assessment carry different evidentiary weight.'
 		],
+		exportsTitle: 'Open data and exports',
+		exportsLede:
+			'The public registry is available in machine-readable formats with explicit crosswalks to ENISA RSIT, MITRE ATT&CK v20.1, STIX 2.1, VERIS 1.4, NIS2, and Admiralty credibility.',
+		exportsItems: [
+			{
+				label: 'STIX 2.1 bundle',
+				format: 'application/stix+json',
+				href: '/api/stix?download=1',
+				description:
+					'Incident, identity, threat-actor, attack-pattern, campaign SDOs and traceable relationships (also available per incident via /api/stix?incident=<id>).'
+			},
+			{
+				label: 'Full dataset (JSON)',
+				format: 'application/json',
+				href: '/api/dataset?format=json&download=1',
+				description:
+					'Public incidents with sources, affected assets, ATT&CK techniques, campaigns, and external-standard crosswalks.'
+			},
+			{
+				label: 'Flat incident table (CSV)',
+				format: 'text/csv',
+				href: '/api/dataset?format=csv&download=1',
+				description:
+					'One row per public incident (RFC 4180, UTF-8) ready for statistical analysis in R, Python, or spreadsheets.'
+			}
+		],
+		exportsNote:
+			'Exports include only incidents included in the public registry and preserve text in its source language (Spanish).',
 		referencesTitle: 'References',
 		referencesLede: 'Sources used for the definition and methodological structure (APA, 7th edition).',
 		retrievedPrefix: 'Retrieved July 8, 2026',
