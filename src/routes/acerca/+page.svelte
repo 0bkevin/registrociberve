@@ -46,11 +46,6 @@
 			retrieved: true
 		},
 		{
-			id: 'cisa-notification',
-			text: 'Cybersecurity and Infrastructure Security Agency. (2017). Federal Incident Notification Guidelines.',
-			url: 'https://www.cisa.gov/federal-incident-notification-guidelines'
-		},
-		{
 			id: 'ccn-guia-nacional',
 			text: 'Consejo Nacional de Ciberseguridad. (2020). Guía nacional de notificación y gestión de ciberincidentes. Instituto Nacional de Ciberseguridad (INCIBE).',
 			url: 'https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_nacional_notificacion_gestion_ciberincidentes.pdf'
@@ -59,6 +54,11 @@
 			id: 'cyberpeace-methodology',
 			text: 'CyberPeace Institute. (n.d.). Data and methodology. Cyber Attacks in Times of Conflict Platform.',
 			url: 'https://cyberconflicts.protect.ngo/faq/data-and-methodology'
+		},
+		{
+			id: 'eu-nis2',
+			text: 'European Parliament & Council of the European Union. (2022). Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union (NIS 2 Directive). Official Journal of the European Union, L 333.',
+			url: 'https://eur-lex.europa.eu/eli/dir/2022/2555/oj'
 		},
 		{
 			id: 'enisa-rsit',
@@ -76,6 +76,11 @@
 			id: 'iso-27035',
 			text: 'International Organization for Standardization & International Electrotechnical Commission. (2023). ISO/IEC 27035-1:2023 Information technology, Information security incident management, Part 1: Principles and process.',
 			url: 'https://www.iso.org/standard/78973.html'
+		},
+		{
+			id: 'mitre-attack',
+			text: 'MITRE Corporation. (2026). MITRE ATT&CK Enterprise (Version 20.1).',
+			url: 'https://attack.mitre.org/'
 		},
 		{
 			id: 'nist-csf',
@@ -98,6 +103,16 @@
 			text: 'National Institute of Standards and Technology. (n.d.-b). Incident. In Computer Security Resource Center glossary.',
 			url: 'https://csrc.nist.gov/glossary/term/incident',
 			retrieved: true
+		},
+		{
+			id: 'oasis-stix',
+			text: 'OASIS. (2021). STIX Version 2.1 (OASIS Standard).',
+			url: 'https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html'
+		},
+		{
+			id: 'veris',
+			text: 'VERIS Community. (2025). Vocabulary for Event Recording and Incident Sharing (VERIS) (Version 1.4.0). GitHub.',
+			url: 'https://github.com/vz-risk/veris'
 		}
 	];
 </script>
