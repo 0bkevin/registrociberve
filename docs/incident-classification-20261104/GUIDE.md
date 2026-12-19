@@ -163,3 +163,99 @@ political parties, unions, religious orgs) · `individuals` (natural persons) ·
 - **Preserved words.** An outlet that quotes a named victim or authority verbatim, or embeds or preserves its post, counts as `victim_or_authority` for that statement.
 - **Monitors.** An established press-freedom or human-rights monitor (IPYS, Espacio Público, SNTP and similar) that documents the case after contacting the victim, but paraphrases the victim's words, counts as `independent`. A monitor that only repeats public claims counts as `relay`.
 - **Disputed cause.** When the effect is real but the cyber cause is the contested part of the record (for example a blackout blamed on an attack), the level reflects the cyber claim: `disputed`, not `confirmed`.
+
+---
+
+# Addendum (2026-12-19): assets, techniques, campaigns and crosswalks
+
+Migration `0015_taxonomy_alignment` adds four dimensions. The coding protocol,
+coded batches, adjudication and build are in
+`docs/incident-taxonomy-alignment-20261219/`. The rule from this guide still
+applies: never code more than the sources say. `unknown` and an empty list are
+valid, expected answers. Every coded value except an `unknown` asset carries a
+`source_id` from the same incident and a verbatim `evidence_quote`.
+
+## 9. Affected assets (`incident_assets`)
+
+One row per affected asset type, exactly one `is_primary` per public incident.
+Values: `website`, `database`, `internal_system`, `email`, `social_account`,
+`user_device`, `network_infrastructure`, `ot_ics`, `cloud_hosting`,
+`documents`, `people`, `unknown`. Definitions and decision rules are in
+`coding/INSTRUCTIONS.md` §1. Key rules: a leak is `database` only when a source
+says database or records system; documents offered without a system are
+`documents`; a defacement is `website`; a takedown of a mobile or telecom
+network is `network_infrastructure`. The values follow VERIS asset categories
+in spirit; the crosswalk to VERIS 1.4 varieties is in §13.
+
+## 10. ATT&CK techniques (`incident_attack_techniques`)
+
+MITRE ATT&CK Enterprise **v20.1** technique or sub-technique, with the tactic
+under which it was used (one of that technique's v20.1 tactics, including the
+v20 tactics `stealth` TA0005 and `defense-impairment` TA0112). Code a
+technique only when a source states the method or effect in matching words;
+never infer it from the type, the actor or what is "typical". Use the most
+specific technique the text supports.
+
+This replaces the free vector (`incident_vectors`), which followed the NIST SP
+800-61 Rev. 2 vector list. Rev. 2 was withdrawn on 2025-04-03; Rev. 3 (April
+2025) has no vector taxonomy and points to frameworks such as ATT&CK. The
+vector table stays in the database for provenance but is no longer shown.
+
+`confidence_level` is derived, not judged: `medium` when the quoted source is
+`victim_or_authority` or `independent`, `low` when it is `actor`, `relay` or
+`context`. Adjudication may lower it (see `adjudication.json`). `high` is
+reserved for converging technical analyses and is not used yet.
+
+## 11. Campaigns (`campaigns`, `incident_campaigns`)
+
+A campaign is a named, coordinated operation that groups several incidents
+(a hashtag operation, a named operation, or a campaign a source names and
+attributes). An incident is linked only when one of **its** sources ties this
+victim or incident to the campaign. Coder variants are merged into one
+canonical record (`adjudication.json`). An operation that is not a cyber
+operation is not a campaign: "Operación David", a military operation, was
+dropped. Campaigns are STIX 2.1 `campaign` objects in the export.
+
+## 12. Secondary effects (`incident_classifications`, `is_primary = false`)
+
+The primary RSIT pair stays as the main effect. An additional official RSIT
+pair (`taxonomy_version = '1003'`) is added only when a source reports a
+second, distinct effect of the same incident, for example a defacement that
+also published data. Confidence follows the cited source's origin, as in §10.
+
+## 13. Crosswalks to external standards
+
+The registry keeps its own public labels; exports carry the closest external
+equivalent (`src/lib/taxonomy/crosswalks.ts`). A crosswalk is an
+approximation, not an identity.
+
+| Registry field | Standard | Mapping notes |
+|---|---|---|
+| `actor_type` | STIX 2.1 `threat-actor-type-ov` | `criminal`→`criminal`, `hacktivist`→`activist`, `state_linked`→`nation-state`, `unknown`→`unknown`; `insider`→`insider` (custom open-vocabulary value: STIX only has accidental/disgruntled insiders and the registry does not code intent). |
+| `motivation` | STIX 2.1 `attack-motivation-ov` | `financial`→`personal-gain`, `political`→`ideology`, `notoriety`→`notoriety`, `espionage`→`organizational-gain` (espionage is a goal in STIX, not a motivation), `unknown`→none. |
+| `victim_sector` | STIX 2.1 `industry-sector-ov`; NIS2 (EU) 2022/2555 Annex I/II | See the file for the full table. Sectors outside NIS2 (defence, media, natural persons, education and others without a single equivalent) map to none. ISIC was not adopted because its Rev. 5 section letters could not be verified from a primary source. |
+| `asset_type` | VERIS 1.4.0 `asset.assets.variety` | e.g. `website`→`S - Web application`, `database`→`S - Database`, `email`→`S - Mail`, `ot_ics`→`S - ICS`, `documents`→`M - Documents`; others map to the category's `Unknown`. |
+| `evidence_level` | Admiralty code, information credibility (1–6) | `confirmed`→1, `corroborated`→2, `disputed`→4, `claimed`→6 ("truth cannot be judged"). |
+| ENISA RSIT pair | ENISA RSIT v1.3 (MISP machinetag 1003) | Unchanged; exported as-is. |
+
+**A–D is not the Admiralty code.** The registry letters grade how well the
+*occurrence* is supported by the sources (see §4). In the Admiralty
+system, letters A–F grade the reliability of a *source* and
+digits 1–6 grade the credibility of a piece of *information*. The registry
+letters therefore correspond, approximately, to the Admiralty *digits*, never
+to its letters. Exports carry the digit as `x_rcve_admiralty_credibility`, and
+the public site must not present A–D as Admiralty grades.
+
+Attribution confidence (`low`/`medium`/`high`) is a qualitative judgement in
+the sense of ICD 203 confidence levels. The registry does not express
+likelihood with ICD 203 estimative terms ("almost certain"…"almost no
+chance") and does not claim to.
+
+## 14. Severity
+
+The registry no longer publishes a composite severity level. CISA's National
+Cyber Incident Scoring System (NCISS) needs victim-internal information
+(functional and information impact, recoverability, observed activity location)
+that open sources rarely provide. In November 2026 CISA also announced a
+revision of it. The public site shows only observable impact: affected scope and
+whether a critical service was affected.
