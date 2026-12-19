@@ -2,7 +2,8 @@
 
 import { describe, expect, test } from 'bun:test';
 
-import type { RegistryExportRows } from './registry-export';
+import type { RegistryExportRows } from './export-types';
+import { computeDataModifiedAt, etagMatches, httpLastModifiedHeader, strongEtag } from './export-types';
 import {
 	buildStixBundle,
 	REGISTRY_IDENTITY_ID,
@@ -258,5 +259,71 @@ describe('STIX 2.1 bundle export', () => {
 		const single = buildStixBundle(rows, { siteUrl: SITE, incidentId: 'inc-1' })!;
 		expect(single.objects.filter((o) => o.type === 'incident')).toHaveLength(1);
 		expect(single.objects.filter((o) => o.x_rcve_derived === true)).toHaveLength(0);
+	});
+
+	test('derived campaign targets exclude indirect victims', () => {
+		const rows = fixtureRows();
+		rows.victims.push({
+			id: 'vic-indirect',
+			name: 'Subsidiaria Indirecta',
+			sector: 'telecommunications',
+			victim_kind: 'organization',
+			created_at: '2026-06-24T10:00:00.000Z',
+			updated_at: '2026-06-24T10:00:00.000Z'
+		});
+		rows.incidentVictims.push({
+			incident_id: 'inc-1',
+			victim_id: 'vic-indirect',
+			name: 'Subsidiaria Indirecta',
+			sector: 'telecommunications',
+			incident_victim_role: 'indirect_victim',
+			created_at: '2026-06-24T10:00:00.000Z',
+			updated_at: '2026-06-24T10:00:00.000Z'
+		});
+		const bundle = buildStixBundle(rows, { siteUrl: SITE })!;
+		const derivedTargets = bundle.objects
+			.filter((o) => o.type === 'relationship' && o.x_rcve_derived === true && o.relationship_type === 'targets')
+			.map((o) => o.target_ref);
+		expect(derivedTargets).toEqual([stixId('identity', 'victim:vic-1')]);
+		// Indirect victim is still preserved via the incident related-to link.
+		const incidentVictimRels = bundle.objects.filter(
+			(o) =>
+				o.type === 'relationship' &&
+				o.x_rcve_relationship === 'victim' &&
+				o.target_ref === stixId('identity', 'victim:vic-indirect')
+		);
+		expect(incidentVictimRels).toHaveLength(1);
+		expect(incidentVictimRels[0].x_rcve_victim_role).toBe('indirect_victim');
+	});
+
+	test('incident modified reflects child-row timestamps and bundle id reflects content changes', () => {
+		const base = fixtureRows();
+		base.assets[0].updated_at = '2026-12-20T15:00:00.000Z';
+		const b1 = buildStixBundle(base, { siteUrl: SITE })!;
+		const inc1 = b1.objects.find((o) => o.id === stixId('incident', 'inc-1'))!;
+		expect(inc1.modified).toBe('2026-12-20T15:00:00.000Z');
+
+		const mutated = fixtureRows();
+		mutated.assets[0].updated_at = '2026-12-20T15:00:00.000Z';
+		mutated.sources[0].title = 'Reporte independiente corregido';
+		const b2 = buildStixBundle(mutated, { siteUrl: SITE })!;
+		expect(b2.id).not.toBe(b1.id);
+	});
+
+	test('export metadata includes all child tables, clamps future Last-Modified, and matches ETags', () => {
+		const rows = fixtureRows();
+		rows.assets[0].updated_at = '2026-12-21T01:00:00.000Z';
+		expect(computeDataModifiedAt(rows)).toBe('2026-12-21T01:00:00.000Z');
+
+		const now = new Date('2026-12-19T17:00:00.000Z');
+		expect(httpLastModifiedHeader('2026-12-19T22:00:00.000Z', now)).toBe(now.toUTCString());
+		expect(httpLastModifiedHeader('2026-12-19T12:00:00.000Z', now)).toBe(
+			new Date('2026-12-19T12:00:00.000Z').toUTCString()
+		);
+
+		const tag = strongEtag('hello');
+		expect(etagMatches(tag, tag)).toBe(true);
+		expect(etagMatches(`W/${tag}`, tag)).toBe(true);
+		expect(etagMatches('"other"', tag)).toBe(false);
 	});
 });

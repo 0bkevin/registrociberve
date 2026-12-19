@@ -4,11 +4,17 @@
  *
  * - JSON: nested records with external-standard crosswalks (ENISA RSIT, MITRE
  *   ATT&CK v20.1, STIX 2.1, VERIS 1.4, NIS2, Admiralty credibility).
- * - CSV: flat one-row-per-incident table (RFC 4180) for statistical software.
+ * - CSV: flat one-row-per-incident table (RFC 4180) with JSON-encoded array
+ *   columns so multi-value fields containing semicolons and positional entity
+ *   attributes round-trip without ambiguity.
  *
  * Text is exported in its source language (Spanish); exports are not translated.
  */
-import type { RegistryExportRows } from '$lib/server/registry-export';
+import {
+	computeDataModifiedAt,
+	REGISTRY_SITE_URL,
+	type RegistryExportRows
+} from '$lib/server/export-types';
 import { EVIDENCE_LEVEL_LETTER, REGISTRY_NAME } from '$lib/server/stix';
 import {
 	ADMIRALTY_CREDIBILITY,
@@ -22,24 +28,6 @@ import {
 } from '$lib/taxonomy/crosswalks';
 
 export const DATASET_SCHEMA_VERSION = '2026-12-19';
-const DEFAULT_SITE_URL = 'https://registrociberve.com';
-
-function latestModifiedAt(rows: RegistryExportRows) {
-	let latest = '';
-	for (const list of [
-		rows.incidents,
-		rows.victims,
-		rows.incidentVictims,
-		rows.attackers,
-		rows.incidentAttackers,
-		rows.techniques,
-		rows.campaigns,
-		rows.incidentCampaigns
-	]) {
-		for (const row of list) if (row.updated_at > latest) latest = row.updated_at;
-	}
-	return latest || null;
-}
 
 function groupBy<T>(items: T[], key: (item: T) => string) {
 	const groups = new Map<string, T[]>();
@@ -54,7 +42,7 @@ function groupBy<T>(items: T[], key: (item: T) => string) {
 
 const unique = <T>(values: T[]) => [...new Set(values)];
 
-export function buildDatasetJson(rows: RegistryExportRows, siteUrl = DEFAULT_SITE_URL) {
+export function buildDatasetJson(rows: RegistryExportRows, siteUrl = REGISTRY_SITE_URL) {
 	const classificationsByIncident = groupBy(rows.classifications, (r) => r.incident_id);
 	const sourcesByIncident = groupBy(rows.sources, (r) => r.incident_id);
 	const assetsByIncident = groupBy(rows.assets, (r) => r.incident_id);
@@ -106,7 +94,9 @@ export function buildDatasetJson(rows: RegistryExportRows, siteUrl = DEFAULT_SIT
 			assets: assets.map((asset) => ({
 				asset_type: asset.asset_type,
 				is_primary: asset.is_primary,
-				veris_asset_variety: VERIS_ASSET_VARIETY[asset.asset_type] ?? 'Unknown'
+				veris_asset_variety: VERIS_ASSET_VARIETY[asset.asset_type] ?? 'Unknown',
+				evidence_location: asset.evidence_location ?? null,
+				source_id: asset.source_id ?? null
 			})),
 			attack_techniques: techniques.map((tech) => ({
 				attack_id: tech.attack_id,
@@ -194,7 +184,7 @@ export function buildDatasetJson(rows: RegistryExportRows, siteUrl = DEFAULT_SIT
 			methodology_url: `${siteUrl}/acerca`,
 			stix_url: `${siteUrl}/api/stix`
 		},
-		data_modified_at: latestModifiedAt(rows),
+		data_modified_at: computeDataModifiedAt(rows),
 		standards: {
 			rsit: 'ENISA RSIT 1.3 (MISP 1003)',
 			attack: `MITRE ATT&CK Enterprise ${ATTACK_VERSION}`,
@@ -255,58 +245,76 @@ export function csvCell(value: string | number | null | undefined): string {
 	return str;
 }
 
-export function buildDatasetCsv(rows: RegistryExportRows, siteUrl = DEFAULT_SITE_URL): string {
-	const dataset = buildDatasetJson(rows, siteUrl);
+const jsonListCell = (values: readonly (string | null)[]) => JSON.stringify(values);
+
+export function buildDatasetCsv(rows: RegistryExportRows, siteUrl = REGISTRY_SITE_URL): string {
+	const classificationsByIncident = groupBy(rows.classifications, (r) => r.incident_id);
+	const sourcesByIncident = groupBy(rows.sources, (r) => r.incident_id);
+	const assetsByIncident = groupBy(rows.assets, (r) => r.incident_id);
+	const techniquesByIncident = groupBy(rows.techniques, (r) => r.incident_id);
+	const victimsByIncident = groupBy(rows.incidentVictims, (r) => r.incident_id);
+	const attackersByIncident = groupBy(rows.incidentAttackers, (r) => r.incident_id);
+	const campaignsByIncident = groupBy(rows.incidentCampaigns, (r) => r.incident_id);
+	const campaignById = new Map(rows.campaigns.map((c) => [c.id, c]));
+
 	const lines = [CSV_COLUMNS.join(',')];
 
-	for (const inc of dataset.incidents) {
-		const primaryAsset = inc.assets.find((a) => a.is_primary) ?? inc.assets[0] ?? null;
-		const rsitPrimary = inc.rsit.primary
-			? `${inc.rsit.primary.category}/${inc.rsit.primary.subcategory}`
-			: '';
-		const rsitSecondary = inc.rsit.secondary
-			.map((r) => `${r.category}/${r.subcategory}`)
-			.join('; ');
-		const victimStix = unique(inc.victims.flatMap((v) => v.stix_sectors));
+	for (const inc of rows.incidents) {
+		const classifications = classificationsByIncident.get(inc.id) ?? [];
+		const primaryRsit = classifications.find((r) => r.is_primary) ?? null;
+		const secondaryRsit = classifications.filter((r) => !r.is_primary);
+		const assets = assetsByIncident.get(inc.id) ?? [];
+		const primaryAsset = assets.find((a) => a.is_primary) ?? assets[0] ?? null;
+		const techniques = techniquesByIncident.get(inc.id) ?? [];
+		const victims = victimsByIncident.get(inc.id) ?? [];
+		const attackers = attackersByIncident.get(inc.id) ?? [];
+		const campaignNames = (campaignsByIncident.get(inc.id) ?? [])
+			.map((link) => campaignById.get(link.campaign_id)?.name ?? null)
+			.filter((name): name is string => name !== null);
+		const sources = sourcesByIncident.get(inc.id) ?? [];
+		const admiralty = ADMIRALTY_CREDIBILITY[inc.evidence_level] ?? null;
+
+		const victimStix = unique(
+			victims.flatMap((v) => (v.sector ? (STIX_INDUSTRY_SECTORS[v.sector] ?? []) : []))
+		);
 		const victimNis2 = unique(
-			inc.victims
-				.map((v) => (v.nis2_sector ? `Annex ${v.nis2_sector.annex}: ${v.nis2_sector.sector}` : null))
+			victims
+				.map((v) => {
+					const mapped = v.sector ? NIS2_SECTOR[v.sector] : null;
+					return mapped ? `Annex ${mapped.annex}: ${mapped.sector}` : null;
+				})
 				.filter((v): v is string => v !== null)
 		);
 
 		const values: Record<(typeof CSV_COLUMNS)[number], string | number | null> = {
 			id: inc.id,
-			url: inc.url,
+			url: `${siteUrl}/incidentes/${inc.id}`,
 			title: inc.title,
-			incident_date: inc.dates.incident_date,
-			actor_claim_date: inc.dates.actor_claim_date,
-			public_report_date: inc.dates.public_report_date,
+			incident_date: inc.incident_date,
+			actor_claim_date: inc.actor_claim_date,
+			public_report_date: inc.public_report_date,
 			incident_type: inc.incident_type,
-			rsit_primary: rsitPrimary,
-			rsit_secondary: rsitSecondary,
+			rsit_primary: primaryRsit ? `${primaryRsit.category}/${primaryRsit.subcategory}` : '',
+			rsit_secondary: jsonListCell(secondaryRsit.map((r) => `${r.category}/${r.subcategory}`)),
 			evidence_level: inc.evidence_level,
-			evidence_level_letter: inc.evidence_level_letter,
-			admiralty_credibility: inc.admiralty_credibility?.code ?? null,
+			evidence_level_letter: EVIDENCE_LEVEL_LETTER[inc.evidence_level] ?? null,
+			admiralty_credibility: admiralty?.code ?? null,
 			primary_asset: primaryAsset?.asset_type ?? 'unknown',
-			primary_asset_veris: primaryAsset?.veris_asset_variety ?? 'Unknown',
-			all_assets: inc.assets.map((a) => a.asset_type).join('; '),
-			attack_tactics: unique(inc.attack_techniques.map((t) => t.tactic)).join('; '),
-			attack_techniques: unique(inc.attack_techniques.map((t) => t.attack_id)).join('; '),
-			victims: inc.victims.map((v) => v.name ?? v.id).join('; '),
-			victim_sectors: unique(
-				inc.victims.map((v) => v.sector).filter((v): v is string => !!v)
-			).join('; '),
-			victim_stix_sectors: victimStix.join('; '),
-			victim_nis2_sectors: victimNis2.join('; '),
-			attackers: inc.attackers.map((a) => a.name ?? a.id).join('; '),
-			attacker_roles: unique(
-				inc.attackers.map((a) => a.role).filter((v): v is string => !!v)
-			).join('; '),
-			attribution_confidences: unique(
-				inc.attackers.map((a) => a.attribution_confidence).filter((v): v is string => !!v)
-			).join('; '),
-			campaigns: inc.campaigns.map((c) => c.name).join('; '),
-			source_count: inc.sources.length,
+			primary_asset_veris: primaryAsset
+				? (VERIS_ASSET_VARIETY[primaryAsset.asset_type] ?? 'Unknown')
+				: 'Unknown',
+			all_assets: jsonListCell(assets.map((a) => a.asset_type)),
+			attack_tactics: jsonListCell(unique(techniques.map((t) => t.tactic))),
+			attack_techniques: jsonListCell(unique(techniques.map((t) => t.attack_id))),
+			victims: jsonListCell(victims.map((v) => v.name ?? v.victim_id)),
+			victim_sectors: jsonListCell(victims.map((v) => v.sector)),
+			victim_stix_sectors: jsonListCell(victimStix),
+			victim_nis2_sectors: jsonListCell(victimNis2),
+			attackers: jsonListCell(attackers.map((a) => a.name ?? a.attacker_id)),
+			attacker_roles: jsonListCell(attackers.map((a) => a.incident_role)),
+			attribution_confidences: jsonListCell(attackers.map((a) => a.attribution_confidence)),
+			campaigns: jsonListCell(campaignNames),
+			source_count: sources.length,
 			created_at: inc.created_at,
 			updated_at: inc.updated_at
 		};

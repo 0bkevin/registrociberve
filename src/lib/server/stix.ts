@@ -25,7 +25,7 @@
  */
 import { createHash } from 'node:crypto';
 
-import type { ExportSource, RegistryExportRows } from '$lib/server/registry-export';
+import type { ExportSource, RegistryExportRows } from '$lib/server/export-types';
 import {
 	ADMIRALTY_CREDIBILITY,
 	ATTACK_VERSION,
@@ -249,13 +249,23 @@ export function buildStixBundle(
 		const primary = classifications.find((row) => row.is_primary);
 		const sources = sourcesByIncident.get(incident.id) ?? [];
 		const assets = assetsByIncident.get(incident.id) ?? [];
-		const tactics = unique((techniquesByIncident.get(incident.id) ?? []).map((row) => row.tactic));
+		const incidentTechniques = techniquesByIncident.get(incident.id) ?? [];
+		const tactics = unique(incidentTechniques.map((row) => row.tactic));
 		const admiralty = ADMIRALTY_CREDIBILITY[incident.evidence_level];
+		const contributingModified = [
+			incident.updated_at,
+			incident.date_summary_updated_at,
+			...classifications.map((row) => row.updated_at),
+			...sources.map((row) => row.updated_at),
+			...assets.map((row) => row.updated_at),
+			...incidentTechniques.map((row) => row.updated_at)
+		].filter((value): value is string => typeof value === 'string' && value.length > 0);
+		const incidentModified = maxOf(contributingModified);
 
 		push({
 			type: 'incident',
 			id: incidentRef(incident.id),
-			...common(incident.created_at, incident.updated_at),
+			...common(incident.created_at, incidentModified),
 			name: incident.title,
 			description: incident.description,
 			lang: 'es',
@@ -497,6 +507,7 @@ export function buildStixBundle(
 					modified: maxOf([link.updated_at, row.updated_at])
 				});
 				for (const victim of victimsByIncident.get(link.incident_id) ?? []) {
+					if (victim.incident_victim_role !== 'direct_victim') continue;
 					add(targets, victimRef(victim.victim_id), base(victim));
 				}
 				for (const technique of techniquesByIncident.get(link.incident_id) ?? []) {
@@ -521,9 +532,11 @@ export function buildStixBundle(
 		}
 	}
 
+	const contentHash = createHash('sha256').update(JSON.stringify(objects), 'utf8').digest('hex');
+
 	return {
 		type: 'bundle',
-		id: `bundle--${uuidv5(`bundle:${incidentId ?? 'registry'}:${objects.map((o) => `${o.id}@${String(o.modified ?? '')}`).join(',')}`)}`,
+		id: `bundle--${uuidv5(`bundle:${incidentId ?? 'registry'}:${contentHash}`)}`,
 		objects
 	};
 }

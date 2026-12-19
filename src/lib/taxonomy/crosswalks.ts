@@ -79,15 +79,17 @@ export const STIX_INDUSTRY_SECTORS: Record<string, string[]> = {
 };
 
 /** NIS2 Directive sector (Annex I = high criticality, Annex II = other
- * critical). Null where the registry sector has no single NIS2 equivalent or
- * falls outside NIS2 (defence and national security, media, natural persons). */
+ * critical). Null where the registry sector has no single unambiguous NIS2
+ * equivalent (including `finance`, which mixes banks, insurers, exchanges and
+ * payment firms, and `energy_utilities`, which mixes energy and non-energy
+ * utilities) or falls outside NIS2 (defence, media, natural persons). */
 export const NIS2_SECTOR: Record<string, { annex: 'I' | 'II'; sector: string } | null> = {
 	government: { annex: 'I', sector: 'Public administration' },
 	defense_security: null,
-	finance: { annex: 'I', sector: 'Banking' },
+	finance: null,
 	telecommunications: { annex: 'I', sector: 'Digital infrastructure' },
 	media: null,
-	energy_utilities: { annex: 'I', sector: 'Energy' },
+	energy_utilities: null,
 	health: { annex: 'I', sector: 'Health' },
 	education: null,
 	commerce_industry: null,

@@ -7,157 +7,43 @@
  */
 import { createDb, dbSql as sql, type DbSql } from '$lib/server/db';
 import { usesEmbeddedDatabase } from '$lib/server/db/runtime';
+import {
+	computeDataModifiedAt,
+	REGISTRY_SITE_URL,
+	strongEtag,
+	type ExportAsset,
+	type ExportAttacker,
+	type ExportCampaign,
+	type ExportClassification,
+	type ExportIncident,
+	type ExportIncidentAttacker,
+	type ExportIncidentCampaign,
+	type ExportIncidentVictim,
+	type ExportSource,
+	type ExportTechnique,
+	type ExportVictim,
+	type RegistryExportRows
+} from '$lib/server/export-types';
 
-/** Canonical public origin, so exported record URLs are stable across hosts. */
-export const REGISTRY_SITE_URL = 'https://registrociberve.com';
-
-export type ExportIncident = {
-	id: string;
-	title: string;
-	description: string | null;
-	incident_type: string;
-	evidence_level: string;
-	evidence_level_reason: string | null;
-	attribution_note: string | null;
-	incident_date: string | null;
-	actor_claim_date: string | null;
-	public_report_date: string | null;
-	created_at: string;
-	updated_at: string;
-};
-
-export type ExportClassification = {
-	incident_id: string;
-	taxonomy: string;
-	taxonomy_version: string | null;
-	category: string;
-	subcategory: string;
-	is_primary: boolean;
-};
-
-export type ExportSource = {
-	id: string;
-	incident_id: string;
-	url: string | null;
-	title: string | null;
-	publisher_name: string | null;
-	published_at: string | null;
-	source_category: string | null;
-	evidence_purpose: string | null;
-	evidence_origin: string | null;
-};
-
-export type ExportVictim = {
-	id: string;
-	name: string | null;
-	sector: string | null;
-	victim_kind: string | null;
-	created_at: string;
-	updated_at: string;
-};
-
-export type ExportIncidentVictim = {
-	incident_id: string;
-	victim_id: string;
-	name: string | null;
-	sector: string | null;
-	incident_victim_role: string | null;
-	created_at: string;
-	updated_at: string;
-};
-
-export type ExportAttacker = {
-	id: string;
-	name: string | null;
-	aliases: string[];
-	actor_type: string | null;
-	actor_form: string | null;
-	motivation: string | null;
-	profile_summary: string | null;
-	created_at: string;
-	updated_at: string;
-};
-
-export type ExportIncidentAttacker = {
-	incident_id: string;
-	attacker_id: string;
-	name: string | null;
-	incident_role: string | null;
-	attribution_basis: string | null;
-	attribution_confidence: string | null;
-	claim_source_id: string | null;
-	created_at: string;
-	updated_at: string;
-};
-
-export type ExportAsset = {
-	incident_id: string;
-	asset_type: string;
-	is_primary: boolean;
-};
-
-export type ExportTechnique = {
-	id: string;
-	incident_id: string;
-	attack_id: string;
-	attack_name: string;
-	tactic: string;
-	attack_version: string;
-	confidence_level: string;
-	source_id: string | null;
-	created_at: string;
-	updated_at: string;
-};
-
-export type ExportCampaign = {
-	id: string;
-	name: string;
-	aliases: string[];
-	description: string;
-	created_at: string;
-	updated_at: string;
-};
-
-export type ExportIncidentCampaign = {
-	incident_id: string;
-	campaign_id: string;
-	source_id: string | null;
-	created_at: string;
-	updated_at: string;
-};
-
-/** Plain rows of the public registry. Arrays are sorted deterministically. */
-export type RegistryExportRows = {
-	incidents: ExportIncident[];
-	classifications: ExportClassification[];
-	sources: ExportSource[];
-	victims: ExportVictim[];
-	incidentVictims: ExportIncidentVictim[];
-	attackers: ExportAttacker[];
-	incidentAttackers: ExportIncidentAttacker[];
-	assets: ExportAsset[];
-	techniques: ExportTechnique[];
-	campaigns: ExportCampaign[];
-	incidentCampaigns: ExportIncidentCampaign[];
-};
-
-/** Latest `updated_at` across the exported rows: the data version of an export. */
-export function dataModifiedAt(rows: RegistryExportRows) {
-	let latest = '';
-	for (const list of [
-		rows.incidents,
-		rows.victims,
-		rows.incidentVictims,
-		rows.attackers,
-		rows.incidentAttackers,
-		rows.techniques,
-		rows.campaigns,
-		rows.incidentCampaigns
-	]) {
-		for (const row of list) if (row.updated_at > latest) latest = row.updated_at;
-	}
-	return latest || null;
-}
+export {
+	computeDataModifiedAt as dataModifiedAt,
+	etagMatches,
+	httpLastModifiedHeader,
+	REGISTRY_SITE_URL,
+	strongEtag,
+	type ExportAsset,
+	type ExportAttacker,
+	type ExportCampaign,
+	type ExportClassification,
+	type ExportIncident,
+	type ExportIncidentAttacker,
+	type ExportIncidentCampaign,
+	type ExportIncidentVictim,
+	type ExportSource,
+	type ExportTechnique,
+	type ExportVictim,
+	type RegistryExportRows
+} from '$lib/server/export-types';
 
 const stringArray = (value: unknown) =>
 	Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
@@ -196,6 +82,7 @@ async function queryRows(platform?: App.Platform | null): Promise<RegistryExport
 					d.primary_timeline_date::text AS incident_date,
 					d.attacker_claimed_at::text AS actor_claim_date,
 					d.publicly_reported_at::text AS public_report_date,
+					${ts(sql`d.updated_at`)} AS date_summary_updated_at,
 					${ts(sql`i.created_at`)} AS created_at,
 					${ts(sql`i.updated_at`)} AS updated_at
 				FROM main_registry_incidents i
@@ -211,7 +98,8 @@ async function queryRows(platform?: App.Platform | null): Promise<RegistryExport
 					taxonomy_version,
 					category::text AS category,
 					subcategory,
-					is_primary
+					is_primary,
+					${ts(sql`updated_at`)} AS updated_at
 				FROM registry_incident_classifications
 				ORDER BY incident_id, is_primary DESC, created_at, id
 			`),
@@ -225,7 +113,8 @@ async function queryRows(platform?: App.Platform | null): Promise<RegistryExport
 					published_at::text AS published_at,
 					source_category::text AS source_category,
 					evidence_purpose::text AS evidence_purpose,
-					evidence_origin::text AS evidence_origin
+					evidence_origin::text AS evidence_origin,
+					${ts(sql`updated_at`)} AS updated_at
 				FROM registry_incident_evidence_sources
 				ORDER BY incident_id, display_order, id
 			`),
@@ -291,7 +180,13 @@ async function queryRows(platform?: App.Platform | null): Promise<RegistryExport
 					attacker_id
 			`),
 			db.execute<ExportAsset>(sql`
-				SELECT incident_id::text AS incident_id, asset_type::text AS asset_type, is_primary
+				SELECT
+					incident_id::text AS incident_id,
+					asset_type::text AS asset_type,
+					is_primary,
+					source_id::text AS source_id,
+					evidence_location,
+					${ts(sql`updated_at`)} AS updated_at
 				FROM registry_incident_assets
 				ORDER BY incident_id, is_primary DESC, asset_type
 			`),
@@ -372,4 +267,40 @@ export function loadRegistryExportRows(platform?: App.Platform | null) {
 		if (cached?.rows === rows) cached = undefined;
 	});
 	return rows;
+}
+
+export type SerializedExport = {
+	body: string;
+	etag: string;
+	modifiedAt: string | null;
+};
+
+type ExportFormatKey = 'stix' | 'dataset-json' | 'dataset-csv';
+
+/** Cache complete serialized representations keyed by the loaded rows instance
+ * so embedded snapshots serialize each representation once and live-database
+ * refreshes automatically drop stale payloads. */
+const serializedCache = new WeakMap<RegistryExportRows, Partial<Record<ExportFormatKey, SerializedExport>>>();
+
+export function getOrBuildSerializedExport(
+	rows: RegistryExportRows,
+	key: ExportFormatKey,
+	buildBody: () => string
+): SerializedExport {
+	let entry = serializedCache.get(rows);
+	if (!entry) {
+		entry = {};
+		serializedCache.set(rows, entry);
+	}
+	const existing = entry[key];
+	if (existing) return existing;
+
+	const body = buildBody();
+	const built: SerializedExport = {
+		body,
+		etag: strongEtag(body),
+		modifiedAt: computeDataModifiedAt(rows)
+	};
+	entry[key] = built;
+	return built;
 }

@@ -2,7 +2,9 @@ import { json } from '@sveltejs/kit';
 
 import { buildDatasetCsv, buildDatasetJson, DATASET_SCHEMA_VERSION } from '$lib/server/dataset';
 import {
-	dataModifiedAt,
+	etagMatches,
+	getOrBuildSerializedExport,
+	httpLastModifiedHeader,
 	loadRegistryExportRows,
 	REGISTRY_SITE_URL
 } from '$lib/server/registry-export';
@@ -25,27 +27,34 @@ export const GET: RequestHandler = async (event) => {
 	const download = event.url.searchParams.get('download') === '1';
 
 	const rows = await loadRegistryExportRows(event.platform);
-	const modified = dataModifiedAt(rows);
+	const serialized =
+		format === 'csv'
+			? getOrBuildSerializedExport(rows, 'dataset-csv', () =>
+					buildDatasetCsv(rows, REGISTRY_SITE_URL)
+				)
+			: getOrBuildSerializedExport(rows, 'dataset-json', () =>
+					JSON.stringify(buildDatasetJson(rows, REGISTRY_SITE_URL), null, 2)
+				);
+
 	const headers: Record<string, string> = {
-		'Cache-Control': 'public, max-age=300'
+		'Content-Type':
+			format === 'csv' ? 'text/csv; charset=utf-8' : 'application/json; charset=utf-8',
+		'Cache-Control': 'public, max-age=300',
+		ETag: serialized.etag
 	};
-	if (modified) headers['Last-Modified'] = new Date(modified).toUTCString();
 
-	if (format === 'csv') {
-		headers['Content-Type'] = 'text/csv; charset=utf-8';
-		if (download) {
-			headers['Content-Disposition'] =
-				`attachment; filename="registrociberve-dataset-${DATASET_SCHEMA_VERSION}.csv"`;
-		}
-		return new Response(buildDatasetCsv(rows, REGISTRY_SITE_URL), { headers });
-	}
+	const lastModified = httpLastModifiedHeader(serialized.modifiedAt);
+	if (lastModified) headers['Last-Modified'] = lastModified;
 
-	headers['Content-Type'] = 'application/json; charset=utf-8';
 	if (download) {
+		const ext = format === 'csv' ? 'csv' : 'json';
 		headers['Content-Disposition'] =
-			`attachment; filename="registrociberve-dataset-${DATASET_SCHEMA_VERSION}.json"`;
+			`attachment; filename="registrociberve-dataset-${DATASET_SCHEMA_VERSION}.${ext}"`;
 	}
-	return new Response(JSON.stringify(buildDatasetJson(rows, REGISTRY_SITE_URL), null, 2), {
-		headers
-	});
+
+	if (etagMatches(event.request.headers.get('if-none-match'), serialized.etag)) {
+		return new Response(null, { status: 304, headers });
+	}
+
+	return new Response(serialized.body, { headers });
 };

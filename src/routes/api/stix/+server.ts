@@ -2,11 +2,15 @@ import { json } from '@sveltejs/kit';
 
 import {
 	dataModifiedAt,
+	etagMatches,
+	getOrBuildSerializedExport,
+	httpLastModifiedHeader,
 	loadRegistryExportRows,
-	REGISTRY_SITE_URL
+	REGISTRY_SITE_URL,
+	strongEtag
 } from '$lib/server/registry-export';
 import { checkRateLimit } from '$lib/server/request-protection';
-import { buildStixBundle, STIX_MEDIA_TYPE } from '$lib/server/stix';
+import { buildStixBundle, rowsForIncident, STIX_MEDIA_TYPE } from '$lib/server/stix';
 
 import type { RequestHandler } from './$types';
 
@@ -18,23 +22,46 @@ export const GET: RequestHandler = async (event) => {
 	});
 	if (!rateLimit.ok) return rateLimit.response;
 
-	const incidentId = event.url.searchParams.get('incident')?.trim() || undefined;
+	const hasIncidentParam = event.url.searchParams.has('incident');
+	const rawIncident = event.url.searchParams.get('incident')?.trim() ?? '';
+	if (hasIncidentParam && !rawIncident) {
+		return json({ error: 'Invalid incident parameter: provide a non-empty incident id.' }, { status: 400 });
+	}
+	const incidentId = hasIncidentParam ? rawIncident : undefined;
 	const download = event.url.searchParams.get('download') === '1';
 
 	const rows = await loadRegistryExportRows(event.platform);
-	const bundle = buildStixBundle(rows, { siteUrl: REGISTRY_SITE_URL, incidentId });
 
-	if (!bundle) {
-		return json({ error: 'Incident not found in public registry' }, { status: 404 });
+	let body: string;
+	let etag: string;
+	let modifiedIso: string | null;
+
+	if (incidentId) {
+		const scoped = rowsForIncident(rows, incidentId);
+		const bundle = scoped ? buildStixBundle(rows, { siteUrl: REGISTRY_SITE_URL, incidentId }) : null;
+		if (!scoped || !bundle) {
+			return json({ error: 'Incident not found in public registry' }, { status: 404 });
+		}
+		body = JSON.stringify(bundle, null, 2);
+		etag = strongEtag(body);
+		modifiedIso = dataModifiedAt(scoped);
+	} else {
+		const cached = getOrBuildSerializedExport(rows, 'stix', () =>
+			JSON.stringify(buildStixBundle(rows, { siteUrl: REGISTRY_SITE_URL })!, null, 2)
+		);
+		body = cached.body;
+		etag = cached.etag;
+		modifiedIso = cached.modifiedAt;
 	}
 
 	const headers: Record<string, string> = {
 		'Content-Type': `${STIX_MEDIA_TYPE}; charset=utf-8`,
-		'Cache-Control': 'public, max-age=300'
+		'Cache-Control': 'public, max-age=300',
+		ETag: etag
 	};
 
-	const modified = dataModifiedAt(rows);
-	if (modified) headers['Last-Modified'] = new Date(modified).toUTCString();
+	const lastModified = httpLastModifiedHeader(modifiedIso);
+	if (lastModified) headers['Last-Modified'] = lastModified;
 
 	if (download) {
 		const safeId = incidentId ? incidentId.replace(/[^a-zA-Z0-9_-]/g, '_') : null;
@@ -44,5 +71,9 @@ export const GET: RequestHandler = async (event) => {
 		headers['Content-Disposition'] = `attachment; filename="${filename}"`;
 	}
 
-	return new Response(JSON.stringify(bundle, null, 2), { headers });
+	if (etagMatches(event.request.headers.get('if-none-match'), etag)) {
+		return new Response(null, { status: 304, headers });
+	}
+
+	return new Response(body, { headers });
 };

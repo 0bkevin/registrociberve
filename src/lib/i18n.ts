@@ -913,7 +913,7 @@ const es: Dict = {
 				format: 'text/csv',
 				href: '/api/dataset?format=csv&download=1',
 				description:
-					'Una fila por incidente público (RFC 4180, UTF-8) lista para análisis estadístico en R, Python o hojas de cálculo.'
+					'Una fila por incidente público (RFC 4180, UTF-8) con columnas multivalor codificadas como arreglos JSON; pensado para R, Python y análisis programático. Si se abre en una hoja de cálculo, importe todas las columnas como texto sin formato (algunos identificadores comienzan por «-»).'
 			}
 		],
 		exportsNote:
@@ -1521,7 +1521,7 @@ const en: Dict = {
 				format: 'text/csv',
 				href: '/api/dataset?format=csv&download=1',
 				description:
-					'One row per public incident (RFC 4180, UTF-8) ready for statistical analysis in R, Python, or spreadsheets.'
+					'One row per public incident (RFC 4180, UTF-8) with multi-value columns encoded as JSON arrays, designed for R, Python, and programmatic analysis. When importing into a spreadsheet application, import all columns as plain text (some canonical IDs start with "-").'
 			}
 		],
 		exportsNote:
