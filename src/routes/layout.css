@@ -38,6 +38,11 @@
 	--input: oklch(0.9 0.006 20);
 	--ring: oklch(0.4 0.13 16);
 
+	/* Motion curves: Emil Kowalski strong ease-out, on-screen morph, and drawer */
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+	--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
 	/* Functional success feedback (never decorative) */
 	--success: oklch(0.5 0.09 150);
 	--success-foreground: oklch(0.99 0.004 20);
@@ -210,10 +215,24 @@
 	[role='button']:not([aria-disabled='true']),
 	[data-slot='button']:not([aria-disabled='true']) {
 		cursor: pointer;
+		user-select: none;
+	}
+	button,
+	a,
+	[role='button'] {
+		touch-action: manipulation;
 	}
 	html {
 		@apply font-sans;
 		-webkit-text-size-adjust: 100%;
+		-webkit-tap-highlight-color: transparent;
+	}
+	@media (pointer: coarse) {
+		input,
+		textarea,
+		select {
+			font-size: 16px;
+		}
 	}
 	/* Tabular figures for the registry/ledger voice: stats, dates, record counts */
 	.tnum {
