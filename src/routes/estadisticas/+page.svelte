@@ -4,12 +4,13 @@
 	import { browser } from '$app/environment';
 	import { goto, replaceState } from '$app/navigation';
 	import { page } from '$app/state';
-	import { ChevronDown, ListFilter, Maximize2, X } from '@lucide/svelte';
+	import { ChevronDown, ExternalLink, ListFilter, Maximize2, X } from '@lucide/svelte';
 	import type { ECharts, EChartsOption } from 'echarts';
 
 	import {
 		actorTypeLabel,
 		assetTypeLabel,
+		attackTacticLabel,
 		criticalityLabel,
 		evidenceLevelLabel,
 		evidenceLevelLetter,
@@ -21,6 +22,7 @@
 		typeLabel
 	} from '$lib/i18n';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
+	import { ATTACK_TACTICS, ATTACK_VERSION, attackTechniqueUrl } from '$lib/taxonomy/crosswalks';
 	import * as Dialog from '$lib/components/ui/dialog/index.js';
 	import * as Drawer from '$lib/components/ui/drawer/index.js';
 	import EChart from '$lib/components/charts/EChart.svelte';
@@ -60,10 +62,13 @@
 		| 'exfiltration_confirmed'
 		| 'exposed_records';
 	type FacetOption = { value: string; label: string };
+	type TechniqueRow = { attack_id: string; attack_name: string; count: number };
 	type FacetParam =
 		| 'type'
 		| 'level'
 		| 'asset'
+		| 'tactic'
+		| 'technique'
 		| 'scope'
 		| 'sector'
 		| 'org'
@@ -101,6 +106,9 @@
 		byAttackType: CountRow[];
 		byEvidenceLevel: CountRow[];
 		byPrimaryAsset: CountRow[];
+		byAttackTactic: CountRow[];
+		topAttackTechniques: TechniqueRow[];
+		attackCoverage: { with_technique: number };
 		byAffectedScope: CountRow[];
 		byVictimCriticality: CountRow[];
 		publicServiceExposure: {
@@ -149,6 +157,8 @@
 			types: string[];
 			evidenceLevels: string[];
 			assetTypes: string[];
+			tactics: string[];
+			techniques: FacetOption[];
 			sectors: string[];
 			orgTypes: string[];
 			victims: string[];
@@ -165,6 +175,7 @@
 	type LabelKind =
 		| 'level'
 		| 'asset'
+		| 'tactic'
 		| 'bucket'
 		| 'confidence'
 		| 'criticality'
@@ -285,6 +296,7 @@
 		if (kind === 'data_type') return technicalDescriptorLabel(raw, lang);
 		if (kind === 'org') return orgTypeLabel(raw, lang);
 		if (kind === 'asset') return assetTypeLabel(raw, lang);
+		if (kind === 'tactic') return attackTacticLabel(raw, lang);
 		if (kind === 'criticality') return criticalityLabel(raw, lang);
 		if (kind === 'motivation') return motivationLabel(raw, lang);
 		if (kind === 'confidence') return confidenceLabel(raw);
@@ -391,6 +403,8 @@
 	// order, most severe first — never a count-ranked donut.
 	const CRITICALITY_ORDER = ['critical', 'essential', 'important', 'ordinary', 'unknown'];
 	const CONFIDENCE_ORDER = ['high', 'medium', 'low', 'unknown'];
+	// ATT&CK tactics follow the matrix (kill-chain) order.
+	const TACTIC_ORDER = ATTACK_TACTICS.map((tactic) => tactic.shortname);
 	const inOrder = (rows: CountRow[], order: string[]): CountRow[] =>
 		[...rows].sort((a, b) => {
 			const ia = order.indexOf(a.label);
@@ -767,6 +781,7 @@
 		| 'types'
 		| 'evidenceLevels'
 		| 'assets'
+		| 'tactics'
 		| 'affectedScope'
 		| 'sectors'
 		| 'criticality'
@@ -786,7 +801,9 @@
 		| 'impactDimensions'
 		| 'impact';
 	type MatrixKey = 'sectorType' | 'actorSector' | 'orgType';
-	type ChartKey = EchartKey | MatrixKey;
+	// HTML tables: expandable and linkable, but not rasterized for share images.
+	type TableKey = 'techniques';
+	type ChartKey = EchartKey | MatrixKey | TableKey;
 
 	const chartBuilders: Record<EchartKey, (d: StatisticsPageData) => EChartsOption> = {
 		activity: (d) =>
@@ -809,6 +826,8 @@
 		// Ordinal A–D scale: keep the evidence order, never rank by count.
 		evidenceLevels: (d) => horizontalBar(toFilterRows(d.byEvidenceLevel, 'level', 'level', 4), tokens, fmt),
 		assets: (d) => horizontalBar(toFilterRows(d.byPrimaryAsset, 'asset', 'asset', 12), tokens, fmt),
+		tactics: (d) =>
+			horizontalBar(toFilterRows(inOrder(d.byAttackTactic, TACTIC_ORDER), 'tactic', 'tactic', 15), tokens, fmt),
 		affectedScope: (d) => horizontalBar(toFilterRows(d.byAffectedScope, 'scope', 'scope', 9), tokens, fmt),
 		sectors: (d) => horizontalBar(toFilterRows(d.bySector, 'sector', 'sector', 8), tokens, fmt),
 		criticality: (d) =>
@@ -868,6 +887,8 @@
 	const matrixFor = (key: MatrixKey, d: StatisticsPageData) => matrixBuilders[key](d);
 	const MATRIX_KEYS: readonly ChartKey[] = ['sectorType', 'actorSector', 'orgType'];
 	const isMatrixKey = (key: ChartKey): key is MatrixKey => MATRIX_KEYS.includes(key);
+	const TABLE_KEYS: readonly ChartKey[] = ['techniques'];
+	const isEchartKey = (key: ChartKey): key is EchartKey => key in chartBuilders;
 
 	// ── Page-level filters: URL-driven so the server load re-filters ─────────
 	const pageFrom = $derived(page.url.searchParams.get('from') ?? '');
@@ -876,6 +897,8 @@
 		'type',
 		'level',
 		'asset',
+		'tactic',
+		'technique',
 		'scope',
 		'sector',
 		'org',
@@ -907,6 +930,8 @@
 	const pageTypes = $derived(listParam('type'));
 	const pageLevels = $derived(listParam('level'));
 	const pageAssets = $derived(listParam('asset'));
+	const pageTactics = $derived(listParam('tactic'));
+	const pageTechniques = $derived(listParam('technique'));
 	const pageScope = $derived(listParam('scope'));
 	const pageSectors = $derived(listParam('sector'));
 	const pageOrgTypes = $derived(listParam('org'));
@@ -932,6 +957,8 @@
 		pageTypes.length +
 			pageLevels.length +
 			pageAssets.length +
+			pageTactics.length +
+			pageTechniques.length +
 			pageScope.length +
 			pageSectors.length +
 			pageOrgTypes.length +
@@ -961,6 +988,12 @@
 		type: asOptions(data.filterOptions.types, (value) => typeLabel(value, lang)),
 		level: asOptions(data.filterOptions.evidenceLevels, (value) => labelFor(value, 'level')),
 		asset: asOptions(data.filterOptions.assetTypes, (value) => assetTypeLabel(value, lang)),
+		tactic: asOptions(data.filterOptions.tactics, (value) => attackTacticLabel(value, lang)),
+		// ATT&CK technique names stay in their official English form.
+		technique: data.filterOptions.techniques.map((option) => ({
+			value: option.value,
+			label: `${option.value} · ${option.label}`
+		})),
 		scope: asOptions(data.filterOptions.affectedScopes, affectedScopeLabel),
 		sector: asOptions(data.filterOptions.sectors, (value) => sectorLabel(value, lang)),
 		org: asOptions(data.filterOptions.orgTypes, (value) => orgTypeLabel(value, lang)),
@@ -1129,7 +1162,7 @@
 	//    handlers serve every figure header (page range) and the modal (its own
 	//    range) — each chart's ShareMenu closes over its key and range. ───────
 	const isChartKey = (k: string | null): k is ChartKey =>
-		!!k && (k in chartBuilders || (MATRIX_KEYS as readonly string[]).includes(k));
+		!!k && (k in chartBuilders || ([...MATRIX_KEYS, ...TABLE_KEYS] as readonly string[]).includes(k));
 	function shareUrlFor(key: ChartKey, from: string, to: string) {
 		const params = queryParamsFor(from, to);
 		params.set('chart', key);
@@ -1245,6 +1278,8 @@
 		filterType: es ? 'Tipo' : 'Type',
 		filterLevel: es ? 'Nivel de evidencia' : 'Evidence level',
 		filterAsset: es ? 'Activo afectado' : 'Affected asset',
+		filterTactic: es ? 'Táctica ATT&CK' : 'ATT&CK tactic',
+		filterTechnique: es ? 'Técnica ATT&CK' : 'ATT&CK technique',
 		filterScope: es ? 'Alcance' : 'Scope',
 		filterSector: es ? 'Sector' : 'Sector',
 		filterOrg: es ? 'Organización' : 'Organization',
@@ -1286,6 +1321,19 @@
 		assetsNote: es
 			? 'Qué fue afectado o atacado según las fuentes; un activo principal por incidente.'
 			: 'What the sources say was affected or targeted; one primary asset per incident.',
+		tactics: es ? 'Tácticas ATT&CK' : 'ATT&CK tactics',
+		techniques: es ? 'Técnicas ATT&CK más frecuentes' : 'Most frequent ATT&CK techniques',
+		technique: es ? 'Técnica' : 'Technique',
+		incidentsCol: es ? 'Incidentes' : 'Incidents',
+		attackCoverage: es ? 'incidentes con al menos una técnica documentada' : 'incidents with at least one documented technique',
+		attackNote: es
+			? `MITRE ATT&CK Enterprise v${ATTACK_VERSION}. Solo se codifica una técnica cuando una fuente describe el método; el resto no se cuenta como ausencia. Un incidente puede tener técnicas en varias tácticas.`
+			: `MITRE ATT&CK Enterprise v${ATTACK_VERSION}. A technique is coded only when a source describes the method; the rest are not counted as absent. One incident can have techniques under several tactics.`,
+		techniquesNote: es
+			? 'Nombres oficiales de MITRE ATT&CK. El identificador abre la ficha en attack.mitre.org; el nombre filtra el registro.'
+			: 'Official MITRE ATT&CK names. The ID opens the entry on attack.mitre.org; the name filters the registry.',
+		techniquesEmpty: es ? 'Ningún incidente de esta selección tiene una técnica documentada.' : 'No incident in this selection has a documented technique.',
+		opensMitre: es ? 'abre attack.mitre.org' : 'opens attack.mitre.org',
 		evidenceLevels: es ? 'Nivel de evidencia' : 'Evidence level',
 		affectedScope: es ? 'Alcance afectado' : 'Affected scope',
 		sectors: es ? 'Sectores afectados' : 'Affected sectors',
@@ -1342,6 +1390,8 @@
 		...chipsFor('type', t.filterType, pageTypes, filterOptions.type),
 		...chipsFor('level', t.filterLevel, pageLevels, filterOptions.level),
 		...chipsFor('asset', t.filterAsset, pageAssets, filterOptions.asset),
+		...chipsFor('tactic', t.filterTactic, pageTactics, filterOptions.tactic),
+		...chipsFor('technique', t.filterTechnique, pageTechniques, filterOptions.technique),
 		...chipsFor('scope', t.filterScope, pageScope, filterOptions.scope),
 		...chipsFor('sector', t.filterSector, pageSectors, filterOptions.sector),
 		...chipsFor('org', t.filterOrg, pageOrgTypes, filterOptions.org),
@@ -1382,6 +1432,8 @@
 		types: t.types,
 		evidenceLevels: t.evidenceLevels,
 		assets: t.assets,
+		tactics: t.tactics,
+		techniques: t.techniques,
 		affectedScope: t.affectedScope,
 		sectors: t.sectors,
 		criticality: t.criticality,
@@ -1483,7 +1535,7 @@
 		<ShareMenu
 			{lang}
 			onCopyLink={() => copyLinkFor(key, pageFrom, pageTo)}
-			onCopyImage={isMatrixKey(key) ? undefined : () => copyImageFor(key, pageCharts[key], pageFrom, pageTo)}
+			onCopyImage={isEchartKey(key) ? () => copyImageFor(key, pageCharts[key], pageFrom, pageTo) : undefined}
 		/>
 		{@render expandBtn(key)}
 	</div>
@@ -1539,6 +1591,66 @@
 			{/each}
 		</div>
 	</div>
+{/snippet}
+
+<!-- Top ATT&CK techniques table (shared between the page figure and the modal). -->
+{#snippet techniqueTable(d: StatisticsPageData, from: string, to: string)}
+	{@const maxCount = d.topAttackTechniques[0]?.count ?? 0}
+	{#if d.topAttackTechniques.length === 0}
+		<p class="rounded-lg border border-dashed border-border px-4 py-6 text-center text-xs text-muted-foreground">
+			{t.techniquesEmpty}
+		</p>
+	{:else}
+		<div class="overflow-x-auto">
+			<table class="w-full border-collapse text-left text-xs">
+				<thead>
+					<tr class="border-b border-border text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+						<th class="py-2 pr-3 font-semibold">ID</th>
+						<th class="py-2 pr-4 font-semibold">{t.technique}</th>
+						<th class="w-28 py-2 text-right font-semibold">{t.incidentsCol}</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-border/70">
+					{#each d.topAttackTechniques as row (row.attack_id)}
+						{@const pct = maxCount ? Math.max(4, Math.round((row.count / maxCount) * 100)) : 0}
+						<tr class="group transition-colors hover:bg-muted/40">
+							<td class="py-2 pr-3 whitespace-nowrap">
+								<a
+									href={attackTechniqueUrl(row.attack_id)}
+									target="_blank"
+									rel="noopener noreferrer"
+									title={`${row.attack_id} (${t.opensMitre})`}
+									class="tnum inline-flex items-center gap-1 font-mono text-[11px] font-medium text-brand hover:underline"
+								>
+									<span>{row.attack_id}</span>
+									<ExternalLink class="size-3 shrink-0 opacity-70" />
+									<span class="sr-only">({t.opensMitre})</span>
+								</a>
+							</td>
+							<td class="py-2 pr-4">
+								<button
+									type="button"
+									class="cursor-pointer text-left font-medium text-foreground transition-colors hover:text-brand hover:underline"
+									onclick={() =>
+										applyChartFilters({ filters: [{ param: 'technique', values: [row.attack_id] }] }, from, to)}
+								>
+									{row.attack_name}
+								</button>
+							</td>
+							<td class="py-2 text-right whitespace-nowrap">
+								<div class="flex items-center justify-end gap-2.5">
+									<span class="hidden h-1.5 w-16 overflow-hidden rounded-full bg-muted sm:inline-block" aria-hidden="true">
+										<span class="block h-full rounded-full bg-brand/75" style="width: {pct}%"></span>
+									</span>
+									<span class="tnum font-semibold text-foreground">{fmt(row.count)}</span>
+								</div>
+							</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+	{/if}
 {/snippet}
 
 <!-- A heat grid: row labels down the side, column headers across the top, each
@@ -1653,6 +1765,27 @@
 									emptyLabel={t.filterEmpty}
 									class="w-full justify-between bg-background"
 									onchange={(values) => setPageList('asset', values)}
+								/>
+								<FacetFilter
+									label={t.filterTactic}
+									options={filterOptions.tactic}
+									selected={pageTactics}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									onchange={(values) => setPageList('tactic', values)}
+								/>
+								<FacetFilter
+									label={t.filterTechnique}
+									options={filterOptions.technique}
+									selected={pageTechniques}
+									clearLabel={t.clearFilters}
+									searchPlaceholder={t.filterSearch}
+									emptyLabel={t.filterEmpty}
+									class="w-full justify-between bg-background"
+									searchable
+									onchange={(values) => setPageList('technique', values)}
 								/>
 								<FacetFilter
 									label={t.filterScope}
@@ -1904,7 +2037,23 @@
 					{@render chart('assets', t.assets, 'h-72')}
 					<p class="mt-3 text-xs text-muted-foreground">{t.assetsNote}</p>
 				</div>
+				<div class="min-w-0">
+					{@render chart('tactics', t.tactics, 'h-72')}
+					<p class="mt-3 text-xs text-muted-foreground">
+						<span class="tnum font-semibold text-foreground">{fmt(data.attackCoverage.with_technique)}</span> /
+						<span class="tnum font-semibold text-foreground">{fmt(data.summary.total_incidents)}</span>
+						{t.attackCoverage}. {t.attackNote}
+					</p>
+				</div>
 			</div>
+			<figure class="mt-10 min-w-0">
+				<figcaption class="mb-3 flex items-center justify-between gap-2">
+					<span class="text-sm font-semibold text-foreground">{t.techniques}</span>
+					{@render chartActions('techniques')}
+				</figcaption>
+				{@render techniqueTable(data, pageFrom, pageTo)}
+				<p class="mt-3 text-xs text-muted-foreground">{t.techniquesNote}</p>
+			</figure>
 		</section>
 
 		<!-- 04 · Evidence and sources -->
@@ -2015,7 +2164,7 @@
 				{lang}
 				class="border border-border p-1.5"
 				onCopyLink={() => copyLinkFor(key, modalFrom, modalTo)}
-				onCopyImage={isMatrixKey(key) ? undefined : () => copyImageFor(key, modalChart, modalFrom, modalTo)}
+				onCopyImage={isEchartKey(key) ? () => copyImageFor(key, modalChart, modalFrom, modalTo) : undefined}
 			/>
 		{/if}
 	</div>
@@ -2024,6 +2173,8 @@
 			{@const key = expanded}
 			{#if isMatrixKey(key)}
 				{@render heatCells(matrixFor(key, modalSource), modalFrom, modalTo)}
+			{:else if key === 'techniques'}
+				{@render techniqueTable(modalSource, modalFrom, modalTo)}
 			{:else}
 				<EChart
 					{lang}

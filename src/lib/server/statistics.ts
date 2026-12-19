@@ -5,7 +5,8 @@
  * Incident-scoped aggregates accept URL-backed filters. The optional date range
  * is applied to the incident's canonical date: COALESCE(primary_timeline_date,
  * attacker_claimed_at, publicly_reported_at). Other facets scope the incident
- * set by type, affected asset, victim, attacker, evidence, or impact conditions.
+ * set by type, affected asset, ATT&CK tactic or technique, victim, attacker,
+ * evidence, or impact conditions.
  * The KPI ledger follows the active scope; only the "recent windows" strip stays
  * relative to the present, while still honoring non-date facets.
  */
@@ -13,6 +14,7 @@ import { error } from '@sveltejs/kit';
 
 import { createDb, dbSql as sql } from '$lib/server/db';
 import { fieldRef, hashSource, translateRefs } from '$lib/server/translation';
+import { ATTACK_TACTICS } from '$lib/taxonomy/crosswalks';
 import type { Lang } from '$lib/ui';
 
 export type StatsRange = { from: string; to: string };
@@ -32,6 +34,8 @@ export type StatsFilters = {
 	type: string[];
 	level: string[];
 	asset: string[];
+	tactic: string[];
+	technique: string[];
 	sector: string[];
 	org: string[];
 	victim: string[];
@@ -59,6 +63,8 @@ export type StatsFilterOptions = {
 	types: string[];
 	evidenceLevels: string[];
 	assetTypes: string[];
+	tactics: string[];
+	techniques: { value: string; label: string }[];
 	sectors: string[];
 	orgTypes: string[];
 	victims: string[];
@@ -119,6 +125,8 @@ const IMPACT_DIMENSIONS = new Set([
 	'money',
 	'service_availability'
 ]);
+const ATTACK_TACTIC_NAMES = new Set<string>(ATTACK_TACTICS.map((tactic) => tactic.shortname));
+const ATTACK_ID_RE = /^T\d{4}(\.\d{3})?$/;
 
 /** Parse ?from=YYYY-MM-DD&to=YYYY-MM-DD; open ends are widened, reversed ends swapped. */
 function parseRange(params: URLSearchParams): StatsRange | null {
@@ -159,6 +167,8 @@ export function parseStatisticsFilters(params: URLSearchParams): StatsFilters {
 		type: toList(params.get('type')),
 		level: toList(params.get('level'), 4).filter((value) => EVIDENCE_LEVELS.has(value)),
 		asset: toList(params.get('asset'), 12).filter((value) => ASSET_TYPES.has(value)),
+		tactic: toList(params.get('tactic'), 15).filter((value) => ATTACK_TACTIC_NAMES.has(value)),
+		technique: toList(params.get('technique'), 40).filter((value) => ATTACK_ID_RE.test(value)),
 		sector: toList(params.get('sector')),
 		org: toList(params.get('org')),
 		victim: toList(params.get('victim')),
@@ -184,6 +194,8 @@ export function parseStatisticsFilters(params: URLSearchParams): StatsFilters {
 }
 
 type CountRow = { label: string; count: number };
+type TechniqueRow = { attack_id: string; attack_name: string; count: number };
+type AttackCoverageRow = { with_technique: number };
 type MonthRow = { year: number | null; month: number | null; count: number };
 type MonthPoint = { year: number; month: number; count: number };
 
@@ -386,6 +398,8 @@ const hasStatsFilters = (filters: StatsFilters) =>
 			filters.type.length ||
 			filters.level.length ||
 			filters.asset.length ||
+			filters.tactic.length ||
+			filters.technique.length ||
 			filters.sector.length ||
 			filters.org.length ||
 			filters.victim.length ||
@@ -414,6 +428,8 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 		types,
 		evidenceLevels,
 		assetTypes,
+		tactics,
+		techniques,
 		sectors,
 		orgTypes,
 		victims,
@@ -443,6 +459,17 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 			WHERE is_primary
 			GROUP BY asset_type
 			ORDER BY count(*) DESC, value ASC
+		`,
+		query<{ value: string }[]>`
+			SELECT DISTINCT tactic AS value
+			FROM registry_incident_attack_techniques
+			ORDER BY value ASC
+		`,
+		query<{ value: string; label: string }[]>`
+			SELECT attack_id AS value, min(attack_name) AS label
+			FROM registry_incident_attack_techniques
+			GROUP BY attack_id
+			ORDER BY count(DISTINCT incident_id) DESC, attack_id ASC
 		`,
 		query<{ value: string }[]>`
 			SELECT DISTINCT sector::text AS value
@@ -528,6 +555,11 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 		types: types.map((row) => row.value),
 		evidenceLevels: evidenceLevels.map((row) => row.value),
 		assetTypes: assetTypes.map((row) => row.value),
+		// Matrix order (ATT&CK v20.1), not alphabetical.
+		tactics: ATTACK_TACTICS.map((tactic) => tactic.shortname).filter((name) =>
+			tactics.some((row) => row.value === name)
+		),
+		techniques,
 		sectors: sectors.map((row) => row.value),
 		orgTypes: orgTypes.map((row) => row.value),
 		victims: victims.map((row) => row.value),
@@ -592,6 +624,22 @@ export async function loadStatistics(
 						WHERE fasset.incident_id = ${id}
 							AND fasset.is_primary
 							AND fasset.asset_type::text = ANY(${textArray(filters.asset)})
+					)`
+					: sql``
+			}
+			${
+				filters.tactic.length
+					? sql`AND EXISTS (
+						SELECT 1 FROM registry_incident_attack_techniques ftac
+						WHERE ftac.incident_id = ${id} AND ftac.tactic = ANY(${textArray(filters.tactic)})
+					)`
+					: sql``
+			}
+			${
+				filters.technique.length
+					? sql`AND EXISTS (
+						SELECT 1 FROM registry_incident_attack_techniques ftech
+						WHERE ftech.incident_id = ${id} AND ftech.attack_id = ANY(${textArray(filters.technique)})
 					)`
 					: sql``
 			}
@@ -954,6 +1002,9 @@ export async function loadStatistics(
 			byAttackType,
 			byEvidenceLevel,
 			byPrimaryAsset,
+			byAttackTactic,
+			topAttackTechniques,
+			[attackCoverage],
 			byAffectedScope,
 			byVictimCriticality,
 			[publicServiceExposure],
@@ -1065,6 +1116,29 @@ export async function loadStatistics(
 				WHERE true ${scope('i.id')}
 				GROUP BY label
 				ORDER BY count DESC, label ASC
+			`,
+			// ATT&CK is coded only when a source describes the method, so these
+			// count distinct incidents among those with a technique; the coverage
+			// row gives that denominator. One incident can span several tactics.
+			query<CountRow[]>`
+				SELECT t.tactic AS label, count(DISTINCT t.incident_id)::int AS count
+				FROM registry_incident_attack_techniques t
+				WHERE true ${scope('t.incident_id')}
+				GROUP BY t.tactic
+				ORDER BY count DESC, label ASC
+			`,
+			query<TechniqueRow[]>`
+				SELECT t.attack_id, min(t.attack_name) AS attack_name, count(DISTINCT t.incident_id)::int AS count
+				FROM registry_incident_attack_techniques t
+				WHERE true ${scope('t.incident_id')}
+				GROUP BY t.attack_id
+				ORDER BY count DESC, t.attack_id ASC
+				LIMIT 15
+			`,
+			query<AttackCoverageRow[]>`
+				SELECT count(DISTINCT t.incident_id)::int AS with_technique
+				FROM registry_incident_attack_techniques t
+				WHERE true ${scope('t.incident_id')}
 			`,
 			query<CountRow[]>`
 				SELECT
@@ -1555,6 +1629,9 @@ export async function loadStatistics(
 			byAttackType,
 			byEvidenceLevel,
 			byPrimaryAsset,
+			byAttackTactic,
+			topAttackTechniques,
+			attackCoverage,
 			byAffectedScope,
 			byVictimCriticality,
 			publicServiceExposure,
