@@ -9,10 +9,10 @@
 
 	import {
 		actorTypeLabel,
+		assetTypeLabel,
 		criticalityLabel,
 		evidenceLevelLabel,
 		evidenceLevelLetter,
-		incidentVectorLabel,
 		monthLabel,
 		motivationLabel,
 		orgTypeLabel,
@@ -63,7 +63,7 @@
 	type FacetParam =
 		| 'type'
 		| 'level'
-		| 'vector'
+		| 'asset'
 		| 'scope'
 		| 'sector'
 		| 'org'
@@ -100,7 +100,7 @@
 		bySector: CountRow[];
 		byAttackType: CountRow[];
 		byEvidenceLevel: CountRow[];
-		byVector: CountRow[];
+		byPrimaryAsset: CountRow[];
 		byAffectedScope: CountRow[];
 		byVictimCriticality: CountRow[];
 		publicServiceExposure: {
@@ -148,7 +148,7 @@
 		filterOptions: {
 			types: string[];
 			evidenceLevels: string[];
-			vectors: string[];
+			assetTypes: string[];
 			sectors: string[];
 			orgTypes: string[];
 			victims: string[];
@@ -164,6 +164,7 @@
 
 	type LabelKind =
 		| 'level'
+		| 'asset'
 		| 'bucket'
 		| 'confidence'
 		| 'criticality'
@@ -177,8 +178,7 @@
 		| 'public_service'
 		| 'scope'
 		| 'sector'
-		| 'type'
-		| 'vector';
+		| 'type';
 
 	let { data }: { data: StatisticsPageData } = $props();
 	const ui = getContext<UIState>(UI_CONTEXT);
@@ -284,7 +284,7 @@
 		if (kind === 'level') return `${evidenceLevelLetter(raw)} · ${evidenceLevelLabel(raw, lang)}`;
 		if (kind === 'data_type') return technicalDescriptorLabel(raw, lang);
 		if (kind === 'org') return orgTypeLabel(raw, lang);
-		if (kind === 'vector') return incidentVectorLabel(raw, lang);
+		if (kind === 'asset') return assetTypeLabel(raw, lang);
 		if (kind === 'criticality') return criticalityLabel(raw, lang);
 		if (kind === 'motivation') return motivationLabel(raw, lang);
 		if (kind === 'confidence') return confidenceLabel(raw);
@@ -766,7 +766,7 @@
 		| 'responseDelay'
 		| 'types'
 		| 'evidenceLevels'
-		| 'vectors'
+		| 'assets'
 		| 'affectedScope'
 		| 'sectors'
 		| 'criticality'
@@ -808,7 +808,7 @@
 		types: (d) => horizontalBar(toFilterRows(d.byAttackType, 'type', 'type', 8), tokens, fmt),
 		// Ordinal A–D scale: keep the evidence order, never rank by count.
 		evidenceLevels: (d) => horizontalBar(toFilterRows(d.byEvidenceLevel, 'level', 'level', 4), tokens, fmt),
-		vectors: (d) => horizontalBar(toFilterRows(d.byVector, 'vector', 'vector', 8), tokens, fmt),
+		assets: (d) => horizontalBar(toFilterRows(d.byPrimaryAsset, 'asset', 'asset', 12), tokens, fmt),
 		affectedScope: (d) => horizontalBar(toFilterRows(d.byAffectedScope, 'scope', 'scope', 9), tokens, fmt),
 		sectors: (d) => horizontalBar(toFilterRows(d.bySector, 'sector', 'sector', 8), tokens, fmt),
 		criticality: (d) =>
@@ -875,7 +875,7 @@
 	const facetParams: readonly FacetParam[] = [
 		'type',
 		'level',
-		'vector',
+		'asset',
 		'scope',
 		'sector',
 		'org',
@@ -906,7 +906,7 @@
 	}
 	const pageTypes = $derived(listParam('type'));
 	const pageLevels = $derived(listParam('level'));
-	const pageVectors = $derived(listParam('vector'));
+	const pageAssets = $derived(listParam('asset'));
 	const pageScope = $derived(listParam('scope'));
 	const pageSectors = $derived(listParam('sector'));
 	const pageOrgTypes = $derived(listParam('org'));
@@ -931,7 +931,7 @@
 	const activeFacetCount = $derived(
 		pageTypes.length +
 			pageLevels.length +
-			pageVectors.length +
+			pageAssets.length +
 			pageScope.length +
 			pageSectors.length +
 			pageOrgTypes.length +
@@ -960,7 +960,7 @@
 	const filterOptions = $derived({
 		type: asOptions(data.filterOptions.types, (value) => typeLabel(value, lang)),
 		level: asOptions(data.filterOptions.evidenceLevels, (value) => labelFor(value, 'level')),
-		vector: asOptions(data.filterOptions.vectors, (value) => incidentVectorLabel(value, lang)),
+		asset: asOptions(data.filterOptions.assetTypes, (value) => assetTypeLabel(value, lang)),
 		scope: asOptions(data.filterOptions.affectedScopes, affectedScopeLabel),
 		sector: asOptions(data.filterOptions.sectors, (value) => sectorLabel(value, lang)),
 		org: asOptions(data.filterOptions.orgTypes, (value) => orgTypeLabel(value, lang)),
@@ -1244,7 +1244,7 @@
 		groupEvidence: es ? 'Evidencia e impacto' : 'Evidence and impact',
 		filterType: es ? 'Tipo' : 'Type',
 		filterLevel: es ? 'Nivel de evidencia' : 'Evidence level',
-		filterVector: es ? 'Vector' : 'Vector',
+		filterAsset: es ? 'Activo afectado' : 'Affected asset',
 		filterScope: es ? 'Alcance' : 'Scope',
 		filterSector: es ? 'Sector' : 'Sector',
 		filterOrg: es ? 'Organización' : 'Organization',
@@ -1268,6 +1268,7 @@
 		filterMust: es ? 'Debe incluir' : 'Must include',
 		m1: es ? 'Actividad' : 'Activity',
 		m2: es ? 'Quién y a quién' : 'Who and whom',
+		mHow: es ? 'Activos y técnicas' : 'Assets and techniques',
 		m3: es ? 'Evidencia y fuentes' : 'Evidence and sources',
 		m4: es ? 'Cronología e impacto' : 'Timeline and impact',
 		peak: es ? 'Mes pico' : 'Peak month',
@@ -1281,7 +1282,10 @@
 			? 'Flujo de tipo de actor a sector afectado y tipo de incidente.'
 			: 'Flow from actor type to affected sector and incident type.',
 		types: es ? 'Tipos de incidente' : 'Incident types',
-		vectors: es ? 'Vectores principales' : 'Primary vectors',
+		assets: es ? 'Activo afectado principal' : 'Primary affected asset',
+		assetsNote: es
+			? 'Qué fue afectado o atacado según las fuentes; un activo principal por incidente.'
+			: 'What the sources say was affected or targeted; one primary asset per incident.',
 		evidenceLevels: es ? 'Nivel de evidencia' : 'Evidence level',
 		affectedScope: es ? 'Alcance afectado' : 'Affected scope',
 		sectors: es ? 'Sectores afectados' : 'Affected sectors',
@@ -1337,7 +1341,7 @@
 	const selectedFilterChips = $derived.by<FilterChip[]>(() => [
 		...chipsFor('type', t.filterType, pageTypes, filterOptions.type),
 		...chipsFor('level', t.filterLevel, pageLevels, filterOptions.level),
-		...chipsFor('vector', t.filterVector, pageVectors, filterOptions.vector),
+		...chipsFor('asset', t.filterAsset, pageAssets, filterOptions.asset),
 		...chipsFor('scope', t.filterScope, pageScope, filterOptions.scope),
 		...chipsFor('sector', t.filterSector, pageSectors, filterOptions.sector),
 		...chipsFor('org', t.filterOrg, pageOrgTypes, filterOptions.org),
@@ -1377,7 +1381,7 @@
 		responseDelay: t.responseDelayTitle,
 		types: t.types,
 		evidenceLevels: t.evidenceLevels,
-		vectors: t.vectors,
+		assets: t.assets,
 		affectedScope: t.affectedScope,
 		sectors: t.sectors,
 		criticality: t.criticality,
@@ -1641,14 +1645,14 @@
 									onchange={(values) => setPageList('level', values)}
 								/>
 								<FacetFilter
-									label={t.filterVector}
-									options={filterOptions.vector}
-									selected={pageVectors}
+									label={t.filterAsset}
+									options={filterOptions.asset}
+									selected={pageAssets}
 									clearLabel={t.clearFilters}
 									searchPlaceholder={t.filterSearch}
 									emptyLabel={t.filterEmpty}
 									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('vector', values)}
+									onchange={(values) => setPageList('asset', values)}
 								/>
 								<FacetFilter
 									label={t.filterScope}
@@ -1892,9 +1896,20 @@
 			</figure>
 		</section>
 
-		<!-- 03 · Evidence and sources -->
+		<!-- 03 · Assets and techniques -->
 		<section class="mt-16">
-			{@render marker('03', t.m3)}
+			{@render marker('03', t.mHow)}
+			<div class="grid gap-x-12 gap-y-10 sm:grid-cols-2">
+				<div class="min-w-0">
+					{@render chart('assets', t.assets, 'h-72')}
+					<p class="mt-3 text-xs text-muted-foreground">{t.assetsNote}</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- 04 · Evidence and sources -->
+		<section class="mt-16">
+			{@render marker('04', t.m3)}
 			<div class="grid gap-x-12 gap-y-10 sm:grid-cols-2">
 				<div class="min-w-0">
 					{@render chart('sourcesPer', t.sourcesPer, 'h-56')}
@@ -1924,9 +1939,9 @@
 			</div>
 		</section>
 
-		<!-- 04 · Timeline and impact -->
+		<!-- 05 · Timeline and impact -->
 		<section class="mt-16">
-			{@render marker('04', t.m4)}
+			{@render marker('05', t.m4)}
 			<div class="grid gap-x-12 gap-y-10 sm:grid-cols-2">
 				<figure class="min-w-0">
 					<figcaption class="mb-3 flex items-center justify-between gap-2">
@@ -1956,9 +1971,9 @@
 			</div>
 		</section>
 
-		<!-- 05 · Response and disclosure -->
+		<!-- 06 · Response and disclosure -->
 		<section class="mt-16">
-			{@render marker('05', t.m5)}
+			{@render marker('06', t.m5)}
 			<figure class="min-w-0">
 				<figcaption class="flex items-center justify-between gap-2 text-sm font-semibold text-foreground">
 					<span>{t.reportingDelay}</span>

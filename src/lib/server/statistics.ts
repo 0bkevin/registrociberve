@@ -5,7 +5,7 @@
  * Incident-scoped aggregates accept URL-backed filters. The optional date range
  * is applied to the incident's canonical date: COALESCE(primary_timeline_date,
  * attacker_claimed_at, publicly_reported_at). Other facets scope the incident
- * set by type, victim, attacker, evidence, or impact conditions.
+ * set by type, affected asset, victim, attacker, evidence, or impact conditions.
  * The KPI ledger follows the active scope; only the "recent windows" strip stays
  * relative to the present, while still honoring non-date facets.
  */
@@ -31,7 +31,7 @@ export type StatsFilters = {
 	range: StatsRange | null;
 	type: string[];
 	level: string[];
-	vector: string[];
+	asset: string[];
 	sector: string[];
 	org: string[];
 	victim: string[];
@@ -58,7 +58,7 @@ export type StatsFilters = {
 export type StatsFilterOptions = {
 	types: string[];
 	evidenceLevels: string[];
-	vectors: string[];
+	assetTypes: string[];
 	sectors: string[];
 	orgTypes: string[];
 	victims: string[];
@@ -94,6 +94,20 @@ const EVIDENCE_FILTERS = new Set([
 	'actor_claim_no_official'
 ]);
 const EVIDENCE_LEVELS = new Set(['confirmed', 'corroborated', 'claimed', 'disputed']);
+const ASSET_TYPES = new Set([
+	'website',
+	'database',
+	'internal_system',
+	'email',
+	'social_account',
+	'user_device',
+	'network_infrastructure',
+	'ot_ics',
+	'cloud_hosting',
+	'documents',
+	'people',
+	'unknown'
+]);
 const EXPOSED_BUCKETS = new Set(['under_100k', '100k_1m', '1m_10m', '10m_plus']);
 const IMPACT_DIMENSIONS = new Set([
 	'confidentiality',
@@ -144,7 +158,7 @@ export function parseStatisticsFilters(params: URLSearchParams): StatsFilters {
 		range: parseRange(params),
 		type: toList(params.get('type')),
 		level: toList(params.get('level'), 4).filter((value) => EVIDENCE_LEVELS.has(value)),
-		vector: toList(params.get('vector')),
+		asset: toList(params.get('asset'), 12).filter((value) => ASSET_TYPES.has(value)),
 		sector: toList(params.get('sector')),
 		org: toList(params.get('org')),
 		victim: toList(params.get('victim')),
@@ -371,7 +385,7 @@ const hasStatsFilters = (filters: StatsFilters) =>
 		filters.range ||
 			filters.type.length ||
 			filters.level.length ||
-			filters.vector.length ||
+			filters.asset.length ||
 			filters.sector.length ||
 			filters.org.length ||
 			filters.victim.length ||
@@ -399,7 +413,7 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 	const [
 		types,
 		evidenceLevels,
-		vectors,
+		assetTypes,
 		sectors,
 		orgTypes,
 		victims,
@@ -424,9 +438,11 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 			ORDER BY evidence_level
 		`,
 		query<{ value: string }[]>`
-			SELECT DISTINCT COALESCE(vector::text, 'unknown') AS value
-			FROM registry_incident_primary_vectors
-			ORDER BY value ASC
+			SELECT asset_type::text AS value
+			FROM registry_incident_assets
+			WHERE is_primary
+			GROUP BY asset_type
+			ORDER BY count(*) DESC, value ASC
 		`,
 		query<{ value: string }[]>`
 			SELECT DISTINCT sector::text AS value
@@ -511,7 +527,7 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 	return {
 		types: types.map((row) => row.value),
 		evidenceLevels: evidenceLevels.map((row) => row.value),
-		vectors: vectors.map((row) => row.value),
+		assetTypes: assetTypes.map((row) => row.value),
 		sectors: sectors.map((row) => row.value),
 		orgTypes: orgTypes.map((row) => row.value),
 		victims: victims.map((row) => row.value),
@@ -570,11 +586,12 @@ export async function loadStatistics(
 					: sql``
 			}
 			${
-				filters.vector.length
+				filters.asset.length
 					? sql`AND EXISTS (
-						SELECT 1 FROM registry_incident_primary_vectors fvec
-						WHERE fvec.incident_id = ${id}
-							AND COALESCE(fvec.vector::text, 'unknown') = ANY(${textArray(filters.vector)})
+						SELECT 1 FROM registry_incident_assets fasset
+						WHERE fasset.incident_id = ${id}
+							AND fasset.is_primary
+							AND fasset.asset_type::text = ANY(${textArray(filters.asset)})
 					)`
 					: sql``
 			}
@@ -936,7 +953,7 @@ export async function loadStatistics(
 			bySector,
 			byAttackType,
 			byEvidenceLevel,
-			byVector,
+			byPrimaryAsset,
 			byAffectedScope,
 			byVictimCriticality,
 			[publicServiceExposure],
@@ -1042,9 +1059,9 @@ export async function loadStatistics(
 				ORDER BY i.evidence_level
 			`,
 			query<CountRow[]>`
-				SELECT COALESCE(v.vector::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
+				SELECT COALESCE(a.asset_type::text, 'unknown') AS label, count(DISTINCT i.id)::int AS count
 				FROM main_registry_incidents i
-				LEFT JOIN registry_incident_primary_vectors v ON v.incident_id = i.id
+				LEFT JOIN registry_incident_assets a ON a.incident_id = i.id AND a.is_primary
 				WHERE true ${scope('i.id')}
 				GROUP BY label
 				ORDER BY count DESC, label ASC
@@ -1537,7 +1554,7 @@ export async function loadStatistics(
 			bySector,
 			byAttackType,
 			byEvidenceLevel,
-			byVector,
+			byPrimaryAsset,
 			byAffectedScope,
 			byVictimCriticality,
 			publicServiceExposure,
