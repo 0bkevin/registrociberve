@@ -97,7 +97,7 @@ only cites the actor's post is `relay`.
 |---|---|---|
 | `confirmed` | A · Confirmado | At least one `victim_or_authority` source acknowledges the incident or its effects (not merely "we are investigating" unless effects are acknowledged). |
 | `corroborated` | B · Corroborado | No acknowledgement, but at least one `independent` source observed or verified the effect. |
-| `claimed` | C · Reivindicado | Only the actor's claim (`actor`) and/or `relay` sources, or reports that do not verify anything. |
+| `claimed` | C · No verificado | Only the actor's claim (`actor`) and/or `relay` sources, or reports that do not verify anything. |
 | `disputed` | D · Disputado | The victim or an authority denied it, or credible independent analysis found the data recycled/fabricated or the claim false, and nothing stronger confirms it. |
 
 Notes:
