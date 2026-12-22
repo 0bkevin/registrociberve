@@ -42,12 +42,12 @@ export const GET: RequestHandler = async (event) => {
 		if (!scoped || !bundle) {
 			return json({ error: 'Incident not found in public registry' }, { status: 404 });
 		}
-		body = JSON.stringify(bundle, null, 2);
+		body = JSON.stringify(bundle);
 		etag = strongEtag(body);
 		modifiedIso = dataModifiedAt(scoped);
 	} else {
 		const cached = getOrBuildSerializedExport(rows, 'stix', () =>
-			JSON.stringify(buildStixBundle(rows, { siteUrl: REGISTRY_SITE_URL })!, null, 2)
+			JSON.stringify(buildStixBundle(rows, { siteUrl: REGISTRY_SITE_URL })!)
 		);
 		body = cached.body;
 		etag = cached.etag;

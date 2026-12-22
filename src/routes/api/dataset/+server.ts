@@ -33,7 +33,7 @@ export const GET: RequestHandler = async (event) => {
 					buildDatasetCsv(rows, REGISTRY_SITE_URL)
 				)
 			: getOrBuildSerializedExport(rows, 'dataset-json', () =>
-					JSON.stringify(buildDatasetJson(rows, REGISTRY_SITE_URL), null, 2)
+					JSON.stringify(buildDatasetJson(rows, REGISTRY_SITE_URL))
 				);
 
 	const headers: Record<string, string> = {
