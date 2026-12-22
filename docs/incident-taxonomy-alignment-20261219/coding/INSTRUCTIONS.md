@@ -6,7 +6,9 @@ ENISA RSIT pair and an A–D evidence level. Do **not** change those. You add fo
 new dimensions, using **only the stored dossier text** you are given (no web
 access, no outside knowledge about the incident). The guiding rule of the
 registry: never code more than the sources say. "Unknown" is a valid, expected
-answer.
+answer. Later rules in `../../incident-classification-20261104/GUIDE.md` §10–12
+(`T1531`, "fuerza bruta", "ransomware", containment, fraud from hijacked
+accounts) take precedence over this file.
 
 Each dossier has: `id`, `title`, `description` (registry-written summary),
 `incident_type`, `rsit`, `legacy_vector`, `impact` (`systems`, `data`,

@@ -1,0 +1,296 @@
+[
+	{
+		"id": "okXI2zOvXk-o1qPBtdR6l",
+		"reason": "The cited source is no longer in the record (r4). No remaining source supports access to correspondence.",
+		"assets": [
+			{
+				"asset_type": "website",
+				"primary": true,
+				"evidence": {
+					"where": "impact",
+					"quote": "portal web en español"
+				}
+			}
+		],
+		"secondary_rsit": []
+	},
+	{
+		"id": "sucre-site-marker-claim-2023-06-05",
+		"reason": "The cited source is no longer in the record (r4). Re-anchored to the screenshot source.",
+		"techniques": [
+			{
+				"attack_id": "T1491.002",
+				"tactic": "impact",
+				"evidence": {
+					"where": "source",
+					"source_id": "discovery-source-af4b6e652fcb7ff608b20105",
+					"quote": "un marcador de desfiguración en un archivo de texto"
+				}
+			}
+		]
+	},
+	{
+		"id": "QiWTnt3SIbbREle1aoa5r",
+		"reason": "The cited source is no longer in the record (r4). No remaining source mentions DDoS.",
+		"techniques": []
+	},
+	{
+		"id": "XkeMKxe-WacUJAUTbJGry",
+		"reason": "The cited title changed in r4 and no longer describes documents.",
+		"assets": [
+			{
+				"asset_type": "internal_system",
+				"primary": true,
+				"evidence": {
+					"where": "source",
+					"source_id": "deep-source-6b2dd9f80665405f45df9090",
+					"quote": "allegedly stolen from internal Venezuelan military systems"
+				}
+			}
+		]
+	},
+	{
+		"id": "bNj0BhOusDCN5Ju0lkGDc",
+		"reason": "The cited source is no longer in the record (r4). Re-anchored to the VECERT alert.",
+		"assets": [
+			{
+				"asset_type": "email",
+				"primary": true,
+				"evidence": {
+					"where": "source",
+					"source_id": "audit-src-bcv-vecert-x-20260705",
+					"quote": "the alert names BCV webmail and GordonFreeman"
+				}
+			}
+		]
+	},
+	{
+		"id": "L5V1o_pVhQ9HJAgiZQbJp",
+		"reason": "The cited title changed in r4. Re-anchored to a claim of the same source.",
+		"assets": [
+			{
+				"asset_type": "database",
+				"primary": true,
+				"evidence": {
+					"where": "source",
+					"source_id": "6wsdBvB2iZP2w81tUul6s",
+					"quote": "SmartBuy's complete database"
+				}
+			}
+		]
+	},
+	{
+		"id": "y3gqgb0mfajM5DddGQAF4",
+		"reason": "The cited source is no longer in the record (r4). Re-anchored to sources that remain and state the same facts.",
+		"assets": [
+			{
+				"asset_type": "database",
+				"primary": true,
+				"evidence": {
+					"where": "source",
+					"source_id": "X8uM2UzpfmzMIR_faWBUa",
+					"quote": "una base de datos biográfica del SAIME con 35,2 millones de registros"
+				}
+			}
+		],
+		"techniques": [
+			{
+				"attack_id": "T1190",
+				"tactic": "initial-access",
+				"evidence": {
+					"where": "source",
+					"source_id": "9fnj-KIQA3q_OOVNYkIh6",
+					"quote": "repeats alleged API/IDOR/BOLA/tunneling methods"
+				},
+				"note": "Solo afirmación del actor, retransmitida."
+			}
+		],
+		"campaigns": [
+			{
+				"name": "Operación Hecatombe Venezuela",
+				"evidence": {
+					"where": "source",
+					"source_id": "I5LwAyiGQm8gBYyH40S6-",
+					"quote": "OPERATION HECATOMBE VENEZUELA"
+				}
+			}
+		]
+	},
+	{
+		"id": "p5tNkLSwcRYS-w5hhzwqy",
+		"reason": "The cited title changed in r4. Re-anchored to another source of the incident.",
+		"assets": [
+			{
+				"asset_type": "network_infrastructure",
+				"primary": true,
+				"evidence": {
+					"where": "source",
+					"source_id": "bGTN3tcj8rK4Rj3RH49u6",
+					"quote": "claims compromise of a UISP/Ubiquiti panel attributed to CANTV ABA Ultra"
+				}
+			},
+			{
+				"asset_type": "database",
+				"primary": false,
+				"evidence": {
+					"where": "source",
+					"source_id": "emIywg36pRanPEZyFfwNh",
+					"quote": "DATABASE CANTV ABA ULTRA Venezuela 2026"
+				}
+			}
+		]
+	},
+	{
+		"id": "el-nacional-vleakz-ddos-cms-credentials-2026-05-26",
+		"reason": "The cited source is no longer in the record (r4). Re-anchored to the VECERT alert.",
+		"secondary_rsit": [
+			{
+				"pair": "information_content_security/unauthorised_information_access",
+				"evidence": {
+					"where": "source",
+					"source_id": "discovery-source-45e94c40f13ffc7ec138ed18",
+					"quote": "supuesto acceso a correo/credenciales CMS"
+				}
+			}
+		]
+	},
+	{
+		"id": "vecert-inter-terroahover-data-claim-2026-10-20",
+		"reason": "The cited source is no longer in the record (r4). Re-anchored to the registry description; the adjudication still remaps the pair to availability/dos.",
+		"secondary_rsit": [
+			{
+				"pair": "availability/outage",
+				"evidence": {
+					"where": "description",
+					"quote": "reclamó un ataque contra Inter, una interrupción del servicio"
+				}
+			}
+		]
+	},
+	{
+		"id": "followup-tsj-apparent-information-exhibition-2026-11-02",
+		"reason": "The cited claim was rewritten in r4. Re-anchored to its current text.",
+		"assets": [
+			{
+				"asset_type": "internal_system",
+				"primary": true,
+				"evidence": {
+					"where": "source",
+					"source_id": "followup-tsj-x-first-20261102",
+					"quote": "screenshots of an Active Directory management console for tsj.gov.ve"
+				}
+			}
+		]
+	},
+	{
+		"id": "vecert-tachira-blackhex-claim-2026-12-16",
+		"reason": "The record was rewritten in r4: VE sin Filtro documented six defaced pages and published databases. Disconnecting the servers was the response, not a second effect. No source uses the campaign hashtag.",
+		"assets": [
+			{
+				"asset_type": "website",
+				"primary": true,
+				"evidence": {
+					"where": "source",
+					"source_id": "vesinfiltro-tachira-detalle-20261216",
+					"quote": "Al menos seis páginas de la gobernación fueron desfiguradas"
+				}
+			},
+			{
+				"asset_type": "database",
+				"primary": false,
+				"evidence": {
+					"where": "source",
+					"source_id": "vesinfiltro-tachira-detalle-20261216",
+					"quote": "bases de datos de nóminas, cuentas y estados bancarios"
+				}
+			}
+		],
+		"techniques": [
+			{
+				"attack_id": "T1491.002",
+				"tactic": "impact",
+				"evidence": {
+					"where": "source",
+					"source_id": "vesinfiltro-tachira-detalle-20261216",
+					"quote": "Al menos seis páginas de la gobernación fueron desfiguradas"
+				}
+			}
+		],
+		"campaigns": [],
+		"secondary_rsit": [
+			{
+				"pair": "information_content_security/data_leak",
+				"evidence": {
+					"where": "source",
+					"source_id": "vesinfiltro-tachira-detalle-20261216",
+					"quote": "Se publicaban bases de datos de nóminas, cuentas y estados bancarios"
+				}
+			}
+		]
+	},
+	{
+		"id": "XIIVYe8-bv87Iia6cIQgo",
+		"reason": "Omission: the source reports that the account was recovered, as in the other takeovers coded T1531.",
+		"techniques": [
+			{
+				"attack_id": "T1531",
+				"tactic": "impact",
+				"evidence": {
+					"where": "source",
+					"source_id": "Jef0hMjxwt1ICXHxLW-cI",
+					"quote": "reporta recuperación unos 25 minutos después"
+				}
+			}
+		]
+	},
+	{
+		"id": "palpitar-instagram-claim-2022-12-25",
+		"reason": "Omission: the source places it in a sequence of lost accounts, as in the other takeovers coded T1531.",
+		"techniques": [
+			{
+				"attack_id": "T1531",
+				"tactic": "impact",
+				"evidence": {
+					"where": "source",
+					"source_id": "atomic-source-52dc9ff4a559a0c4a8996325",
+					"quote": "dentro de la secuencia de pérdidas de cuentas alternativas"
+				}
+			}
+		]
+	},
+	{
+		"id": "mSbWQM0bLBm_nDhFKDGFT",
+		"reason": "Omission: the source states SQL injection.",
+		"techniques": [
+			{
+				"attack_id": "T1190",
+				"tactic": "initial-access",
+				"evidence": {
+					"where": "source",
+					"source_id": "source-intt-hacknotice-20260608",
+					"quote": "via SQL injection on a subdomain"
+				},
+				"note": "Solo afirmación del actor, retransmitida."
+			}
+		]
+	},
+	{
+		"id": "mppsp-l4tamfuck3r-2026-06-22",
+		"reason": "Omission: the source ties this post to #OpHecatombeVzla.",
+		"campaigns": [
+			{
+				"name": "Operación Hecatombe Venezuela",
+				"evidence": {
+					"where": "source",
+					"source_id": "source-mppsp-hacknotice-20260624",
+					"quote": "under #OpHecatombeVzla"
+				}
+			}
+		]
+	},
+	{
+		"id": "ransomware-sisalud-rhysida-claim-2026-11-28",
+		"reason": "data_leak is now the primary pair (base correction), so it cannot also be a secondary effect.",
+		"secondary_rsit": []
+	}
+]

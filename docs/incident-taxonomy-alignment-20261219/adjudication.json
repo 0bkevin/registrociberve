@@ -1,5 +1,5 @@
 {
-	"note": "Rulings applied on top of coding/output/*.json by build-apply-sql.ts. Every coded value not listed here is accepted as coded (each passed validate.ts: verbatim quote in the stored source or registry text).",
+	"note": "Rulings applied on top of the merged coding (coding/load.ts) by build-apply-sql.ts. Every coded value not listed here is accepted as coded (each passed validate.ts: verbatim quote in the stored source or registry text).",
 	"campaigns": [
 		{
 			"id": "campaign-the-binary-guardians-2017",
@@ -84,8 +84,8 @@
 			"name": "#OpZeroCorruptionVzla (2026)",
 			"aliases": ["#OpZeroCorruptionVzla"],
 			"codedNames": ["#OpZeroCorruptionVzla"],
-			"description": "Campaña reivindicada por BlackHexBrotherHood en diciembre de 2026 contra portales de gobiernos regionales venezolanos.",
-			"descriptionEn": "Campaign claimed by BlackHexBrotherHood in December 2026 against Venezuelan regional government websites."
+			"description": "Campaña reivindicada por BlackHexBrotherHood entre julio y diciembre de 2026 contra portales de ministerios, fuerzas armadas y otros organismos del Estado venezolano, y después contra gobiernos regionales.",
+			"descriptionEn": "Campaign claimed by BlackHexBrotherHood between July and December 2026 against websites of ministries, the armed forces and other Venezuelan state bodies, and later against regional governments."
 		}
 	],
 	"droppedCampaignNames": [
