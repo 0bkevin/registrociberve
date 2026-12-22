@@ -6,15 +6,17 @@
  * Site's APPWRITE_SNAPSHOT_FILE_ID pointed to on 2026-12-22). The script applies
  * base-corrections/corrections.json, migration 0015 and apply-taxonomy.sql, then
  * proves that the only existing rows that changed are the ones listed in the
- * corrections (everything else is an insert in the allowed tables) and that a
- * reload is identical.
+ * corrections, that the only new rows are the listed additions and the coding,
+ * and that a reload is identical.
  */
 import { PGlite } from '@electric-sql/pglite';
 import { createHash } from 'node:crypto';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
 import { applyCorrections } from './base-corrections/apply';
 
 const INPUT_SHA256 = '4ba8ea97fdc375394a6bace6435bafe65e478e04cd847ec4162919a8f761b51c';
+const MAX_ARCHIVE_BYTES = 9_500_000;
 const [input, output] = process.argv.slice(2);
 if (!input || !output || input === output) {
 	throw new Error('Usage: bun run docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts INPUT OUTPUT');
@@ -63,7 +65,7 @@ async function rowsByKey(db: PGlite) {
 	return result;
 }
 
-function compare(before: Snapshot, after: Snapshot, touched: Map<string, Set<string>>) {
+function compare(before: Snapshot, after: Snapshot, touched: Map<string, Set<string>>, additions: Map<string, number>) {
 	const inserted: Record<string, number> = {};
 	const corrected: Record<string, number> = {};
 	for (const [table, rows] of before) {
@@ -79,7 +81,8 @@ function compare(before: Snapshot, after: Snapshot, touched: Map<string, Set<str
 			corrected[table] = (corrected[table] ?? 0) + 1;
 		}
 		const added = next.size - rows.size;
-		assert.ok(added === 0 || insertOnly.has(table), `${table}: unexpected insertions`);
+		const listed = additions.get(table.replace(/^public\./, '')) ?? 0;
+		assert.ok(added === listed || (added > listed && insertOnly.has(table)), `${table}: unexpected insertions`);
 		if (added) inserted[table] = added;
 	}
 	for (const table of after.keys()) {
@@ -133,10 +136,10 @@ try {
 	const applied = (await db.query<{ r: string | null }>("select to_regclass('public.incident_assets')::text r")).rows[0].r;
 	assert.equal(applied, null, 'Migration 0015 already applied');
 	const before = await rowsByKey(db);
-	const touched = await applyCorrections(db);
+	const { touched, added } = await applyCorrections(db);
 	const newTranslations = [...(touched.get('record_translations') ?? [])].filter(
 		(id) => !before.get('public.record_translations')?.has(JSON.stringify([id]))
-	).length;
+	).length + (added.get('record_translations') ?? 0);
 	await db.exec(migration);
 	// The id sequence lags the restored rows, so take the next id explicitly.
 	await db.query(
@@ -146,14 +149,23 @@ try {
 	await db.exec(applySql);
 
 	const after = await rowsByKey(db);
-	const { inserted, corrected } = compare(before, after, touched);
-	assert.equal(inserted['public.incident_classifications'], expected.secondary, 'Unexpected classification insertions');
+	const { inserted, corrected } = compare(before, after, touched, added);
+	assert.equal(inserted['public.incident_classifications'], expected.secondary + (added.get('incident_classifications') ?? 0), 'Unexpected classification insertions');
 	assert.equal(inserted['public.record_translations'], expected.campaigns + newTranslations, 'Unexpected translation insertions');
 	assert.equal(inserted['drizzle.__drizzle_migrations'], 1, 'Expected exactly one migration record');
 	const afterCounts = await counts(db);
 	const report = await distributions(db);
 
-	const archive = Buffer.from(await (await db.dumpDataDir('gzip')).arrayBuffer());
+	// Appwrite takes this file only as a single, unchunked upload: rewrite the tables,
+	// drop the old write-ahead log instead of recycling it, and compress harder.
+	await db.exec('VACUUM FULL');
+	await db.exec('SET wal_recycle = off');
+	for (let i = 0; i < 2; i++) {
+		await db.exec('SELECT pg_switch_wal()');
+		await db.exec('CHECKPOINT');
+	}
+	const archive = gzipSync(gunzipSync(Buffer.from(await (await db.dumpDataDir('gzip')).arrayBuffer())), { level: 9 });
+	assert.ok(archive.length <= MAX_ARCHIVE_BYTES, `The archive has ${archive.length} bytes`);
 	const restored = await PGlite.create({ loadDataDir: new Blob([archive]) });
 	try {
 		await restored.exec('SET search_path TO public, drizzle');
