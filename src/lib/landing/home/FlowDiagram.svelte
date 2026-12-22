@@ -1,7 +1,8 @@
 <script lang="ts">
 	/**
 	 * Actor type → category → sector alluvial flow.
-	 * Hover previews connections; click pins a group. Mobile renders three linked lists.
+	 * Hover previews connections; click pins a group. Small screens list one
+	 * dimension at a time, linked through the pinned group.
 	 */
 	import {
 		DIM_TITLE,
@@ -17,10 +18,12 @@
 		type FlowPath
 	} from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
+	import Segmented from './Segmented.svelte';
 
 	let { flow }: { flow: Flow } = $props();
 	const l = useLocale();
 	const uid = $props.id();
+	let listed = $state<Dim>('actor');
 
 	type Sel = { kind: 'node'; dim: Dim; key: string } | { kind: 'path'; id: string } | null;
 	let hover = $state<Sel>(null);
@@ -65,7 +68,7 @@
 			{l.fmt(sel ? (selPath ? selPath.count : selCount) : flow.total)}
 		</span>
 		<span class="text-sm text-muted-foreground">
-			{l.L('incidentes', 'incidents')}{#if sel && flow.total} · {pct((selPath ? selPath.count : selCount) / flow.total)}{/if}
+			{l.L('incidentes', 'incidents')}{#if sel && flow.total}{' · '}{pct((selPath ? selPath.count : selCount) / flow.total)}{/if}
 		</span>
 	</p>
 	{#if sel?.kind === 'node'}
@@ -156,7 +159,7 @@
 				{#each geo.boxes[d] as b (b.key)}
 					<button
 						type="button"
-						class="pointer-events-auto absolute flex -translate-y-1/2 items-baseline gap-1.5 rounded-md px-1.5 py-0.5 text-[13px] whitespace-nowrap outline-none transition-[opacity,background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring {c > 0 ? 'chip' : ''} {isSel(d, b.key) ? 'font-semibold text-foreground' : 'text-foreground/85 hover:text-foreground'} {pinned?.kind === 'node' && pinned.dim === d && pinned.key === b.key ? 'pinned' : ''}"
+						class="pointer-events-auto absolute flex -translate-y-1/2 items-baseline gap-1.5 rounded-md px-1.5 py-0.5 text-[13px] whitespace-nowrap outline-none transition-[opacity,background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring chip {isSel(d, b.key) ? 'font-semibold text-foreground' : 'text-foreground/85 hover:text-foreground'} {pinned?.kind === 'node' && pinned.dim === d && pinned.key === b.key ? 'pinned' : ''}"
 						style="top: {((b.y + b.h / 2) / SK.H) * 100}%; {c === 0 ? 'left: 1.6%' : c === 1 ? 'left: calc(50% + 0.9%)' : 'right: 1.6%'}; opacity: {nodeOn(d, b.key) ? 1 : 0.35}"
 						aria-pressed={pinned?.kind === 'node' && pinned.dim === d && pinned.key === b.key}
 						onmouseenter={() => (hover = { kind: 'node', dim: d, key: b.key })}
@@ -174,11 +177,11 @@
 	</div>
 </div>
 
-<div class="mt-4 space-y-7 lg:hidden">
-	{#each DIMS as d (d)}
+<div class="mt-4 space-y-4 lg:hidden">
+	<Segmented bind:value={listed} label={DIMS.map((d) => DIM_TITLE[l.lang][d]).join(' · ')} options={DIMS.map((d) => ({ key: d, label: DIM_TITLE[l.lang][d] }))} />
+	{#each [listed] as d (d)}
 		<div>
-			<p class="text-xs font-medium text-muted-foreground">{DIM_TITLE[l.lang][d]}</p>
-			<ul class="mt-2 space-y-1">
+			<ul class="fade -mx-2 space-y-1">
 				{#each flow.nodes[d] as n (n.key)}
 					{@const inSel = sel ? countIn(d, n.key) : n.count}
 					<li>
@@ -193,8 +196,8 @@
 								<span class="tnum shrink-0 text-muted-foreground">{#if sel && !isSel(d, n.key)}<span class="font-semibold text-foreground">{inSel}</span> / {/if}{n.count}</span>
 							</span>
 							<span class="relative mt-1.5 block h-1.5 overflow-hidden rounded-full bg-muted">
-								<span class="absolute inset-y-0 left-0 rounded-full bg-brand/25 transition-[width] duration-300" style="width: {(n.count / maxOf(d)) * 100}%"></span>
-								<span class="absolute inset-y-0 left-0 rounded-full transition-[width] duration-300" style="width: {(inSel / maxOf(d)) * 100}%; background: {d === 'actor' ? actorTone(n.key, actorOrder) : 'var(--brand)'}"></span>
+								<span class="absolute inset-y-0 left-0 rounded-full bg-brand/25" style="width: {(n.count / maxOf(d)) * 100}%"></span>
+								<span class="absolute inset-0 origin-left rounded-full transition-transform duration-300 ease-[var(--ease-out)]" style="transform: scaleX({inSel / maxOf(d)}); background: {d === 'actor' ? actorTone(n.key, actorOrder) : 'var(--brand)'}"></span>
 							</span>
 						</button>
 					</li>
@@ -214,8 +217,14 @@
 			0 0 0 1.5px var(--brand),
 			0 6px 18px -8px color-mix(in oklch, var(--brand) 60%, transparent);
 	}
+	.fade {
+		transition: opacity 200ms var(--ease-out);
+		@starting-style {
+			opacity: 0;
+		}
+	}
 	.ribbon {
-		transition: opacity 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+		transition: opacity 200ms ease;
 		cursor: pointer;
 	}
 	@media (prefers-reduced-motion: no-preference) {
@@ -227,16 +236,16 @@
 			opacity: 0;
 		}
 		.flowbox:global([data-in]) .seg {
-			animation: draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+			animation: draw 900ms var(--ease-in-out) both;
 		}
 		.flowbox:global([data-in]) .seg-1 {
-			animation-delay: 0.6s;
+			animation-delay: 380ms;
 		}
 		.flowbox:global([data-in]) .nodes-g {
-			animation: rise 0.6s ease-out forwards;
+			animation: rise 400ms var(--ease-out) both;
 		}
 		.flowbox:global([data-in]) .labels {
-			animation: rise 0.6s ease-out 0.45s forwards;
+			animation: rise 400ms var(--ease-out) 300ms both;
 		}
 	}
 	@keyframes draw {
