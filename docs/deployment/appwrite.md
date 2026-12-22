@@ -8,18 +8,18 @@ PostgreSQL add-on.
 
 This branch prepares the [taxonomy alignment](../incident-taxonomy-alignment-20261219/README.md)
 (migration `0015_taxonomy_alignment`) on top of the current production runtime
-`runtime-vecert-20261219-r2`. It has **not** been uploaded or activated on
+`runtime-vecert-20261221-r4`. It has **not** been uploaded or activated on
 Appwrite yet.
 
-- **Input runtime (current production):** `runtime-vecert-20261219-r2`, SHA-256 `df27ff42b38d79785bc4ec0b03a46d37d96e40c367b33a23c5ecfb35e3991d94` (Site deployment `6b26b3b56145a166f26e`, archive table `registry_vecert_20261219_r2`).
-- **Prepared runtime artifact:** `runtime-taxonomy-20261219-r2`, SHA-256 `df36e5140bcde72b18c0f5124010104d4e44f06f289a0f93d4f60c4cad18d082` (20 tables, 16 public registry views; 440 public incidents, 486 assets, 120 ATT&CK v20.1 techniques across 94 incidents, 10 campaigns / 62 links, 47 secondary RSIT rows across 43 incidents).
+- **Input runtime (current production, checked 2026-12-22):** `runtime-vecert-20261221-r4`, SHA-256 `11235f5c92526ac6e1f674a78916b2e3e1c19156bb15fa41c10351f35c1efb51` (Site deployment `6b29d6b77572fe94885f`, archive table `registry_vecert_20261221_r4`). If production moves past r4, rebase the package before releasing.
+- **Prepared runtime artifact:** `runtime-taxonomy-20261222-r4`, SHA-256 `71d8bd0d0a54e960d3bf2eae3ea12b367250242d0b5d12afb010fe8cf5eacf14` (20 tables, 16 public registry views; 532 public incidents, 583 assets, 177 ATT&CK v20.1 techniques across 149 incidents, 10 campaigns / 64 links, 56 secondary RSIT rows across 52 incidents). Unlike the r2 build, it also corrects the base classification or sources of 49 incidents.
 - **Archive coverage:** `scripts/migrate-postgres-archive-to-appwrite.ts` now exports all 20 tables (including `campaigns`, `incident_assets`, `incident_attack_techniques`, `incident_campaigns`) and asserts exact parity with `docs/incident-registry-counts.json`.
 - **Pre-activation checks:**
-  1. Upload `runtime-taxonomy-20261219-r2.tar.gz` to Storage bucket `database-backups`, download again and confirm SHA-256.
-  2. Create a new private archive table (`registry_taxonomy_20261219_r2`) and run `scripts/migrate-postgres-archive-to-appwrite.ts`.
+  1. Upload `runtime-taxonomy-20261222-r4.tar.gz` to Storage bucket `database-backups`, download again and confirm SHA-256.
+  2. Create a new private archive table (`registry_taxonomy_20261222_r4`) and run `scripts/migrate-postgres-archive-to-appwrite.ts`.
   3. Run `scripts/check-registry-snapshot.ts` (compares all 20 tables and 16 registry views against PostgreSQL and verifies zero dangling/cross-incident `source_id` references across all 6 source-bearing tables).
-  4. Set `APPWRITE_SNAPSHOT_FILE_ID=runtime-taxonomy-20261219-r2` and `APPWRITE_ARCHIVE_TABLE_ID=registry_taxonomy_20261219_r2`, deploy, and verify `/`, `/incidentes`, `/campanas`, `/estadisticas`, `/estadisticas/datos`, `/api/stix`, `/api/dataset`, `/acerca`, and `/sitemap.xml`.
-- **Rollback pairing:** reactivate deployment `6b26b3b56145a166f26e` and restore `APPWRITE_SNAPSHOT_FILE_ID=runtime-vecert-20261219-r2` and `APPWRITE_ARCHIVE_TABLE_ID=registry_vecert_20261219_r2`.
+  4. Set `APPWRITE_SNAPSHOT_FILE_ID=runtime-taxonomy-20261222-r4` and `APPWRITE_ARCHIVE_TABLE_ID=registry_taxonomy_20261222_r4`, deploy, and verify `/`, `/incidentes`, `/campanas`, `/estadisticas`, `/estadisticas/datos`, `/api/stix`, `/api/dataset`, `/acerca`, and `/sitemap.xml`.
+- **Rollback pairing:** reactivate deployment `6b29d6b77572fe94885f` and restore `APPWRITE_SNAPSHOT_FILE_ID=runtime-vecert-20261221-r4` and `APPWRITE_ARCHIVE_TABLE_ID=registry_vecert_20261221_r4`.
 
 ## Previous release log (2026-11-05)
 

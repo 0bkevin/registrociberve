@@ -1,7 +1,7 @@
-# Taxonomy alignment (2026-12-19)
+# Taxonomy alignment (2026-12-19, rebased on production r4 on 2026-12-22)
 
 This package aligns the registry's classification model with current external
-standards. It also adds four dimensions to the 440 public incidents: affected
+standards. It also adds four dimensions to the 532 public incidents: affected
 assets, MITRE ATT&CK techniques, campaigns and secondary effects. The coding
 rules are in the codebook addendum,
 [`../incident-classification-20261104/GUIDE.md`](../incident-classification-20261104/GUIDE.md)
@@ -32,23 +32,37 @@ only.
 
 ## Method
 
-1. **Dossiers.** Run `export-dossiers.ts RUNTIME.tar.gz OUT_DIR` against the
-   production runtime `runtime-vecert-20261219-r2` (SHA-256 `df27ff42…`). It writes
-   one dossier per public incident: the registry description, type, RSIT pair,
-   legacy vector, impact, actors and stored sources with their claims. It also
-   splits the 440 incidents into 8 batches of 55. The output is
-   reproducible byte for byte and is not committed.
-2. **Coding.** Each batch was coded by an AI coder (Claude) following
-   `coding/INSTRUCTIONS.md`. The coders worked only from the dossier text,
-   without web access or outside knowledge. Every ATT&CK technique and campaign
-   link requires a same-incident `source_id` and a verbatim quote from that
-   stored source record; affected assets (except `unknown`) and secondary RSIT
-   effects require a verbatim quote from a stored source (`where: "source"`,
-   172/403 known assets and 42/45 added secondary RSIT rows) or from the
-   registry-written `description`/`impact` fields (`source_id = NULL`,
-   explicitly recorded in `incident_assets.evidence_location` and
-   `incident_classifications.rationale`).
-3. **Validation.** `coding/validate.ts` checks that:
+1. **Base corrections.** Before coding, the type, RSIT pair, evidence level and
+   source origins of the public incidents were checked against the GUIDE.
+   `base-corrections/corrections.json` lists the 49 incidents that did not
+   follow it, with the old value, the new value and the reason for each change:
+   45 source rows, 12 evidence levels, 9 RSIT pairs and 4 types. Where a claim
+   was added to a stored source, `checkedAgainst` holds the URL, the date and
+   the exact words read there. `base-corrections/apply.ts` refuses to run if a
+   previous value differs from the listed one, and afterwards checks the
+   evidence-level and type↔RSIT rules on every public incident.
+2. **Dossiers.** `export-dossiers.ts` writes one dossier per public incident
+   from the corrected runtime: the registry description, type, RSIT pair,
+   legacy vector, impact, actors and stored sources with their claims. The
+   output is not committed.
+3. **Coding.** Each batch was coded by an AI coder (Claude) following
+   `coding/INSTRUCTIONS.md`, from the dossier text only.
+   - Batches 1–8 are the 440 incidents of `runtime-vecert-20261219-r2`. They are
+     kept as they were coded.
+   - Batch 9 is the 92 incidents added in production up to r4.
+   - `coding/revisions-r4.json` replaces the coding of 17 incidents from batches
+     1–8, with a reason for each: sources edited in production after the first
+     coding, corrected base types, and omissions found when applying the rules
+     settled in batch 9.
+
+   `coding/load.ts` merges the three. Every ATT&CK technique and campaign link
+   requires a same-incident `source_id` and a verbatim quote from that stored
+   source record. Affected assets (except `unknown`) and secondary RSIT effects
+   require a verbatim quote from a stored source or from the registry-written
+   `description`/`impact` fields; the second case is recorded in
+   `incident_assets.evidence_location` and
+   `incident_classifications.rationale`.
+4. **Validation.** `coding/validate.ts` checks that:
    - each quote is an exact case-sensitive, whitespace-preserving contiguous
      substring of the cited field;
    - the source belongs to the incident;
@@ -58,10 +72,9 @@ only.
    - the RSIT pair is an official one;
    - there is exactly one primary asset.
 
-   All 8 outputs in `coding/output/` pass it.
-4. **Adjudication.** A reviewer read every campaign link and every technique
-   whose quote was weak or interpretive. `adjudication.json` records each
-   ruling with its reason:
+   The merged coding of the 532 incidents passes it. Batches 1–8 on their own no
+   longer do, because some of the source text they quote changed in production.
+5. **Adjudication.** `adjudication.json` records each ruling with its reason:
    - campaign variants were merged into 10 canonical campaigns, each with a
      Spanish and an English description;
    - "Operación David" was dropped, because it was a military raid, not a
@@ -73,55 +86,64 @@ only.
      acknowledged malicious takedowns were remapped to `availability/dos` under
      `GUIDE.md` §2;
    - 1 technique's confidence was lowered.
-5. **Build.** `build-apply-sql.ts` generates `apply-taxonomy.sql`. The script
-   runs as a single transaction and asserts the expected counts and that every
-   cited source belongs to its incident. Technique and secondary-effect
-   confidence is derived from the cited source's `evidence_origin`. Asset
-   evidence location (`source` / `description` / `impact`) and secondary RSIT
-   evidence rationales (`[source|registry description|registry impact] <quote>`)
-   are persisted in the database.
-6. **Snapshot.** `prepare-snapshot.ts IN.tar.gz OUT.tar.gz` performs these
+6. **Build.** `build-apply-sql.ts` generates `apply-taxonomy.sql`. The script
+   runs as a single transaction and asserts the expected counts, that every
+   cited source belongs to its incident and that every public incident is
+   coded. Technique and secondary-effect confidence is derived from the cited
+   source's `evidence_origin`.
+7. **Snapshot.** `prepare-snapshot.ts IN.tar.gz OUT.tar.gz` performs these
    steps:
-   - checks the input hash;
-   - applies migration 0015 and the SQL;
-   - proves that no existing row changed, so only new rows were inserted;
+   - checks the input hash (`runtime-vecert-20261221-r4`, SHA-256 `11235f5c…`);
+   - applies the base corrections, migration 0015 and the SQL;
+   - proves that the only existing rows that changed are the listed corrections;
    - reloads the archive and compares the counts with
      `docs/incident-registry-counts.json`.
 
    Pass `WRITE_MANIFEST=1` to record a new manifest. The run is in
-   `prepare-report.json`; the output was `runtime-taxonomy-20261219-r2`
-   (SHA-256 `df36e514…`). The archive bytes differ on every run, so the count
+   `prepare-report.json`. The archive bytes differ on every run, so the count
    manifest, not the hash, is the reproducibility check.
 
 ```sh
-bun docs/incident-taxonomy-alignment-20261219/export-dossiers.ts .tmp/runtime-vecert-20261219-r2.tar.gz .tmp/dossiers-r2
-for b in 1 2 3 4 5 6 7 8; do bun docs/incident-taxonomy-alignment-20261219/coding/validate.ts .tmp/dossiers-r2/batch-$b.json docs/incident-taxonomy-alignment-20261219/coding/output/batch-$b.json; done
-bun docs/incident-taxonomy-alignment-20261219/build-apply-sql.ts
-bun docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts .tmp/runtime-vecert-20261219-r2.tar.gz .tmp/runtime-taxonomy-20261219-r2.tar.gz
+P=docs/incident-taxonomy-alignment-20261219
+bun $P/base-corrections/apply.ts .tmp/runtime-r4.tar.gz .tmp/runtime-r4-corrected.tar.gz
+bun $P/export-dossiers.ts .tmp/runtime-r4-corrected.tar.gz .tmp/dossiers-r4 --allow-unpinned-snapshot
+bun $P/coding/load.ts .tmp/dossiers-r4/all.json .tmp/dossiers-r4/coded.json
+bun $P/coding/validate.ts .tmp/dossiers-r4/all.json .tmp/dossiers-r4/coded.json
+bun $P/build-apply-sql.ts
+bun $P/prepare-snapshot.ts .tmp/runtime-r4.tar.gz .tmp/runtime-taxonomy-r4.tar.gz
 ```
 
-## Results (440 public incidents)
+## Results (532 public incidents)
+
+| Base classification | Before | After |
+|---|---|---|
+| Evidence level A / B / C / D | 131 / 59 / 338 / 4 | 127 / 71 / 330 / 4 |
+| `service_disruption` | 126 | 127 |
+| `defacement` | 62 | 60 |
+| `intrusion` | 34 | 35 |
+
+The other type totals did not change.
 
 | Dimension | Rows | Incidents covered |
 |---|---|---|
-| Assets | 486 (one primary each; 172 source-backed, 231 registry-text, 83 unknown) | 440 |
-| ATT&CK techniques | 120 (32 distinct; 76 medium, 44 low confidence) | 94 |
-| Campaigns | 10 campaigns, 62 links | 61 |
-| Secondary RSIT effects | 47 (45 new + 2 pre-existing) | 43 |
+| Assets | 583 (one primary each; 174 source-backed, 322 registry-text, 87 unknown) | 532 |
+| ATT&CK techniques | 177 (32 distinct; 114 medium, 63 low confidence) | 149 |
+| Campaigns | 10 campaigns, 64 links | 63 |
+| Secondary RSIT effects | 56 (54 new + 2 pre-existing) | 52 |
 
 - **Primary asset:**
 
   | Asset | Incidents |
   |---|---|
-  | website | 158 |
-  | database | 85 |
-  | unknown | 83 |
-  | internal_system | 38 |
+  | website | 200 |
+  | database | 87 |
+  | unknown | 87 |
+  | social_account | 57 |
+  | internal_system | 42 |
   | documents | 34 |
-  | social_account | 19 |
   | network_infrastructure | 9 |
+  | email | 7 |
   | people | 7 |
-  | email | 5 |
   | cloud_hosting | 1 |
   | ot_ics | 1 |
 
@@ -129,8 +151,8 @@ bun docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts .tmp/runtime-v
 
   | Tactic | Incidents |
   |---|---|
-  | impact | 74 |
-  | initial-access | 14 |
+  | impact | 128 |
+  | initial-access | 15 |
   | reconnaissance | 9 |
   | stealth | 6 |
   | collection | 2 |
@@ -144,16 +166,16 @@ bun docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts .tmp/runtime-v
 
   | Technique | Incidents |
   |---|---|
-  | T1491.002 External Defacement | 25 |
-  | T1498 Network Denial of Service | 20 |
-  | T1531 Account Access Removal | 11 |
-  | T1190 Exploit Public-Facing Application | 7 |
-  | T1485 Data Destruction | 6 |
+  | T1491.002 External Defacement | 43 |
+  | T1531 Account Access Removal | 36 |
+  | T1498 Network Denial of Service | 27 |
+  | T1485 Data Destruction | 9 |
+  | T1190 Exploit Public-Facing Application | 8 |
   | T1684.001 Impersonation | 6 |
 
   The full list is in `prepare-report.json`.
 
-Most incidents (346 of 440) have no documented technique. That is expected:
+Most incidents (383 of 532) have no documented technique. That is expected:
 open sources usually report the effect, not the method. Technique coverage
 must be read with that denominator, and techniques must not be extrapolated to
 uncoded incidents.
@@ -162,9 +184,14 @@ uncoded incidents.
 
 - **AI coders.** The coding was done by AI coders under a mechanical validator,
   and adjudicated by an AI reviewer; no trained human analyst has coded or
-  reviewed them yet. Reliability is
-  being measured separately (see `reliability/` when present); until a human
-  second coder is compared, inter-coder reliability is not claimed.
+  reviewed them yet. Until a human
+  second coder is compared (`reliability/`), inter-coder reliability is not
+  claimed. The 88-incident sample was drawn from the first 440 incidents, so
+  it does not represent the 92 added later.
+- **Base corrections were not blind.** Unlike the coding, they used the original
+  articles and posts where the stored text was not enough. The article of
+  Alberto News (`relay` to `independent`) could not be opened; that change
+  rests on the claim stored in the registry.
 - **`documents` vs `unknown`.** For leaks of files without a described system,
   coders chose between `documents` and `unknown` from the wording.
 - **Interpretive techniques** were kept because the quotes support them:
