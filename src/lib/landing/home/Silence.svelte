@@ -241,7 +241,7 @@
 		display: block;
 		grid-row: 1 / span 2;
 		padding-top: 0.2rem;
-		font-size: 3.1rem;
+		font-size: 3rem;
 		font-weight: 700;
 		line-height: 0.82;
 		letter-spacing: -0.065em;

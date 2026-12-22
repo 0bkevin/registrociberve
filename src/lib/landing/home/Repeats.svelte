@@ -54,7 +54,7 @@
 				<div class="grid grid-cols-[6.75rem_minmax(0,1fr)] items-center gap-x-4 sm:grid-cols-[10.5rem_minmax(0,1fr)]">
 					<p class="figure-num tnum text-5xl font-bold sm:text-7xl {i ? 'text-brand' : 'text-foreground'}">{pct(b.share)}</p>
 					<div>
-						<p class="flex items-baseline justify-between gap-2 text-[13px] leading-tight sm:text-[15px] font-semibold text-foreground">{b.label} <span class="tnum shrink-0 font-normal text-muted-foreground">{b.note}</span></p>
+						<p class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 text-[13px] leading-tight sm:text-[15px] font-semibold text-foreground">{b.label} <span class="tnum shrink-0 font-normal text-muted-foreground">{b.note}</span></p>
 						<div class="mt-2 h-3 overflow-hidden rounded-full bg-muted">
 							<div class="fill h-full rounded-full {i ? 'bg-brand' : 'bg-foreground'}" style="width: {b.share * 100}%; --d: {i * 90}ms"></div>
 						</div>

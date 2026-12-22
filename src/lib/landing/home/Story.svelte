@@ -848,7 +848,7 @@
 		<div bind:this={innerEl} class="inner lg:grid lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-x-12">
 			<div bind:this={stageEl} class="stage" {@attach swipeable}>
 				<div class="chart lg:sticky lg:top-0 lg:z-10 lg:col-start-2 lg:row-start-1 lg:flex lg:h-svh lg:flex-col lg:self-start lg:bg-background lg:pt-20 lg:pb-10">
-					<nav aria-label={l.L('Pasos', 'Steps')} class="tabs grid grid-cols-5 gap-1.5 sm:gap-3">
+					<nav aria-label={l.L('Pasos', 'Steps')} class="tabs grid grid-cols-5 gap-1.5 max-[360px]:grid-cols-[0.7fr_1fr_0.8fr_1fr_1fr] sm:gap-3">
 						{#each steps as s, k (s.id)}
 							<button type="button" class="group flex min-h-[44px] min-w-0 flex-col justify-center text-left outline-none transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]" onclick={() => goStep(k)} aria-current={active === k ? 'step' : undefined}>
 								<span class="block truncate text-[11px] font-semibold transition-colors sm:text-xs {active === k ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground'}">

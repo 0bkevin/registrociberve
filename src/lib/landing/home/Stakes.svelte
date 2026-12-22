@@ -134,7 +134,7 @@
 	</div>
 
 	{#if recordsSum > 0}
-		<div class="mt-20 grid gap-x-16 gap-y-12 border-t border-border pt-12 sm:mt-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+		<div class="mt-20 grid grid-cols-1 gap-x-16 gap-y-12 border-t border-border pt-12 sm:mt-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
 			<div {@attach reveal()}>
 				<p class="text-sm font-semibold text-brand">{l.L('Exposición de datos no verificada', 'Unverified data exposure')}</p>
 				<p class="claimed mt-7 text-foreground">{compact(recordsSum)}</p>
@@ -167,8 +167,8 @@
 						{#each exposed as e (e.label)}
 							<li>
 								<p class="flex items-baseline justify-between gap-3 text-sm">
-									<span class="min-w-0 truncate font-medium text-foreground">{e.label}</span>
-									<span class="tnum text-muted-foreground">{l.fmt(e.count)}</span>
+									<span class="min-w-0 wrap-anywhere font-medium text-foreground">{e.label}</span>
+									<span class="tnum shrink-0 text-muted-foreground">{l.fmt(e.count)}</span>
 								</p>
 								<span class="mt-1.5 flex gap-[3px]" aria-hidden="true">
 									{#each { length: e.count } as _, k (k)}<span class="size-[7px] rounded-full bg-brand"></span>{/each}
