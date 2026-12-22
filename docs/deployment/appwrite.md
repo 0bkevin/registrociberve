@@ -7,19 +7,15 @@ PostgreSQL add-on.
 ## Prepared release — taxonomy alignment (migration 0015, NOT yet activated)
 
 This branch prepares the [taxonomy alignment](../incident-taxonomy-alignment-20261219/README.md)
-(migration `0015_taxonomy_alignment`) on top of the current production runtime
-`runtime-source-audit-20261222`. It has **not** been uploaded or activated on
-Appwrite yet.
+(migration `0015_taxonomy_alignment`) on top of the live runtime. The snapshot
+and the archive table are uploaded and verified; the live site has not changed.
 
-- **Input runtime (current production, checked 2026-12-22):** `runtime-source-audit-20261222`, SHA-256 `4ba8ea97fdc375394a6bace6435bafe65e478e04cd847ec4162919a8f761b51c` (Site deployment `6b2abdd7c6fc5dacc67e`, archive table `registry_source_audit_20261222`). If production moves past this runtime, rebase the package before releasing.
-- **Prepared runtime artifact:** `runtime-taxonomy-20261222`, SHA-256 `bbf4e923a5a069f9769d3301698f3e4275ea2106630f3c4f2fce9fd17b568634` (20 tables, 16 public registry views; 535 public incidents, 586 assets, 178 ATT&CK v20.1 techniques across 150 incidents, 10 campaigns / 64 links, 54 secondary RSIT rows across 51 incidents). Unlike the r2 build, it also corrects the base classification or sources of 51 incidents and adds one.
-- **Archive coverage:** `scripts/migrate-postgres-archive-to-appwrite.ts` now exports all 20 tables (including `campaigns`, `incident_assets`, `incident_attack_techniques`, `incident_campaigns`) and asserts exact parity with `docs/incident-registry-counts.json`.
-- **Pre-activation checks:**
-  1. Upload `runtime-taxonomy-20261222.tar.gz` to Storage bucket `database-backups`, download again and confirm SHA-256.
-  2. Create a new private archive table (`registry_taxonomy_20261222`) and run `scripts/migrate-postgres-archive-to-appwrite.ts`.
-  3. Run `scripts/check-registry-snapshot.ts` (compares all 20 tables and 16 registry views against PostgreSQL and verifies zero dangling/cross-incident `source_id` references across all 6 source-bearing tables).
-  4. Set `APPWRITE_SNAPSHOT_FILE_ID=runtime-taxonomy-20261222` and `APPWRITE_ARCHIVE_TABLE_ID=registry_taxonomy_20261222`, deploy, and verify `/`, `/incidentes`, `/campanas`, `/estadisticas`, `/estadisticas/datos`, `/api/stix`, `/api/dataset`, `/acerca`, and `/sitemap.xml`.
-- **Rollback pairing:** reactivate deployment `6b2abdd7c6fc5dacc67e` and restore `APPWRITE_SNAPSHOT_FILE_ID=runtime-source-audit-20261222` and `APPWRITE_ARCHIVE_TABLE_ID=registry_source_audit_20261222`.
+- **Input runtime (live, checked 2026-12-22):** `runtime-source-audit-20261222`, SHA-256 `4ba8ea97fdc375394a6bace6435bafe65e478e04cd847ec4162919a8f761b51c` (Site deployment `6b2abdd7c6fc5dacc67e`, archive table `registry_source_audit_20261222`). If production moves past this runtime, rebase the package before activating; the publisher refuses to continue in that case.
+- **Prepared runtime:** `runtime-taxonomy-20261222`, SHA-256 `bbf4e923a5a069f9769d3301698f3e4275ea2106630f3c4f2fce9fd17b568634` (20 tables, 16 public registry views; 535 public incidents, 586 assets, 178 ATT&CK v20.1 techniques across 150 incidents, 10 campaigns / 64 links, 54 secondary RSIT rows across 51 incidents). It also corrects the base classification, sources or text of 51 incidents and adds one.
+- **Archive table:** `registry_taxonomy_20261222`, 12,754 rows, read back and compared with the snapshot without differences.
+- **Steps:** `release/stage.ts` and `release/publish.py` in the package run each step separately: `upload`, `archive`, `verify`, `deploy`, `status`, `activate`. `deploy` creates an inactive deployment and returns the Site variables to the live release after the build, because they are only read while building.
+- **After activating:** check `/`, `/incidentes`, `/campanas`, `/estadisticas`, `/estadisticas/datos`, `/api/stix` (3.4 MB), `/api/dataset`, `/acerca` and `/sitemap.xml`.
+- **Rollback:** reactivate deployment `6b2abdd7c6fc5dacc67e` and set `APPWRITE_SNAPSHOT_FILE_ID=runtime-source-audit-20261222` and `APPWRITE_ARCHIVE_TABLE_ID=registry_source_audit_20261222`.
 
 ## Previous release log (2026-11-05)
 
