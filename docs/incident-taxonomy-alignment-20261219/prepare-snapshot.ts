@@ -2,7 +2,7 @@
  * Prepare and verify the taxonomy-aligned runtime snapshot locally. Never writes to Appwrite.
  * bun run docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts INPUT.tar.gz OUTPUT.tar.gz
  *
- * INPUT must be the production runtime runtime-vecert-20261221-r4 (the file the live
+ * INPUT must be the production runtime runtime-source-audit-20261222 (the file the live
  * Site's APPWRITE_SNAPSHOT_FILE_ID pointed to on 2026-12-22). The script applies
  * base-corrections/corrections.json, migration 0015 and apply-taxonomy.sql, then
  * proves that the only existing rows that changed are the ones listed in the
@@ -14,7 +14,7 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { applyCorrections } from './base-corrections/apply';
 
-const INPUT_SHA256 = '11235f5c92526ac6e1f674a78916b2e3e1c19156bb15fa41c10351f35c1efb51';
+const INPUT_SHA256 = '4ba8ea97fdc375394a6bace6435bafe65e478e04cd847ec4162919a8f761b51c';
 const [input, output] = process.argv.slice(2);
 if (!input || !output || input === output) {
 	throw new Error('Usage: bun run docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts INPUT OUTPUT');
@@ -22,7 +22,7 @@ if (!input || !output || input === output) {
 const dir = 'docs/incident-taxonomy-alignment-20261219';
 const digest = (value: Uint8Array | string) => createHash('sha256').update(value).digest('hex');
 const bytes = Buffer.from(await Bun.file(input).arrayBuffer());
-assert.equal(digest(bytes), INPUT_SHA256, 'Unexpected input snapshot (expected production runtime-vecert-20261221-r4)');
+assert.equal(digest(bytes), INPUT_SHA256, 'Unexpected input snapshot (expected production runtime-source-audit-20261222)');
 
 const migrationTag = '0015_taxonomy_alignment';
 const migration = await Bun.file(`drizzle/${migrationTag}.sql`).text();

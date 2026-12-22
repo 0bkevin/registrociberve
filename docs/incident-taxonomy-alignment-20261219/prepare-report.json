@@ -1,67 +1,67 @@
 {
-	"input": ".tmp/runtime-r4.tar.gz",
-	"output": ".tmp/runtime-taxonomy-r4.tar.gz",
-	"sha256": "71d8bd0d0a54e960d3bf2eae3ea12b367250242d0b5d12afb010fe8cf5eacf14",
+	"input": ".tmp/runtime-sa.tar.gz",
+	"output": ".tmp/runtime-taxonomy-sa.tar.gz",
+	"sha256": "8a92c53dd915a3d912825e100343c0475af110deb42559c14783967450abe85e",
 	"corrected": {
 		"public.incident_classifications": 9,
 		"public.incident_evidence_sources": 45,
 		"public.incident_impacts": 2,
-		"public.incidents": 16,
-		"public.record_translations": 12
+		"public.incidents": 17,
+		"public.record_translations": 13
 	},
 	"inserted": {
 		"drizzle.__drizzle_migrations": 1,
-		"public.incident_classifications": 54,
+		"public.incident_classifications": 52,
 		"public.record_translations": 11,
 		"public.campaigns": 10,
-		"public.incident_assets": 583,
-		"public.incident_attack_techniques": 177,
+		"public.incident_assets": 585,
+		"public.incident_attack_techniques": 178,
 		"public.incident_campaigns": 64
 	},
 	"counts": {
 		"tables": {
-			"attackers": 136,
+			"attackers": 140,
 			"campaigns": 10,
-			"incident_assets": 583,
-			"incident_attack_techniques": 177,
-			"incident_attackers": 464,
+			"incident_assets": 585,
+			"incident_attack_techniques": 178,
+			"incident_attackers": 469,
 			"incident_campaigns": 64,
-			"incident_chronology_events": 1043,
-			"incident_classifications": 662,
-			"incident_date_summaries": 606,
-			"incident_evidence_sources": 2175,
-			"incident_impacts": 523,
-			"incident_severity_assessments": 606,
+			"incident_chronology_events": 1052,
+			"incident_classifications": 665,
+			"incident_date_summaries": 611,
+			"incident_evidence_sources": 2200,
+			"incident_impacts": 528,
+			"incident_severity_assessments": 611,
 			"incident_submissions": 0,
-			"incident_vectors": 607,
-			"incident_verifications": 606,
-			"incident_victims": 630,
-			"incidents": 606,
+			"incident_vectors": 612,
+			"incident_verifications": 611,
+			"incident_victims": 644,
+			"incidents": 611,
 			"record_correction_reports": 0,
-			"record_translations": 2712,
-			"victims": 383
+			"record_translations": 2754,
+			"victims": 392
 		},
 		"registryStatuses": {
-			"included": 532,
-			"pending_verification": 18,
+			"included": 534,
+			"pending_verification": 21,
 			"excluded": 56
 		},
 		"publicScope": {
-			"incidents": 532,
-			"sources": 1886,
-			"events": 896,
-			"victims": 356,
-			"attackers": 118
+			"incidents": 534,
+			"sources": 1908,
+			"events": 902,
+			"victims": 365,
+			"attackers": 121
 		}
 	},
 	"distributions": {
 		"primaryAsset": {
 			"website": 200,
-			"database": 87,
-			"unknown": 87,
+			"unknown": 90,
+			"database": 85,
 			"social_account": 57,
 			"internal_system": 42,
-			"documents": 34,
+			"documents": 35,
 			"network_infrastructure": 9,
 			"email": 7,
 			"people": 7,
@@ -70,11 +70,11 @@
 		},
 		"allAssets": {
 			"website": 205,
-			"database": 100,
-			"unknown": 87,
+			"database": 98,
+			"unknown": 90,
 			"social_account": 61,
 			"internal_system": 50,
-			"documents": 39,
+			"documents": 40,
 			"email": 16,
 			"network_infrastructure": 13,
 			"people": 9,
@@ -85,7 +85,7 @@
 		"techniques": {
 			"T1491.002 External Defacement": 43,
 			"T1531 Account Access Removal": 36,
-			"T1498 Network Denial of Service": 27,
+			"T1498 Network Denial of Service": 28,
 			"T1485 Data Destruction": 9,
 			"T1190 Exploit Public-Facing Application": 8,
 			"T1684.001 Impersonation": 6,
@@ -117,7 +117,7 @@
 			"T1606 Forge Web Credentials": 1
 		},
 		"tactics": {
-			"impact": 128,
+			"impact": 129,
 			"initial-access": 15,
 			"reconnaissance": 9,
 			"stealth": 6,
@@ -129,10 +129,10 @@
 			"lateral-movement": 1
 		},
 		"techniqueConfidence": {
-			"low": 63,
+			"low": 64,
 			"medium": 114
 		},
-		"incidentsWithTechnique": 149,
+		"incidentsWithTechnique": 150,
 		"campaigns": {
 			"The Binary Guardians (2017)": 33,
 			"Anonymous y Cyber Hunters, campaña poselectoral (2024)": 13,
@@ -145,7 +145,7 @@
 			"ExtractivistLeaks (2022)": 1,
 			"Operación Venezuela / #OpCantv (2011)": 1
 		},
-		"secondaryEffectRows": 56,
-		"incidentsWithSecondaryEffect": 52
+		"secondaryEffectRows": 54,
+		"incidentsWithSecondaryEffect": 51
 	}
 }
