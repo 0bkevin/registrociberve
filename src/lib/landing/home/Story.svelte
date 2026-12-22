@@ -125,7 +125,7 @@
 				yearKeys,
 				yearOrder,
 				(k) => (k === 'undated' ? l.L('s/f', 'n.d.') : k),
-				(k) => (k === 'undated' ? undefined : `${localizedPath('/incidentes', l.lang)}?year=${k}`)
+				(k) => (k === 'undated' ? undefined : localizedPath(`/incidentes?year=${k}`, l.lang))
 			),
 			keyOf: yearKeys,
 			color: (i) => catColor(catKey[i]),
@@ -150,7 +150,7 @@
 				sectorKeys,
 				[...rankKeys(sectorKeys, [OTHER]), OTHER],
 				(k) => (k === OTHER ? l.L('Otros sectores', 'Other sectors') : sectorLabel(k, l.lang)),
-				(k) => (k === OTHER ? undefined : `${localizedPath('/incidentes', l.lang)}?sector=${encodeURIComponent(k)}`)
+				(k) => (k === OTHER ? undefined : localizedPath(`/incidentes?sector=${encodeURIComponent(k)}`, l.lang))
 			),
 			keyOf: sectorKeys,
 			color: (i) => catColor(catKey[i]),
