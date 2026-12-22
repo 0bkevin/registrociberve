@@ -38,11 +38,12 @@
 	});
 	const isRecent = $derived(items.map((it) => (monthIndex(it.date) ?? -1) >= recentFrom));
 
-	const catTop = $derived.by(() => {
+	const categories = $derived.by(() => {
 		const m = new Map<string, number>();
 		for (const it of items) if (it.category) m.set(it.category, (m.get(it.category) ?? 0) + 1);
-		return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k]) => k);
+		return [...m.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k);
 	});
+	const catTop = $derived(categories.slice(0, 5));
 	const catKey = $derived(items.map((it) => (it.category && catTop.includes(it.category) ? it.category : OTHER)));
 	const catRank = (k: string) => (k === OTHER ? 99 : catTop.indexOf(k));
 	const catColor = (k: string) => (k === OTHER ? GREY : RAMP[catTop.indexOf(k)]);
@@ -231,14 +232,14 @@
 				...(topType
 					? [{ label: l.L('Tipo más frecuente', 'Most frequent type'), value: `${incidentTypeName(topType.label, l.lang)} · ${l.fmt(topType.count)}` }]
 					: []),
-				{ label: l.L('Categorías principales', 'Main categories'), value: String(steps[1].groups.length) }
+				{ label: l.L('Categorías distintas', 'Distinct categories'), value: l.fmt(categories.length) }
 			],
 			link: { href: localizedPath('/incidentes', l.lang), text: l.L('Ver incidentes', 'View incidents') }
 		},
 		{
 			fig: pct((topSector?.items.length ?? 0) / total),
 			text: topSector ? `${topSector.label} · ${l.fmt(topSector.items.length)} ${l.L('incidentes', 'incidents')}` : '',
-			sub: l.L('Color: categoría del incidente. Selecciona un sector para filtrar el registro.', 'Colour: incident category. Select a sector to filter the registry.'),
+			sub: l.L('La gráfica cuenta un sector por incidente. El filtro incluye todos los sectores afectados.', 'The chart counts one sector per incident. The filter includes all affected sectors.'),
 			facts: [
 				{ label: l.L('Organizaciones', 'Organizations'), value: l.fmt(data.summary.organizations) },
 				...(secondSector ? [{ label: l.L('Segundo sector', 'Second sector'), value: `${secondSector.label} · ${l.fmt(secondSector.items.length)}` }] : [])
@@ -248,7 +249,7 @@
 		{
 			fig: pct(sevHigh / total),
 			text: l.L('con gravedad alta o mayor.', 'rated high severity or above.'),
-			sub: l.L('Según la evaluación de impacto operativo y sensibilidad de los datos de cada caso.', 'Based on each case’s operational impact and data-sensitivity assessment.'),
+			sub: l.L('La gravedad depende del impacto operativo y de la sensibilidad de los datos.', 'Severity depends on operational impact and data sensitivity.'),
 			facts: [
 				{ label: l.L('Alta, severa o emergencia', 'High, severe or emergency'), value: `${l.fmt(sevHigh)} ${l.L('de', 'of')} ${l.fmt(N)}` },
 				{ label: l.L('Gravedad media', 'Medium severity'), value: `${l.fmt(sevMedium)} (${pct(sevMedium / total)})` }
@@ -259,8 +260,8 @@
 			fig: pct(verified / total),
 			text: l.L('revisados por el registro.', 'reviewed by the registry.'),
 			sub: l.L(
-				'Revisión de fuentes públicas por el equipo editorial; no implica confirmación oficial de la víctima.',
-				'Editorial review of public sources; does not imply official confirmation by the victim.'
+				'La revisión de fuentes públicas no equivale a una confirmación oficial.',
+				'Reviewing public sources is not the same as official confirmation.'
 			),
 			facts: [
 				{ label: l.L('Declaración oficial', 'Official statement'), value: `${l.fmt(official)} (${pct(official / total)})` },
@@ -860,10 +861,8 @@
 						{/each}
 					</nav>
 					<div class="cap flex h-5 items-baseline justify-between gap-3 text-xs lg:mt-3" style="opacity: {labelsOpacity}">
-						{#key step.id}
-							<p class="caption font-semibold text-foreground">{step.label}</p>
-						{/key}
-						<p class="tnum text-muted-foreground">{l.fmt(N)} · {l.L('1 punto = 1 incidente', '1 dot = 1 incident')}</p>
+						<p class="tnum font-semibold text-foreground">{l.fmt(N)} {l.L('incidentes', 'incidents')}</p>
+						<p class="text-muted-foreground">{l.L('1 punto = 1 incidente', '1 dot = 1 incident')}</p>
 					</div>
 					<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_no_noninteractive_element_interactions -->
 					<div
@@ -1182,17 +1181,13 @@
 	.labels {
 		animation: fade-in 260ms var(--ease-out) 420ms both;
 	}
-	.caption {
-		animation: fade-in 260ms var(--ease-out) both;
-	}
 	@keyframes fade-in {
 		from {
 			opacity: 0;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.labels,
-		.caption {
+		.labels {
 			animation: none;
 		}
 		.step,
