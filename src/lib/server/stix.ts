@@ -25,6 +25,7 @@
  */
 import { createHash } from 'node:crypto';
 
+import { ATTACK_NOTICE, ATTACK_TERMS_URL, DATA_LICENSE } from '$lib/data-license';
 import type { ExportSource, RegistryExportRows } from '$lib/server/export-types';
 import {
 	ADMIRALTY_CREDIBILITY,
@@ -98,6 +99,19 @@ export function uuidv5(name: string, namespace = STIX_ID_NAMESPACE) {
 export const stixId = (type: string, key: string) => `${type}--${uuidv5(`${type}:${key}`)}`;
 export const REGISTRY_IDENTITY_ID = stixId('identity', 'registry');
 
+/** Statement marking with the data licence, applied to every registry object. */
+export const LICENSE_MARKING = {
+	type: 'marking-definition',
+	spec_version: '2.1',
+	id: stixId('marking-definition', 'license-cc-by-4.0'),
+	created_by_ref: REGISTRY_IDENTITY_ID,
+	created: '2026-12-22T00:00:00.000Z',
+	definition_type: 'statement',
+	definition: {
+		statement: `${REGISTRY_NAME} data is licensed under ${DATA_LICENSE.name} (${DATA_LICENSE.id}), ${DATA_LICENSE.url}. The licence does not cover quoted or linked third-party material. MITRE ATT&CK content: ${ATTACK_NOTICE} Terms: ${ATTACK_TERMS_URL}`
+	}
+};
+
 /** Drop undefined, null, empty strings and empty lists: STIX forbids empty lists. */
 function compact(object: Record<string, unknown>) {
 	return Object.fromEntries(
@@ -156,7 +170,7 @@ function common(created: string, modified: string) {
 		created_by_ref: REGISTRY_IDENTITY_ID,
 		created,
 		modified: modified > created ? modified : created,
-		object_marking_refs: [TLP_WHITE.id]
+		object_marking_refs: [TLP_WHITE.id, LICENSE_MARKING.id]
 	};
 }
 
@@ -227,7 +241,7 @@ export function buildStixBundle(
 			.filter((source): source is ExportSource => !!source?.url)
 			.map(sourceReference);
 
-	const objects: StixObject[] = [{ ...TLP_WHITE }];
+	const objects: StixObject[] = [{ ...TLP_WHITE }, { ...LICENSE_MARKING }];
 	const push = (object: StixObject) =>
 		objects.push({ ...compact(object), type: object.type, id: object.id });
 
@@ -241,7 +255,7 @@ export function buildStixBundle(
 			description: REGISTRY_DESCRIPTION,
 			identity_class: 'organization',
 			contact_information: siteUrl,
-			object_marking_refs: [TLP_WHITE.id]
+			object_marking_refs: [TLP_WHITE.id, LICENSE_MARKING.id]
 	});
 
 	for (const incident of rows.incidents) {

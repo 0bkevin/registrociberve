@@ -219,6 +219,7 @@ describe('dataset export', () => {
 	test('buildDatasetJson includes counts, provenance, conservative NIS2 crosswalks and latest child timestamp', () => {
 		const out = buildDatasetJson(sampleRows(), SITE);
 		expect(out.counts.incidents).toBe(1);
+		expect(out.license.id).toBe('CC-BY-4.0');
 		expect(out.data_modified_at).toBe('2026-12-19T05:00:00.000Z');
 		const inc = out.incidents[0];
 		expect(inc.evidence_level_letter).toBe('B');

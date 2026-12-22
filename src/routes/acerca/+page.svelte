@@ -4,6 +4,7 @@
 
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
+	import { ATTACK_NOTICE, DATA_LICENSE } from '$lib/data-license';
 	import { copy } from '$lib/i18n';
 	import { buildSeoTitle, createBreadcrumbJsonLd, localeFor } from '$lib/seo';
 
@@ -324,7 +325,21 @@
 						</li>
 					{/each}
 				</ul>
+				<p class="mt-6 text-sm leading-relaxed text-foreground/90">
+					{t.about.exportsLicense}
+					<a
+						href={DATA_LICENSE.url}
+						target="_blank"
+						rel="license noopener noreferrer"
+						class="font-semibold text-brand underline decoration-border underline-offset-2 transition-colors hover:decoration-brand"
+						>{t.about.exportsLicenseLink}</a
+					>.
+				</p>
 				<p class="mt-4 text-xs leading-relaxed text-muted-foreground">{t.about.exportsNote}</p>
+				<p class="mt-2 text-xs leading-relaxed text-muted-foreground">
+					{t.about.exportsLicenseScope}
+					<span lang="en">{ATTACK_NOTICE}</span>
+				</p>
 			</section>
 
 			<section id="references" class="scroll-mt-24 pt-10">

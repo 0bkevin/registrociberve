@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Si usas estos datos, cita el registro como se indica aquí. / If you use this data, please cite it as below."
+type: dataset
+title: "RegistroCiberVE: registro de incidentes de ciberseguridad en Venezuela"
+abstract: "Registro público de incidentes de ciberseguridad relacionados con Venezuela, con fuentes citadas, nivel de evidencia y correspondencias a ENISA RSIT, MITRE ATT&CK y STIX 2.1."
+authors:
+  - family-names: Bravo
+    given-names: Kevin
+    website: "https://kevinbravo.com"
+url: "https://registrociberve.com"
+license: CC-BY-4.0
+version: "2026-12-22"
+date-released: "2026-12-22"
+keywords:
+  - ciberseguridad
+  - Venezuela
+  - incidentes de ciberseguridad
+  - cybersecurity incidents
+  - MITRE ATT&CK
+  - STIX 2.1

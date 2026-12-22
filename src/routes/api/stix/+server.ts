@@ -1,5 +1,6 @@
 import { json } from '@sveltejs/kit';
 
+import { LICENSE_LINK_HEADER } from '$lib/data-license';
 import {
 	dataModifiedAt,
 	etagMatches,
@@ -57,7 +58,8 @@ export const GET: RequestHandler = async (event) => {
 	const headers: Record<string, string> = {
 		'Content-Type': `${STIX_MEDIA_TYPE}; charset=utf-8`,
 		'Cache-Control': 'public, max-age=300',
-		ETag: etag
+		ETag: etag,
+		Link: LICENSE_LINK_HEADER
 	};
 
 	const lastModified = httpLastModifiedHeader(modifiedIso);

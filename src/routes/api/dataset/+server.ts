@@ -1,5 +1,6 @@
 import { json } from '@sveltejs/kit';
 
+import { LICENSE_LINK_HEADER } from '$lib/data-license';
 import { buildDatasetCsv, buildDatasetJson, DATASET_SCHEMA_VERSION } from '$lib/server/dataset';
 import {
 	etagMatches,
@@ -40,7 +41,8 @@ export const GET: RequestHandler = async (event) => {
 		'Content-Type':
 			format === 'csv' ? 'text/csv; charset=utf-8' : 'application/json; charset=utf-8',
 		'Cache-Control': 'public, max-age=300',
-		ETag: serialized.etag
+		ETag: serialized.etag,
+		Link: LICENSE_LINK_HEADER
 	};
 
 	const lastModified = httpLastModifiedHeader(serialized.modifiedAt);
