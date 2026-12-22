@@ -36,6 +36,10 @@ VARIABLES = {
 	'appwrite-archive-table-id': ('APPWRITE_ARCHIVE_TABLE_ID', LIVE['table'], TABLE),
 	'appwrite-snapshot-file-id': ('APPWRITE_SNAPSHOT_FILE_ID', LIVE['runtime'], FILE),
 }
+PACKAGED = [
+	'src', 'static', 'scripts', 'docs/incident-registry-counts.json', 'package.json', 'bun.lock',
+	'svelte.config.js', 'vite.config.ts', 'tsconfig.json', 'components.json', 'README.md',
+]
 WORKERS = 6
 
 
@@ -179,7 +183,7 @@ def deploy() -> None:
 	commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 	package = WORK / f'source-{commit[:7]}.tar.gz'
 	# Tracked files only, so no secrets, local data or generated snapshot; the build downloads it from Storage.
-	subprocess.run(['git', 'archive', '--format=tar.gz', '-o', str(package), 'HEAD', '.', ':!docs', 'docs/incident-registry-counts.json', ':!scripts/data-audits'], cwd=ROOT, check=True)
+	subprocess.run(['git', 'archive', '--format=tar.gz', '-o', str(package), 'HEAD', *PACKAGED], cwd=ROOT, check=True)
 	set_variables(2)
 	try:
 		created = cli('sites', 'create-deployment', *SITE, '--code', str(package))
