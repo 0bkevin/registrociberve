@@ -20,8 +20,6 @@
 
 	const in2024 = $derived(items.filter((i) => ymd(i.date)?.[0] === 2024));
 	const after = $derived(items.filter((i) => (ymd(i.date)?.[0] ?? 0) >= 2025));
-	const total = $derived(items.length || 1);
-	const since2024 = $derived(in2024.length + after.length);
 	const h24 = $derived(in2024.filter((i) => i.actor_type === 'hacktivist').length);
 	const c24 = $derived(in2024.filter((i) => i.actor_type === 'criminal').length);
 	const avail24 = $derived(in2024.filter((i) => i.category === 'availability').length);
@@ -31,10 +29,10 @@
 	const malware = $derived(after.filter((i) => i.category === 'malicious_code').length);
 
 	const text = $derived({
-		t24: l.L('2024 · Oleada hacktivista', '2024 · Hacktivist wave'),
+		t24: '2024',
 		l24: l.L('actores hacktivistas', 'hacktivist actors'),
-		t26: l.L('2025–2026 · Giro al cibercrimen', '2025–2026 · Shift to cybercrime'),
-		l26: l.L('actores criminales con fin financiero', 'financially motivated criminal actors')
+		t26: l.L('Desde 2025', 'Since 2025'),
+		l26: l.L('actores criminales', 'criminal actors')
 	});
 
 	let W = $state(890);
@@ -83,11 +81,7 @@
 
 <Section
 	wine
-	title={l.L('Qué está cambiando y qué está en juego', 'What is shifting and what is at stake')}
-	lead={l.L(
-		`${pct(since2024 / total)} de toda la historia del registro (${l.fmt(since2024)} de ${l.fmt(items.length)} casos) ocurrió desde 2024 — y el tipo de amenaza dio un giro completo.`,
-		`${pct(since2024 / total)} of the entire registry (${l.fmt(since2024)} of ${l.fmt(items.length)} cases) occurred since 2024 — and the threat profile shifted sharply.`
-	)}
+	title={l.L('Incidentes por tipo de actor desde 2024', 'Incidents by actor type since 2024')}
 	link={{ href: localizedPath('/estadisticas', l.lang), text: l.L('Ver estadísticas completas', 'Full statistics') }}
 >
 	<ul class="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] font-medium text-foreground sm:mt-14">
@@ -161,8 +155,8 @@
 			</p>
 			<p class="mt-3 text-sm leading-relaxed text-pretty text-muted-foreground">
 				{l.L(
-					`Predominaron las caídas de servicio y bloqueos (${l.fmt(avail24)} casos de disponibilidad) con motivación política, frente a solo ${l.fmt(c24)} atribuidos a actores criminales.`,
-					`Service outages and disruptions led (${l.fmt(avail24)} availability cases) with political motivation, versus just ${l.fmt(c24)} attributed to criminal actors.`
+					`${l.fmt(avail24)} casos afectaron la disponibilidad de servicios. El registro atribuye ${l.fmt(c24)} incidentes a actores criminales.`,
+					`${l.fmt(avail24)} cases affected service availability. The registry attributes ${l.fmt(c24)} incidents to criminal actors.`
 				)}
 			</p>
 		</div>
@@ -173,8 +167,8 @@
 			</p>
 			<p class="mt-3 text-sm leading-relaxed text-pretty text-muted-foreground">
 				{l.L(
-					`${share(leaks + malware, after.length)} son filtraciones de datos (${l.fmt(leaks)}) o secuestro/código malicioso (${l.fmt(malware)}), frente a solo ${l.fmt(hAfter)} casos hacktivistas.`,
-					`${share(leaks + malware, after.length)} are data leaks (${l.fmt(leaks)}) or ransomware/malicious code (${l.fmt(malware)}), versus only ${l.fmt(hAfter)} hacktivist cases.`
+					`${l.fmt(leaks)} casos afectaron la seguridad de la información y ${l.fmt(malware)} involucraron código malicioso. El registro atribuye ${l.fmt(hAfter)} incidentes a hacktivistas.`,
+					`${l.fmt(leaks)} cases affected information security and ${l.fmt(malware)} involved malicious code. The registry attributes ${l.fmt(hAfter)} incidents to hacktivists.`
 				)}
 			</p>
 		</div>

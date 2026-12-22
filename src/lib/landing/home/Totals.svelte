@@ -73,7 +73,7 @@
 	};
 </script>
 
-<Section title={l.L('Resumen del registro', 'Record summary')} lead={l.L('Todas las cifras a una misma escala para comparar volumen de incidentes, objetivos, actores y respaldo documental.', 'Every figure on one shared scale to compare incident volume, targets, actors and source coverage.')}>
+<Section title={l.L('Resumen del registro', 'Registry summary')}>
 	<p class="mt-10 flex items-center gap-2 text-xs text-muted-foreground sm:mt-12">
 		<span class="size-[9px] rounded-full bg-brand"></span>
 		{l.L(`1 punto = ${UNIT}`, `1 dot = ${UNIT}`)}

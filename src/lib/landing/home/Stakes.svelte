@@ -31,7 +31,7 @@
 			{
 				key: 'public',
 				label: l.L('Servicios públicos', 'Public services'),
-				note: l.L(`${l.fmt(publicService)} de ${l.fmt(items.length)} incidentes golpearon entidades que prestan servicios al ciudadano.`, `${l.fmt(publicService)} of ${l.fmt(items.length)} incidents hit organizations providing public services.`),
+				note: l.L(`${l.fmt(publicService)} de ${l.fmt(items.length)} incidentes afectaron a proveedores de servicios públicos.`, `${l.fmt(publicService)} of ${l.fmt(items.length)} incidents affected public service providers.`),
 				test: (i) => i.public_service
 			},
 			{
@@ -91,8 +91,8 @@
 	const exposed = $derived(data.exposedDataTypes.slice(0, 6));
 </script>
 
-<Section>
-	<div class="layout">
+<Section title={l.L('Impacto de los incidentes', 'Incident impact')}>
+	<div class="layout mt-10 sm:mt-12">
 		<div class="stage">
 			<p class="share font-bold text-brand" aria-hidden="true">
 				{#if line.whole}<Figure value={line.n} format={l.fmt} />{:else}<Figure value={Math.round((line.n / total) * 100)} format={(n) => `${n}%`} />{/if}
@@ -107,9 +107,9 @@
 		<div class="list">
 			{#each lines as r, i (r.key)}
 				{#if r.key === 'data'}
-					<h3 class="mt-12 mb-1 text-sm font-semibold text-muted-foreground">
-						{l.L('Qué se compromete en los incidentes documentados', 'What is impacted in documented incidents')}
-					</h3>
+					<p class="mt-12 mb-1 text-sm text-muted-foreground">
+						{l.L('Un incidente puede tener varios efectos.', 'An incident can have multiple effects.')}
+					</p>
 				{/if}
 				<button
 					bind:this={rows[i]}
@@ -136,20 +136,20 @@
 	{#if recordsSum > 0}
 		<div class="mt-20 grid gap-x-16 gap-y-12 border-t border-border pt-12 sm:mt-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
 			<div {@attach reveal()}>
-				<p class="text-sm font-semibold text-brand">{l.L('Volumen reclamado · No verificado', 'Claimed volume · Unverified')}</p>
+				<p class="text-sm font-semibold text-brand">{l.L('Exposición de datos no verificada', 'Unverified data exposure')}</p>
 				<p class="claimed mt-7 text-foreground">{compact(recordsSum)}</p>
 				<p class="mt-9 max-w-[30rem] text-lg leading-snug font-semibold text-foreground">
 					{l.L(
-						`registros expuestos según lo declarado en ${l.fmt(recordsCases.length)} incidentes.`,
-						`exposed records as claimed across ${l.fmt(recordsCases.length)} incidents.`
+						`registros presuntamente expuestos en ${l.fmt(recordsCases.length)} incidentes.`,
+						`records reportedly exposed across ${l.fmt(recordsCases.length)} incidents.`
 					)}
 				</p>
 				{#if peopleSum > 0}
 					<p class="mt-3 max-w-[30rem] text-[15px] leading-relaxed text-foreground">
 						<span class="tnum font-bold">{compact(peopleSum)}</span>
 						{l.L(
-							` personas potencialmente afectadas reclamadas en ${l.fmt(peopleCases.length)} casos.`,
-							` potentially affected people claimed across ${l.fmt(peopleCases.length)} cases.`
+							` personas potencialmente afectadas en ${l.fmt(peopleCases.length)} casos.`,
+							` people potentially affected across ${l.fmt(peopleCases.length)} cases.`
 						)}
 					</p>
 				{/if}
@@ -162,7 +162,7 @@
 			</div>
 			{#if exposed.length}
 				<div {@attach reveal(70)}>
-					<h3 class="text-sm font-semibold text-muted-foreground">{l.L('Tipos de datos más frecuentes en filtraciones documentadas', 'Most frequent data types reported in documented leaks')}</h3>
+					<h3 class="text-sm font-semibold text-muted-foreground">{l.L('Datos más frecuentes en filtraciones', 'Most common data types in leaks')}</h3>
 					<ul class="mt-4 space-y-3.5">
 						{#each exposed as e (e.label)}
 							<li>

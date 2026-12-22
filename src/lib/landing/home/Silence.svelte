@@ -29,33 +29,26 @@
 		if (scope === 'high') return high;
 		return () => true;
 	});
+	const incidentCount = (n: number, of: number) =>
+		l.L(`${l.fmt(n)} de ${l.fmt(of)} incidentes`, `${l.fmt(n)} of ${l.fmt(of)} incidents`);
 	const readings = $derived<{ key: Scope; fig: string; label: string; note: string }[]>([
 		{
 			key: 'all',
 			fig: pct(noOfficial / total),
 			label: l.L('Sin comunicado oficial', 'No official statement'),
-			note: l.L(
-				`${l.fmt(noOfficial)} de ${l.fmt(total)} casos carecen de pronunciamiento público de la entidad afectada.`,
-				`${l.fmt(noOfficial)} of ${l.fmt(total)} cases have no public statement from the affected entity.`
-			)
+			note: incidentCount(noOfficial, total)
 		},
 		{
 			key: 'public',
 			fig: pct(official(pub) / Math.max(1, pub.length)),
 			label: l.L('Respuesta oficial en servicios públicos', 'Official response in public services'),
-			note: l.L(
-				`Solo ${l.fmt(official(pub))} de ${l.fmt(pub.length)} incidentes sobre servicios públicos tuvieron comunicado oficial.`,
-				`Only ${l.fmt(official(pub))} of ${l.fmt(pub.length)} public-service incidents received an official statement.`
-			)
+			note: incidentCount(official(pub), pub.length)
 		},
 		{
 			key: 'high',
 			fig: pct(official(grave) / Math.max(1, grave.length)),
-			label: l.L('Respuesta en casos de gravedad alta+', 'Response in high+ severity cases'),
-			note: l.L(
-				`Apenas ${l.fmt(official(grave))} de ${l.fmt(grave.length)} incidentes graves, severos o de emergencia fueron reconocidos públicamente.`,
-				`Just ${l.fmt(official(grave))} of ${l.fmt(grave.length)} high, severe or emergency incidents were publicly acknowledged.`
-			)
+			label: l.L('Respuesta en casos de gravedad alta o mayor', 'Response in high severity cases or above'),
+			note: incidentCount(official(grave), grave.length)
 		}
 	]);
 
@@ -123,10 +116,10 @@
 
 <Section
 	wine
-	title={l.L('Evidencia y silencio institucional', 'Evidence and institutional silence')}
+	title={l.L('Comunicados oficiales', 'Official statements')}
 	lead={l.L(
-		'Cada entrada se construye con fuentes públicas trazables. La ausencia de respuesta oficial no demuestra que un incidente no ocurrió, pero sí expone la brecha de transparencia.',
-		'Every entry relies on traceable public sources. The lack of an official response does not prove an incident did not happen, but it reveals a severe transparency gap.'
+		'Cada marca representa un incidente con fecha. Las líneas altas indican que la organización afectada publicó un comunicado.',
+		'Each mark represents a dated incident. Tall lines indicate that the affected organization issued a statement.'
 	)}
 	link={{ href: localizedPath('/acerca', l.lang), text: l.L('Cómo se verifica', 'How we verify') }}
 >
@@ -187,7 +180,7 @@
 	</p>
 
 	<div class="mt-10 border-t border-border pt-10" {@attach reveal()}>
-		<h3 class="text-sm font-semibold text-foreground">{l.L('Respaldo de cada incidente', 'Backing for each incident')}</h3>
+		<h3 class="text-sm font-semibold text-foreground">{l.L('Estado de verificación', 'Verification status')}</h3>
 		<div class="mt-4 flex h-3 gap-[3px]" aria-hidden="true">
 			{#each tiers as row (row.key)}
 				{#if row.n > 0}<span class="h-full rounded-full" style="flex: {row.n} 1 0; background: {row.tone}"></span>{/if}
@@ -211,9 +204,8 @@
 	</div>
 
 	<p class="mt-12 text-sm leading-relaxed text-muted-foreground">
-		{l.L('¿Buscas el detalle por tipo de fuente, confianza de atribución, matriz de completitud o tiempos de reporte?', 'Looking for source breakdowns, attribution confidence, completeness matrix or reporting delays?')}
 		<a href={localizedPath('/estadisticas', l.lang)} class="inline-flex min-h-[44px] items-center font-semibold text-brand outline-none hover:underline focus-visible:underline sm:min-h-0">
-			{l.L('Explorar análisis metodológico en Estadísticas →', 'Explore methodological charts in Statistics →').replace(' →', '\u00a0→')}
+			{l.L('Ver estadísticas de fuentes y atribución', 'View source and attribution statistics')}&nbsp;→
 		</a>
 	</p>
 </Section>

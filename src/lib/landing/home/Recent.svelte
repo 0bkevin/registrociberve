@@ -35,13 +35,7 @@
 	};
 </script>
 
-<Section
-	title={l.t.recent.heading}
-	lead={l.L(
-		'Las últimas entradas documentadas, con su relación actor → objetivo, número de fuentes y estado de revisión.',
-		'The latest documented entries, with their actor → target link, source count and review status.'
-	)}
->
+<Section title={l.t.recent.heading}>
 		<ol class="mt-14 space-y-10 sm:mt-16">
 			{#each rows as it (it.id)}
 				{@const badge = tierBadge(it.tier)}
