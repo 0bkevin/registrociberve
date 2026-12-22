@@ -14,7 +14,7 @@ export type GroupBox = {
 	ty: number;
 	w: number;
 };
-export type Layout = { dots: Dot[]; boxes: GroupBox[]; pitch: number; kind: 'block' | 'columns' | 'rows'; base?: number };
+export type Layout = { dots: Dot[]; boxes: GroupBox[]; pitch: number; kind: 'columns' | 'rows' | 'ledger'; base?: number; stacked?: boolean };
 
 const R = 0.36;
 
@@ -71,4 +71,63 @@ export function rowsLayout(n: number, groups: Group[], W: number, H: number, cap
 		return { key: gr.key, x: 0, y: top, tx: Math.min(gr.items.length, per) * p, ty: top + LH, w: per * p };
 	});
 	return { dots, boxes, pitch: p, kind: 'rows' };
+}
+
+/** Lines a label takes in a column `w` px wide, at about 7.5px per character. */
+function linesOf(label: string, w: number) {
+	const per = Math.max(6, Math.floor(w / 7.5));
+	let lines = 1;
+	let used = 0;
+	for (const word of label.split(' ')) {
+		if (used && used + 1 + word.length > per) {
+			lines++;
+			used = word.length;
+		} else used += (used ? 1 : 0) + word.length;
+	}
+	return lines;
+}
+
+/**
+ * Rows for narrow screens: labels in a left column and the dots starting on one
+ * edge, so the groups compare like bars. The count sits under its label when
+ * there is height for it and at the right end of the row when there is not.
+ */
+export function ledgerLayout(n: number, groups: (Group & { label: string })[], W: number, H: number, cap = 15): Layout {
+	const label = Math.min(168, Math.max(120, W * 0.34));
+	const LINE = 16;
+	const MIN = 8;
+	/** Small groups should fit on one line, so rows never get narrower than this. */
+	const PER = 20;
+	const k = groups.length || 1;
+	const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+	const fit = (stacked: boolean) => {
+		const room = W - label - (stacked ? 0 : 66);
+		const least = groups.map((gr) => (linesOf(gr.label, label - 10) + (stacked ? 1 : 0)) * LINE);
+		const heights = (per: number, p: number) => groups.map((gr, i) => Math.max(least[i], Math.ceil(gr.items.length / per) * p));
+		const first = Math.max(PER, Math.floor(room / cap));
+		for (let per = first; per <= 60; per++) {
+			const p = Math.min(room / per, cap);
+			const hs = heights(per, p);
+			if (sum(hs) + (k - 1) * MIN <= H) return { stacked, per, p, hs, fits: true };
+		}
+		const p = room / 40;
+		return { stacked, per: 40, p, hs: heights(40, p), fits: false };
+	};
+	const under = fit(true);
+	const aside = fit(false);
+	const { stacked, per, p, hs } = under.fits && under.p >= aside.p ? under : aside;
+	const gap = k > 1 ? Math.min(30, Math.max(MIN, (H - sum(hs)) / (k - 1))) : 0;
+	// The first row of dots is centred on the label's first line.
+	const lead = Math.max(0, (LINE - p) / 2);
+	let y = Math.max(0, (H - sum(hs) - gap * (k - 1)) / 2);
+	const dots: Dot[] = Array(n);
+	const boxes: GroupBox[] = groups.map((gr, gi) => {
+		const top = y;
+		gr.items.forEach((idx, j) => {
+			dots[idx] = { x: label + ((j % per) + 0.5) * p, y: top + lead + (Math.floor(j / per) + 0.5) * p, r: p * R };
+		});
+		y += hs[gi] + gap;
+		return { key: gr.key, x: 0, y: top, tx: label, ty: top, w: label - 10 };
+	});
+	return { dots, boxes, pitch: p, kind: 'ledger', stacked };
 }
