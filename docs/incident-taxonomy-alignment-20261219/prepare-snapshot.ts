@@ -2,16 +2,19 @@
  * Prepare and verify the taxonomy-aligned runtime snapshot locally. Never writes to Appwrite.
  * bun run docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts INPUT.tar.gz OUTPUT.tar.gz
  *
- * INPUT must be the production runtime runtime-vecert-20261219-r2 (the file the live
- * Site's APPWRITE_SNAPSHOT_FILE_ID pointed to on 2026-12-19). The script applies
- * migration 0015 and apply-taxonomy.sql, then proves that existing rows are
- * untouched (only inserts in the allowed tables) and that a reload is identical.
+ * INPUT must be the production runtime runtime-vecert-20261221-r4 (the file the live
+ * Site's APPWRITE_SNAPSHOT_FILE_ID pointed to on 2026-12-22). The script applies
+ * base-corrections/corrections.json, migration 0015 and apply-taxonomy.sql, then
+ * proves that the only existing rows that changed are the ones listed in the
+ * corrections (everything else is an insert in the allowed tables) and that a
+ * reload is identical.
  */
 import { PGlite } from '@electric-sql/pglite';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
+import { applyCorrections } from './base-corrections/apply';
 
-const INPUT_SHA256 = 'df27ff42b38d79785bc4ec0b03a46d37d96e40c367b33a23c5ecfb35e3991d94';
+const INPUT_SHA256 = '11235f5c92526ac6e1f674a78916b2e3e1c19156bb15fa41c10351f35c1efb51';
 const [input, output] = process.argv.slice(2);
 if (!input || !output || input === output) {
 	throw new Error('Usage: bun run docs/incident-taxonomy-alignment-20261219/prepare-snapshot.ts INPUT OUTPUT');
@@ -19,7 +22,7 @@ if (!input || !output || input === output) {
 const dir = 'docs/incident-taxonomy-alignment-20261219';
 const digest = (value: Uint8Array | string) => createHash('sha256').update(value).digest('hex');
 const bytes = Buffer.from(await Bun.file(input).arrayBuffer());
-assert.equal(digest(bytes), INPUT_SHA256, 'Unexpected input snapshot (expected production runtime-vecert-20261219-r2)');
+assert.equal(digest(bytes), INPUT_SHA256, 'Unexpected input snapshot (expected production runtime-vecert-20261221-r4)');
 
 const migrationTag = '0015_taxonomy_alignment';
 const migration = await Bun.file(`drizzle/${migrationTag}.sql`).text();
@@ -30,7 +33,8 @@ const applySql = await Bun.file(`${dir}/apply-taxonomy.sql`).text();
 const expected = JSON.parse(applySql.split('\n')[2].replace(/^-- /, '')) as Record<string, number>;
 const manifest = await Bun.file('docs/incident-registry-counts.json').json();
 
-// Existing tables may only gain rows; no existing row may change or disappear.
+// Existing tables may only gain rows, and only the rows listed in the base
+// corrections may change. No row may disappear.
 const insertOnly = new Set(['public.incident_classifications', 'public.record_translations', 'drizzle.__drizzle_migrations']);
 const newTables = ['incident_assets', 'incident_attack_techniques', 'campaigns', 'incident_campaigns'];
 
@@ -59,12 +63,21 @@ async function rowsByKey(db: PGlite) {
 	return result;
 }
 
-function compare(before: Snapshot, after: Snapshot) {
+function compare(before: Snapshot, after: Snapshot, touched: Map<string, Set<string>>) {
 	const inserted: Record<string, number> = {};
+	const corrected: Record<string, number> = {};
 	for (const [table, rows] of before) {
 		const next = after.get(table);
 		assert.ok(next, `${table} disappeared`);
-		for (const [key, raw] of rows) assert.equal(next.get(key), raw, `${table}: existing row changed or deleted ${key}`);
+		const allowed = touched.get(table.replace(/^public\./, '')) ?? new Set<string>();
+		for (const [key, raw] of rows) {
+			const now = next.get(key);
+			assert.ok(now, `${table}: existing row deleted ${key}`);
+			if (now === raw) continue;
+			const [id] = JSON.parse(key) as (string | null)[];
+			assert.ok(id && allowed.has(id), `${table}: existing row changed outside the corrections ${key}`);
+			corrected[table] = (corrected[table] ?? 0) + 1;
+		}
 		const added = next.size - rows.size;
 		assert.ok(added === 0 || insertOnly.has(table), `${table}: unexpected insertions`);
 		if (added) inserted[table] = added;
@@ -74,7 +87,7 @@ function compare(before: Snapshot, after: Snapshot) {
 		assert.ok(newTables.includes(table.replace(/^public\./, '')), `${table}: unexpected new table`);
 		inserted[table] = after.get(table)!.size;
 	}
-	return inserted;
+	return { inserted, corrected };
 }
 
 async function counts(db: PGlite) {
@@ -120,6 +133,10 @@ try {
 	const applied = (await db.query<{ r: string | null }>("select to_regclass('public.incident_assets')::text r")).rows[0].r;
 	assert.equal(applied, null, 'Migration 0015 already applied');
 	const before = await rowsByKey(db);
+	const touched = await applyCorrections(db);
+	const newTranslations = [...(touched.get('record_translations') ?? [])].filter(
+		(id) => !before.get('public.record_translations')?.has(JSON.stringify([id]))
+	).length;
 	await db.exec(migration);
 	// The id sequence lags the restored rows, so take the next id explicitly.
 	await db.query(
@@ -129,9 +146,9 @@ try {
 	await db.exec(applySql);
 
 	const after = await rowsByKey(db);
-	const inserted = compare(before, after);
+	const { inserted, corrected } = compare(before, after, touched);
 	assert.equal(inserted['public.incident_classifications'], expected.secondary, 'Unexpected classification insertions');
-	assert.equal(inserted['public.record_translations'], expected.campaigns, 'Unexpected translation insertions');
+	assert.equal(inserted['public.record_translations'], expected.campaigns + newTranslations, 'Unexpected translation insertions');
 	assert.equal(inserted['drizzle.__drizzle_migrations'], 1, 'Expected exactly one migration record');
 	const afterCounts = await counts(db);
 	const report = await distributions(db);
@@ -154,7 +171,7 @@ try {
 		assert.deepEqual(afterCounts, manifest, 'Count manifest does not match prepared snapshot (WRITE_MANIFEST=1 to record)');
 	}
 	await Bun.write(output, archive);
-	console.log(JSON.stringify({ input, output, sha256: digest(archive), inserted, counts: afterCounts, distributions: report }, null, '\t'));
+	console.log(JSON.stringify({ input, output, sha256: digest(archive), corrected, inserted, counts: afterCounts, distributions: report }, null, '\t'));
 } finally {
 	await db.close();
 }
