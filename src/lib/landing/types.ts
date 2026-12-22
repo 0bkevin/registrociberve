@@ -95,6 +95,7 @@ export type RegistryTarget = {
 	public_service: boolean | null;
 	criticality: string | null;
 	count: number;
+	incident_ids: string[];
 };
 
 export type RepeatVictimStats = {

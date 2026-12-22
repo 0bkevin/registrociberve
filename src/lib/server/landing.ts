@@ -219,7 +219,8 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					min(iv.sector::text) AS sector,
 					bool_or(iv.public_service IS TRUE) AS public_service,
 					min(iv.criticality::text) AS criticality,
-					count(DISTINCT iv.incident_id)::int AS count
+					count(DISTINCT iv.incident_id)::int AS count,
+					jsonb_agg(DISTINCT iv.incident_id::text) AS incident_ids
 				FROM victims vv
 				JOIN registry_incident_victims iv ON iv.victim_id = vv.id
 				GROUP BY vv.id
@@ -236,7 +237,11 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					count(*)::int AS unique_victims,
 					count(*) FILTER (WHERE n >= 2)::int AS repeat_victims,
 					count(*) FILTER (WHERE n >= 3)::int AS victims_3_plus,
-					COALESCE(sum(n) FILTER (WHERE n >= 2), 0)::int AS incidents_on_repeat_victims
+					(
+						SELECT count(DISTINCT iv.incident_id)::int
+						FROM registry_incident_victims iv
+						JOIN counts c ON c.victim_id = iv.victim_id AND c.n >= 2
+					) AS incidents_on_repeat_victims
 				FROM counts
 			`),
 			connection.db.execute<CountRow>(sql`
