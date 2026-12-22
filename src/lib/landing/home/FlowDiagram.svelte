@@ -98,8 +98,8 @@
 		</p>
 	{:else}
 		<p class="text-sm text-muted-foreground">
-			<span class="hidden lg:inline">{l.L('Pasa el cursor por un grupo para seguir sus conexiones; haz clic para fijarlo.', 'Point at a group to follow its connections; click to pin it.')}</span>
-			<span class="lg:hidden">{l.L('Toca un grupo para filtrar y seguir sus conexiones entre actor, categoría y sector.', 'Tap a group to filter and follow its connections across actor, category and sector.')}</span>
+			<span class="hidden lg:inline">{l.L('Haz clic en un grupo para fijar sus conexiones.', 'Click a group to pin its connections.')}</span>
+			<span class="lg:hidden">{l.L('Selecciona un grupo para filtrar las tres vistas.', 'Select a group to filter all three views.')}</span>
 		</p>
 	{/if}
 </div>
@@ -193,7 +193,7 @@
 						>
 							<span class="flex items-baseline justify-between gap-3 text-sm">
 								<span class="min-w-0 truncate {isSel(d, n.key) ? 'font-semibold text-foreground' : 'text-foreground'}">{flowNameOf(d, n.key, l.lang)}</span>
-								<span class="tnum shrink-0 text-muted-foreground">{#if sel && !isSel(d, n.key)}<span class="font-semibold text-foreground">{inSel}</span> / {/if}{n.count}</span>
+								<span class="tnum shrink-0 text-muted-foreground">{#if sel && !isSel(d, n.key)}<span class="font-semibold text-foreground">{inSel}</span>{' / '}{/if}{n.count}</span>
 							</span>
 							<span class="relative mt-1.5 block h-1.5 overflow-hidden rounded-full bg-muted">
 								<span class="absolute inset-y-0 left-0 rounded-full bg-brand/25" style="width: {(n.count / maxOf(d)) * 100}%"></span>

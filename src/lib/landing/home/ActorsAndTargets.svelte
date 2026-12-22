@@ -46,11 +46,7 @@
 </script>
 
 <Section
-	title={l.L('Quién ataca y quién recibe el golpe', 'Who attacks and who gets hit')}
-	lead={l.L(
-		'Cómo se conectan el tipo de actor, la categoría del incidente y el sector objetivo — y cómo los mismos blancos reaparecen en el tiempo.',
-		'How actor type, incident category and target sector connect — and how the same targets are hit repeatedly.'
-	)}
+	title={l.L('Actores y sectores afectados', 'Threat actors and affected sectors')}
 	link={{ href: localizedPath('/atacantes', l.lang), text: l.L('Ver actores', 'All actors') }}
 >
 	<div class="mt-12 sm:mt-14">
@@ -59,11 +55,11 @@
 
 	<div class="mt-24 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 sm:mt-28">
 		<div>
-			<h3 class="text-2xl font-bold tracking-[-0.035em] text-balance text-foreground sm:text-3xl">{l.L('Actores más activos en el tiempo', 'Most active actors over time')}</h3>
+			<h3 class="text-2xl font-bold tracking-[-0.035em] text-balance text-foreground sm:text-3xl">{l.L('Actores con más incidentes atribuidos', 'Actors with the most attributed incidents')}</h3>
 			<p class="mt-2.5 max-w-[30rem] text-[15px] leading-relaxed text-muted-foreground">
 				{l.L(
-					'Cada punto es un incidente atribuido; los nodos numerados agrupan oleadas en fechas cercanas.',
-					'Each dot is an attributed incident; numbered nodes group waves occurring close together.'
+					'Los puntos numerados agrupan incidentes cercanos en el tiempo.',
+					'Numbered dots group incidents close together in time.'
 				)}
 			</p>
 		</div>
@@ -82,8 +78,8 @@
 		{to}
 		months={span === '24m'}
 		hint={{
-			point: l.L('Pasa el cursor por un punto o nodo para inspeccionar la oleada; haz clic para abrir el caso.', 'Hover a dot or node to inspect the wave; click to open the case.'),
-			tap: l.L('Toca cualquier punto o nodo numerado para abrir el caso más reciente de esa oleada.', 'Tap any dot or numbered node to open the latest case in that wave.')
+			point: l.L('Haz clic en un punto para abrir el caso más reciente del grupo.', 'Click a dot to open the latest case in the group.'),
+			tap: l.L('Toca un punto para abrir el caso más reciente del grupo.', 'Tap a dot to open the latest case in the group.')
 		}}
 	/>
 </Section>

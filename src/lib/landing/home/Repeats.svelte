@@ -42,10 +42,10 @@
 {#if lanes.length}
 	<Section
 		sub
-		title={l.L('Reincidencia: las mismas instituciones caen una y otra vez', 'Repeat targets: the same institutions get hit again and again')}
+		title={l.L('Organizaciones con varios incidentes', 'Organizations with multiple incidents')}
 		lead={l.L(
-			`${l.fmt(rs.repeat_victims)} de ${l.fmt(rs.unique_victims)} organizaciones (${pct(orgShare)}) sufrieron más de un incidente (${l.fmt(rs.victims_3_plus)} tres o más veces) y concentran ${pct(incShare)} de todo el registro.`,
-			`${l.fmt(rs.repeat_victims)} of ${l.fmt(rs.unique_victims)} organizations (${pct(orgShare)}) suffered more than one incident (${l.fmt(rs.victims_3_plus)} three or more times), accounting for ${pct(incShare)} of the entire registry.`
+			`De las ${l.fmt(rs.repeat_victims)} organizaciones con más de un incidente, ${l.fmt(rs.victims_3_plus)} registraron tres o más.`,
+			`Of the ${l.fmt(rs.repeat_victims)} organizations with multiple incidents, ${l.fmt(rs.victims_3_plus)} had three or more.`
 		)}
 		link={{ href: localizedPath('/victimas', l.lang), text: l.L('Ver todas las organizaciones', 'All organizations') }}
 	>
