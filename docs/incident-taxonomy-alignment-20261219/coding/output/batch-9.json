@@ -1,0 +1,2163 @@
+[
+ {
+  "id": "prensa-cadivi-chacao-defacement-2012-08-25",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portales web públicos de CADIVI y la Alcaldía de Chacao"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-cadivi-chacao-defacement-2012-08-25-source-1",
+     "quote": "la alteración simultánea de los portales de CADIVI y de la Alcaldía de Chacao"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-winston-vallenilla-twitter-2013-02-13",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @vwinstonv"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-gnb-tachira-defacement-2013-02-23",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portales web amgnb.guardia.mil.ve, cvc.guardia.mil.ve y tachira.gob.ve"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-gnb-tachira-defacement-2013-02-23-source-1",
+     "quote": "los tres portales alterados"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-maracaibo-posible-defacement-2013-03-14",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitios web de Maracaibo Posible y de Juan Pablo Guanipa"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-maracaibo-posible-defacement-2013-03-14-source-1",
+     "quote": "las publicaciones de tendencia oficialista que se publicaron en ambos hackeos no contaban con la autorización"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-datanalisis-defacement-2013-03-25",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web de Datanálisis"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-datanalisis-defacement-2013-03-25-source-1",
+     "quote": "la nota falsa publicada en el sitio"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-fvf-defacement-2013-03-26",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web de la FVF"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-fvf-defacement-2013-03-26-source-1",
+     "quote": "Reproduce el mensaje, el alias mostrado y la captura"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-enrique-mendoza-twitter-2013-04-10",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @mendozadice"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-maduro-psuv-twitter-2013-04-14",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuentas de Twitter @NicolasMaduro y del PSUV"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-maduro-psuv-twitter-2013-04-14-source-4",
+     "quote": "las cuentas de Maduro, el PSUV y Teresa Maniglia se recuperaron en breve tiempo"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-aveledo-email-2013-04-17",
+  "assets": [
+   {
+    "asset_type": "email",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de correo electrónico"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-conviasa-web-2013-04-21",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web y venta en línea de conviasa.aero"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La nota solo dice que el portal «fue hackeado» y quedó fuera de servicio; no describe el método."
+ },
+ {
+  "id": "prensa-cantv-defacement-2013-05-12",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web de CANTV"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-cantv-defacement-2013-05-12-source-1",
+     "quote": "Describe el mensaje, la firma"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "availability/dos",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-cantv-defacement-2013-05-12-source-1",
+     "quote": "la posterior caída del portal"
+    }
+   }
+  ],
+  "note": "El acceso a una base de datos solo lo afirma el mensaje mostrado; no se codifica como activo ni como efecto."
+ },
+ {
+  "id": "prensa-cadivi-twitter-2014-01-13",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @Cadivi_Informa"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-cadivi-twitter-2014-01-13-source-2",
+     "quote": "trabajamos para su restitución"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-jacqueline-faria-twitter-2014-06-04",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @JacquelinePsuv"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-jacqueline-faria-twitter-2014-06-04-source-2",
+     "quote": "el grupo controló la cuenta de Faría durante varios días"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-vtv-twitter-2014-07-22",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @VTVcanal8"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-vtv-twitter-2014-07-22-source-1",
+     "quote": "la recuperación de la cuenta"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-cesar-perez-vivas-2014-08-18",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter y correo electrónico personal"
+    }
+   },
+   {
+    "asset_type": "email",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "correo electrónico personal"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-cesar-perez-vivas-2014-08-18-source-2",
+     "quote": "la recuperó el 21 de agosto"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-aserca-twitter-2014-08-28",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @asercaairlines"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-aserca-twitter-2014-08-28-source-1",
+     "quote": "ya se trabajaba en restituir la cuenta"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-ramos-allup-twitter-2014-10-24",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @hramosallup"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-ramos-allup-twitter-2014-10-24-source-2",
+     "quote": "la recuperación de su cuenta"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-venezuela-productiva-email-2015-02-13",
+  "assets": [
+   {
+    "asset_type": "email",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "correo institucional del programa Venezuela Productiva Automotriz"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "fraud/masquerade",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-venezuela-productiva-email-2015-02-13-source-2",
+     "quote": "tratan de estafar a los usuarios"
+    }
+   }
+  ]
+ },
+ {
+  "id": "prensa-mindeporte-defacement-2015-04-11",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web del Ministerio del Deporte"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-mindeporte-defacement-2015-04-11-source-1",
+     "quote": "Describe el contenido mostrado"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La retirada del portal es una medida de contención, no un segundo efecto."
+ },
+ {
+  "id": "prensa-lilian-tintori-twitter-2015-05-29",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @liliantintori"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-infocentro-web-2015-05-31",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web de Infocentro"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La nota no describe qué se alteró; no se codifica T1491.002."
+ },
+ {
+  "id": "prensa-ibeyise-pacheco-twitter-2015-08-12",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter de la periodista"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-ibeyise-pacheco-twitter-2015-08-12-source-2",
+     "quote": "recuperó la cuenta esa misma noche"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-antonio-alvarez-twitter-2015-11-13",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @potroalvarez"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La pérdida de la cuenta solo la afirma su titular y está disputada; no se codifica T1531."
+ },
+ {
+  "id": "prensa-cuatro-f-defacement-2015-11-18",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web cuatrofdigital.info.ve"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-cuatro-f-defacement-2015-11-18-source-1",
+     "quote": "Con este escrito ciberchoros hackean portal"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-claudio-fermin-twitter-2015-12-18",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @claudioefermin"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-claudio-fermin-twitter-2015-12-18-source-2",
+     "quote": "acaba de recuperarla"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-hoy-venezuela-defacement-2015-12-18",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal Hoy Venezuela"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-hoy-venezuela-defacement-2015-12-18-source-1",
+     "quote": "Hackearon página del gobierno y publicaron falso comunicado"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-ramos-allup-twitter-2016-01-11",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @hramosallup"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La cuenta estuvo suspendida por una causa sin confirmar; no se codifica T1531."
+ },
+ {
+  "id": "prensa-defensoria-web-2016-01-21",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal defensoria.gob.ve y recepción de denuncias en línea"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-seniat-declaraciones-2016-03-16",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal de declaraciones del SENIAT"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1565.001",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-seniat-declaraciones-2016-03-16-source-1",
+     "quote": "la alteración de declaraciones"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/unauthorised_information_modification",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-seniat-declaraciones-2016-03-16-source-1",
+     "quote": "la alteración de declaraciones"
+    }
+   }
+  ],
+  "note": "Alegación de un tercero en televisión, sin evidencia técnica."
+ },
+ {
+  "id": "prensa-ivss-defacement-2016-06-03",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web ivss.gob.ve"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-ivss-defacement-2016-06-03-source-1",
+     "quote": "Transcribe el mensaje mostrado"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-freddy-bernal-twitter-2016-06-10",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @FreddyBernal"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-freddy-bernal-twitter-2016-06-10-source-1",
+     "quote": "tras recuperar la cuenta"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-fvf-twitter-2016-08-01",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @FVF_Oficial"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-fvf-twitter-2016-08-01-source-2",
+     "quote": "la cuenta fue recuperada después"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-melva-paredes-twitter-2016-08-16",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @Melva_Paredes"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-reporte-confidencial-web-2016-09-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web de Reporte Confidencial"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-maibort-petit-blog-2016-10-14",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "blog y perfil de Facebook de la periodista"
+    }
+   },
+   {
+    "asset_type": "social_account",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "perfil de Facebook de la periodista"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-maibort-petit-blog-2016-10-14-source-3",
+     "quote": "la pérdida de acceso al blog"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/unauthorised_information_modification",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-maibort-petit-blog-2016-10-14-source-2",
+     "quote": "la publicación de información falsa"
+    }
+   }
+  ]
+ },
+ {
+  "id": "prensa-williams-davila-twitter-2016-11-01",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @williamsdavila y otras redes sociales"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-williams-davila-twitter-2016-11-01-source-3",
+     "quote": "la primera pérdida de la cuenta"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-italcambio-web-2017-01-19",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web de Italcambio"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-italcambio-web-2017-01-19-source-2",
+     "quote": "ataques con robots"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La empresa, citada por una periodista, habla de ataques con robots desde varios países; no hay medición."
+ },
+ {
+  "id": "prensa-miguel-pizarro-twitter-2017-02-09",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @Miguel_Pizarro"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-miguel-pizarro-twitter-2017-02-09-source-4",
+     "quote": "el trabajo para recuperar la cuenta"
+    }
+   },
+   {
+    "attack_id": "T1485",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-miguel-pizarro-twitter-2017-02-09-source-2",
+     "quote": "el borrado aparente de mensajes"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-computrabajo-defacement-2017-07-11",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portada de Computrabajo Venezuela"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-computrabajo-defacement-2017-07-11-source-1",
+     "quote": "Transcribe el mensaje y enlaza las capturas difundidas"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-punto-de-corte-web-2017-07-13",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web puntodecorte.com"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El medio llama «fuerza bruta» a un ataque que lo dejó fuera de línea, sin mencionar contraseñas ni cuentas; no se codifica T1110."
+ },
+ {
+  "id": "prensa-mppre-defacement-2017-08-25",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web mppre.gob.ve"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-mppre-defacement-2017-08-25-source-1",
+     "quote": "Describe el mensaje, la duración aproximada y la restitución del portal"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-mud-defacement-2017-09-04",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal unidadvenezuela.org"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-mud-defacement-2017-09-04-source-1",
+     "quote": "la imagen de Donald Trump y el video mostrados en la portada"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-talcual-web-2017-09-16",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web de TalCual"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-la-tabla-web-2017-09-23",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web de La Tabla"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-unearte-ransomware-2017-10-02",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "Sistema Interno de Gestión Universitaria (SIGEU)"
+    }
+   },
+   {
+    "asset_type": "database",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-unearte-ransomware-2017-10-02-source-1",
+     "quote": "la información de la base de datos"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1486",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-unearte-ransomware-2017-10-02-source-1",
+     "quote": "la información de la base de datos «fue secuestrada»"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La nota lo llama ransomware y dice que la información «fue secuestrada»; no hay evidencia técnica del cifrado."
+ },
+ {
+  "id": "prensa-arias-cardenas-twitter-2017-10-15",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @PanchoArias2012"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-arias-cardenas-twitter-2017-10-15-source-2",
+     "quote": "trabaja para recuperarla"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-odh-ula-web-2017-12-12",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web uladdhh.org.ve"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1485",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-odh-ula-web-2017-12-12-source-1",
+     "quote": "eliminaron algunos elementos del portal"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-carlos-andres-gonzalez-twitter-2018-01-18",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @ConCarlosAndres"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-carlos-andres-gonzalez-twitter-2018-01-18-source-3",
+     "quote": "el trabajo para recuperar la cuenta"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-tsj-web-2018-05-03",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web del TSJ"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-armando-info-ddos-2018-07-30",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web armando.info"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-armando-info-ddos-2018-07-30-source-1",
+     "quote": "un ataque DDoS que satura los servidores"
+    }
+   },
+   {
+    "attack_id": "T1499",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-armando-info-ddos-2018-07-30-source-2",
+     "quote": "la saturación de su servidor"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-cronica-uno-ddos-2018-07-30",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web cronica.uno"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-cronica-uno-ddos-2018-07-30-source-4",
+     "quote": "uno de ellos DDoS"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-talcual-ddos-2018-11-08",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web de TalCual"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-talcual-ddos-2018-11-08-source-1",
+     "quote": "fue víctima de un ataque informático DDoS"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-andres-camejo-instagram-2018-11-14",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Instagram del diputado"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "fraud/masquerade",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-andres-camejo-instagram-2018-11-14-source-1",
+     "quote": "quieren lucrarse económicamente utilizaron mi nombre"
+    }
+   }
+  ]
+ },
+ {
+  "id": "prensa-bicentenario-attempt-2018-12-21",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "plataforma digital y canales electrónicos del banco"
+    }
+   },
+   {
+    "asset_type": "database",
+    "primary": false,
+    "evidence": {
+     "where": "description",
+     "quote": "un intento de acceso a su base de datos"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "intrusion_attempts/ids_alert",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-bicentenario-attempt-2018-12-21-source-4",
+     "quote": "el intento de hackeo detectado"
+    }
+   }
+  ]
+ },
+ {
+  "id": "prensa-angel-caridad-instagram-2019-07-05",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Instagram e identidad en WhatsApp del diputado"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "fraud/masquerade",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-angel-caridad-instagram-2019-07-05-source-1",
+     "quote": "denunció hackeo de sus redes sociales para estafa"
+    }
+   }
+  ]
+ },
+ {
+  "id": "prensa-remigio-ceballos-twitter-2019-11-13",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @CeballosIchaso"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-remigio-ceballos-twitter-2019-11-13-source-1",
+     "quote": "tras recuperar la cuenta"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-vanessa-neumann-twitter-2020-07-03",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @vanessaneumann"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-vanessa-neumann-twitter-2020-07-03-source-2",
+     "quote": "el trabajo de recuperación"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-punto-de-corte-twitter-2020-07-13",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @Punto_deCorte"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-punto-de-corte-twitter-2020-07-13-source-2",
+     "quote": "la recuperación de la cuenta"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-maikel-moreno-attempt-2020-08-11",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @MaikelMorenoTSJ"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-inhrr-covid-web-2020-09-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web del Instituto Nacional de Higiene"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "No se descarta un error de carga; no se codifica T1491.002."
+ },
+ {
+  "id": "prensa-alcaldia-maracaibo-defacement-2020-10-13",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web de la Alcaldía de Maracaibo"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-alcaldia-maracaibo-defacement-2020-10-13-source-2",
+     "quote": "Describe la imagen mostrada"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-reporteya-instagram-2020-11-27",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuentas de Instagram y Twitter de ReporteYa"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El correo respondido días antes apunta a un posible phishing, pero ninguna fuente lo afirma; no se codifica T1566."
+ },
+ {
+  "id": "prensa-talcual-web-2021-01-08",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web talcualdigital.com"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-museo-ninos-instagram-2021-01-15",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Instagram del museo"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-museo-ninos-instagram-2021-01-15-source-2",
+     "quote": "pide ayuda para recuperarla"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-stopvih-twitter-2021-03-02",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter de StopVIH"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-stopvih-twitter-2021-03-02-source-2",
+     "quote": "Hackean y borran la cuenta en Twitter"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-talcual-web-2021-03-13",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web de TalCual"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-mppe-defacement-2021-03-17",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web del Ministerio de Educación"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-mppe-defacement-2021-03-17-source-1",
+     "quote": "le dejaron un mensaje"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La desconexión del servidor se describe como respuesta al ataque; es contención, no un segundo efecto."
+ },
+ {
+  "id": "prensa-punto-de-corte-ddos-2021-06-25",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web pdctv.info"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-punto-de-corte-ddos-2021-06-25-source-3",
+     "quote": "un ataque DDoS en desarrollo"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-supercable-defacement-2021-06-29",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web de Supercable"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-supercable-defacement-2021-06-29-source-1",
+     "quote": "Transcribe el mensaje e informa de la retirada del sitio"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-lechuguinos-ddos-2021-07-12",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web de Lechuguinos"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-lechuguinos-ddos-2021-07-12-source-1",
+     "quote": "está siendo objeto de ataques DDOS por hackers"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-bicentenario-attack-2021-09-23",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal digital del banco"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-carirubana-data-loss-2021-11-15",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "bases de datos municipales, incluida rentas y tributos"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1485",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-carirubana-data-loss-2021-11-15-source-2",
+     "quote": "el borrado de datos de contribuyentes"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/data_loss",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-carirubana-data-loss-2021-11-15-source-1",
+     "quote": "el borrado, los respaldos y la denuncia"
+    }
+   }
+  ]
+ },
+ {
+  "id": "prensa-fe-y-alegria-twitter-2022-02-01",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @FeyAlegriaVE"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-fe-y-alegria-twitter-2022-02-01-source-3",
+     "quote": "que la recuperó"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-bvc-instagram-2022-05-26",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Instagram @bolsacaracas"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-bvc-instagram-2022-05-26-source-3",
+     "quote": "el trabajo para recuperar la cuenta"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-alberto-news-ddos-2022-09-29",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web de AlbertoNews"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-alberto-news-ddos-2022-09-29-source-2",
+     "quote": "denuncia el ataque DDoS mientras ocurre"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-leonardo-padron-whatsapp-2022-10-16",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de WhatsApp del escritor"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "fraud/masquerade",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-leonardo-padron-whatsapp-2022-10-16-source-1",
+     "quote": "Ignoren cualquier petición de dinero"
+    }
+   }
+  ]
+ },
+ {
+  "id": "prensa-el-tubazo-facebook-2023-01-06",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "página de Facebook de El Tubazo Digital"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La pérdida de control solo consta en la descripción del registro; la fuente no pudo reabrirse, así que no se codifica T1531."
+ },
+ {
+  "id": "prensa-sunagro-sica-2023-01-11",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "Sistema Integral de Control Agroalimentario (SICA)"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-luis-ugalde-whatsapp-2023-05-06",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de WhatsApp del sacerdote"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-ocha-venezuela-x-2024-01-28",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de X de OCHA Venezuela"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-zona-tv-cumana-2024-09-14",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "página web"
+    }
+   },
+   {
+    "asset_type": "social_account",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "redes sociales"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "prensa-zona-tv-cumana-2024-09-14-source-1",
+     "quote": "habiendo sido insertado dentro del logotipo de nuestro canal"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "intrusions/unprivileged_account_compromise",
+    "evidence": {
+     "where": "impact",
+     "quote": "redes sociales y cuenta de Canva del canal"
+    }
+   }
+  ]
+ },
+ {
+  "id": "prensa-juan-guaido-x-2025-04-04",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de X @jguaido"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-edmundo-gonzalez-x-2026-01-04",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de X @EdmundoGU"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-foro-penal-web-2026-01-21",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web de Foro Penal"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "prensa-inh-rinconada-2026-04-19",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "servidores de apuestas y operación hípica del INH"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "ransomware-ponce-benzo-lockbit5-claim-2026-06-18",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Solo consta el listado de extorsión; no se codifica T1486."
+ },
+ {
+  "id": "ransomware-venelectronics-lockbit5-claim-2026-06-18",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Solo consta el listado de extorsión; no se codifica T1486."
+ },
+ {
+  "id": "ransomware-piramide-seguros-gunra-claim-2026-06-30",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Solo consta el listado de extorsión; no se codifica T1486."
+ },
+ {
+  "id": "blackhex-opzerocorruption-ddos-claims-2026-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-opzerocorruption-ddos-claims-2026-07-aviacion",
+     "quote": "haber derribado www.aviacion.mil.ve"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-opzerocorruption-ddos-claims-2026-07-milicia-falconfeeds",
+     "quote": "un ataque DDoS contra milicia.mil.ve"
+    }
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "#OpZeroCorruptionVzla",
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-opzerocorruption-ddos-claims-2026-07-aviacion",
+     "quote": "El mensaje original lleva la etiqueta #OpZeroCorruptionVzla"
+    }
+   }
+  ],
+  "secondary_rsit": []
+ },
+ {
+  "id": "ransomware-pages-asociados-gentlemen-claim-2026-11-02",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Solo consta el listado de extorsión; no se codifica T1486."
+ },
+ {
+  "id": "prensa-cpu-maracaibo-attempt-2026-12-16",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sistema y base de datos urbana del Centro de Procesamiento Urbano"
+    }
+   },
+   {
+    "asset_type": "database",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "base de datos urbana del Centro de Procesamiento Urbano"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-mppre-malconguerra2-claim-2026-12-21",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "vecert-mppre-15657-20261221",
+     "quote": "16.519.619 registros JSON"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ }
+]

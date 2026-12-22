@@ -1,0 +1,930 @@
+{
+  "items": [
+    {
+      "id": "discovery-iuta-industrial",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El IUTA es una institución de formación universitaria, aunque su nombre incluya tecnología industrial."
+    },
+    {
+      "id": "oUnmuwyjzTRH5d9ngJ7Xm",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El IVSS administra la seguridad social nacional; la víctima registrada es el instituto público."
+    },
+    {
+      "id": "plZLlpTueQqx66PMk7Xwb",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "IPSFANB gestiona previsión y beneficios sociales del personal militar, sin ser una fuerza armada operativa."
+    },
+    {
+      "id": "_bCBPxUMdzAIVmDOcspNo",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "IPASME es el instituto público de previsión y asistencia del personal educativo, no un centro docente."
+    },
+    {
+      "id": "followup-inter-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Inter presta servicios de conectividad y televisión por suscripción como operador de telecomunicaciones."
+    },
+    {
+      "id": "IO11XPlNqyML9wixMhACz",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "KFC Venezuela explota restaurantes y vende comida preparada; corresponde a comercio y servicios."
+    },
+    {
+      "id": "discovery-kaleamarket",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "KaleaMarket identifica una cadena de supermercados y su canal de venta de alimentos."
+    },
+    {
+      "id": "SLwut4IUqkF43H9OvrjVw",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "King Bike es comercio minorista especializado en bicicletas y productos relacionados."
+    },
+    {
+      "id": "L5lM5pAglCmZlMohYi4Z7",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Kontigo presta servicios financieros; los drenajes de fondos afectan esa actividad, aunque use una app."
+    },
+    {
+      "id": "aPyd93W4nfQBdUG-DvC-2",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Krece ofrece financiamiento al consumo, actividad financiera y no desarrollo de software como servicio principal."
+    },
+    {
+      "id": "5ii4xkkSNYrE360oh-rt9",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Gran Aldea es un medio editorial digital; sus incidentes afectan el portal informativo."
+    },
+    {
+      "id": "LJdBnDJCcgB1mpUfINiJL",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Iguana TV es un medio de comunicación cuyo portal publica contenido informativo."
+    },
+    {
+      "id": "XReU3d5SomRj9g2XmtaAI",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Mundial de Seguros es una aseguradora, incluida expresamente en finance por la guía."
+    },
+    {
+      "id": "victim-leonardo-padron",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Leonardo Padrón figura como persona afectada por la toma de su cuenta de Twitter."
+    },
+    {
+      "id": "Lv4ZIwGgUYuxwRyoy4iT5",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La actividad de Lotería de Caracas es el juego de lotería; su titularidad pública no cambia esa actividad comercial."
+    },
+    {
+      "id": "victim-luis-carlos-diaz",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Luis Carlos Díaz es el periodista individual afectado en su cuenta personal de Twitter."
+    },
+    {
+      "id": "oH0gwkyUNgt3bUXMHBivg",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Luis Chataing es la persona titular de la cuenta comprometida, aunque sea una figura mediática."
+    },
+    {
+      "id": "FUg9wssg_sJRY05J61XmR",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Conviasa opera transporte aéreo de pasajeros; ser una aerolínea estatal no la convierte en administración pública."
+    },
+    {
+      "id": "BYyPU2_r5DQ6qa1eZXszu",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "MRW Venezuela presta mensajería, encomiendas y logística, actividades del sector transporte."
+    },
+    {
+      "id": "Opxi_l5p5kjSaOXuUKt45",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "MásQueSeguridad presta servicios informáticos y de seguridad de la información, propios de technology."
+    },
+    {
+      "id": "d8O5_wR1nFUDa3-TDpe4G",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El conjunto identifica medios digitales concretos, incluidos Crónica Uno y El Pitazo, todos de actividad informativa."
+    },
+    {
+      "id": "_TKmzjSDaGz1cjCn-Tqwg",
+      "verdict": "change",
+      "changes": {
+        "sector": "commerce_industry"
+      },
+      "justification": "Meditron se describe principalmente como comercializadora y proveedora de servicio posventa de equipos médicos y de infraestructura hospitalaria; esa actividad de suministro comercial encaja en commerce_industry. Fuente: https://www.meditron.com.ve/home/"
+    },
+    {
+      "id": "victim-mercadolibre-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Mercado Libre Venezuela es un mercado de compraventa por internet; el canal digital no altera su actividad comercial."
+    },
+    {
+      "id": "victim-mud-unidadvenezuela-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La MUD es una coalición política y la guía incluye los partidos en civil_society."
+    },
+    {
+      "id": "discovery-miticket-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "MiTicket.com.ve presta venta de entradas, un servicio comercial aunque funcione como plataforma web."
+    },
+    {
+      "id": "bPafltmqGj1-5SvM5Lwnj",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Milicia Bolivariana es un componente militar y los portales afectados son del ámbito de las fuerzas armadas."
+    },
+    {
+      "id": "pcSMQdCDVP43whoc6p1b4",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Ministerio Público es una institución pública de justicia y persecución penal, no un cuerpo policial."
+    },
+    {
+      "id": "victim-mining-ministry-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La entidad agregada está encabezada por el Ministerio de Desarrollo Minero; no identifica una empresa minera concreta que permita reasignar el conjunto."
+    },
+    {
+      "id": "s7ywJq1dfk2HG0CR5LAbq",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El ministerio de Economía y Finanzas ejerce administración y política pública, no servicios bancarios."
+    },
+    {
+      "id": "q3rTtBKVSYG4FZCCbiJFJ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El ministerio de Industrias es el organismo rector de política industrial, no una fábrica estatal."
+    },
+    {
+      "id": "SFxQ0gypGmrDOsc8ZO9_-",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "MINPET es un ministerio administrador del sector petrolero, distinto de las empresas que producen hidrocarburos."
+    },
+    {
+      "id": "UgpgGjF9tXFA7AuVpJhrR",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "MINCYT ejerce funciones ministeriales de política científica y tecnológica, no servicios informáticos comerciales."
+    },
+    {
+      "id": "TGJR8Hekv5DMiodOf8aiF",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El MPPRE administra las relaciones exteriores y las embajadas mencionadas pertenecen a esa función pública."
+    },
+    {
+      "id": "SgC0v9AZyhq_XVOqJ3znH",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "MPPRIJP es la administración ministerial de Interior y Justicia; el registro no identifica una unidad policial operativa."
+    },
+    {
+      "id": "pFuJM98rMM5kK9t8XWxLq",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "MINEC es la autoridad ministerial ambiental y no una empresa operadora de agua u otros servicios públicos."
+    },
+    {
+      "id": "ZAfpXqBKE-__HBMV6dEB9",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "MINHVI es el ministerio responsable de política de vivienda; el portal afectado corresponde a su administración."
+    },
+    {
+      "id": "Y-t1ZuqKv_rvq_v4erNFD",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "MPPPST administra política laboral y pertenece al gobierno, aunque el incidente muestre solamente una página Apache."
+    },
+    {
+      "id": "victim-mppsp-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "MPPSP es el ministerio de administración penitenciaria y los datos alegados son de sus empleados."
+    },
+    {
+      "id": "discovery-mintur-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Mintur es el organismo ministerial de turismo; no opera aquí como agencia de viajes ni como hotel."
+    },
+    {
+      "id": "discovery-ministerio-cultura-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Ministerio de Cultura es administración pública cultural; las fotografías alegadas no cambian su naturaleza institucional."
+    },
+    {
+      "id": "ujqAhxsB_Yw8_RjnxNhz4",
+      "verdict": "change",
+      "changes": {
+        "sector": "government"
+      },
+      "justification": "El MPPD registrado es el Ministerio del Poder Popular para la Defensa y su portal mindefensa.gob.ve. La guía distingue expresamente la administración del ministerio de las fuerzas armadas operativas, por lo que corresponde government."
+    },
+    {
+      "id": "discovery-mppe-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El MPPE es el ministerio rector de educación y no una escuela o universidad como víctima directa."
+    },
+    {
+      "id": "victim-mppeuct-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "MPPEUCT es administración ministerial de educación universitaria y ciencia, distinta de las universidades reguladas."
+    },
+    {
+      "id": "UxUMejCz5kIbSIFGs82gC",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Miraflores TV presta un servicio televisivo; la interrupción de su señal afecta una actividad de medios."
+    },
+    {
+      "id": "knhyKBt3FtPw6esRqE88k",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Movistar Venezuela es un operador móvil y de comunicaciones, aunque un incidente mencione su tienda."
+    },
+    {
+      "id": "victim-nelson-bocaranda",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Esta entrada de Nelson Bocaranda identifica al periodista como persona afectada, sin representar al medio Runrunes."
+    },
+    {
+      "id": "TYEZvFd0G87EsDUj7Alwc",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La segunda entrada de Bocaranda trata su cuenta de X y el reemplazo de su SIM personales."
+    },
+    {
+      "id": "discovery-netuno-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "NetUno es un proveedor de conectividad; el acceso alegado afecta infraestructura de telecomunicaciones."
+    },
+    {
+      "id": "victim-noticia-y-punto",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Noticia y Punto está identificado como medio digital; la discrepancia del título con Palpitar no justifica otro sector."
+    },
+    {
+      "id": "atomic-victim-noticiero-digital",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Noticiero Digital es el portal periodístico cuya disponibilidad resultó afectada por el DDoS reportado."
+    },
+    {
+      "id": "followup-unknown-govve-target",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La entidad exacta es desconocida, pero las credenciales alegadas pertenecen explícitamente a correos gubernamentales .gov.ve."
+    },
+    {
+      "id": "aZhbqIAvq6bMyamU5sETp",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Cisneros está identificado en este registro por su actividad de medios de comunicación, sin otra actividad víctima delimitada."
+    },
+    {
+      "id": "discovery-unnamed-comms-ve-202606",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La organización anónima solo se describe como de comunicaciones; falta distinguir un medio de un operador telecom para elegir un sector."
+    },
+    {
+      "id": "xX8hzjAT1LlRIKDsb3OzH",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Oriental de Seguros ofrece seguros, actividad incluida en el sector financiero."
+    },
+    {
+      "id": "zNcYOTLvlkqzzUzifZZ0a",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Oryx Resources está identificada por su actividad petrolera y de combustibles, propia de energy_utilities."
+    },
+    {
+      "id": "victim-provea",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "PROVEA es una organización de defensa de derechos humanos, encuadrada en sociedad civil."
+    },
+    {
+      "id": "fM1ULVP7vZ8I04b-OUZ6C",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Palpitar Trujillano es un medio informativo; las cuentas de Instagram son sus canales de publicación."
+    },
+    {
+      "id": "tGgDOBOCtFawXRMi_U9mz",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El PCV es un partido político y el canal Tribuna Popular corresponde a su actividad partidaria."
+    },
+    {
+      "id": "v8PM_seOC_Uydk1wWwRhA",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El PSUV conserva su naturaleza de partido político aunque gobierne y sus sistemas sean objetivos de ataques."
+    },
+    {
+      "id": "discovery-pedidosya-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "PedidosYa Venezuela presta servicios comerciales de pedidos y reparto de compras, no un servicio informático genérico."
+    },
+    {
+      "id": "zVNJ1N_zqpzEJ6DZga8UR",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Este conjunto enumera personas concretas afectadas por tomas de cuentas, sin constituir una organización periodística única."
+    },
+    {
+      "id": "xloPUeA3UEeNPG5Qo8pQ7",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Los objetivos regionales de Packrat son personas de distintos oficios; sus profesiones no sustituyen la categoría individuals."
+    },
+    {
+      "id": "eBpQ_vVXuY12tIihRWHD0",
+      "verdict": "change",
+      "changes": {
+        "sector": "individuals"
+      },
+      "justification": "La víctima se denomina Personal militar venezolano y tiene victim_kind person: representa a las personas cuyos datos se ofrecen, no a una fuerza o sistema militar. La regla explícita para personas naturales exige individuals."
+    },
+    {
+      "id": "-yZ0Gy563ZY_-l77-nTct",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "PDVSA produce y gestiona hidrocarburos; la titularidad estatal no desplaza su actividad al sector gobierno."
+    },
+    {
+      "id": "vRaGs9DJfgTb4aVvagPvQ",
+      "verdict": "change",
+      "changes": {
+        "sector": "government"
+      },
+      "justification": "Héroes de la Salud es un programa de asistencia económica de la presidencia interina, con registro y pago de beneficios a sanitarios; no es un prestador de atención médica. Su función administrativa corresponde a government. Documentación institucional: https://asambleanacional-media.s3.amazonaws.com/documentos/documentos/manual-de-preguntas-y-respuestas-de-heroes-de-la-salud-20200825180010.pdf"
+    },
+    {
+      "id": "2_oVzjLfS0ijPHIfOsJee",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Patria administra identificación y beneficios públicos; la aplicación es un sistema de servicios gubernamentales."
+    },
+    {
+      "id": "DjrGtO_pbwBxTpNdEyngL",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Las plataformas de rifas desarrollan una actividad de sorteos comercial; usar sitios web no las vuelve empresas informáticas."
+    },
+    {
+      "id": "victim-policia-municipal-vargas",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Policía Municipal de Vargas es un cuerpo policial, incluido expresamente en defense_security."
+    },
+    {
+      "id": "VNqhz2ofvhBmuCXu73gsD",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Policía de Chacao presta funciones de seguridad policial y no mera administración municipal."
+    },
+    {
+      "id": "victim-gobierno-en-linea-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Gobierno en Línea es un portal institucional de gobierno electrónico, cuya función sigue siendo administración pública."
+    },
+    {
+      "id": "discovery-hogares-patria-portal",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Hogares de la Patria es el portal de un programa público de asistencia social."
+    },
+    {
+      "id": "discovery-talento-ucab",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El portal Talento pertenece a la UCAB y sirve a la actividad de una universidad, no a una plataforma informática independiente."
+    },
+    {
+      "id": "discovery-gnb-www2-portal",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El subdominio www2.guardia.mil.ve corresponde a la Guardia Nacional Bolivariana y a su función militar."
+    },
+    {
+      "id": "ld93WY_VSkoRAIISFOmMG",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Portillo Seguros desarrolla actividad aseguradora; las cuentas cPanel no cambian el sector de la víctima."
+    },
+    {
+      "id": "victim-portuguesa-al-dia",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Portuguesa al Día es el medio informativo afectado por el DDoS reportado."
+    },
+    {
+      "id": "Gmy5Z9nU7V4JjiKf0PthB",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Prensa Presidencial es la oficina de comunicación institucional de la Presidencia, no un medio editorial autónomo."
+    },
+    {
+      "id": "bEQ_REWa0dSv__iwyjamI",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Presidencia de la República es el órgano del poder ejecutivo al que pertenece el portal registrado."
+    },
+    {
+      "id": "NUllvammpt9l5TI4AV-9t",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El conjunto alegado agrupa nóminas de instituciones estatales; no hay un único operador sectorial privado identificable."
+    },
+    {
+      "id": "discovery-primero-justicia-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SORE pertenece al partido Primero Justicia; su uso como sistema de registro no altera la naturaleza partidaria."
+    },
+    {
+      "id": "2VqdrMRdGIBgNbP0s4OSi",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Flor de Aragua produce alimentos lácteos y corresponde a comercio e industria alimentaria."
+    },
+    {
+      "id": "sJbNQIoh8o_z-fkzGRq4Z",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Punto de Corte es un medio de comunicación; el acceso y cifrado alegados afectan su actividad informativa."
+    },
+    {
+      "id": "victim-qpev",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "QPEV es un medio digital, tanto en los incidentes editoriales como en la suplantación de sus canales."
+    },
+    {
+      "id": "NGzHT8wIyyqnjEVU2PWtR",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "QuoVadis presta servicios de viajes y turismo, incluidos en servicios comerciales y hospitalidad por esta clasificación."
+    },
+    {
+      "id": "m6q5rYsF_6bix75Fr6GYo",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "RAPIKOM está identificada como proveedor de financiamiento al consumo; esa actividad corresponde a finance."
+    },
+    {
+      "id": "victim-radio-fe-alegria-noticias",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Radio Fe y Alegría Noticias es el servicio informativo radial afectado, pese a su vinculación con una organización educativa."
+    },
+    {
+      "id": "kWR0mlmfl-xjOwKdnCLkl",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Radio Miraflores desarrolla radiodifusión; su relación con el Estado no cambia la actividad del medio."
+    },
+    {
+      "id": "9Wxtkf7oFIiFlDfjSYXsR",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Rayma Suprani está registrada como persona y su sitio es personal, aunque su trabajo sea caricatura editorial."
+    },
+    {
+      "id": "wEAhW6S45oqo7aQEIXqaq",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Venezuela Re realiza reaseguro, una actividad de seguros del sector financiero."
+    },
+    {
+      "id": "victim-rdn-venezuela",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "RDN es un medio de noticias; las suplantaciones por WhatsApp afectan sus canales informativos."
+    },
+    {
+      "id": "CBuijq9Vgz1LNmuOOUfgI",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Las redes corporativas no tienen organizaciones ni actividades identificadas; no se puede deducir un sector de la campaña Bandook."
+    },
+    {
+      "id": "discovery-comanditos-registration-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El registro de Comanditos corresponde a organización política y movilización electoral del Comando Con Venezuela."
+    },
+    {
+      "id": "discovery-rpc-venezuela",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "RPC-Venezuela es un registro público de patrimonio cultural, no una institución docente o un medio informativo."
+    },
+    {
+      "id": "_nMLfCYptnEWrzq1M4ANq",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ridery organiza transporte de pasajeros; la app y los registros de conductores sirven a esa actividad."
+    },
+    {
+      "id": "Lpl7vUkXV9YbsxNKTkj19",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Rio Supermarket vende alimentos y productos de consumo mediante supermercados."
+    },
+    {
+      "id": "victim-roberto-deniz",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Roberto Deniz es el periodista individual afectado; no debe confundirse con los medios del mismo incidente."
+    },
+    {
+      "id": "victim-rocio-san-miguel",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Rocío San Miguel figura como persona titular de la cuenta comprometida, no como su organización de derechos humanos."
+    },
+    {
+      "id": "89sIyx5-SSF5G24yfMGnE",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Runrunes es el medio cuyo portal y servidores sufrieron el ataque reportado."
+    },
+    {
+      "id": "kLuMvoZaRsmpP77r3UWYL",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SAMATH es el servicio de administración tributaria municipal de Heres, propio de gobierno local."
+    },
+    {
+      "id": "victim-siverc-inhrr-ve",
+      "verdict": "change",
+      "changes": {
+        "sector": "government"
+      },
+      "justification": "El objeto concreto es SIVERC, el registro y control sanitario del INHRR. Según la industria del propio paquete, ejerce regulación farmacéutica y de productos de salud: una función administrativa de agencia pública, no prestación asistencial."
+    },
+    {
+      "id": "victim-sandy-aveledo",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Aquí Sandy Aveledo está registrada como medio digital y organización en sandyaveledo.net; el DDoS afecta ese portal editorial."
+    },
+    {
+      "id": "WnLoUsHkFEhCt6uVskeKa",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Sebastiana Barráez figura como persona, con incidentes sobre su sitio y su cuenta de Twitter individuales."
+    },
+    {
+      "id": "J8_WT9sejQ85NZ9O6hKBe",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SAIME administra identificación, migración y extranjería; es una agencia pública de documentación y registro."
+    },
+    {
+      "id": "rcBUFh74KhWVI_X1x1aYl",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SAINGO gestiona la imprenta y la Gaceta Oficial como servicio administrativo de publicación normativa estatal."
+    },
+    {
+      "id": "Alu-8EFmBqzyWTWUpVZkt",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SAPI administra derechos y registros de propiedad intelectual; su portal WebPI es un servicio gubernamental."
+    },
+    {
+      "id": "OjGOqamGsUUiYaO9Zm3K5",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SAREN gestiona registros y notarías públicos; la víctima institucional pertenece a administración pública."
+    },
+    {
+      "id": "gycboi5e5gwHrJFP0WLnF",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SEBIN es el servicio nacional de inteligencia, incluido expresamente en defense_security por la guía."
+    },
+    {
+      "id": "LPYTfdxAMrjSqnDfw5HWB",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SEDATEZ es administración tributaria del estado Zulia y no una institución financiera por recaudar impuestos."
+    },
+    {
+      "id": "lIiaG9Yo-zuODvmmwRawt",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SENCAMER ejerce normalización, metrología y regulación técnica como organismo administrativo público."
+    },
+    {
+      "id": "wLCNBdRypyGmzPrY-HksY",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SENIAT administra aduanas e impuestos nacionales y corresponde a gobierno, no a banca ni transporte."
+    },
+    {
+      "id": "fwnlnmNSaYOuL2jNg_nnm",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Metro de Caracas opera transporte ferroviario urbano, independientemente de su propiedad estatal."
+    },
+    {
+      "id": "cbVeEuKczakM7LiZu5wkO",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SIGDME es el sistema ministerial de gestión minera, no una compañía que extraiga minerales."
+    },
+    {
+      "id": "ZVTNRVbamvaOmBNeSqNpO",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SINCOOP es un sistema de la autoridad SUNACOOP para gestión y regulación de cooperativas."
+    },
+    {
+      "id": "xZJjCeJ5S4oB1raUfGPA_",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SISGECCOM gestiona combustible y sirve a la operación del suministro energético que identifica el paquete."
+    },
+    {
+      "id": "1AYR9VlmhjzpAaJn4y1A_",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La nómina específica de las Fuerzas Armadas es un sistema institucional militar, no una colección de víctimas personales individualizadas."
+    },
+    {
+      "id": "LstybUcx5cbUZlyhI4Dsi",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La nómina agregada abarca ministerios de Educación, Defensa y Salud; representa administración pública transversal."
+    },
+    {
+      "id": "WJAgW60fRbe91e_5nYWvm",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SUVE es el sistema de viaje y acceso del Metro de Caracas, parte del servicio de transporte urbano."
+    },
+    {
+      "id": "discovery-royale-betting-unresolved",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Royale está identificado como servicio de apuestas, aunque su operador siga sin identificar; esa actividad basta para commerce_industry."
+    },
+    {
+      "id": "SHm5cbW9-lAhgu-xvI8zq",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La lista de GlorySec mezcla empresas, servicios y personas sin una actividad común; other conserva esa heterogeneidad."
+    },
+    {
+      "id": "v_gQRUJ8UVbayV5FPkUbx",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SmartBuy es un comercio minorista especializado; los datos de empleados pertenecen a esa empresa comercial."
+    },
+    {
+      "id": "dViBJDAMG_0ch9JfMeiFs",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SUNACOOP es la superintendencia que regula cooperativas, no una cooperativa comercial ni una ONG."
+    },
+    {
+      "id": "victim-sunaval-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SUNAVAL es el regulador público de valores; la supervisión administrativa no equivale a operar un banco o una bolsa."
+    },
+    {
+      "id": "oVyDEMqoPCX-z2s9JM-d-",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "TEALCA transporta mercancías y encomiendas; es una operadora logística."
+    },
+    {
+      "id": "discovery-tv-zamora-ve",
+      "verdict": "change",
+      "changes": {
+        "sector": "telecommunications"
+      },
+      "justification": "TV Zamora C.A. es un proveedor de internet por fibra óptica, televisión por suscripción e IPTV, no el canal comunitario Zamora TV. Su sitio oficial identifica servicios de conectividad y telecomunicaciones: https://tvzamora.com/"
+    },
+    {
+      "id": "9gFyPdB_-vlWcDMEbxqSb",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Tarek William Saab es la persona propietaria del sitio afectado; ocupar un cargo público no lo convierte en organismo estatal."
+    },
+    {
+      "id": "nsJiYI-lxx-kfwdxrrbMA",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Movilnet opera redes y servicios móviles; su propiedad estatal no cambia el sector telecomunicaciones."
+    },
+    {
+      "id": "isbhFbw6f6cNqXc5JIttA",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Televen es una televisora; la señal TDA y el circuito satelital son infraestructura de su radiodifusión."
+    },
+    {
+      "id": "fa0EG-oGLpWj8xicIGS2a",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "TVES presta televisión pública y conserva el sector medios aunque su dominio sea gubernamental."
+    },
+    {
+      "id": "victim-thundernet-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Thundernet es un proveedor de conectividad por fibra óptica, encuadrado en telecomunicaciones."
+    },
+    {
+      "id": "rZIq3hCvMmgZbvWW5p-cC",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Tiendas Macuto realiza comercio minorista; los datos objeto de extorsión son de esa actividad empresarial."
+    },
+    {
+      "id": "WCWZUfUUSTc4kjFC6Ior4",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Touch Celular vende productos como comercio especializado; el nombre celular no implica que opere una red móvil."
+    },
+    {
+      "id": "DJhnI_YdxS7SUdBS1W91J",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Transparencia Venezuela es una organización anticorrupción de sociedad civil, no una agencia estatal fiscalizadora."
+    },
+    {
+      "id": "h0dl0C5sTEgVFGx8-aebJ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El TSJ es el máximo órgano judicial; portales, salas y mensajería institucionales pertenecen a gobierno."
+    },
+    {
+      "id": "PpR0xa3ozd4_T7p7Ru2ad",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Tu Ticket Venezuela comercializa entradas por internet; su actividad es venta y servicios al consumidor."
+    },
+    {
+      "id": "discovery-tuyeros-networks-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Tuyeros Networks está identificado como empresa de comunicaciones y proveedor de red, compatible con telecommunications."
+    },
+    {
+      "id": "_Wa_Ql1hxa7Vcfqfa2HbX",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La UBA es una universidad privada; la formación superior determina education."
+    },
+    {
+      "id": "qUWRkKfgLsW0CgDA8Z5cT",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "UNEXCA es una universidad pública; su función docente prevalece sobre la propiedad estatal."
+    },
+    {
+      "id": "WWUCYyvmc1DAH7fN3pZHD",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "UNES forma profesionales de seguridad como universidad, sin ser ella misma un cuerpo policial operativo."
+    },
+    {
+      "id": "discovery-upel-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "UPEL es una universidad pedagógica dedicada a formación docente, dentro del sector educación."
+    },
+    {
+      "id": "oYmU0-ZLl1XiCTdcd9UPD",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Universidad de Carabobo desarrolla enseñanza superior; el archivo alegado pertenece a esa institución educativa."
+    },
+    {
+      "id": "LUBW9tZcFKqjWL1ctPKwj",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La UCS es una universidad de ciencias de la salud; formar estudiantes es educación aunque su ámbito académico sea sanitario."
+    },
+    {
+      "id": "gxxZ6W1iYC7vO1TxqX1oI",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Urbavia Tu Mercado vende alimentos y productos básicos como comercio minorista."
+    },
+    {
+      "id": "dATDnJHhq7Y3dqidwJKg-",
+      "verdict": "change",
+      "changes": {
+        "sector": "individuals"
+      },
+      "justification": "Esta entrada identifica a los usuarios y participantes de vestado51.com cuyos datos quedaron posiblemente expuestos, no a una empresa operadora o al sistema de encuestas. Como colectivo de personas naturales corresponde a individuals."
+    },
+    {
+      "id": "8MkdQJmK_-FQpYGCKKs_k",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VenApp está identificada como servicio digital gubernamental; la tecnología de la app no cambia la función pública."
+    },
+    {
+      "id": "FpzejfI12QKCuh2BlGZBs",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Vendata es una plataforma de transparencia de IPYS y Transparencia Venezuela, cuya actividad corresponde a sociedad civil."
+    },
+    {
+      "id": "victim-viceministerio-africa-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Viceministerio para África es una dependencia del MPPRE responsable de relaciones exteriores."
+    },
+    {
+      "id": "urM46qA0TSzuhXRAp1WBm",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VoluntariosXVenezuela organiza voluntariado y asistencia humanitaria como iniciativa de sociedad civil."
+    },
+    {
+      "id": "discovery-xv-censo-venezuela",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El XV Censo es una operación estadística oficial de población y vivienda, ejecutada mediante un servicio gubernamental."
+    },
+    {
+      "id": "9NaT_3kSfxJRg3LgLozxE",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Yummy Rides organiza viajes y conductores; la aplicación facilita transporte de pasajeros aunque industry diga software."
+    },
+    {
+      "id": "discovery-zinli",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Zinli es una billetera y servicio de pagos; su formato de plataforma digital no desplaza la actividad financiera."
+    },
+    {
+      "id": "wyKwnltdPNv_oRCW0x6jz",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "teleSUR es una televisora informativa; su participación estatal no altera su función de medios."
+    },
+    {
+      "id": "victim-bcv-inpc-platform",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El INPC de esta entrada es un servicio del Banco Central de Venezuela, que la guía asigna explícitamente a finance."
+    },
+    {
+      "id": "U4ISPza-eKJUJYf20MEbo",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Últimas Noticias es un medio periodístico cuyo portal constituye el objetivo registrado."
+    }
+  ]
+}

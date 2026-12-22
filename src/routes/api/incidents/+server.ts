@@ -30,7 +30,7 @@ export const GET: RequestHandler = async (event) => {
 		search: url.searchParams.get('search'),
 		type: url.searchParams.get('type'),
 		sector: url.searchParams.get('sector'),
-		orgType: url.searchParams.get('org'),
+		evidence: url.searchParams.get('evidence'),
 		actor: url.searchParams.get('actor'),
 		year: url.searchParams.get('year'),
 		hasSources: url.searchParams.get('sources') === '1',

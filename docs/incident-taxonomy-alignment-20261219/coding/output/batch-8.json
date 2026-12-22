@@ -1,0 +1,1134 @@
+[
+ {
+  "id": "kalir-intt-registry-offer-2026-10-02",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "una base de datos atribuida al Instituto Nacional de Transporte Terrestre"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "crespo-claim-2026-10-03",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-395e25e27e6f07b1fa31a5d0",
+     "quote": "248.495 JSON y 52.753 PDF"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Colección de archivos JSON/PDF sin sistema descrito; no se menciona base de datos."
+ },
+ {
+  "id": "kalir-corpoelec-banfanb-claim-2026-10-06",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "haber filtrado bases de datos de la Corporación Eléctrica Nacional"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "royale-betting-data-2026-10",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "divulgación parcial de una base de usuarios atribuida a Royale"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La recopilación ULP por infostealers de TerroahOver no se establece como el mismo corpus; no se codifica técnica de robo de credenciales."
+ },
+ {
+  "id": "followup-armada-revelations-database-offer-2026-10-11",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "followup-armada-vecert-x-20261011",
+     "quote": "venta de una base atribuida a la Armada, con 6.924 registros alegados"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "kfc-malconguerra2-claim-2026-10-13",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El anuncio solo describe registros en JSON; la base de clientes de 2025 es un antecedente distinto, por lo que el activo queda desconocido."
+ },
+ {
+  "id": "intech-gordonfreeman-claim-2026-10-17",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "260 GB de archivos corporativos"
+    }
+   },
+   {
+    "asset_type": "email",
+    "primary": false,
+    "evidence": {
+     "where": "description",
+     "quote": "25 GB de correo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Ransomware, webshell y movimiento lateral solo aparecen en la alerta aportada (descripción/vector), no en una fuente; no se codifican técnicas."
+ },
+ {
+  "id": "ddw-milicia-35k-sale-claim-2026-10-18",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "l0rdmalware-mnb-35k-20261018",
+     "quote": "directorios de oficiales, boletines de inteligencia e inventarios de armamento"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-inter-terroahover-data-claim-2026-10-20",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "availability/outage",
+    "evidence": {
+     "where": "source",
+     "source_id": "vecert-inter-terroahover-monitor-20261020",
+     "quote": "un reclamo atribuido a TerroahOver sobre ataque, interrupción y posesión de información"
+    }
+   }
+  ],
+  "note": "La interrupción del servicio es solo una alegación del actor retransmitida por VECERT."
+ },
+ {
+  "id": "kalir-ejercito-darkforums-claim-2026-10-21",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "kalir-ejercito-20261021",
+     "quote": "exfiltración de una base de datos del Ejército de Venezuela"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "followup-government-govve-offer-2026-10-22",
+  "assets": [
+   {
+    "asset_type": "email",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "followup-govve-vecert-x-20261022",
+     "quote": "1.053 direcciones .gov.ve en pares de usuario y contraseña"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "No se establece uso de las credenciales ni acceso a buzones; no se codifica T1078."
+ },
+ {
+  "id": "vecert-girardot-registro-civil-terroahover-claim-2026-10-24",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "l0rdmalware-girardot-x-20261024",
+     "quote": "el sistema de citas y actas del Registro Civil del municipio Girardot"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "thundernet-claim-2026-10-25",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las menciones a CRM, SQL o API son hipótesis del autor y no se usan para el activo ni la técnica."
+ },
+ {
+  "id": "followup-vnet-subscriber-data-claim-2026-10-29",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Solo se describen fragmentos JSON; no se nombra sistema ni base de datos."
+ },
+ {
+  "id": "followup-tsj-apparent-information-exhibition-2026-11-02",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "followup-tsj-x-first-20261102",
+     "quote": "una imagen que aparenta mostrar una consola con referencias al tribunal"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Lockbit y Babuk son menciones del texto, sin cifrado alegado; no se codifica T1486."
+ },
+ {
+  "id": "vecert-tsj-mailbox-release-threat-2026-11-04",
+  "assets": [
+   {
+    "asset_type": "email",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "vecert-tsj-403bypasser-alert-20261104",
+     "quote": "presentados como respaldos y buzones institucionales del TSJ"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La divulgación de 5.294 correos y la caída del portal reportadas por VE sin Filtro no se vinculan de forma establecida a este anuncio; no se añaden efectos secundarios."
+ },
+ {
+  "id": "vecert-military-unc6783-data-claim-2026-11-09",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "exfiltración de una base atribuida al Ejército y la Milicia Bolivariana"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "ransomware-thermo-group-medusalocker-claim-2026-11-11",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "socradar-thermo-group-20261111",
+     "quote": "la misma nota de documentos financieros/ISLR"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Listado en sitio extorsivo sin mención de cifrado; no se codifica T1486."
+ },
+ {
+  "id": "ransomware-minppal-vexy-claim-2026-11-12",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Solo se alegan 100 MB exfiltrados sin activo ni método; listado en sitio extorsivo sin cifrado descrito."
+ },
+ {
+  "id": "vecert-cashea-mobile-phishing-2026-11-13",
+  "assets": [
+   {
+    "asset_type": "people",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "vecert-cashea-phishing-x-20261113",
+     "quote": "phishing móvil suplantando a Cashea para capturar credenciales y cédulas"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1598",
+    "tactic": "reconnaissance",
+    "evidence": {
+     "where": "source",
+     "source_id": "vecert-cashea-phishing-x-20261113",
+     "quote": "phishing móvil suplantando a Cashea para capturar credenciales y cédulas"
+    }
+   },
+   {
+    "attack_id": "T1567",
+    "tactic": "exfiltration",
+    "evidence": {
+     "where": "source",
+     "source_id": "vecert-cashea-phishing-x-20261113",
+     "quote": "capturar credenciales y cédulas con envío a Discord"
+    },
+    "note": "Datos capturados enviados a Discord según VECERT."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Campaña sin nombre propio; no se registra como campaña."
+ },
+ {
+  "id": "vecert-mppe-gordonfreeman-offer-2026-11-14",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "dailydarkweb-mppe-392288-20261114",
+     "quote": "Venezuela Ministry of Education 392,288 employee database listing"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La vulnerabilidad IDOR solo aparece en la descripción e impacto tras retirarse la fuente de DarkForums; no se codifica T1190."
+ },
+ {
+  "id": "vecert-unerg-malconguerra2-claim-2026-11-19",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "fragmentos de respuestas API («CARNET_JSON» y «USERS_JSON») vinculados al subdominio valhalla.miunerg.com"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Subdominio web y respuestas API descritos en la ficha; sin confirmación técnica."
+ },
+ {
+  "id": "vecert-ciea-xvst-claim-2026-11-20",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Los dominios de correo corporativo aparecen como contenido de los datos, no como cuentas comprometidas."
+ },
+ {
+  "id": "ransomware-genica-lockbit5-claim-2026-11-21",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Listado en sitio extorsivo sin activo, volumen ni cifrado descrito."
+ },
+ {
+  "id": "vesinfiltro-constructores-api-exposure-2026-11-21",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "dos vulnerabilidades en endpoints sin autenticación de la plataforma Constructores"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Exposición por endpoints sin autenticación; ninguna fuente describe explotación por un actor, por lo que no se codifica T1190."
+ },
+ {
+  "id": "vecert-sugima-x293-claim-2026-11-22",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "vecert-sugima-x-20261122",
+     "quote": "una presunta filtración del sistema SUGIMA"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-intt-alexg4cvv2-claim-2026-11-23",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "kalir-intt-30m-20261123",
+     "quote": "Base de datos del INTT de Venezuela (gob.ve) con 30 millones de líneas"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las contraseñas recuperadas en texto plano solo aparecen en la descripción; no se codifica T1110.002."
+ },
+ {
+  "id": "vecert-ipasme-x293-claim-2026-11-23",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "vecert-ipasme-x-20261123",
+     "quote": "alleged IPASME 1.1M database leak"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-ucv-terroahover-claim-2026-11-23",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "vecert-ucv-terroahover-x1-20261123",
+     "quote": "sistemas del Vicerrectorado e información de pagos de la UCV"
+    }
+   },
+   {
+    "asset_type": "email",
+    "primary": false,
+    "evidence": {
+     "where": "description",
+     "quote": "1.383 cuentas de correo institucionales ucv.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "ransomware-sisalud-rhysida-claim-2026-11-28",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "fijando un plazo de 6 a 7 días antes de divulgar los archivos"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/data_leak",
+    "evidence": {
+     "where": "source",
+     "source_id": "venarix-sisalud-rhysida-20261128",
+     "quote": "en las muestras visibles en el portal de Rhysida aparecen nombres, apellidos, cédulas"
+    }
+   }
+  ],
+  "note": "Sin cifrado descrito en fuentes; no se codifica T1486."
+ },
+ {
+  "id": "vecert-mincyt-x00x01x00-claim-2026-11-28",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La extracción de llaves de firma del CSICE es un reclamo separado de otro actor y sin método; no se codifica T1552.004."
+ },
+ {
+  "id": "vecert-saime-biometric-ransomware-2026-11-29",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "eldiario-saime-20261214",
+     "quote": "la puesta en venta de la presunta base biométrica del SAIME"
+    }
+   },
+   {
+    "asset_type": "internal_system",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-saime-x-20261129",
+     "quote": "el cifrado de sistemas del SAIME"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1486",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-saime-x-20261129",
+     "quote": "alegando el cifrado de sistemas del SAIME"
+    },
+    "note": "Afirmación exclusiva del actor; el cifrado no cuenta con confirmación oficial ni verificación forense."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "malicious_code/infected_system",
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-saime-x-20261129",
+     "quote": "alegando el cifrado de sistemas del SAIME"
+    }
+   }
+  ]
+ },
+ {
+  "id": "vecert-sigesp-alcaldias-blackhex-2026-11-29",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "vesinfiltro-sigesp-20261129",
+     "quote": "Documenta la desfiguración de sigesp.sigat.net, gran-sabana.sigatplus.net y alcaldiaccs.sigatplus.net"
+    }
+   },
+   {
+    "asset_type": "database",
+    "primary": false,
+    "evidence": {
+     "where": "description",
+     "quote": "acceso a bases de datos administrativas de la Alcaldía de Caracas"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "vesinfiltro-sigesp-20261129",
+     "quote": "Documenta la desfiguración de sigesp.sigat.net, gran-sabana.sigatplus.net y alcaldiaccs.sigatplus.net"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El acceso a bases de datos municipales es solo un reclamo no confirmado; no se añade efecto secundario."
+ },
+ {
+  "id": "vecert-bcv-intranet-threat-2026-12-01",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "vecert-bcv-hr-x-20261201",
+     "quote": "la ruta interna enlineaconrh.intra.bcv.org.ve/rhcs/"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-psuv-cne-saime-consolidation-2026-12-01",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "kalir-psuv-cne-20261205",
+     "quote": "Base de datos de Venezuela con identidad, votación y estructura del PSUV filtrada"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-uba-livv-claim-2026-12-03",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-credicard-pos-blackhex-claim-2026-12-04",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "compromiso de una plataforma venezolana de puntos de venta vinculada a Credicard"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El presunto robo de datos de tarjetas no describe método; no se codifican técnicas."
+ },
+ {
+  "id": "el-diario-cms-intrusion-2026-12-05",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "Compromiso confirmado de cuentas de editores/autores del CMS de eldiario.com"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1136",
+    "tactic": "persistence",
+    "evidence": {
+     "where": "source",
+     "source_id": "eldiario-intrusion-statement-20261205",
+     "quote": "Documentó la creación del usuario edreconmcwwzj3v"
+    }
+   },
+   {
+    "attack_id": "T1078",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "eldiario-intrusion-statement-20261205",
+     "quote": "el acceso no autorizado a perfiles de editores/autores"
+    },
+    "note": "Uso de perfiles legítimos comprometidos; el modo de obtención no se describe."
+   },
+   {
+    "attack_id": "T1485",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "eldiario-intrusion-statement-20261205",
+     "quote": "la eliminación permanente de cinco publicaciones"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/unauthorised_information_modification",
+    "evidence": {
+     "where": "source",
+     "source_id": "eldiario-intrusion-statement-20261205",
+     "quote": "la eliminación permanente de cinco publicaciones"
+    }
+   }
+  ]
+ },
+ {
+  "id": "vecert-aviacion-militar-blackhex-claim-2026-12-05",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "lapatilla-aviacion-20261206",
+     "quote": "atacaron servidor con datos de aeronaves y oficiales"
+    }
+   },
+   {
+    "asset_type": "documents",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "lapatilla-aviacion-20261206",
+     "quote": "mencionando AVIACION_2026.rar y Sanciones_2026.rar"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-bcv-10k-db-claim-2026-12-06",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "kalir-bcv-10k-20261206",
+     "quote": "Base de datos del Banco Central de Venezuela filtrada gratis"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-ucv-forum-listings-2026-12-06",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "atribuyendo bases de datos a la Universidad Central de Venezuela"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-saren-pdfs-blackhex-claim-2026-12-07",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "vecert-saren-x-20261207",
+     "quote": "la presunta extracción de 985.000 PDFs del SAREN"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1190",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-saren-x-20261207",
+     "quote": "mediante una presunta vulnerabilidad IDOR"
+    },
+    "note": "Afirmación exclusiva del actor; vulnerabilidad IDOR sin confirmación oficial ni verificación forense."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-milicia-dbhunter-x293-claim-2026-12-09",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "atribuyendo bases de datos a la Milicia Bolivariana"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-sipred-x293-claim-2026-12-09",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "referente al sistema de prestaciones dinerarias de la Tesorería de Seguridad Social"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-digitel-svlazvr33-claim-2026-12-11",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "undercode-digitel-20261212",
+     "quote": "threat actor claims full 2026 customer database"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-inac-sigesa-blackhex-claim-2026-12-11",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "señalando específicamente el subdominio sigesa.inac.gob.ve"
+    }
+   },
+   {
+    "asset_type": "database",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-inac-x-20261211",
+     "quote": "acceso a bases de datos y servidores del INAC"
+    }
+   },
+   {
+    "asset_type": "internal_system",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-inac-x-20261211",
+     "quote": "acceso a bases de datos y servidores del INAC"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1078",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-inac-x-20261211",
+     "quote": "a partir de una supuesta configuración publicada por error con contraseñas"
+    },
+    "note": "Afirmación exclusiva del actor sobre contraseñas en configuración expuesta."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La inyección SQL solo aparece en la descripción, no en una fuente; no se codifica T1190."
+ },
+ {
+  "id": "vecert-profitbi-captainzap-claim-2026-12-12",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "exposición de una tabla de clientes (dimclientes)"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-mppeu-becas-exiliados-claim-2026-12-13",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "vecert-mppeu-x-20261213",
+     "quote": "un presunto volcado SQL del Programa de Becas Universitarias del MPPEU"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-tachira-blackhex-claim-2026-12-16",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-tachira-x-20261216",
+     "quote": "haber tomado el control de gacetas, recibos, fideicomisos, sirta, geoportal y obras en tachira.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Reclamo de control de subdominios sin método descrito."
+ },
+ {
+  "id": "vecert-mppe-planificacion-soulhem-claim-2026-12-17",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "kalir-planificacion-sqx-20261219",
+     "quote": "Base de datos del Ministerio de Planificación de Venezuela a la venta (sqx)"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-alcaldia-paez-soulhem-claim-2026-12-18",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "facturación, comprobantes PDF y referencias bancarias"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-gobernacion-bolivar-blackhex-claim-2026-12-18",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "infraestructura web de la Gobernación del Estado Bolívar"
+    }
+   },
+   {
+    "asset_type": "internal_system",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "blackhex-bolivar-x-20261218",
+     "quote": "intranet.e-bolivar.gob.ve/login"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "#OpZeroCorruptionVzla",
+    "evidence": {
+     "where": "source",
+     "source_id": "cheo0607-bolivar-x-20261218",
+     "quote": "dentro de la campaña #BlackHexBrotherHood / #OpZeroCorruptionVzla"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "«TakeDown» no describe inundación ni DDoS; no se codifica T1498."
+ },
+ {
+  "id": "bcv-15gb-forum-title-2026-08-09",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-e5dc0aa1e0569e2de218ba7b",
+     "quote": "15 GB of scanned medical data obtained"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "n33-nelson-bocaranda-twitter-2011-09",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter reportada como afectada"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña N33",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-n33-nelson-bocaranda-twitter-2011-09-1",
+     "quote": "otra víctima de hackeo en la campaña N33"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Phishing y keylogging fueron hipótesis de la campaña general, no del caso; no se codifican técnicas."
+ },
+ {
+  "id": "rpc-system-compromise-manipulation-undated",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "deep-rpc-3a691bddb4e1d895797aa3d1",
+     "quote": "RPC-Venezuela is a digital cultural-heritage registration system"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "availability/outage",
+    "evidence": {
+     "where": "source",
+     "source_id": "deep-rpc-5983c5fbb9ce4a0a26bdb5b2",
+     "quote": "access failure and system unavailability"
+    }
+   },
+   {
+    "pair": "information_content_security/data_loss",
+    "evidence": {
+     "where": "source",
+     "source_id": "deep-rpc-5983c5fbb9ce4a0a26bdb5b2",
+     "quote": "reports missing information"
+    }
+   }
+  ],
+  "note": "«Improper manipulation» del sistema no especifica manipulación de datos; no se codifica T1565. Los efectos son alegados y su causa maliciosa no está establecida."
+ }
+]

@@ -1,0 +1,918 @@
+{
+  "items": [
+    {
+      "id": "_EiX-jHT4C-Z4-WBafQ2v",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El agregado de cien empresas de Ciudad Guayana no identifica actividades económicas que permitan asignar un sector concreto."
+    },
+    {
+      "id": "Ya_WJ4APD4JfqbsyCgCjz",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "100%Banco presta servicios bancarios; corresponde a finance por su actividad de intermediación financiera."
+    },
+    {
+      "id": "7r3_AHT1U3cEWFP89bB-c",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "360NET es un proveedor de conectividad y telecomunicaciones, no un desarrollador de software."
+    },
+    {
+      "id": "8rCqIKfWyRHkJfZSLRXAU",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Abras comercializa alimentos básicos; la venta minorista está comprendida en commerce_industry."
+    },
+    {
+      "id": "victim-atmb-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La ATMB es un centro de formación superior de la UMBV; se clasifica por su función educativa. La oferta académica de OPSU la incluye como localidad universitaria: https://loeu.opsu.gob.ve/descargar-reporte/?id_area=6"
+    },
+    {
+      "id": "victim-accion-solidaria",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Acción Solidaria es una organización de derechos humanos y apoyo social en salud; corresponde a civil_society por su identidad de ONG."
+    },
+    {
+      "id": "vAuJygCC4Bc7ZN7ZDqp-K",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "ABAE es la agencia estatal encargada de actividades espaciales; el registro identifica una agencia pública y no una empresa aeroespacial."
+    },
+    {
+      "id": "discovery-alcaldia-crespo",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Alcaldía de Crespo ejerce administración municipal en Lara, una función de gobierno local."
+    },
+    {
+      "id": "1mLW4Usb0ULUgIvxQRRCa",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Alcaldía de San Fernando constituye el ejecutivo municipal y su portal representa administración pública local."
+    },
+    {
+      "id": "VWM3eCYTfhgkr-C2wr3J7",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Alcaldía de Montalbán administra el municipio; el uso de una cuenta bancaria en el incidente no cambia su sector."
+    },
+    {
+      "id": "zNi3V1xIVQN5mbxPvLq87",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Alcaldía de Libertador de Caracas es una autoridad municipal, aunque el portal sea el objetivo tecnológico del ataque."
+    },
+    {
+      "id": "discovery-municipio-guaicaipuro",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Alcaldía de Guaicaipuro y SATGUAICA corresponden a gestión municipal y tributaria local, ambas gubernamentales."
+    },
+    {
+      "id": "vJvRXx1eLKi2RZO6FqrpU",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Alimentos Serimar produce alimentos bajo la marca Yolo; su actividad encaja en comercio e industria alimentaria."
+    },
+    {
+      "id": "Nm3B9mYo_N9vZQ1_0adGq",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Amazing Global está identificada como prestadora de servicios de tecnología de la información."
+    },
+    {
+      "id": "hp-TpfNZ4Dp7rD7awWp3-",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Analítica.com es un medio periodístico; el compromiso de su Twitter afecta a la organización editorial."
+    },
+    {
+      "id": "FONXradYkhkYiqwTxqjJx",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Aporrea publica contenidos informativos como medio digital; su carácter no lucrativo no elimina su función editorial."
+    },
+    {
+      "id": "T_tRxcmrwVj84ZFTbSbIJ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Armada Bolivariana es el componente naval de las fuerzas armadas y corresponde a defense_security."
+    },
+    {
+      "id": "LfJ911ZSOwRIECv2XVIM8",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Armando.info es un medio de investigación periodística; los incidentes afectan sus servicios editoriales."
+    },
+    {
+      "id": "victim-antv-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "ANTV es un canal televisivo legislativo; su actividad de radiodifusión corresponde a media pese a su titularidad pública."
+    },
+    {
+      "id": "TL5p0R1i72Z_Qg3xMGcH1",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Asamblea Nacional es el órgano legislativo venezolano; la mención de Capitolio TV no redefine a la entidad como emisora."
+    },
+    {
+      "id": "pbgNtlCHzJ-qBdB_PvPN5",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Aviación Militar Bolivariana es un componente operativo de las fuerzas armadas, incluido en defense_security."
+    },
+    {
+      "id": "6yLbFCzSTKrn9hoAAgHyy",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "BT Travel ofrece servicios de agencia de viajes; la intermediación turística corresponde a commerce_industry."
+    },
+    {
+      "id": "ZkQvJl7irXnTvIfniKSzn",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Bancamiga es un banco universal; los datos de cuentas reportados pertenecen a una entidad financiera."
+    },
+    {
+      "id": "victim-bancaribe-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Bancaribe presta servicios de banca, actividad expresamente incluida en finance."
+    },
+    {
+      "id": "34ohorke1aogMVAZVAM4S",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El BCV es el banco central; la guía lo incluye en finance aunque sea público y algunos reclamos involucren datos médicos."
+    },
+    {
+      "id": "tEzRI--bEUdX9QTyWYwDF",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Banco Nacional de Crédito opera como banco universal; la afectación de BNC APP y BNCNET conserva ese sector financiero."
+    },
+    {
+      "id": "XNg-_MKEOiaDh547d8RWi",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "BANAVIH administra financiamiento de vivienda; su función financiera prevalece sobre la titularidad gubernamental."
+    },
+    {
+      "id": "E5ZLKigTrwntYBpRliZWg",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Banco Plaza es una institución bancaria y sus servicios pertenecen al sector finance."
+    },
+    {
+      "id": "YAxAHOPKov5TiSLCDDFaJ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Banco de Venezuela es una entidad bancaria estatal; se clasifica por la banca que realiza."
+    },
+    {
+      "id": "mQ4EnVu3TZ3C0sXM6uwtH",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "BANFANB es un banco vinculado a las fuerzas armadas; su función bancaria lo sitúa en finance."
+    },
+    {
+      "id": "It131sI4YVl1WKi0FDus9",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Bancrecer realiza actividad bancaria; la venta alegada de registros no altera su sector financiero."
+    },
+    {
+      "id": "victim-berenice-gomez",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Berenice Gómez es la periodista individual cuya cuenta fue tomada; la víctima no es una empresa periodística."
+    },
+    {
+      "id": "_wWZEM0igGVsyKz_801tL",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Billetera Móvil presta un servicio de pagos y billetera electrónica; los pagos están incluidos en finance."
+    },
+    {
+      "id": "nC0ZFy2iCxUKEgsDJJPfF",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "BAER opera infraestructura aeroportuaria en Porlamar; su titularidad estatal no cambia la actividad de transporte aéreo."
+    },
+    {
+      "id": "Can_64kxo4B9Dm7rumRl8",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Bolsa de Valores de Caracas es una infraestructura de mercados de capitales y pertenece a finance."
+    },
+    {
+      "id": "H-AljsodhqxI3fC9EQa1F",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "BranchCore Technology presta servicios de TI; corresponde a technology por su actividad empresarial."
+    },
+    {
+      "id": "2AH29oshUCRqqGKpW30pB",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Cervecería Regional elabora bebidas; la producción industrial alimentaria pertenece a commerce_industry."
+    },
+    {
+      "id": "yxURQNMM0iK6zz8EYSiQA",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Telares de Palo Grande fabrica productos textiles; corresponde al sector de manufactura y comercio."
+    },
+    {
+      "id": "xJ89vYJmJLiKewdJO8w0n",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Venezolana de Pinturas desarrolla actividad química y de fabricación de pinturas, incluida en commerce_industry."
+    },
+    {
+      "id": "nwutOY6QEz0JqHrZ7eUbv",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Seguros La Occidental es una aseguradora; los seguros están expresamente comprendidos en finance."
+    },
+    {
+      "id": "FpRb4m9y6vp-1wcaqJOgS",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "C.H. Express está identificada con transporte terrestre y ferroviario, una actividad propia de transport."
+    },
+    {
+      "id": "SF6KfTQnbzsarbJqyjkdO",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Bauxilum desarrolla minería y procesamiento de bauxita; se clasifica por su actividad industrial aunque sea estatal."
+    },
+    {
+      "id": "atomic-victim-cnve24",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CNVE24 aparece como plataforma de un medio digital, por lo que corresponde a media."
+    },
+    {
+      "id": "Yz4N0BjBXaELYh0K6-Xyx",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "COFAVIC es una organización de derechos humanos de familiares de víctimas y pertenece a civil_society."
+    },
+    {
+      "id": "KlzM-ChzOOVkKgyOE2gF9",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Caja de Ahorro del Ejército ofrece ahorro y financiamiento a sus miembros; la afiliación militar no transforma su función financiera."
+    },
+    {
+      "id": "victim-caraota-digital",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Caraota Digital es un medio de información digital; la redirección de su portal afecta a un servicio editorial."
+    },
+    {
+      "id": "S8RTg4H1ecfoC6rkFrOvz",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Cashea ofrece financiamiento al consumo; el uso de una aplicación no desplaza la actividad principal de crédito."
+    },
+    {
+      "id": "victim-cazadores-fake-news",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Cazadores de Fake News realiza verificación informativa y publica sus resultados; su función editorial justifica media."
+    },
+    {
+      "id": "nDifZsLq3Bj0tQKzHTiDh",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Cencozotti pertenece al ramo químico, una actividad comercial e industrial comprendida en commerce_industry."
+    },
+    {
+      "id": "victim-cencoex-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CENCOEX administra el régimen de comercio exterior y divisas como organismo público; no es un banco ni una casa de cambio comercial."
+    },
+    {
+      "id": "vPVWcqczIw4RJuvM907n1",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CNTI desarrolla y presta servicios de tecnologías de información; la instrucción lo incluye expresamente en technology."
+    },
+    {
+      "id": "kzxV3bux4B4a-o5wsVN2p",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CEACA es un centro de especialidades que presta atención sanitaria; corresponde a health."
+    },
+    {
+      "id": "Ezl7Wj6KgCeWJMPlwP5V3",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "NIC.ve gestiona infraestructura de nombres de dominio; la guía exige technology para esta entidad."
+    },
+    {
+      "id": "ym-kccASQfqxn9gYbGDQ_",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Comando Con Venezuela es una organización política; publicar resultados electorales no lo convierte en autoridad electoral."
+    },
+    {
+      "id": "sHo1VD9GgH7238g7OTk3M",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CEOFANB es el mando operacional de las fuerzas armadas y pertenece al sector defense_security."
+    },
+    {
+      "id": "UedOE4Q81MGHpcpsA3a1j",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Construtodo comercializa materiales de construcción; corresponde a comercio e industria."
+    },
+    {
+      "id": "LHAipQYsd-kNmOnHmQA-Q",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CONATEL es la autoridad reguladora de telecomunicaciones; pertenece a government como agencia pública."
+    },
+    {
+      "id": "FVGGJNz-QZJ5VuDrtc8p7",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CANTV opera redes y servicios telefónicos y de conectividad; su carácter estatal no modifica telecommunications."
+    },
+    {
+      "id": "ydMwE6nnPLw4AcKp6IcQl",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Conferencia Episcopal Venezolana es una organización religiosa, incluida expresamente en civil_society."
+    },
+    {
+      "id": "IdWX8tEyeQaKQrCZ0fTWb",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El conjunto de datos ciudadanos no identifica al organismo o empresa de origen; no permite deducir un sector de víctima."
+    },
+    {
+      "id": "_FziUJBVjQTKVZFM2Xz95",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El conjunto alegado corresponde específicamente a tarjetas de crédito y pagos, por lo que finance describe el ámbito conocido sin atribuir un banco."
+    },
+    {
+      "id": "cbtsWWLD3oSwxTiVF3Qbr",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Consejo Federal de Gobierno es una instancia de coordinación gubernamental, no una empresa de servicios."
+    },
+    {
+      "id": "f3L78NGkVQxlk0uei7ER6",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El CNE es la autoridad electoral nacional y la guía incluye las instituciones electorales en government."
+    },
+    {
+      "id": "zbhFx5cUEjNR6rLfhpEoM",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Consorcio Credicard procesa pagos y transacciones, una función expresamente comprendida en finance."
+    },
+    {
+      "id": "zxALJq4KbztqLcld3-mES",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El consulado venezolano en Madrid presta funciones consulares estatales; corresponde a government."
+    },
+    {
+      "id": "e2_ZMik7Rxt6cLLlTD-C-",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Contraloría General es el órgano de control fiscal de la administración pública nacional."
+    },
+    {
+      "id": "discovery-contraloria-barinas",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Contraloría de Barinas ejerce control fiscal regional; la oferta de acceso a su web afecta a una institución gubernamental."
+    },
+    {
+      "id": "-iRT4OCj_GT59sVYmofkN",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Coral figura como distribuidor comercial; esa función pertenece a commerce_industry."
+    },
+    {
+      "id": "-fyfQt8HAty4fgRKqwPeb",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Cordialito presta servicios de juegos de azar; el ocio comercial se encuadra en commerce_industry."
+    },
+    {
+      "id": "oM5N_rmUfxbfui_EhTXKH",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Toncan Digital está identificada como proveedora de servicios y suministros comerciales; el nombre Digital no demuestra actividad informática principal."
+    },
+    {
+      "id": "R_fi0hE68_yYshYMo0er0",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Digitel opera servicios de comunicación móvil e inalámbrica; corresponde a telecommunications."
+    },
+    {
+      "id": "l7phik1mCdUEFGfMfb2bK",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CORPOELEC presta el servicio eléctrico nacional; la propiedad estatal y las disputas sobre ataques no cambian energy_utilities."
+    },
+    {
+      "id": "8pwRLVQgId-VJN4MXguj-",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Fibex es un operador de telecomunicaciones y conectividad; el panel SmartOLT forma parte de esa operación."
+    },
+    {
+      "id": "-0TAM1-jnbB5E3nPv1T6l",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Prokompra desarrolla comercio minorista especializado; corresponde a commerce_industry."
+    },
+    {
+      "id": "followup-vnet-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VNET presta telecomunicaciones a abonados; los registros de contratos alegados pertenecen a esa actividad."
+    },
+    {
+      "id": "hN2tZGXVItQW4XikNPQ9d",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VTV es una televisora; se clasifica por su actividad de difusión de contenidos aunque sea gubernamental."
+    },
+    {
+      "id": "victim-correo-del-caroni",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Correo del Caroní es un medio informativo; tanto su portal como su identidad editorial pertenecen a media."
+    },
+    {
+      "id": "dZWUr9DkTqZPChyNIhDya",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Credix está identificada como entidad de financiamiento al consumo, actividad del sector finance."
+    },
+    {
+      "id": "C0zexlGE9QAPp3Ctkr8Ig",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CICPC es el cuerpo de investigación policial penal; las policías pertenecen a defense_security."
+    },
+    {
+      "id": "mqmuzIMH8fKamBU270Y8X",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El CPNB es un cuerpo policial nacional; corresponde a defense_security y no a administración pública general."
+    },
+    {
+      "id": "victim-directv-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DIRECTV distribuye televisión por suscripción como operador de telecomunicaciones; la entidad no es una redacción periodística."
+    },
+    {
+      "id": "discovery-datalink-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Datalink de Nueva Esparta está identificada como operadora de telecomunicaciones; los registros alegados se vinculan a ese proveedor."
+    },
+    {
+      "id": "Y1gjCvb4G94z6Ped8JxIi",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La entidad recoge el reclamo atribuido a Smartmatic, proveedor de tecnología electoral; technology describe la actividad alegada sin validar la brecha desmentida."
+    },
+    {
+      "id": "iAeEBVbtsPCCSy9lmRNY_",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Daycohost presta alojamiento y servicios de TI; la actividad de hosting corresponde a technology pese a la razón social Telecom."
+    },
+    {
+      "id": "victim-despegar-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Despegar intermedia servicios turísticos en línea; es una agencia de viajes, clasificada en comercio y servicios."
+    },
+    {
+      "id": "1vKHL0WG6n524QMna53U2",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Destilerías Unidas fabrica bebidas destiladas; la producción de bebidas se incluye en commerce_industry."
+    },
+    {
+      "id": "victim-diario-panorama",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Diario Panorama es un medio periodístico y el dominio suplantado representa su actividad editorial."
+    },
+    {
+      "id": "otkya2SH9pzm4quxp6WzN",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DGCIM realiza contrainteligencia militar; inteligencia y fuerzas de seguridad están incluidas en defense_security."
+    },
+    {
+      "id": "yNlF-h_KBFUJ1dIRKzOtK",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Districueros el Canguro realiza comercio minorista especializado; corresponde a commerce_industry."
+    },
+    {
+      "id": "discovery-unnamed-agriculture-gov-web-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Aunque no se identifica el organismo agrícola concreto, el objetivo está descrito como dominio gubernamental; government conserva ese ámbito conocido."
+    },
+    {
+      "id": "-Xp37HpaKLYm6LgyNIJHg",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Droguería Nena distribuye productos farmacéuticos; la guía incluye la distribución farmacéutica en commerce_industry."
+    },
+    {
+      "id": "FzjmyF5mgEguzcJ7YMXhO",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "EPK es una empresa de comercio minorista especializado; corresponde a commerce_industry."
+    },
+    {
+      "id": "c2QM7sWXwHm4e3ZSzeeMW",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Ejército Bolivariano es un componente de las fuerzas armadas; defense_security es el sector explícito para esas fuerzas."
+    },
+    {
+      "id": "W47_dU8Zj1bTR1DjpF5zo",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Cambur es un medio de comunicación y sus servidores sostienen un portal informativo."
+    },
+    {
+      "id": "23UkYWqYEozqgxt_UT_xR",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Diario publica información periodística; el DDoS reportado afecta a un medio digital."
+    },
+    {
+      "id": "victim-el-nacional",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Nacional es una organización periodística; los incidentes contra sus lectores y contenido no cambian el sector editorial."
+    },
+    {
+      "id": "BAGCEL0H0arT6PwC69k3q",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Pitazo es un medio informativo; bloqueos, phishing y ataques a su alojamiento afectan su actividad periodística."
+    },
+    {
+      "id": "c2oM9DFu9CZbsoIt4hryX",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Universal es un periódico; el uso fraudulento de su cuenta de Twitter no cambia la identidad editorial de la víctima."
+    },
+    {
+      "id": "qpez386F4j2dmtA20K6Re",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La embajada venezolana en Austria es una representación diplomática del Estado y pertenece a government."
+    },
+    {
+      "id": "kvzb8gClrbw-XzekYRqCZ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La embajada en Noruega ejerce funciones diplomáticas venezolanas; corresponde a administración pública exterior."
+    },
+    {
+      "id": "oLu8oA5IDoOYbmNNOe7iI",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La embajada en Polonia representa al Estado venezolano; su portal institucional pertenece al sector government."
+    },
+    {
+      "id": "discovery-laboratorio-vargas-unresolved",
+      "verdict": "change",
+      "changes": {
+        "sector": "unknown"
+      },
+      "justification": "El registro mantiene sin resolver la identidad de Laboratorio Vargas y no aporta dominio ni actividad. La alegación de datos médicos no basta para identificar un prestador sanitario y distinguirlo de una empresa farmacéutica."
+    },
+    {
+      "id": "iOGLQZkedse2L2W9WwkWt",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Estar Seguros es una compañía aseguradora; la actividad de seguros pertenece a finance."
+    },
+    {
+      "id": "discovery-bolipuertos-extranet",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La extranet pertenece a Bolipuertos, operador portuario; su actividad corresponde a transport aunque el reclamo también mencione datos de SAIME."
+    },
+    {
+      "id": "victim-funvisis-estudiosydesastres-ve",
+      "verdict": "change",
+      "changes": {
+        "sector": "education"
+      },
+      "justification": "FUNVISIS realiza investigación sismológica y estudios de desastres. La guía incluye investigación en education; su adscripción estatal no convierte su actividad científica principal en administración general. Fuente institucional: https://linktr.ee/funvisis"
+    },
+    {
+      "id": "h6Vf2ToCabkUfuNC2_Dkl",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "FamilyBox.Store realiza venta minorista de alimentos; corresponde al comercio alimentario en commerce_industry."
+    },
+    {
+      "id": "UzC4oOKTMjwor5Y6EF5jI",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "FarmaPatria distribuye productos farmacéuticos; la guía asigna esa actividad a commerce_industry aunque la entidad sea pública."
+    },
+    {
+      "id": "0JYt4Yq-9KU2WwtE6TjMu",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Farmatodo opera farmacias minoristas; se clasifica como comercio y no como proveedor de atención clínica."
+    },
+    {
+      "id": "discovery-fvf-ve",
+      "verdict": "change",
+      "changes": {
+        "sector": "civil_society"
+      },
+      "justification": "La FVF es una asociación deportiva que organiza el fútbol venezolano, por lo que civil_society describe mejor su función asociativa que other. Su perfil institucional la identifica como asociación: https://ve.linkedin.com/company/federaci%C3%B3n-venezolana-de-f%C3%BAtbol"
+    },
+    {
+      "id": "SfwU-b5cd8RXv_CrVY-Zy",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ferretería EPA comercializa artículos ferreteros y de construcción; corresponde al comercio minorista."
+    },
+    {
+      "id": "victim-fona-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "FONA administra políticas y recursos públicos antidrogas; no está identificado como cuerpo policial operativo."
+    },
+    {
+      "id": "mrWQ1nrFq3nKsy5Optvyt",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "FOGADE garantiza y protege depósitos bancarios; esa función pertenece al sistema financiero aunque el fondo sea público."
+    },
+    {
+      "id": "njw2P67eeUfOMX-_zh5AL",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "FONDONORMA presta servicios profesionales de normalización y certificación de calidad; esa actividad de servicios empresariales encaja en commerce_industry."
+    },
+    {
+      "id": "-U0ZklreOm7v_B_uGacLm",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La FANB reúne las fuerzas armadas venezolanas; la guía la sitúa inequívocamente en defense_security."
+    },
+    {
+      "id": "ymFTGyMm9t334Pw0kS--X",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CENDITEL desarrolla e investiga tecnologías libres y presta servicios de TI; su especialización tecnológica sostiene technology."
+    },
+    {
+      "id": "cMcV5ANlDP_jJIo2wDlFj",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Escuela Venezolana de Planificación es una entidad de formación; su actividad educativa corresponde a education aunque sea pública."
+    },
+    {
+      "id": "victim-ciara-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CIARA es una fundación estatal de desarrollo agrícola que ejecuta programas públicos; no figura como explotación agrícola comercial."
+    },
+    {
+      "id": "Oet3MSSQI_u-Pi7Tjl2y5",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Pastas Allegri fabrica productos alimenticios; la manufactura de alimentos se incluye en commerce_industry."
+    },
+    {
+      "id": "discovery-goal-empresas",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "GOAL Empresas desarrolla el software de gestión SIENI y ofrece sistemas en la nube, lo que sostiene technology junto a su consultoría. Fuente: https://www.goalempresas.com/"
+    },
+    {
+      "id": "xqmruEx72pvio9HbXvPEs",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "General de Alimentos Nisa produce alimentos bajo GENICA; corresponde a industria alimentaria."
+    },
+    {
+      "id": "discovery-gianbo-fireworks-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Gianbo Fuegos Artificiales comercializa productos pirotécnicos; esa actividad comercial encaja en commerce_industry."
+    },
+    {
+      "id": "RhijADMHc-YmV7SbH7SjI",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Globovisión es una televisora de noticias; el error de su portal no altera su clasificación como medio."
+    },
+    {
+      "id": "Rg7pYfQXt9gHUlaafLe_h",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Gobernación de Carabobo ejerce administración regional, comprendida en government."
+    },
+    {
+      "id": "discovery-gobernacion-sucre",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Gobernación de Sucre es el ejecutivo del estado y el archivo alegadamente alterado pertenece a su administración."
+    },
+    {
+      "id": "Pdh-eg3-wEdxvJiFPRFui",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La Gobernación del Táchira administra el estado; su portal representa una autoridad regional."
+    },
+    {
+      "id": "k4h3j6kJM7vXuzpnexWIq",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El objetivo agregado Gobierno de Venezuela corresponde a administración pública; la referencia aislada a SEBIN no redefine todo el agregado."
+    },
+    {
+      "id": "vx5oGmbKNz4X7HJ9LKoP7",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El conjunto de sitios oficiales de #OpVenezuela 2014 está identificado como gubernamental, suficiente para government sin precisar cada organismo."
+    },
+    {
+      "id": "victim-gdc-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Gobierno del Distrito Capital es una autoridad territorial de administración pública."
+    },
+    {
+      "id": "MEDFefmoM8ZD0qre-97LS",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Granja Alconca está identificada con producción alimentaria; corresponde a commerce_industry por su actividad agroalimentaria."
+    },
+    {
+      "id": "sBo21ikyqLrLBOupPiXA7",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Grupo MAKLER desarrolla actividad de seguros, incluida en finance y no en comercio general."
+    },
+    {
+      "id": "iN04pAQIaGKjjm0vJ2nnl",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Grupo Serex integra producción alimentaria y nutrición animal con logística; el grupo agroindustrial completo encaja en commerce_industry. Fuente: https://www.gruposerex.com/grupo"
+    },
+    {
+      "id": "s1oBTvT7RFhpS9MQL0mfW",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Updrone figura como empresa privada aeroespacial; la actividad industrial no implica que sea una fuerza armada o cuerpo de seguridad."
+    },
+    {
+      "id": "b_AgGiTh1BTV5qivxYUlp",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Grupo Vargas es una empresa farmacéutica; la actividad industrial y comercial de productos corresponde a commerce_industry, sin evidencia aquí de atención clínica."
+    },
+    {
+      "id": "_ad4475Im3ao3o8ZL2tMV",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Grupo de Clínicas IDB presta servicios clínicos y atención sanitaria; corresponde a health."
+    },
+    {
+      "id": "p6uO_dKgH7AG57b5jtoC4",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Hidrolara presta servicios de agua; la guía incluye agua en energy_utilities pese a la titularidad pública."
+    },
+    {
+      "id": "HlC558HUPNThUVo7McHou",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La cuenta afectada es la de Humberto Prado Sifontes como persona; su vinculación con el OVP no convierte al individuo en ONG."
+    },
+    {
+      "id": "intech-instrumentos-y-equipos-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "INTECH comercializa instrumentación y equipos industriales; corresponde a comercio e industria, no a software por su nombre."
+    },
+    {
+      "id": "uByX4PfAYoHq04aeJ2SxW",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "IVOO Electronics es un minorista de electrónica; vender productos tecnológicos sigue siendo comercio minorista."
+    },
+    {
+      "id": "victim-ibeyise-pacheco",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ibéyise Pacheco es una periodista individual cuya cuenta de Twitter fue tomada; corresponde a individuals."
+    },
+    {
+      "id": "v0YaUI3mLdYg_moue6gfw",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Inproceca produce cereales bajo la marca Avelina; su plataforma tecnológica sirve a una industria alimentaria."
+    },
+    {
+      "id": "WsoKYvi5cps8xFB1453kO",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Industrias Iberia fabrica productos alimenticios; corresponde a commerce_industry."
+    },
+    {
+      "id": "military-infrastructure-ve-unidentified",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Aunque la instalación no está individualizada, el objetivo se identifica como infraestructura militar; defense_security conserva la actividad conocida."
+    },
+    {
+      "id": "victim-tax-stamp-system-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El sistema de timbres fiscales de Miranda/Carabobo sirve a administración tributaria regional; la atribución territorial incierta no cambia government."
+    },
+    {
+      "id": "GCYwVgsKnqckIP0Bu7wEg",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La institución no tiene nombre confirmado, pero el objetivo se identifica como banco venezolano; finance refleja el tipo de entidad conocido."
+    },
+    {
+      "id": "audit-row91-victim-iaim",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "IAIM opera el aeropuerto de Maiquetía y sus servicios aeroportuarios; esa actividad corresponde a transport."
+    },
+    {
+      "id": "weiUHsqgOjUm8F2iNwQQ6",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "INCES imparte capacitación técnica y vocacional; su función educativa prevalece sobre su carácter de instituto público."
+    },
+    {
+      "id": "Gu1pv8pXVmPwkTgkr3Rrg",
+      "verdict": "change",
+      "changes": {
+        "sector": "government"
+      },
+      "justification": "El INH es un instituto público que administra los hipódromos nacionales y su sistema de apuestas. La instrucción incluye agencias e institutos administrativos en government; no es una empresa privada de ocio."
+    },
+    {
+      "id": "Sjvd9s2mHj9v3J_mRg6_l",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "INPSASEL es la autoridad pública de prevención y seguridad laboral; su función reguladora lo distingue de un prestador clínico."
+    },
+    {
+      "id": "gV8j37GmTrNkbqWeBUvQu",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "INTT regula el transporte y administra licencias y registros; corresponde a government como autoridad, no a operador de transporte."
+    },
+    {
+      "id": "discovery-inea-ve",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "INEA ejerce autoridad administrativa sobre espacios acuáticos y navegación; es un organismo gubernamental, no una naviera."
+    },
+    {
+      "id": "discovery-insopesca",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "INSOPESCA es el instituto público de gestión del sector pesquero y acuícola; la actividad reguladora corresponde a government."
+    }
+  ]
+}

@@ -1,0 +1,1469 @@
+[
+ {
+  "id": "goal-empresas-data-offer-2023-04-26",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-acef27056446d21f0ff1a69b",
+     "quote": "“Database Leaked Goalempresas.com”, formato SQL"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Solo reclamo; sin método de acceso ni técnica descrita."
+ },
+ {
+  "id": "diario-panorama-domain-impersonation-2023-05-03",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público panorama.com.ve, no controlado por la víctima según su comunicado"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Suplantación de marca en un portal no controlado por la víctima; las fuentes no describen el mecanismo de control del dominio, por lo que no se codifica técnica."
+ },
+ {
+  "id": "Hfe-CbghBy43rhmmfR1mw",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El actor alega una configuración errónea del Sistema Patria; ninguna fuente describe el activo como base de datos ni el método en términos ATT&CK."
+ },
+ {
+  "id": "gA28R8GIKXbbXHuY5xZIl",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público del Ministerio Público"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "L4v4mjz1NneTjG1c_tMBC",
+     "quote": "NTN24 reported apparent alteration of the Ministerio Público public website"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El Vigilante dice que el portal no abría normalmente, pero no se describe como una interrupción distinta de la desfiguración; no se añade efecto secundario."
+ },
+ {
+  "id": "aporrea-ddos-2023-05-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row117-aporrea-x-1655359953975250945",
+     "quote": "the official Aporrea account reported its website was being attacked through DDoS"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row117-aporrea-x-1655359953975250945",
+     "quote": "the official Aporrea account reported its website was being attacked through DDoS"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "No se describe método de inundación; se usa la técnica padre."
+ },
+ {
+  "id": "1trkXlpreSA-tiAAfFA5u",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público de Conviasa"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row118-800noticias-x-1655902920934604802",
+     "quote": "800 Noticias publicly reported that the Conviasa website had been altered"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "availability/outage",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row118-800noticias-x-1655902920934604802",
+     "quote": "the post said the airline website was down at that moment"
+    }
+   }
+  ]
+ },
+ {
+  "id": "vT6v3obnUnH4c1alcyngv",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Listado de 8BASE sin cifrado, sistema ni vector documentado; no se codifican técnicas."
+ },
+ {
+  "id": "sucre-site-marker-claim-2023-06-05",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-af4b6e652fcb7ff608b20105",
+     "quote": "Captura adjunta: edosucre.gob.ve/vz.txt"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-b4b22cac72596d6019c3a125",
+     "quote": "edosucre.gob.ve, has been defaced"
+    },
+    "note": "Afirmación de un observador apoyada en una captura atribuida al actor; solo afecta un archivo vz.txt."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La oferta de «WP 0day» en la captura no se vincula como método de este incidente."
+ },
+ {
+  "id": "el-nacional-whatsapp-phishing-2023-06-12",
+  "assets": [
+   {
+    "asset_type": "people",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-el-nacional-whatsapp-phishing-2023-06-12-1",
+     "quote": "a caller used El Nacional branding while contacting members of the outlet’s WhatsApp groups"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1598.004",
+    "tactic": "reconnaissance",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-el-nacional-whatsapp-phishing-2023-06-12-1",
+     "quote": "the caller requested an activation code under the pretext of continuing news and alert delivery"
+    }
+   },
+   {
+    "attack_id": "T1684.001",
+    "tactic": "stealth",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-el-nacional-whatsapp-phishing-2023-06-12-1",
+     "quote": "a caller used El Nacional branding while contacting members of the outlet’s WhatsApp groups"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "No se confirmó entrega de códigos ni toma de cuentas de WhatsApp."
+ },
+ {
+  "id": "rdn-whatsapp-impersonation-2023-07-21",
+  "assets": [
+   {
+    "asset_type": "people",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-41ab20c3273eaf3880e11d0c",
+     "quote": "intentos de personas desconocidas que usaban identidades de medios para solicitar información o códigos por WhatsApp"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1598",
+    "tactic": "reconnaissance",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-41ab20c3273eaf3880e11d0c",
+     "quote": "intentos de personas desconocidas que usaban identidades de medios para solicitar información o códigos por WhatsApp"
+    },
+    "note": "El canal (llamada o mensaje) no se especifica; se usa la técnica padre."
+   },
+   {
+    "attack_id": "T1684.001",
+    "tactic": "stealth",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-40340e381e584f45c4412e33",
+     "quote": "nombra a RDN entre los medios que reportaron suplantación por WhatsApp"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vzT55FukOj3wYLicagotp",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público de SENCAMER (objetivo alegado)"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "-QPJWcdOrC6e8PAjnQ1E3",
+     "quote": "a target-specific screenshot that appears to show altered content at www.sencamer.gob.ve"
+    },
+    "note": "Basado en una captura sin cadena de custodia; el post del actor no declara explícitamente el hackeo."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "#TeamHDP es etiqueta del actor, no una operación nombrada."
+ },
+ {
+  "id": "correo-caroni-whatsapp-impersonation-2023-08-14",
+  "assets": [
+   {
+    "asset_type": "people",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-00aca2c2ab4844ae0a446373",
+     "quote": "integrantes de grupos de WhatsApp de Correo del Caroní reportaron llamadas del 14 de agosto que suplantaban al medio y solicitaban confirmar un código"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1598.004",
+    "tactic": "reconnaissance",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-00aca2c2ab4844ae0a446373",
+     "quote": "reportaron llamadas del 14 de agosto que suplantaban al medio y solicitaban confirmar un código"
+    }
+   },
+   {
+    "attack_id": "T1684.001",
+    "tactic": "stealth",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-00aca2c2ab4844ae0a446373",
+     "quote": "llamadas del 14 de agosto que suplantaban al medio"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "No se confirmó entrega de códigos ni toma de cuentas."
+ },
+ {
+  "id": "radio-fe-alegria-whatsapp-impersonation-2023-08-14",
+  "assets": [
+   {
+    "asset_type": "people",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-88c973887cfaad4225c87f6f",
+     "quote": "llamadas del 14 de agosto en las que se usaba la identidad del medio para solicitar códigos o información por WhatsApp"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1598.004",
+    "tactic": "reconnaissance",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-88c973887cfaad4225c87f6f",
+     "quote": "llamadas del 14 de agosto en las que se usaba la identidad del medio para solicitar códigos o información por WhatsApp"
+    }
+   },
+   {
+    "attack_id": "T1684.001",
+    "tactic": "stealth",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-88c973887cfaad4225c87f6f",
+     "quote": "se usaba la identidad del medio para solicitar códigos o información"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La advertencia del 8 de septiembre es contexto posterior y no se usa como evidencia."
+ },
+ {
+  "id": "qpev-whatsapp-impersonation-2023-08-16",
+  "assets": [
+   {
+    "asset_type": "people",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-b9eff61494c6992822ad5cf3",
+     "quote": "usaba la identidad del medio y estaba llamando a usuarios"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1684.001",
+    "tactic": "stealth",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-b9eff61494c6992822ad5cf3",
+     "quote": "un número/perfil no afiliado usaba la identidad del medio y estaba llamando a usuarios"
+    }
+   },
+   {
+    "attack_id": "T1598",
+    "tactic": "reconnaissance",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-025ba11c4d657b2527d56d3c",
+     "quote": "personas desconocidas usando identidades de medios para solicitar códigos o información por WhatsApp"
+    },
+    "note": "La solicitud de códigos procede de la síntesis de IPYS; la alerta de QPEV solo menciona llamadas."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "intt-40m-records-claim-2023-08-25",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-1ab50c8d1ac591d8f2a8ab20",
+     "quote": "hackearon “las base de datos del Intt”"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "availability/outage",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-1ab50c8d1ac591d8f2a8ab20",
+     "quote": "afirma “plataforma caída”"
+    }
+   }
+  ],
+  "note": "La caída de la plataforma es una afirmación no verificada difundida por VeBreaking."
+ },
+ {
+  "id": "cazadores-fake-news-ddos-2023-09-14",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row124-cazadores-x-1702374805490536740",
+     "quote": "the post said the site was temporarily inaccessible"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-cazadores-fake-news-ddos-2023-09-14-2",
+     "quote": "Freedom House records that Cazadores reported temporary site inaccessibility due to DDoS in September 2023"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El tráfico dirigido a un artículo corresponde al episodio previo, no a este."
+ },
+ {
+  "id": "la-gran-aldea-ddos-2023-11-23",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-la-gran-aldea-ddos-2023-11-23-1",
+     "quote": "the portal slowed and two articles became inaccessible"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1499.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-la-gran-aldea-ddos-2023-11-23-1",
+     "quote": "director Alejandro Hernández described automated requests targeting specific publications"
+    },
+    "note": "Inundación de solicitudes automatizadas a publicaciones concretas, descrita por la víctima; sin telemetría."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "iuta-alleged-database-2023-12-10",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-a60ec9e9727f9d2370decd4e",
+     "quote": "una base suya apareció en foros de filtraciones"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "AB3sc5BlpziNZ5XiZm5mT",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row126-concafe-statement-20240201",
+     "quote": "Digitel said it had preventatively blocked systems supporting some customer channels after an incident"
+    }
+   },
+   {
+    "asset_type": "documents",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row126-vesinfiltro-x-1757032196152479889",
+     "quote": "VE sin Filtro said files attributed to Digitel were published after the five-million-dollar demand"
+    }
+   },
+   {
+    "asset_type": "website",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "availability/outage",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row126-voa-20240202",
+     "quote": "Digitel acknowledged an incident and preventative blocking of systems supporting some customer channels"
+    }
+   }
+  ],
+  "note": "No se confirmó cifrado ni vector; la demanda de rescate de Medusa no basta para codificar técnicas."
+ },
+ {
+  "id": "EwWcUg5YIegfIpO7gTf0p",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "contenido del sitio web público"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "EfH1eDvOvPmW6TC_FgBKX",
+     "quote": "the capture proves public content modification"
+    }
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "#OPTerrorism",
+    "evidence": {
+     "where": "source",
+     "source_id": "EfH1eDvOvPmW6TC_FgBKX",
+     "quote": "the page alternated the markers #GlorySec and #OPTerrorism"
+    }
+   },
+   {
+    "name": "#OPVenezuela",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-abras-dailydarkweb-20260705",
+     "quote": "Daily Dark Web listed ABRAS, CA among sites GlorySec said it targeted during OPVenezuela"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "#OPVenezuela aquí es la campaña de GlorySec de 2024 según Daily Dark Web."
+ },
+ {
+  "id": "QoTNQH-qD5yafVso8todO",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "contenido del sitio web público"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "w7-yP0hfeVRX1RFmZionX",
+     "quote": "the capture supports public content alteration"
+    }
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "#OPTerrorism",
+    "evidence": {
+     "where": "source",
+     "source_id": "w7-yP0hfeVRX1RFmZionX",
+     "quote": "the page visibly alternated #GlorySec and #OPTerrorism markers"
+    }
+   }
+  ],
+  "secondary_rsit": []
+ },
+ {
+  "id": "1ouGjKkO9kM_2JneFNrs9",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "contenido del sitio web público"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "h83nXRa1__Dc-D91-NgGR",
+     "quote": "the archive supports public content modification"
+    }
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "#OPTerrorism",
+    "evidence": {
+     "where": "source",
+     "source_id": "h83nXRa1__Dc-D91-NgGR",
+     "quote": "the page alternated #GlorySec and #OPTerrorism markers"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "No se vincula a #OPVenezuela: el post agregado de Daily Dark Web no nombra a Touch Celular."
+ },
+ {
+  "id": "rQcv0TIwPnLhQtSvBLPaq",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público updrone.net; afectación no confirmada"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El actor afirma genéricamente que «explotó sistemas» sin indicar técnica; no se vincula a la campaña de agosto porque la relación no está demostrada."
+ },
+ {
+  "id": "KaUxFIx9PHUTIAWyM6l7T",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "presuntos sistemas o cuenta administrativa del PSUV"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El presunto material de cuenta y hash publicado no establece cómo se obtuvo ni que se usara; no se codifican técnicas."
+ },
+ {
+  "id": "N7IDaXgWTh6i_gqZASVYK",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "presuntos sistemas o cuenta administrativa del BCV"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El reclamo de obtención de credenciales no describe método ni uso; no se codifican técnicas."
+ },
+ {
+  "id": "L86NoJj8HVnZyXKLl0E7O",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "TnAk6N8Mh4NNDFJ0Y40AC",
+     "quote": "Inproceca/Avelina said it had been affected by the hacking of its entire technology platform"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Atribución Akira/RansomHub en conflicto y sin evidencia de cifrado; no se codifican técnicas."
+ },
+ {
+  "id": "portuguesa-al-dia-ddos-2023-ipys",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-portuguesa-al-dia-ddos-2023-ipys-1",
+     "quote": "IPYS reports that Portuguesa al Día was among five portals offline after DDoS attacks during 2023"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-portuguesa-al-dia-ddos-2023-ipys-1",
+     "quote": "IPYS reports that Portuguesa al Día was among five portals offline after DDoS attacks during 2023"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "sandy-aveledo-ddos-2023-ipys",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-sandy-aveledo-ddos-2023-ipys-1",
+     "quote": "the site of journalist Sandy Aveledo was among five portals offline after DDoS attacks during 2023"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-sandy-aveledo-ddos-2023-ipys-1",
+     "quote": "the site of journalist Sandy Aveledo was among five portals offline after DDoS attacks during 2023"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "2bhI3LRJ6nTy07BbhPWuI",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público tuticketvenezuela.com (aparente desfiguración)"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "--sOpJMdwWOywJ4Xbbpqu",
+     "quote": "the post attributes a web defacement to GlorySec on 28 May 2024"
+    }
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "#OPVenezuela",
+    "evidence": {
+     "where": "source",
+     "source_id": "ibjwxdot0s2k-o9aAgxV9",
+     "quote": "GlorySec apunta a sitios web venezolanos en la campaña #OPVenezuela"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "La lista reproducida en ese artículo incluye explícitamente TUTICKETVENEZUELA.COM."
+ },
+ {
+  "id": "YvNY4Ytg7xzP5-S27OeHl",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "una supuesta base de datos primaria en archivo .mdf según la captura de foro"
+    }
+   },
+   {
+    "asset_type": "user_device",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "un supuesto PC de King Bike según el reclamo"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1091",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "ZVy5VDebOKvjx_ZoVuLHJ",
+     "quote": "claiming an airdropped USB worm spread to 100 companies"
+    },
+    "note": "Solo afirmación del actor; ninguna fuente demuestra que King Bike recibiera la memoria USB."
+   },
+   {
+    "attack_id": "T1113",
+    "tactic": "collection",
+    "evidence": {
+     "where": "source",
+     "source_id": "ZVy5VDebOKvjx_ZoVuLHJ",
+     "quote": "KingBike PC screenshots were uploaded to GlorySecStorage after scavenging through its system"
+    },
+    "note": "Solo afirmación del actor."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La «campaña de gusano USB» no tiene nombre propio; no se registra como campaña."
+ },
+ {
+  "id": "O740EjEPPUgOUv0LihwoI",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "puntos de venta integrados y cajas"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Causa cibernética no establecida; no se codifican técnicas."
+ },
+ {
+  "id": "comanditos-phishing-2024",
+  "assets": [
+   {
+    "asset_type": "people",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-1272208c08d8d299afce9790",
+     "quote": "algunas personas comenzaron a registrarse inocentemente"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1598.003",
+    "tactic": "reconnaissance",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-278f78570f4bf31d23ba3bf9",
+     "quote": "Describe un formulario falso que imitaba al legítimo, pedía compartir el correo y añadía una pregunta sobre actividades de calle"
+    }
+   },
+   {
+    "attack_id": "T1684.001",
+    "tactic": "stealth",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-0872bb0a92226db9bac501c0",
+     "quote": "identifica @Comanditos_Vzla como suplantadora de @ComanditosVzla"
+    }
+   },
+   {
+    "attack_id": "T1585.001",
+    "tactic": "resource-development",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-278f78570f4bf31d23ba3bf9",
+     "quote": "registra promoción desde cuentas falsas"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "No se registra campaña: la «campaña de suplantación» no es una operación nombrada."
+ },
+ {
+  "id": "-xJr6GFj08-gSOkfw7Obk",
+  "assets": [
+   {
+    "asset_type": "network_infrastructure",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "GTqb4ruiIQ0_6oxk6N6DA",
+     "quote": "4,097 CANTV modems were disconnected on election day"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "GTqb4ruiIQ0_6oxk6N6DA",
+     "quote": "changing passwords, network settings and TR-069 to prevent remote reconfiguration"
+    },
+    "note": "Solo declaración atribuida a GhostSec reproducida por un medio."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "zI5xgWyHPz3Mk4IuJND7X",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "qHKwZMCKaDmqdfxJq5mD1",
+     "quote": "associated with safe.cne.gob.ve and sicofpe.cne.gob.ve login portals"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "qHKwZMCKaDmqdfxJq5mD1",
+     "quote": "remote port 53 to local port 80 behavior and concentration were assessed as likely indicative of an attempted DDoS"
+    },
+    "note": "Intento probable; no se confirmó indisponibilidad ni reflexión."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El reclamo posterior atribuido a Astra no se usa para técnicas porque no se vincula con la telemetría."
+ },
+ {
+  "id": "0kku5JSXz6cQz0XuoRoAD",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "base de datos asociada a ejercito.mil.ve, según el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La campaña de indisponibilidad de portales militares es un evento distinto y no se vincula."
+ },
+ {
+  "id": "3JnpV19wMCxKSjcw4DnaP",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público de INPSASEL"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "x5WbbC9JlmvABL_Oy2T1P",
+     "quote": "all information published at inpsasel.gob.ve between 30 and 31 July was unofficial"
+    },
+    "note": "El contenido alterado concreto no se publicó."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "IbISe63LmwqifGSslOdws",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público presidencia.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña Anonymous/Cyber Hunters contra portales del gobierno venezolano (2024)",
+    "evidence": {
+     "where": "source",
+     "source_id": "4SqyZRMxzKAruzbKyzLxL",
+     "quote": "El Estímulo names the Presidency portal in the Cyber Hunters list"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "El 65 % de denegación de servicio es un agregado oficial no asignable a este portal; no se codifica DDoS."
+ },
+ {
+  "id": "bmSXVuWY5VBnF6U9yJtf-",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público de resultados electorales resultadosconvzla.com"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las solicitudes mitigadas por WAF no se identifican como DDoS; el bloqueo por ISP es un evento separado."
+ },
+ {
+  "id": "pQcmzVHdaOhBiJ1COLl7h",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público carabobo.gob.ve, según el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "#CyberHuntersOp es la etiqueta del actor; ninguna fuente de este registro lo sitúa en una campaña nombrada."
+ },
+ {
+  "id": "6fGx1zfSylVhFQbf8ODGM",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "app.venapp.com, según el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña Anonymous/Cyber Hunters contra portales del gobierno venezolano (2024)",
+    "evidence": {
+     "where": "source",
+     "source_id": "deep-source-7e42bebd371b4cf9d932431f",
+     "quote": "The article includes VenApp in the claimed hacktivist target list"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "No se vincula a #OpVenezuela: la fuente de Check Point es solo contexto y no nombra el objetivo."
+ },
+ {
+  "id": "F6z03694W4m6BfsCNY8Yf",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público mp.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña Anonymous/Cyber Hunters contra portales del gobierno venezolano (2024)",
+    "evidence": {
+     "where": "source",
+     "source_id": "vk6u8tfs4uZLypHACc50d",
+     "quote": "explicitly lists the Ministerio Público among sites supposedly hacked in the Cyber Hunters/Anonymous campaign"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "La imagen genérica #OpFreeVenezuela de @AnonymousVene10 no reclama el hecho; no se vincula a esa operación."
+ },
+ {
+  "id": "IV20FXUkmhOG8ktTpCCmv",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "base de datos atribuida a la DGCIM, no autenticada"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "_a-UuLUjQohAGu5eJZQOv",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público del SENIAT; URL exacto no confirmado"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña Anonymous/Cyber Hunters contra portales del gobierno venezolano (2024)",
+    "evidence": {
+     "where": "source",
+     "source_id": "gz6cKzQgwJ9rIgy-nEVMx",
+     "quote": "names SENIAT among sites in the campaign list"
+    }
+   }
+  ],
+  "secondary_rsit": []
+ },
+ {
+  "id": "armada-database-forum-claim-2024-08-01",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-f38faa8c26ef829895185f43",
+     "quote": "un usuario de foro publicó una base vinculada a Armada"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La campaña de interrupción de portales militares es distinta y no se vincula."
+ },
+ {
+  "id": "iDKUp2AqJZ74hN_hRyyTQ",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público patria.org.ve, mencionado sin verificación"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña Anonymous/Cyber Hunters contra portales del gobierno venezolano (2024)",
+    "evidence": {
+     "where": "source",
+     "source_id": "pending-source-ebb4464138f16125390e7c52",
+     "quote": "social-media posts claimed the Plataforma Patria portal and other government sites were down during hacktivist campaign claims"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "No se vincula a #OpVenezuela: Check Point no nombra Patria."
+ },
+ {
+  "id": "iokDDdcnSNeqTLe9VmXjx",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público ucs.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña Anonymous/Cyber Hunters contra portales del gobierno venezolano (2024)",
+    "evidence": {
+     "where": "source",
+     "source_id": "zU_-OFRzAiRkYp79-qBmV",
+     "quote": "the post attachment visibly includes ucs.gob.ve and labels the set as pages attacked and hacked by cyber hunter"
+    }
+   }
+  ],
+  "secondary_rsit": []
+ },
+ {
+  "id": "laFbAljfAswiIYmvspnoK",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público asambleanacional.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña Anonymous/Cyber Hunters contra portales del gobierno venezolano (2024)",
+    "evidence": {
+     "where": "source",
+     "source_id": "lvYHXu_s9dRUBKRPyBrcv",
+     "quote": "the embedded @elorwelliano post presents an aggregate campaign list and its image includes Asamblea"
+    }
+   }
+  ],
+  "secondary_rsit": []
+ },
+ {
+  "id": "ztT5VUv3wIZMP1LfBXDkV",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público; dominio institucional tsj.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña Anonymous/Cyber Hunters contra portales del gobierno venezolano (2024)",
+    "evidence": {
+     "where": "source",
+     "source_id": "IlyXdpb8Xr_DDMvOVNrSa",
+     "quote": "explicitly names the Tribunal Supremo de Justicia among portals the outlet says it could not view"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Fuente: artículo de El Estímulo sobre la campaña de Anonymous y Cyber Hunters; no se vincula a #OpVenezuela porque ninguna fuente del registro lo nombra para el TSJ."
+ },
+ {
+  "id": "38mBgBtIPdLiMlBsVbFBR",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "uldFoSOR357_ONdoaxYp-",
+     "quote": "the publisher says it saw documents containing alleged government-employee personal and work-related information"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La relación con Cyber Hunters/Anonymous se describe como rumor; no se vincula campaña."
+ },
+ {
+  "id": "MrCwXMMNRaaUBHlX8KWno",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público de CONATEL"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña Anonymous/Cyber Hunters contra portales del gobierno venezolano (2024)",
+    "evidence": {
+     "where": "source",
+     "source_id": "jfX0sneOkuIx_ZCBlb2sx",
+     "quote": "documents the broader Anonymous/Cyber Hunters campaign claims"
+    }
+   }
+  ],
+  "secondary_rsit": []
+ },
+ {
+  "id": "conviasa-portal-claim-2024-08-02",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-0a112955ee8092114be6d625",
+     "quote": "Aviacionline citó usuarios que observaron el portal caído"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña Anonymous/Cyber Hunters contra portales del gobierno venezolano (2024)",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-1641cb3e93b4519027070ae1",
+     "quote": "Repetición contextual de la denuncia inicial de Conviasa en una lista de campaña"
+    }
+   }
+  ],
+  "secondary_rsit": []
+ },
+ {
+  "id": "v42LSGfpbVEBlqV9138Mb",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público cicpc.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña Anonymous/Cyber Hunters contra portales del gobierno venezolano (2024)",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row153-whitehunters-1819230517708882210",
+     "quote": "explicitly names cicpc.gob.ve among more than 325 sites it claims Cyber Hunters and Anonymous exploited"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "No se vincula a #OpVenezuela: Check Point no nombra el CICPC."
+ },
+ {
+  "id": "z1UOTv9AWk0dA6BlG_-sY",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web nominalmente atribuido a Interior/Justicia"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El arte de campaña del actor no nombra una operación y la fuente de la campaña de 325 sitios no menciona MPPRIJP."
+ },
+ {
+  "id": "a-jJuKjCJaR8D8DXeV6ON",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público de BANFANB"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña Anonymous/Cyber Hunters contra portales del gobierno venezolano (2024)",
+    "evidence": {
+     "where": "source",
+     "source_id": "kUOAmYWs3YeKkABn5yXZw",
+     "quote": "identifies BANFANB as a portal mentioned in the campaign target list"
+    }
+   }
+  ],
+  "secondary_rsit": []
+ },
+ {
+  "id": "FotKs7RhWfrYbMcY_xkMG",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "4IF2rm1fka8V0y-5fk2KF",
+     "quote": "explicitly claimed complete control of Billetera Móvil servers"
+    }
+   },
+   {
+    "asset_type": "email",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "4IF2rm1fka8V0y-5fk2KF",
+     "quote": "a Zimbra webmail interface at correo.billeteramovil.gob.ve"
+    }
+   },
+   {
+    "asset_type": "database",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "jUkacrmK_rT0hrNOjVUTt",
+     "quote": "claimed to have extracted a Billetera Móvil database"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Solo reclamos de actores; no se describe método de acceso."
+ }
+]

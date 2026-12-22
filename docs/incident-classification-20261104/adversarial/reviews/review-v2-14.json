@@ -1,0 +1,557 @@
+{
+  "batch": "14",
+  "reviews": [
+    {
+      "id": "n33-leonardo-padron-twitter-2011-09",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-n33-leonardo-padron-twitter-2011-09-1": "victim_or_authority"
+        }
+      },
+      "justification": "AP describes the password lockout, hostile tweets and Padrón’s own account of the loss of control, supporting account_takeover and A. CPJ additionally records that Padrón personally confirmed his stalled legal case; that preserved victim acknowledgement makes its origin victim_or_authority, while N33 remains a low-confidence claimant.",
+      "checked_sources": [
+        "audit-src-n33-leonardo-padron-twitter-2011-09-2",
+        "audit-src-n33-leonardo-padron-twitter-2011-09-1"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-n33-leonardo-padron-twitter-2011-09-2",
+          "quote": "Padron said it took him three days to block his own account. He also had to recoup email accounts that had been seized.",
+          "shows": "AP directly preserves the victim’s account of lost control and recovery."
+        },
+        {
+          "source_id": "audit-src-n33-leonardo-padron-twitter-2011-09-1",
+          "quote": "Gómez and Padrón both confirmed to CPJ that their legal cases have gone nowhere.",
+          "shows": "CPJ contacted the named victims and preserves their acknowledgement of the cases."
+        }
+      ],
+      "confidence": "high",
+      "notes": "IPYS was fetched but the saved text is raw PDF syntax, so its incident narrative could not be read. No inference about vector or government attribution is warranted."
+    },
+    {
+      "id": "n33-nelson-bocaranda-twitter-2011-09",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CPJ calls Bocaranda a hacking victim, but supplies no account-specific observation, interview or recovery record. That is a reported takeover, sufficient for the type but insufficient to show independent verification. The fetched IPYS document is raw PDF data, so it cannot resolve whether the contemporaneous target announcement became a completed takeover. Retain C with limited confidence.",
+      "checked_sources": [
+        "audit-src-n33-nelson-bocaranda-twitter-2011-09-1",
+        "audit-src-n33-nelson-bocaranda-twitter-2011-09-2"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-n33-nelson-bocaranda-twitter-2011-09-1",
+          "quote": "According to Torrealba, Bocaranda may have been targeted because amid a news blackout by the government, he was the first journalist to report that Chávez was suffering from cancer.",
+          "shows": "The explanation concerns a possible motive, not verification of a completed takeover."
+        },
+        {
+          "source_id": "audit-src-n33-nelson-bocaranda-twitter-2011-09-2",
+          "quote": "/MediaBox [0.0000 0.0000 354.3310 538.5830]",
+          "shows": "This is PDF object syntax; the cached response supplies no readable incident evidence."
+        }
+      ],
+      "confidence": "low",
+      "notes": "The IPYS response was retrieved successfully but is unreadable as article text. CPJ is a reported-victim identification, not demonstrated independent verification; do not assert a completed September 2 takeover."
+    },
+    {
+      "id": "n33-rocio-san-miguel-twitter-2011-09",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "AP identifies San Miguel’s hijacked Twitter account and records her reaction to the publication of personal material. Espacio Público’s table separately includes her in the September cases. The victim interview sustains A and account_takeover; neither page establishes an individual phishing lure or a forensic link to N33.",
+      "checked_sources": [
+        "audit-src-n33-rocio-san-miguel-twitter-2011-09-1",
+        "audit-src-n33-rocio-san-miguel-twitter-2011-09-2"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-n33-rocio-san-miguel-twitter-2011-09-1",
+          "quote": "\"It's a feeling of powerlessness,\" San Miguel told the AP. \"Without a doubt, they want to frighten and intimidate.\"",
+          "shows": "San Miguel directly acknowledges the incident and its intimidating effects."
+        },
+        {
+          "source_id": "audit-src-n33-rocio-san-miguel-twitter-2011-09-2",
+          "quote": "13 \n 06 de septiembre \n Rocío San Miguel \n Abogada \n 06 de septiembre",
+          "shows": "The case table supplies the victim name and date, without technical attribution."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "ndyqDVosKyKbue15tMLH5",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The live White_Hunters URL now returns a sensitive-content gate, and the archive fetch fails. Neither response displays the alleged CANTV dataset. The stored actor-specific claim still clearly describes a leak, so data_leak/C and low actor-claim attribution remain appropriate; this review cannot independently authenticate the graphic or the six-million figure.",
+      "checked_sources": [
+        "NN9cLeAwFDONG4LC9kJvJ"
+      ],
+      "unreachable_sources": [
+        "YlavszoS6J4Ne1ggCSsDP"
+      ],
+      "evidence": [
+        {
+          "source_id": "NN9cLeAwFDONG4LC9kJvJ",
+          "quote": "Sensitive Content\n This post is only available in the X app",
+          "shows": "The fetched page is a content gate and does not expose the incident evidence."
+        }
+      ],
+      "confidence": "low",
+      "notes": "HTTP retrieval succeeded for X, but the incident body is inaccessible; no image was checked."
+    },
+    {
+      "id": "netuno-claim-2026-09-14",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DWI explicitly says files were published as purported evidence and lists authentication keys and network configurations. That claimed disclosure makes data_leak preferable to access-only intrusion. Arepa names DWI as its source and expressly says the intrusion and files are unverified, so two publishers do not raise C to B. The two named actor links remain claims with low confidence.",
+      "checked_sources": [
+        "discovery-source-20f56275e22bec9a91baece6",
+        "discovery-source-76d7a188eb561324b7db7958"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-20f56275e22bec9a91baece6",
+          "quote": "The actor claims the attack targeted NetUNO’s main operations in Caracas, Venezuela, and published several files as purported evidence of the compromise.",
+          "shows": "The alleged publication of internal files supports the leak type, not independent corroboration."
+        },
+        {
+          "source_id": "discovery-source-76d7a188eb561324b7db7958",
+          "quote": "La intrusión, la autenticidad del material, el nivel de acceso obtenido y el alcance real del incidente no han sido verificados de forma independiente.",
+          "shows": "The article explicitly disclaims verification and remains a relay."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "noticiero-digital-ddos-2019-08-30",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "confirmed",
+        "source_origins": {
+          "atomic-source-d78cfde62341e9fa4f5f05b2": "victim_or_authority"
+        },
+        "evidence_reason_es": "El director de Noticiero Digital confirmó en una entrevista periodística la indisponibilidad del portal entre el 30 de agosto y el 3 de septiembre y la describió como DDoS; no se publicaron registros técnicos ni se estableció autoría.",
+        "evidence_reason_en": "Noticiero Digital’s director confirmed in a press interview that the portal was unavailable between August 30 and September 3 and described it as DDoS; no technical logs were published and authorship was not established."
+      },
+      "justification": "Crónica Uno quotes director Juan Eduardo Smith saying the page was inaccessible and off the air for nearly five days. A named victim spokesperson’s preserved statement is victim_or_authority under the cross-batch rule, even in a newspaper interview. Upgrade B to A; retain disruption/ddos as the reported effect and no actor link. Freedom House is derivative campaign context.",
+      "checked_sources": [
+        "atomic-source-d78cfde62341e9fa4f5f05b2",
+        "atomic-source-f62994d0d219d789eae802a5"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "atomic-source-d78cfde62341e9fa4f5f05b2",
+          "quote": "Eso nos llevó la base de datos a 100 %. Por supuesto, la página era inaccesible. El último fue el más fuerte en bastante tiempo. Nos sacó del aire casi cinco días completos",
+          "shows": "The director explicitly acknowledges the portal outage and its duration."
+        },
+        {
+          "source_id": "atomic-source-f62994d0d219d789eae802a5",
+          "quote": "According to an October 2019 report, the armed forces are likely behind the attacks, through coordination between CANTV and the Cyber Defense Room of CEOFANB.",
+          "shows": "Freedom House refers to another report, rather than supplying technical attribution evidence."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "nx4NOkggZBo1YjurOQKWj",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "f1MtIDn76_SPK8swB1A06": "victim_or_authority"
+        }
+      },
+      "justification": "Cashea’s own technical report explicitly identifies exfiltration and explains automated Merchant Web queries, establishing data_leak/A without authenticating the forum volume or alias. El Diario also directly quotes the company’s response, so calling that source a relay misses preserved first-party testimony. 2001 and Con-Café paraphrase the response without readable verbatim statement text; their relay status remains defensible.",
+      "checked_sources": [
+        "cashea-official-technical-report-2026",
+        "f1MtIDn76_SPK8swB1A06",
+        "HZ4ExcpeubsFzpSw1qi5V",
+        "b2ed24cf31e3511c9af9d"
+      ],
+      "unreachable_sources": [
+        "92fed252ed08cb972b99c",
+        "548e3db3d97e37d952584",
+        "QJ3kM9hrfWaCpFbCpGrwh",
+        "0ruHkqSbt6LfGpBG8MOhA",
+        "9c358545876631b0e668f",
+        "53d78edf1218cba7549f8"
+      ],
+      "evidence": [
+        {
+          "source_id": "cashea-official-technical-report-2026",
+          "quote": "El 21 de febrero de 2026 identificamos una exfiltración de datos asociada a nuestros usuarios y aliados comerciales.",
+          "shows": "The victim explicitly acknowledges exfiltration, satisfying confirmed."
+        },
+        {
+          "source_id": "f1MtIDn76_SPK8swB1A06",
+          "quote": "Las cuentas de nuestros usuarios y aliados no fueron vulneradas. Todos sus accesos y contraseñas están protegidos.",
+          "shows": "The outlet preserves a direct company statement limiting the affected assets."
+        },
+        {
+          "source_id": "HZ4ExcpeubsFzpSw1qi5V",
+          "quote": "Ante la difusión de esta información, el equipo de Cashea emitió un comunicado oficial confirmando el evento.",
+          "shows": "This is an article paraphrase, rather than the quoted company wording."
+        },
+        {
+          "source_id": "b2ed24cf31e3511c9af9d",
+          "quote": "Cashea admite una  filtración de data , pero lanza un mensaje de calma: las cuentas, claves y accesos están intactos.",
+          "shows": "The commentary paraphrases an admission but does not validate the forum figures."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "ok0hkugef_sg0tJv6QCs0",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The archived Ransomware.live entry associates farmatodo.com with Akira; Breachsense likewise labels the listing a claim and explicitly disclaims verification. Its credential statistics are expressly disconnected from the ransomware item. Extortion-brand listing therefore supports ransomware with leak RSIT and C, not proof of encryption, while the actor link stays low-confidence.",
+      "checked_sources": [
+        "1KzXh1kzuyhWk66W4pMP8",
+        "audit-row245-breachsense"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "1KzXh1kzuyhWk66W4pMP8",
+          "quote": "Group: \n akira \n Discovered by ransomware.live: 2025-01-31",
+          "shows": "The tracker records a listing under the Akira extortion brand."
+        },
+        {
+          "source_id": "audit-row245-breachsense",
+          "quote": "Breach claims on this page are published by threat actors and haven't been verified by Breachsense.",
+          "shows": "The tracker expressly says its victim claim is unverified."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "okXI2zOvXk-o1qPBtdR6l",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "PgCLQ8rGGTAcCMBAjOJuX": "victim_or_authority"
+        }
+      },
+      "justification": "The recovered teleSUR notice acknowledges the publishing-user compromise and Villegas acknowledges the short-lived website hack. Infobae describes the inserted political articles, supporting defacement, and directly quotes both victim notices; its relay label must therefore become victim_or_authority. A is sound, but the acknowledgement does not validate TeamHDP’s claimed continuing access.",
+      "checked_sources": [
+        "audit-row111-telesur-wayback-20230412034028",
+        "audit-row111-patricia-x-1645959194603048962",
+        "PgCLQ8rGGTAcCMBAjOJuX"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row111-telesur-wayback-20230412034028",
+          "quote": "La multiplataforma informativa teleSUR denuncia que este martes 11 de abril, en horas de la noche, se produjo el hackeo de su página web en español.",
+          "shows": "The archived victim publication explicitly acknowledges the website incident."
+        },
+        {
+          "source_id": "audit-row111-patricia-x-1645959194603048962",
+          "quote": "Esta noche han hackeado nuestra web en español por algunos minutos. Ya retomamos el control y trabajaremos en reforzar la seguridad de nuestros sitios",
+          "shows": "The president confirms the incident and recovery, not continuing hostile access."
+        },
+        {
+          "source_id": "PgCLQ8rGGTAcCMBAjOJuX",
+          "quote": "“ Fue hackeado un usuario que tenía facultades de publicación en nuestro portal de noticias ”.",
+          "shows": "Infobae preserves a direct first-party statement and should inherit victim origin."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "p5tNkLSwcRYS-w5hhzwqy",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The DarkForums URL returns 404, preventing reinspection of the original signatures and apparent records. 00sec’s CANTV section attributes the panel-access story to the hacker and describes the alleged 7,500 users and 4,000 devices without a validation method. Retain data_leak/C and relay origin; the unavailable primary prevents resolving individual co-claimant roles more confidently.",
+      "checked_sources": [
+        "9qvIvTu-i35LL4jXyBZCz"
+      ],
+      "unreachable_sources": [
+        "bGTN3tcj8rK4Rj3RH49u6"
+      ],
+      "evidence": [
+        {
+          "source_id": "9qvIvTu-i35LL4jXyBZCz",
+          "quote": "黑客声称通过协调攻击入侵了东部地区的Ubiquiti UISP管理面板，获取了7,500名用户完整个人档案、邮箱、电话及财务记录",
+          "shows": "The bulletin attributes the alleged UISP compromise and acquisition to the hacker rather than its own validation."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The original multi-alias signature cannot be rechecked at the failed forum URL. No operational sabotage is established."
+    },
+    {
+      "id": "pIBNukPRjrEvDna3HhDuH",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Pitazo’s current URL is blocked, but Espacio Público reproduces an account of simultaneous requests from over 1,800 IPs against three domains and identifies El Pitazo’s announcement as the underlying source. The dossier clearly describes that first-party notice, so the failed fetch alone does not warrant downgrading A. Retain DDoS disruption and the removal of the unknown-actor placeholder.",
+      "checked_sources": [
+        "HrR4eWXDIW2BbKmibx27Q"
+      ],
+      "unreachable_sources": [
+        "audit-elpitazo-ddos-20180629-primary"
+      ],
+      "evidence": [
+        {
+          "source_id": "HrR4eWXDIW2BbKmibx27Q",
+          "quote": "Los responsables del ataque tienen claro que el portal utiliza tres dominios distintos para burlar la censura: elpitazo.com, elpitazo.info y elpitazo.ml",
+          "shows": "The NGO describes the three targets in the reported denial-of-service episode."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The primary is inaccessible here. Espacio Público paraphrases rather than directly quotes the victim, so its relay origin remains appropriate. Its footnote has an inconsistent June date."
+    },
+    {
+      "id": "pQcmzVHdaOhBiJ1COLl7h",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "Y6U2rKAq9xx95wyOVClM8",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "The fetched Telegram page contains an embed instruction, not the post body or outage measurements. The dossier nevertheless clearly separates AnonymousVzla as publisher from CyberHuntersOp as the named operator. Preserve disruption/C, but classify the existing Anonymous link as facilitator rather than claimed perpetrator; no new Cyber Hunters link is invented.",
+      "checked_sources": [
+        "audit-src-anonymousvzla-carabobo-20260704"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-anonymousvzla-carabobo-20260704",
+          "quote": "data-telegram-post=\"AnonymousVzla/188\" data-width=\"100%\"",
+          "shows": "The wrapper identifies only the publishing channel; it exposes no independent observation."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The claim body is unavailable in the fetched wrapper. The stored claim names CyberHuntersOp; that actor link needs editorial review outside the permitted existing-link changes."
+    },
+    {
+      "id": "palpitar-instagram-claim-2022-12-15",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "atomic-source-5143abccd4638e64223a9e64": "victim_or_authority"
+        }
+      },
+      "justification": "Espacio Público quotes director Briceño describing the alternate account’s hacking and deletion, which supplies the direct acknowledgement needed for A. Its independent label should change to victim_or_authority. The X post only redirects readers to another account, so it supports the replacement channel but cannot by itself establish a takeover; the director’s interview sustains the reported type.",
+      "checked_sources": [
+        "atomic-source-5143abccd4638e64223a9e64",
+        "atomic-source-56829bf136eb024995d11734"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "atomic-source-5143abccd4638e64223a9e64",
+          "quote": "el 15 de diciembre «la cuenta alterna informó sobre un hackeo que la eliminó de raíz. Por segunda vez abrimos una cuenta oficial",
+          "shows": "The outlet preserves the director’s account of the December 15 hacking and deletion."
+        },
+        {
+          "source_id": "atomic-source-56829bf136eb024995d11734",
+          "quote": "Seguimos adelante \nSiga nuestra cuenta @palpitartrujillanooficial",
+          "shows": "The victim redirects its audience; this alone does not explain the loss of control."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "palpitar-instagram-claim-2022-12-20",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "atomic-source-06949e6610f601445ded59b9": "victim_or_authority"
+        },
+        "evidence_reason_es": "El director de Palpitar Trujillano declaró en una entrevista con una organización de libertad de expresión que la nueva cuenta fue hackeada el 20 de diciembre; no se publicaron datos técnicos del acceso.",
+        "evidence_reason_en": "Palpitar Trujillano’s director stated in an interview with a freedom-of-expression organization that the new account was hacked on December 20; no technical access data were published."
+      },
+      "justification": "The X response exposes only a sabotage hashtag, not the alleged statement inside the attachment. However, Espacio Público quotes Briceño specifically saying the new account was hacked on Tuesday the 20th. That supports retaining account_takeover/A rather than changing to disruption merely because of the communiqué’s wording; correct the source origin and base the reason on the readable interview.",
+      "checked_sources": [
+        "atomic-source-06949e6610f601445ded59b9",
+        "atomic-source-49945f88ccb5b908cd6cf6a2"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "atomic-source-06949e6610f601445ded59b9",
+          "quote": "Por segunda vez abrimos una cuenta oficial llamada Palpitar Trujillano Oficial y el martes 20 la hackearon», añadió Briceño.",
+          "shows": "The director explicitly calls the December 20 episode a hack of the account."
+        },
+        {
+          "source_id": "atomic-source-49945f88ccb5b908cd6cf6a2",
+          "quote": "#BastaDeSabotajeContraPalpitar \n 11:26 PM · Dec 20, 2022 from Valera, Venezuela",
+          "shows": "The public text establishes a dated protest but does not expose the attached communiqué."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "palpitar-instagram-claim-2022-12-25",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "atomic-source-52dc9ff4a559a0c4a8996325": "victim_or_authority"
+        },
+        "evidence_reason_es": "Una organización de libertad de expresión documentó la vulneración de la cuarta cuenta el 25 de diciembre y recogió el testimonio directo del director sobre los ataques; el texto recuperado del comunicado oficial no permite comprobar sus detalles técnicos.",
+        "evidence_reason_en": "A freedom-of-expression organization documented the compromise of the fourth account on December 25 and recorded the director’s direct testimony about the attacks; the recovered text of the official statement does not allow its technical details to be checked."
+      },
+      "justification": "Espacio Público records the fourth account’s compromise on December 25 and quotes Briceño acknowledging the attacks against his staff. That preserved victim testimony supports A and warrants changing the NGO source origin. The December 26 X response labels an official communiqué but does not transcribe its image, so the reason should avoid claiming this fetch verifies removal from search.",
+      "checked_sources": [
+        "atomic-source-52dc9ff4a559a0c4a8996325",
+        "atomic-source-5be692785ab22e8470e76ef8"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "atomic-source-52dc9ff4a559a0c4a8996325",
+          "quote": "«Se desconoce quién o quiénes están detrás de este vil saboteo a la libertad de expresión, a este ataque contra los 16 profesionales",
+          "shows": "The director directly acknowledges the campaign while saying its perpetrators are unknown."
+        },
+        {
+          "source_id": "atomic-source-5be692785ab22e8470e76ef8",
+          "quote": "Comunicado Oficial\n #YoSoyPalpitar \n 8:25 PM · Dec 26, 2022 from Valera, Venezuela",
+          "shows": "The fetched text confirms publication of a statement, but its image contents are absent."
+        }
+      ],
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "id": "patria-claim-2026-09-02",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DWI says the Patria corpus, provenance and scope have not been verified, and DDW explicitly repeats that limitation. A forum proof-of-concept offer is not evidence that either monitor checked the data. The reported acquisition and exposure support data_leak/C with relay origins; no verified attribution or basis for equating this corpus with the earlier offer appears in these pages.",
+      "checked_sources": [
+        "discovery-source-7d3a260a79576fc88492f884",
+        "discovery-source-dab85941080a58fea97f41fb"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-7d3a260a79576fc88492f884",
+          "quote": "The claims and the authenticity, source and scope of the allegedly exposed data have not been independently verified.",
+          "shows": "DWI disclaims verification of the Patria data claim."
+        },
+        {
+          "source_id": "discovery-source-dab85941080a58fea97f41fb",
+          "quote": "DDW has not independently verified the claimed breach, provenance of the database, or accuracy of the reported record counts.",
+          "shows": "The second monitor likewise supplies no independent corroboration."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "pcsfoOIJN7m2d4mOfQzfZ",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "Dl0hnofZtFVeI6CbI7K2O",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "The recovered notalive thread lists a database format and column names, then gives a Telegram contact. It does not say this account performed an intrusion or stole the database. Data_leak/C and actor source origin fit the offer, but GUIDE section 5 makes a forum publisher/data holder a facilitator unless perpetration is alleged. Change that role while retaining low-confidence claim attribution.",
+      "checked_sources": [
+        "Ln2-z5vZlHF_OtDkHZR6p"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "Ln2-z5vZlHF_OtDkHZR6p",
+          "quote": "urbanizacion  \ncalle  \nnumero  \ncorreo \nContact tlg: https://t.me/notaliveinfinity",
+          "shows": "The post ends its claimed schema with a contact handle, without evidence or a claim of perpetrating intrusion."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "pdvsa-ddos-claim-2024-08-13-to-09-03",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "White_Hunters makes an explicit TangoDown claim about PDVSA and says operations stopped; that claimed effect makes disruption preferable to access-only intrusion. VenariX embeds the same post and adds a DDoS characterization without measurements. Keeping generic dos avoids presenting that added mechanism as established, and C with low actor-claim attribution correctly reflects the source dependence.",
+      "checked_sources": [
+        "discovery-source-5b75908bbad448057062f330",
+        "discovery-source-fb05460b66b3dd44133a243c"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-5b75908bbad448057062f330",
+          "quote": "MENSAJE: La resistencia digital está en marcha. 🌐 No hay refugio para los opresores.",
+          "shows": "The original text is an actor’s political claim, not a measurement of service impact."
+        },
+        {
+          "source_id": "discovery-source-fb05460b66b3dd44133a243c",
+          "quote": "Venezuela's state-owned oil and gas company, has reportedly been targeted again by DDoS attacks. The same group launched a similar attack on August 13.",
+          "shows": "The recap uses reported DDoS wording and adds a historical reference without observation."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "pedidosya-credentials-2026-08-01",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DWI says EsqueleSquad claims a freely available SQL dump and specifically marks it unverified. FxTwitter contains the same claim text inside API metadata; it is not a second witness to data authenticity. Thus data_leak/C and relay origins hold. The country list does not establish how many records concern Venezuela, and no account-hijacking effect or stronger attribution is shown.",
+      "checked_sources": [
+        "discovery-source-33571ad497f1f899aeeb014c",
+        "discovery-source-a181b8a0e00f7cf6bb879f47"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-33571ad497f1f899aeeb014c",
+          "quote": "The actor published a database sample and claims the full SQL dump is available for free.",
+          "shows": "The reported effect is publication of data, rather than merely an access sale."
+        },
+        {
+          "source_id": "discovery-source-a181b8a0e00f7cf6bb879f47",
+          "quote": "The actor published a database sample and claims the full SQL dump is available for free.",
+          "shows": "The API repeats the same monitor’s wording and supplies no independent validation."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "id": "pnb-cutzinger-2026-09-04",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DDW explicitly says it authenticated no PNB data and did not verify compromise; its discussion of possible law-enforcement harms is conditional. UnderCode is blocked in this fetch. The named thread is therefore sufficient for the claimed leak type, but not for B, A or a confident perpetrator identity. Keep C, relay origins and the low-confidence actor-claim link.",
+      "checked_sources": [
+        "discovery-source-5505e80157b93d543201c8cc"
+      ],
+      "unreachable_sources": [
+        "discovery-source-67fd13d7e4fde0b4dcaf9bc4"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-5505e80157b93d543201c8cc",
+          "quote": "DDW has not independently verified that the Policía Nacional Bolivariana was compromised or authenticated any data allegedly obtained by the threat actor.",
+          "shows": "The reporting monitor explicitly disclaims authentication and compromise verification."
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    }
+  ]
+}

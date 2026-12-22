@@ -1,0 +1,607 @@
+{
+  "batch": "20",
+  "reviews": [
+    {
+      "id": "zFDq1lOrlksdsQv29iOEt",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "Dl0hnofZtFVeI6CbI7K2O",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "El hilo de notalive anuncia un fichero de texto y presenta campos y ejemplos, sin demostrar de dónde salieron. Eso sostiene data_leak/C y origen actor. La actividad observable del alias es publicar y ofrecer los datos; no se atribuye una intrusión, por lo que corresponde facilitador según la sección 5.",
+      "checked_sources": [
+        "8qht4qQUE6IeidgyAXSfs"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "8qht4qQUE6IeidgyAXSfs",
+          "quote": "Formato: .txt\n Datos: 171.703\n headers: \nCelula | nombre completo",
+          "shows": "El contenido es una oferta con muestra aparente, sin validación externa ni prueba de que el publicador ejecutó la intrusión."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "zI5xgWyHPz3Mk4IuJND7X",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Team Cymru midió conexiones dirigidas a la IP compartida de dos portales y califica el patrón como intento DDoS; advierte que desconoce si produjo caída. El Universal sólo transmite la versión de Astra y Cazadores cuestiona esa historia electoral distinta. B y ddos reflejan la observación técnica sin atribuirla al actor posterior.",
+      "checked_sources": [
+        "qHKwZMCKaDmqdfxJq5mD1",
+        "Dxl5XkH8sP6yEAnNJfZkf",
+        "1jv0oKJkpcLurH7gACM1U"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "qHKwZMCKaDmqdfxJq5mD1",
+          "quote": "Whether this spike led to services being knocked offline during the election is unclear",
+          "shows": "La medición independiente respalda tráfico anómalo y tentativa, sin verificar indisponibilidad."
+        },
+        {
+          "source_id": "Dxl5XkH8sP6yEAnNJfZkf",
+          "quote": "precisó en una entrevista.\nASTRA confesó, además de su participación en el hackeo al CNE",
+          "shows": "El artículo basa su atribución en el relato del supuesto atacante, sin análisis de red propio."
+        },
+        {
+          "source_id": "1jv0oKJkpcLurH7gACM1U",
+          "quote": "Al final de la entrevista y luego de contradecirse en múltiples ocasiones, Luces terminó negando ser el hacker «Astra»",
+          "shows": "El desmentido concierne al relato de Luces, no elimina el pico medido por Cymru."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "zQ-WNupgcJNafnEQ5mj8X",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "go-aVVatCKaBhyd1Gmhoo",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "VE sin Filtro declara verificación propia de los datos y separa esa constatación de su procedencia empresarial; B y data_leak están bien delimitados. Dark Web Informer documenta una venta y los medios derivan de la ONG. Cypher404x está identificado como oferente/publicador, no como autor demostrado o autodeclarado de la extracción, y debe figurar como facilitador.",
+      "checked_sources": [
+        "audit-row249-darkwebinformer-x",
+        "audit-row249-vesinfiltro-report",
+        "audit-row249-vesinfiltro-x",
+        "oaYihG9FBDysK7SXo0CvY",
+        "6nW1JyiktafRlgz3XEqoI"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row249-darkwebinformer-x",
+          "quote": "A threat actor is offering a database containing customer data from Movistar Venezuela, including personal and account information.",
+          "shows": "Describe una oferta de datos, sin establecer quién obtuvo inicialmente la base."
+        },
+        {
+          "source_id": "audit-row249-vesinfiltro-report",
+          "quote": "A pesar de haber confirmado que la información publicada es de usuarios de Movistar, no es posible corroborar que los datos hayan sido obtenidos directamente de esta empresa o de alguna otra fuente.",
+          "shows": "Hay verificación independiente del contenido, pero ninguna conclusión sobre la empresa de origen."
+        },
+        {
+          "source_id": "audit-row249-vesinfiltro-x",
+          "quote": "Tras una revisión preliminar, hemos podido confirmar la veracidad de la información expuesta",
+          "shows": "La publicación social expresa una revisión propia de la misma organización, no un segundo verificador."
+        },
+        {
+          "source_id": "oaYihG9FBDysK7SXo0CvY",
+          "quote": "La iniciativa de monitoreo de Internet Venezuela Sin Filtro , de la ONG Conexión Segura, exigió a Movistar aclarar la filtración",
+          "shows": "Cocuyo identifica a la ONG como fuente; no presenta una comprobación propia del corpus."
+        },
+        {
+          "source_id": "6nW1JyiktafRlgz3XEqoI",
+          "quote": "según confirmó la organización VE sin Filtro tras una publicación inicial en un foro por un usuario anónimo.",
+          "shows": "Asilo Digital depende de la revisión ajena y no establece compromiso de los sistemas de Movistar."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "zkrb6VuxAWwoUb9IMsUYg",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "DarkForums contiene reservas y otros registros aparentes atribuidos a BT Travel; VECERT los anuncia y DiarioBitcoin reproduce la alerta, sin explicar autenticación propia. C y data_leak son adecuados. La evidencia vincula a malconguerra2 con la publicación del foro; asignarle perpetrador convierte esa actividad en autoría de la obtención, cuando el rol documentado es facilitador.",
+      "checked_sources": [
+        "dxrxR86CdunWZT2gk0nee",
+        "UrIMKL2PBq0AnM73qCfa1",
+        "audit-src-bttravel-vecert-x-20260904"
+      ],
+      "unreachable_sources": [
+        "wJzWitTdj3DrY1yzSxiBL"
+      ],
+      "evidence": [
+        {
+          "source_id": "dxrxR86CdunWZT2gk0nee",
+          "quote": "BT TRAVEL VENEZUELA NEW DATA 16/03/2026, COMPLETE INFORMATION CONFIDENTIAL.",
+          "shows": "Es el anuncio del publicador con supuestos datos nuevos, no un informe que pruebe la adquisición inicial."
+        },
+        {
+          "source_id": "UrIMKL2PBq0AnM73qCfa1",
+          "quote": "Según la alerta urgente emitida el 16 de marzo de 2026 por el equipo de ciberseguridad VECERT Analyzer",
+          "shows": "El medio atribuye el conocimiento a la alerta del monitor y no a una verificación propia."
+        },
+        {
+          "source_id": "audit-src-bttravel-vecert-x-20260904",
+          "quote": "Significant amounts of highly sensitive personal and financial information are currently being exposed by threat actor malconguerra2.",
+          "shows": "La alerta atribuye exposición al alias sin publicar un método de verificación del origen."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "ztT5VUv3wIZMP1LfBXDkV",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Estímulo incluye expresamente al TSJ y dice haber comprobado inaccesibilidad desde ambos lados de la frontera. Eso basta para B/outage, aunque no para DDoS. Antonetti atribuye a Anonymous y la otra cuenta formula una pregunta; Cyber Hunters sólo queda sustentado como atribución mediática de campaña y debe seguir en confianza baja.",
+      "checked_sources": [
+        "Wqk-d9kramMmU0hBp8wS2",
+        "IlyXdpb8Xr_DDMvOVNrSa",
+        "lQFmWdSY8xZPjkWFRjoZb",
+        "audit-row154-antonetti-1819208458803019870"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "Wqk-d9kramMmU0hBp8wS2",
+          "quote": "Hola TSJ tsj.gov.ve se les cayó la página? 😎 😎 😎",
+          "shows": "La pregunta insinúa una caída, pero no demuestra ataque ni ejecución por esa cuenta."
+        },
+        {
+          "source_id": "IlyXdpb8Xr_DDMvOVNrSa",
+          "quote": "A la fecha de la publicación de esta nota, El Estímulo comprobó que ninguna de estas páginas web puede ser visualizada ni dentro, ni fuera del país.",
+          "shows": "El medio afirma observación propia de la indisponibilidad de la lista que incluye TSJ."
+        },
+        {
+          "source_id": "lQFmWdSY8xZPjkWFRjoZb",
+          "quote": "El grupo de hackers CyberHunters y Anonymous ha revelado a través de la cuenta de X @White_Hunters",
+          "shows": "Es contexto de una campaña anunciado por sus participantes, no comprobación adicional del TSJ."
+        },
+        {
+          "source_id": "audit-row154-antonetti-1819208458803019870",
+          "quote": "Atención. Anonymous acaba de tumbar el sitio oficial del TSJ, el Tribunal Supremo de Justicia del régimen venezolano.",
+          "shows": "La atribución nominal de esta publicación es a Anonymous; no demuestra responsabilidad técnica de Cyber Hunters."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La asociación de Cyber Hunters es de campaña; no equivale a atribución técnica específica del TSJ. No se inventa un enlace nuevo a Anonymous."
+    },
+    {
+      "id": "zunfxYaPfhkTDjMHTM_3f",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "BreachSense identifica el reclamo de DireWolf y advierte expresamente que no lo ha verificado. FalconFeeds anuncia la incorporación de Coral al portal de extorsión. Se sostiene ransomware/C, sin inferir cifrado ni exposición efectiva. RedPacket falló y Scribd sólo entrega un desafío de carga, de modo que ninguno añade corroboración técnica.",
+      "checked_sources": [
+        "6Czs4qutphSXtGaEpH7mf",
+        "CdJNUr8LqJfCk40c5XLeV",
+        "8FEPtT7hgMlgaVyWp8UD7"
+      ],
+      "unreachable_sources": [
+        "k1YKeiPDsfyA2h1nOYsHp"
+      ],
+      "evidence": [
+        {
+          "source_id": "6Czs4qutphSXtGaEpH7mf",
+          "quote": "Breach claims on this page are published by threat actors and haven't been verified by Breachsense.",
+          "shows": "El propio rastreador descarta que su ficha sea una validación independiente del incidente."
+        },
+        {
+          "source_id": "CdJNUr8LqJfCk40c5XLeV",
+          "quote": "Dire Wolf ransomware group has added 3 new victims to their dark web portal.",
+          "shows": "La alerta trata de un listado de una marca de ransomware, suficiente para el tipo pero sólo como reclamo."
+        },
+        {
+          "source_id": "8FEPtT7hgMlgaVyWp8UD7",
+          "quote": "A required part of this site couldn’t load. This may be due to a browser",
+          "shows": "El resultado recuperado es un desafío de cliente; no permite leer ni confirmar la tabla de víctimas."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Scribd figura como fetch OK pero su contenido útil está bloqueado. No se acepta su etiqueta histórica Leaked como prueba."
+    },
+    {
+      "id": "-4-TxxGJejKYA34DiKXSu",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "undetermined",
+        "rsit_category": "other",
+        "rsit_subcategory": "undetermined",
+        "evidence_reason_es": "La fuente atribuida al actor sólo muestra un aviso de cuenta suspendida; no se recupera una afirmación específica sobre el objetivo o el efecto.",
+        "evidence_reason_en": "The source attributed to the actor only shows a suspended-account notice; no specific assertion about the target or effect can be recovered."
+      },
+      "justification": "La URL atribuida a W0nd3rGhost muestra suspensión y ningún mensaje sobre la Lotería. El expediente tampoco conserva una reproducción del supuesto DDoS. Se mantiene C como referencia histórica, pero asignar ddos especifica una técnica que ninguna fuente disponible describe; procede other/undetermined sin declarar falso el caso.",
+      "checked_sources": [
+        "ET6z5wWHPjx5svvIXI3sP"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "ET6z5wWHPjx5svvIXI3sP",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "El aviso acredita la barrera actual de acceso, no el objetivo Lotería ni una técnica DDoS."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La relación Anonymous/W0nd3rGhost sigue siendo una atribución heredada, sin contenido recuperable que la respalde."
+    },
+    {
+      "id": "-bLXoTByx_gaHGBqBLvL-",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "undetermined",
+        "rsit_category": "other",
+        "rsit_subcategory": "undetermined",
+        "evidence_reason_es": "El enlace atribuido al actor presenta una cuenta suspendida y no permite reconstruir una acción contra el INH; sólo queda la referencia histórica del reclamo.",
+        "evidence_reason_en": "The link attributed to the actor presents a suspended account and does not allow an action against the INH to be reconstructed; only the historical claim reference remains."
+      },
+      "justification": "IlasanKurosaki no aporta hoy texto legible sobre el INH: el resultado es el aviso de suspensión. No hay medición ni reproducción que especifique saturación. La clasificación ddos excede incluso el contenido reclamado que puede reconstruirse, por lo que cambio el tipo y RSIT a indeterminados y conservo C.",
+      "checked_sources": [
+        "IYc52A66FNykAsEu1vpOC"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "IYc52A66FNykAsEu1vpOC",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "La página no ofrece un reclamo legible del INH ni evidencia de interrupción o DDoS."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "No se debe trasladar a este registro la declaración del INH sobre otro evento de 2026."
+    },
+    {
+      "id": "92TxZfxke6BpxkvSSCdnU",
+      "verdict": "change",
+      "changes": {
+        "evidence_reason_es": "La fuente atribuida al actor muestra un aviso de cuenta suspendida, sin texto del reclamo; no se pueden precisar el objetivo ni el efecto.",
+        "evidence_reason_en": "The source attributed to the actor shows a suspended-account notice, without the claim text; neither the target nor the effect can be specified."
+      },
+      "justification": "El enlace HvcKMvsoneria33 recuperado no identifica infraestructura del SEBIN ni del SENIAT: sólo indica suspensión de cuenta. Undetermined/C evita concretar un efecto inexistente en el material visible. Corrijo la razón porque la respuesta observada no dice Not found; la incertidumbre sobre institución y operación permanece.",
+      "checked_sources": [
+        "2HSSwDCguhh8bmTFj1683"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "2HSSwDCguhh8bmTFj1683",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "El estado actual es suspensión y no contiene atribución institucional ni descripción de un incidente."
+        }
+      ],
+      "confidence": "high",
+      "notes": "La mención del alias en una URL no autentica por sí sola la autoría del mensaje histórico."
+    },
+    {
+      "id": "9OtgrDQnDGzYjLhDpNVZN",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "undetermined",
+        "rsit_category": "other",
+        "rsit_subcategory": "undetermined",
+        "evidence_reason_es": "El enlace atribuido al actor no ofrece contenido más allá de un aviso de suspensión; la referencia histórica a datos de Hidrolara no permite reconstruir una publicación concreta.",
+        "evidence_reason_en": "The link attributed to the actor provides no content beyond a suspension notice; the historical reference to Hidrolara data does not allow a specific publication to be reconstructed."
+      },
+      "justification": "El intento archivado de Wond3rGhost no recuperó el mensaje y la página actual sólo indica suspensión. Nada legible en la fuente describe datos de Hidrolara; conservar data_leak convertiría una etiqueta del catálogo en un efecto documentado. C permanece, pero la tipificación debe ser indeterminada y la relación con ColHackers queda pendiente.",
+      "checked_sources": [
+        "ykRmQjXDkTujgdH-vP5gP"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "ykRmQjXDkTujgdH-vP5gP",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "No hay texto recuperado que permita identificar datos publicados o a ColHackers como ejecutor."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La URL de Wond3rGhost no demuestra su equivalencia con ColHackers; revisar ese enlace antes de publicar atribuciones."
+    },
+    {
+      "id": "FRlHWHDvBLzUZAaLbA3sY",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "undetermined",
+        "rsit_category": "other",
+        "rsit_subcategory": "undetermined",
+        "source_origins": {
+          "audit-src-softvoid-vecert-20260704": "context"
+        },
+        "evidence_reason_es": "La fuente de contexto sobre el actor no menciona este incidente; el índice de monitoreo no pudo recuperarse y sus notas sólo describen un objetivo sin efecto concreto.",
+        "evidence_reason_en": "The actor-context source does not mention this incident; the monitoring index could not be retrieved and its notes only describe a target without a specific effect."
+      },
+      "justification": "Segu-Info sitúa SoftVoid en un conjunto de alias de Chronus, pero no aporta un incidente de Digitel. VECERT respondió 403; incluso su descripción almacenada se limita a un nodo de objetivo. Ese nodo es contexto, no reproducción de una acción de filtración. Corresponde undetermined/C hasta recuperar una afirmación de efecto.",
+      "checked_sources": [
+        "audit-src-softvoid-seguinfo-20260704"
+      ],
+      "unreachable_sources": [
+        "audit-src-softvoid-vecert-20260704"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-softvoid-seguinfo-20260704",
+          "quote": "Nombres como adrxx , L0stex , SoftVoid , Z1k3n ,\n Sh3llhunter , Wrench , Lizard , Entropy , Nihil , SoyCrypton y otros aparecen asociados a\n incidentes concretos.",
+          "shows": "El artículo ofrece asociaciones generales de alias; no verifica una base de clientes de Digitel."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El enlace al actor se conserva con baja confianza, pero no prueba que SoftVoid ejecutara un ataque contra Digitel."
+    },
+    {
+      "id": "I-KVwzXK4SmYdBqfSYMhj",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-row280-sntp-x": "relay",
+          "FUH_ZG3edz0fGcYjQP9cE": "victim_or_authority",
+          "_zX3Rhrig3DZJRc7ZZSQf": "victim_or_authority",
+          "zFQyvT5f18_thrbiqs9Zi": "victim_or_authority"
+        }
+      },
+      "justification": "El comunicado de El Pitazo reconoce la caída y expresa desconocimiento sobre ataque, sosteniendo A/outage. Knight Center, Alianza y La Verdad preservan declaraciones directas del medio, que cuentan como origen víctima bajo la regla transversal. El tuit de SNTP transmite una conclusión sin describir comprobación propia, por lo que independiente es excesivo.",
+      "checked_sources": [
+        "audit-row280-firstparty",
+        "audit-row280-sntp-x",
+        "FUH_ZG3edz0fGcYjQP9cE",
+        "_zX3Rhrig3DZJRc7ZZSQf",
+        "zFQyvT5f18_thrbiqs9Zi"
+      ],
+      "unreachable_sources": [
+        "audit-row280-instagram",
+        "DofPVUrWFWbz19nc06kdO"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row280-firstparty",
+          "quote": "No afirman, ni niegan que se trate de un problema producto de un ataque o hackeo.",
+          "shows": "La víctima confirma afectación de disponibilidad y mantiene abierta la causa, sin confirmar ataque."
+        },
+        {
+          "source_id": "audit-row280-sntp-x",
+          "quote": "SNTP expresa preocupación por caída de la página web de El Pitazo: desde el #21Nov es inaccesible su sitio en internet por fallas de la empresa que administra los servidores.",
+          "shows": "El sindicato difunde la situación pero no indica una prueba independiente de disponibilidad."
+        },
+        {
+          "source_id": "FUH_ZG3edz0fGcYjQP9cE",
+          "quote": "We do not rule out that this is the result of an attack that Contabo does not yet want to report or acknowledge.",
+          "shows": "La página reproduce directamente una declaración atribuida a la víctima sobre su incertidumbre causal."
+        },
+        {
+          "source_id": "_zX3Rhrig3DZJRc7ZZSQf",
+          "quote": "Lamentablemente, esta acción se alinea muy bien con las intenciones de censura de un régimen violador de DDHH",
+          "shows": "Alianza preserva palabras directas de El Pitazo; su origen incluye el testimonio de la víctima."
+        },
+        {
+          "source_id": "zFQyvT5f18_thrbiqs9Zi",
+          "quote": "Debe ser corregida por la empresa que aloja el sitio y por eso esperamos que la resuelvan",
+          "shows": "La Verdad reproduce una declaración del medio sobre la falla y su resolución pendiente."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Las versiones de borrado no autorizan afirmar pérdida irreversible. La calificación independiente de SNTP no queda demostrada por el tuit recuperado."
+    },
+    {
+      "id": "KNAmlMPZuHYksRZgotsCg",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "undetermined",
+        "rsit_category": "other",
+        "rsit_subcategory": "undetermined",
+        "evidence_reason_es": "La fuente atribuida al actor devuelve un aviso de suspensión sin mensaje legible; no se puede reconstruir el efecto que habría sido reclamado contra el MINEC.",
+        "evidence_reason_en": "The source attributed to the actor returns a suspension notice without a readable message; the effect allegedly claimed against MINEC cannot be reconstructed."
+      },
+      "justification": "El estado asociado a MINEC no permite leer una mención a minec.gob.ve ni una técnica de ataque; el contenido descargado termina en suspensión de cuenta. No confundo la ausencia de prueba con una refutación, por eso C se mantiene. Sí retiro la especificidad de DDoS, que no está sustentada por un reclamo reconstruible.",
+      "checked_sources": [
+        "gkLfCg5q9MoE0yP-z42QA"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "gkLfCg5q9MoE0yP-z42QA",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "El contenido visible no describe saturación, interrupción ni objetivo técnico para clasificar ddos."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La relación GhostSec/Wond3rGhost es histórica; no recuperé un reclamo que atribuya este evento al grupo."
+    },
+    {
+      "id": "OQahJKIpNQu2ZtNlc2LY5",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El replay de Internet Archive contiene realmente la página de bienvenida de Apache, no el contenido ministerial. Es una observación independiente y limitada de servicio anómalo, compatible con B/outage. La publicación de AnonGTReloaded sólo muestra suspensión, así que ni DDoS ni desfiguración maliciosa ni una atribución nueva se justifican.",
+      "checked_sources": [
+        "audit-row174-wayback-20240805",
+        "2tDA1kNaIFqsAEh_qg5sL"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row174-wayback-20240805",
+          "quote": "If you are a normal user of this web site and don't know what this page is\n about, this probably means that the site is currently unavailable due to\n maintenance.",
+          "shows": "Se archivó el texto predeterminado del servidor en vez del portal esperado; la explicación genérica no prueba mantenimiento ni ataque."
+        },
+        {
+          "source_id": "2tDA1kNaIFqsAEh_qg5sL",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "La referencia del actor no aporta contenido verificable sobre la causa del estado archivado."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "UpCW6dKPxgo5ReCZa_sNa",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El aviso del 20 de mayo de Gangi describe que terceros pueden consultar información de participantes, una observación del investigador distinta del reclamo de Proxy99. Su mensaje posterior cita una alerta que marca los detalles de IP como no confirmados. Mantengo B para la exposición limitada descrita, sin extenderlo a 47.000 personas; Threads no cargó, pero sus notas sí recogen claramente una prueba propia.",
+      "checked_sources": [
+        "3mqqtpbVyp5E3P1A69nDw",
+        "AoafrBN_HPBUvX7hOyxQx"
+      ],
+      "unreachable_sources": [
+        "SZeO3fFC8KEZsHEUZVV1W"
+      ],
+      "evidence": [
+        {
+          "source_id": "3mqqtpbVyp5E3P1A69nDw",
+          "quote": "[STATUS: NO PII VISIBLE, IP DETAILS UNCONFIRMED]",
+          "shows": "La alerta citada no valida el contenido de la supuesta filtración masiva atribuida a Proxy99."
+        },
+        {
+          "source_id": "AoafrBN_HPBUvX7hOyxQx",
+          "quote": "Hay una página web que está circulando con una encuesta llamada \"Venezuela Estado 51\" y está exponiendo públicamente los datos de las personas que participan.\nCualquiera puede ver esa información.",
+          "shows": "El investigador describe una condición de exposición pública; respalda B limitado, no conteos o exfiltración."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La ausencia de captura cruda reduce confianza y alcance, pero GUIDE no exige dos verificadores ni publicación del corpus para B. La prueba individual específica sólo pudo evaluarse mediante notas por fallo de Threads."
+    },
+    {
+      "id": "W_gWAMWabOfv-7BwPFR0b",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El mensaje de mstrbotnet nombra el dominio de Industrias y etiquetas de campaña, pero su texto no demuestra causalidad. La captura descrita en el expediente está controlada por quien publica. El resultado archivado de El Estímulo llegó ilegible, por lo que no añade verificación: C/outage es prudente. Retirar el actor marcador cumple GUIDE y no autoriza crear un enlace al alias.",
+      "checked_sources": [
+        "DTVhLSrkRcB7dh8ciRmVv",
+        "vzVn2bIUst72ClaTSj-XA"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "DTVhLSrkRcB7dh8ciRmVv",
+          "quote": "https://www.industrias .gob. ve/\n #Anonymous \n #CyberHuntersOp \n @CyberHuntersOp",
+          "shows": "El texto sólo aporta objetivo y asociación de campaña, sin atribución técnica ni constatación de un tercero."
+        },
+        {
+          "source_id": "vzVn2bIUst72ClaTSj-XA",
+          "quote": "�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003�Qt�w\u000e� pU�(�ͱ�\u0002\u0000\u0000\u0000��\u0014�A\n� \u0010\u0005Ы Ӻ�Kv\u0017��\n�\u000e�\u0004\u001d?z�����Q\u0012Ø����ĳD��j1�Yt�\b�\u0016�S�Yb\bV\b�[d��\u0001\u0000\u0000��4�1\n�0 \u0005н�(�����8z\u0002=@",
+          "shows": "La extracción guardada es ilegible y no permite comprobar el artículo ni aportar corroboración del incidente."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "fetch.py marcó OK para El Estímulo, pero guardó caracteres binarios/comprimidos ilegibles. Se registra ese resultado sin tratarlo como evidencia del objetivo. No hay actor canónico nuevo permitido en el paquete."
+    },
+    {
+      "id": "gLxDR5Lzp9LNGeVF1u9rx",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La fuente exacta de AnonGTReloaded para MINPET se limita al aviso de suspensión. Publimetro describe una botnet de campaña y objetivos gubernamentales generales, sin conectar su contenido con este ministerio. Mantener undetermined/C respeta la falta de efecto reconstruible; la asociación heredada con Anonymous sólo puede conservarse con confianza baja.",
+      "checked_sources": [
+        "ReYGTpxsvgr1yPnjgRYc-",
+        "UU6Q_8mv3OUEjPbiB9osb"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "ReYGTpxsvgr1yPnjgRYc-",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "La URL no permite leer qué acción se habría reclamado contra MINPET."
+        },
+        {
+          "source_id": "UU6Q_8mv3OUEjPbiB9osb",
+          "quote": "A través de la cuenta de X @White_Hunters , se dio a conocer que este 10 de agosto la ‘ botnet’ más grande del mundo está disponible para su uso controlado, específicamente en Venezuela.",
+          "shows": "El artículo documenta un anuncio general de campaña, sin verificar una operación concreta contra MINPET."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "iwmOJ4dBg47DdpZUUZz4K",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "AnonymousVene10 se dirige explícitamente a teleSUR y se burla de problemas de su página. Eso identifica una indisponibilidad insinuada y permite service_disruption/C aunque la captura se refiera a un dominio equivocado. Las respuestas señalan que el dominio correcto funciona, pero no ofrecen evidencia técnica suficiente para D. Outage evita inventar DDoS.",
+      "checked_sources": [
+        "lsi0tt9hG-OSUp3tBTZgj"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "lsi0tt9hG-OSUp3tBTZgj",
+          "quote": "Hola @teleSURtv sentimos mucho que tengas problemas con tu pagina. Pero eso sucede cuando apoyas comunistas dictadores como @NicolasMaduro",
+          "shows": "La cuenta insinúa problemas de disponibilidad del medio; sólo se verifica la publicación de esa insinuación."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Las respuestas sobre telesurtv.net y el dominio erróneo impiden elevar la insinuación a caída comprobada; no demuestran por sí solas falsedad de todo problema histórico."
+    },
+    {
+      "id": "l4lRNuFi3Yqdq3Fpp9Gpb",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "undetermined",
+        "rsit_category": "other",
+        "rsit_subcategory": "undetermined",
+        "source_origins": {
+          "xlTe3QmVaoKcKpWhKYAs8": "context",
+          "vecert-dates-source-a3024e3ab491bfbe17c5ca70": "context"
+        },
+        "evidence_reason_es": "El enlace histórico sólo muestra suspensión de cuenta y el índice de monitoreo no fue recuperable; las notas de ese índice no describen ningún efecto concreto sobre la universidad.",
+        "evidence_reason_en": "The historical link only shows account suspension and the monitoring index could not be retrieved; the index notes do not describe any specific effect on the university."
+      },
+      "justification": "El supuesto mensaje de 0xlpl0it no es legible y VECERT bloqueó la consulta. La ficha histórica de UBA sólo asocia dominio y alias; no transmite una acción de filtración. Ambos sirven como contexto de procedencia, no como publicación atribuible a vansel. Cambio a undetermined/C y señalo el enlace de actor sin resolver, sin inventar identidad entre alias.",
+      "checked_sources": [
+        "xlTe3QmVaoKcKpWhKYAs8"
+      ],
+      "unreachable_sources": [
+        "vecert-dates-source-a3024e3ab491bfbe17c5ca70"
+      ],
+      "evidence": [
+        {
+          "source_id": "xlTe3QmVaoKcKpWhKYAs8",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "No hay mensaje visible que permita ligar a vansel con datos de UBA o con una filtración concreta."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El enlace a vansel no puede darse por validado: la ruta de X nombra otro alias. El formato de cambios no permite eliminar este enlace sin inventar una atribución alternativa."
+    },
+    {
+      "id": "l9deo1Sf7m8ljyQ4EThxy",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "undetermined",
+        "rsit_category": "other",
+        "rsit_subcategory": "undetermined",
+        "evidence_reason_es": "La fuente atribuida al actor muestra una cuenta suspendida sin texto del mensaje; no se puede reconstruir un efecto específico sobre Prensa Presidencial.",
+        "evidence_reason_en": "The source attributed to the actor shows a suspended account without the message text; no specific effect on Prensa Presidencial can be reconstructed."
+      },
+      "justification": "El permalink de Wond3rGhost correspondiente a Prensa Presidencial no contiene un reclamo visible y devuelve suspensión. Ni un sitio presidencial mencionado en otra campaña ni la existencia de GhostSec permiten deducir saturación de este dominio. Mantengo C y retiro la clasificación ddos para reflejar que no se puede identificar la acción supuestamente anunciada.",
+      "checked_sources": [
+        "I2-Iw4vrlwF8HrPoFbhGx"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "I2-Iw4vrlwF8HrPoFbhGx",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "El estado no expone contenido que nombre el dominio ni indique DDoS, caída o intervención de GhostSec."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La atribución a GhostSec permanece como asociación histórica de confianza baja, no como responsabilidad demostrada."
+    }
+  ]
+}

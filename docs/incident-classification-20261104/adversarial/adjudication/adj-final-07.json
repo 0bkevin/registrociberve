@@ -1,0 +1,11 @@
+{
+	"batch": "07",
+	"default": "accept",
+	"note": "Changes accepted after reading quotes unless listed.",
+	"decisions": {
+		"QiWTnt3SIbbREle1aoa5r": {
+			"decision": "reject",
+			"note": "ddos requires the victim, an authority or the claimant itself to state DDoS; a monitor label (VenariX) is not enough. Consistent with the PSUV ruling."
+		}
+	}
+}

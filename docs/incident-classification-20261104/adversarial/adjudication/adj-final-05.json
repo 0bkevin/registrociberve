@@ -1,0 +1,18 @@
+{
+	"batch": "05",
+	"default": "accept",
+	"decisions": {
+		"gA28R8GIKXbbXHuY5xZIl": {
+			"decision": "modify",
+			"note": "El Nacional states in its own voice that the MP site would not open after the attack (independent observation of an effect) -> B. The altered-content screenshot is the claimant's, so the proposed reason overstated; corrected.",
+			"override": {
+				"evidence_reason_es": "El Nacional informó que el portal del Ministerio Público no abría tras el ataque; el contenido alterado sólo consta en capturas difundidas por la cuenta reclamante y no hay confirmación del Ministerio Público.",
+				"evidence_reason_en": "El Nacional reported that the Public Ministry portal would not open after the attack; the altered content is only shown in screenshots circulated by the claiming account, and there is no confirmation from the Public Ministry."
+			}
+		},
+		"n33-luis-carlos-diaz-twitter-2011-09": {
+			"decision": "accept",
+			"note": "CPJ paraphrases Díaz: monitor documentation = B under GUIDE 8 (corrects the earlier A)."
+		}
+	}
+}

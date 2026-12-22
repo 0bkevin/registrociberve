@@ -1,0 +1,494 @@
+{
+  "batch": "11",
+  "reviews": [
+    {
+      "id": "gA28R8GIKXbbXHuY5xZIl",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "claimed",
+        "source_origins": {
+          "BA_gpT3IWqGRd-N6ULCvd": "relay"
+        },
+        "evidence_reason_es": "Medios contemporáneos reproducen mensajes y capturas atribuidos a TeamHDP, sin indicar una comprobación independiente del portal ni una confirmación oficial.",
+        "evidence_reason_en": "Contemporaneous media reproduce messages and screenshots attributed to TeamHDP without indicating an independent check of the portal or official confirmation."
+      },
+      "justification": "El Vigilante embeds SistemFail and labels an image as a portal capture, but never says its reporters visited or independently archived the altered page. Its fetched text also lacks the claimed observation that the portal would not open normally. NTN24 describes the same messages without explaining any separate verification. These reproductions support the defacement claim, not level B; TeamHDP remains a low-confidence claimant.",
+      "checked_sources": [
+        "BA_gpT3IWqGRd-N6ULCvd",
+        "L4v4mjz1NneTjG1c_tMBC"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "BA_gpT3IWqGRd-N6ULCvd",
+          "quote": "Como parte del hackeo de la página, insertaron una pestaña que dice “TeamHDP Vigilándolos”.",
+          "shows": "Describes altered content but supplies no independent acquisition method."
+        },
+        {
+          "source_id": "L4v4mjz1NneTjG1c_tMBC",
+          "quote": "El inicio de este portal fue modificado con mensajes que exigen el pago de salarios justos",
+          "shows": "Reports public content alteration, without saying how it was verified."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "gianbo-fireworks-2026-06",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DailyDarkWeb explicitly disclaims authentication while describing customer contacts and fireworks order records being offered. The FxTwitter response is the same account and same post, so it adds recoverability rather than independent evidence. A commercial data offer fits data_leak at C; neither a named perpetrator nor a ransomware operation is established.",
+      "checked_sources": [
+        "discovery-source-ae5a96361f0314a07c126d08",
+        "discovery-source-2f71547f7b14b37fb2e87dda"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-ae5a96361f0314a07c126d08",
+          "quote": "Daily Dark Web has not independently verified the authenticity of the claims.",
+          "shows": "The monitor expressly rules out its own independent validation."
+        },
+        {
+          "source_id": "discovery-source-2f71547f7b14b37fb2e87dda",
+          "quote": "The listing advertises approximately 768,000 records.",
+          "shows": "The mirror repeats an advertised quantity, not an audited corpus."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "gnN0kBdyfjg6P13qhskqI",
+      "verdict": "change",
+      "changes": {
+        "rsit_subcategory": "outage"
+      },
+      "justification": "The CNTI post says the domain fell and tags numerous accounts, but does not identify flooding or a distributed denial mechanism. Check Point discusses coordinated DDoS in the wider campaign without identifying this target. The public service_disruption type and claimed level remain apt; importing ddos from the campaign into this specific outage exceeds the source.",
+      "checked_sources": [
+        "CIoIqoo-T69KjDZsK-fBg",
+        "a0FN8wG12thR9qPUyH8Uh"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "CIoIqoo-T69KjDZsK-fBg",
+          "quote": "www.cnti.gob(.)ve a caido \n@cyberhuntersOp \n@SkullHunters_",
+          "shows": "Specific claim is an unavailable domain, with no mechanism stated."
+        },
+        {
+          "source_id": "a0FN8wG12thR9qPUyH8Uh",
+          "quote": "These attacks have targeted key sites, including the Venezuelan Presidency and Ministry websites.",
+          "shows": "Campaign description does not establish the method for CNTI."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "go4OXc2UOWw2XMqkFSBAZ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Front Line Defenders describes a visibly edited profile photo and the ensuing Twitter trend, while FIDH and OMCT explicitly attribute their account to received information. The detailed observation of public changes supports B without a victim acknowledgment. Spanish and English FLD pages are one account, as are the joint FIDH/OMCT alerts; their dates do not resolve the discrepancy. The takeover classification and removal of an unknown-actor placeholder are appropriate.",
+      "checked_sources": [
+        "08zLjeus3uGjMMCHY5CNm",
+        "0T5YyCoMBmx-s_5C3thMm",
+        "haGz-fcxVL9awMh9oSpP4",
+        "audit-src-humberto-prado-omct-2016"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "08zLjeus3uGjMMCHY5CNm",
+          "quote": "Según las informaciones recibidas, en la tarde del 26 de abril de 2016",
+          "shows": "The joint alert distinguishes received reports from direct technical findings."
+        },
+        {
+          "source_id": "0T5YyCoMBmx-s_5C3thMm",
+          "quote": "La fotografía de Sifontes en el perfil de Facebook también había sido editada y cambiada por otra en la que aparece con un arma en una mano y una cerveza Polar C.A. en la otra.",
+          "shows": "Describes the concrete visible change associated with the account takeover."
+        },
+        {
+          "source_id": "haGz-fcxVL9awMh9oSpP4",
+          "quote": "Sifontes' Facebook profile picture was also visibly edited and changed to a photo of him with a gun in one hand and a Polar C.A. beer in the other one.",
+          "shows": "English version repeats the same observation, not a separate corroborator."
+        },
+        {
+          "source_id": "audit-src-humberto-prado-omct-2016",
+          "quote": "Segúnlas informaciones recibidas, en la tarde del 26 de abril de 2016",
+          "shows": "OMCT is the parallel received-information alert dated April 26."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Amnesty PDF was fetched but cache contains PDF syntax rather than extracted readable testimony; not counted as checked substantive evidence."
+    },
+    {
+      "id": "goal-empresas-data-offer-2023-04-26",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The recovered DailyDarkWeb post expressly frames the 1.3 million rows as something a threat actor claims. Its API mirror reproduces that wording and the same attachment, without a sample analysis or company acknowledgment. GOAL being a consulting business does not validate the alleged database. C and data_leak remain defensible, and the named Chucky link stays an unverified claim.",
+      "checked_sources": [
+        "discovery-source-9f588ef765e6d0c186948f15",
+        "discovery-source-5c17063b8247201cf5a6eec9"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-9f588ef765e6d0c186948f15",
+          "quote": "Threat actor claims to leak 1,300,000 rows of data.",
+          "shows": "Quantity is attributed to a claimant rather than validated by the monitor."
+        },
+        {
+          "source_id": "discovery-source-5c17063b8247201cf5a6eec9",
+          "quote": "Threat actor claims to leak 1,300,000 rows of data.",
+          "shows": "API carries exactly the same allegation and provides no additional witness."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "government-access-claim-2024-12-31",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The DWI text offers no named ministry or published dataset: its specific proposition is access for sale. FxTwitter preserves the same wording and time, not proof that access worked. Intrusion therefore correctly captures the alleged product, and neither the unknown institutional target nor a second delivery of the same post supplies stronger evidence than C. TrapHouseMob is only a nominal claimant under the attached-offer provenance.",
+      "checked_sources": [
+        "discovery-source-896c6558cceb33644ac17138",
+        "discovery-source-a2aacb6e1f2450c45b0cdcae"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-896c6558cceb33644ac17138",
+          "quote": "A Threat Actor Claims to be Selling Access to the Venezuela Government",
+          "shows": "Access sale is the claimed effect, distinguishing intrusion from data publication."
+        },
+        {
+          "source_id": "discovery-source-a2aacb6e1f2450c45b0cdcae",
+          "quote": "A Threat Actor Claims to be Selling Access to the Venezuela Government",
+          "shows": "Mirror preserves the access allegation without authenticating the seller."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "guaicaipuro-claim-2026-09-14",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DWI names a municipal solvency certificate and JSON material, but then explicitly excludes independent authentication of the dataset and its scope. VECERT separately labels every listed incident unconfirmed. Describing sample contents is weaker than checking them against people or municipal records; neither page supplies such a check. The data exposure type, relay origins and low claim attribution to malconguerra2 remain consistent with C.",
+      "checked_sources": [
+        "discovery-source-74643159f33a7c318df9eb7d",
+        "discovery-source-65d610c70d96f406a564d8e4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-74643159f33a7c318df9eb7d",
+          "quote": "The breach claim, file counts, authenticity of the dataset, and full scope of the exposed information have not been independently verified.",
+          "shows": "Specific sample descriptions do not amount to independent authentication."
+        },
+        {
+          "source_id": "discovery-source-65d610c70d96f406a564d8e4",
+          "quote": "It is reiterated that none of these incidents have been confirmed.",
+          "shows": "Aggregate alert expressly withholds confirmation of the listed municipality."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "h-as78_M4ksA25eSk-9pk",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Armando.info explains that Forbidden Stories shared the Oryx files and then develops findings from particular emails, payroll approvals and an environmental report. This is substantive journalistic use of the material rather than a repeated hacker announcement, meeting B. CyberScoop lists Oryx in the release but does not test Oryx-specific quantities. Nothing here upgrades Guacamaya technical authorship beyond a low-confidence claim.",
+      "checked_sources": [
+        "audit-row102-armando-20230430",
+        "235y5e2cQWXvYcJ-vfVVQ"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row102-armando-20230430",
+          "quote": "Ello, así como la presente historia, se desprenden de la revisión de un grupo de documentos filtrados de Oryx Resources, obtenidos por la organización francesa Forbidden Stories y compartidos con Armando.info",
+          "shows": "Journalists explicitly reviewed the leaked documents to produce their findings."
+        },
+        {
+          "source_id": "235y5e2cQWXvYcJ-vfVVQ",
+          "quote": "Oryx, an oil company in Venezuela; Tejucana, a Brazilian mining company",
+          "shows": "Campaign article identifies Oryx as included but provides no corpus authentication."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "h1xlgiXHX-rD_tmmynI_j",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Barráez personally states that her website was taken offline and repeats in the thread that it is off air today. That acknowledgment of an effect satisfies A even without logs establishing the cause. Espacio Público attributes its chronology to her report, rather than presenting a separate availability test. The service disruption classification and absence of a named operator are justified; technical denial-of-service details remain unproven.",
+      "checked_sources": [
+        "audit-row84-barraez-x-20190425",
+        "audit-row84-espacio-chronology-20200429"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row84-barraez-x-20190425",
+          "quote": "3) Varias veces mi página ha sido atacada. Hoy nuevamente está fuera del aire.",
+          "shows": "Victim personally acknowledges the website being offline."
+        },
+        {
+          "source_id": "audit-row84-espacio-chronology-20200429",
+          "quote": "La periodista Sebastiana Barráez denunció que su página web fue nuevamente vìctima de un ataque cibernético que dejó a la plataforma fuera de línea.",
+          "shows": "Chronology explicitly relays her outage report."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "h5WDJHHBBnm67pkYOUoEW",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The original Wond3rGhost URL renders only a suspended-account notice. VenariX preserves a named GhostSec/SEDATEZ allegation, but the verb hackea is followed by institutional background, not a description of stolen information, changed content or downtime. It would be speculative to turn that generic wording into a definite intrusion objective. Undetermined at C and low claim attribution are appropriately cautious.",
+      "checked_sources": [
+        "uOlgfCTb9RK2PkYsq4Qlr",
+        "rfe08gmzrJhywF1yAqpaq"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "uOlgfCTb9RK2PkYsq4Qlr",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "Fetched wrapper provides no recoverable original claim content."
+        },
+        {
+          "source_id": "rfe08gmzrJhywF1yAqpaq",
+          "quote": "#GhostSec #hackea el Servicio desconcentrado de administración tributaria del Estado Zulia",
+          "shows": "Relay alleges a generic hack without specifying an effect."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Original post is substantively unavailable despite a successful HTTP fetch."
+    },
+    {
+      "id": "hAsK2KN8_jZWSVyXbT7bv",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Gateway Pundit explicitly reports an announcement of PSUV database extraction, so data_leak follows the reported effect even though the embedded surrounding claims concern other targets. The Anonymous Hackers article discusses institutions affiliated with PSUV rather than this database and supplies no sample validation. C and a low media_report attribution accurately preserve this weak secondary provenance; there is no basis here to confirm extraction.",
+      "checked_sources": [
+        "crY6jNFUf_J5g5MfwVuCk",
+        "q8Ggqu8_TUPYOtLa9yOl0"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "crY6jNFUf_J5g5MfwVuCk",
+          "quote": "And on Saturday Anonymous announced that they had extracted the database of the United Socialist Party of Venezuela (PSUV)",
+          "shows": "Specific database extraction is asserted as an announcement, not independently verified."
+        },
+        {
+          "source_id": "q8Ggqu8_TUPYOtLa9yOl0",
+          "quote": "compromised the websites of institutions affiliated with the ruling United Socialist Party of Venezuela (PSUV).",
+          "shows": "Later article is broader context and does not validate the specific database."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "hmCHt9azYwsS4glqtZiNw",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The forum author directly offers company records, claims the SIGDME source, and signs the post as the hacker. A later reply says the transfer is dead; no record sample appears in the fetched text. The ban for scamming reduces credibility but is not an incident-specific finding that this dataset was fabricated, so disputed would overreach. C, data_leak, actor origin and low claim confidence fit the surviving material.",
+      "checked_sources": [
+        "h3U3sUqylHXLU1wMZSW0w"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "h3U3sUqylHXLU1wMZSW0w",
+          "quote": "It contains company data such as RIF, email, and phone numbers. The data includes information from both foreign and national companies, totaling 2,000 records!",
+          "shows": "Actor expressly claims a company-record leak, without providing validation."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "hogares-patria-claim-2026-05-12",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The full VECERT text goes beyond a bare NEW BREACH label: it refers to allegedly compromised data and limited previews alongside two case numbers. This is sufficient to retain a data allegation as data_leak rather than infer a different technical effect. It does not authenticate the material or establish that NemorisHacking and NoLimitsSystem are the same operator. Both names remain nominal low-confidence claim associations, and the API mirror adds no independent observation.",
+      "checked_sources": [
+        "discovery-source-9c6789da793b45fd98cd0934",
+        "discovery-source-402cc0784267359425cd6118"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-9c6789da793b45fd98cd0934",
+          "quote": "References to limited intelligence previews and allegedly compromised data.",
+          "shows": "Text does describe a data allegation, resolving the bare-card type concern."
+        },
+        {
+          "source_id": "discovery-source-402cc0784267359425cd6118",
+          "quote": "References to limited intelligence previews and allegedly compromised data.",
+          "shows": "The dependent API representation repeats the same unvalidated data claim."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The two actor names are not proven aliases or joint technical perpetrators; preserve this ambiguity."
+    },
+    {
+      "id": "iDKUp2AqJZ74hN_hRyyTQ",
+      "verdict": "change",
+      "changes": {
+        "rsit_subcategory": "dos"
+      },
+      "justification": "White_Hunters specifically claims to have brought Patria down, while CW+ attributes its parallel sentence to social-media reporting. Meganoticias likewise lists downed portals without publishing a measurement. The specific actor post describes no distributed traffic or flooding; the ddos detail is therefore too narrow, although service_disruption and C still fit. An unsourced reply saying it opens normally does not establish a credible technical refutation sufficient for D.",
+      "checked_sources": [
+        "deep-source-179cdb9b0c4ea5e30ec079e9",
+        "NKbm8O3q8q7cYKlPA-ct6",
+        "pending-source-ebb4464138f16125390e7c52"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "deep-source-179cdb9b0c4ea5e30ec079e9",
+          "quote": "El sitio web de Patria ( patria.org.ve ) ha sido DERRIBADO por #CyberHuntersOp",
+          "shows": "Deliberate denial is claimed, but distributed flooding is not stated."
+        },
+        {
+          "source_id": "NKbm8O3q8q7cYKlPA-ct6",
+          "quote": "Por esta razón, en redes sociales se ha reportado que el sitio web del Gran Polo Patriótico",
+          "shows": "Outlet expressly attributes availability reporting to social networks."
+        },
+        {
+          "source_id": "pending-source-ebb4464138f16125390e7c52",
+          "quote": "El sitio web del Gran Polo Patriótico, la coalición chavista, fue derrumbado, al igual que el portal de la Plataforma Patria",
+          "shows": "Article repeats the target list without supplying its own test."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "iG5c-PpJ63AE7o-JqR5e1",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Breachsense identifies CoinbaseCartel as the claimant and explicitly warns that the threat-actor claims are not verified. It also separates its credential index from the ransomware episode, preventing those unrelated passwords from becoming corroboration. This is a brand victim listing rather than evidence of encryption, and ransomware with leak-site data_leak detail at C is consistent with the guide. No independent basis for stronger attribution appears.",
+      "checked_sources": [
+        "_XlXR0yIkxvRJib2Sm39v"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "_XlXR0yIkxvRJib2Sm39v",
+          "quote": "Breach claims on this page are published by threat actors and haven't been verified by Breachsense.",
+          "shows": "Tracker explicitly disclaims validation, supporting relay origin and C."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "iVr_e58s5j5R5efJNGj9N",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The alternative-account post is a first-person acknowledgment that her original account was hacked, so A does not depend on retrieving the annual-report PDF. Freedom House repeats the takeover and new-account sequence and cites its own WhatsApp interview with Barráez. That is meaningful victim testimony, though not platform forensics. Removing the unknown actor and retaining account_takeover is sound; neither page establishes a method or technical operator.",
+      "checked_sources": [
+        "audit-barraez-x-1045263239876153344",
+        "audit-barraez-freedomhouse-2019"
+      ],
+      "unreachable_sources": [
+        "audit-barraez-redesayuda-2018"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-barraez-x-1045263239876153344",
+          "quote": "Este fue el artículo por el que hackearon mi cuenta @SebastianaB",
+          "shows": "Victim herself acknowledges her original account compromise."
+        },
+        {
+          "source_id": "audit-barraez-freedomhouse-2019",
+          "quote": "On September 26, 2018, after publishing an article, her Twitter account (@SebastianaB) was hacked.",
+          "shows": "Institutional report records the same account incident, with the noted date difference."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "iikS7zH4GPKkaboDeIr3i",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The IVSS institutional post unambiguously says its former Twitter account was hacked and directs followers to the replacement. That satisfies the acknowledgment criterion for A regardless of the two blocked crypto-media pages. Account takeover captures the institutional effect; a fraudulent NFT promotion does not make an identifiable operator out of the advertised brand. Keeping attribution empty and preserving the source-origin distinctions is justified.",
+      "checked_sources": [
+        "audit-row101-ivss-x-1544471357152497664"
+      ],
+      "unreachable_sources": [
+        "Gh1AjpU7j0Bt6EYIspSsM",
+        "zaOQYa3HGc8VbdLtkSlED"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row101-ivss-x-1544471357152497664",
+          "quote": "que la cuenta twitter @ivssoficial fue Hackeada. Los invitamos a seguirnos de cerca a través de nuestra nueva cuenta @somosivss",
+          "shows": "Official victim explicitly acknowledges compromise and account migration."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "iiwunlOOwoRd-OiN89pXM",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The recovered yefrey post thanks MINCYT for code and taunts its development team. This is a claim of repository access, not a public release of code in the readable text. No independent observer or ministry acknowledgment accompanies it; actor-controlled GitLab screenshots cannot establish authorization or download. Intrusion/application_compromise at C and an actor-claim link with low confidence fit that limited proposition.",
+      "checked_sources": [
+        "se9Gb7kBdICvlO23fiPqD"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "se9Gb7kBdICvlO23fiPqD",
+          "quote": "Saludos al equipo de desarrolladores ahora tienen mucho trabajo..",
+          "shows": "Taunt supplies claim context but offers no independent validation of repository access."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "inces-j1nx5-data-sale-2026-06-24",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DWI describes a sale of registered-user information and enumerates personal and session fields, but explicitly calls it unverified. The potentially more substantive Undercode article is blocked, so its stored disclaimer supplies no reason to raise the level. The sale allegation still clearly determines data_leak; publishing field names does not establish a real corpus or successful extraction. J1NX5 remains a low-confidence claimed seller/perpetrator, without independent technical attribution.",
+      "checked_sources": [
+        "inces-j1nx5-data-sale-2026-06-24-source-2"
+      ],
+      "unreachable_sources": [
+        "inces-j1nx5-data-sale-2026-06-24-source-4"
+      ],
+      "evidence": [
+        {
+          "source_id": "inces-j1nx5-data-sale-2026-06-24-source-2",
+          "quote": "Claim is unverified. Impacted users should monitor for phishing, identity misuse, and scams using education or government-linked personal data.",
+          "shows": "Monitor gives a warning while explicitly withholding verification."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "inea-database-sale-2026-07-13",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DWI distinguishes advertised maritime records and an asking price from its own verification. VECERT names GordonFreeman as speaking for L4TAMFUCK3R$ and says samples were published, yet expressly leaves the breach unconfirmed. Passive monitoring and counting advertised files do not authenticate them. Thus data_leak and relay origins at C hold, and both low-confidence claim links are supported as nominal attributions rather than independent technical findings.",
+      "checked_sources": [
+        "discovery-source-345d0875fd8fba90136520eb",
+        "discovery-source-2c728b5d50e5782c202f0682"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-345d0875fd8fba90136520eb",
+          "quote": "The actor says the material includes 5.4GB of user images and data, along with 102.36GB of corporate records and legal documents, and is asking $800.",
+          "shows": "Dataset size and price are explicitly attributed to the actor."
+        },
+        {
+          "source_id": "discovery-source-2c728b5d50e5782c202f0682",
+          "quote": "The group has published numerous samples, but this has not been confirmed.",
+          "shows": "Monitor does not independently validate the claimed sample publication or breach."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,490 @@
+{
+  "batch": "12",
+  "reviews": [
+    {
+      "id": "insopesca-64gb-documents-claim-2026-07-21",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El post de BlackHexBrother afirma expresamente que obtuvo documentos sensibles y ofrece descargarlos en Telegram. FxTwitter conserva la misma voz del actor, sin validación externa: corresponde data_leak/C y atribución por reivindicación de confianza baja.",
+      "checked_sources": [
+        "discovery-source-b5b216972afe7399d6a32b7a",
+        "discovery-source-ddec5ef06dba472af0138fb6"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-b5b216972afe7399d6a32b7a",
+          "quote": "Ha Sido Hackeado Obteniendo 64GB de Datos Escaneados Con Documentos Sensibles",
+          "shows": "Alegación de obtención de datos por el propio reclamante."
+        },
+        {
+          "source_id": "discovery-source-ddec5ef06dba472af0138fb6",
+          "quote": "Datos Para Descargar En El Canal De Telegram!",
+          "shows": "El espejo reproduce la oferta del actor, no la verifica."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "intech-gordonfreeman-claim-2026-10-17",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT y WIKA devolvieron 403 y no aportaron texto comprobable. La alegación de ransomware está explícitamente delimitada en el expediente como alerta del usuario no conservada; mantengo C y el tipo reclamado, con baja confianza, sin convertir la etiqueta del monitor en corroboración.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "intech-gordonfreeman-claim-2026-10-17-source-vecert-12535",
+        "intech-gordonfreeman-claim-2026-10-17-source-wika"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "La ficha limitada no documenta ransomware; conviene preservar la alerta original para hacer auditable el tipo. No sustituyo una alegación explícita por undetermined solo por falta de autenticación."
+    },
+    {
+      "id": "intt-40m-records-claim-2023-08-25",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "vkTBRBHSOzCVdcOhyH66K",
+            "action": "keep",
+            "incident_role": "perpetrator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low"
+          },
+          {
+            "attacker_id": "discovery-x01x00",
+            "action": "keep",
+            "incident_role": "perpetrator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "VenariX escribe allegedly y presumably y cita a VeBreaking; este último nombra TeamHDP sin presentar una reivindicación directa. La alegada sustracción justifica data_leak/C, pero ambos vínculos proceden de reportes de terceros, no de declaraciones observadas de los actores.",
+      "checked_sources": [
+        "discovery-source-dce5a6d86dfc91bd1fc24e50",
+        "discovery-source-1ab50c8d1ac591d8f2a8ab20",
+        "discovery-source-caec7a10cbc45546971b4e81"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-dce5a6d86dfc91bd1fc24e50",
+          "quote": "An individual by x01x00 has allegedly obtained 40 million personal records, presumably stolen from",
+          "shows": "El monitor atribuye una obtención supuesta, sin autenticarla."
+        },
+        {
+          "source_id": "discovery-source-1ab50c8d1ac591d8f2a8ab20",
+          "quote": "Hackearon las base de datos del Intt el #TeamHDP plataforma caída !!",
+          "shows": "Es VeBreaking quien señala TeamHDP, sin reivindicación directa visible."
+        },
+        {
+          "source_id": "discovery-source-caec7a10cbc45546971b4e81",
+          "quote": "Parte de la Data hackeada del Intt \n This post is unavailable.",
+          "shows": "El texto afirma disponibilidad parcial; el adjunto no se muestra."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "intt-claim-2025-11-29",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT describe una base purported puesta a la venta y enumera riesgos potenciales, sin declarar una comprobación de registros. Su espejo conserva ese mismo aviso; las capturas anunciadas no elevan el reclamo a corroboración y no existe aquí voz del INTT.",
+      "checked_sources": [
+        "discovery-source-8918a688be604daf10ffa7aa",
+        "discovery-source-4834479782acd13d3b32d488"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-8918a688be604daf10ffa7aa",
+          "quote": "A threat actor has posted for sale a purported database from Venezuela's National Institute of Land Transportation",
+          "shows": "El aviso se limita a reportar una base presunta ofrecida por un actor."
+        },
+        {
+          "source_id": "discovery-source-4834479782acd13d3b32d488",
+          "quote": "containing 8.5 million records, including information on citizens and public figures.",
+          "shows": "FxTwitter reproduce el volumen alegado, sin una validación adicional."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "iokDDdcnSNeqTLe9VmXjx",
+      "verdict": "change",
+      "changes": {
+        "rsit_subcategory": "outage"
+      },
+      "justification": "El Vigilante describe su propia inspección y coloca ucs.gob.ve entre los portales caídos: basta para B por indisponibilidad puntual. No presenta mediciones de inundación ni afirma un DDoS específico contra UCS; outage es más preciso. El archivo de El Estímulo devolvió contenido binario ilegible.",
+      "checked_sources": [
+        "zU_-OFRzAiRkYp79-qBmV",
+        "1HyuyzbNhwnPFlAGQRgEj"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "zU_-OFRzAiRkYp79-qBmV",
+          "quote": "En una inspección realizada por El Vigilante , alrededor de las 10.00 de la mañana de este jueves 1 de agosto, 13 de estas páginas web continúan con normal funcionamiento, mientras que las otras 11 se encuentran caídas.",
+          "shows": "El medio distingue una observación propia de los reclamos de campaña."
+        },
+        {
+          "source_id": "1HyuyzbNhwnPFlAGQRgEj",
+          "quote": "�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003�Qt�w\u000e� pU�(�ͱ�\u0002\u0000\u0000\u0000��\u0014�A\n� \u0010\u0005Ы Ӻ�Kv\u0017��\n�\u000e�\u0004\u001d?z�����Q\u0012Ø����ĳD��j1�Yt�\b�\u0016�S�Yb\bV\b�[d��\u0001\u0000\u0000��4�1\n�0 \u0005н�(�����8z\u0002=@h?4�VѠ�\u0017\u0004��\\,� H � �F\u0015�F�8 -� d�.� ��\u0000\u0000\u0000",
+          "shows": "Respuesta ilegible, aparentemente comprimida; no permite comprobar el artículo ni corroborar UCS."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El segundo fetch figura OK técnicamente pero entrega bytes mal decodificados; no se usa como prueba sustantiva."
+    },
+    {
+      "id": "iuta-alleged-database-2023-12-10",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El mensaje de VenariX dice Reportedly antes de la cifra y solo sitúa la supuesta base en foros. FxEmbed muestra el mismo texto y autor; no aparecen comprobaciones de alumnos o registros. Se mantiene data_leak/C sin atribuir a VenariX la ejecución del incidente.",
+      "checked_sources": [
+        "discovery-source-a60ec9e9727f9d2370decd4e",
+        "discovery-source-33252c5662b5e2e21b859cc3"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-a60ec9e9727f9d2370decd4e",
+          "quote": "a private college, has surfaced on data leak forums. Reportedly, it includes a staggering 1.76 million rows...",
+          "shows": "VenariX reporta una supuesta divulgación sin describir validación."
+        },
+        {
+          "source_id": "discovery-source-33252c5662b5e2e21b859cc3",
+          "quote": "a private college, has surfaced on data leak forums. Reportedly, it includes a staggering 1.76 million rows...",
+          "shows": "El espejo reproduce exactamente la misma alegación del monitor."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "iyhuKwhkyYDNo5Zo7Yz1j",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ransomware.live vincula cenco-zotti.com a Lockbit2, pero su aviso aclara que indexa información pública sin obtener los archivos robados. Cybercrimeinfo solo aporta una fila del listado. La marca extorsiva sostiene ransomware; nada leído eleva la evidencia por encima de C.",
+      "checked_sources": [
+        "Qd-2O1XTQbFicEQMSTgxt",
+        "audit-row94-ccinfo-week31-2021"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "Qd-2O1XTQbFicEQMSTgxt",
+          "quote": "This platform indexes only publicly visible information posted by ransomware operators and",
+          "shows": "El rastreador reconoce su función de índice, sin validar el compromiso."
+        },
+        {
+          "source_id": "audit-row94-ccinfo-week31-2021",
+          "quote": "edyce.com \n LockBit \n cenco-zotti.com \n LockBit \n hoimeng.com",
+          "shows": "La tabla asocia el dominio con LockBit sin aportar confirmación específica."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "jAN7GShavOfRnOERLhoe4",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "FalconFeeds separa los 27 GB de EPK de los 50 GB atribuidos a BranchCore y los presenta como afirmación de NightSpire. BreachSense añade una advertencia expresa de falta de verificación. Es extorsión de marca ransomware y C, aunque varios monitores coincidan.",
+      "checked_sources": [
+        "W4tp33xfkgKzV69tsFYjM",
+        "n0lEbUdTtorhWiCIDZHoC"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "W4tp33xfkgKzV69tsFYjM",
+          "quote": "NB: The group claims to have obtained 50 GB of organization's data.",
+          "shows": "El volumen de BranchCore está atribuido al grupo y no comprobado por el monitor."
+        },
+        {
+          "source_id": "n0lEbUdTtorhWiCIDZHoC",
+          "quote": "Breach claims on this page are published by threat actors and haven't been verified by Breachsense.",
+          "shows": "El rastreador niega expresamente haber validado el reclamo."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "jfLw0wzIKIkOI8K-75zz4",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El hilo de malconguerra2 enumera datos policiales y formatos, pero la descarga de muestra exige registro. Hacker Alert conserva únicamente fuente, autor y fecha. Ninguno demuestra procedencia o extracción: data_leak/C y confianza baja del reclamo son adecuados.",
+      "checked_sources": [
+        "NoozHPHt27zgTZTyN00SD",
+        "wLjL04E8BIxgMDczc4vSI"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "NoozHPHt27zgTZTyN00SD",
+          "quote": "Confidential information, profile photos of police officers, signatures, traffic tickets, personal data of citizens, payment QR codes, phone numbers, email addresses.",
+          "shows": "La publicación del actor alega exposición de información policial y ciudadana."
+        },
+        {
+          "source_id": "wLjL04E8BIxgMDczc4vSI",
+          "quote": "Fonte \n Autore \n Darkforums[.]st \n malconguerra2 \n ChangeLog",
+          "shows": "La ficha identifica la publicación ajena de la que depende, sin validación de archivos."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "jij-WkePpLZNm6fcbuDmE",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La reproducción del PCC atribuye las cifras a Gabriela Jiménez y relata el desvío de tráfico de CANTV; no publica mediciones propias. El video oficial no cargó, pero sus notas conservan una declaración inequívoca de efectos. A se mantiene por reconocimiento oficial, sin extenderlo a validación técnica o autoría.",
+      "checked_sources": [
+        "0AZMzv_M-xW_Wua_o5iVl"
+      ],
+      "unreachable_sources": [
+        "audit-row177-vtv-x93xrly",
+        "deep-source-76efd2055dd067f63c207f04",
+        "-Zr_H-LY3DXB2HdZG66bH"
+      ],
+      "evidence": [
+        {
+          "source_id": "0AZMzv_M-xW_Wua_o5iVl",
+          "quote": "También aplicaron el secuestro de bloques de direcciones IP de Cantv para redireccionar el tráfico que iba para este operador de telecomunicaciones hacia la red del atacante.",
+          "shows": "La entrevista repite el desvío alegado, sin prueba técnica independiente del episodio."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "A depende del reconocimiento ministerial documentado en las notas del video, no de que la entrevista del PCC sea una autoridad competente venezolana."
+    },
+    {
+      "id": "jnoyQLY6hhp1iaMNxdgby",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DeXpose reproduce una amenaza condicional de publicar archivos si Serex no contacta al grupo. BreachSense marca el dato como reclamo no verificado; su información de credenciales externas tampoco autentica este episodio. La extorsión DragonForce encaja en ransomware/C con origen relay.",
+      "checked_sources": [
+        "17YSQ1EiYo1GBKz2X545Z",
+        "hv7kf60CLvlnN6QzKEdu7"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "17YSQ1EiYo1GBKz2X545Z",
+          "quote": "The full leak will be published soon, unless a company representative contacts us via the channels provided.",
+          "shows": "La publicación conserva una amenaza extorsiva atribuida al actor."
+        },
+        {
+          "source_id": "hv7kf60CLvlnN6QzKEdu7",
+          "quote": "Breach claims on this page are published by threat actors and haven't been verified by Breachsense.",
+          "shows": "El monitor expresa que no verificó el reclamo contra Serex."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "jzaglp8RASnBbnh6Cgydp",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "White_Hunters afirma en primera persona que desactivó el dominio del consulado y lo presenta como fuera de acceso. El texto no identifica inundación, y la copia archivada no entregó contenido. Mantengo interrupción/outage/C: una captura controlada por el actor no añade observación independiente.",
+      "checked_sources": [
+        "vF0fyZg45i9Dao-iT5QG3"
+      ],
+      "unreachable_sources": [
+        "ArczA5uPgMmN6MxPHQV0V"
+      ],
+      "evidence": [
+        {
+          "source_id": "vF0fyZg45i9Dao-iT5QG3",
+          "quote": "El acceso a la página ya no está disponible, y su estructura ha sido comprometida.",
+          "shows": "La reivindicación prioriza indisponibilidad sin precisar mecanismo técnico."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "k8NVJo5ewtmkOzNO8yEh-",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La ficha de Ransomware.live asocia DUSA con Lockbit2 y fecha de descubrimiento; Cybercrimeinfo repite ese dominio en una tabla de víctimas. No hay relato propio del impacto ni voz empresarial en esas páginas. Ransomware por listado extorsivo y C siguen siendo la lectura prudente.",
+      "checked_sources": [
+        "5o03JWJfojkxs_W4rwtZ6",
+        "audit-row97-ccinfo-week40-2021"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "5o03JWJfojkxs_W4rwtZ6",
+          "quote": "dusa.com.ve\n dusa.com.ve\n Group \n Lockbit2 \n Discovered \n 2021-10-08 14:48 UTC",
+          "shows": "El registro identifica objetivo y marca ransomware, no confirma efectos."
+        },
+        {
+          "source_id": "audit-row97-ccinfo-week40-2021",
+          "quote": "dusa.com.ve \n LockBit \n dusa.com.ve \n Venezuela",
+          "shows": "El resumen contiene solo la asociación dominio/grupo/país."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "kH91YDjCyblj_StzsLj3b",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El texto recuperado de mstrbotnet se burla de la disponibilidad de Radio Miraflores y usa etiquetas de campaña, sin especificar DDoS ni explicar acceso. Las capturas descritas siguen bajo control del reclamante; no veo base para superar C o cambiar outage por un mecanismo específico.",
+      "checked_sources": [
+        "B3YsQW5OTTs1K119XwnbI"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "B3YsQW5OTTs1K119XwnbI",
+          "quote": "https://radiomiraflores net ve/\naloo ?? se escucha jajajaajajaja XDDDDDDDD",
+          "shows": "El mensaje target-specific alude a indisponibilidad en tono de reivindicación."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "kapustkiy-funvisis-estudiosydesastres-2017-01-14",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Pastebin archivado muestra una sección separada para estudiosydesastres y una declaración política firmada por Kapustkiy. Publica aparentes credenciales, pero sigue siendo material del actor; el archivo histórico no autentica su origen. Softpedia quedó bloqueado: mantengo data_leak/C.",
+      "checked_sources": [
+        "audit-src-funvisis-kapustkiy-paste-2017"
+      ],
+      "unreachable_sources": [
+        "audit-src-kapustkiy-funvisis-estudiosydesastres-2017-01-14-1"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-funvisis-kapustkiy-paste-2017",
+          "quote": "Target: www.estudiosydesastres.gob.ve\n --------------------------------------------------------",
+          "shows": "El artefacto distingue este objetivo antes de la sección con datos aparentes."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "kapustkiy-gdc-data-breach-2017-01-14",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Security Affairs cita a Kapustkiy diciendo que halló LFI en el portal capitalino y distingue otras dos bases. La sección GDC del Pastebin contiene la ruta y salida tipo passwd, no los cientos de usuarios de las otras secciones. Intrusión/C refleja el foco en explotación sin fingir validación del servidor.",
+      "checked_sources": [
+        "audit-src-kapustkiy-gdc-data-breach-2017-01-14-1",
+        "audit-src-gdc-kapustkiy-paste-2017"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-kapustkiy-gdc-data-breach-2017-01-14-1",
+          "quote": "I have found a LFI in the Capital website of the Government of Venezuela.",
+          "shows": "La afirmación técnica procede de una cita del propio actor, sin peritaje."
+        },
+        {
+          "source_id": "audit-src-gdc-kapustkiy-paste-2017",
+          "quote": "Target: www.gdc.gob.ve\n LFI: http://www.gdc.gob.ve/2.0/gui_resources/css/?f=../../../../../../../../../../etc/passwd",
+          "shows": "La sección GDC preserva un reclamo concreto de lectura LFI."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "kapustkiy-sunaval-data-breach-2017-01-14",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La captura de Pastebin contiene el bloque SNV con numerosos valores aparentes y otro bloque separado para Estudios y Desastres. Es publicación controlada por Kapustkiy, sin validación del servidor. Softpedia devolvió 403, por lo que no la uso para dar por autenticado el conjunto SUNAVAL: se conserva C.",
+      "checked_sources": [
+        "audit-src-sunaval-kapustkiy-paste-2017"
+      ],
+      "unreachable_sources": [
+        "audit-src-kapustkiy-sunaval-data-breach-2017-01-14-1"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-sunaval-kapustkiy-paste-2017",
+          "quote": "Target: www.snv.gob.ve\n -------------------------------------------------------------------------------------------",
+          "shows": "El actor identifica explícitamente SNV como origen alegado de la sección."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "kfc-malconguerra2-claim-2026-10-13",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El original muestra a malconguerra2, una fecha absoluta y un JSON de muestra dentro del reclamo de 17,5 GB. Eso documenta una divulgación alegada sin autenticar su origen. VECERT no cargó; no hay cotejo de corpus que permita concluir reventa o fusionarlo con las ofertas previas.",
+      "checked_sources": [
+        "kfc-malconguerra2-claim-2026-10-13-source-original"
+      ],
+      "unreachable_sources": [
+        "kfc-malconguerra2-claim-2026-10-13-source-vecert-12367"
+      ],
+      "evidence": [
+        {
+          "source_id": "kfc-malconguerra2-claim-2026-10-13-source-original",
+          "quote": "by malconguerra2 - Tuesday October 13, 2026 at 10:37 PM",
+          "shows": "El hilo permite comprobar autor y fecha del anuncio, no del compromiso."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "No hay prueba suficiente para convertir al anunciante en revendedor de una filtración anterior. El fetch actual sí conserva hora absoluta y una muestra JSON visible, sin validación."
+    },
+    {
+      "id": "kfc-vleakz-claim-2026-07-20",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El apartado KFC del resumen VECERT dice que el dump está listo, pero termina declarando que sigue sin confirmar. El espejo de la API conserva ese mismo matiz; la señal confirmada es el aviso, no la filtración. La amenaza de divulgar datos mantiene data_leak/C y no acredita una nueva intrusión.",
+      "checked_sources": [
+        "discovery-source-5330297df1df2fd841968d23",
+        "discovery-source-19363a8762a21456de6c30df"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-5330297df1df2fd841968d23",
+          "quote": "The threat actor declares that the massive data dump is ready, which will expose the Personally Identifiable Information (PII) of more than 80,000 users and customers registered on its service or delivery platforms. This is still unconfirmed.",
+          "shows": "La formulación es una declaración atribuida al actor expresamente no confirmada."
+        },
+        {
+          "source_id": "discovery-source-19363a8762a21456de6c30df",
+          "quote": "The threat actor declares that the massive data dump is ready, which will expose the Personally Identifiable Information (PII) of more than 80,000 users and customers registered on its service or delivery platforms. This is still unconfirmed.",
+          "shows": "La API reproduce la incertidumbre del mismo mensaje y no añade corroboración."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "kqvO4WH3hsXzWVg3Pf32L",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "CVovl5LPncFqOVN_HbfRP",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "BigBrother dice tener filas de información y las ofrece en Sellers Place, sin atribuirse la intrusión o extracción original. IBreaches reconoce que no verificó el compromiso. Mantengo data_leak/C, pero el rol documentado es poseedor/vendedor de datos, facilitator según la sección 5, no ejecutor demostrado o reivindicado del acceso.",
+      "checked_sources": [
+        "ySkmbPF35pSb33R9l_CaX",
+        "CQMo_lwoApxKuxdrpqE5w"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "ySkmbPF35pSb33R9l_CaX",
+          "quote": "We have 1,100,000 rows of PII Data including:",
+          "shows": "El actor reivindica posesión y oferta, sin explicar ni reivindicar la obtención original."
+        },
+        {
+          "source_id": "CQMo_lwoApxKuxdrpqE5w",
+          "quote": "The authenticity of the claims and the extent of the alleged compromise have not been independently verified.",
+          "shows": "La cuenta de monitoreo descarta interpretar su post como validación del compromiso."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Facilitator describe la posesión/oferta documentada; no supone probar reventa ni identificar a otro intruso."
+    }
+  ]
+}

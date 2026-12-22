@@ -1,0 +1,549 @@
+{
+  "batch": "23",
+  "reviews": [
+    {
+      "id": "milicia-hvc-listing-claim-2025-09",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Brinztech atribuye los 160.000 registros a lo que dice un vendedor, sin autenticar muestras ni identificar el hilo #738. Su contexto no demuestra esa ficha particular. El título de filtración permite data_leak con nivel C y sin inventar una relación de autoría. VECERT no fue recuperable.",
+      "checked_sources": [
+        "deep-source-2e5a39d4e46e963c999b4849"
+      ],
+      "unreachable_sources": [
+        "vecert-dates-source-d14112a0ecda11330a389bbd"
+      ],
+      "evidence": [
+        {
+          "source_id": "deep-source-2e5a39d4e46e963c999b4849",
+          "quote": "According to the seller’s post, the database contains 160,000 records of individuals associated with the militia.",
+          "shows": "La cifra procede del supuesto vendedor, no de una comprobación propia ni de una vinculación con #738."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "minhvi-shell-claim-2026-08-10",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El único enlace de MINHVI devuelve 403 y no permite inspeccionar el supuesto shell. El expediente conserva una alegación de acceso a aplicación, suficiente para clasificar lo alegado como intrusión, pero sin elevar C ni presentar Pharaoh Team como autor demostrado.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "discovery-source-075a07fd9f6ccf95d709f722"
+      ],
+      "evidence": [],
+      "confidence": "low"
+    },
+    {
+      "id": "n33-luis-carlos-diaz-twitter-2011-09",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "confirmed",
+        "evidence_reason_es": "El periodista afectado declaró al CPJ que N33 había hackeado su cuenta de Twitter varias veces; el testimonio confirma el incidente reportado, sin precisar fechas individuales ni aportar pruebas técnicas de autoría.",
+        "evidence_reason_en": "The affected journalist told CPJ that N33 had hacked his Twitter account several times; the testimony confirms the reported incident without specifying individual dates or providing technical evidence of attribution.",
+        "source_origins": {
+          "audit-src-n33-luis-carlos-diaz-twitter-2011-09-1": "victim_or_authority"
+        },
+        "actor_links": [
+          {
+            "attacker_id": "attacker-n33",
+            "action": "keep",
+            "incident_role": "perpetrator",
+            "attribution_basis": "victim_statement",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "CPJ identifica a Díaz como entrevistado y reproduce su reconocimiento de intrusiones repetidas. La regla de testimonio de víctima conservado por terceros exige origen victim_or_authority y A. Su atribución a N33 no publica razonamiento específico del caso que justifique confianza media.",
+      "checked_sources": [
+        "audit-src-n33-luis-carlos-diaz-twitter-2011-09-1"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-n33-luis-carlos-diaz-twitter-2011-09-1",
+          "quote": "Luis Carlos Díaz, an independent journalist and blogger, told CPJ that N33 had hacked his Twitter account several times over the past year.",
+          "shows": "Reconocimiento directo de la víctima preservado por CPJ, sin análisis técnico individual de autoría."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ouYF7Tgq8eNV7ELw2xNY7",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "Kevz2WRQsDmriO2kEi-5L": "victim_or_authority",
+          "audit-row159-aviacionline-20240803": "victim_or_authority"
+        }
+      },
+      "justification": "Aviacionline no sólo recoge observaciones de usuarios: reproduce literalmente al presidente de Conviasa reconociendo el ataque y el resguardo de información. Última Hora conserva otra cita directa del mismo funcionario. Ambas cumplen victim_or_authority; A y la confianza baja en Anonymous siguen justificados sin inferir DDoS.",
+      "checked_sources": [
+        "audit-row159-aviacionline-20240803",
+        "Kevz2WRQsDmriO2kEi-5L"
+      ],
+      "unreachable_sources": [
+        "rsq5Nm8u7bbeRPqrRFs56",
+        "8ICFHCJqdlxtuzzeADeDp",
+        "bc1ca1333cc5f638cbd1a"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row159-aviacionline-20240803",
+          "quote": "hoy denunciamos que desde Conviasa hemos sido blanco de un ciberataque perpetrado por el colectivo hacktivista Anonymous.",
+          "shows": "El medio conserva palabras del presidente de la víctima reconociendo el ataque."
+        },
+        {
+          "source_id": "Kevz2WRQsDmriO2kEi-5L",
+          "quote": "«Denunciamos que, desde Conviasa, hemos sido blanco de un ciberataque perpetrado por el colectivo hacktivista Anonymous», informó el ministro de Transporte, Ramón Velásquez, a través de la red social X.",
+          "shows": "La cita directa convierte esta fuente en testimonio de víctima/autoridad, aunque no pruebe la atribución."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Iia-a2v48UJICHsU3UlN_ fue obtenido con ok=true pero el archivo contiene datos ilegibles de compresión; no se considera evidencia comprobada. No se fuerza su origen por las notas previas."
+    },
+    {
+      "id": "pnb-stw-monitor-claim-2026-06-13",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "iQBlack nombra a la policía bolivariana al enumerar objetivos regionales, pero reserva la sesión GroupWise y la ausencia de muestras al BCV. No describe un efecto policial determinado; mantener undetermined/C evita trasladar al caso PNB las pruebas de otra institución.",
+      "checked_sources": [
+        "vecert-dates-source-fac4fed30eb6dc819dccc894"
+      ],
+      "unreachable_sources": [
+        "vecert-dates-source-f6d36bf564427ec6d6eeea1b"
+      ],
+      "evidence": [
+        {
+          "source_id": "vecert-dates-source-fac4fed30eb6dc819dccc894",
+          "quote": "Observed cases include Instituto de la Mujer & Empresa in Bolivia, an association of users linked to Hospital San Vicente de Paúl in Colombia, the Donato Guerra website in Mexico, Mexico’s National Institute of Anthropology and History, Venezuela’s Bolivarian National Police and Universidad Tecnológica de la Sierra Hidalguense.",
+          "shows": "PNB aparece sólo en una enumeración; no se explica su efecto ni se autentica una intrusión policial."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "qpev-false-copyright-restriction-2023-03-04",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-qpev-false-copyright-restriction-2023-03-04-1": "victim_or_authority"
+        }
+      },
+      "justification": "Voces del Sur conserva una cita textual del jefe de redacción de El Nacional sobre la usurpación y entrevistas identificadas acerca de las restricciones. Deniz confirma directamente el correo falso en X. Es suplantación fraudulenta confirmada, sin evidencia de toma de cuentas; la fuente de entrevistas debe contar como testimonio de víctima.",
+      "checked_sources": [
+        "audit-src-qpev-false-copyright-restriction-2023-03-04-1",
+        "audit-row109-roberto-deniz-x-1632800337491795969"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-qpev-false-copyright-restriction-2023-03-04-1",
+          "quote": "“Al tener la certeza de que se trataba de una situación falsa, nuevamente se envió un correo [al alojador] indicando que eso no era cierto, que estaban usurpando la identidad [de Deniz]”, relató el jefe de redacción de El Nacional .",
+          "shows": "El testimonio textual de un portavoz del medio afectado satisface la regla de origen de víctima."
+        },
+        {
+          "source_id": "audit-row109-roberto-deniz-x-1632800337491795969",
+          "quote": "han enviado un falso correo mío desde “rdeniz.armandoinfo@gmail.com” para forzar a los medios que republicaron la nota a eliminarla",
+          "shows": "La persona suplantada reconoce el uso fraudulento de su identidad y el fin de eliminar la nota."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "rdn-whatsapp-phishing-2023-07-21",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-rdn-whatsapp-phishing-2023-07-21-1": "victim_or_authority",
+          "audit-row122-ipys-x-1691953755669901803": "relay"
+        }
+      },
+      "justification": "La nota de Voces del Sur incorpora palabras textuales de Correo y Radio Fe y Alegría; por ello aplica el origen de víctima conservada por terceros. El hilo de IPYS sólo resume sus denuncias y no muestra comprobación propia. Las alertas de QPEV y de los dos medios prueban phishing reportado, no cuentas sustraídas.",
+      "checked_sources": [
+        "audit-src-rdn-whatsapp-phishing-2023-07-21-1",
+        "audit-row122-ipys-x-1691953755669901803",
+        "audit-row122-qpev-x-1691835745034523006",
+        "audit-row122-correo-20230815",
+        "audit-row122-radio-20230908"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-rdn-whatsapp-phishing-2023-07-21-1",
+          "quote": "“Estos números están llamando a los usuarios de nuestros grupos de WhatsApp haciéndose pasar por Correo del Caroní para pedir unos códigos con el fin de hackear sus cuentas de WhatsApp”",
+          "shows": "Cita del medio suplantado que confirma llamadas fraudulentas, sin demostrar un acceso consumado."
+        },
+        {
+          "source_id": "audit-row122-ipys-x-1691953755669901803",
+          "quote": "A través de comunicados, los medios denunciaron que los desconocidos realizaron llamadas, vía WhatsApp, a los miembros de sus grupos de noticias para exigirles códigos y robar las cuentas de los lectores en esta plataforma.",
+          "shows": "El hilo atribuye los hechos a comunicados de terceros; no aporta observación propia."
+        },
+        {
+          "source_id": "audit-row122-qpev-x-1691835745034523006",
+          "quote": "En nuestra plantilla no tenemos a nadie con ese número. Alertamos a la colectividad a tomar previsiones ya que está llamando para hackear cuentas.",
+          "shows": "La víctima niega pertenencia del número y alerta del intento sin afirmar una cuenta tomada."
+        },
+        {
+          "source_id": "audit-row122-correo-20230815",
+          "quote": "personas se hacían pasar como representantes del medio, y les solicitaban la confirmación de un código, lo que suponen tenía como finalidad hackear sus cuentas de WhatsApp.",
+          "shows": "La solicitud de códigos bajo identidad falsa caracteriza phishing; el éxito sólo se supone."
+        },
+        {
+          "source_id": "audit-row122-radio-20230908",
+          "quote": "Desde Radio Fe y Alegría Noticias NO estamos llamando a nadie para verificar ningún código.",
+          "shows": "Confirmación en primera persona de la suplantación y advertencia ante las llamadas."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "rmgcCKxmUpw_legsLYCb9",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La página exacta de X muestra que procede de una cuenta suspendida y no presenta la reivindicación de Movistar. El nivel C reconoce esa limitación; la etiqueta histórica DDoS sirve sólo como descripción del reclamo conservado. No hay base recuperada para afirmar interrupción real o aumentar la atribución.",
+      "checked_sources": [
+        "9GcxZ730zAybfdXStwMUX"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "9GcxZ730zAybfdXStwMUX",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "El recurso no ofrece el cuerpo del reclamo; la suspensión no demuestra falsedad ni un ataque."
+        }
+      ],
+      "confidence": "low",
+      "notes": "No se pudo contrastar la etiqueta DDoS con el contenido primario; conservar como limitación editorial, no como mecanismo comprobado."
+    },
+    {
+      "id": "rpc-venezuela-database-forum-claim-2024-01-02",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VenariX sí conserva una alegación explícita de una base de usuarios RPC aparecida en un foro, pero no autentica su procedencia. Scribd entrega un desafío de cliente sin el informe de 2025. Se mantiene data_leak/C y el carácter contextual de ese documento posterior; no hay confirmación institucional recuperada.",
+      "checked_sources": [
+        "discovery-source-5acd6eb4e57b3e56e7a66cdb",
+        "discovery-source-d9325d59fd7baaccfd17597f"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-5acd6eb4e57b3e56e7a66cdb",
+          "quote": "A user database reportedly connected to Registro del Patrimonio Cultural Venezolano, a government agency under the Ministry of Cultural Affairs",
+          "shows": "El monitor usa reportedly y no aporta comprobación de la base ni identidad de un perpetrador."
+        },
+        {
+          "source_id": "discovery-source-d9325d59fd7baaccfd17597f",
+          "quote": "A required part of this site couldn’t load. This may be due to a browser",
+          "shows": "La página es un desafío de acceso y no muestra el informe; no sustenta el incidente de 2024."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "tAywzFCALYrs94_kFuqHZ",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "kqh3dATVnXT49Mdc6WE2e": "victim_or_authority",
+          "audit-src-tAywzFCALYrs94_kFuqHZ-8": "victim_or_authority"
+        }
+      },
+      "justification": "Emol/EFE reproduce literalmente al ministro reconociendo ataques a 61 páginas; The World conserva otra cita de esa declaración y describe DDoS como parte del agregado. Son testimonios de autoridad aunque dependan de una sola declaración. A no verifica 61 incidentes por dominio, y Anonymous permanece con atribución de reclamo baja.",
+      "checked_sources": [
+        "audit-src-tAywzFCALYrs94_kFuqHZ-8",
+        "kqh3dATVnXT49Mdc6WE2e"
+      ],
+      "unreachable_sources": [
+        "audit-src-tAywzFCALYrs94_kFuqHZ-7"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-tAywzFCALYrs94_kFuqHZ-8",
+          "quote": "\"En las últimas 48 horas nos han atacado 61 páginas del Gobierno, informativas y de trámites\", señaló Fernández.",
+          "shows": "Reconocimiento textual de autoridad de la campaña, sin resultados técnicos individuales."
+        },
+        {
+          "source_id": "kqh3dATVnXT49Mdc6WE2e",
+          "quote": "\"In the past 48 hours they've attacked 61 [web] pages of the government,\" Science and Technology Minister Manuel Fernandez told the VTV television network.",
+          "shows": "La cobertura preserva la declaración ministerial y debe tener origen de autoridad."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "tCJ7XuydwX_ysN_I_Eg8c",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "confirmed",
+        "evidence_reason_es": "Los reportajes de AP y CPJ conservan testimonios directos de víctimas sobre cuentas tomadas y Espacio Público documenta la campaña; no se confirma una identidad técnica o un vínculo estatal de N33.",
+        "evidence_reason_en": "AP and CPJ reporting preserves direct victim testimony about seized accounts, and Espacio Público documents the campaign; neither a technical identity nor a state link for N33 is confirmed.",
+        "source_origins": {
+          "ZTvPA4nxIakv-Eg7nagso": "victim_or_authority",
+          "jI6xHvT-XWO4XUyabFu6g": "victim_or_authority",
+          "mMpF3H-mvnEVM_MY5JyGX": "victim_or_authority",
+          "audit-src-n33-campaign-2011-2012-7": "victim_or_authority"
+        }
+      },
+      "justification": "CBS y NBC reproducen la entrevista AP donde Padrón describe quedar excluido de su cuenta; CPJ entrevista a Díaz y Espacio Público cita la denuncia de afectados. Estos reconocimientos permiten A en el agregado, sin multiplicar casos por las copias de AP ni convertir las hipótesis estatales en autoría probada.",
+      "checked_sources": [
+        "ZTvPA4nxIakv-Eg7nagso",
+        "QVayenqWByB35V3fh7egp",
+        "jI6xHvT-XWO4XUyabFu6g",
+        "mMpF3H-mvnEVM_MY5JyGX",
+        "audit-src-n33-campaign-2011-2012-7",
+        "audit-src-n33-campaign-2011-2012-8"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "ZTvPA4nxIakv-Eg7nagso",
+          "quote": "Luis Carlos Díaz, an independent journalist and blogger, told CPJ that N33 had hacked his Twitter account several times over the past year.",
+          "shows": "La campaña incluye el reconocimiento directo de una víctima entrevistada por CPJ."
+        },
+        {
+          "source_id": "QVayenqWByB35V3fh7egp",
+          "quote": "Netizens haven noticed how certain Twitter users, well known for their critiques of the government, have all of a sudden started posting messages of wholehearted support",
+          "shows": "Global Voices describe cambios observables en mensajes de cuentas, sin atribución técnica del operador."
+        },
+        {
+          "source_id": "jI6xHvT-XWO4XUyabFu6g",
+          "quote": "\"You don't imagine that your 2.0 life is going to be stolen, that your voice is going to be expropriated,\" Padron said.",
+          "shows": "Declaración del afectado al reportero AP sobre la pérdida de control."
+        },
+        {
+          "source_id": "mMpF3H-mvnEVM_MY5JyGX",
+          "quote": "\"It's a feeling of powerlessness,\" San Miguel told the AP. \"Without a doubt, they want to frighten and intimidate.\"",
+          "shows": "Otra víctima describe los efectos, en una copia del mismo cable AP."
+        },
+        {
+          "source_id": "audit-src-n33-campaign-2011-2012-7",
+          "quote": "“vinimos a poner la denuncia hoy domingo, pues estamos apostando porque en este país hay justicia”",
+          "shows": "Espacio Público preserva las palabras de Padrón y Gómez sobre su denuncia de los ataques."
+        },
+        {
+          "source_id": "audit-src-n33-campaign-2011-2012-8",
+          "quote": "En total para el año 2011 se registraron 24 víctimas de ataques de este tipo.",
+          "shows": "El informe cuantifica víctimas y no debe equipararse automáticamente a 30 incidentes distintos."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El informe anual habla también de 24 víctimas: distinguir personas, superficies y casos. No hay base para afirmar identidad estatal de N33."
+    },
+    {
+      "id": "terroahover-cantv-forum-claim-2026-09-13",
+      "verdict": "change",
+      "changes": {
+        "evidence_reason_es": "Un hilo de foro publicado por TerroahOver presenta supuesta información técnica de CANTV y alude a TerroahGroup; no verifica su origen ni demuestra acceso o impacto.",
+        "evidence_reason_en": "A forum thread posted by TerroahOver presents purported CANTV technical information and refers to TerroahGroup; it does not verify its origin or demonstrate access or impact."
+      },
+      "justification": "DarkForums permite leer ahora el mensaje de TerroahOver con categorías técnicas y una jactancia sobre CANTV, así que ya no es correcto decir que no se recuperó el hilo. La presentación de documentos sostiene la clasificación de divulgación alegada y C; la mención de TerroahGroup no demuestra participación técnica separada.",
+      "checked_sources": [
+        "discovery-source-fbb6c3e1ae9c750eec801e1e"
+      ],
+      "unreachable_sources": [
+        "discovery-source-ec900db9104c2fa005afb844"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-fbb6c3e1ae9c750eec801e1e",
+          "quote": "Sus sistemas debiles no son brecha dura para TerroahOver y TerroahGroup.",
+          "shows": "Es una jactancia primaria recuperada, sin explicación de método, extracción o autenticación del material."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La página muestra encabezado y fecha interna discrepantes entre 13 y 14 de septiembre; no usarla como fecha de intrusión. TerroahGroup sólo aparece en la jactancia, por lo que su link requiere cautela."
+    },
+    {
+      "id": "ulp-batch-digitel-royal-intt-2026-10-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El aviso de VECERT distingue expresamente los lotes de credenciales de una extracción de servidores institucionales y dice que las infecciones siguen sin confirmar. FxTwitter reproduce el mismo texto, sin validación adicional. Data_leak/C y el papel de publicador facilitador de TerroahOver reflejan ese límite.",
+      "checked_sources": [
+        "discovery-source-1f4bce2c70992fd311c99033",
+        "discovery-source-63601e04607ea2e9a8facdf6"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-1f4bce2c70992fd311c99033",
+          "quote": "It is clarified that the veracity and scope of the infections within each organization remain unconfirmed.",
+          "shows": "El propio monitor no autentica infecciones ni alcance en los servicios citados."
+        },
+        {
+          "source_id": "discovery-source-63601e04607ea2e9a8facdf6",
+          "quote": "It is noted that these events do not stem from direct database leaks from institutional servers, but rather from massive collections of ULP",
+          "shows": "El espejo conserva la exclusión de extracción institucional directa, sin constituir corroboración."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "unes-5k-staff-title-2026-08-09",
+      "verdict": "change",
+      "changes": {
+        "evidence_reason_es": "Un hilo de foro atribuido a malconguerra2 anuncia una base de personal de UNES con más de 5.000 registros y formatos SQLITE/CVS; sus afirmaciones no están verificadas por una fuente independiente o la institución.",
+        "evidence_reason_en": "A forum thread attributed to malconguerra2 advertises a UNES staff database with more than 5,000 records and SQLITE/CVS formats; its assertions are not verified by an independent source or the institution."
+      },
+      "justification": "El hilo de DarkForums ahora se recupera con autor, descripción de formatos, tamaño y contacto de Telegram; es incorrecto mantener que sólo existe un título sin cuerpo. Es una oferta de datos alegada y sigue en C: ni la cantidad anunciada ni el corpus se autentican, y no se enlaza técnicamente con el reclamo previo de 1 TB.",
+      "checked_sources": [
+        "discovery-source-f544f34eb47ae7b2933fba6c"
+      ],
+      "unreachable_sources": [
+        "discovery-source-fe2ee57449910f1549c2b7fd"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-f544f34eb47ae7b2933fba6c",
+          "quote": "CONTENT DESCRIPTION: \n FORMAT: SQLITE, CVS \n SIZE  FILE:   4MB \n RECORDS:  +5K",
+          "shows": "El cuerpo ofrece detalles de un conjunto alegado; no verifica su autenticidad o procedencia."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "vecert-mibiturven-cpanel-claim-2025-10",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT devuelve 403 y la Gaceta no produce texto utilizable con fetch.py. El informe corporativo se guarda como bytes PDF sin contenido legible, por lo que no confirma cuentas ni control del dominio. La referencia cPanel permite mantener intrusión alegada/C, sin transformar la mención de correos en una filtración probada.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "vecert-dates-source-5d9a963c5430bce0d6e87b35",
+        "vecert-dates-source-7d4831534612d3489556aa7b"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "pending-source-9bd95bee2a8d9fdb37b9b40d tuvo ok=true pero se recibió estructura binaria PDF, no texto del informe; no se considera fuente leída ni confirmación del incidente."
+    },
+    {
+      "id": "vecert-telecom-distributor-claim-2025",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La URL del supuesto anuncio termina en Sedo y el monitor devuelve 403: no se recuperó quién vendía qué material. El slug conservado sí describe venta de una base, por lo que data_leak/C es coherente como clasificación de la alegación; no se puede adjudicar a Global C&D ni autenticar 250.000 registros.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "vecert-dates-source-1cbccd6f7778396cf8bddf2a",
+        "vecert-dates-source-ef4dd389cc40bbda66f102d8"
+      ],
+      "evidence": [],
+      "confidence": "low"
+    },
+    {
+      "id": "venarix-army-database-distribution-claim-2023-10-24",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VenariX conserva el anuncio de distribución por alguien sin identificar y expresa duda sobre el contenido. HackerDose afirma haber obtenido una copia, pero trata a Valerie y la coyuntura electoral de 2024, sin conexión con el post de octubre de 2023. Esa verificación no eleva este caso: data_leak/C y origen contextual siguen correctos.",
+      "checked_sources": [
+        "discovery-source-a443708a4e3b63194562ecbe",
+        "discovery-source-b4b832d580087f3e2b2d9be4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-a443708a4e3b63194562ecbe",
+          "quote": "An unidentified individual is reportedly distributing a database on a hacking forum linked to the #Venezuelan",
+          "shows": "Un monitor relata distribución alegada y no identifica al publicador original ni autentica el material."
+        },
+        {
+          "source_id": "discovery-source-b4b832d580087f3e2b2d9be4",
+          "quote": "Valerie believes that this act was a reaction to what she sees as a dictatorship and the controversial self-declaration of Nicolas Maduro as the “winner” of the 2024 Venezuelan presidential election.",
+          "shows": "La nota trata un reclamo motivado por sucesos de 2024, no una validación del anuncio de 2023."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "venezuela-14m-listing-claim-2025-12",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ni el índice VECERT ni el hilo exacto LeakBase devolvieron contenido mediante fetch.py. El título histórico de datos ciudadanos permite data_leak/C, pero no atribuirlo al SENIAT ni confirmar la cifra como personas únicas. La posible duplicación señalada requiere cotejar el otro registro, fuera de este paquete.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "vecert-dates-source-49dd473ef510c852337b451f",
+        "vecert-dates-source-574c81d6c509888e284a1d6a"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "Revisar duplicación con h_NN8qpojaznBv2BaSF-Q por el identificador de hilo 47050; no se confirma aquí identidad de corpus."
+    },
+    {
+      "id": "vnNnWMyZEUs-2cdl6WPkO",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "ESET aporta detecciones propias de droppers y análisis de muestras; Proofpoint documenta su seguimiento semanal de TA2721 desde 2021, con lures similares. El repositorio contiene indicadores del mismo estudio ESET. Eso respalda distribución de malware corroborada, pero no una víctima nominal ni una atribución estatal o autor común de todos los años.",
+      "checked_sources": [
+        "Ylhk4iO4N9YM2jm6vVkGJ",
+        "audit-row92-proofpoint-ta2721-20210719",
+        "audit-row92-eset-ioc-bandook"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "Ylhk4iO4N9YM2jm6vVkGJ",
+          "quote": "Although we have seen more than 200 detections for the malware droppers in Venezuela in 2021, we have not identified a specific vertical targeted by this malicious campaign.",
+          "shows": "Telemetría propia de campaña, no un número de víctimas únicas ni una confirmación institucional."
+        },
+        {
+          "source_id": "audit-row92-proofpoint-ta2721-20210719",
+          "quote": "Proofpoint researchers began tracking this group in January 2021 and have observed TA2721 distribute email threats delivering Bandook every week since April.",
+          "shows": "Observación independiente de entrega de malware relacionado, sin vincular toda la operación histórica."
+        },
+        {
+          "source_id": "audit-row92-eset-ioc-bandook",
+          "quote": "An analysis of Bandook targeting Venezuela is available as a blogpost on WeLiveSecurity .",
+          "shows": "El repositorio atribuye los indicadores al mismo estudio ESET y no es una tercera investigación."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El link ypR_YWvGSJJY-o5u3hwZL es un placeholder de operadores no atribuidos; GUIDE §5 requiere retirarlo y trasladar contexto a attribution_note. El esquema permitido de cambios sólo admite links completos con action keep y no permite expresar esa retirada; no se inventa un actor alternativo."
+    },
+    {
+      "id": "zyDNUoQJEOExpIjuG2rSY",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "_pVmJzgTqSFFuQFkgtxvv": "victim_or_authority"
+        }
+      },
+      "justification": "Espacio Público reproduce al director explicando el hackeo de cuentas alternativas y distingue la suspensión inicial por Meta. Eso sostiene A por efectos reconocidos, sin probar el mecanismo. Los posts de Palpitar sólo exponen textos breves sin transcribir sus imágenes; IPYS sí declara observación OONI propia de potencial bloqueo DNS en el hilo separado.",
+      "checked_sources": [
+        "_pVmJzgTqSFFuQFkgtxvv",
+        "audit-row105-palpitar-x-1603560741398880256",
+        "audit-row105-palpitar-x-1605343924419182593",
+        "audit-row105-palpitar-x-1607472675877707779",
+        "audit-row105-ipys-x-1606334698090815488"
+      ],
+      "unreachable_sources": [
+        "yBtkswIQ__YONf8FByYS0"
+      ],
+      "evidence": [
+        {
+          "source_id": "_pVmJzgTqSFFuQFkgtxvv",
+          "quote": "«la cuenta alterna informó sobre un hackeo que la eliminó de raíz. Por segunda vez abrimos una cuenta oficial llamada Palpitar Trujillano Oficial y el martes 20 la hackearon», añadió Briceño.",
+          "shows": "La entrevista preserva palabras del director afectado; corresponde origen de víctima."
+        },
+        {
+          "source_id": "audit-row105-palpitar-x-1603560741398880256",
+          "quote": "Seguimos adelante \nSiga nuestra cuenta @palpitartrujillanooficial",
+          "shows": "El texto visible anuncia canal alternativo y no demuestra técnicamente un hackeo."
+        },
+        {
+          "source_id": "audit-row105-palpitar-x-1605343924419182593",
+          "quote": "#BastaDeSabotajeContraPalpitar \n 11:26 PM · Dec 20, 2022 from Valera, Venezuela",
+          "shows": "El post está fechado y protesta por sabotaje, pero el cache no transcribe la imagen del comunicado."
+        },
+        {
+          "source_id": "audit-row105-palpitar-x-1607472675877707779",
+          "quote": "Comunicado Oficial\n #YoSoyPalpitar \n 8:25 PM · Dec 26, 2022 from Valera, Venezuela",
+          "shows": "La publicación identifica un comunicado y fecha; su texto extraído no basta para leer el contenido de la imagen."
+        },
+        {
+          "source_id": "audit-row105-ipys-x-1606334698090815488",
+          "quote": "detectó potenciales bloqueos por DNS a la página del portal informativo @noticiaypunto desde las operadoras Cantv, Digitel y Movistar",
+          "shows": "IPYS describe medición propia y resultado potencial, sin demostrar intención ni conexión con Palpitar."
+        }
+      ],
+      "confidence": "high",
+      "notes": "El 15 de diciembre local aparece como 16 de diciembre UTC en X; no confundir zonas horarias. El secundario outage sólo resume indisponibilidad potencial de otro medio, sin causalidad común."
+    }
+  ]
+}

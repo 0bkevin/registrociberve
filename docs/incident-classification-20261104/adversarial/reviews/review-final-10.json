@@ -1,0 +1,658 @@
+{
+  "batch": "10",
+  "reviews": [
+    {
+      "id": "OQahJKIpNQu2ZtNlc2LY5",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The archived response is the stock Debian installation page, which independently establishes loss of the expected ministerial content, without explaining why. Outage/B is therefore proportionate; the suspended X account supplies no readable attack claim. Removing the unknown-actor placeholder is appropriate.",
+      "checked_sources": [
+        "audit-row174-wayback-20240805",
+        "2tDA1kNaIFqsAEh_qg5sL"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-row174-wayback-20240805",
+          "quote": "This is the default welcome page used to test the correct \n operation of the Apache2 server after installation on Debian systems.\n If you can read this page, it means that the Apache HTTP server installed at\n this site is working properly. You should replace t",
+          "shows": "The replay contains the default installation text rather than ministry content; this supports an observed web anomaly only."
+        },
+        {
+          "source_id": "2tDA1kNaIFqsAEh_qg5sL",
+          "quote": "This post is from a suspended account.\n Log in or sign up for X\n See what’s happening and join the c",
+          "shows": "X returned an account suspension wall, not the alleged claim. No actor attribution can be checked here."
+        }
+      ],
+      "confidence": "high",
+      "notes": "The X fetch is technically successful but displays only a suspension wall. Its actor origin is retained as provenance, not treated as proof. The default page is insufficient to assert malicious activity."
+    },
+    {
+      "id": "1nyhQy_gzYBfy8RWlH5uh",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Runrunes itself says its servers had been attacked since Saturday, and Espacio Público preserves that same first-person statement. The chronology repeats the incident rather than adding verification. Acknowledged attack and reported loss of the portal support confirmed service disruption/dos; neither distribution nor an operator is established.",
+      "checked_sources": [
+        "-Ynnjyi2g6n--uhIjOL4g",
+        "PLwOFYwsMp1tiqMWqgM6v",
+        "audit-runrunes-x-970772210750312449"
+      ],
+      "unreachable_sources": [
+        "audit-runrunes-redesayuda-2018"
+      ],
+      "evidence": [
+        {
+          "source_id": "-Ynnjyi2g6n--uhIjOL4g",
+          "quote": "Nuestros servidores han estado bajo ataque desde el sábado. A pesar de la censura, seguimos informado por esta vía y por nuestro Facebook. https://t.co/ehL1VaVWKK \n — Runrunes (@Ru",
+          "shows": "Espacio Público preserves the victim’s first-person acknowledgement, so the origin is victim_or_authority."
+        },
+        {
+          "source_id": "PLwOFYwsMp1tiqMWqgM6v",
+          "quote": "El portal digital Runrunes informó que su servidor recibió un ataque informático desde el pasado 3 de marzo, lo que ocasionó una caída en su página web. En un anuncio realizado el 5 de marzo por medio de su cuenta en Twitter, Runrunes indicó que a pesar de los",
+          "shows": "This annual chronology paraphrases the earlier report and cites it, supporting relay rather than independent verification."
+        },
+        {
+          "source_id": "audit-runrunes-x-970772210750312449",
+          "quote": "Nuestros servidores han estado bajo ataque desde el sábado. A pesar de la censura, seguimos informado por esta vía y por nuestro Facebook. https://t.co/ehL1VaVWKK\" / X \n Post \n Log",
+          "shows": "The victim’s X post directly acknowledges an attack on its servers, without identifying a technical mechanism."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "credicard-claim-2024-10-04",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Dark Web Informer exposes an October timestamp and an allegation concerning Credicard, but hides the substantive post behind a subscription. Its November page is a separate, frog-labelled notice; nothing publicly visible establishes whether the datasets differ. Data leak/C and relay/context origins remain justified, with no identifiable October actor.",
+      "checked_sources": [
+        "discovery-source-95a6ea92fbf64d3728d1df40",
+        "discovery-source-eb080122aa32318f0d418f30"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-95a6ea92fbf64d3728d1df40",
+          "quote": "📅 Date: 2024-10-04 18:06:19\n🚨 Title: Alleged data leak of Consorcio Credicard\n🛡️ Victim Country: Venezuela\n This post is for subscribers on the Plus, Pro and Elite tiers only\n Subscribe now \n Already have an account? Sign in \n Thi",
+          "shows": "The public metadata names the allegation and the subscription barrier; no data validation is shown."
+        },
+        {
+          "source_id": "discovery-source-eb080122aa32318f0d418f30",
+          "quote": "📅 Date: 2024-11-13 15:19:15\n🚨 Title: Database of Consorcio Credicard allegedly leaked\n🛡️ Victim Country: Venezuela\n This post is for subscribers on the Plus, Pro and Elite tiers only\n Subscribe now \n Already have an account? Sign ",
+          "shows": "The comparison notice is dated November and describes a database allegation, without exposing material for a corpus comparison."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Possible duplicate of credicard-frog-claim-2024-11-13: same victim and publisher, but the public pages do not establish shared or distinct corpora. Do not count two verified breaches on these notices alone."
+    },
+    {
+      "id": "cofavic-web-attack-2017-03-20",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "COFAVIC’s own post explicitly reports temporary disabling, and PROVEA preserves that post. Front Line Defenders supplies a narrative of inaccessible administration and four-hour recovery but no independent technical investigation or named operator. Confirmed availability/dos is supported; the two narrative translations remain relays and no actor should be inferred.",
+      "checked_sources": [
+        "atomic-source-3edddf9f5debe697c0123422",
+        "atomic-source-44889f0e686aa7d77266ae50",
+        "atomic-source-4a4a49cb0c22c6a5c6bc3203",
+        "atomic-source-79894b344787aa19ee2eacf6",
+        "atomic-source-153da79ee5b0d4fcf90e9d4c"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "atomic-source-3edddf9f5debe697c0123422",
+          "quote": ". @COFAVIC informa que su página web fue atacada por 2da vez en menos de 3 meses, inhabilitándola temporalmente.Trabajamos en su restauración \n 7:30 PM · Mar 20, 2017 · \n 36 \n 1 \n Log in or sign up for X\n See what’s happ",
+          "shows": "The organisation itself describes a second attack and temporary disabling; the adjacent date fixes the March event."
+        },
+        {
+          "source_id": "atomic-source-44889f0e686aa7d77266ae50",
+          "quote": "El personal de la organización no podía acceder al contenido ni administrar el sitio web. Tras la asistencia de expertos en seguridad digital, después de cuatro horas, COFAVIC recuperó el acceso. El ataque se perpetró en el contexto de la participaci",
+          "shows": "Front Line Defenders narrates loss of content/administration access and recovery, but does not publish a technical verification."
+        },
+        {
+          "source_id": "atomic-source-4a4a49cb0c22c6a5c6bc3203",
+          "quote": "The staff of the organization were unable to view the content or manage the website. Following the assistance of digital security experts, after four hours, COFAVIC regained access to their website. The attack was perpetrated within the context of CO",
+          "shows": "The English version describes the same loss of access and recovery; it is not an additional independent investigation."
+        },
+        {
+          "source_id": "atomic-source-79894b344787aa19ee2eacf6",
+          "quote": "La organización COFAVIC también denunció el pasado lunes 20 de marzo que su página había sido atacada.\n . @COFAVIC informa que su página web fue atacada por 2da vez en menos de 3 meses, inhabilitándola temporalmente.Trabajamos en su restauración\n— COFAVIC (@COFAVIC) 20 de marzo de 2017 #10A Ataque informático",
+          "shows": "PROVEA embeds the victim’s first-person acknowledgement, qualifying under the preserved-words rule."
+        },
+        {
+          "source_id": "atomic-source-153da79ee5b0d4fcf90e9d4c",
+          "quote": "%PDF-1.5 \n%���� \n1 0 obj \n >/Metadata 236 0 R/ViewerPreferences 237 0 R>> \nendobj \n2 0 obj \n > \nendobj \n3 0 obj \n >/ExtGState >/ProcSet[/PDF/Text/ImageB/ImageC/ImageI] >>/MediaBox[",
+          "shows": "The fetch returned raw PDF structure, not readable report prose. This quote documents extraction failure and provides no additional incident evidence."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The coalition PDF was retrieved but fetch.py saved PDF object syntax and compressed content. Its incident text could not be read; retain its relay origin from documented provenance, without claiming fresh validation."
+    },
+    {
+      "id": "s7OT_fxdSGCYVNRKlOOiu",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-row89-freedom-house-2021": "victim_or_authority"
+        }
+      },
+      "justification": "La Gran Aldea’s September post expressly identifies DDoS and limited access, also preserved by Espacio Público. The October Voces article discusses another episode but includes September background. Freedom House’s footnote directly quotes the September victim statement, so its origin needs correction under §8; the confirmed rating and cautious duration wording stand.",
+      "checked_sources": [
+        "audit-row89-x-lagranaldea-20200911",
+        "audit-row89-espacio-publico-20200913",
+        "9NjFxRjjREHT7RlMUZ53_",
+        "audit-row89-redesayuda-informe20",
+        "audit-row89-freedom-house-2021"
+      ],
+      "unreachable_sources": [
+        "DpjIXZTsiwsCaMFSy5gMx",
+        "MzvAHRSk3qPLGmx9AO0o-"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row89-x-lagranaldea-20200911",
+          "quote": "Nuestro portal lagranaldea.com está recibiendo un ataque DDoS, por lo que el acceso a la página se encuentra limitado. Estamos trabajando para superar la situación y volver a brindarles #InformaciónParaEntender . \n lagranaldea.com\n Home - La Gran Aldea\n 5:32 P",
+          "shows": "The victim acknowledges DDoS and restricted access in its own post."
+        },
+        {
+          "source_id": "audit-row89-espacio-publico-20200913",
+          "quote": "“Nuestro portal http://lagranaldea.com está recibiendo un ataque DDoS, por lo que el acceso a la página se encuentra limitado. Estamos trabajando para superar la situación y volver a brindarles #InformaciónParaEntender “.\n Nuestro portal https://t.co/KP28jIGaZF está recibiendo un",
+          "shows": "The outlet preserves the victim statement, supporting victim_or_authority rather than a mere relay."
+        },
+        {
+          "source_id": "9NjFxRjjREHT7RlMUZ53_",
+          "quote": "Esta no es la primera vez que La Gran Aldea se ve perjudicada por algún ataque contra su portal web, el pasado 10 de septiembre registraron un ataque DDoS (ataque de denegación de servicio distribuido por sus siglas en inglés) que limitó el acceso orgánico de lectores y registró hasta 700 visitas spam por minuto, acción que colapsó al servidor y generó la salida del site por casi dos días. \n Alerta por localización\n ",
+          "shows": "This paragraph is the September background within an October takedown report; the two events should remain distinct."
+        },
+        {
+          "source_id": "audit-row89-redesayuda-informe20",
+          "quote": "%PDF-1.7 %���� \n1764 0 obj > endobj xref \n1764 11 \n0000000016 00000 n \n0000002954 00000 n \n0000003104 00000 n \n0000003142 00000 n \n0000004090 00000 n \n0000004129 00000 n \n0000004297 00000 n \n0000004412 00000 n \n0000007062 00000 n ",
+          "shows": "The fetched file exposes PDF structure rather than usable report text; no fresh incident verification is possible from this extraction."
+        },
+        {
+          "source_id": "audit-row89-freedom-house-2021",
+          "quote": "La Gran Aldea @lagranaldea, \"Our portal http://lagranaldea.com is receiving a DDoS attack, so access to the page is limited. We are working to overcome the situation and return to #InformationToEntender\", 11 of September 2020, https://twitter.com/lagranaldea/status/1304472949534191616 ; TalCual @DiarioTalCual, \"#Attention Our website http",
+          "shows": "Freedom House quotes the victim’s September acknowledgement verbatim in translation, with date and source link."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Two incident pages are unreachable. The RedesAyuda PDF fetch is marked OK but its extraction is raw PDF data. Voces’ main narrative concerns the separate October copyright takedown, while its September paragraph is relevant background."
+    },
+    {
+      "id": "tbguardians-viceministerio-africa-2017-08-07",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "IT Projects explicitly calls the campaign a Deface and describes replacement of homepages, then lists the África vice-ministry domain. This supports the claimed effect despite no victim-specific capture. El Pitazo could not be fetched. The low-confidence media attribution to Binary Guardians and C rating avoid turning a campaign list into proof of compromise.",
+      "checked_sources": [
+        "tbguardians-viceministerio-africa-2017-08-07-source-2"
+      ],
+      "unreachable_sources": [
+        "tbguardians-viceministerio-africa-2017-08-07-source-1"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-viceministerio-africa-2017-08-07-source-2",
+          "quote": "El ataque fue del tipo Deface, con carácter reivindicativo político, lo que sería hacktivismo.\n En los portales atacados reemplazaron los páginas principales dejando mensajes donde se invitaba a unirse “a las unidades militares y/o policiales declaradas en rebeldía”, colgaron el video del discurso final del El Gran Dictador de Charles Chaplin.\n La mayoría de las páginas fueron recuperadas durante ",
+          "shows": "The text defines the campaign’s claimed effect as replacement of homepages, with no technical proof for this particular target."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The target appears in IT Projects’ partial list; this establishes the reported scope, not a demonstrated target-specific modification."
+    },
+    {
+      "id": "credicard-frog-claim-2024-11-13",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The November Dark Web Informer page names frog but only exposes allegation metadata and a subscriber barrier. The October comparison page neither names the same seller nor provides an inspectable corpus. C/data leak is appropriate, and frog is a facilitator under the forum-publication rule because no extraction claim is available.",
+      "checked_sources": [
+        "discovery-source-3b33e27faaee99ed4c4241a9",
+        "discovery-source-b80c44586ad059f371fa4f01"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-3b33e27faaee99ed4c4241a9",
+          "quote": "frog Has Allegedly Leaked Data of Consorcio Credicard\n ,  \n  and  \n Dark Web Informer \n November 13, 2024\n . 7:48 PM \n 1 min read\n 𝕏 \n Share on Facebook \n Share on Pinterest \n Share on LinkedIn \n Share on WhatsApp \n Share via Emai",
+          "shows": "The notice associates frog with alleged publication, not with a demonstrated intrusion or extraction."
+        },
+        {
+          "source_id": "discovery-source-b80c44586ad059f371fa4f01",
+          "quote": "📅 Date: 2024-10-04 18:06:19\n🚨 Title: Alleged data leak of Consorcio Credicard\n🛡️ Victim Country: Venezuela\n This post is for subscribers on the Plus, Pro and Elite tiers only\n Subscribe now \n Already have an account? Sign in \n Thi",
+          "shows": "The October allegation concerns the same victim but provides no corpus for resolving duplication."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Unresolved overlap with credicard-claim-2024-10-04; public pages are insufficient to determine whether these represent separate data events."
+    },
+    {
+      "id": "F6z03694W4m6BfsCNY8Yf",
+      "verdict": "change",
+      "changes": {
+        "add_actor_links": [
+          {
+            "attacker_id": "pcUsH_IKGdLyiovuK9clD",
+            "incident_role": "perpetrator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low",
+            "claim_source_id": "vk6u8tfs4uZLypHACc50d",
+            "observed_summary_es": "El Nacional identifica a Cyber Hunters (@White_Hunters) como la cuenta que difundió la lista de portales supuestamente atacados, incluido el Ministerio Público; no verifica autoría.",
+            "observed_summary_en": "El Nacional identifies Cyber Hunters (@White_Hunters) as the account that circulated the list of allegedly attacked portals, including the Public Ministry; it does not verify responsibility."
+          }
+        ]
+      },
+      "justification": "Primera Edición expressly says it checked mp.gob.ve and found it down, which alone supports B for the availability effect. El Nacional names Cyber Hunters/White_Hunters as the account publishing the government-target list. Add that existing actor at low claim confidence; the broad Anonymous link deserves human reconciliation rather than alias merging.",
+      "checked_sources": [
+        "ufpQP49TOF06pNJPV7geL",
+        "KoeQeHHhVYjJwvZ1qInKW",
+        "vk6u8tfs4uZLypHACc50d",
+        "audit-row155-whitehunters-1819026327938170920",
+        "audit-row155-primeraedicion-20240802"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "ufpQP49TOF06pNJPV7geL",
+          "quote": "Hola Tarek creo que tienes problemas en tu página mp.gob.ve 🥹🥹🥹 \n 12:33 AM · Aug 3, 2024 · 1M\n Views\n 410 \n 4.3K \n ",
+          "shows": "The Anonymous Venezuela account alludes to problems at the target but gives no technical verification."
+        },
+        {
+          "source_id": "KoeQeHHhVYjJwvZ1qInKW",
+          "quote": "�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003�Qt�w\u000e� pU�(�ͱ�\u0002\u0000\u0000\u0000��\u0014�A\n� \u0010\u0005Ы Ӻ�Kv\u0017��\n�\u000e�\u0004\u001d?z�����Q\u0012Ø����ĳD��j1�Yt�\b�\u0016�S�Yb\bV\b�[d��\u0001\u0000\u0000��4�1\n�0 \u0005н�(�����8z\u0002=@h?4�VѠ�\u0017\u0004��\\,� H � �F\u0015�F�8 -� d�.� ��\u0000\u0000\u0000",
+          "shows": "The successful fetch contains corrupted/compressed bytes instead of readable El Estímulo prose; it cannot supply fresh verification."
+        },
+        {
+          "source_id": "vk6u8tfs4uZLypHACc50d",
+          "quote": "Anonymous publicó a través de la cuenta de X de Cyber Hunters ( @White_Hunters ) una lista de portales del gobierno venezolano que supuestamente fueron hackeados por ellos, entre ellos la página de Conatel, de la Presidencia, del Ministerio Público, del Seniat, de la Asamblea Nacional, del Tribunal Supremo de Justicia y del Cuerpo de Investigaciones Científicas, Penales y Criminalísticas.\n El pasado 31 de julio el gr",
+          "shows": "The relay explicitly identifies Cyber Hunters and associates its list with Ministerio Público; this supports the missing claimant link only."
+        },
+        {
+          "source_id": "audit-row155-whitehunters-1819026327938170920",
+          "quote": "Anonymous y Cyber Hunters declaran la guerra contra Nicolás Maduro y hackean 25 páginas del...\n From publimetro.com.mx\n Last edited 3:04 PM · Aug 1, 2024 Opens edit history · 30.8K\n Views\n 27 \n 106 \n 465 \n 11 \n",
+          "shows": "The claimant account links a campaign article, but this extracted post does not expose the target-list image."
+        },
+        {
+          "source_id": "audit-row155-primeraedicion-20240802",
+          "quote": "Esta página es que la sirve de base a la fiscalía, y tras comprobar la búsqueda, se ha determinado que la página https://mp.gob.ve/ está caída.\n “Hola Tarek creo que tienes problemas en tu página http://mp.gob.ve ”, dice un m",
+          "shows": "The outlet reports checking the target URL and determining it was down, independently of the claim."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Existing Anonymous link is broader than the specific Cyber Hunters claimant. El Nacional uses both labels, while Primera Edición cites Anonymous Venezuela; reconcile these without merging actors. El Estímulo fetch is unreadable compressed content, so the two-outlet reason is supported historically, not re-established by two readable pages in this pass."
+    },
+    {
+      "id": "UpCW6dKPxgo5ReCZa_sNa",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Gangi’s May 20 warning describes public visibility of poll participants’ information, whereas his May 27 alert expressly marks the 47,000-person/Proxy99 claim unconfirmed. The unavailable Threads source is documented as his own test. Retain B narrowly for the reported exposure, not the mass-leak scale; neither an attacker nor a verified intrusion follows.",
+      "checked_sources": [
+        "3mqqtpbVyp5E3P1A69nDw",
+        "AoafrBN_HPBUvX7hOyxQx"
+      ],
+      "unreachable_sources": [
+        "SZeO3fFC8KEZsHEUZVV1W"
+      ],
+      "evidence": [
+        {
+          "source_id": "3mqqtpbVyp5E3P1A69nDw",
+          "quote": "ALERT: MASSIVE EXPOSURE OF REAL IPs AND GEOLOCATION — IN THE \"STATE 51\" POLL (VENEZUELA) 🇻🇪\n⚠️ THE \"PROXY99\" THREAT ACTOR CLAIMS TO HAVE LEAKED DATA ON 47,000 PARTICIPANTS IN A VIRAL POLL\n[STATUS: NO PII VISIBLE, IP DETAILS UNCONFIRMED]\nThrough \n 11:18 AM · Ma",
+          "shows": "The alert itself flags the alleged mass leak as unconfirmed and says no PII is visible."
+        },
+        {
+          "source_id": "AoafrBN_HPBUvX7hOyxQx",
+          "quote": "🚨 Advertencia importante:\nHay una página web que está circulando con una encuesta llamada \"Venezuela Estado 51\" y está exponiendo públicamente los datos de las personas que participan.\nCualquiera puede ver esa información.\nEs un riesgo de privacidad innecesario.\" / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n Giuseppe Gan",
+          "shows": "The researcher reports public accessibility of participant information; this is separate from the later Proxy99 allegation."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Threads could not be retrieved. The current reason’s own-test detail relies on the clearly documented historical source notes; the accessible X warning does not itself describe the test. Proxy99 is not present by name/alias in attackers-index.json, so no actor link can be added."
+    },
+    {
+      "id": "saime-documents-sale-2025-05-01",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DWI’s public page labels the alleged sale as SAIME only in alert metadata; its X text speaks more generally of Venezuelan citizen documents. FalconFeeds reports a contemporaneous SAIME offer but does not connect the seller or corpus. C/data leak and the separation of this comparison source are sound; no seller or authenticated victim-origin data is established.",
+      "checked_sources": [
+        "discovery-source-376b9980af50c7b8ebbfedf5",
+        "discovery-source-cc0cb5b0bd0b2d604e1ddf37",
+        "discovery-source-f6218fae70a8ebeee4928675",
+        "deep-source-747cf084441f06c4596d8a47"
+      ],
+      "unreachable_sources": [
+        "discovery-source-8dcea92a0efb7e216ab0448a"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-376b9980af50c7b8ebbfedf5",
+          "quote": "🚨🇻🇪Alleged Sale of Sensitive Venezuela Citizen Documents\nSample: National ID\nhttps://t.co/rzkHiL4DLZ\" / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n Dark",
+          "shows": "The X alert alleges document sale without naming the issuing agency or seller in the post text."
+        },
+        {
+          "source_id": "discovery-source-cc0cb5b0bd0b2d604e1ddf37",
+          "quote": "📅 Date:  05/01/2025, 11:40:59 PM\n 🚨 Title:  Alleged data sale of SAIME\n 🛡️ Victim Country:  Venezuela\n Subscriber-only content…\n This post is for subscribers on the Plus, Pro and Elite tiers only\n Subscribe now \n Already have an account? Sign in",
+          "shows": "The metadata supplies the SAIME label and date, followed by a subscriber-only barrier, not validation."
+        },
+        {
+          "source_id": "discovery-source-f6218fae70a8ebeee4928675",
+          "quote": "\"raw_text\":{\"text\":\"🚨🇻🇪Alleged Sale of Sensitive Venezuela Citizen Documents\\n\\nSample: National ID\\n\\nhttps://t.co/rzkHiL4DLZ\",\"display_text_range\":[0,102],\"facets\":[{\"type\":\"url\",\"indices\":[79,102],\"original\":\"https://t.co/rzkHiL4DLZ\",\"re",
+          "shows": "The mirror preserves DWI’s original alert text rather than independently checking documents or victim origin."
+        },
+        {
+          "source_id": "deep-source-747cf084441f06c4596d8a47",
+          "quote": "📢 A threat actor claims to be selling 24.3GB of data from SAIME (https://t.co/epMS6YmaQP), including 57,708 national ID card PDFs containing Venezuelan citizen data suitable for KYC verification.\n🔍 SAIME is Venezuela's official id… / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n Falc",
+          "shows": "The comparison offer alleges a specific SAIME corpus but provides no identity linking it to DWI’s notice."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Victim identity remains weaker than the title may suggest: the DWI body does not establish documents were stolen from SAIME rather than another holder. FalconFeeds’ 57,708 PDFs/24.3 GB cannot safely be merged into the DWI event. The NGO PDF is unreachable."
+    },
+    {
+      "id": "Rcx-WXjotD5VOXd0y6Lxz",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ransomware.live indexes Grupo Vargas under RansomEXX, Security CHU calls the information supposedly the laboratory’s, and RansomLook preserves the dated Onion path. None demonstrates authentication of the files or a victim acknowledgement. Ransomware/data_leak/C and low actor-claim attribution remain appropriate even if the listing advertises download parts.",
+      "checked_sources": [
+        "zl1Ar-YFlaM07ZFyuW6Vg",
+        "audit-src-grupovargas-securitychu-20260706",
+        "audit-row243-ransomlook-api"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "zl1Ar-YFlaM07ZFyuW6Vg",
+          "quote": "This platform indexes only publicly visible information posted by ransomware operators and\n open web sources without accessing or obtaining the underlying stolen content .\n The service is provided to support public awareness, legitimate research, and cyber-res",
+          "shows": "The tracker expressly limits itself to indexing operator/open-web information without obtaining the underlying stolen content."
+        },
+        {
+          "source_id": "audit-src-grupovargas-securitychu-20260706",
+          "quote": "El 21 de diciembre, el grupo de ransomware RansomEXX publicó en su sitio de filtraciones en la darkweb como víctima a Laboratorios Vargas , una empresa farmacéutica venezolana con base en Caracas. Este grupo ha publicado 37,6 GB de información supuestamente del laboratorio. \n RansomEXX había estado ausente de sus ataques desde el 21 de se",
+          "shows": "The news report repeats the leak-site publication and labels the 37.6 GB only supposedly from the laboratory."
+        },
+        {
+          "source_id": "audit-row243-ransomlook-api",
+          "quote": "\"link\": \"http://rnsm777cdsjrsdlbs4v5qoeppu3px6sb2igmh53jzrx7ipcrbjz5b2ad.onion/2024/12/21/grupo-vargas/\", \"magnet\": null, \"screen\": \"screenshots/ransomexx/Grupo Vargas.png\", \"misp_uuid\": \"f3bd2838-2f31-54b5-bc53-715798762212\", \"group_name\": \"ransomexx\"}], \"leaks\": [], \"notes\": []}",
+          "shows": "The API preserves the RansomEXX Onion path and screenshot pointer, not independent file validation."
+        }
+      ],
+      "confidence": "high",
+      "notes": "The tracker screenshot discussed in the reason is not rendered in fetch.py’s text. Its documented historical contents support a listing, not actual file authenticity."
+    },
+    {
+      "id": "IUeoBfj5zimDjHx88totF",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The NIC.ve post visibly contains only a target URL, gestures and a list of tagged accounts. Its recorded maintenance screenshot does not establish malicious causation. Keeping C and outage is defensible; simply naming or tagging Cyber Hunters is insufficient here to add a responsibility claim for an attack that the source text never explicitly describes.",
+      "checked_sources": [
+        "zNiCn1dU1-sNLi5Zog7Ix"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "zNiCn1dU1-sNLi5Zog7Ix",
+          "quote": "https://www.nic(.)ve 👉👌\n☠️ @CyberHuntersOp #Anonymous #GhostSec \n🔹 @AnonGTReloaded\n🔹 @AnonymousVene10\n🔹 @Astaroth_WH\n🔹 @azaelx64\n🔹 @CyberHuntersCL\n🔹 @CyberHuntersCO\n🔹 @EduardoMenoni\n🔹 @IlasanKurosaki\n🔹 @SkullHunters_\n🔹 @mstrbotnet\n🔹… / X \n Post \n Log",
+          "shows": "The actor post names NIC.ve and tags several accounts but contains no explicit attack method or responsibility statement."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "No new actor link: a promotional tag or posting account alone does not prove a claim of executing the incident. The screenshot’s undated maintenance notice is documented historically but not visible in the text extraction."
+    },
+    {
+      "id": "bmSXVuWY5VBnF6U9yJtf-",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "JZZbnZ3VHnZN25VIEYxw1": "victim_or_authority",
+          "JneW64xEUnCq9aOgz3WWn": "victim_or_authority",
+          "tv_hxDdoY3VF6WcNyHqBm": "victim_or_authority"
+        }
+      },
+      "justification": "The campaign’s own X statement acknowledges a thwarted attack and explicitly says the results stayed accessible. That supports confirmed attempted disruption/dos under the objective rule, not a proven outage or DDoS. La República, El Diario and Panamericana each preserve direct victim words and therefore require victim_or_authority origins. Blocking reports concern a distinct mechanism.",
+      "checked_sources": [
+        "JZZbnZ3VHnZN25VIEYxw1",
+        "JneW64xEUnCq9aOgz3WWn",
+        "tv_hxDdoY3VF6WcNyHqBm",
+        "CFHrIQnr-1TzamfbexliN",
+        "Q6C2hHNoENpbUImimidHU",
+        "audit-row145-x-convzla-1819008814005264884",
+        "audit-row145-x-vesinfiltro-1818763102168457582",
+        "audit-row145-x-mariacorina-1818424596523049078"
+      ],
+      "unreachable_sources": [
+        "C5C0vQvZNU9I9L2DVqXrv"
+      ],
+      "evidence": [
+        {
+          "source_id": "JZZbnZ3VHnZN25VIEYxw1",
+          "quote": "Según la oposición, \"en solo 24 horas al aire, tuvimos más de 32 millones de consultas y mitigamos más de 44 millones de ataques\" . \n PUEDES VER: ¿Qué está pasando en Caracas ",
+          "shows": "La República directly quotes the victim’s account of mitigated attacks, triggering the preserved-words origin rule."
+        },
+        {
+          "source_id": "JneW64xEUnCq9aOgz3WWn",
+          "quote": "“No pudieron. La verdad sobre el 28 de julio (día de las elecciones presidenciales en Venezuela) sigue pública y accesible”, aseveró a través de su cuenta en X el 1° de agosto.\n La oposición lanzó la página web el 29 de julio para permitir ",
+          "shows": "El Diario directly preserves the victim’s statement that the attempt failed and the results remained accessible."
+        },
+        {
+          "source_id": "tv_hxDdoY3VF6WcNyHqBm",
+          "quote": "“Ayer, durante la discusión OEA sobre Vzla, intentaron afectar nuestro sitio web http://resultadosconvzla.com . No pudieron. La verdad sobre el 28J sigue pública y accesible. En solo 24 horas al aire, tuvimos más de 32 millones de consultas y mitigamos más de 44 millones de ataques” , denunciaron en su cuenta oficial de X.  \n DETALLES SOBRE EL SITIO WEB ‘RESULTADOS CON VENEZUELA’ \n La noche del domingo pasado, el Con",
+          "shows": "Panamericana quotes the campaign’s acknowledgement and successful mitigation in the first person."
+        },
+        {
+          "source_id": "CFHrIQnr-1TzamfbexliN",
+          "quote": "La oposición venezolana liderada por María Corina Machado y Edmundo González publicó un portal que permite ver el resultado de las actas de las elecciones presidenciales de Venezuela detallados a nivel nacional y estadual, por municipio, parroquia y centro electoral, que permiten visualizar el acta de cada mesa escruta",
+          "shows": "Infobae describes the portal’s electoral function; this supplies background rather than evidence for the attack."
+        },
+        {
+          "source_id": "Q6C2hHNoENpbUImimidHU",
+          "quote": "�\b\u0000\u0000\u0000\u0000\u0000\u0000\u0003�]�r\u001b7����\u0002��-�3d��d�V(�:�\u0012{k,�bٻ[�T��� \u001b t\u00004%z2U�\u0002�\u0006;\u0017��E.R�Iͭ��O�u��#E�ԟ%�t�\"6�����ᜃ��\u001f��x��?{;lh\u0013�_��?����\bQu���\u0005\u0016\u000eA\u001b�ۍ�\u001e�\u001e4��i ���h��߭W�Z�U���\u0003� \u0016*iQ��Ƴ�m�b",
+          "shows": "The fetched response is compressed/binary-looking text; it cannot be used to verify the contextual blocking account."
+        },
+        {
+          "source_id": "audit-row145-x-convzla-1819008814005264884",
+          "quote": "Ayer, durante la discusión OEA sobre Vzla, intentaron afectar nuestro sitio web resultadosconvzla.com . No pudieron. La verdad sobre el 28J sigue pública y accesible.\nEn solo 24 horas al aire, tuvimos más de 32 millones de consultas y mitigamos más de 44 millones de ataques. \n 1:54 PM · Aug 1, 2024 · 515.1K\n Views\n 222 \n 5.",
+          "shows": "The victim acknowledges an attempted attack and mitigation while denying an actual loss of public access."
+        },
+        {
+          "source_id": "audit-row145-x-vesinfiltro-1818763102168457582",
+          "quote": "La página de resultados resultadosconvzla⸱com \nA Movistar, Inter y Net uno se suman:\n*️⃣CANTV: HTTPS + DNS -🗓️2024-07-31 12:30am\n*️⃣Digitel:… / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n VE sin Filtro on X: \"🛑Hoy #31J aumentó la censura: completando los bloqueos contra las iniciativas para ",
+          "shows": "The monitor measures ISP blocking, which is distinct from the mitigated server attack in this record."
+        },
+        {
+          "source_id": "audit-row145-x-mariacorina-1818424596523049078",
+          "quote": "Conoce en vivo los resultados de la elección presidencial del 28J: \nhttps://t.co/ikmJWSMYss\" / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n Mar",
+          "shows": "The politician promotes the electoral results website without discussing this attack."
+        }
+      ],
+      "confidence": "high",
+      "notes": "The type expresses the alleged objective, while the reason correctly limits confirmation to an attempted attack. VE sin Filtro’s ISP censorship observations should not be treated as proof of an attack-induced server outage. Its separate web fetch is unreadable compressed data."
+    },
+    {
+      "id": "1ouGjKkO9kM_2JneFNrs9",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DailyDarkWeb’s readable post alleges a multi-site GlorySec campaign but does not name Touch Celular. The archived target page is unreachable in this pass; however the dossier specifically records foreign content and campaign markers observed there. Retain defacement/B on that clearly documented historical capture, with reduced confidence and no new attribution certainty.",
+      "checked_sources": [
+        "g7gSQFcrVErmZK6rUDNmd"
+      ],
+      "unreachable_sources": [
+        "h83nXRa1__Dc-D91-NgGR"
+      ],
+      "evidence": [
+        {
+          "source_id": "g7gSQFcrVErmZK6rUDNmd",
+          "quote": "GlorySec has seized over 50 Venezuelan websites for the socialistic ideas of Maduro.\nLink: https://t.co/CU4yVHVnks\n#DarkWeb #OPVenezuela #GlorySec #cybersecuritynews\" / X \n Post \n Log in Sign up \n Post \n Log in Sign up \n Dark Web Intelligence on X: \"",
+          "shows": "The post concerns a broad campaign and lacks a target-specific observation, so its context origin is appropriate."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The decisive Wayback capture could not be fetched. The retained B rating and GlorySec claim link rely on the documented historical target capture, not on the broad campaign post; the latter alone would only justify C."
+    },
+    {
+      "id": "gianbo-fireworks-2026-06",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DailyDarkWeb explicitly says it has not independently authenticated the Gianbo claims. The FxTwitter response repeats the same purported offer rather than providing a separate investigation, and the image URL yields JPEG bytes in the text cache. A sale allegation warrants data_leak/C; no named seller, validated sample or victim statement supports an actor link or stronger level.",
+      "checked_sources": [
+        "discovery-source-ae5a96361f0314a07c126d08",
+        "discovery-source-a5de79f3b9ebdfba0fbc50f5",
+        "discovery-source-2f71547f7b14b37fb2e87dda"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-ae5a96361f0314a07c126d08",
+          "quote": "Daily Dark Web has not independently verified the authenticity of the claims.\n#DDW #Intelligence #DarkWeb #GianboFuegosA",
+          "shows": "The source explicitly disclaims independent authentication of the alleged database offer."
+        },
+        {
+          "source_id": "discovery-source-a5de79f3b9ebdfba0fbc50f5",
+          "quote": "����\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000H\u0000H\u0000\u0000��\u0002(ICC_PROFILE\u0000\u0001\u0001\u0000\u0000\u0002\u0018appl\u0004\u0000\u0000\u0000mntrRGB XYZ \u0007�\u0000\u0001\u0000\u0001\u0000\u0000\u0000\u0000\u0000\u0000acspAPPL\u0000\u0000\u0000\u0000APPL\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000��\u0000\u0001\u0000\u0000\u0000\u0000�-appl\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\ndesc\u0000\u0000\u0000�\u0000\u0000",
+          "shows": "The fetch result is a JPEG binary header, not readable sample content; it cannot independently authenticate the offered records."
+        },
+        {
+          "source_id": "discovery-source-2f71547f7b14b37fb2e87dda",
+          "quote": "* A threat actor claims to be offering a dataset allegedly originating from Gianbo Fuegos Artificiales (http://gianbofuegosartificiales.com).\\n* The listing advertises approximately 768,000 records.\\n* According to the post, the dataset contains Contacts, Fireworks Order History, and Distributor Loc",
+          "shows": "The mirror relays the same alleged Gianbo dataset offer; it is not independent corroboration."
+        }
+      ],
+      "confidence": "high",
+      "notes": "The image source fetched as binary JPEG data. This review does not claim to have read the advertised blurred samples or authenticated customer records."
+    },
+    {
+      "id": "W1NaT2JPiU9DW5LfA4FpZ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The DarkForums thread advertises CPNB documents, compressed size and line counts, then hides the payload behind registration. Nothing in the readable author text claims to have performed the intrusion or extraction. Keep data_leak/C and malconguerra2 as a low-confidence facilitator; the unavailable VECERT relay cannot increase evidentiary strength.",
+      "checked_sources": [
+        "zadvZYEfCqhwwSK_FjFSz"
+      ],
+      "unreachable_sources": [
+        "vecert-dates-source-0c394ddee017e6ae7e46d00b"
+      ],
+      "evidence": [
+        {
+          "source_id": "zadvZYEfCqhwwSK_FjFSz",
+          "quote": "FORMAT: CSV, PNG, AND PDF\n SIZE COMPRESSED: 62GB\n TOTAL LINES INFORMATION: 102K\n CONTACT TELEGRAM: @M4lconGuerr4\n Hidden Content \n You must register or login to view this content.\n Reply \n Reply \n Reply \n Reply \n Reply \n",
+          "shows": "The forum advertises formats, size and a Telegram contact but hides the data; those are unverified distribution claims."
+        }
+      ],
+      "confidence": "high",
+      "notes": "The title’s 62 GB is the poster’s advertised compressed size, not a measured public download. No first-person hacking assertion in the visible thread warrants perpetrator status."
+    },
+    {
+      "id": "teamhdp-bancamiga-account-data-claim-2024-08-04",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Data Confirmada states that hackers revealed bank-account data but gives no authentication procedure; Ciudad Gótica explicitly says Team HDP claimed responsibility and relies on that earlier reporting. The attached PDF is unreachable. The claimed leak classification and low actor-claim perpetrator link hold, while neither a real bank breach nor the alleged financial motives should be treated as verified.",
+      "checked_sources": [
+        "audit-src-teamhdp-bancamiga-account-data-claim-2024-08-04-1",
+        "audit-src-teamhdp-bancamiga-account-data-claim-2024-08-04-2"
+      ],
+      "unreachable_sources": [
+        "audit-row169-bancamiga-pdf-20240804"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-teamhdp-bancamiga-account-data-claim-2024-08-04-1",
+          "quote": "Esto al parecer ha sido el principal motivo por el cual el reconocido grupo de Hackers Venezolanos reveló datos de al menos 8.000 cuentas bancarias de esta entidad financiera.\n A continuación los mensajes enviados desde HdpYes en X \n Data Confirmada \n Portal de Noticias con Inteligencia Artificial |",
+          "shows": "The outlet asserts publication and points to messages from HdpYes without describing sample authentication."
+        },
+        {
+          "source_id": "audit-src-teamhdp-bancamiga-account-data-claim-2024-08-04-2",
+          "quote": "El grupo de hackers venezolano Team HDP se atribuyó la responsabilidad de la filtración, que expone información de al menos 8.000 cuentas bancarias de la institución.\n Según fuentes especializadas, Bancamiga habría sido utilizada para llevar a cabo crímen",
+          "shows": "The article identifies responsibility as the group’s own claim and does not provide independent technical attribution."
+        }
+      ],
+      "confidence": "high",
+      "notes": "The bank-branded PDF could not be retrieved. The current reason’s reference to it rests on the historical dossier, not inspection during this review. Political and financial-crime allegations in the articles are not independent validation of the alleged leak."
+    },
+    {
+      "id": "jAN7GShavOfRnOERLhoe4",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "BreachSense expressly disclaims verification of operator claims and shows 50GB for BranchCore. FalconFeeds separates this from EPK’s 27GB, while Ransomware.live and HookPhish repeat the NightSpire listing. These are derivative observations of an extortion listing, not a verified compromise: ransomware/data_leak/C and low actor-claim attribution are appropriate.",
+      "checked_sources": [
+        "Hb3Gbm-TRnHLSxMrhv6NE",
+        "n0lEbUdTtorhWiCIDZHoC",
+        "r7EWtm9NiNVYe0W8faoFc",
+        "avB-I5XGTOUavLwRSRymv",
+        "W4tp33xfkgKzV69tsFYjM"
+      ],
+      "unreachable_sources": [
+        "o0dLjFyTRRcLCJK0mho7R"
+      ],
+      "evidence": [
+        {
+          "source_id": "Hb3Gbm-TRnHLSxMrhv6NE",
+          "quote": "branchcore\n branchcore.com\n Group \n Nightspire \n Discovered \n 2025-05-19 18:15 UTC \n Est. attack date \n 2025-05-18\n Country \n Sector \n Agriculture and Food Production \n Education \n Energy & Utilities \n Financia",
+          "shows": "The tracker links the domain to NightSpire and dates its discovery but supplies no proof of the underlying stolen data."
+        },
+        {
+          "source_id": "n0lEbUdTtorhWiCIDZHoC",
+          "quote": "Leak Size 50GB Breach claims on this page are published by threat actors and haven't been verified by Breachsense.\n Is your organization next?\n Check if your company's credentials ",
+          "shows": "BreachSense names the volume and explicitly states it has not verified these actor claims."
+        },
+        {
+          "source_id": "r7EWtm9NiNVYe0W8faoFc",
+          "quote": "In the latest cybersecurity news , branchcore — a company operating in the US — has fallen victim to a ransomware attack conducted by the group nightspire . This data breach , discovered on 2025-05-19 18:15:05.119155 , underscores the increasing need for proactive cybersecurity defenses as we continue through 2026.\n Incident Report\n Attribute \n Information \n",
+          "shows": "HookPhish repeats categorical attack language but gives no technical verification; its US reference conflicts with the Venezuela summary."
+        },
+        {
+          "source_id": "avB-I5XGTOUavLwRSRymv",
+          "quote": "Data Breach Report Victim branchcore.com Threat Actor NightSpire Date Discovered May 20, 2025 Description BranchCore …\n Edge Analytical \n Data Breach Report Victim edgeanalytical.com Threat Actor Qili",
+          "shows": "The index repeats the same target/actor/date association without independent verification."
+        },
+        {
+          "source_id": "W4tp33xfkgKzV69tsFYjM",
+          "quote": "• Branchcore Technology 🇻🇪\nAn IT company, based in Venezuela, has fallen victim to NightSpire ransomware.\nNB: The group claims to have obtained 50 GB of organization's data.\"\n Conversation\n ",
+          "shows": "FalconFeeds identifies 50 GB as the group’s BranchCore claim, distinct from EPK’s 27 GB."
+        }
+      ],
+      "confidence": "high",
+      "notes": "HookPhish’s prose places the company in the US while its table says Venezuela; note the geographic inconsistency without changing the victim based on this derivative page. Hackmanac is unreachable."
+    },
+    {
+      "id": "8rjZaXN-JdXtSEG_Kd5jp",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The available Ransomware.live and BreachSense records link alconca.com.ve to LockBit, while Cybercrimeinfo says the extent remains unknown. None publishes a victim acknowledgement or authenticated corpus. The brand-linked listing supports ransomware/data_leak/C, not proven encryption, and the low-confidence actor claim remains proportional.",
+      "checked_sources": [
+        "FoP-Mumse72PBo5WP00xi",
+        "oa9YL_ZThBkby-SL8GHuh",
+        "VcDDl0KZR6x5Vw-rq-kci"
+      ],
+      "unreachable_sources": [
+        "FS5m7WjR16y3giNoh2yZE"
+      ],
+      "evidence": [
+        {
+          "source_id": "FoP-Mumse72PBo5WP00xi",
+          "quote": "alconca.com.ve\n alconca.com.ve\n Group \n Lockbit3 \n Discovered \n 2024-08-30 08:08 UTC \n Est. attack date \n 2024-06-30 \n Country \n Sector \n Agriculture and Food Production \n Education \n Energy & Utilities \n Finan",
+          "shows": "The tracker records Lockbit3 and an estimated date; it does not demonstrate execution, encryption or authentic data."
+        },
+        {
+          "source_id": "oa9YL_ZThBkby-SL8GHuh",
+          "quote": "Venezolaans landbouwbedrijf Granja Alconca is slachtoffer geworden van een cyberaanval door de LockBit ransomwaregroep. Details over de omvang van de aanval zijn nog onbekend.\n VIE - Kill Security Ransomware treft MEDISETTER\n MEDI",
+          "shows": "The compilation labels an attack but expressly says its scope is unknown and offers no target-specific proof."
+        },
+        {
+          "source_id": "VcDDl0KZR6x5Vw-rq-kci",
+          "quote": "Data Breach Report \n Victim \n alconca.com.ve \n Threat Actor \n LockBit \n Date Discovered \n Aug 30, 2024 \n Description \n Granja Alconca CA is a company that operates in the Animals & Livestock industry. \n Leak Size \n Unknown \n Detect & Prevent Data Breaches in Real Time With B",
+          "shows": "The tracker lists LockBit and marks leak size unknown, without providing samples or a statement by the company."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Hackmanac could not be fetched. The unexplained estimated attack date and the stored CAPTCHA screenshot are not treated as proof of compromise."
+    },
+    {
+      "id": "el-pitazo-ddos-2019-09-30",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Both the IPYS/Voces incident page and the RedesAyuda annual PDF failed retrieval. The stored source descriptions nevertheless specifically identify a director interview about two days offline and a derived annual account. That is sufficient to retain B under the monitor rule rather than invent a victim quotation, with DDoS as the reported mechanism and no attributed operator.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "atomic-source-28bbb0f3b269ed5c153e8f23",
+        "atomic-source-380777d4309da88b7e70d820"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "No fetched text was available for this incident. The B rating is retained because the historical notes clearly describe victim contact and observed effects, not merely a generic actor claim. Neither the interview wording nor the cited pages could be freshly checked."
+    }
+  ]
+}

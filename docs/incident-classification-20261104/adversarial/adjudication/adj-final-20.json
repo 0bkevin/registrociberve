@@ -1,0 +1,14 @@
+{
+	"batch": "20",
+	"default": "accept",
+	"note": "Changes accepted after reading quotes unless listed.",
+	"decisions": {
+		"maiquetia-flight-screen-claim-2021-07-06": {
+			"decision": "modify",
+			"drop_source_origins": [
+				"atomic-source-8791eb4e521bddd970877d8a"
+			],
+			"note": "A suspended post is still the actor's post; keep its origin. Reason update accepted."
+		}
+	}
+}

@@ -1,0 +1,3 @@
+{ "batch": "10", "default": "accept", "note": "Availability subtypes are finalised by the global RSIT normalisation pass.", "decisions": {
+	"el-pitazo-ddos-2019-09-30": { "decision": "reject", "note": "Downgrade rested only on a 429 fetch failure; stored audit records an IPYS interview with the director. Rule: an established press-freedom monitor documenting the case after contacting the victim = independent (B); verbatim victim words = A; mere repetition of public claims = relay." }
+} }

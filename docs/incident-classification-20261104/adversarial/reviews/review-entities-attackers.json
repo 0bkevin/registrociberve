@@ -1,0 +1,704 @@
+{
+  "items": [
+    {
+      "id": "KfAN2GnqY6VTrkxUxD0rr",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "8Base funciona como marca de ransomware y doble extorsión; el cifrado, robo y publicación de víctimas sostienen el fin económico criminal."
+    },
+    {
+      "id": "RtOoAQTYPhpCzTeECRfjL",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Akira se ofrece como servicio y reúne operadores bajo una marca; sus dos vínculos de ransomware concuerdan con extorsión financiera."
+    },
+    {
+      "id": "Y6U2rKAq9xx95wyOVClM8",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Anonymous es una etiqueta descentralizada compartida por afiliados; #OpVenezuela y los numerosos reclamos de interrupción sostienen el hacktivismo político."
+    },
+    {
+      "id": "OS3Gq-soYLNAC3LFKWCrY",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Anonymous Venezuela es una etiqueta local afiliada a la marca Anonymous; tres desfiguraciones políticas no prueban una organización independiente."
+    },
+    {
+      "id": "NGq4BSfXFRsjo0dUbR7EY",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Babuk2 reutiliza una marca extorsiva con varios alias; la incertidumbre sobre sus reclamos no cambia su encuadre financiero criminal."
+    },
+    {
+      "id": "mt1mkCs5i1KdclmAQSsD3",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "BaphyHack es un alias de foro, con publicación y reclamo de filtraciones; individual conserva esa unidad nominal sin afirmar identidad real."
+    },
+    {
+      "id": "CVovl5LPncFqOVN_HbfRP",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "BigBrother figura como vendedor o publicador de FamilyBox.Store; la oferta respalda motivación financiera y su forma de alias individual."
+    },
+    {
+      "id": "wK5DG8eYq7D25rm4p-deN",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Bl00dy designa la marca de una operación de cifrado y extorsión, coherente con el único vínculo de ransomware y el motivo financiero."
+    },
+    {
+      "id": "JcFmGuKWU_E-3RlLDc3O0",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Bl@Ckt0r identifica una operación de doble extorsión y sitio de víctimas; brand representa la marca de ransomware y financial su finalidad."
+    },
+    {
+      "id": "l83uJUSdAslt6yavH1Z1i",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "BlackCat/ALPHV/Noberus es una operación ofrecida como servicio; brand evita confundir sus afiliados con una sola persona."
+    },
+    {
+      "id": "ezEMQqr4H6OKpploHQqxi",
+      "verdict": "change",
+      "changes": {
+        "actor_form": "unknown"
+      },
+      "justification": "BlackHexBrotherHood se describe expresamente como identidad, canal o etiqueta sin identidad común demostrada. Ocho reclamos heterogéneos no acreditan una crew específica; corresponde forma unknown y mantener motivo y tipo desconocidos."
+    },
+    {
+      "id": "gRfxeu-0ZJ30WAYGqcSJB",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Brain Cipher es una marca de ransomware usada en campañas de extorsión; derivar código de LockBit no la convierte en el mismo actor."
+    },
+    {
+      "id": "7bvDkcvpRq_IJxHur8TYI",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La CIA es una entidad estatal organizada y el vínculo local es una alegación de interrupción; el contexto político no demuestra una operación de espionaje."
+    },
+    {
+      "id": "discovery-chucky-goal-claim",
+      "verdict": "change",
+      "changes": {
+        "motivation": "unknown"
+      },
+      "justification": "Chucky sólo consta como publicador de la base GOAL; la revisión local preserva “Leaked by Chucky” y no una venta o rescate. La difusión por sí sola no permite asignar motivación financiera."
+    },
+    {
+      "id": "L2J0lXAXdqHyiKM2xocoC",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Coinbase Cartel es una identidad de extorsión por datos con sitio de filtración; brand y financial no requieren dar por confirmado cifrado."
+    },
+    {
+      "id": "colhackers_actor_01",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "ColHackers aparece como grupo o alias hacktivista en el reclamo de Hidrolara; el perfil no contradice la clasificación política vigente."
+    },
+    {
+      "id": "discovery-cutzinger",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Cutzinger tiene un único vínculo como difusor de datos y ningún perfil; se conserva el alias individual sin atribuirle motivo o tipo."
+    },
+    {
+      "id": "pcUsH_IKGdLyiovuK9clD",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Cyber Hunters es un colectivo concreto de #OpVenezuela con colaboradores; su predominio de interrupciones concuerda con finalidad política."
+    },
+    {
+      "id": "Mg_FkrjSMkOJbyA8pI-hH",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "CyberTeam está descrito como actor hacktivista en reclamos contra sitios venezolanos; sus dos vínculos no contradicen group ni political."
+    },
+    {
+      "id": "go-aVVatCKaBhyd1Gmhoo",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Cypher404x es un usuario de foro identificado por VCert; los papeles de publicador y supuesto autor son compatibles con la ficha criminal financiera."
+    },
+    {
+      "id": "discovery-d1strict9619",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "D1STRICT9619 sólo aparece facilitando una filtración; individual representa el alias sin inventar motivación ni afiliación."
+    },
+    {
+      "id": "discovery-dark-caracal",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Dark Caracal tiene una intrusión dirigida atribuida por Arctic Wolf en la revisión local; group y espionage son compatibles, sin convertir esa atribución en prueba de patrocinio estatal."
+    },
+    {
+      "id": "_UGrUHBUX7YzHKM6iNJt3",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Devman es la marca extorsiva del grupo que amenaza con publicar datos robados; el vínculo de ransomware respalda la finalidad económica."
+    },
+    {
+      "id": "rsmL-2x0CK9tE1Km_3Goe",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Dire Wolf es una operación de doble extorsión con ransomware en Go; brand clasifica la operación sin confirmar ejecución contra Coral."
+    },
+    {
+      "id": "na-ER0vgyyHSiSE0D1v1G",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DragonForce recluta afiliados y ofrece ransomware como servicio con marca blanca; brand y motivación financiera representan ese modelo."
+    },
+    {
+      "id": "discovery-empire-datalink-claim",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Empire aparece como alias vendedor de 32.934 registros de Datalink; la revisión local cita un precio y sostiene financial sin identificar al intruso."
+    },
+    {
+      "id": "discovery-esquelesquad",
+      "verdict": "change",
+      "changes": {
+        "motivation": "unknown"
+      },
+      "justification": "EsqueleSquad figura difundiendo una muestra y un volcado SQL de PedidosYa disponible gratis, según la revisión local. Esa evidencia no sostiene financial ni permite sustituirlo por notoriety; corresponde unknown."
+    },
+    {
+      "id": "YlIO8gSl4r2WfR50iA0gN",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Absolute Resolve se registra como operación estatal de finalidad política; el perfil mantiene sin confirmar el papel cibernético en el apagón."
+    },
+    {
+      "id": "discovery-fraknyes",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Fraknyes tiene un reclamo de filtración sin perfil adicional; el alias individual no permite precisar motivación o tipo."
+    },
+    {
+      "id": "bsQS6IvgZn2bCfCXEpmxC",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Las fuerzas venezolanas presuntas son un actor estatal colectivo; la atribución de DDoS contra medios independientes encaja con finalidad política."
+    },
+    {
+      "id": "4xwT0dOZji7DCZI19T4K6",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "FunkSec se presenta como operación de extorsión con cifrado y sitio de víctimas; su marca criminal tiene finalidad financiera."
+    },
+    {
+      "id": "KCMSFpJUvgYeQgByCqFiT",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Gatito_FBI_NZ está descrito como alias individual cibercriminal; el vínculo facilitador de datos no contradice su clasificación financiera."
+    },
+    {
+      "id": "discovery-geeksforgeeks-alias",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "GeeksforGeeks es el alias visible en una oferta, sin vínculo probado con empresas homónimas; individual y tipo desconocido evitan esa confusión."
+    },
+    {
+      "id": "Q43wXu5l9W3z-6KfP3GTP",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "GhostSec es una identidad colectiva hacktivista vinculada a #OpVenezuela; propaganda, desfiguraciones e interrupciones sostienen political."
+    },
+    {
+      "id": "Z1i8aqpXvu2pFhslmjy6h",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "GlorySec es un grupo ligado a campañas #OpVenezuela y #OPTerrorismo; la diversidad de sus reclamos es compatible con hacktivismo político."
+    },
+    {
+      "id": "d4BW9aK5xQuytDTkohSa0",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Gobierno de Venezuela agrupa infraestructura estatal señalada por manipulación de DNS contra plataformas opositoras; el motivo político es coherente."
+    },
+    {
+      "id": "hzZuA28kxDmr21I5NkLrE",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "GordonFreeman es un alias de foro con múltiples reclamos y etiquetas de afiliación; individual distingue la cuenta de L4TAMFUCK3R$."
+    },
+    {
+      "id": "kXe3rWqW7XtPz21WpuabN",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Guacamaya es un colectivo latinoamericano específico con filtraciones contra instituciones y sectores extractivos; group y political siguen el perfil."
+    },
+    {
+      "id": "discovery-gunra",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Gunra aparece bajo una marca de ransomware con finalidad financiera; sin perfil no cambio unknown a criminal sólo por la categoría del incidente."
+    },
+    {
+      "id": "QyjeyMJJhxKT79dL8j_0w",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "HvcKMvsoneria33 es un nombre de usuario asociado a BlackHex, no su equivalente organizacional; las ofertas de archivos conservan el motivo financiero."
+    },
+    {
+      "id": "discovery-initvector-alias",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "InitVector sólo tiene un vínculo facilitador de intrusión; la ficha vacía permite modelar el alias, pero no atribuirle finalidad o clase de actor."
+    },
+    {
+      "id": "audit-attacker-izanagi-20260904",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Izanagi es una cuenta nombrada por GordonFreeman en Movilnet; tres vínculos no verifican identidad, actividad técnica o motivación."
+    },
+    {
+      "id": "2LIpc4PaCLX1KCtpJp7qi",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "J Group opera como identidad de extorsión y sitio de víctimas desde 2025; brand expresa esa marca y financial el objetivo descrito."
+    },
+    {
+      "id": "attacker-j1nx5",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "J1NX5 es el alias al que se atribuye vender datos de INCES; el precio implícito en la venta respalda la finalidad financiera sin confirmar la brecha."
+    },
+    {
+      "id": "V8t9py0U0yzCEt5iV8T4E",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Kapustkiy es un alias hacktivista asociado a objetivos gubernamentales; las filtraciones e intrusión registradas concuerdan con el perfil político."
+    },
+    {
+      "id": "eryz52rIpixXLbB9PqqLY",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Kazu se mantiene como alias del reclamo SINCOOP/SUNACOOP; las limitaciones de la fuente no contradicen expresamente el tipo criminal existente."
+    },
+    {
+      "id": "attacker-l4t4mfuck3rs",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "L4TAMFUCK3R$ reúne reclamos que nombran a GordonFreeman, cantpwn y otros miembros; group expresa la crew alegada sin certificar su estructura."
+    },
+    {
+      "id": "discovery-linxprodx",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "LinxProdX figura una vez como facilitador de datos, sin perfil; se conserva la cuenta individual y la incertidumbre de motivo y tipo."
+    },
+    {
+      "id": "toOQqKd0DSmihjs7oOgt6",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "LockBit es una marca de servicio con afiliados y variantes numeradas; sus doce reclamos extorsivos respaldan brand y financial."
+    },
+    {
+      "id": "Tl5UbrEsiyPgiMrpsY6K8",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La ficha sin vínculos de Los Ciberandinos describe una banda de fraude bancario; su actividad económica criminal sigue sosteniendo group y financial."
+    },
+    {
+      "id": "attacker-los-ciberandinos",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Los Ciberandinos de Táchira se describe como una banda de phishing con varios detenidos; group distingue la organización del supuesto líder."
+    },
+    {
+      "id": "CWFODsg-JlpWRdeo426o8",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Los Libertadores de la Patria se autodefine como grupo y reivindica acciones contra inteligencia estatal; no se necesita aceptar su supuesta membresía militar."
+    },
+    {
+      "id": "attacker-lulzsecperu",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "LulzSecPeru conserva forma de grupo y finalidad hacktivista por #OpVenezuela; describir una identidad nominal no acredita un único operador humano."
+    },
+    {
+      "id": "5HpL0rCOK2YkBXiKCBpk7",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "MDGhost es un alias observado en foros y canales, con dos reclamos de filtración; no hay base para convertirlo en grupo o marca."
+    },
+    {
+      "id": "ufot6gPcdAZ-eB12B7Udq",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Medusa identifica la marca de doble extorsión con sitio de filtraciones; la interrupción asociada es compatible y no debe confundirse con MedusaLocker."
+    },
+    {
+      "id": "irwNh6bdsDtTdBs7A-nlc",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Mister Spy Bot V3 es una firma de desfiguración, no una identidad humana establecida; unknown evita perfilar a quien utilizó esa firma."
+    },
+    {
+      "id": "followup-actor-n0n",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "N0n es la etiqueta pública de un listado de extorsión atribuido a Inter; brand no autentica operadores ni prueba uso de ransomware."
+    },
+    {
+      "id": "attacker-n33",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "N33 es un alias progubernamental asociado a tomas de cuentas de periodistas y activistas; political encaja sin elevar acusaciones de vínculo estatal."
+    },
+    {
+      "id": "discovery-nemorishacking",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "NemorisHacking tiene una publicación de datos y carece de perfil; individual conserva el nombre de usuario sin adjudicar objetivo económico."
+    },
+    {
+      "id": "_DZ5puw1QQQBBFVwUHkTZ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "NightSpire es una marca extorsiva con sitio de víctimas y doble extorsión; sus dos vínculos de ransomware son coherentes con financial."
+    },
+    {
+      "id": "discovery-nolimitssystem",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "NoLimitsSystem sólo consta como facilitador de una filtración; el nombre no demuestra una organización, motivación o tipo conocidos."
+    },
+    {
+      "id": "1VHPQznBA0abd-TeVl0pQ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Nova/RALord es una operación de extorsión con sitio de filtración; brand representa esa identidad y no prejuzga la autenticidad del reclamo Cisneros."
+    },
+    {
+      "id": "P1whjg18p5cg0c6wApQpK",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Omoikane es un alias de un supuesto hallazgo en Banco Plaza; unknown conserva que ni vulnerabilidad ni intención maliciosa están demostradas."
+    },
+    {
+      "id": "attacker-venezuelan-isps-blocking",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Operadoras venezolanas de Internet es una categoría de proveedores vinculada a bloqueos selectivos; unknown evita fingir un único grupo atacante."
+    },
+    {
+      "id": "5Sb9_NVrSd6ppCK6wpIAt",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El registro compuesto de operadoras y atacantes DDoS reúne autorías distintas, sin vínculos vigentes; unknown conserva esa indeterminación."
+    },
+    {
+      "id": "ypR_YWvGSJJY-o5u3hwZL",
+      "verdict": "change",
+      "changes": {
+        "actor_form": "unknown"
+      },
+      "justification": "Bandidos/Bandook identifica una campaña de espionaje y una herramienta, pero el perfil dice que sus operadores no fueron atribuidos a un grupo concreto. Debe mantenerse espionage y usar forma unknown."
+    },
+    {
+      "id": "iEVmmfoR3nAg5xZejXizc",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Orion Leaks/OrionTeam es una identidad de publicación extorsiva con sitio de filtraciones; brand no exige acreditar intrusión en cada víctima."
+    },
+    {
+      "id": "VC1DRxEdE-EKLoLXd-cyO",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Packrat es una campaña regional de espionaje con patrocinio estatal considerado probable por Citizen Lab; state_linked no equivale a un gobierno identificado."
+    },
+    {
+      "id": "2ytf81RGl0ogO4pBtDIOg",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Payload es el nombre de una operación de ransomware que listó a Meditron; brand y financial clasifican la identidad extorsiva observada."
+    },
+    {
+      "id": "discovery-pharaoh-team",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Pharaoh Team es la denominación colectiva de un facilitador de intrusión; no hay perfil para asignar motivación o cambiar unknown de tipo."
+    },
+    {
+      "id": "yIIhO9b_FKpYrhxsdg3_D",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Play es una marca de doble extorsión que exige pago tras robar y cifrar datos; financial y criminal coinciden con esa conducta."
+    },
+    {
+      "id": "nSfiUd-Fa6Aksxib_bylX",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Qilin desarrolla y alquila ransomware para afiliados; brand representa el servicio y la interrupción bancaria no altera su finalidad financiera."
+    },
+    {
+      "id": "Y2ZalyWnDERKVwGcV2cM_",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "RansomEXX designa una operación de doble extorsión contra empresas; la amenaza de publicar datos para obtener pago sostiene financial."
+    },
+    {
+      "id": "followup-actor-revelations",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "RevelationS es el alias de una oferta de datos de la Armada; la oferta respalda financial aunque identidad y participación técnica sigan desconocidas."
+    },
+    {
+      "id": "qWg-oWgOtLfPYNprzR27r",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Royal es la marca de la extorsión atribuida al caso EPA de 2023; su posterior asociación con BlackSuit no cambia la clasificación histórica."
+    },
+    {
+      "id": "discovery-shell-box-market",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SHELL-BOX MARKET es una denominación de mercado de accesos y figura como facilitador; brand y financial no exigen inventar su composición."
+    },
+    {
+      "id": "fVsiwekYAczghb2wziBIh",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "ShinchanReal es un usuario de foro asociado a venta de tarjetas y datos personales; su finalidad económica está explícita en el perfil."
+    },
+    {
+      "id": "discovery-shinleaks-publisher",
+      "verdict": "change",
+      "changes": {
+        "motivation": "financial"
+      },
+      "justification": "La revisión local de Credicard recoge una oferta directa del publicador Shinleaks: declara adquirir el volcado y vender el paquete completo. Ese comportamiento sostiene financial aunque el tipo siga unknown."
+    },
+    {
+      "id": "audit-attacker-shukaku-daemon-20260904",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Shukaku_Daemon es un nombre de usuario citado como colaborador; la participación no verificada no permite inferir motivación financiera o política."
+    },
+    {
+      "id": "f6P6ty1C3Xhpnv8o8DJf0",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Sinobi es una marca de ransomware rastreada por reclamos extorsivos; la incertidumbre sobre cada víctima no contradice el perfil financiero."
+    },
+    {
+      "id": "avBoQzOzv50ddadOzrwCp",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SoftVoid es el alias asociado a Chronus/Chronus Leaks; individual conserva la cuenta nominal sin fusionarla con todo ese ecosistema."
+    },
+    {
+      "id": "bsIIOecktTyIPi5Ow5R35",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "SwichSmoke es un alias hacktivista de AntiSec/LulzSec y Operación Venezuela; su filtración registrada concuerda con la finalidad política."
+    },
+    {
+      "id": "vkTBRBHSOzCVdcOhyH66K",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "TeamHDP es una identidad colectiva venezolana con desfiguraciones, intrusiones y archivos estatales; group y political concuerdan con el perfil."
+    },
+    {
+      "id": "discovery-terroahgroup",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "TerroahGroup es una denominación colectiva con tres vínculos de publicación; no hay base para inferir motivo ni fusionarla con TerroahOver."
+    },
+    {
+      "id": "discovery-terroahover",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "TerroahOver es un alias distinto de TerroahGroup en el paquete; sus tres vínculos no prueban composición compartida ni motivación."
+    },
+    {
+      "id": "NHQeqoeN1h8ZQbNbr1rew",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The Binary Guardians es un grupo venezolano asociado a Operación David en 2017; los mensajes y desfiguraciones sostienen hacktivismo político."
+    },
+    {
+      "id": "l7MQWgRl5v85lJsHzZQ_f",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The Gentlemen ofrece doble extorsión como servicio y usa una marca con sitio de filtración; los seis reclamos encajan con financial y criminal."
+    },
+    {
+      "id": "discovery-traphousemob",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "TrapHouseMob es una etiqueta colectiva con una intrusión registrada; group no resuelve identidad de miembros y se conserva motivo y tipo desconocidos."
+    },
+    {
+      "id": "Tq2kA5dldipPuKYMqscK_",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Valerie es un alias hacktivista ligado a material militar tras las elecciones de 2024; individual y political no requieren atribuirle coactores."
+    },
+    {
+      "id": "nbYSVBKXufJrk5Kw5sauC",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "X Forum Bot es una posible cuenta automática de publicación, no un intruso humano acreditado; las tres dimensiones unknown evitan esa atribución."
+    },
+    {
+      "id": "audit-attacker-yosoygroot-20260904",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "YoSoyGroot es una cuenta de DarkForums nombrada en el reclamo Movilnet; individual conserva el alias y unknown su actividad no verificada."
+    },
+    {
+      "id": "discovery-zxs3c",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "ZxS3C tiene un solo reclamo de interrupción y ningún perfil; ese efecto no determina si el alias actúa por dinero, política o notoriedad."
+    },
+    {
+      "id": "dLxOUSMLBhPz4XbJnI_QI",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "[Mod] Tanaka es una cuenta de foro del reclamo FarmaPatria; la etiqueta de moderador no convierte al usuario en grupo ni verifica la brecha."
+    },
+    {
+      "id": "discovery-adriv4-sucre-claim",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "aDriv4 figura en una desfiguración sin perfil; la firma nominal permite individual, pero el método no establece motivación política."
+    },
+    {
+      "id": "discovery-anonmoose",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "anonmoose tiene una vinculación de tipo indeterminado; el alias por sí solo no acredita filiación a Anonymous ni propósito hacktivista."
+    },
+    {
+      "id": "DRewHfKimb6srsh64wlpg",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "cantpwn aparece como autor nominal de una oferta BANAVIH bajo L4TAMFUCK3R$; individual y financial describen la cuenta y la oferta sin verificar membresía."
+    },
+    {
+      "id": "-lx8m5Pcbb8IfC1Hall93",
+      "verdict": "change",
+      "changes": {
+        "motivation": "unknown"
+      },
+      "justification": "ctf no tiene vínculos vigentes y su perfil sólo conserva una atribución no verificada de INPSASEL, sin venta, rescate ni beneficio económico. Corresponde unknown de motivación; no hay contradicción clara para cambiar actor_type."
+    },
+    {
+      "id": "discovery-dead-unidentified-alias",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "dead es un alias expresamente no identificado con un papel facilitador de intrusión; no se deduce objetivo ni organización."
+    },
+    {
+      "id": "discovery-el-farado",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "el_farado sólo consta como difusor de datos y carece de biografía; individual representa el alias, con finalidad y tipo aún desconocidos."
+    },
+    {
+      "id": "qTM6qDmKZt4xbsuaLkmPV",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "freshtools es un mercado de accesos cPanel y correo con vendedores seller271 y seller305; brand y financial siguen esa actividad comercial."
+    },
+    {
+      "id": "discovery-frog-credicard",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "frog sólo aparece facilitando datos de Credicard; el alias no permite inferir identidad compartida con otros publicadores ni finalidad."
+    },
+    {
+      "id": "rcx75ESvPaSE5Xsbfnq4m",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "iDaddy vende bases robadas en DarkForums según su perfil; el papel facilitador concuerda directamente con individual y financial."
+    },
+    {
+      "id": "followup-actor-justmyusername",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "justmyusername es el alias atribuido a una oferta .gov.ve; financial describe la oferta alegada sin autenticar el anuncio o los datos."
+    },
+    {
+      "id": "eqjBezLkdMfDpUyTHdOXv",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "malconguerra2 es un usuario de foro con 26 papeles facilitadores y tres reclamos como autor; individual conserva esa cuenta frente a una organización."
+    },
+    {
+      "id": "Dnt-VD1wPFliQgxbZsvbv",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "miyako es el usuario visible de una oferta FortiOS Admin+CLI; su papel de facilitador y finalidad económica no verifican el acceso anunciado."
+    },
+    {
+      "id": "Dl0hnofZtFVeI6CbI7K2O",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "notalive se describe como alias activo en DarkForums que filtra bases personales; sus dos papeles facilitadores son compatibles con el perfil vigente."
+    },
+    {
+      "id": "wMHBk4ZJPZS-K0Xf_v0Xn",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "privilege es un nombre de usuario del reclamo INCES y no una organización acreditada; la ficha no contradice expresamente su tipo criminal actual."
+    },
+    {
+      "id": "lXW0YnoYYfvt313tdGK_J",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "prtsc es el alias atribuido a una oferta de documentos de 360NET; la oferta sostiene finalidad financiera aunque precio y procedencia no sean verificables."
+    },
+    {
+      "id": "gyKDgcXQ9zC8BcCjPocI6",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "rootkik es un nombre nominal de índices secundarios sobre CANGURO CA; individual conserva esa granularidad sin certificar autoría de la intrusión."
+    },
+    {
+      "id": "discovery-vleakz",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "vLeakz combina un reclamo de interrupción y difusión de datos; ambos efectos admiten varios motivos y no bastan para abandonar unknown."
+    },
+    {
+      "id": "AmHgr7ffET1S7CsHr018F",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "vansel es el alias del CASE #6368 de uba.edu.ve; individual evita asumir su relación no verificada con @0xlpl0it."
+    },
+    {
+      "id": "p8RMUS2EKoIEhVdafk2qa",
+      "verdict": "change",
+      "changes": {
+        "motivation": "unknown"
+      },
+      "justification": "x00x01x01 reclamó acceso a Fibex y amenazó con interrumpir Internet, pero el perfil no identifica una venta, rescate o exigencia económica. Se conserva el alias individual y el tipo existente, con motivación unknown."
+    },
+    {
+      "id": "discovery-x01x00",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "x01x00 sólo tiene dos vínculos como facilitador de datos; la semejanza nominal con x00x01x01 no demuestra identidad ni motivo compartidos."
+    },
+    {
+      "id": "PK6nehW4a9v8orQ3_MTNw",
+      "verdict": "change",
+      "changes": {
+        "motivation": "unknown"
+      },
+      "justification": "yefrey_so afirmó acceder a repositorios MINCYT y publicó capturas en X; no consta venta, extorsión ni demanda económica en su perfil o papel facilitador. La motivación debe quedar unknown sin inventar notoriedad."
+    }
+  ]
+}

@@ -1,0 +1,1044 @@
+{
+	"reviewed": "2026-11-04",
+	"victims": {
+		"-0TAM1-jnbB5E3nPv1T6l": "commerce_industry",
+		"-U0ZklreOm7v_B_uGacLm": "defense_security",
+		"-Xp37HpaKLYm6LgyNIJHg": "commerce_industry",
+		"-fyfQt8HAty4fgRKqwPeb": "commerce_industry",
+		"-iRT4OCj_GT59sVYmofkN": "commerce_industry",
+		"-yZ0Gy563ZY_-l77-nTct": "energy_utilities",
+		"0JYt4Yq-9KU2WwtE6TjMu": "commerce_industry",
+		"1AYR9VlmhjzpAaJn4y1A_": "defense_security",
+		"1mLW4Usb0ULUgIvxQRRCa": "government",
+		"1vKHL0WG6n524QMna53U2": "commerce_industry",
+		"23UkYWqYEozqgxt_UT_xR": "media",
+		"2AH29oshUCRqqGKpW30pB": "commerce_industry",
+		"2VqdrMRdGIBgNbP0s4OSi": "commerce_industry",
+		"2_oVzjLfS0ijPHIfOsJee": "government",
+		"34ohorke1aogMVAZVAM4S": "finance",
+		"5ii4xkkSNYrE360oh-rt9": "media",
+		"6yLbFCzSTKrn9hoAAgHyy": "commerce_industry",
+		"7r3_AHT1U3cEWFP89bB-c": "telecommunications",
+		"89sIyx5-SSF5G24yfMGnE": "media",
+		"8MkdQJmK_-FQpYGCKKs_k": "government",
+		"8pwRLVQgId-VJN4MXguj-": "telecommunications",
+		"8rCqIKfWyRHkJfZSLRXAU": "commerce_industry",
+		"9NaT_3kSfxJRg3LgLozxE": "transport",
+		"9Wxtkf7oFIiFlDfjSYXsR": "individuals",
+		"9gFyPdB_-vlWcDMEbxqSb": "individuals",
+		"Alu-8EFmBqzyWTWUpVZkt": "government",
+		"BAGCEL0H0arT6PwC69k3q": "media",
+		"BYyPU2_r5DQ6qa1eZXszu": "transport",
+		"C0zexlGE9QAPp3Ctkr8Ig": "defense_security",
+		"CBuijq9Vgz1LNmuOOUfgI": "unknown",
+		"Can_64kxo4B9Dm7rumRl8": "finance",
+		"DJhnI_YdxS7SUdBS1W91J": "civil_society",
+		"DjrGtO_pbwBxTpNdEyngL": "commerce_industry",
+		"E5ZLKigTrwntYBpRliZWg": "finance",
+		"Ezl7Wj6KgCeWJMPlwP5V3": "technology",
+		"FONXradYkhkYiqwTxqjJx": "media",
+		"FUg9wssg_sJRY05J61XmR": "transport",
+		"FVGGJNz-QZJ5VuDrtc8p7": "telecommunications",
+		"FpRb4m9y6vp-1wcaqJOgS": "transport",
+		"FpzejfI12QKCuh2BlGZBs": "civil_society",
+		"FzjmyF5mgEguzcJ7YMXhO": "commerce_industry",
+		"GCYwVgsKnqckIP0Bu7wEg": "finance",
+		"Gmy5Z9nU7V4JjiKf0PthB": "government",
+		"Gu1pv8pXVmPwkTgkr3Rrg": "commerce_industry",
+		"H-AljsodhqxI3fC9EQa1F": "technology",
+		"HlC558HUPNThUVo7McHou": "individuals",
+		"IO11XPlNqyML9wixMhACz": "commerce_industry",
+		"IdWX8tEyeQaKQrCZ0fTWb": "unknown",
+		"It131sI4YVl1WKi0FDus9": "finance",
+		"J8_WT9sejQ85NZ9O6hKBe": "government",
+		"KlzM-ChzOOVkKgyOE2gF9": "finance",
+		"L5lM5pAglCmZlMohYi4Z7": "finance",
+		"LHAipQYsd-kNmOnHmQA-Q": "government",
+		"LJdBnDJCcgB1mpUfINiJL": "media",
+		"LPYTfdxAMrjSqnDfw5HWB": "government",
+		"LUBW9tZcFKqjWL1ctPKwj": "education",
+		"LfJ911ZSOwRIECv2XVIM8": "media",
+		"Lpl7vUkXV9YbsxNKTkj19": "commerce_industry",
+		"LstybUcx5cbUZlyhI4Dsi": "government",
+		"Lv4ZIwGgUYuxwRyoy4iT5": "commerce_industry",
+		"MEDFefmoM8ZD0qre-97LS": "commerce_industry",
+		"NGzHT8wIyyqnjEVU2PWtR": "commerce_industry",
+		"NUllvammpt9l5TI4AV-9t": "government",
+		"Nm3B9mYo_N9vZQ1_0adGq": "technology",
+		"Oet3MSSQI_u-Pi7Tjl2y5": "commerce_industry",
+		"OjGOqamGsUUiYaO9Zm3K5": "government",
+		"Opxi_l5p5kjSaOXuUKt45": "technology",
+		"Pdh-eg3-wEdxvJiFPRFui": "government",
+		"PpR0xa3ozd4_T7p7Ru2ad": "commerce_industry",
+		"R_fi0hE68_yYshYMo0er0": "telecommunications",
+		"Rg7pYfQXt9gHUlaafLe_h": "government",
+		"RhijADMHc-YmV7SbH7SjI": "media",
+		"S8RTg4H1ecfoC6rkFrOvz": "finance",
+		"SF6KfTQnbzsarbJqyjkdO": "commerce_industry",
+		"SFxQ0gypGmrDOsc8ZO9_-": "government",
+		"SHm5cbW9-lAhgu-xvI8zq": "other",
+		"SLwut4IUqkF43H9OvrjVw": "commerce_industry",
+		"SfwU-b5cd8RXv_CrVY-Zy": "commerce_industry",
+		"SgC0v9AZyhq_XVOqJ3znH": "government",
+		"Sjvd9s2mHj9v3J_mRg6_l": "government",
+		"TGJR8Hekv5DMiodOf8aiF": "government",
+		"TL5p0R1i72Z_Qg3xMGcH1": "government",
+		"TYEZvFd0G87EsDUj7Alwc": "individuals",
+		"T_tRxcmrwVj84ZFTbSbIJ": "defense_security",
+		"U4ISPza-eKJUJYf20MEbo": "media",
+		"UedOE4Q81MGHpcpsA3a1j": "commerce_industry",
+		"UgpgGjF9tXFA7AuVpJhrR": "government",
+		"UxUMejCz5kIbSIFGs82gC": "media",
+		"UzC4oOKTMjwor5Y6EF5jI": "commerce_industry",
+		"VNqhz2ofvhBmuCXu73gsD": "defense_security",
+		"VWM3eCYTfhgkr-C2wr3J7": "government",
+		"W47_dU8Zj1bTR1DjpF5zo": "media",
+		"WCWZUfUUSTc4kjFC6Ior4": "commerce_industry",
+		"WJAgW60fRbe91e_5nYWvm": "transport",
+		"WWUCYyvmc1DAH7fN3pZHD": "education",
+		"WnLoUsHkFEhCt6uVskeKa": "individuals",
+		"WsoKYvi5cps8xFB1453kO": "commerce_industry",
+		"XNg-_MKEOiaDh547d8RWi": "finance",
+		"XReU3d5SomRj9g2XmtaAI": "finance",
+		"Y-t1ZuqKv_rvq_v4erNFD": "government",
+		"Y1gjCvb4G94z6Ped8JxIi": "technology",
+		"YAxAHOPKov5TiSLCDDFaJ": "finance",
+		"Ya_WJ4APD4JfqbsyCgCjz": "finance",
+		"Yz4N0BjBXaELYh0K6-Xyx": "civil_society",
+		"ZAfpXqBKE-__HBMV6dEB9": "government",
+		"ZVTNRVbamvaOmBNeSqNpO": "government",
+		"ZkQvJl7irXnTvIfniKSzn": "finance",
+		"_EiX-jHT4C-Z4-WBafQ2v": "unknown",
+		"_FziUJBVjQTKVZFM2Xz95": "finance",
+		"_TKmzjSDaGz1cjCn-Tqwg": "commerce_industry",
+		"_Wa_Ql1hxa7Vcfqfa2HbX": "education",
+		"_ad4475Im3ao3o8ZL2tMV": "health",
+		"_bCBPxUMdzAIVmDOcspNo": "government",
+		"_nMLfCYptnEWrzq1M4ANq": "transport",
+		"_wWZEM0igGVsyKz_801tL": "finance",
+		"aPyd93W4nfQBdUG-DvC-2": "finance",
+		"aZhbqIAvq6bMyamU5sETp": "media",
+		"atomic-victim-cnve24": "media",
+		"atomic-victim-noticiero-digital": "media",
+		"audit-row91-victim-iaim": "transport",
+		"bEQ_REWa0dSv__iwyjamI": "government",
+		"bPafltmqGj1-5SvM5Lwnj": "defense_security",
+		"b_AgGiTh1BTV5qivxYUlp": "commerce_industry",
+		"c2QM7sWXwHm4e3ZSzeeMW": "defense_security",
+		"c2oM9DFu9CZbsoIt4hryX": "media",
+		"cMcV5ANlDP_jJIo2wDlFj": "education",
+		"cbVeEuKczakM7LiZu5wkO": "government",
+		"cbtsWWLD3oSwxTiVF3Qbr": "government",
+		"d8O5_wR1nFUDa3-TDpe4G": "media",
+		"dATDnJHhq7Y3dqidwJKg-": "individuals",
+		"dViBJDAMG_0ch9JfMeiFs": "government",
+		"dZWUr9DkTqZPChyNIhDya": "finance",
+		"discovery-alcaldia-crespo": "government",
+		"discovery-bolipuertos-extranet": "transport",
+		"discovery-comanditos-registration-ve": "civil_society",
+		"discovery-contraloria-barinas": "government",
+		"discovery-datalink-ve": "telecommunications",
+		"discovery-fvf-ve": "civil_society",
+		"discovery-gianbo-fireworks-ve": "commerce_industry",
+		"discovery-gnb-www2-portal": "defense_security",
+		"discovery-goal-empresas": "technology",
+		"discovery-gobernacion-sucre": "government",
+		"discovery-hogares-patria-portal": "government",
+		"discovery-inea-ve": "government",
+		"discovery-insopesca": "government",
+		"discovery-iuta-industrial": "education",
+		"discovery-kaleamarket": "commerce_industry",
+		"discovery-laboratorio-vargas-unresolved": "health",
+		"discovery-ministerio-cultura-ve": "government",
+		"discovery-mintur-ve": "government",
+		"discovery-miticket-ve": "commerce_industry",
+		"discovery-mppe-ve": "government",
+		"discovery-municipio-guaicaipuro": "government",
+		"discovery-netuno-ve": "telecommunications",
+		"discovery-pedidosya-ve": "commerce_industry",
+		"discovery-primero-justicia-ve": "civil_society",
+		"discovery-royale-betting-unresolved": "commerce_industry",
+		"discovery-rpc-venezuela": "government",
+		"discovery-talento-ucab": "education",
+		"discovery-tuyeros-networks-ve": "telecommunications",
+		"discovery-tv-zamora-ve": "telecommunications",
+		"discovery-unnamed-agriculture-gov-web-ve": "government",
+		"discovery-unnamed-comms-ve-202606": "unknown",
+		"discovery-upel-ve": "education",
+		"discovery-xv-censo-venezuela": "government",
+		"discovery-zinli": "finance",
+		"e2_ZMik7Rxt6cLLlTD-C-": "government",
+		"eBpQ_vVXuY12tIihRWHD0": "defense_security",
+		"f3L78NGkVQxlk0uei7ER6": "government",
+		"fM1ULVP7vZ8I04b-OUZ6C": "media",
+		"fa0EG-oGLpWj8xicIGS2a": "media",
+		"followup-inter-ve": "telecommunications",
+		"followup-unknown-govve-target": "government",
+		"followup-vnet-ve": "telecommunications",
+		"fwnlnmNSaYOuL2jNg_nnm": "transport",
+		"gV8j37GmTrNkbqWeBUvQu": "government",
+		"gxxZ6W1iYC7vO1TxqX1oI": "commerce_industry",
+		"gycboi5e5gwHrJFP0WLnF": "defense_security",
+		"h0dl0C5sTEgVFGx8-aebJ": "government",
+		"h6Vf2ToCabkUfuNC2_Dkl": "commerce_industry",
+		"hN2tZGXVItQW4XikNPQ9d": "media",
+		"hp-TpfNZ4Dp7rD7awWp3-": "media",
+		"iAeEBVbtsPCCSy9lmRNY_": "technology",
+		"iN04pAQIaGKjjm0vJ2nnl": "commerce_industry",
+		"iOGLQZkedse2L2W9WwkWt": "finance",
+		"intech-instrumentos-y-equipos-ve": "commerce_industry",
+		"isbhFbw6f6cNqXc5JIttA": "media",
+		"k4h3j6kJM7vXuzpnexWIq": "government",
+		"kLuMvoZaRsmpP77r3UWYL": "government",
+		"kWR0mlmfl-xjOwKdnCLkl": "media",
+		"knhyKBt3FtPw6esRqE88k": "telecommunications",
+		"kvzb8gClrbw-XzekYRqCZ": "government",
+		"kzxV3bux4B4a-o5wsVN2p": "health",
+		"l7phik1mCdUEFGfMfb2bK": "energy_utilities",
+		"lIiaG9Yo-zuODvmmwRawt": "government",
+		"ld93WY_VSkoRAIISFOmMG": "finance",
+		"m6q5rYsF_6bix75Fr6GYo": "finance",
+		"mQ4EnVu3TZ3C0sXM6uwtH": "finance",
+		"military-infrastructure-ve-unidentified": "defense_security",
+		"mqmuzIMH8fKamBU270Y8X": "defense_security",
+		"mrWQ1nrFq3nKsy5Optvyt": "finance",
+		"nC0ZFy2iCxUKEgsDJJPfF": "transport",
+		"nDifZsLq3Bj0tQKzHTiDh": "commerce_industry",
+		"njw2P67eeUfOMX-_zh5AL": "commerce_industry",
+		"nsJiYI-lxx-kfwdxrrbMA": "telecommunications",
+		"nwutOY6QEz0JqHrZ7eUbv": "finance",
+		"oH0gwkyUNgt3bUXMHBivg": "individuals",
+		"oLu8oA5IDoOYbmNNOe7iI": "government",
+		"oM5N_rmUfxbfui_EhTXKH": "commerce_industry",
+		"oUnmuwyjzTRH5d9ngJ7Xm": "government",
+		"oVyDEMqoPCX-z2s9JM-d-": "transport",
+		"oYmU0-ZLl1XiCTdcd9UPD": "education",
+		"otkya2SH9pzm4quxp6WzN": "defense_security",
+		"p6uO_dKgH7AG57b5jtoC4": "energy_utilities",
+		"pFuJM98rMM5kK9t8XWxLq": "government",
+		"pbgNtlCHzJ-qBdB_PvPN5": "defense_security",
+		"pcSMQdCDVP43whoc6p1b4": "government",
+		"plZLlpTueQqx66PMk7Xwb": "government",
+		"q3rTtBKVSYG4FZCCbiJFJ": "government",
+		"qUWRkKfgLsW0CgDA8Z5cT": "education",
+		"qpez386F4j2dmtA20K6Re": "government",
+		"rZIq3hCvMmgZbvWW5p-cC": "commerce_industry",
+		"rcBUFh74KhWVI_X1x1aYl": "government",
+		"s1oBTvT7RFhpS9MQL0mfW": "commerce_industry",
+		"s7ywJq1dfk2HG0CR5LAbq": "government",
+		"sBo21ikyqLrLBOupPiXA7": "finance",
+		"sHo1VD9GgH7238g7OTk3M": "defense_security",
+		"sJbNQIoh8o_z-fkzGRq4Z": "media",
+		"tEzRI--bEUdX9QTyWYwDF": "finance",
+		"tGgDOBOCtFawXRMi_U9mz": "civil_society",
+		"uByX4PfAYoHq04aeJ2SxW": "commerce_industry",
+		"ujqAhxsB_Yw8_RjnxNhz4": "government",
+		"urM46qA0TSzuhXRAp1WBm": "civil_society",
+		"v0YaUI3mLdYg_moue6gfw": "commerce_industry",
+		"v8PM_seOC_Uydk1wWwRhA": "civil_society",
+		"vAuJygCC4Bc7ZN7ZDqp-K": "government",
+		"vJvRXx1eLKi2RZO6FqrpU": "commerce_industry",
+		"vPVWcqczIw4RJuvM907n1": "technology",
+		"vRaGs9DJfgTb4aVvagPvQ": "government",
+		"v_gQRUJ8UVbayV5FPkUbx": "commerce_industry",
+		"victim-accion-solidaria": "civil_society",
+		"victim-antv-ve": "media",
+		"victim-atmb-ve": "education",
+		"victim-bancaribe-ve": "finance",
+		"victim-bcv-inpc-platform": "finance",
+		"victim-berenice-gomez": "individuals",
+		"victim-caraota-digital": "media",
+		"victim-cazadores-fake-news": "media",
+		"victim-cencoex-ve": "government",
+		"victim-ciara-ve": "government",
+		"victim-correo-del-caroni": "media",
+		"victim-despegar-ve": "commerce_industry",
+		"victim-diario-panorama": "media",
+		"victim-directv-ve": "telecommunications",
+		"victim-el-nacional": "media",
+		"victim-fona-ve": "government",
+		"victim-funvisis-estudiosydesastres-ve": "education",
+		"victim-gdc-ve": "government",
+		"victim-gobierno-en-linea-ve": "government",
+		"victim-ibeyise-pacheco": "individuals",
+		"victim-leonardo-padron": "individuals",
+		"victim-luis-carlos-diaz": "individuals",
+		"victim-mercadolibre-ve": "commerce_industry",
+		"victim-mining-ministry-ve": "government",
+		"victim-mppeuct-ve": "government",
+		"victim-mppsp-ve": "government",
+		"victim-mud-unidadvenezuela-ve": "civil_society",
+		"victim-nelson-bocaranda": "individuals",
+		"victim-noticia-y-punto": "media",
+		"victim-policia-municipal-vargas": "defense_security",
+		"victim-portuguesa-al-dia": "media",
+		"victim-provea": "civil_society",
+		"victim-qpev": "media",
+		"victim-radio-fe-alegria-noticias": "media",
+		"victim-rdn-venezuela": "media",
+		"victim-roberto-deniz": "individuals",
+		"victim-rocio-san-miguel": "individuals",
+		"victim-sandy-aveledo": "media",
+		"victim-siverc-inhrr-ve": "government",
+		"victim-sunaval-ve": "government",
+		"victim-tax-stamp-system-ve": "government",
+		"victim-thundernet-ve": "telecommunications",
+		"victim-viceministerio-africa-ve": "government",
+		"vx5oGmbKNz4X7HJ9LKoP7": "government",
+		"wEAhW6S45oqo7aQEIXqaq": "finance",
+		"wLCNBdRypyGmzPrY-HksY": "government",
+		"weiUHsqgOjUm8F2iNwQQ6": "education",
+		"wyKwnltdPNv_oRCW0x6jz": "media",
+		"xJ89vYJmJLiKewdJO8w0n": "commerce_industry",
+		"xX8hzjAT1LlRIKDsb3OzH": "finance",
+		"xZJjCeJ5S4oB1raUfGPA_": "energy_utilities",
+		"xloPUeA3UEeNPG5Qo8pQ7": "individuals",
+		"xqmruEx72pvio9HbXvPEs": "commerce_industry",
+		"yNlF-h_KBFUJ1dIRKzOtK": "commerce_industry",
+		"ydMwE6nnPLw4AcKp6IcQl": "civil_society",
+		"ym-kccASQfqxn9gYbGDQ_": "civil_society",
+		"ymFTGyMm9t334Pw0kS--X": "technology",
+		"yxURQNMM0iK6zz8EYSiQA": "commerce_industry",
+		"zNcYOTLvlkqzzUzifZZ0a": "energy_utilities",
+		"zNi3V1xIVQN5mbxPvLq87": "government",
+		"zVNJ1N_zqpzEJ6DZga8UR": "individuals",
+		"zbhFx5cUEjNR6rLfhpEoM": "finance",
+		"zxALJq4KbztqLcld3-mES": "government"
+	},
+	"attackers": {
+		"-lx8m5Pcbb8IfC1Hall93": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "criminal"
+		},
+		"1VHPQznBA0abd-TeVl0pQ": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"2LIpc4PaCLX1KCtpJp7qi": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"2ytf81RGl0ogO4pBtDIOg": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"4ac6GsOy6CGOw25w8nutp": {
+			"action": "remove"
+		},
+		"4xwT0dOZji7DCZI19T4K6": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"5HpL0rCOK2YkBXiKCBpk7": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"5Sb9_NVrSd6ppCK6wpIAt": {
+			"action": "keep",
+			"actor_form": "unknown",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"7bvDkcvpRq_IJxHur8TYI": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "political",
+			"actor_type": "state_linked"
+		},
+		"AmHgr7ffET1S7CsHr018F": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"CVovl5LPncFqOVN_HbfRP": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"CWFODsg-JlpWRdeo426o8": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"DRewHfKimb6srsh64wlpg": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"Dl0hnofZtFVeI6CbI7K2O": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"Dnt-VD1wPFliQgxbZsvbv": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"JcFmGuKWU_E-3RlLDc3O0": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"KCMSFpJUvgYeQgByCqFiT": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"KfAN2GnqY6VTrkxUxD0rr": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"L2J0lXAXdqHyiKM2xocoC": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"Mg_FkrjSMkOJbyA8pI-hH": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"NGq4BSfXFRsjo0dUbR7EY": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"NHQeqoeN1h8ZQbNbr1rew": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"OS3Gq-soYLNAC3LFKWCrY": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"P1whjg18p5cg0c6wApQpK": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"PK6nehW4a9v8orQ3_MTNw": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "criminal"
+		},
+		"Q43wXu5l9W3z-6KfP3GTP": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"QyjeyMJJhxKT79dL8j_0w": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"RtOoAQTYPhpCzTeECRfjL": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"Tl5UbrEsiyPgiMrpsY6K8": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"Tq2kA5dldipPuKYMqscK_": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"UFclUDqtixWulbmulGaQ-": {
+			"action": "remove"
+		},
+		"V8t9py0U0yzCEt5iV8T4E": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"VC1DRxEdE-EKLoLXd-cyO": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "espionage",
+			"actor_type": "state_linked"
+		},
+		"Y2ZalyWnDERKVwGcV2cM_": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"Y6U2rKAq9xx95wyOVClM8": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"YlIO8gSl4r2WfR50iA0gN": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "political",
+			"actor_type": "state_linked"
+		},
+		"Z1i8aqpXvu2pFhslmjy6h": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"_DZ5puw1QQQBBFVwUHkTZ": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"_UGrUHBUX7YzHKM6iNJt3": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"attacker-j1nx5": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"attacker-l4t4mfuck3rs": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"attacker-los-ciberandinos": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"attacker-lulzsecperu": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"attacker-n33": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"attacker-venezuelan-isps-blocking": {
+			"action": "keep",
+			"actor_form": "unknown",
+			"motivation": "political",
+			"actor_type": "unknown"
+		},
+		"audit-attacker-izanagi-20260904": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"audit-attacker-shukaku-daemon-20260904": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"audit-attacker-yosoygroot-20260904": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"avBoQzOzv50ddadOzrwCp": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"bsIIOecktTyIPi5Ow5R35": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"bsQS6IvgZn2bCfCXEpmxC": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "political",
+			"actor_type": "state_linked"
+		},
+		"colhackers_actor_01": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"d4BW9aK5xQuytDTkohSa0": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "political",
+			"actor_type": "state_linked"
+		},
+		"dLxOUSMLBhPz4XbJnI_QI": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"discovery-adriv4-sucre-claim": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-anonmoose": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-chucky-goal-claim": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-cutzinger": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-d1strict9619": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-dark-caracal": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "espionage",
+			"actor_type": "unknown"
+		},
+		"discovery-dead-unidentified-alias": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-el-farado": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-empire-datalink-claim": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "unknown"
+		},
+		"discovery-esquelesquad": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-fraknyes": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-frog-credicard": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-geeksforgeeks-alias": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-gunra": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "unknown"
+		},
+		"discovery-initvector-alias": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-linxprodx": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-nemorishacking": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-nolimitssystem": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-pharaoh-team": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-shell-box-market": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "unknown"
+		},
+		"discovery-shinleaks-publisher": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "unknown"
+		},
+		"discovery-terroahgroup": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-terroahover": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-traphousemob": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-vleakz": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-x01x00": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"discovery-zxs3c": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"eqjBezLkdMfDpUyTHdOXv": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"eryz52rIpixXLbB9PqqLY": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"ezEMQqr4H6OKpploHQqxi": {
+			"action": "keep",
+			"actor_form": "unknown",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"f6P6ty1C3Xhpnv8o8DJf0": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"fVsiwekYAczghb2wziBIh": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"followup-actor-justmyusername": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "unknown"
+		},
+		"followup-actor-n0n": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "unknown"
+		},
+		"followup-actor-revelations": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "unknown"
+		},
+		"gRfxeu-0ZJ30WAYGqcSJB": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"go-aVVatCKaBhyd1Gmhoo": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"gyKDgcXQ9zC8BcCjPocI6": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"hzZuA28kxDmr21I5NkLrE": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"iEVmmfoR3nAg5xZejXizc": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"irwNh6bdsDtTdBs7A-nlc": {
+			"action": "keep",
+			"actor_form": "unknown",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"kXe3rWqW7XtPz21WpuabN": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"l7MQWgRl5v85lJsHzZQ_f": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"l83uJUSdAslt6yavH1Z1i": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"lXW0YnoYYfvt313tdGK_J": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"mt1mkCs5i1KdclmAQSsD3": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"nSfiUd-Fa6Aksxib_bylX": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"na-ER0vgyyHSiSE0D1v1G": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"nbYSVBKXufJrk5Kw5sauC": {
+			"action": "keep",
+			"actor_form": "unknown",
+			"motivation": "unknown",
+			"actor_type": "unknown"
+		},
+		"p8RMUS2EKoIEhVdafk2qa": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "unknown",
+			"actor_type": "criminal"
+		},
+		"pcUsH_IKGdLyiovuK9clD": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"qTM6qDmKZt4xbsuaLkmPV": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "unknown"
+		},
+		"qWg-oWgOtLfPYNprzR27r": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"rcx75ESvPaSE5Xsbfnq4m": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"rsmL-2x0CK9tE1Km_3Goe": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"tYCUQBWxU0Upw_gbzv9lK": {
+			"action": "remove"
+		},
+		"toOQqKd0DSmihjs7oOgt6": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"ufot6gPcdAZ-eB12B7Udq": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"vkTBRBHSOzCVdcOhyH66K": {
+			"action": "keep",
+			"actor_form": "group",
+			"motivation": "political",
+			"actor_type": "hacktivist"
+		},
+		"wK5DG8eYq7D25rm4p-deN": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"wMHBk4ZJPZS-K0Xf_v0Xn": {
+			"action": "keep",
+			"actor_form": "individual",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"yIIhO9b_FKpYrhxsdg3_D": {
+			"action": "keep",
+			"actor_form": "brand",
+			"motivation": "financial",
+			"actor_type": "criminal"
+		},
+		"ypR_YWvGSJJY-o5u3hwZL": {
+			"action": "keep",
+			"actor_form": "unknown",
+			"motivation": "espionage",
+			"actor_type": "unknown"
+		}
+	},
+	"flags": [
+		"Victim duplicate: Nelson Bocaranda (victim-nelson-bocaranda) and Nelson Bocaranda (TYEZvFd0G87EsDUj7Alwc) are the same person.",
+		"Victim duplicate/overlap: Gobierno de Venezuela (k4h3j6kJM7vXuzpnexWIq) and Gobierno de Venezuela (sitios web oficiales afectados durante #OpVenezuela 2014) (vx5oGmbKNz4X7HJ9LKoP7) are both generic 'Gobierno de Venezuela' entities.",
+		"Victim overlap: Índice Nacional de Precios al Consumidor (INPC) / Banco Central de Venezuela (victim-bcv-inpc-platform) uses the BCV domain; consider merging into Banco Central de Venezuela (BCV) (34ohorke1aogMVAZVAM4S).",
+		"Victim overlap: aggregate entity Periodistas, activistas y figuras opositoras venezolanas (Pacheco, Padrón, Gómez, Díaz, Bocaranda, San Miguel y otras personas) (zVNJ1N_zqpzEJ6DZga8UR) duplicates the individually listed journalists (Pacheco, Padrón, Gómez, Díaz, Bocaranda, San Miguel).",
+		"Victim overlap: aggregate Medios digitales independientes de Venezuela (múltiples) (d8O5_wR1nFUDa3-TDpe4G) overlaps CNVE24 (atomic-victim-cnve24), Noticiero Digital (atomic-victim-noticiero-digital) and El Pitazo.",
+		"Victim identity: Entidad denominada Laboratorio Vargas (identidad no resuelta) (discovery-laboratorio-vargas-unresolved) set to health (medical data claimed); identity unresolved and may or may not relate to Grupo Vargas (b_AgGiTh1BTV5qivxYUlp).",
+		"Victim overlap: Sebastiana Barráez (periodista, Punto de Corte) (WnLoUsHkFEhCt6uVskeKa) (journalist, person) vs her outlet Punto de Corte (sJbNQIoh8o_z-fkzGRq4Z).",
+		"Victim overlap: Registro de Comanditos del Comando Con Venezuela (discovery-comanditos-registration-ve) vs Comando Con Venezuela (resultadosconvzla.com) (ym-kccASQfqxn9gYbGDQ_) (same opposition campaign); both civil_society.",
+		"Victim overlap: Extranet de Bolipuertos (objetivo alegado) (discovery-bolipuertos-extranet) is a Bolipuertos service (state ports) set to transport; the incident is about SAIME data.",
+		"Victim overlap: Sistema de Gestión Integrado para las Cooperativas (SINCOOP) (ZVTNRVbamvaOmBNeSqNpO) (system) vs Superintendencia Nacional de Cooperativas (SUNACOOP) (dViBJDAMG_0ch9JfMeiFs); Sistema Integrado de Gestión de Desarrollo Minero Ecológico (SIGDME) (cbVeEuKczakM7LiZu5wkO) vs Ministerio de Desarrollo Minero Ecologico y entidades mineras estatales de Venezuela (victim-mining-ministry-ve); Viceministerio para África (MPPRE) (victim-viceministerio-africa-ve) vs Ministerio del Poder Popular para Relaciones Exteriores (MPPRE) (TGJR8Hekv5DMiodOf8aiF).",
+		"Victim uncertain: Academia Técnica Militar Bolivariana (victim-atmb-ve) set to education (military academy); could be defense_security.",
+		"Victim uncertain: Ministerio del Poder Popular para la Defensa (MPPD) (ujqAhxsB_Yw8_RjnxNhz4) set to defense_security (Ministry of Defense); strict 'ministries → government' rule would give government.",
+		"Victim uncertain: Personal militar venezolano (eBpQ_vVXuY12tIihRWHD0) set to defense_security (data of military personnel) rather than individuals.",
+		"Victim uncertain: Instituto de Previsión Social de la Fuerza Armada Nacional Bolivariana (IPSFANB) (plZLlpTueQqx66PMk7Xwb) (military social-security institute) set to government, not defense_security.",
+		"Victim uncertain: state IT bodies Centro Nacional de Tecnologías de Información (CNTI) (vPVWcqczIw4RJuvM907n1), Fundación Centro Nacional de Desarrollo e Investigación en Tecnologías Libres (CENDITEL) (ymFTGyMm9t334Pw0kS--X) and ccTLD registry Centro de Información de Red de Venezuela (NIC) (Ezl7Wj6KgCeWJMPlwP5V3) set to technology; government is defensible.",
+		"Victim uncertain: state gambling bodies Lotería de Caracas (Lv4ZIwGgUYuxwRyoy4iT5) and Instituto Nacional de Hipódromos (INH) (Gu1pv8pXVmPwkTgkr3Rrg) set to commerce_industry by activity; government is defensible.",
+		"Victim uncertain: Fondo de Proteccion Social de los Depositos Bancarios (FOGADE) (mrWQ1nrFq3nKsy5Optvyt) (deposit insurer) set to finance while securities regulator Superintendencia Nacional de Valores (SUNAVAL) (victim-sunaval-ve) set to government.",
+		"Victim uncertain: Federación Venezolana de Fútbol (FVF) (discovery-fvf-ve) (sports federation) and Usuarios de vestado51.com (Venezuela Estado 51) (dATDnJHhq7Y3dqidwJKg-) (survey site users) set to other.",
+		"Victim uncertain: Sandy Aveledo (victim-sandy-aveledo) is a journalist's personal news site; set to media (victim_kind organization), could be individuals.",
+		"Victim uncertain: Rayma Suprani (9Wxtkf7oFIiFlDfjSYXsR) set to individuals (cartoonist's personal site).",
+		"Victim uncertain: Organización de comunicaciones venezolana no identificada (intrusión de junio de 2026) (discovery-unnamed-comms-ve-202606) set to unknown; 'organización de comunicaciones' could be telecommunications or media.",
+		"Victim uncertain: Datos electorales venezolanos atribuidos a Smartmatic (reclamo disputado) (Y1gjCvb4G94z6Ped8JxIi) set to technology; the disputed claim concerns CNE/Smartmatic electoral data.",
+		"Victim uncertain: Conjunto no verificado de datos de tarjetas de crédito venezolanas (_FziUJBVjQTKVZFM2Xz95) (unverified card dataset) set to finance; Conjunto de datos de ciudadanos venezolanos (origen no identificado) (IdWX8tEyeQaKQrCZ0fTWb) (citizen dataset of unknown origin) set to unknown; Presunto conjunto de nóminas de 31 instituciones estatales venezolanas (NUllvammpt9l5TI4AV-9t) (payrolls of 31 state institutions) set to government.",
+		"Victim uncertain: Plataforma Héroes de la Salud (vRaGs9DJfgTb4aVvagPvQ) set to health (platform for health workers run by the opposition-led interim government); government is defensible.",
+		"Victim uncertain: Grupo Updrone de Venezuela C.A (s1oBTvT7RFhpS9MQL0mfW) (drone company, 'aeroespacial y defensa') set to commerce_industry, not defense_security.",
+		"Victim note: Sitios web venezolanos enumerados por GlorySec en #OPVenezuela (SHm5cbW9-lAhgu-xvI8zq) is a multi-sector GlorySec list, set to other; 100 empresas no identificadas en Ciudad Guayana según GlorySec (_EiX-jHT4C-Z4-WBafQ2v) and Redes corporativas en Venezuela (organizaciones no identificadas) (CBuijq9Vgz1LNmuOOUfgI) unidentified, set to unknown.",
+		"Actor removed: Actor anónimo del reclamo Smartmatic/REP 2024 (tYCUQBWxU0Upw_gbzv9lK) is an anonymous placeholder ('Actor anónimo'); its single link should become an attribution_note.",
+		"Actor duplicate: Los Ciberandinos (Tl5UbrEsiyPgiMrpsY6K8) (0 links) and Los Ciberandinos (attacker-los-ciberandinos) are the same group; merge.",
+		"Actor overlap: GordonFreeman (hzZuA28kxDmr21I5NkLrE) lists L4TAMFUCK3R aliases that are a separate actor L4TAMFUCK3R$ (attacker-l4t4mfuck3rs); aliases should not be shared.",
+		"Actor overlap: HvcKMvsoneria33 (QyjeyMJJhxKT79dL8j_0w) lists BlackHexBrother/BlackHex Brotherhood aliases that are a separate actor BlackHexBrotherHood (ezEMQqr4H6OKpploHQqxi).",
+		"Actor overlap: Anonymous (Y6U2rKAq9xx95wyOVClM8) vs Anonymous Venezuela (OS3Gq-soYLNAC3LFKWCrY) (affiliate label, set to brand).",
+		"Actor possible duplicate: ShinchanReal (fVsiwekYAczghb2wziBIh) vs Shinleaks / Shinchan (publicador nominal) (discovery-shinleaks-publisher); and TerroahGroup (discovery-terroahgroup) vs TerroahOver (discovery-terroahover); and x00x01x01 (p8RMUS2EKoIEhVdafk2qa) vs x01x00 (discovery-x01x00) — check whether same operators.",
+		"Actor type kept as unknown despite clear evidence: Gunra (discovery-gunra) (ransomware brand), SHELL-BOX MARKET (discovery-shell-box-market) and freshtools (qTM6qDmKZt4xbsuaLkmPV) (access/data markets) look criminal; Dark Caracal (discovery-dark-caracal) is a known espionage APT usually assessed as state_linked (profile empty).",
+		"Actor composite/not malicious: Operadoras venezolanas de Internet y atacantes de denegación de servicio distribuida no identificados (5Sb9_NVrSd6ppCK6wpIAt) (0 links, composite of ISP blocking + unidentified DDoS) should probably be removed or split; Operadoras venezolanas de Internet (attacker-venezuelan-isps-blocking) is a set of ISPs implementing blocking (motivation set political, form unknown).",
+		"Actor not a human operator: X Forum Bot (nbYSVBKXufJrk5Kw5sauC) is an automated posting account; Mister Spy Bot V3 (irwNh6bdsDtTdBs7A-nlc) is a defacement-tool signature used by many; both form unknown.",
+		"Actor motivation changed from espionage to political for CIA (Agencia Central de Inteligencia de Estados Unidos) (7bvDkcvpRq_IJxHur8TYI) (alleged payroll sabotage) and Estados Unidos (operación Absolute Resolve; rol cibernético no confirmado) (YlIO8gSl4r2WfR50iA0gN) (military operation).",
+		"Actor with 0 links: ctf (-lx8m5Pcbb8IfC1Hall93); profile says the official source does not attribute to it — consider removal.",
+		"Actor form: Babuk2 / SkyWave / Bjorka (NGq4BSfXFRsjo0dUbR7EY) set to brand; profile merges Babuk2 brand with alias Bjorka, which is a separate individual persona.",
+		"Actor motivation: sale/offer aliases with empty profiles (Chucky (discovery-chucky-goal-claim), Empire (discovery-empire-datalink-claim), EsqueleSquad (discovery-esquelesquad)) set to financial from incident titles; actor_type left unknown."
+	]
+}

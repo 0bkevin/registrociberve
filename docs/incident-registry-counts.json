@@ -1,32 +1,36 @@
 {
 	"tables": {
-		"attackers": 114,
-		"incident_attackers": 443,
-		"incident_chronology_events": 839,
-		"incident_classifications": 466,
-		"incident_date_summaries": 464,
-		"incident_evidence_sources": 1951,
-		"incident_impacts": 381,
-		"incident_severity_assessments": 464,
+		"attackers": 140,
+		"campaigns": 10,
+		"incident_assets": 586,
+		"incident_attack_techniques": 178,
+		"incident_attackers": 470,
+		"incident_campaigns": 64,
+		"incident_chronology_events": 1053,
+		"incident_classifications": 666,
+		"incident_date_summaries": 612,
+		"incident_evidence_sources": 2201,
+		"incident_impacts": 529,
+		"incident_severity_assessments": 612,
 		"incident_submissions": 0,
-		"incident_vectors": 465,
-		"incident_verifications": 464,
-		"incident_victims": 470,
-		"incidents": 464,
+		"incident_vectors": 613,
+		"incident_verifications": 612,
+		"incident_victims": 645,
+		"incidents": 612,
 		"record_correction_reports": 0,
-		"record_translations": 1597,
-		"victims": 299
+		"record_translations": 2759,
+		"victims": 392
 	},
 	"registryStatuses": {
-		"included": 390,
-		"excluded": 56,
-		"pending_verification": 18
+		"included": 535,
+		"pending_verification": 21,
+		"excluded": 56
 	},
 	"publicScope": {
-		"incidents": 390,
-		"sources": 1662,
-		"events": 692,
-		"victims": 269,
-		"attackers": 94
+		"incidents": 535,
+		"sources": 1909,
+		"events": 903,
+		"victims": 365,
+		"attackers": 122
 	}
 }

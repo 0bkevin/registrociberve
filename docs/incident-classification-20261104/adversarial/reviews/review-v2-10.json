@@ -1,0 +1,615 @@
+{
+  "batch": "10",
+  "reviews": [
+    {
+      "id": "ddw-agriculture-government-domain-access-2024-10-18",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Daily Dark Web describe venta de acceso inicial con webshell/C2, no publicación de datos. Security Is a Lifestyle sólo incluye la noticia en una recopilación: no verifica acceso. Intrusión/application_compromise y nivel C son adecuados; no hay actor identificable que vincular.",
+      "checked_sources": [
+        "discovery-source-7e677c9148935a6ca6b15650",
+        "discovery-source-e2760ccaa50725a19ebf51b8"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-7e677c9148935a6ca6b15650",
+          "quote": "A cybercriminal is offering initial access to a Venezuelan governmental web domain in the agriculture sector, featuring a webshell and command-and-control (C2) capabilities.",
+          "shows": "Oferta de acceso, sin prueba funcional."
+        },
+        {
+          "source_id": "discovery-source-e2760ccaa50725a19ebf51b8",
+          "quote": "U.S. and Allies Warn of Iranian Cyberattacks on Critical Infrastructure in Year-Long Campaign",
+          "shows": "Entrada contigua en una lista de titulares; la entrada venezolana sólo repite el título de DDW, sin análisis propio."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ddw-kaleamarket-20000-2026-03-31",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La nota de DailyDarkWeb atribuye expresamente al actor los archivos internos y las aproximadamente 20.000 entradas, sin describir autenticación. Es una oferta de datos y no ransomware. El nivel C y la ausencia de atribución individual se sostienen; la captura no produjo texto legible.",
+      "checked_sources": [
+        "discovery-source-79d87132d60452ed485e1242",
+        "discovery-source-b77bbbf063adb3cd0f1cf1ed"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-79d87132d60452ed485e1242",
+          "quote": "According to the actor, the compromised database includes multiple internal system files handling carts, orders, payments, and wallet transactions.",
+          "shows": "La enumeración depende del actor, no de validación de DDW."
+        },
+        {
+          "source_id": "discovery-source-b77bbbf063adb3cd0f1cf1ed",
+          "quote": "RIFF\u0018�\u0000\u0000WEBPVP8 �\u0000\u0000�\u0016\u0003�\u0001*�\u0002?\u0005>a0�G�#\"��sh� in�\u000fB�t�����\u0011c�9\n�k\u0015�\u0015�g\u0005M��d?a�c=��2�\u0000U�x�@�g�^�\u0017���\u001f�>",
+          "shows": "La extracción contiene una cabecera RIFF/WEBP y datos binarios, no texto visible del anuncio; no aporta verificación de la base."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "La segunda fuente fue solicitada y se inspeccionó su extracción, que contiene bytes de una imagen WEBP mal decodificados. La cita registra ese fallo de extracción, no contenido legible de la captura; el veredicto se apoya sólo en el artículo y no autentica los datos."
+    },
+    {
+      "id": "ddw-miticket-11k-2025-11-14",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DDW presenta un CSV vendido por 350 dólares en Bitcoin y atribuye el período al vendedor. El Digest se define como catálogo de enlaces; no aporta examen de registros ni respuesta de MiTicket. Se mantiene data_leak/C, fuentes relay y ningún vínculo de actor inventado.",
+      "checked_sources": [
+        "discovery-source-48c395e66a38fe2fc09972c9",
+        "discovery-source-9944c02286004f6ee9a4e044"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-48c395e66a38fe2fc09972c9",
+          "quote": "The actor claims the data, formatted as a CSV file, contains records from April 2016 to the present and is being sold for $350 in Bitcoin.",
+          "shows": "El artículo atribuye al vendedor tanto el período del CSV como la oferta en Bitcoin, sin afirmar que haya autenticado sus registros."
+        },
+        {
+          "source_id": "discovery-source-9944c02286004f6ee9a4e044",
+          "quote": "Welcome to this week's Data Breaches Digest, a catalogue of links concerning Data Breaches and Cyber Security that were published on the Internet during the period between 10th November and 16th November 2025.",
+          "shows": "El índice es una recopilación de noticias, sin corroboración del CSV."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ddw-zinli-100k-2025-06-27",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DDW sitúa una base en un foro pero no dice haberla validado. El post de SomosZinli es una recomendación preventiva del 16 de junio, no reconocimiento ni negación de esta filtración; la SBP ofrece formularios autenticados sin nombrar Zinli. Se sostiene data_leak/C y contexto para ambas fuentes institucionales.",
+      "checked_sources": [
+        "discovery-source-0305ddc1d158bc68d9ebd4f8",
+        "discovery-source-9d739a6c495e3a6670c80ae6",
+        "discovery-source-5aa6165a917f3fa671691eb2"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-0305ddc1d158bc68d9ebd4f8",
+          "quote": "According to the forum post, the leaked dataset is from June 2025 and contains extensive details on each affected customer.",
+          "shows": "Dependencia de la publicación del foro."
+        },
+        {
+          "source_id": "discovery-source-9d739a6c495e3a6670c80ae6",
+          "quote": "¿Un mensaje sospechoso? Antes de compartir tus datos, verifica que sea de nuestro correo oficial",
+          "shows": "Consejo preventivo general, no admisión del incidente."
+        },
+        {
+          "source_id": "discovery-source-5aa6165a917f3fa671691eb2",
+          "quote": "Para utilizar los formularios debe ser usuario registrado y haber iniciado sesión.",
+          "shows": "El portal no ofrece un registro público de incidentes de Zinli."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "defense-ddos-claim-2026-05-04",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "La alerta de VECERT y su espejo contienen el mismo relato de DDoS por ZxS3C en cinco dominios. Ninguno publica mediciones que permitan transformar el lenguaje de éxito en corroboración. DDoS es explícito como reclamo; el vínculo media_report/low refleja correctamente la atribución indirecta.",
+      "checked_sources": [
+        "discovery-source-e83f09edbec3da784f0b3388",
+        "discovery-source-fe5be65434de46b827a813bd"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-e83f09edbec3da784f0b3388",
+          "quote": "The hacktivist group ZxS3C has claimed responsibility for these attacks, which have caused outages and service disruptions across multiple branches of the Bolivarian National Armed Force and the Presidency of the Republic.",
+          "shows": "Reivindicación relatada por monitor, sin prueba independiente."
+        },
+        {
+          "source_id": "discovery-source-fe5be65434de46b827a813bd",
+          "quote": "Strategic Operational Command (CEOFANB): http://ceofanb.mil.ve.",
+          "shows": "El espejo reproduce los objetivos del mismo post, no otra observación."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "diario-panorama-domain-impersonation-2023-05-03",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-diario-panorama-domain-impersonation-2023-05-03-1": "victim_or_authority",
+          "audit-row114-espacio-publico-20230504": "victim_or_authority"
+        }
+      },
+      "justification": "IPYS y Espacio Público preservan citas directas de Panorama sobre el uso no autorizado de su marca: bajo la regla transversal son victim_or_authority, aunque también aporten observaciones. El archivo muestra un portal de noticias. A/fraud/masquerade se sostienen sin resolver la titularidad jurídica del dominio.",
+      "checked_sources": [
+        "audit-src-diario-panorama-domain-impersonation-2023-05-03-1",
+        "audit-row114-espacio-publico-20230504",
+        "audit-row114-arquivo-20230427"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-diario-panorama-domain-impersonation-2023-05-03-1",
+          "quote": "“un grupo usurpa nuestra marca, hace uso de nuestros logos y maneja el portal”",
+          "shows": "Cita directa de la víctima, preservada por IPYS."
+        },
+        {
+          "source_id": "audit-row114-espacio-publico-20230504",
+          "quote": "“No Hay Relación Directa ni Indirecta entre esta Redacción y el grupo que tiene activo el sitio web que difunde información de manera IRRESPONSABLE, creando confusión y gran malestar”",
+          "shows": "Negación de autorización por la víctima, no prueba de phishing."
+        },
+        {
+          "source_id": "audit-row114-arquivo-20230427",
+          "quote": "Noticias de Maracaibo, del Zulia, de Venezuela y del mundo desde 1914",
+          "shows": "El portal archivado se presenta como medio de noticias."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Instagram devuelve sólo navegación e inicio de sesión; no se incluye como comprobado ni como fallo HTTP. Las citas preservadas mantienen la confirmación."
+    },
+    {
+      "id": "digitel-third-cyberattack-claim-2024-09-02",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El texto recuperado de VenariX y FxEmbed únicamente dice 'hackeada' y enumera tres etiquetas de grupos; no identifica acceso, datos ni caída para este episodio. No corresponde importar el derribo de agosto. Undetermined/C y las atribuciones indirectas de confianza baja son prudentes.",
+      "checked_sources": [
+        "discovery-source-32ffb039aa85b79daddec1d9",
+        "discovery-source-68435d10e52391cef36e71ed"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-32ffb039aa85b79daddec1d9",
+          "quote": "ha sido nuevamente hackeada por #CyberHuntersOp #Anonymous #GhostSec",
+          "shows": "Alegación genérica, sin efecto descrito."
+        },
+        {
+          "source_id": "discovery-source-68435d10e52391cef36e71ed",
+          "quote": "Es el tercer #ciberataque registrado por #VenariX...",
+          "shows": "El ordinal pertenece al monitor, no a una constatación técnica."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "e4a8rYfSAQj2sNLYt3qey",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-aporrea-laiguana-feb2017": "victim_or_authority",
+          "eYcTf3Kt6SapodD8HMHIF": "victim_or_authority"
+        }
+      },
+      "justification": "Las cuentas oficiales de Aporrea reconocen ataques y restauración pendiente; Venezuelanalysis conserva su explicación explícita de DDoS y La Iguana reproduce sus tuits. Estas dos reproducciones de palabras de la víctima deben contar como victim_or_authority. El nivel A permanece; el enlace de 2023 ya está correctamente limitado a contexto.",
+      "checked_sources": [
+        "audit-src-aporrea-laiguana-feb2017",
+        "audit-src-aporrea-x-832637922939543557",
+        "audit-src-aporrea-x-833828164963069952",
+        "eYcTf3Kt6SapodD8HMHIF",
+        "WPXygqI0fLxZCNZEV64wA"
+      ],
+      "unreachable_sources": [
+        "yMbVR2sB99Wjjpc3Vczhf",
+        "j6PBSrfsJQuBuBp9ApSCv"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-aporrea-laiguana-feb2017",
+          "quote": "«Los ataques contra el servidor de Aporrea continúan. Estamos trabajando en restaurar el servicio y seguir garantizando la libre expresión», publicaron.",
+          "shows": "La Iguana preserva reconocimiento textual de Aporrea."
+        },
+        {
+          "source_id": "audit-src-aporrea-x-832637922939543557",
+          "quote": "Los ataques contra el servidor de Aporrea continúan. Estamos trabajando en restaurar el servicio y seguir garantizando la libre expresión",
+          "shows": "La víctima reconoce efectos y restauración pendiente."
+        },
+        {
+          "source_id": "audit-src-aporrea-x-833828164963069952",
+          "quote": "El despliegue informático para tumbar a @aporrea requiere de mucho dinero... Pero mientras tanto, el pueblo en lucha grita #QueVuelvaAporrea",
+          "shows": "Continúa el reporte de indisponibilidad, sin identificar operador."
+        },
+        {
+          "source_id": "eYcTf3Kt6SapodD8HMHIF",
+          "quote": "In an article published on its re-instated site this week, Aporrea said the issues were due to a “prolonged” DDoS attack which caused an avalanche of traffic and exhausted their “connection network to prevent users from connecting to our server”.",
+          "shows": "Cita de la víctima que identifica DDoS y efecto de disponibilidad."
+        },
+        {
+          "source_id": "WPXygqI0fLxZCNZEV64wA",
+          "quote": "Earlier this year, two other local media outlets faced cyberattacks that left them offline for several days:",
+          "shows": "Resumen secundario de indisponibilidad, sin nueva telemetría."
+        }
+      ],
+      "confidence": "high",
+      "notes": "CADTM entregó sólo una página de bloqueo; no hay texto del comunicado que se pueda comprobar allí."
+    },
+    {
+      "id": "eBe3lGlKUH5OIODTc-3sy",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "s8D-AJMwK6sNUjzGUgVBl": "victim_or_authority",
+          "audit-rayma-espaciopublico-20180129": "victim_or_authority"
+        }
+      },
+      "justification": "Rayma expresa que trabaja para activar su página y vuelve a decir que sigue intentando montarla, suficiente reconocimiento de indisponibilidad para A/outage. Maduradas y Espacio Público preservan sus palabras y publicaciones exactas, por lo que su origen debe ser victim_or_authority. No hay base para añadir DDoS, filtración o un responsable.",
+      "checked_sources": [
+        "audit-rayma-x-957345409084608514",
+        "audit-rayma-x-957436331617112064",
+        "audit-rayma-x-957345812949950466",
+        "s8D-AJMwK6sNUjzGUgVBl",
+        "audit-rayma-espaciopublico-20180129"
+      ],
+      "unreachable_sources": [
+        "TOwA0KdGqlOSbymORHZTS"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-rayma-x-957345409084608514",
+          "quote": "Nos hachearon la página web , creo que no les gustó la caricatura de hoy ... trabajamos para activarla",
+          "shows": "La víctima describe necesidad de restaurar la página."
+        },
+        {
+          "source_id": "audit-rayma-x-957436331617112064",
+          "quote": "Gracias a todos los que nos han regalado su RT ... por esta caricatura nos Hackearon la página web. Seguimos trabajando por montarla.",
+          "shows": "Reconoce trabajo de recuperación aún pendiente."
+        },
+        {
+          "source_id": "audit-rayma-x-957345812949950466",
+          "quote": "Por esta caricatura nos hachearon la página ... me puedes ayudar a que todo el mundo la Vea",
+          "shows": "Explicación de la víctima sin identificación de autor."
+        },
+        {
+          "source_id": "s8D-AJMwK6sNUjzGUgVBl",
+          "quote": "«Nos hackearon la página web , creo que no les gustó la caricatura de hoy. Trabajamos para activarla», aunció Rayma vía Twitter.",
+          "shows": "Cita directa reproducida por el medio."
+        },
+        {
+          "source_id": "audit-rayma-espaciopublico-20180129",
+          "quote": "Esta es mi Caricatura de HOY que se publica en mi página web y por alguna molestia hace unas horas me tumbaron o hackearon la página.",
+          "shows": "Publicación directa de Rayma conservada en el artículo."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "eDQ0jmgiW87yQIRqXqeRx",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "White_Hunters proclama que derribó el servidor HTTP/BigIP de Digitel, sin afirmar tráfico distribuido. El reclamo permite service_disruption/dos pero no B ni DDoS. La atribución a Cyber Hunters se mantiene actor_claim/low; el artículo contextual de Check Point no fue recuperable.",
+      "checked_sources": [
+        "6raVhl2lM7dI5jD1olOcu"
+      ],
+      "unreachable_sources": [
+        "z0aTGv9fdFXZ0YzNVyDp4"
+      ],
+      "evidence": [
+        {
+          "source_id": "6raVhl2lM7dI5jD1olOcu",
+          "quote": "La empresa con la mejor tecnología \"CIBERSEGURIDAD\" HTTPServer [BigIP] de Venezuela ha sido DERRIBADA por #CyberHuntersOP",
+          "shows": "Reivindicación de derribo; no define método distribuido."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "eK5BJtAAjsb4kUVuZREJP",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El hilo público ofrece un archivo por precio negociable y el propio vendedor se adjudica el hackeo. El baneo por estafa es una alerta sobre la cuenta, no una evaluación que demuestre falso este conjunto. Se mantiene data_leak/C y perpetrator/actor_claim/low, sin convertir los retratos en autenticación institucional.",
+      "checked_sources": [
+        "cRrDNC2fk49h6SDvYzOPt"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "cRrDNC2fk49h6SDvYzOPt",
+          "quote": "Data Leak of images of the Bolivarian National Police of Venezuela, uniformed and in civilian clothes!",
+          "shows": "Oferta atribuida a PNB, sin validación externa."
+        },
+        {
+          "source_id": "cRrDNC2fk49h6SDvYzOPt",
+          "quote": ":catspin: Hacked By: HvcKMvsoneria33 :catspin:",
+          "shows": "El publicador se reivindica autor, no sólo revendedor."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Ban reason: scammer + farm rep (Permanent) no prueba por sí solo falsedad de este reclamo."
+    },
+    {
+      "id": "education-400k-claim-2026-07-20",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT dice que BlackHexBrotherHood reclama el ataque y declara extracción de líneas de empleados; el encabezado advierte validación pendiente y origen automatizado. FxEmbed conserva el mismo contenido, sin añadir pruebas. El efecto alegado es robo de datos: data_leak/C, y actor_claim/low no presenta esa reivindicación indirecta como atribución comprobada.",
+      "checked_sources": [
+        "discovery-source-cb19869c05b8006a91a5ba33",
+        "discovery-source-c4aba02b88155f066a6313d4"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-cb19869c05b8006a91a5ba33",
+          "quote": "The hacktivist group claims responsibility for an attack against the infrastructure of the Venezuelan Ministry of Education, declaring the exfiltration of 400,000 lines of data containing sensitive information on each of the employees registered with that government agency.",
+          "shows": "Exfiltración alegada por el grupo, no validada por el monitor."
+        },
+        {
+          "source_id": "discovery-source-c4aba02b88155f066a6313d4",
+          "quote": "[STATUS: SIGNALS UNDER VALIDATION / SOURCE: AUTOMATED DASHBOARD / DATES: JULY 19 AND 20, 2026]",
+          "shows": "El espejo preserva expresamente la falta de validación."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "ej9E2UltcECjRGdlqq_mW",
+      "verdict": "change",
+      "changes": {
+        "evidence_reason_es": "El hilo público del actor y su republicación en otro foro ofrecen datos atribuidos a la UNES, con muestras restringidas; el índice de reclamos no autentica los datos y no hay confirmación institucional.",
+        "evidence_reason_en": "The actor's public thread and its repost on another forum offer data attributed to UNES, with restricted samples; the claim index does not authenticate the data and there is no institutional confirmation."
+      },
+      "justification": "DarkForums ahora entrega cuerpo, usuario malconguerra2 y fecha del 21 de enero, así que la razón vigente describe incorrectamente un hilo no recuperable. El contenido coincide con la republicación UpDap y el índice atribuye la oferta al mismo alias. Persisten muestras restringidas y ausencia de verificación; data_leak/C y el vínculo de reclamo siguen siendo apropiados.",
+      "checked_sources": [
+        "Fjh9luJDcZyotfaVwEfx4",
+        "5VzPKmWaPVU4fwWojeQpc",
+        "audit-row299-updap"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "Fjh9luJDcZyotfaVwEfx4",
+          "quote": "by malconguerra2 - Wednesday January 21, 2026 at 07:33 PM",
+          "shows": "Autor y fecha ya recuperables en la página original."
+        },
+        {
+          "source_id": "5VzPKmWaPVU4fwWojeQpc",
+          "quote": "Il repository italiano per la threat intelligence",
+          "shows": "Índice de inteligencia, cuya ficha aporta metadatos, no autenticación."
+        },
+        {
+          "source_id": "audit-row299-updap",
+          "quote": "You have not unlocked this post's content yet. Points required: 50",
+          "shows": "La muestra de la republicación permanece restringida."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "el-nacional-vleakz-ddos-cms-credentials-2026-05-26",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT distingue caída alegada y credenciales no demostradas; el supuesto respaldo de disponibilidad es un enlace aportado por el actor, no observación propia. El espejo no añade evidencia. Service_disruption/ddos recoge la interpretación expresamente publicada con nivel C; no corresponde data_leak como efecto principal sin publicación de datos.",
+      "checked_sources": [
+        "discovery-source-45e94c40f13ffc7ec138ed18",
+        "discovery-source-b6afac9469e75ad1307d1a92"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-45e94c40f13ffc7ec138ed18",
+          "quote": "Site Down: The actor provides a Check-Host link that confirms the server's unavailability in multiple regions.",
+          "shows": "La evidencia invocada procede del actor, no de medición del monitor."
+        },
+        {
+          "source_id": "discovery-source-b6afac9469e75ad1307d1a92",
+          "quote": "Data Breach: UNCONFIRMED. No database dumps have yet been released proving the journalists' credentials.",
+          "shows": "El propio relato limita la afirmación sobre credenciales."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "el-nacional-whatsapp-phishing-2023-06-12",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El aviso de El Nacional reproduce la solicitud de un código bajo pretexto de continuar las noticias y recoge quejas de lectores. El propio medio desautoriza las llamadas: confirmación de suplantación con ingeniería social, suficiente para A/phishing. La toma de cuentas sólo aparece como riesgo probable; es acertado no clasificar account_takeover.",
+      "checked_sources": [
+        "audit-src-el-nacional-whatsapp-phishing-2023-06-12-1"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-el-nacional-whatsapp-phishing-2023-06-12-1",
+          "quote": "“Necesitamos que active un código para poder continuar recibiendo las noticias y los alertas por el grupo”, agrega.",
+          "shows": "Pretexto concreto para obtener códigos de activación."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "el-pitazo-ddos-2017-03-09",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-el-pitazo-ddos-2017-03-09-2": "victim_or_authority",
+          "audit-src-el-pitazo-caracaschron-2017-03-12": "victim_or_authority",
+          "audit-src-el-pitazo-univision-2017-03-10": "victim_or_authority"
+        }
+      },
+      "justification": "El comunicado directo devuelve 403, pero el tuit oficial confirma su publicación y las entrevistas conservan palabras de César Batiz sobre el ataque. Caracas Chronicles cita que no penetraron el portal; Univision preserva el comunicado. Se conserva A/DDoS y se corrigen orígenes por citas de la víctima, sin atribuir las IP a operadores.",
+      "checked_sources": [
+        "audit-src-el-pitazo-ddos-2017-03-09-2",
+        "audit-src-el-pitazo-x-839884598746234880",
+        "audit-src-el-pitazo-caracaschron-2017-03-12",
+        "audit-src-el-pitazo-univision-2017-03-10"
+      ],
+      "unreachable_sources": [
+        "audit-src-el-pitazo-ddos-2017-03-09-1"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-el-pitazo-ddos-2017-03-09-2",
+          "quote": "“We think it’s nothing more than a response to the work that we do at El Pitazo of exposing the things that others stay quiet about.”",
+          "shows": "Palabras directas de Batiz preservadas en la entrevista."
+        },
+        {
+          "source_id": "audit-src-el-pitazo-x-839884598746234880",
+          "quote": "COMUNICADO @ElPitazoTV contuvo ataque cibernético #ElPitazoNoCalla bit.ly/2lI7RG7",
+          "shows": "Publicación de la víctima sobre contención del ataque."
+        },
+        {
+          "source_id": "audit-src-el-pitazo-caracaschron-2017-03-12",
+          "quote": "“(The culprits) found a way to hurt us, but in the end they couldn’t penetrate the website”.",
+          "shows": "Cita de Batiz: distingue daños de intrusión exitosa."
+        },
+        {
+          "source_id": "audit-src-el-pitazo-univision-2017-03-10",
+          "quote": "“los atacantes disponen de una infraestructura costosa a la cual no cualquier hacker puede acceder”",
+          "shows": "Cita del comunicado de la víctima preservada por Univision."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "el-pitazo-ddos-2019-09-30",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "claimed",
+        "source_origins": {
+          "atomic-source-28bbb0f3b269ed5c153e8f23": "relay"
+        },
+        "evidence_reason_es": "Un informe de monitoreo y su síntesis anual recogen un DDoS e indisponibilidad atribuidos al relato del director del medio; las fuentes no pudieron recuperarse para verificar una cita directa o una observación independiente.",
+        "evidence_reason_en": "A monitoring report and its annual synthesis recount a DDoS and unavailability attributed to the outlet director's account; the sources could not be retrieved to verify a direct quotation or an independent observation."
+      },
+      "justification": "Voces del Sur devuelve 429 y el PDF de RedesAyuda no entrega texto. El expediente describe dependencia de una entrevista, sin medición propia ni cita directa preservada comprobable. Esto no permite sostener B con independencia verificada; propongo C provisional y relay para el informe, manteniendo el DDoS como efecto reportado.",
+      "checked_sources": [],
+      "unreachable_sources": [
+        "atomic-source-28bbb0f3b269ed5c153e8f23",
+        "atomic-source-380777d4309da88b7e70d820"
+      ],
+      "evidence": [],
+      "confidence": "low",
+      "notes": "Revisar nuevamente si se recupera la entrevista: una cita literal de Batiz reconociendo la caída permitiría A según la regla transversal."
+    },
+    {
+      "id": "f2FjqgqffnxCQajaprD-f",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-row96-eldiario-restoration-20210919": "victim_or_authority",
+          "FjSGKF2qrro_MPuEM7lgp": "victim_or_authority",
+          "74lwH0Qp3qurHLiFfYihe": "victim_or_authority"
+        }
+      },
+      "justification": "La cuenta bancaria reconoce plataforma pendiente de restablecimiento y cierre de oficinas. El Diario preserva su mensaje, mientras EFE y Primicia citan literalmente el comunicado gubernamental: los tres requieren victim_or_authority. El nivel A confirma la interrupción; explicaciones internas alternativas no niegan ese efecto ni prueban la causa maliciosa.",
+      "checked_sources": [
+        "audit-row96-x-bdv-1438498590901612549",
+        "audit-row96-eldiario-restoration-20210919",
+        "jB17mCnkZb-o8db0-M7EV",
+        "audit-row96-x-bdv-1439937378857127939",
+        "FjSGKF2qrro_MPuEM7lgp",
+        "74lwH0Qp3qurHLiFfYihe"
+      ],
+      "unreachable_sources": [
+        "audit-row96-efectococuyo-outage-20210916",
+        "SF1KpwKdENHowafIcETlB"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row96-x-bdv-1438498590901612549",
+          "quote": "Estimados usuarios trabajamos para reestablecer nuestra plataforma en las próximas horas. Asimismo informamos que hoy jueves #16Sep nuestra red de oficinas no prestará servicio comercial",
+          "shows": "La entidad reconoce la interrupción y efectos comerciales."
+        },
+        {
+          "source_id": "audit-row96-eldiario-restoration-20210919",
+          "quote": "Quienes trabajamos en esta Institución también somos clientes, por eso comprendemos las incomodidades que enfrentas. Trabajamos arduamente para restituir los servicios bancarios.",
+          "shows": "Reproducción de palabras del banco reconociendo recuperación pendiente."
+        },
+        {
+          "source_id": "jB17mCnkZb-o8db0-M7EV",
+          "quote": "Nuestro talento humano continúa con las labores de restablecimiento de nuestros canales y servicios financieros",
+          "shows": "Aviso bancario archivado reconoce recuperación de servicios."
+        },
+        {
+          "source_id": "audit-row96-x-bdv-1439937378857127939",
+          "quote": "#Comunicado || Reafirmamos el compromiso de atender a nuestro pueblo",
+          "shows": "El texto visible sólo anuncia comunicado; no permite leer el adjunto ni verificar por sí solo el restablecimiento."
+        },
+        {
+          "source_id": "FjSGKF2qrro_MPuEM7lgp",
+          "quote": "'se vieron imposibilitados para hacer uso de los servicios, realizar operaciones y disponer de los recursos en sus cuentas'",
+          "shows": "El comunicado oficial citado reconoce efectos en los clientes."
+        },
+        {
+          "source_id": "74lwH0Qp3qurHLiFfYihe",
+          "quote": "“desaparecer y alterar la data bancaria del sistema financiero, y con ello, vulnerar la integridad del patrimonio económico de los clientes del Banco de Venezuela”",
+          "shows": "Alegación oficial textual de intención del ataque, sin prueba de alteración efectiva."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fHn-CfDb6wWFj3ftxdkNJ",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "UnCufMc8Xsj5ywYEp9lb1": "context"
+        }
+      },
+      "justification": "Brinztech explica que no encuentra artefactos verificables y sólo plantea que el nombre o la oferta podrían ser falsos: no demuestra falsedad para D. Dark Web Informer transmite el reclamo y enumera campos, sin autenticar registros. La página de Cyberfeed sólo informa suspensión de cuenta, por lo que debe quedar context y no relay del incidente.",
+      "checked_sources": [
+        "ohzvRMWpdevqpf1a45OyL",
+        "pPnCspywCjGovO1_9mJAu",
+        "UnCufMc8Xsj5ywYEp9lb1"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "ohzvRMWpdevqpf1a45OyL",
+          "quote": "It is possible the claims refer to a different pharmaceutical or retail entity, or they may be entirely fabricated to generate illicit revenue from gullible buyers.",
+          "shows": "Posibilidades de fabricación, no una conclusión demostrada."
+        },
+        {
+          "source_id": "pPnCspywCjGovO1_9mJAu",
+          "quote": "The listing allegedly contains 3 million user records in JSON format.",
+          "shows": "Volumen atribuido al anuncio sin validación propia."
+        },
+        {
+          "source_id": "UnCufMc8Xsj5ywYEp9lb1",
+          "quote": "This Post is from a suspended account. Learn more",
+          "shows": "Sin cuerpo recuperable, sólo sirve de referencia histórica."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "fona-taxpayer-registration-data-leak-claim-2022-06-15",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El post de DailyDarkWeb anuncia una base del FONA y una cantidad de empresas, sin identificar quién la obtuvo ni cómo se comprobó. FxTwitter reproduce la misma afirmación: la duplicación de canales no eleva C. Data_leak describe el reclamo y no hay fundamento para añadir un actor ni asociarlo al sistema SIGAT de 2025.",
+      "checked_sources": [
+        "discovery-source-90336b74773501d1963392fe",
+        "discovery-source-8801c0688e7c1473b9ffdf7a"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-90336b74773501d1963392fe",
+          "quote": "This dataset includes informations of 23706 Venezuelan companies.",
+          "shows": "Cantidad afirmada por el monitor sin verificación."
+        },
+        {
+          "source_id": "discovery-source-8801c0688e7c1473b9ffdf7a",
+          "quote": "This dataset includes informations of 23706 Venezuelan companies.",
+          "shows": "El espejo repite la misma frase, no una constatación independiente."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

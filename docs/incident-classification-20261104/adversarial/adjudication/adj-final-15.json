@@ -1,0 +1,22 @@
+{
+	"batch": "15",
+	"default": "accept",
+	"note": "Changes accepted after reading quotes unless listed.",
+	"decisions": {
+		"government-access-claim-2024-12-31": {
+			"decision": "modify",
+			"note": "An access seller claims to hold the access (GUIDE 5 roles rule) -> perpetrator; attribution only via the monitor -> media_report.",
+			"override": {
+				"actor_links": [
+					{
+						"attacker_id": "discovery-traphousemob",
+						"action": "keep",
+						"incident_role": "perpetrator",
+						"attribution_basis": "media_report",
+						"attribution_confidence": "low"
+					}
+				]
+			}
+		}
+	}
+}

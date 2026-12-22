@@ -1,0 +1,104 @@
+[
+	{
+		"id": "order403-ddos-claims-2026-04",
+		"assets": [
+			{
+				"asset_type": "website",
+				"primary": true,
+				"evidence": {
+					"where": "source",
+					"source_id": "order403-ddos-claims-2026-04-ciscocanft-abr16",
+					"quote": "un ataque DDoS contra VTV, Con el Mazo Dando y otras páginas"
+				}
+			}
+		],
+		"techniques": [
+			{
+				"attack_id": "T1498",
+				"tactic": "impact",
+				"evidence": {
+					"where": "source",
+					"source_id": "order403-ddos-claims-2026-04-ciscocanft-abr16",
+					"quote": "Order403 anunció en sus canales públicos un ataque DDoS"
+				},
+				"note": "Método declarado por el actor; el efecto está en disputa."
+			}
+		],
+		"campaigns": [],
+		"secondary_rsit": [],
+		"note": "Las oleadas forman un solo registro y ninguna fuente nombra una operación, así que no se vincula a una campaña."
+	},
+	{
+		"id": "ransomware-grupo-principal-bashe-claim-2026-04-27",
+		"assets": [
+			{
+				"asset_type": "unknown",
+				"primary": true
+			}
+		],
+		"techniques": [],
+		"campaigns": [],
+		"secondary_rsit": [],
+		"note": "El listado amenaza con «la filtración completa» sin decir qué sistema o archivos; no describe cifrado."
+	},
+	{
+		"id": "ransomware-granja-la-ponderosa-emperador-claim-2026-10-01",
+		"assets": [
+			{
+				"asset_type": "documents",
+				"primary": true,
+				"evidence": {
+					"where": "description",
+					"quote": "3,4 GB con varios miles de documentos de personal y clientes"
+				}
+			}
+		],
+		"techniques": [],
+		"campaigns": [],
+		"secondary_rsit": [],
+		"note": "El grupo no dice de qué sistema salieron los documentos ni menciona cifrado."
+	},
+	{
+		"id": "ransomware-punta-larga-medusalocker-claim-2026-12-18",
+		"assets": [
+			{
+				"asset_type": "unknown",
+				"primary": true
+			}
+		],
+		"techniques": [],
+		"campaigns": [],
+		"secondary_rsit": [],
+		"note": "«16 emails extracted» no aclara si son mensajes o direcciones; no basta para codificar cuentas o servidores de correo."
+	},
+	{
+		"id": "ransomware-dragasur-aoqin-claim-2026-12-22",
+		"assets": [
+			{
+				"asset_type": "unknown",
+				"primary": true
+			}
+		],
+		"techniques": [],
+		"campaigns": [],
+		"secondary_rsit": [],
+		"note": "Solo se alegan «datos técnicos y personales»; no se nombra un sistema, documentos ni cifrado."
+	},
+	{
+		"id": "inpsasel-ctf-database-claim-2024-07-30",
+		"assets": [
+			{
+				"asset_type": "database",
+				"primary": true,
+				"evidence": {
+					"where": "source",
+					"source_id": "inpsasel-ctf-database-claim-2024-07-30-threatmon",
+					"quote": "haber filtrado la base de datos del INPSASEL"
+				}
+			}
+		],
+		"techniques": [],
+		"campaigns": [],
+		"secondary_rsit": []
+	}
+]

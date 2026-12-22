@@ -1,41 +1,32 @@
 <script lang="ts">
-	/**
-	 * Single-band Severity unit chart (extracted from Mosaico).
-	 * One square per incident, ordered from most to least severe.
-	 */
-	import { severityLabel } from '$lib/i18n';
+	import { criticalServiceImpactLabel } from '$lib/i18n';
 	import type { RegistryIncident } from '$lib/landing/types';
-	import { pct } from '$lib/landing/helpers';
+	import { SERVICE_IMPACTS, hasServiceImpact, pct } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
 
 	let { incidents }: { incidents: RegistryIncident[] } = $props();
 	const l = useLocale();
 	const uid = $props.id();
 
-	const ORDER = ['emergency', 'severe', 'high', 'medium', 'low', 'baseline_minor', 'baseline_negligible', 'unknown'];
 	const TONE: Record<string, string> = {
-		emergency: 'color-mix(in oklch, var(--brand) 55%, var(--foreground))',
-		severe: 'color-mix(in oklch, var(--brand) 78%, var(--foreground))',
-		high: 'var(--brand)',
-		medium: 'color-mix(in oklch, var(--brand) 58%, var(--background))',
-		low: 'color-mix(in oklch, var(--brand) 30%, var(--background))',
-		baseline_minor: 'color-mix(in oklch, var(--brand) 20%, var(--background))',
-		baseline_negligible: 'color-mix(in oklch, var(--brand) 12%, var(--background))',
+		loss_of_control: 'color-mix(in oklch, var(--brand) 55%, var(--foreground))',
+		disrupted: 'color-mix(in oklch, var(--brand) 78%, var(--foreground))',
+		degraded: 'var(--brand)',
+		potential: 'color-mix(in oklch, var(--brand) 58%, var(--background))',
+		none: 'color-mix(in oklch, var(--brand) 30%, var(--background))',
 		unknown: 'color-mix(in oklch, var(--foreground) 16%, var(--background))'
 	};
 
 	const rows = $derived.by(() => {
 		const m = new Map<string, number>();
 		for (const it of incidents) {
-			const k = it.severity && ORDER.includes(it.severity) ? it.severity : 'unknown';
+			const k = it.critical_service_impact ?? 'unknown';
 			m.set(k, (m.get(k) ?? 0) + 1);
 		}
-		return ORDER.filter((k) => m.get(k)).map((k) => ({ key: k, n: m.get(k)!, fill: TONE[k] }));
+		return SERVICE_IMPACTS.filter((k) => m.get(k)).map((k) => ({ key: k, n: m.get(k)!, fill: TONE[k] }));
 	});
 	const total = $derived(rows.reduce((s, r) => s + r.n, 0) || 1);
-	const highPlus = $derived(
-		rows.filter((r) => ['emergency', 'severe', 'high'].includes(r.key)).reduce((s, r) => s + r.n, 0)
-	);
+	const impacted = $derived(incidents.filter(hasServiceImpact).length);
 
 	const PITCH = 12;
 	const GAP = 2;
@@ -79,9 +70,9 @@
 
 {#if incidents.length > 0}
 	<div>
-		<h3 class="text-sm font-semibold text-foreground">{l.L('Banda de severidad (1 cuadro = 1 incidente)', 'Severity band (1 square = 1 incident)')}</h3>
+		<h3 class="text-sm font-semibold text-foreground">{l.L('Impacto en servicios críticos', 'Critical service impact')}</h3>
 		<p class="mt-1 text-xs text-muted-foreground">
-			{l.L('Ordenados del más grave al menos grave. Señala un nivel para aislarlo.', 'Ordered from most to least severe. Hover a level to isolate it.')}
+			{l.L('1 cuadro = 1 incidente', '1 square = 1 incident')}
 		</p>
 
 		<div bind:clientWidth={w} class="mt-4">
@@ -92,7 +83,7 @@
 					viewBox="0 0 {W} {H}"
 					class="block max-w-full"
 					role="img"
-					aria-label={rows.map((r) => `${severityLabel(r.key, l.lang)}: ${r.n}`).join(', ')}
+					aria-label={rows.map((r) => `${criticalServiceImpactLabel(r.key, l.lang)}: ${r.n}`).join(', ')}
 				>
 					<defs>
 						{#each segs as g, i (g.key)}
@@ -133,16 +124,16 @@
 								onblur={() => (hovered = null)}
 							>
 								<span class="size-2.5 shrink-0 rounded-[2px]" style="background: {r.fill}"></span>
-								<span class="text-foreground">{severityLabel(r.key, l.lang)}</span>
+								<span class="text-foreground">{criticalServiceImpactLabel(r.key, l.lang)}</span>
 								<span class="tnum font-semibold text-foreground">{l.fmt(r.n)}</span>
 							</button>
 						</li>
 					{/each}
 				</ul>
 				<p class="text-left sm:text-right" aria-live="polite">
-					<span class="figure-num tnum block text-3xl leading-none font-bold tracking-tight text-foreground">{pct((shown?.n ?? highPlus) / total)}</span>
+					<span class="figure-num tnum block text-3xl leading-none font-bold tracking-tight text-foreground">{pct((shown?.n ?? impacted) / total)}</span>
 					<span class="mt-1 block text-xs text-muted-foreground">
-						{shown ? severityLabel(shown.key, l.lang) : l.L('con gravedad alta o mayor', 'high severity or above')}
+						{shown ? criticalServiceImpactLabel(shown.key, l.lang) : l.L('Degradación, interrupción o pérdida de control', 'Degradation, disruption or loss of control')}
 					</span>
 				</p>
 			</div>

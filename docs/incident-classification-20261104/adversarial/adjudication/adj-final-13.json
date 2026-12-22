@@ -1,0 +1,11 @@
+{
+	"batch": "13",
+	"default": "accept",
+	"note": "Changes accepted after reading quotes unless listed.",
+	"decisions": {
+		"cnve24-attack-report-2019-09-14": {
+			"decision": "reject",
+			"note": "GUIDE availability rule: ddos only when the victim, an authority or the claimant states DDoS. SNTP/Crónica Uno preserve CNVE24 reporting \"más de 1000 ataques\" to take down the domain, without saying DDoS; Freedom House is a monitor label. dos stays."
+		}
+	}
+}

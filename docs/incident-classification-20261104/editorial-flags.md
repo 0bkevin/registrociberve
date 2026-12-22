@@ -1,0 +1,407 @@
+# Editorial review list (2026-11-04)
+
+Reviewers flagged these points while classifying. None blocks the release: every record already has a
+conservative, rule-compliant classification. They are follow-ups for an editor, such as possible duplicates,
+actor links that look wrong, titles that overstate the evidence, or records whose level could change if a
+missing primary statement is found. Flags are kept verbatim (English or Spanish, as written by the reviewer).
+
+- Incidents with flags: 157 (163 flags)
+- Victim and actor flags: 39
+
+## Incidents
+
+### included
+
+- **Acceso no autorizado y dos drenajes de fondos reportados por Kontigo** (`NhPBnh7eLqkha_YNxgh1j`) · type `fraud`, evidence `confirmed`
+  - type ambiguous between fraud and account_takeover: forged JWTs gave access to user accounts that were then drained
+- **Afectación reportada del sistema de cobro y recarga del Metro de Caracas atribuida a Anonymous** (`Nu_y5Vb7UuC8pJM4cDnCe`) · type `service_disruption`, evidence `confirmed`
+  - the ministerial post is unavailable; the confirmed level relies on its consistent reproduction by five outlets
+- **Alteración reportada de pantallas de vuelos en Porlamar** (`porlamar-flight-screen-claim-2021-07-06`) · type `defacement`, evidence `corroborated`
+  - La corroboración descansa en reportes de prensa sobre detenciones basados en fuentes judiciales no identificadas; revisar si basta para nivel B o debe ser claimed.
+- **Amenaza de divulgación de datos de KFC Venezuela atribuida a vLeakz** (`kfc-vleakz-claim-2026-07-20`) · type `data_leak`, evidence `claimed`
+  - original vLeakz post not recovered; claim known only through a VECERT roundup
+- **Aparente desfiguración de Tu Ticket Venezuela atribuida a GlorySec** (`2bhI3LRJ6nTy07BbhPWuI`) · type `defacement`, evidence `claimed`
+  - OWNZYOU mirror is actor-submitted; if defacement-archive mirrors are treated as independent captures, evidence could be corroborated
+- **Ataque reportado y contenido no oficial en el portal de INPSASEL** (`3JnpV19wMCxKSjcw4DnaP`) · type `defacement`, evidence `confirmed`
+  - type ambiguous defacement/undetermined: official notice implies unofficial content but does not describe any alteration
+- **Ataques reportados contra la plataforma CNVE24** (`cnve24-attack-report-2019-09-14`) · type `service_disruption`, evidence `claimed`
+  - La declaración de CNVE24 sólo consta vía SNTP; si se localiza el aviso directo de la víctima el nivel podría subir a confirmed.
+- **Breve indisponibilidad de tarekwilliamsaab.com reclamada por MS BOTNET Cyberhunter** (`ZsERpd3VKAHBNI88y0VC5`) · type `service_disruption`, evidence `claimed`
+  - Claim was posted by @mstrbotnet/MS BOTNET Cyberhunter but is linked to the Cyber Hunters actor; check whether MS BOTNET should be a separate actor.
+- **Caída de Punto de Corte con acceso no autorizado y cifrado alegados** (`cMpIdctbNs0jR8dNfP_l8`) · type `service_disruption`, evidence `confirmed`
+  - Tipo ambiguo: la víctima atribuyó la caída a ingresos no autorizados con objetivo aparente de cifrado (posible intrusion o ransomware).
+- **Caída observada del portal del CICPC durante #OpVenezuela** (`v42LSGfpbVEBlqV9138Mb`) · type `service_disruption`, evidence `corroborated`
+  - the claim names Cyber Hunters and Anonymous but only Anonymous is linked
+- **Caída observada del portal del TSJ durante #OpVenezuela** (`ztT5VUv3wIZMP1LfBXDkV`) · type `service_disruption`, evidence `corroborated`
+  - Cyber Hunters link rests on campaign association only; the earliest report attributes the outage to Anonymous, which is not linked
+- **Caída reportada del portal de Conviasa con presunto ataque atribuido a Anonymous** (`conviasa-portal-claim-2024-08-02`) · type `service_disruption`, evidence `confirmed`
+  - La atribución ministerial a Anonymous no tiene vínculo de actor; evaluar si añadirlo como authority_statement/low.
+- **Ciberataque reportado contra el sistema administrativo de PDVSA con impacto operativo en disputa** (`BQ5j35c4hnNSKMOyYWFQU`) · type `service_disruption`, evidence `confirmed`
+  - type ambiguous: PDVSA says impact was limited to the administrative system; operational disruption rests on unnamed sources
+- **DDoS reportado contra Aporrea.org con cinco días de indisponibilidad** (`e4a8rYfSAQj2sNLYt3qey`) · type `service_disruption`, evidence `confirmed`
+  - La fuente de Espacio Público corresponde a un DDoS distinto contra Aporrea (mayo de 2023); considerar retirarla de este registro.
+- **DDoS reportado contra Portuguesa al Día** (`portuguesa-al-dia-ddos-2023-ipys`) · type `service_disruption`, evidence `claimed`
+  - No hay reclamo de actor: la única fuente es una síntesis de IPYS sin detalle por objetivo; se dejó en claimed por no verificar nada, aunque podría considerarse corroborated si IPYS se trata como monitor independiente.
+- **DDoS reportado contra el sitio de Sandy Aveledo** (`sandy-aveledo-ddos-2023-ipys`) · type `service_disruption`, evidence `claimed`
+  - No hay reclamo de actor: la única fuente es una síntesis de IPYS sin detalle por objetivo; se dejó en claimed por no verificar nada, aunque podría considerarse corroborated si IPYS se trata como monitor independiente.
+- **Desfiguración del portal y toma reportada de la cuenta del CNE atribuidas a The Binary Guardians** (`4HlvGdU617QavQC3F1knn`) · type `defacement`, evidence `confirmed`
+  - single combined RSIT row; reported Twitter account takeover could merit a secondary intrusions/privileged_account_compromise row
+- **Fallas de pago de Farmatodo con presunto hackeo de sus sistemas** (`O740EjEPPUgOUv0LihwoI`) · type `service_disruption`, evidence `corroborated`
+  - Medusa link rests only on media inference from an ambiguous post that makes no claim; editor may consider removing it
+- **Hackeo confirmado por Avelina de su plataforma tecnológica** (`L86NoJj8HVnZyXKLl0E7O`) · type `ransomware`, evidence `confirmed`
+  - type ambiguous between ransomware and intrusion: the victim confirmed only a platform hack; ransomware rests on contradictory tracker listings
+  - conflicting RansomHub listing (BreachSense) has no actor link; Akira link kept as contested
+- **Incidente de seguridad de Digitel con presunta extorsión de Medusa y datos publicados** (`AB3sc5BlpziNZ5XiZm5mT`) · type `ransomware`, evidence `confirmed`
+  - contradictory sources: Digitel denied compromise of user data while VE sin Filtro reported personal data in the published files
+- **Indisponibilidad puntual reportada del portal del SENIAT con un reclamo de Anonymous/Cyber Hunters** (`_a-UuLUjQohAGu5eJZQOv`) · type `service_disruption`, evidence `corroborated`
+  - Claim list was posted by @White_Hunters (Cyber Hunters) but the actor link is Anonymous; the listed domain seniat.gov.ve also differs from the victim domain.
+- **Indisponibilidad reportada del portal del Ministerio Público con un reclamo de Cyber Hunters** (`F6z03694W4m6BfsCNY8Yf`) · type `service_disruption`, evidence `corroborated`
+  - actor link points to Anonymous, but the specific claim was posted by @White_Hunters (Cyber Hunters)
+- **Intento de interrupción reportado contra resultadosconvzla.com** (`bmSXVuWY5VBnF6U9yJtf-`) · type `service_disruption`, evidence `confirmed`
+  - Según la víctima el intento fue mitigado sin interrumpir el sitio; el tipo service_disruption describe el objetivo alegado, no un efecto observado.
+- **Interrupción GSM de Movilnet con causa cibernética alegada por Hugbel Roa** (`OsFmNS2GkwW0_LCeDJBr9`) · type `service_disruption`, evidence `confirmed`
+  - official statements are known only through press reproductions; the Versión Final article (embedding the Movilnet president's post) is marked victim_or_authority
+  - physical fiber cuts versus cyber cause remain unresolved
+- **Interrupción de BNC APP y BNCNET con presunto compromiso atribuido a Qilin** (`AdGPxFaW1lzp3ODk2XZFQ`) · type `service_disruption`, evidence `confirmed`
+  - Qilin link rests only on anonymous sources cited by a monitoring account; no Qilin claim was located
+  - type ambiguous: alleged ransomware cause is unconfirmed, only the outage is acknowledged
+- **Interrupción de la nómina militar venezolana atribuida a la CIA** (`apjDVNLwF8JrAcYON7jGY`) · type `service_disruption`, evidence `claimed`
+  - Sole basis is one investigative report citing anonymous sources from the alleged perpetrator side; editor may weigh claimed vs corroborated.
+- **Interrupción del Banco de Venezuela atribuida a un presunto ciberataque** (`f2FjqgqffnxCQajaprD-f`) · type `service_disruption`, evidence `confirmed`
+  - Causa disputada: el Gobierno alegó ataque/sabotaje pero otras fuentes plantearon obsolescencia o fallas internas; revisar si se mantiene como incidente cibernético.
+- **Intervención reportada de la mensajería de la Sala de Casación Civil del TSJ** (`IxmdRxD8qwJv7I4PAbB34`) · type `defacement`, evidence `corroborated`
+  - type ambiguous: injected messages via the messaging service (defacement) vs intrusion; separate personnel-data download is only a TeamHDP claim
+- **Oferta de un supuesto archivo de la PNB atribuida a HvcKMvsoneria33** (`eK5BJtAAjsb4kUVuZREJP`) · type `data_leak`, evidence `claimed`
+  - La cuenta autora figura baneada por estafa y manipulación de reputación; el reclamo podría ser fraudulento.
+- **Presunta alteración de un archivo de la Gobernación de Sucre atribuida a aDriv4** (`sucre-site-marker-claim-2023-06-05`) · type `defacement`, evidence `claimed`
+  - Captura de observador sin procedencia clara: si se confirma que la tomó directamente la cuenta de monitoreo, podría subir a corroborated.
+- **Presunta alteración del portal de SENCAMER atribuida a TeamHDP** (`vzT55FukOj3wYLicagotp`) · type `defacement`, evidence `claimed`
+  - type ambiguous: the actor post does not state a hack; defacement rests on an outlet's undated screenshot (could be undetermined)
+- **Presunta brecha del objetivo ambiguo www.gob.ve atribuida a Babuk2** (`wxNW_F-CnDGVwIoTMux9c`) · type `ransomware`, evidence `disputed`
+  - disputed rests on campaign-level contradiction, not a target-specific refutation
+  - victim identity ambiguous (www.gob.ve / possible Bolipuertos)
+- **Presunta caída de www.minhvi.gob.ve atribuida a MS BOTNET Cyberhunter** (`4XKtXAr3gHUFGizbrZLXs`) · type `service_disruption`, evidence `claimed`
+  - post may only report an outage rather than claim causing it; type could be undetermined
+- **Presunta caída del portal de la Alcaldía de San Fernando atribuida a Cyber Hunters** (`-k2Fh_FSvb55wDs3ndX5O`) · type `service_disruption`, evidence `claimed`
+  - actor link points to Anonymous, but the primary claimant named in the title and sources is @White_Hunters/Cyber Hunters; consider linking Cyber Hunters
+- **Presunta destrucción de una base de la DGCIM atribuida a Los Libertadores de la Patria** (`ldlp-dgcim-db-destruction-claim-2020-09`) · type `service_disruption`, evidence `claimed`
+  - type ambiguous: claimed database destruction mapped to service_disruption/sabotage; screenshots suggest intrusion
+- **Presunta destrucción de una base del SEBIN atribuida a Los Libertadores de la Patria** (`ldlp-sebin-db-destruction-claim-2020-03`) · type `service_disruption`, evidence `claimed`
+  - type ambiguous: claimed database destruction mapped to service_disruption/sabotage; screenshots suggest intrusion
+- **Presunta divulgación de datos de Conviasa atribuida a CyberHunters** (`conviasa-sensitive-data-disclosure-claim-2024-08-05`) · type `data_leak`, evidence `confirmed`
+  - La declaración oficial sobre la nómina no se vincula expresamente con el reclamo del 5 de agosto; revisar si el nivel confirmed corresponde a este registro.
+- **Presunta divulgación de datos del sector minero estatal atribuida a GordonFreeman** (`mining-ministry-l4tamfuck3r-2026-06-21`) · type `data_leak`, evidence `claimed`
+  - GordonFreeman set as facilitator (forum poster) under the L4TAMFUCK3R$ label; may be the same operator as the perpetrator
+- **Presunta divulgación de imágenes y datos de empleados del MPPSP atribuida a GordonFreeman** (`mppsp-l4tamfuck3r-2026-06-22`) · type `data_leak`, evidence `claimed`
+  - GordonFreeman set as facilitator (forum poster) under the L4TAMFUCK3R$ label; may be the same operator as the perpetrator
+- **Presunta divulgación de material telecom multipaís que menciona a TV Zamora** (`multi-country-telecom-tv-zamora-2026-09`) · type `data_leak`, evidence `claimed`
+  - multi-country bundle; no material specifically tied to TV Zamora
+- **Presunta divulgación de registros del INTT atribuida a GordonFreeman** (`mSbWQM0bLBm_nDhFKDGFT`) · type `data_leak`, evidence `claimed`
+  - GordonFreeman set as facilitator (forum poster) under the L4TAMFUCK3R$ label; may be the same operator as the perpetrator
+- **Presunta divulgación de una base actualizada atribuida al SAIME** (`saime-claim-2026-08-21`) · type `data_leak`, evidence `claimed`
+  - La captura del anuncio rotula SENIAT y SAIME y una fecha posterior al post; la víctima podría estar mal asignada.
+- **Presunta exposición de datos de la Alcaldía del Municipio Crespo** (`crespo-claim-2026-10-03`) · type `data_leak`, evidence `claimed`
+  - La descripción no menciona a malconguerra2; verificar que alguna fuente atribuya este reclamo a ese alias.
+- **Presunta exposición de datos del TSJ asociada a BlackHexBrotherHood** (`ytYUi4iVfC_IynX2CYZoq`) · type `data_leak`, evidence `claimed`
+  - type ambiguous: exposure claim with apparent dump but no published data (data_leak vs intrusion)
+- **Presunta exposición de datos médicos de Laboratorio Vargas** (`laboratorio-vargas-2026-05`) · type `data_leak`, evidence `claimed`
+  - victim identity unresolved: 'Laboratorio Vargas' not matched to a domain or legal entity; Alameda_Slim named by VECERT but not linked as actor
+- **Presunta extorsión de LockBit 3.0 contra el Banco de Venezuela con archivos posteriormente reportados** (`H7-w_sd3CWLwpIxDYXrnv`) · type `ransomware`, evidence `claimed`
+  - bank statement only says public channels operated normally; editor may consider whether it amounts to a denial
+- **Presunta extorsión de Qilin contra BNC con amenaza de divulgar datos** (`ZIJpwH6ybmc9xcCj7aE3s`) · type `ransomware`, evidence `claimed`
+  - Sources RRtnOxXaon_OK05MZUxWs (March notice), twIgLNsJdlx3rDFTRRlND (July 2025 episode) and 8sAck9seUJCdza5uFFiiE (unavailable) are pending detachment candidates.
+- **Presunta extracción de datos de la Plataforma de Oro Soberano del BCV atribuida a GordonFreeman/L4TAMFUCK3R$** (`YG6r6aiURg85ffqxLrVbe`) · type `data_leak`, evidence `claimed`
+  - Source WEA90m-auihF6JZ5mnuHx concerns a separate Bancrecer claim and is a detachment candidate.
+- **Presunta extracción de documentos del CEOFANB atribuida a Ilasan Kurosaki** (`myZNaYd_6UdR73jF7T73K`) · type `data_leak`, evidence `claimed`
+  - claimed operator @IlasanKurosaki has no actor link; Anonymous link rests on @AnonymousVene10 amplifying the claim
+- **Presunta extracción de una base de datos del PSUV atribuida a Anonymous Venezuela** (`hAsK2KN8_jZWSVyXbT7bv`) · type `data_leak`, evidence `claimed`
+  - La única fuente específica es la prosa de un medio sin reclamo primario recuperable; revisar inclusión.
+- **Presunta filtración de 36 millones de registros venezolanos** (`venezuelan-citizens-36m-2026-01-27`) · type `data_leak`, evidence `claimed`
+  - the primary source notes the post attributes the forum image to malconguerra2, while the description says it names no actor; no actor link exists
+- **Presunta filtración de datos atribuidos a Venezuela** (`venezuela-data-claim-2024-10-02`) · type `data_leak`, evidence `claimed`
+  - victim not identified: no entity, system or actor named
+- **Presunta filtración de datos de Digitel atribuida a Gatito_FBI_NZ** (`qTsNEjBgSvQruOcZPuepR`) · type `data_leak`, evidence `claimed`
+  - HEROIC afirma haber indexado 2.943.640 registros asociados a Digitel; se trató como relay por no exponer método ni procedencia, revisar si justifica corroborated.
+- **Presunta filtración de datos de FarmaPatria atribuida a [Mod] Tanaka** (`fHn-CfDb6wWFj3ftxdkNJ`) · type `data_leak`, evidence `claimed`
+  - Un análisis independiente planteó atribución errónea o fabricación; valorar si corresponde 'disputed'.
+- **Presunta filtración de datos de la FEVP atribuida a malconguerra2** (`Gl-XwlbP22xVEbQyv4m8i`) · type `data_leak`, evidence `claimed`
+  - contradictory actor claims: an earlier 320,000-record FEVP claim is attributed to GordonFreeman, who is not linked
+- **Presunta filtración de datos del Ejército Bolivariano atribuida a Valerie** (`0kku5JSXz6cQz0XuoRoAD`) · type `data_leak`, evidence `claimed`
+  - evidence borderline claimed/corroborated: HackerDose says it acquired the archive and shows its structure but did not authenticate origin
+- **Presunta filtración y acceso al correo de la PNB atribuidos a Deface Peru** (`yC9mE1ejGFUg0IC43kjrQ`) · type `data_leak`, evidence `claimed`
+  - the source names Deface Peru as claimant but no actor link exists after removing the placeholder
+- **Presunta interceptación de una conversación entre autoridades atribuida a Anonymous Venezuela** (`9ASyjgkTVnfbc4jpnSn2f`) · type `data_leak`, evidence `disputed`
+  - disputed rests on a fact-checker finding signs of possible falsification, not a definitive determination
+- **Presunta interrupción de MásQueSeguridad atribuida a Cyber Hunters** (`rjZaBwk1sNtvHcP8tVOnj`) · type `service_disruption`, evidence `claimed`
+  - El reclamo lo publica @White_Hunters (ASTRA/Cyber Hunters), pero el único vínculo es con Anonymous; revisar si debería vincularse Cyber Hunters.
+- **Presunta interrupción de app.venapp.com atribuida a CyberHuntersOp** (`6fGx1zfSylVhFQbf8ODGM`) · type `service_disruption`, evidence `claimed`
+  - claim attributes the action to CyberHuntersOp; consider linking Cyber Hunters instead of or alongside Anonymous
+- **Presunta interrupción del portal de BANAVIH atribuida a Cyber Hunters** (`CcSOrlgfwmiLScnEm9Fg8`) · type `service_disruption`, evidence `confirmed`
+  - confirmation rests on a media-reported ministerial list naming BANAVIH among attacked institutions, not a BANAVIH-specific statement
+- **Presunta interrupción del portal de BANFANB atribuida a Anonymous** (`a-jJuKjCJaR8D8DXeV6ON`) · type `service_disruption`, evidence `confirmed`
+  - Defence minister statement (authority) names BANFANB among attacked institutions without describing this episode; editor may weigh claimed vs confirmed.
+- **Presunta interrupción del portal de Carabobo atribuida a CyberHuntersOp** (`pQcmzVHdaOhBiJ1COLl7h`) · type `service_disruption`, evidence `claimed`
+  - El reclamo atribuye la acción a #CyberHuntersOp, pero el único vínculo es con Anonymous (canal publicador); revisar si corresponde vincular Cyber Hunters.
+- **Presunta intrusión y desfiguración del SENIAT** (`seniat-defacement-claim-2025-11-22`) · type `defacement`, evidence `claimed`
+  - Tipo ambiguo entre defacement e intrusion: el aviso habla de compromiso y anuncios de desfiguración, y otra publicación alega divulgación de registros.
+- **Presunta intrusión y manipulación del sistema RPC-Venezuela** (`rpc-system-compromise-manipulation-undated`) · type `intrusion`, evidence `claimed`
+  - La única fuente aparenta ser un informe interno del IPC pero su autoría no está autenticada; se clasificó como victim_or_authority con nivel claimed. Revisar origen y nivel.
+- **Presunta obtención de 15 GB de datos médicos del BCV atribuida a BlackHexBrotherHxxd** (`bcv-15gb-forum-title-2026-08-09`) · type `data_leak`, evidence `claimed`
+  - Possible republication of the June 2025 Cypher404x BCV medical-data claim; alias BlackHexBrotherHxxd not shown to equal BlackHex BrotherHood.
+- **Presunta obtención de 40 millones de registros del INTT atribuida a x01x00** (`intt-40m-records-claim-2023-08-25`) · type `data_leak`, evidence `claimed`
+  - Las fuentes atribuyen el reclamo a actores distintos (TeamHDP y x01x00) sin vínculo demostrado.
+- **Presunta oferta de acceso administrativo WordPress de IPASME** (`8pTQQTWU42StNDDDoTFqd`) · type `intrusion`, evidence `claimed`
+  - type inferred only from a forum thread title (Admin WP Login); body is gated and no credential or access is visible
+- **Presunta oferta de acceso web a la Contraloría del Estado Barinas en SHELL-BOX MARKET** (`contraloria-estado-barinas-shell-box-market-access-listing-2026-05-21`) · type `intrusion`, evidence `claimed`
+  - Los enlaces SEO/apuestas ajenos observados en la portada de la Contraloría podrían ser un incidente separado no registrado.
+- **Presunta oferta de datos de KFC Venezuela atribuida a malconguerra2** (`kfc-malconguerra2-claim-2026-10-13`) · type `data_leak`, evidence `claimed`
+  - possible re-offer of earlier KFC Venezuela datasets (Oct 2025 iDaddy, Jul 2026 vLeakz); role could be facilitator if confirmed
+- **Presunta oferta de unos 270.000 registros venezolanos atribuida a ShinchanReal** (`I6lWDrc43DlisHCs75Nvd`) · type `data_leak`, evidence `claimed`
+  - missing data: no victim organisation identified
+- **Presunta venta de acceso MySQL a una universidad venezolana no identificada** (`university-access-claim-2026-01-03`) · type `intrusion`, evidence `claimed`
+  - victim not identified: no victim entity linked
+- **Presunta venta de acceso RDP a un proveedor venezolano de equipos no identificado** (`unnamed-venezuela-equipment-supplier-rdp-2026-07-24`) · type `intrusion`, evidence `claimed`
+  - victim not identified: no victim entity linked
+- **Presunta venta de acceso a un sitio gubernamental venezolano no identificado** (`venezuela-government-website-access-sale-2024-10-16`) · type `intrusion`, evidence `claimed`
+  - victim not identified: no victim entity linked
+- **Presunta venta de datos de timbres fiscales atribuida a malconguerra2** (`tax-stamp-malconguerra2-2026-07-03`) · type `data_leak`, evidence `claimed`
+  - Víctima imprecisa: el material mezcla Miranda, SIARTEC/Carabobo y SENIAT sin identificar una entidad operadora.
+- **Presunta venta de documentos atribuida al SAIME** (`saime-documents-sale-2025-05-01`) · type `data_leak`, evidence `claimed`
+  - El texto del post no nombra al SAIME (sólo los metadatos del aviso); la asignación de víctima depende de esa etiqueta.
+- **Presunto acceso y bloqueo de servicios de CANTV atribuidos a CyberTeam** (`W0C0xpPx9zGgWKjdL7i0G`) · type `service_disruption`, evidence `claimed`
+  - Type ambiguous between service_disruption (claimed blocking of internet/TV/telephone) and intrusion (only evidence is an apparent UISP panel screenshot).
+- **Presunto acceso y divulgación de datos de King Bike atribuidos a GlorySec** (`YvNY4Ytg7xzP5-S27OeHl`) · type `data_leak`, evidence `claimed`
+  - Claimed domain kingbike.ve differs from the victim domain kingbike.com.ve; the claim also includes an earlier PC-access/USB-worm allegation (intrusion).
+- **Presunto acceso y exposición de infraestructura de NetUNO atribuidos a TerroahOver** (`netuno-claim-2026-09-14`) · type `data_leak`, evidence `claimed`
+  - type ambiguous between data_leak (claimed publication of network files/credentials) and intrusion (claimed infrastructure access)
+- **Presunto ataque al portal de ANTV atribuido a The Binary Guardians** (`tbguardians-antv-2017-07-31`) · type `undetermined`, evidence `claimed`
+  - El portal de ANTV ya figuraba en mantenimiento desde diciembre de 2016; la única fuente específica puede confundir un sitio suspendido con uno atacado.
+- **Presunto ataque contra el portal de COFAVIC reportado retrospectivamente** (`cofavic-web-attack-2016-12-20`) · type `undetermined`, evidence `confirmed`
+  - La correspondencia entre el ataque previo mencionado por COFAVIC y la fecha del 20 de diciembre depende sólo de Front Line Defenders.
+- **Presunto ataque contra el portal de Conviasa** (`conviasa-portal-claim-2024-08-11`) · type `service_disruption`, evidence `confirmed`
+  - La reivindicación de @White_Hunters (Cyber Hunters) y la atribución ministerial a Anonymous no tienen vínculo de actor.
+- **Presunto ataque contra el portal del MPPD atribuido a Anonymous y Cyber Hunters** (`QytqLv_c8jB6pY3EyC7by`) · type `service_disruption`, evidence `claimed`
+  - type ambiguous between service_disruption and intrusion: the actor post says "compromised", the media say "taken down"
+- **Presunto compromiso atribuido a LockBit con identidad ambigua entre Miranda Produce y Alimentos Serimar** (`GmGA6k4ecCgd-iqERNEr6`) · type `ransomware`, evidence `claimed`
+  - victim identity ambiguous between Miranda Produce and Alimentos Serimar
+- **Presunto compromiso de INTECH atribuido a GordonFreeman** (`intech-gordonfreeman-claim-2026-10-17`) · type `ransomware`, evidence `claimed`
+  - La alegación de ransomware solo consta en una alerta aportada por el usuario, ausente de las fuentes; la ficha no la menciona. Valorar 'data_leak' o 'undetermined'.
+- **Presunto compromiso de SEDATEZ atribuido a GhostSec** (`h5WDJHHBBnm67pkYOUoEW`) · type `undetermined`, evidence `claimed`
+  - Tipo ambiguo entre 'undetermined' e 'intrusion': la única fuente dice solo que GhostSec 'hackeó' SEDATEZ.
+- **Presunto compromiso de SISGECCOM atribuido a Anonymous** (`qkl4sB9dwLXkDRlrWlHfg`) · type `intrusion`, evidence `claimed`
+  - Tipo ambiguo entre intrusion y undetermined: el aviso sólo dice "hackeó" sin describir efecto.
+- **Presunto compromiso del XV Censo Nacional atribuido a GhostSec** (`xvcenso-ghostsec-claim-2024-08-20`) · type `undetermined`, evidence `claimed`
+  - type ambiguous: generic 'hack' claim with no effect described (undetermined vs intrusion)
+- **Presunto compromiso del portal Hogares de la Patria** (`hogares-patria-claim-2026-05-12`) · type `data_leak`, evidence `claimed`
+  - Tipo ambiguo entre 'data_leak' e 'intrusion': la ficha dice 'NEW BREACH' sin describir datos.
+  - Dos alias (NoLimitsSystem y NemorisHacking) en la misma alerta sin vínculo demostrado.
+- **Presunto compromiso e interrupción de PDVSA atribuidos a Cyber Hunters** (`pdvsa-ddos-claim-2024-08-13-to-09-03`) · type `service_disruption`, evidence `claimed`
+  - Tipo ambiguo entre service_disruption e intrusion: el reclamo afirma caída y también sistemas comprometidos y operaciones detenidas.
+- **Presunto control de un circuito satelital de Televen atribuido a Cyber Hunters** (`televen-satellite-admin-claim-2024-08-09`) · type `intrusion`, evidence `claimed`
+  - type ambiguous: claim combines alleged access/admin control (intrusion) with disconnection of a satellite circuit (service_disruption)
+  - Anonymous link rests on the same White_Hunters post; verify the post names Anonymous and is not conflated with the separate Anonymous Venezuela web-maintenance post
+- **Presunto control del SEBIN atribuido a Cyber Hunters** (`YkOLVXE64yOarrtO_HMfE`) · type `intrusion`, evidence `claimed`
+  - Type ambiguous: actor claimed total control of SEBIN and its social networks plus exposure of informant data (intrusion vs account_takeover vs data_leak).
+- **Presunto derribo del portal de ABAE atribuido a Astaroth Cyber Hunters** (`F1hvIk3Wg50zmMramqEme`) · type `service_disruption`, evidence `claimed`
+  - record mixes a 1 Aug independent outage observation (El Vigilante) with a separate 28 Aug claim; if treated as the same event evidence could be corroborated
+- **Presunto derribo del portal del MPPRE durante #OpVenezuela** (`K5lIn4nmB07XeeUzyCi7S`) · type `service_disruption`, evidence `claimed`
+  - Wayback shows a normal homepage on 2 Aug and the actor's 25-site list omits MPPRE; editor may consider disputed or undetermined
+- **Presunto hackeo contra Nelson Bocaranda vinculado a N33** (`n33-nelson-bocaranda-twitter-2011-09`) · type `account_takeover`, evidence `claimed`
+  - may be an announced target only; no completed takeover documented
+- **Presunto incidente contra Pastas Allegri atribuido a Orion** (`s-PhzpICS_APwyswtsr5w`) · type `ransomware`, evidence `claimed`
+  - Tipo ambiguo entre ransomware (listado de marca de extorsión) y data_leak: Orion Leaks se perfila como sitio de filtraciones y la única fuente es un rastreador.
+- **Presunto secuestro de direcciones IP de CANTV** (`jij-WkePpLZNm6fcbuDmE`) · type `service_disruption`, evidence `confirmed`
+  - La confirmación descansa solo en una declaración gubernamental sin evidencia técnica; el tipo es ambiguo entre interrupción (colapso) y secuestro de rutas IP.
+- **Publicación de datos no autenticados atribuidos a la Fuerza Aérea venezolana** (`38mBgBtIPdLiMlBsVbFBR`) · type `data_leak`, evidence `claimed`
+  - Anonymous link rests only on a rumour the sole source explicitly calls unconfirmed; visible poster was XSS user SKY and no group claimed it
+- **Reclamo no verificado de Devman sobre Flor de Aragua** (`mnCvSu9BwIRwg9pLNi2io`) · type `ransomware`, evidence `claimed`
+  - target identity unresolved: listing links www.unre.com (China), not flordearagua.com
+- **Redirección maliciosa y caída reportadas del portal de Caraota Digital** (`caraota-digital-cyberattack-2017-03-08`) · type `intrusion`, evidence `confirmed`
+  - Tipo ambiguo: el registro combina una redirección maliciosa (compromiso web) y una caída de más de 12 horas.
+- **Silenciamiento reportado de Instagram de Palpitar Trujillano** (`palpitar-instagram-claim-2022-12-20`) · type `account_takeover`, evidence `confirmed`
+  - El comunicado de la víctima habla de silenciamiento temporal del canal, mientras Espacio Público lo describe como hackeo; el tipo podría ser service_disruption en vez de account_takeover.
+- **Suplantación de Diario Panorama en panorama.com.ve** (`diario-panorama-domain-impersonation-2023-05-03`) · type `fraud`, evidence `confirmed`
+  - Titularidad del dominio no resuelta: el uso podría derivar de la reasignación del dominio suspendido por Conatel más que de una suplantación técnica.
+- **Suplantación reportada de RDN por WhatsApp** (`rdn-whatsapp-impersonation-2023-07-21`) · type `fraud`, evidence `claimed`
+  - No hay reclamo de actor; la denuncia de la víctima sólo consta vía IPYS. Recuperar el aviso original de RDN permitiría nivel A.
+- **Suplantación reportada de Radio Fe y Alegría por WhatsApp** (`radio-fe-alegria-whatsapp-impersonation-2023-08-14`) · type `fraud`, evidence `claimed`
+  - No hay reclamo de actor; la denuncia de la víctima sólo consta vía IPYS. Recuperar el aviso original del medio del 14 de agosto permitiría nivel A.
+- **Suspensión del portal de la Asamblea Nacional tras un presunto ciberataque** (`AMN_9Kh_Cdq_iNnJFM9Ww`) · type `service_disruption`, evidence `confirmed`
+  - confirmation rests on media reproductions of the Asamblea notice; the original notice is not preserved in the official channel
+- **Toma de Twitter de El Universal para fraude con NFT** (`m4gbJkgk3rEA1rMW9tuzW`) · type `account_takeover`, evidence `confirmed`
+  - victim acknowledgement exists only as an image of El Universal's Instagram post preserved in the IPYS alert; editor may upgrade to confirmed
+- **Toma de Twitter de Leonardo Padrón atribuida a N33** (`n33-leonardo-padron-twitter-2011-09`) · type `account_takeover`, evidence `confirmed`
+  - victim acknowledged the takeover in a direct AP interview; editor may upgrade to confirmed
+### pending_verification
+
+- **Posible exposición de datos de participantes en vestado51.com** (`UpCW6dKPxgo5ReCZa_sNa`) · type `data_leak`, evidence `corroborated`
+  - corroboración basada en la prueba individual de un solo investigador sin captura técnica preservada; alternativa: claimed
+- **Posible indisponibilidad de industrias.gob.ve señalada por MS BOTNET Cyberhunter** (`W_gWAMWabOfv-7BwPFR0b`) · type `service_disruption`, evidence `claimed`
+  - se elimina el actor marcador, pero la fuente identifica a la cuenta reclamante; valorar vincular al actor como actor_claim/low
+- **Presunto listado de siete cuentas cPanel de Portillo Seguros** (`rZcWQDlO4Uw_m-0Lfb39-`) · type `intrusion`, evidence `claimed`
+  - tipo ambiguo entre intrusion (venta de acceso cPanel) y data_leak (volcado de credenciales)
+- **Referencia no verificable a supuestos datos de la Universidad Bicentenaria de Aragua** (`l4lRNuFi3Yqdq3Fpp9Gpb`) · type `data_leak`, evidence `claimed`
+  - el enlace de X pertenece a @0xlpl0it mientras el reclamo se atribuye a vansel
+- **Referencia no verificable a un posible incidente de Digitel atribuido a SoftVoid** (`FRlHWHDvBLzUZAaLbA3sY`) · type `data_leak`, evidence `claimed`
+  - tipo data_leak se apoya en la descripción heredada de campos de clientes; el índice sólo muestra el título
+- **Referencia no verificable a un posible incidente en el INH** (`-bLXoTByx_gaHGBqBLvL-`) · type `service_disruption`, evidence `claimed`
+  - tipo basado sólo en la afirmación DDoS del catálogo histórico; el post es irrecuperable (alternativa: undetermined)
+- **Referencia no verificable a un posible incidente en el MINEC** (`KNAmlMPZuHYksRZgotsCg`) · type `service_disruption`, evidence `claimed`
+  - tipo basado sólo en la afirmación DDoS del catálogo histórico; el post es irrecuperable (alternativa: undetermined)
+- **Referencia no verificable a un posible incidente en la Lotería de Caracas** (`-4-TxxGJejKYA34DiKXSu`) · type `service_disruption`, evidence `claimed`
+  - tipo basado sólo en la afirmación DDoS del catálogo histórico; el post es irrecuperable (alternativa: undetermined)
+- **Referencia no verificable a un supuesto ataque contra FOGADE** (`uiFaHtrkgPxXBq-hKf0Cf`) · type `service_disruption`, evidence `claimed`
+  - tipo basado sólo en la afirmación DDoS del catálogo histórico; el post es irrecuperable (alternativa: undetermined)
+- **Referencia no verificable a un supuesto ataque contra Prensa Presidencial** (`l9deo1Sf7m8ljyQ4EThxy`) · type `service_disruption`, evidence `claimed`
+  - tipo basado sólo en la afirmación DDoS del catálogo histórico; el post es irrecuperable (alternativa: undetermined)
+- **Referencia no verificable a un supuesto ataque contra la Embajada de Venezuela en Noruega** (`yc5pXXP_fzHUz_L-gWMoZ`) · type `service_disruption`, evidence `claimed`
+  - tipo basado sólo en la afirmación DDoS del catálogo histórico; el post es irrecuperable (alternativa: undetermined)
+- **Referencia no verificable al CPNB asociada a BlackHexBrotherHood** (`navzYsYJHxV_TTY4S-w4H`) · type `data_leak`, evidence `claimed`
+  - los archivos CPNB_LEAK sólo constan en el registro anterior, no en fuentes recuperables
+### excluded
+
+- **Acciones no delimitadas contra CORPOELEC y CPNB atribuidas a BlackHex** (`corpoelec-cpnb-blackhex-metadata-2026-09-24`) · type `service_disruption`, evidence `claimed`
+  - Type ambiguous: alert says generic 'hacktivism actions'; DDoS reading is contextual from the alert header.
+- **Apagón nacional con una denuncia cibernética disputada del Gobierno** (`VJP6uzzISiTQmDVWfIijq`) · type `service_disruption`, evidence `disputed`
+  - la interrupción está confirmada; lo disputado es la causa cibernética (alternativa: confirmed)
+- **Ataques alegados contra el Consejo Federal de Gobierno** (`lEYcKC9qiUkcrX7Fg-uky`) · type `undetermined`, evidence `confirmed`
+  - Confirmed only that the authority reported 'attacks'; no effect described, so type stays undetermined.
+- **Aviso de mantenimiento de NIC.ve difundido por Cyber Hunters** (`IUeoBfj5zimDjHx88totF`) · type `service_disruption`, evidence `claimed`
+  - se elimina el actor marcador, pero la fuente identifica a la cuenta reclamante; valorar vincular al actor como actor_claim/low
+- **Bloqueos de acceso y anomalías de red en El Pitazo y Armando.info** (`3P32wC-JM5wnfqAxAuFJI`) · type `service_disruption`, evidence `confirmed`
+  - bloqueo selectivo por ISP (censura): ningún par RSIT encaja bien; se usa availability/outage
+- **Campaña #OpVenezuela de 2014 contra sitios oficiales** (`tAywzFCALYrs94_kFuqHZ`) · type `service_disruption`, evidence `confirmed`
+  - Official acknowledgement known only through press reports of the minister's statement (no direct transcript); mixed DDoS/defacement campaign aggregate.
+- **Campaña de espionaje Bandidos con Bandook** (`vnNnWMyZEUs-2cdl6WPkO`) · type `intrusion`, evidence `corroborated`
+  - Actor 'Operadores no atribuidos de la campaña Bandidos/Bandook' is effectively a placeholder; consider removing and moving the note to attribution_note.
+- **Campaña de phishing contra usuarios de BDV y Patria atribuida a Los Ciberandinos** (`T9lpRuxr4raFg57LPuaoA`) · type `fraud`, evidence `confirmed`
+  - la declaración de la autoridad sólo está disponible a través de medios (Globovisión incrusta los posts oficiales)
+- **Campaña regional Packrat de malware, phishing y desinformación con objetivos venezolanos** (`_Sv247H41DZLCE3n6F8l6`) · type `intrusion`, evidence `corroborated`
+  - Type ambiguous between intrusion (RAT campaign) and fraud (phishing/disinformation); Venezuelan component is fake sites, not confirmed infections.
+- **Caída reportada del portal público del CICPC con un reclamo de Cyber Hunters** (`ItKOkD4lOVEbH6puUooMj`) · type `service_disruption`, evidence `corroborated`
+  - duplicado probable de v42LSGfpbVEBlqV9138Mb
+- **Ciberataques alegados contra Conviasa atribuidos a Anonymous** (`ouYF7Tgq8eNV7ELw2xNY7`) · type `service_disruption`, evidence `confirmed`
+  - Official acknowledgement is preserved only through media reports of the minister's statements; the original ministerial post now shows Not found.
+- **Compilación ULP atribuida a TerroahOver que menciona a Digitel, Royal e INTT** (`ulp-batch-digitel-royal-intt-2026-10-07`) · type `data_leak`, evidence `claimed`
+  - No victims recorded although the alert names Digitel, Apuestas Royal and INTT.
+- **Daños en subestaciones y cortes eléctricos en Caracas** (`esZJ-HeGTrF-4CoKzRqjS`) · type `service_disruption`, evidence `confirmed`
+  - Disruption appears caused by physical (kinetic) damage; cyber component unestablished. Attribution confidence applies to the military operation, not to a cyber role.
+- **Error 500 aparente en el portal de Globovisión** (`KMOTtP5b7zIPSWQwOa2uP`) · type `service_disruption`, evidence `claimed`
+  - se elimina el actor marcador, pero la fuente identifica a la cuenta reclamante; valorar vincular al actor como actor_claim/low
+- **Hackeos y pérdida reportada de cuentas de Instagram de Palpitar Trujillano** (`zyDNUoQJEOExpIjuG2rSY`) · type `account_takeover`, evidence `confirmed`
+  - Secondary DNS-blocking row (Noticia y Punto) has no exact RSIT pair; mapped to availability/outage, and the row may be out of scope as censorship context.
+- **Indisponibilidad de presidencia.gob.ve: registro duplicado** (`ZERY3QpFnFaM1xKZ0gt0x`) · type `service_disruption`, evidence `corroborated`
+  - duplicado de IbISe63LmwqifGSslOdws
+- **Intentos de intrusión contra la FVF y negativa de filtración de datos** (`fvf-attempts-and-data-leak-denial-2026-04`) · type `intrusion`, evidence `confirmed`
+  - Type ambiguous: intrusion attempts (FVF) vs. data exposure (researcher's conflicting account, misconfigured storage); RSIT subtype for unspecified attempts chosen as ids_alert.
+- **Mención del BCV en reportes agregados de ciberataques** (`7jYdB8McRD6ph_fz_jilY`) · type `undetermined`, evidence `confirmed`
+  - la mención del BCV procede de una declaración de autoridad conocida sólo por medios; valorar si cuenta como victim_or_authority
+- **Presunta alteración de pantallas de vuelos en Porlamar y Maiquetía** (`kntYvGJCHQ9uzqYrbLQaB`) · type `defacement`, evidence `corroborated`
+  - Mixed evidence across two airports: Maiquetía portion denied by IAIM (disputed), Porlamar supported by reported judicial action; aggregate already split into derived records.
+- **Presunta filtración de datos de Consorcio Credicard con origen no identificado** (`credicard-claim-2024-10-04`) · type `data_leak`, evidence `claimed`
+  - Possible overlap with credicard-frog-claim-2024-11-13 (same victim and publisher); relation unresolved.
+- **Presunta filtración de datos de Credicard atribuida a frog** (`credicard-frog-claim-2024-11-13`) · type `data_leak`, evidence `claimed`
+  - Possible overlap with credicard-claim-2024-10-04 (same victim and publisher); relation unresolved.
+- **Presunta toma de más de 50 sitios web venezolanos atribuida a GlorySec** (`A01ZZ1ybmAzWdvwCA1GjZ`) · type `intrusion`, evidence `claimed`
+  - tipo ambiguo entre intrusion y service_disruption; registro agregado de campaña
+- **Presunto ataque contra PDVSA mencionado en una lista ministerial** (`VByz7ekOn7CLSRN3UAkeO`) · type `undetermined`, evidence `confirmed`
+  - la mención de PDVSA procede de una declaración de autoridad conocida sólo por medios; valorar si cuenta como victim_or_authority
+- **Referencia a la PNB en una campaña atribuida a STW** (`pnb-stw-monitor-claim-2026-06-13`) · type `undetermined`, evidence `claimed`
+  - No victim recorded although the title names the PNB.
+- **Referencia a supuestas cuentas cPanel de MIBITURVEN** (`vecert-mibiturven-cpanel-claim-2025-10`) · type `intrusion`, evidence `claimed`
+  - No victim or actor link recorded although the title names MIBITURVEN and alias freshtools; type could also be data_leak (mail accounts).
+- **Referencia al dominio de BANFANB sin afirmación de ataque** (`VNvbd-yqaglj6w9jKrcrN`) · type `undetermined`, evidence `claimed`
+  - se elimina el actor marcador, pero la fuente identifica a la cuenta reclamante; valorar vincular al actor como actor_claim/low
+- **Referencia no verificable a información técnica de CANTV atribuida a TerroahOver** (`terroahover-cantv-forum-claim-2026-09-13`) · type `data_leak`, evidence `claimed`
+  - Type ambiguous between data_leak (technical info posted) and intrusion (boast about weak systems); fragment does not state access.
+- **Referencia no verificable a supuestos datos de 14 millones de venezolanos** (`h_NN8qpojaznBv2BaSF-Q`) · type `data_leak`, evidence `claimed`
+  - Likely duplicate of venezuela-14m-listing-claim-2025-12 (same LeakBase thread 47050).
+- **Referencia no verificable a supuestos datos de 14 millones de venezolanos** (`venezuela-14m-listing-claim-2025-12`) · type `data_leak`, evidence `claimed`
+  - Likely duplicate of h_NN8qpojaznBv2BaSF-Q (same LeakBase thread 47050); alias show_more named but no actor link.
+- **Referencia no verificable a un posible incidente en la Aviación Militar Bolivariana** (`Fa9VLCaHV-Kxy55gRytle`) · type `service_disruption`, evidence `claimed`
+  - tipo basado sólo en la afirmación DDoS del catálogo histórico; el post es irrecuperable (alternativa: undetermined)
+- **Referencia no verificable a un supuesto DDoS contra la tienda de Movistar** (`rmgcCKxmUpw_legsLYCb9`) · type `service_disruption`, evidence `claimed`
+  - Claim text unrecoverable (post Not found, account suspended); DDoS type rests only on the local label. Record marked as deletion candidate.
+- **Referencia no verificable a una oferta de datos de un distribuidor telecom venezolano** (`vecert-telecom-distributor-claim-2025`) · type `data_leak`, evidence `claimed`
+  - No victim (distributor unidentified) and no actor link although alias Loser is named.
+- **Referencia no verificable a una supuesta oferta de datos del Ministerio de Defensa** (`defense-sale-hvc-claim-2025-10`) · type `data_leak`, evidence `claimed`
+  - No victim or actor link recorded although the title names the Ministerio de Defensa and alias HvcKMvsoneria33.
+- **Referencia no verificada a una base de datos de la Milicia Bolivariana** (`milicia-hvc-listing-claim-2025-09`) · type `data_leak`, evidence `claimed`
+  - No victim or actor link recorded although the title names the Milicia Bolivariana and alias HvcKMvsoneria33.
+- **Restricciones editoriales de QPEV y El Nacional por una falsa denuncia de derechos de autor** (`qpev-false-copyright-restriction-2023-03-04`) · type `fraud`, evidence `confirmed`
+  - Type ambiguous between fraud (impersonation / false copyright complaint) and service_disruption (temporary loss of publishing access).
+- **Señal no confirmada sobre la FVF** (`fvf-metadata-2026-07-22`) · type `undetermined`, evidence `claimed`
+  - Type ambiguous: alert header mentions general suspected exfiltration (data_leak) but no action is stated for this row.
+- **Señal no verificada sobre IVOO Electronics vinculada a anonmoose** (`ivoo-later-index-2026-04-15`) · type `undetermined`, evidence `claimed`
+  - Type ambiguous: index of actor 'publications' may imply a data_leak claim; possible relation to the 2025 IVOO offer record 7kusJF8Bj2OB79vQzvp0C.
+- **Supuestas debilidades de seguridad en Banco Plaza atribuidas a Omoikane** (`3UxDQPLI0ZjHhmId6QvN6`) · type `undetermined`, evidence `claimed`
+  - el reclamo describe una debilidad, no un efecto; no hay tipo público para vulnerabilidades
+
+## Victims and actors
+
+- Victim duplicate: Nelson Bocaranda (victim-nelson-bocaranda) and Nelson Bocaranda (TYEZvFd0G87EsDUj7Alwc) are the same person.
+- Victim duplicate/overlap: Gobierno de Venezuela (k4h3j6kJM7vXuzpnexWIq) and Gobierno de Venezuela (sitios web oficiales afectados durante #OpVenezuela 2014) (vx5oGmbKNz4X7HJ9LKoP7) are both generic 'Gobierno de Venezuela' entities.
+- Victim overlap: Índice Nacional de Precios al Consumidor (INPC) / Banco Central de Venezuela (victim-bcv-inpc-platform) uses the BCV domain; consider merging into Banco Central de Venezuela (BCV) (34ohorke1aogMVAZVAM4S).
+- Victim overlap: aggregate entity Periodistas, activistas y figuras opositoras venezolanas (Pacheco, Padrón, Gómez, Díaz, Bocaranda, San Miguel y otras personas) (zVNJ1N_zqpzEJ6DZga8UR) duplicates the individually listed journalists (Pacheco, Padrón, Gómez, Díaz, Bocaranda, San Miguel).
+- Victim overlap: aggregate Medios digitales independientes de Venezuela (múltiples) (d8O5_wR1nFUDa3-TDpe4G) overlaps CNVE24 (atomic-victim-cnve24), Noticiero Digital (atomic-victim-noticiero-digital) and El Pitazo.
+- Victim identity: Entidad denominada Laboratorio Vargas (identidad no resuelta) (discovery-laboratorio-vargas-unresolved) set to health (medical data claimed); identity unresolved and may or may not relate to Grupo Vargas (b_AgGiTh1BTV5qivxYUlp).
+- Victim overlap: Sebastiana Barráez (periodista, Punto de Corte) (WnLoUsHkFEhCt6uVskeKa) (journalist, person) vs her outlet Punto de Corte (sJbNQIoh8o_z-fkzGRq4Z).
+- Victim overlap: Registro de Comanditos del Comando Con Venezuela (discovery-comanditos-registration-ve) vs Comando Con Venezuela (resultadosconvzla.com) (ym-kccASQfqxn9gYbGDQ_) (same opposition campaign); both civil_society.
+- Victim overlap: Extranet de Bolipuertos (objetivo alegado) (discovery-bolipuertos-extranet) is a Bolipuertos service (state ports) set to transport; the incident is about SAIME data.
+- Victim overlap: Sistema de Gestión Integrado para las Cooperativas (SINCOOP) (ZVTNRVbamvaOmBNeSqNpO) (system) vs Superintendencia Nacional de Cooperativas (SUNACOOP) (dViBJDAMG_0ch9JfMeiFs); Sistema Integrado de Gestión de Desarrollo Minero Ecológico (SIGDME) (cbVeEuKczakM7LiZu5wkO) vs Ministerio de Desarrollo Minero Ecologico y entidades mineras estatales de Venezuela (victim-mining-ministry-ve); Viceministerio para África (MPPRE) (victim-viceministerio-africa-ve) vs Ministerio del Poder Popular para Relaciones Exteriores (MPPRE) (TGJR8Hekv5DMiodOf8aiF).
+- Victim uncertain: Academia Técnica Militar Bolivariana (victim-atmb-ve) set to education (military academy); could be defense_security.
+- Victim uncertain: Ministerio del Poder Popular para la Defensa (MPPD) (ujqAhxsB_Yw8_RjnxNhz4) set to defense_security (Ministry of Defense); strict 'ministries → government' rule would give government.
+- Victim uncertain: Personal militar venezolano (eBpQ_vVXuY12tIihRWHD0) set to defense_security (data of military personnel) rather than individuals.
+- Victim uncertain: Instituto de Previsión Social de la Fuerza Armada Nacional Bolivariana (IPSFANB) (plZLlpTueQqx66PMk7Xwb) (military social-security institute) set to government, not defense_security.
+- Victim uncertain: state IT bodies Centro Nacional de Tecnologías de Información (CNTI) (vPVWcqczIw4RJuvM907n1), Fundación Centro Nacional de Desarrollo e Investigación en Tecnologías Libres (CENDITEL) (ymFTGyMm9t334Pw0kS--X) and ccTLD registry Centro de Información de Red de Venezuela (NIC) (Ezl7Wj6KgCeWJMPlwP5V3) set to technology; government is defensible.
+- Victim uncertain: state gambling bodies Lotería de Caracas (Lv4ZIwGgUYuxwRyoy4iT5) and Instituto Nacional de Hipódromos (INH) (Gu1pv8pXVmPwkTgkr3Rrg) set to commerce_industry by activity; government is defensible.
+- Victim uncertain: Fondo de Proteccion Social de los Depositos Bancarios (FOGADE) (mrWQ1nrFq3nKsy5Optvyt) (deposit insurer) set to finance while securities regulator Superintendencia Nacional de Valores (SUNAVAL) (victim-sunaval-ve) set to government.
+- Victim uncertain: Federación Venezolana de Fútbol (FVF) (discovery-fvf-ve) (sports federation) and Usuarios de vestado51.com (Venezuela Estado 51) (dATDnJHhq7Y3dqidwJKg-) (survey site users) set to other.
+- Victim uncertain: Sandy Aveledo (victim-sandy-aveledo) is a journalist's personal news site; set to media (victim_kind organization), could be individuals.
+- Victim uncertain: Rayma Suprani (9Wxtkf7oFIiFlDfjSYXsR) set to individuals (cartoonist's personal site).
+- Victim uncertain: Organización de comunicaciones venezolana no identificada (intrusión de junio de 2026) (discovery-unnamed-comms-ve-202606) set to unknown; 'organización de comunicaciones' could be telecommunications or media.
+- Victim uncertain: Datos electorales venezolanos atribuidos a Smartmatic (reclamo disputado) (Y1gjCvb4G94z6Ped8JxIi) set to technology; the disputed claim concerns CNE/Smartmatic electoral data.
+- Victim uncertain: Conjunto no verificado de datos de tarjetas de crédito venezolanas (_FziUJBVjQTKVZFM2Xz95) (unverified card dataset) set to finance; Conjunto de datos de ciudadanos venezolanos (origen no identificado) (IdWX8tEyeQaKQrCZ0fTWb) (citizen dataset of unknown origin) set to unknown; Presunto conjunto de nóminas de 31 instituciones estatales venezolanas (NUllvammpt9l5TI4AV-9t) (payrolls of 31 state institutions) set to government.
+- Victim uncertain: Plataforma Héroes de la Salud (vRaGs9DJfgTb4aVvagPvQ) set to health (platform for health workers run by the opposition-led interim government); government is defensible.
+- Victim uncertain: Grupo Updrone de Venezuela C.A (s1oBTvT7RFhpS9MQL0mfW) (drone company, 'aeroespacial y defensa') set to commerce_industry, not defense_security.
+- Victim note: Sitios web venezolanos enumerados por GlorySec en #OPVenezuela (SHm5cbW9-lAhgu-xvI8zq) is a multi-sector GlorySec list, set to other; 100 empresas no identificadas en Ciudad Guayana según GlorySec (_EiX-jHT4C-Z4-WBafQ2v) and Redes corporativas en Venezuela (organizaciones no identificadas) (CBuijq9Vgz1LNmuOOUfgI) unidentified, set to unknown.
+- Actor removed: Actor anónimo del reclamo Smartmatic/REP 2024 (tYCUQBWxU0Upw_gbzv9lK) is an anonymous placeholder ('Actor anónimo'); its single link should become an attribution_note.
+- Actor duplicate: Los Ciberandinos (Tl5UbrEsiyPgiMrpsY6K8) (0 links) and Los Ciberandinos (attacker-los-ciberandinos) are the same group; merge.
+- Actor overlap: GordonFreeman (hzZuA28kxDmr21I5NkLrE) lists L4TAMFUCK3R aliases that are a separate actor L4TAMFUCK3R$ (attacker-l4t4mfuck3rs); aliases should not be shared.
+- Actor overlap: HvcKMvsoneria33 (QyjeyMJJhxKT79dL8j_0w) lists BlackHexBrother/BlackHex Brotherhood aliases that are a separate actor BlackHexBrotherHood (ezEMQqr4H6OKpploHQqxi).
+- Actor overlap: Anonymous (Y6U2rKAq9xx95wyOVClM8) vs Anonymous Venezuela (OS3Gq-soYLNAC3LFKWCrY) (affiliate label, set to brand).
+- Actor possible duplicate: ShinchanReal (fVsiwekYAczghb2wziBIh) vs Shinleaks / Shinchan (publicador nominal) (discovery-shinleaks-publisher); and TerroahGroup (discovery-terroahgroup) vs TerroahOver (discovery-terroahover); and x00x01x01 (p8RMUS2EKoIEhVdafk2qa) vs x01x00 (discovery-x01x00) — check whether same operators.
+- Actor type kept as unknown despite clear evidence: Gunra (discovery-gunra) (ransomware brand), SHELL-BOX MARKET (discovery-shell-box-market) and freshtools (qTM6qDmKZt4xbsuaLkmPV) (access/data markets) look criminal; Dark Caracal (discovery-dark-caracal) is a known espionage APT usually assessed as state_linked (profile empty).
+- Actor composite/not malicious: Operadoras venezolanas de Internet y atacantes de denegación de servicio distribuida no identificados (5Sb9_NVrSd6ppCK6wpIAt) (0 links, composite of ISP blocking + unidentified DDoS) should probably be removed or split; Operadoras venezolanas de Internet (attacker-venezuelan-isps-blocking) is a set of ISPs implementing blocking (motivation set political, form unknown).
+- Actor not a human operator: X Forum Bot (nbYSVBKXufJrk5Kw5sauC) is an automated posting account; Mister Spy Bot V3 (irwNh6bdsDtTdBs7A-nlc) is a defacement-tool signature used by many; both form unknown.
+- Actor motivation changed from espionage to political for CIA (Agencia Central de Inteligencia de Estados Unidos) (7bvDkcvpRq_IJxHur8TYI) (alleged payroll sabotage) and Estados Unidos (operación Absolute Resolve; rol cibernético no confirmado) (YlIO8gSl4r2WfR50iA0gN) (military operation).
+- Actor with 0 links: ctf (-lx8m5Pcbb8IfC1Hall93); profile says the official source does not attribute to it — consider removal.
+- Actor form: Babuk2 / SkyWave / Bjorka (NGq4BSfXFRsjo0dUbR7EY) set to brand; profile merges Babuk2 brand with alias Bjorka, which is a separate individual persona.
+- Actor motivation: sale/offer aliases with empty profiles (Chucky (discovery-chucky-goal-claim), Empire (discovery-empire-datalink-claim), EsqueleSquad (discovery-esquelesquad)) set to financial from incident titles; actor_type left unknown.
+
+## Added by the adversarial review
+
+- Probable duplicate: tbguardians-cne-2017-08-07 and 4HlvGdU617QavQC3F1knn (CNE defacement, 7 Aug 2017).
+- CNVE24 (cnve24-attack-report-2019-09-14): monitor (SNTP) documentation of the victim's report; check against the monitor rule in GUIDE section 8.
+- Missing actor links named in sources: Conviasa 2024-08-02/11 (ministerial attribution to Anonymous; @White_Hunters claim), Carabobo (CyberHuntersOp), CICPC/TSJ campaign records. *Resolved in the final review for Conviasa 2024-08-02 (Anonymous, authority statement), CICPC (Cyber Hunters, actor claim) and TSJ (Anonymous, media report).*
+- BT Travel (zkrb6VuxAWwoUb9IMsUYg): the QuoVadis source CUsbjdlq9auoOWGRBTHI5 alleges malconguerra2 hacked BT Travel; adding it as a source would make the role perpetrator under GUIDE section 5.
+
+## Added by the final adversarial review
+
+- CATROPAEJ (3v6KbObMmFodn3p-T9gK8): victim linked as Caja de Ahorro del Ejército (CAEJERB) while title says CATROPAEJ; generic Anonymous link alongside Anonymous Venezuela.
+- Farmatodo (O740EjEPPUgOUv0LihwoI): Medusa link rests on press inference; x01x00 post does not claim responsibility.
+- Possible duplicate: venezuela-14m-listing-claim-2025-12 vs h_NN8qpojaznBv2BaSF-Q (LeakBase thread 47050).
+- Cisneros Group (6OU7kNt2-w73Di7TIs9li): company headquartered in Miami; Venezuela scope to confirm.
+- Credicard overlap: credicard-claim-2024-10-04 vs credicard-frog-claim-2024-11-13 (same victim and publisher; corpora unresolved).
+- SAIME documents sale (saime-documents-sale-2025-05-0…): victim identity weaker than the title suggests.
+- Broad "Anonymous" links co-exist with specific Cyber Hunters claimant links (MP F6z03694…, MásQueSeguridad rjZaBwk…, UCS iokDDdc…): reconcile editorially, without merging actors.
+- BranchCore (jAN7GShavOfRnOERLhoe4): tracker places the company in the US; Venezuela scope to confirm.
+- Milicia records milicia-hvc-listing-claim-2025-09 vs bGTC2o7fJirGLxWk_LbO4: possible overlap.
+- MUD defacement 2017-07-29: local date (28 vs 29 July) to check.
+
+### Ministerial-list consistency check
+
+- BANFANB (a-jJuKjCJaR8D8DXeV6ON): the orchestrator retrieved Correo del Orinoco Nº 4.887 (Wayback capture 20250804144432, full 2.1 MB PDF). Padrino López is quoted verbatim: "El Banco de la Fuerza Armada Nacional Bolivariana, Seguros Horizonte, la sede del Ministerio del Poder Popular para la Defensa, el IPSFA, entre otros…". A stands (GUIDE §8). Consider adding the Wayback URL as archived_url for audit-row164-correo-orinoco-4887 (the live URL returns 522).
+- MPPD portal (QytqLv_c8jB6pY3EyC7by, currently C): the same Padrino quote names "la sede del Ministerio del Poder Popular para la Defensa". Adding that source in an editorial pass could support A; not done here (no new sources in this release).
+- Ministerial-list records, consistent treatment: BCV (Notitarde verbatim quote) and CFG (Ciudad CCS verbatim) stay A; Presidencia and the CANTV IP hijack stay A on the minister's own words in the VTV broadcast; BANAVIH and PDVSA drop to C (their lists are only paraphrased with "según la ministra").
+- El Universal 2024-08-17 quotes Jiménez verbatim naming BVC, MinCyT, BCV, SAIME, SENIAT; it could be added as an authority source to the SAIME/SENIAT records in an editorial pass.

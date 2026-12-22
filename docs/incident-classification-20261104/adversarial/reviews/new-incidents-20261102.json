@@ -1,0 +1,292 @@
+{
+  "incidents": [
+    {
+      "id": "followup-armada-revelations-database-offer-2026-10-11",
+      "incident_type": "data_leak",
+      "rsit_category": "information_content_security",
+      "rsit_subcategory": "data_leak",
+      "rsit_secondary": [],
+      "evidence_level": "claimed",
+      "evidence_reason_es": "VECERT reproduce una oferta atribuida a RevelationS y advierte que su autenticidad no está confirmada. No aporta validación independiente de los datos ni reconocimiento de la Armada.",
+      "evidence_reason_en": "VECERT relays an offer attributed to RevelationS and warns that its authenticity is unconfirmed. It provides neither independent data validation nor acknowledgement by the Navy.",
+      "source_origins": {
+        "followup-armada-vecert-x-20261011": "relay"
+      },
+      "actor_links": [
+        {
+          "attacker_id": "followup-actor-revelations",
+          "action": "keep",
+          "incident_role": "facilitator",
+          "attribution_basis": "media_report",
+          "attribution_confidence": "low"
+        }
+      ],
+      "checked_sources": [
+        "followup-armada-vecert-x-20261011"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "followup-armada-vecert-x-20261011",
+          "quote": "The report announces the disclosure and sale of an institutional database belonging to the Bolivarian Navy of Venezuela, containing a reported total of 6,924 records.",
+          "shows": "VECERT reports a database disclosure/sale offer, not an independently authenticated extraction by the seller."
+        }
+      ],
+      "justification": "La oferta de una base militar determina data_leak aunque no se haya autenticado. RevelationS aparece como anunciante de la venta, sin afirmación concreta de que realizara la intrusión o extracción: corresponde facilitator conforme al §5. Las recomendaciones de rotación y hashing no prueban un vector, y la cifra no acredita personas afectadas. No se deduce duplicidad con colecciones anteriores.",
+      "flags": [
+        "No original forum post or sample authenticated; possible overlap with earlier collections remains unresolved."
+      ]
+    },
+    {
+      "id": "followup-government-govve-offer-2026-10-22",
+      "incident_type": "data_leak",
+      "rsit_category": "information_content_security",
+      "rsit_subcategory": "data_leak",
+      "rsit_secondary": [],
+      "evidence_level": "claimed",
+      "evidence_reason_es": "La alerta de VECERT transmite la venta y una explicación de acceso atribuida al actor, sin verificar las credenciales. No contiene reconocimiento oficial ni comprobación independiente de acceso a buzones.",
+      "evidence_reason_en": "The VECERT alert relays the sale and an access explanation attributed to the actor, without verifying the credentials. It contains no official acknowledgement or independent verification of mailbox access.",
+      "source_origins": {
+        "followup-govve-vecert-x-20261022": "relay"
+      },
+      "actor_links": [
+        {
+          "attacker_id": "followup-actor-justmyusername",
+          "action": "keep",
+          "incident_role": "perpetrator",
+          "attribution_basis": "actor_claim",
+          "attribution_confidence": "low"
+        }
+      ],
+      "checked_sources": [
+        "followup-govve-vecert-x-20261022"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "followup-govve-vecert-x-20261022",
+          "quote": "The post advertises the sale of a batch of 1,053 Venezuelan government email addresses (.gov.ve), provided as username:password pairs, with the seller claiming their validity has been verified through bulk checks.",
+          "shows": "The principal claimed effect is a credential sale; seller validity checks are not independent authentication."
+        },
+        {
+          "source_id": "followup-govve-vecert-x-20261022",
+          "quote": "It is crucial to note that, according to technical details provided by the threat actor, initial access to the mailboxes was obtained by collecting and exploiting \"ULP\" records (User Log Files / Infostealer Logs), which enabled direct access to institutional email accounts.",
+          "shows": "Beyond selling credentials, the relay attributes an initial-mailbox-access account to the actor; this supports an alleged perpetrator role at low confidence, without validating the access or the expansion of ULP."
+        }
+      ],
+      "justification": "La venta de pares de credenciales es el efecto principal y se clasifica como data_leak, sin añadir infección ni toma de cuentas como hechos establecidos. A diferencia de un vendedor que sólo anuncia posesión, la página recuperada atribuye al actor detalles de obtención de acceso inicial a buzones mediante registros ULP; por esa alegación adicional se conserva perpetrator con actor_claim y confianza baja. No se adopta la expansión de ULP como conclusión técnica ni el conteo como cuentas válidas. El objetivo .gov.ve permite government aunque la entidad concreta siga sin identificar.",
+      "flags": [
+        "Fetched alert alleges mailbox access beyond the sale; no original post or credentials independently checked.",
+        "ULP expansion is the relay’s wording, not a verified infection mechanism."
+      ]
+    },
+    {
+      "id": "followup-inter-n0n-data-listing-2026-09-18",
+      "incident_type": "ransomware",
+      "rsit_category": "information_content_security",
+      "rsit_subcategory": "data_leak",
+      "rsit_secondary": [],
+      "evidence_level": "claimed",
+      "evidence_reason_es": "DeXpose reproduce una exigencia de acuerdo atribuida a N0n; HIBR describe un listado y métricas de indexación con corroboración externa pendiente. Ninguna fuente confirma de forma independiente el compromiso ni recoge reconocimiento de Inter.",
+      "evidence_reason_en": "DeXpose relays a settlement demand attributed to N0n; HIBR describes a listing and indexing metrics with external corroboration pending. Neither source independently confirms the compromise or records acknowledgement by Inter.",
+      "source_origins": {
+        "followup-inter-dexpose-20260918": "relay",
+        "followup-inter-hibr-20261018": "relay"
+      },
+      "actor_links": [
+        {
+          "attacker_id": "followup-actor-n0n",
+          "action": "keep",
+          "incident_role": "perpetrator",
+          "attribution_basis": "actor_claim",
+          "attribution_confidence": "low"
+        }
+      ],
+      "checked_sources": [
+        "followup-inter-dexpose-20260918",
+        "followup-inter-hibr-20261018"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "followup-inter-dexpose-20260918",
+          "quote": "Core infrastructure configuration evidence | Network traffic remains severed until settlement. | [ACTIVE: deadline 2026-09-20 18:39 UTC]",
+          "shows": "The reproduced actor statement explicitly demands settlement and claims disruption; it is an extortion claim, not merely a dataset holder listing."
+        },
+        {
+          "source_id": "followup-inter-hibr-20261018",
+          "quote": "However, only 55 points were evaluable; data-nature review and external corroboration were still pending. High dataset linkage is not incident confirmation.",
+          "shows": "HIBR’s score concerns dataset linkage and lacks external corroboration; it does not validate occurrence or actor identity."
+        }
+      ],
+      "justification": "El texto de DeXpose contiene una condición de settlement y plazo, por lo que aplica la precedencia de extorsión/ransomware aun sin prueba de cifrado. Se usa RSIT data_leak para el listado extorsivo, no modificación por cifrado. La afirmación de mantener tráfico cortado permite perpetrator por actor_claim, siempre low. La indexación de HIBR y sus heurísticas no autentican la intrusión ni se convierten en B; sus métricas tampoco equivalen a personas o validan la autoría. No se añade DDoS, cuyo mecanismo no se describe.",
+      "flags": [
+        "Extortion wording in fetched DeXpose statement goes beyond the dossier’s possession summary.",
+        "No encryption established; HIBR organisation-linkage score is not attacker attribution confidence."
+      ]
+    },
+    {
+      "id": "followup-tsj-apparent-information-exhibition-2026-11-02",
+      "incident_type": "intrusion",
+      "rsit_category": "intrusions",
+      "rsit_subcategory": "application_compromise",
+      "rsit_secondary": [],
+      "evidence_level": "claimed",
+      "evidence_reason_es": "Sólo consta la publicación del actor y una alegación inferida de acceso a una consola descrita en el expediente. El texto recuperado no autentica las imágenes ni demuestra cifrado, extracción o confirmación del TSJ.",
+      "evidence_reason_en": "Only the actor’s post and an inferred access claim concerning the console described in the dossier are available. The retrieved text does not authenticate the images or establish encryption, extraction or acknowledgement by the TSJ.",
+      "source_origins": {
+        "followup-tsj-x-first-20261102": "actor",
+        "followup-tsj-x-context-20261102": "context"
+      },
+      "actor_links": [
+        {
+          "attacker_id": "p8RMUS2EKoIEhVdafk2qa",
+          "action": "keep",
+          "incident_role": "perpetrator",
+          "attribution_basis": "actor_claim",
+          "attribution_confidence": "low"
+        }
+      ],
+      "checked_sources": [
+        "followup-tsj-x-first-20261102",
+        "followup-tsj-x-context-20261102"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "followup-tsj-x-first-20261102",
+          "quote": "@TSJ_Venezuela Is everything okay? \nLockbit and Babuk left you a gift",
+          "shows": "An actor-authored taunt directed at the TSJ mentions two names but specifies no encryption, extortion demand or verified affiliation."
+        },
+        {
+          "source_id": "followup-tsj-x-context-20261102",
+          "quote": "x01x00\n @x00x01x01 \n Thanks! \n 3:01 PM · Nov 2, 2026 · 97.6K",
+          "shows": "The later post is by the same account and says Thanks; the text extraction supplies no image content and cannot corroborate access or link the two posts technically."
+        }
+      ],
+      "justification": "La consola de administración descrita en el expediente implica una alegación de acceso a una aplicación, suficiente para intrusion/application_compromise como tipo de lo alegado. No se reclasifica como ransomware sólo por las menciones de Lockbit y Babuk: el texto no exige rescate ni describe cifrado. El fetch recupera los mensajes pero no el contenido visual, limitación que impide afirmar una revisión nueva de las capturas. El vínculo nominal permanece como reivindicación inferida de baja confianza; el segundo mensaje sólo aporta contexto y no prueba una filtración adicional.",
+      "flags": [
+        "Fetched visible text omits attached images; console-access classification relies on the dossier’s documented image description.",
+        "Do not infer ransomware execution, brand affiliation, or continuity with other actor aliases."
+      ]
+    },
+    {
+      "id": "followup-vnet-subscriber-data-claim-2026-10-29",
+      "incident_type": "data_leak",
+      "rsit_category": "information_content_security",
+      "rsit_subcategory": "data_leak",
+      "rsit_secondary": [],
+      "evidence_level": "claimed",
+      "evidence_reason_es": "VECERT describe fragmentos atribuidos a x01x00, pero declara que su autenticidad y la intrusión no están confirmadas. La alerta no documenta comprobación independiente de los registros ni reconocimiento de VNET.",
+      "evidence_reason_en": "VECERT describes snippets attributed to x01x00 but states that their authenticity and the intrusion are unconfirmed. The alert documents neither independent checking of the records nor acknowledgement by VNET.",
+      "source_origins": {
+        "followup-vnet-vecert-x-20261029": "relay"
+      },
+      "actor_links": [
+        {
+          "attacker_id": "discovery-x01x00",
+          "action": "keep",
+          "incident_role": "facilitator",
+          "attribution_basis": "media_report",
+          "attribution_confidence": "low"
+        }
+      ],
+      "checked_sources": [
+        "followup-vnet-vecert-x-20261029"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "followup-vnet-vecert-x-20261029",
+          "quote": "The report contains JSON-formatted snippets that appear to expose internal records, including customer contracts, email addresses, phone numbers, and details regarding connectivity plans (VNET 200, VNET 600).",
+          "shows": "The relay describes apparent exposure through published snippets; it does not establish who extracted the records or their authenticity."
+        }
+      ],
+      "justification": "El efecto comunicado es la exposición de registros de abonados, de modo que corresponde data_leak sin convertir los campos descritos en datos autenticados. La publicación de un PoC atribuida al alias prueba únicamente el papel alegado de publicador; VECERT no le atribuye de forma explícita una extracción o intrusión ejecutada por él, por lo que §5 exige facilitator. La etiqueta investigador de VECERT y el detalle de campos JSON no convierten el relato en verificación independiente. El aviso de retirada en X tampoco constituye refutación del reclamo.",
+      "flags": [
+        "Original actor material not independently inspected; no alias merger inferred."
+      ]
+    },
+    {
+      "id": "thundernet-claim-2026-10-25",
+      "incident_type": "data_leak",
+      "rsit_category": "information_content_security",
+      "rsit_subcategory": "data_leak",
+      "rsit_secondary": [],
+      "evidence_level": "claimed",
+      "evidence_reason_es": "Los mensajes de Threads repiten una alegación de exposición de datos sin autenticar el video o los registros. El sitio oficial sólo ofrece contexto corporativo, y la ficha VECERT no pudo recuperarse.",
+      "evidence_reason_en": "The Threads posts repeat a data-exposure claim without authenticating the video or records. The official website supplies corporate context only, and the VECERT listing could not be retrieved.",
+      "source_origins": {
+        "thundernet-source-threads-report": "relay",
+        "thundernet-source-threads-qualification": "context",
+        "thundernet-source-threads-second-report": "relay",
+        "thundernet-source-vecert-12960": "relay",
+        "thundernet-source-official-identity": "context"
+      },
+      "actor_links": [],
+      "checked_sources": [
+        "thundernet-source-threads-report",
+        "thundernet-source-threads-qualification",
+        "thundernet-source-threads-second-report",
+        "thundernet-source-official-identity"
+      ],
+      "unreachable_sources": [
+        "thundernet-source-vecert-12960"
+      ],
+      "evidence": [
+        {
+          "source_id": "thundernet-source-threads-report",
+          "quote": "el atacante compartió un video de 42 segundos que muestra registros de suscriptores y clientes residenciales.",
+          "shows": "The reporter describes an actor-shared video; no independent authentication of subscriber records is reported."
+        },
+        {
+          "source_id": "thundernet-source-threads-qualification",
+          "quote": "El ataque no ha sido confirmado oficialmente por Thundernet ni por CONATEL.",
+          "shows": "This is the reporter’s qualification, not preserved words from the victim or regulator and not an official denial."
+        },
+        {
+          "source_id": "thundernet-source-threads-second-report",
+          "quote": "dejando expuesta la base de datos de usuarios, planes y servicios.. ya con esto es el 8vo ataque a plataformas Venezolanas por parte del mismo personaje.",
+          "shows": "A second post repeats the exposure allegation without explaining an independent verification; its campaign count is not adopted."
+        },
+        {
+          "source_id": "thundernet-source-official-identity",
+          "quote": "Nuestra cobertura de internet a través de fibra óptica abarca los Llanos, Centroccidente y la Capital.",
+          "shows": "The official site describes fibre connectivity, supporting telecommunications sector only; this is no acknowledgement of an incident."
+        }
+      ],
+      "justification": "La exposición de una base de usuarios es el efecto principal descrito por Threads, por lo que se usa data_leak aunque el acceso alegado carezca de validación. Dos relatos posiblemente derivados de un mismo anuncio no aportan corroboración independiente. La aclaración y las recomendaciones sobre CRM, SQL y API no son pruebas de causa ni declaraciones de la víctima. El sitio corporativo es contexto y no sostiene A. Se conserva la ausencia de actor_links: la divergencia de etiquetas del expediente no autoriza fusionar identidades o crear una atribución. La ficha de VECERT devolvió 403.",
+      "flags": [
+        "VECERT forum fetch returned HTTP 403.",
+        "Original video and records not authenticated; x01x00/x00x01x01 equivalence unresolved.",
+        "Official homepage initially arrived compressed; reran fetch.py with runtime curl --compressed support, without changing the fetch script."
+      ]
+    }
+  ],
+  "attackers": {
+    "followup-actor-n0n": {
+      "action": "keep",
+      "actor_form": "brand",
+      "motivation": "financial",
+      "actor_type": "unknown"
+    },
+    "followup-actor-revelations": {
+      "action": "keep",
+      "actor_form": "individual",
+      "motivation": "financial",
+      "actor_type": "unknown"
+    },
+    "followup-actor-justmyusername": {
+      "action": "keep",
+      "actor_form": "individual",
+      "motivation": "financial",
+      "actor_type": "unknown"
+    }
+  },
+  "victims": {
+    "followup-vnet-ve": "telecommunications",
+    "followup-inter-ve": "telecommunications",
+    "followup-unknown-govve-target": "government",
+    "victim-thundernet-ve": "telecommunications"
+  }
+}

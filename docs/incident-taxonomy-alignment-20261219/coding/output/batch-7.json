@@ -1,0 +1,1004 @@
+[
+ {
+  "id": "0c_9p24sq6-JtiM-Rxjqz",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Listado de Payload con 102 GB alegados; ninguna fuente describe el activo ni cifrado, por lo que no se codifica T1486."
+ },
+ {
+  "id": "Yb_FnBUQT8m13YftC7m1L",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "divulgación de una base de datos del Instituto de Previsión Social"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "PACE, SAMAN y NOMINA solo aparecen como recomendaciones de auditoría; no se codifican como activos."
+ },
+ {
+  "id": "MI2toi6FSKEMLPkCb8NE7",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "alegado acceso IDOR a un backend MongoDB"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1190",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "fRseAcET7Eon-IelmKGt6",
+     "quote": "the actor post alleges IDOR/MongoDB access, predictable ObjectIds"
+    },
+    "note": "Solo afirmación del actor (IDOR contra API/backend); sin validación técnica."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "defense-ddos-claim-2026-05-04",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-e83f09edbec3da784f0b3388",
+     "quote": "atribuye a ZxS3C cinco portales"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-e83f09edbec3da784f0b3388",
+     "quote": "hubo ataques DDoS coordinados en el puerto 443"
+    },
+    "note": "Reclamo difundido por monitor; tráfico e indisponibilidad no confirmados."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "laboratorio-vargas-2026-05",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las fuentes no describen sistema ni base de datos; víctima de identidad no resuelta."
+ },
+ {
+  "id": "y3gqgb0mfajM5DddGQAF4",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "FjYVAgpGTgvaWARHgPS-M",
+     "quote": "Full SAIME DB (35.2M)"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1190",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "FjYVAgpGTgvaWARHgPS-M",
+     "quote": "the post alleges API exploitation, IDOR/BOLA, API chaining and tunneling exfiltration"
+    },
+    "note": "Solo afirmación del actor (explotación de API/IDOR/BOLA); el 'tunneling exfiltration' no se codifica por falta de detalle."
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "Operación Hecatombe Venezuela",
+    "evidence": {
+     "where": "source",
+     "source_id": "FjYVAgpGTgvaWARHgPS-M",
+     "quote": "GordonFreeman publicly authored the bundled Operation Hecatombe claim"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "La descripción la denomina Operación Hecatombe Venezuela; otros textos usan OpHecatombeVzla."
+ },
+ {
+  "id": "46IsQOWu3K4CIxB9dTSwC",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-360net-vecert-x-20260705",
+     "quote": "the alleged assets include infrastructure documents, maps, permits, contracts, invoices and KMZ/DWG files"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "kqvO4WH3hsXzWVg3Pf32L",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "CQMo_lwoApxKuxdrpqE5w",
+     "quote": "FamilyBox.Store customer database containing 1.1 million records"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "hogares-patria-claim-2026-05-12",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La tarjeta solo asocia el dominio; ninguna fuente describe qué activo del portal habría sido afectado."
+ },
+ {
+  "id": "sHT52nWrOjrrm_Y6wGYHT",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "n7o42Qki7Dnasf1RFnT1I",
+     "quote": "MDGhost allegedly offered a database attributed to Consorcio Credicard"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "xI-WLDZtAkOK6KaI8NQG7",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Registros JSON/JPG de conductores sin sistema o base de datos descritos."
+ },
+ {
+  "id": "W4lrlzhOG90zuhbxGMPr5",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "base de datos de clientes atribuida a Movistar Venezuela"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "p5tNkLSwcRYS-w5hhzwqy",
+  "assets": [
+   {
+    "asset_type": "network_infrastructure",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "bGTN3tcj8rK4Rj3RH49u6",
+     "quote": "claims compromise of a UISP/Ubiquiti panel attributed to CANTV ABA Ultra"
+    }
+   },
+   {
+    "asset_type": "database",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "bGTN3tcj8rK4Rj3RH49u6",
+     "quote": "DATABASE CANTV ABA ULTRA Venezuela 2026"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Panel UISP de gestión de red ISP y dispositivos OLT/GPON; la amenaza de sabotaje es prospectiva y no se codifica como efecto."
+ },
+ {
+  "id": "contraloria-estado-barinas-shell-box-market-access-listing-2026-05-21",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "oferta de acceso web no autorizado a contraloriaestadobarinas.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "No se codifica web shell (T1505.003): la descripción indica que no se confirma que existiera; los enlaces SEO de octubre no están vinculados."
+ },
+ {
+  "id": "8_1kCyIXV34fmssOe8chK",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "'Infraestructura militar' genérica sin sistema o corpus identificado."
+ },
+ {
+  "id": "el-nacional-vleakz-ddos-cms-credentials-2026-05-26",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "La caída de elnacional.com"
+    }
+   },
+   {
+    "asset_type": "email",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-45e94c40f13ffc7ec138ed18",
+     "quote": "supuesto acceso a correo/credenciales CMS"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-45e94c40f13ffc7ec138ed18",
+     "quote": "alleged denial-of-service attack and credential theft"
+    },
+    "note": "Interpretación del monitor sobre un reclamo del actor; causa de la caída no confirmada."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/unauthorised_information_access",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-775f43fb84b4c7fd2b4d05ba",
+     "quote": "tener acceso a datos/correos de periodistas"
+    }
+   }
+  ],
+  "note": "El uso de credenciales para ingresar al CMS no está en el texto de las fuentes (solo en la descripción) y la fuente lo marca no confirmado; no se codifica T1078."
+ },
+ {
+  "id": "VlEwvjCBWzWWVaXuVCKP2",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Listado de TheGentlemen sin activo descrito ni evidencia de cifrado; no se codifica T1486."
+ },
+ {
+  "id": "cn6r31fd9pAfncxYnCb30",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "divulgación gratuita de una base de datos del SENIAT"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "gianbo-fireworks-2026-06",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-ae5a96361f0314a07c126d08",
+     "quote": "Gianbo Fuegos Artificiales Distributor Database Allegedly Offered for Sale"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "tourism-ministry-2026-06",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-b11bff305518f79c7758fd25",
+     "quote": "Tourism Ministry Database Allegedly Offered for Sale"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "0C95VXPGeZUF9-KR3umCV",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "base de datos de registro cooperativo atribuida a SUNACOOP"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "Wsjt1BbW2PvA7Ck3Ue65K",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "base de datos de clientes atribuida a Digitel"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "mSbWQM0bLBm_nDhFKDGFT",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "registro nacional de tránsito atribuido al INTT"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "tu67M26YKuaan8PUYVc5t",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "Un supuesto compromiso total de un sistema gubernamental"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La extracción vía 'API de consulta' no describe explotación ni credenciales; no se codifica técnica."
+ },
+ {
+  "id": "8c78HnmxiRUBx5-hUevvP",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sistema municipal de administración tributaria atribuido a SAMATH Heres"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "YG6r6aiURg85ffqxLrVbe",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "extracción de la base de datos de la Plataforma de Oro Soberano"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las hipótesis de VECERT sobre servidores perimetrales no son método declarado; no se codifica técnica."
+ },
+ {
+  "id": "mining-ministry-l4tamfuck3r-2026-06-21",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "source-mining-dailydarkweb-20260621",
+     "quote": "Venezuela Ministry of Mining Database Allegedly Compromised"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "mppsp-l4tamfuck3r-2026-06-22",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "datos de empleados del sistema de registro del Ministerio"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "siverc-malconguerra2-2026-06-22",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "plataforma SIVERC de registro y control sanitario"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "banavih-dataset-sale-2026-06-23",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "oferta de la base de datos completa de BANAVIH"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "inces-j1nx5-data-sale-2026-06-24",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "inces-j1nx5-data-sale-2026-06-24-source-1",
+     "quote": "J1NX5 claims an INCES database is for sale"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "tax-stamp-malconguerra2-2026-07-03",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "source-taxstamp-vecert-x-20260703",
+     "quote": "alleged Venezuela tax-stamp database sale"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "inea-database-sale-2026-07-13",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-345d0875fd8fba90136520eb",
+     "quote": "Aquatic Spaces database allegedly offered for sale"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La descripción menciona OpHecatombeVzla en una recapitulación, pero ningún texto de fuente almacenado lo vincula; no se enlaza la campaña."
+ },
+ {
+  "id": "education-400k-claim-2026-07-20",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Alerta automatizada sin sistema ni base descritos."
+ },
+ {
+  "id": "kfc-vleakz-claim-2026-07-20",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Dump alegado sin sistema identificado; las plataformas de entrega solo describen dónde se registraron los usuarios."
+ },
+ {
+  "id": "insopesca-64gb-documents-claim-2026-07-21",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-b5b216972afe7399d6a32b7a",
+     "quote": "habría obtenido 64 GB de documentos escaneados con información sensible"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "unnamed-venezuela-equipment-supplier-rdp-2026-07-24",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-987cdc62be355f190757afa8",
+     "quote": "ofrece acceso remoto a la red de una empresa venezolana de equipos"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1133",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-987cdc62be355f190757afa8",
+     "quote": "oferta alegada de acceso RDP a proveedor venezolano no identificado"
+    },
+    "note": "Oferta de acceso RDP difundida por un monitor; acceso no validado."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "credix-sale-claim-2026-07-29",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Registros de clientes sin sistema o base de datos descritos en las fuentes de julio."
+ },
+ {
+  "id": "pedidosya-credentials-2026-08-01",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-33571ad497f1f899aeeb014c",
+     "quote": "EsqueleSquad afirmaba haber publicado una base asociada a PedidosYa"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "saime-foreign-ids-2026-08",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-d1362f3f013852b7d286270c",
+     "quote": "massive exfiltration of SAIME registry data"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La recomendación sobre API no se convierte en vector ni técnica."
+ },
+ {
+  "id": "bolipuertos-saime-28-30m-2026-08",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "compromiso y acceso root a un entorno asociado a extranet.bolipuertos.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Acceso root alegado por el vendedor sin método; las medidas preventivas no prueban webshell; no se codifica técnica."
+ },
+ {
+  "id": "saime-claim-2026-08-21",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-0b04771a0584b60910302b3b",
+     "quote": "SAIME citizen database allegedly leaked"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "dark-caracal-venezuela-comms-2026-06",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sistemas de una organización de comunicaciones venezolana no identificada"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1566",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-3be8f307972f84668a896018",
+     "quote": "Explica el fundamento inferencial de phishing y la falta del correo/SVG original"
+    },
+    "note": "Phishing (probablemente por SVG) inferido por Arctic Wolf; no recuperó el correo ni el SVG, por eso se usa la técnica padre."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El fallback C2 vía contrato de Ethereum es una capacidad no demostrada en esta intrusión; la campaña Bandidos de ESET es contexto de 2021 no vinculado."
+ },
+ {
+  "id": "patria-claim-2026-09-02",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "adquisición de una base del Carnet de la Patria"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "pnb-cutzinger-2026-09-04",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La fuente no precisa volumen, campos ni sistema."
+ },
+ {
+  "id": "seguros-la-occidental-gunra-claim-2026-09-04",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Listado de Gunra sin cifrado ni activo confirmado; webpage.laoccidental.com se nombra en el listado, no como sistema afectado."
+ },
+ {
+  "id": "culture-photos-claim-2026-09-07",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-cb0e1f66e720cf046f6a519b",
+     "quote": "reclama 26.360 JPG/4,7 GB contra el ministerio"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Repositorio de origen declarado desconocido."
+ },
+ {
+  "id": "guaicaipuro-claim-2026-09-14",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-74643159f33a7c318df9eb7d",
+     "quote": "184K+ records and confidential documents"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Archivos JSON y PDF sin sistema descrito."
+ },
+ {
+  "id": "netuno-claim-2026-09-14",
+  "assets": [
+   {
+    "asset_type": "network_infrastructure",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-20f56275e22bec9a91baece6",
+     "quote": "afirma haber comprometido infraestructura relacionada con NetUNO"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Claves de autenticación y paneles aparecen como datos expuestos, no como método de acceso."
+ },
+ {
+  "id": "venezuela-creditcard-270k-claim-2026-09-17",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-25ff7e65e405498741371d92",
+     "quote": "anuncian una base de datos de Venezuela de ‘270K’"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "followup-inter-n0n-data-listing-2026-09-18",
+  "assets": [
+   {
+    "asset_type": "network_infrastructure",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "socradar-n0n-exposed-workspace-20261028",
+     "quote": "instancias de Cisco Firepower Management Center de un ISP venezolano"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1486",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "socradar-n0n-exposed-workspace-20261028",
+     "quote": "cifrar volúmenes con OpenSSL"
+    },
+    "note": "SOCRadar documenta guiones del operador para cifrar volúmenes de un ISP venezolano; ejecución efectiva contra Inter no demostrada."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "availability/outage",
+    "evidence": {
+     "where": "source",
+     "source_id": "socradar-n0n-dark-web-profile-20261112",
+     "quote": "la interrupción de red contra el ISP venezolano Inter"
+    }
+   }
+  ],
+  "note": "SOCRadar sitúa el caso 'dentro de la campaña de n0n', sin nombre de operación; no se enlaza campaña. La descripción aún no refleja la interrupción reportada por SOCRadar."
+ },
+ {
+  "id": "multi-country-telecom-tv-zamora-2026-09",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Colección multipaís que no asigna artefactos a TV Zamora; activo no determinable."
+ },
+ {
+  "id": "ucab-credentials-2026-09-20",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "colección de accesos de administración de WordPress que menciona al portal de Talento Humano de la UCAB"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Exposición de credenciales sin uso demostrado; no se codifica T1078."
+ },
+ {
+  "id": "pnb-new-listing-2026-09-29",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-08dd6b7ce01647dec2b0dd3a",
+     "quote": "POLICÍA NACIONAL BOLIVARIANA (PNB) DATABASE ALLEGEDLY LEAKED"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "vecert-patria-terroahover-claim-2026-09-30",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Título 'SISTEMA PATRIA VENEZUELA' sin sistema o base de datos descritos."
+ }
+]

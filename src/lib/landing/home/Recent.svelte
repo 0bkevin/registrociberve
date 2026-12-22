@@ -1,15 +1,16 @@
 <script lang="ts">
 	/**
 	 * Latest documented incidents hanging directly from the vertical thread,
-	 * with Actor → Target links, source count and review status.
+	 * with Actor → Target links, source count and evidence level.
 	 */
 	import { ArrowRight } from '@lucide/svelte';
 
-	import { formatDate } from '$lib/i18n';
+	import { formatDate, typeLabel } from '$lib/i18n';
 	import { localizedPath } from '$lib/seo';
 	import EntityMark from '$lib/components/EntityMark.svelte';
+	import EvidenceBadge from '$lib/components/EvidenceBadge.svelte';
 	import type { LandingData } from '$lib/landing/types';
-	import { incidentTypeName, reveal, tierOf, type EvidenceTier } from '$lib/landing/helpers';
+	import { reveal } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import Node from './Node.svelte';
 	import Section from './Section.svelte';
@@ -17,28 +18,13 @@
 	let { data }: { data: LandingData } = $props();
 	const l = useLocale();
 
-	const byId = $derived(new Map(data.incidents.map((it) => [it.id, it])));
-	const rows = $derived(
-		data.recent.slice(0, 6).map((r) => {
-			const full = byId.get(r.id);
-			const tier: EvidenceTier = full ? tierOf(full) : r.evidence_count > 0 ? 'sourced' : 'none';
-			return { ...r, tier };
-		})
-	);
+	const rows = $derived(data.recent.slice(0, 6));
 	let hot = $state<string | null>(null);
-
-	const tierBadge = (t: EvidenceTier) => {
-		if (t === 'official') return l.L('Comunicado oficial', 'Official statement');
-		if (t === 'verified') return l.L('Revisado', 'Reviewed');
-		if (t === 'sourced') return l.L('Fuentes públicas', 'Public sources');
-		return null;
-	};
 </script>
 
 <Section title={l.t.recent.heading}>
 		<ol class="mt-14 space-y-10 sm:mt-16">
 			{#each rows as it (it.id)}
-				{@const badge = tierBadge(it.tier)}
 				<li class="entry relative" {@attach reveal()}>
 					<span class="anchor h-6 md:h-[1.9rem]"><Node size="sm" on={hot === it.id} /></span>
 					<time class="date tnum text-[13px] font-semibold text-muted-foreground">{formatDate(it.incident_date, l.lang) ?? l.t.recent.undated}</time>
@@ -53,24 +39,13 @@
 						<span class="block text-lg leading-snug font-semibold tracking-[-0.02em] text-balance text-foreground transition-colors duration-150 group-hover:text-brand sm:text-[1.6rem] sm:leading-[1.2] sm:tracking-[-0.03em]">{it.title}</span>
 
 						<span class="mt-2.5 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px]">
-							<span class="font-medium text-brand">{incidentTypeName(it.incident_type, l.lang)}</span>
+							<span class="font-medium text-brand">{typeLabel(it.incident_type, l.lang)}</span>
 							{#if it.evidence_count > 0}
 								<span class="tnum text-xs text-muted-foreground">
 									· {it.evidence_count} {it.evidence_count === 1 ? l.L('fuente', 'source') : l.L('fuentes', 'sources')}
 								</span>
 							{/if}
-							{#if badge}
-								<span
-									class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold {it.tier === 'official'
-										? 'bg-brand text-primary-foreground'
-										: it.tier === 'verified'
-											? 'bg-brand/12 text-brand'
-											: 'bg-muted text-muted-foreground'}"
-								>
-									{#if it.tier !== 'sourced'}<span class="size-1.5 rounded-full {it.tier === 'official' ? 'bg-primary-foreground' : 'bg-brand'}"></span>{/if}
-									{badge}
-								</span>
-							{/if}
+							<EvidenceBadge level={it.evidence_level} lang={l.lang} />
 						</span>
 
 						<span class="mt-2.5 flex min-w-0 flex-col gap-1.5 text-[13px] text-muted-foreground sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">

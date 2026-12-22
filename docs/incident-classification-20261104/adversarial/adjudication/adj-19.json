@@ -1,0 +1,1 @@
+{ "batch": "19", "default": "accept", "decisions": {}, "note": "All changes accepted after review; availability subtypes are finalised by the global RSIT normalisation pass (outage = non-malicious/unknown cause; dos = claimed or acknowledged attack without stated mechanism; ddos = distributed flooding stated)." }

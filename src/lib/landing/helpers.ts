@@ -4,7 +4,7 @@
  */
 import type { Attachment } from 'svelte/attachments';
 
-import { actorTypeLabel, incidentCategoryLabel, sectorLabel, typeLabel } from '$lib/i18n';
+import { actorTypeLabel, incidentCategoryLabel, sectorLabel } from '$lib/i18n';
 import type { Lang } from '$lib/ui';
 import type { RegistryIncident } from '$lib/landing/types';
 
@@ -139,39 +139,7 @@ export function enter(margin = '0px 0px -22% 0px'): Attachment<HTMLElement> {
 	};
 }
 
-const EXTRA_INCIDENT_TYPES: Record<string, [es: string, en: string]> = {
-	unauthorised_access_to_information_systems: ['Acceso no autorizado a sistemas', 'Unauthorised access to systems'],
-	unauthorised_financial_transaction: ['Transacción financiera no autorizada', 'Unauthorised financial transaction'],
-	unauthorised_deletion_or_destruction_of_information_claimed: ['Borrado de información reclamado', 'Claimed deletion of information'],
-	phishing_via_dns_redirection: ['Suplantación por redirección DNS', 'Phishing via DNS redirection'],
-	website_compromise_or_malicious_redirection: ['Sitio comprometido o redirección maliciosa', 'Website compromise or malicious redirection'],
-	website_defacement_and_social_media_account_takeover: ['Desfiguración web y robo de cuentas', 'Defacement and account takeover'],
-	website_outage_with_public_content_loss: ['Caída de sitio con pérdida de contenido', 'Website outage with content loss'],
-	social_media_account_takeover_campaign: ['Campaña de robo de cuentas', 'Account takeover campaign'],
-	social_media_account_takeover_and_digital_harassment: ['Robo de cuentas y acoso digital', 'Account takeover and harassment'],
-	sim_swap_social_media_account_takeover: ['Robo de cuentas por SIM swap', 'SIM-swap account takeover'],
-	remote_access_trojan_spyware_campaign: ['Campaña de troyano espía', 'Spyware RAT campaign'],
-	spyware_remote_access_trojan: ['Troyano de acceso remoto espía', 'Spyware remote access trojan'],
-	destructive_malware_wiper: ['Malware destructivo (wiper)', 'Destructive wiper malware'],
-	banking_platform_outage_or_service_disruption: ['Caída de plataforma bancaria', 'Banking platform outage'],
-	telecommunications_service_outage: ['Caída de telecomunicaciones', 'Telecommunications outage'],
-	multi_site_government_web_attacks: ['Ataques a varios sitios del Estado', 'Attacks on several government sites'],
-	selective_isp_blocking: ['Bloqueo selectivo por proveedores', 'Selective ISP blocking'],
-	dns_blocking_or_selective_website_blocking: ['Bloqueo DNS o de sitios web', 'DNS or website blocking'],
-	route_leak: ['Fuga de rutas', 'Route leak'],
-	brand_or_domain_impersonation: ['Suplantación de marca o dominio', 'Brand or domain impersonation'],
-	impersonation_or_false_copyright_complaint: ['Suplantación o denuncia falsa de derechos', 'Impersonation or false copyright claim'],
-	covert_cyber_operation_service_disruption: ['Operación encubierta con interrupción', 'Covert operation with disruption'],
-	national_power_outage_disputed_cyberattack_claim: ['Apagón con ciberataque en disputa', 'Blackout with disputed cyberattack claim'],
-	reported_security_weakness: ['Debilidad de seguridad reportada', 'Reported security weakness']
-};
-
-export const incidentTypeName = (value: string | null | undefined, lang: Lang) => {
-	const e = value ? EXTRA_INCIDENT_TYPES[value] : undefined;
-	return e ? e[lang === 'es' ? 0 : 1] : typeLabel(value, lang);
-};
-
-// ── Evidence & completeness helpers ─────────────────────────────────────────
+// ── Impact & completeness helpers ───────────────────────────────────────────
 
 const isKnownValue = (v: string | null | undefined) => !!v && v !== 'unknown' && v !== 'undetermined';
 
@@ -182,8 +150,8 @@ export type FieldKey =
 	| 'sector'
 	| 'actor'
 	| 'attribution'
-	| 'severity'
-	| 'vector'
+	| 'scope'
+	| 'asset'
 	| 'impact';
 
 export const COMPLETENESS_FIELDS: {
@@ -198,8 +166,8 @@ export const COMPLETENESS_FIELDS: {
 	{ key: 'sector', es: 'Sector', en: 'Sector', known: (i) => isKnownValue(i.sector) },
 	{ key: 'actor', es: 'Actor', en: 'Actor', known: (i) => !!i.actor_id },
 	{ key: 'attribution', es: 'Atribución', en: 'Attribution', known: (i) => isKnownValue(i.attribution_confidence) },
-	{ key: 'severity', es: 'Severidad', en: 'Severity', known: (i) => isKnownValue(i.severity) },
-	{ key: 'vector', es: 'Vector', en: 'Vector', known: (i) => isKnownValue(i.vector) },
+	{ key: 'scope', es: 'Alcance', en: 'Scope', known: (i) => isKnownValue(i.affected_scope) },
+	{ key: 'asset', es: 'Activo', en: 'Asset', known: (i) => isKnownValue(i.asset_type) },
 	{
 		key: 'impact',
 		es: 'Impacto',
@@ -208,9 +176,9 @@ export const COMPLETENESS_FIELDS: {
 	}
 ];
 
-export type EvidenceTier = 'official' | 'verified' | 'sourced' | 'none';
-export const tierOf = (i: RegistryIncident): EvidenceTier =>
-	i.official ? 'official' : i.verified ? 'verified' : i.sources > 0 ? 'sourced' : 'none';
+export const SERVICE_IMPACTS = ['loss_of_control', 'disrupted', 'degraded', 'potential', 'none', 'unknown'];
+export const hasServiceImpact = (i: RegistryIncident) =>
+	['loss_of_control', 'disrupted', 'degraded'].includes(i.critical_service_impact ?? '');
 
 // ── Actor → category → sector flow model & Sankey geometry ──────────────────
 
@@ -367,6 +335,7 @@ export function flowNameOf(dim: Dim, key: string, lang: Lang): string {
 	if (key === UNKNOWN) return lang === 'es' ? 'Sin identificar' : 'Unidentified';
 	if (dim === 'actor') return actorTypeLabel(key, lang);
 	if (dim === 'category') return SHORT_CATEGORY[lang][key] ?? incidentCategoryLabel(key, lang);
+	if (key === 'government') return lang === 'es' ? 'Gobierno' : 'Government';
 	return sectorLabel(key, lang);
 }
 

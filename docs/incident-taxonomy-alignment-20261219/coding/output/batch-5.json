@@ -1,0 +1,984 @@
+[
+ {
+  "id": "F1hvIk3Wg50zmMramqEme",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público abae.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "#TangoDown/#WebSatelite no se tratan como campaña (no agrupan incidentes en el texto) y la fuente dice que el post no afirma DDoS; la campaña atribuida a Anonymous del 1 de agosto es contexto separado."
+ },
+ {
+  "id": "8rjZaXN-JdXtSEG_Kd5jp",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Listado LockBit sin activo, cifrado ni método descritos."
+ },
+ {
+  "id": "presidencia-renewed-outage-claim-2024-08-30",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "nueva interrupción del portal de la Presidencia"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "CyberHuntersOp/Anonymous se tratan como etiquetas de actor, no como campaña nombrada; no se describe método de la caída."
+ },
+ {
+  "id": "digitel-third-cyberattack-claim-2024-09-02",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La fuente sobre #OpVenezuela es contexto general y no vincula este reclamo con la campaña."
+ },
+ {
+  "id": "0tlBPLgtSrY4b5oMNZAqK",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "presunto acceso a una red militar venezolana"
+    }
+   },
+   {
+    "asset_type": "documents",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "LANsjp0WQ4ovrzZDW2jCc",
+     "quote": "two apparent military compensation/payroll documents"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Activos según el reclamo del actor; ni red ni documentos están autenticados."
+ },
+ {
+  "id": "pdvsa-ddos-claim-2024-08-13-to-09-03",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-fb05460b66b3dd44133a243c",
+     "quote": "la web oficial de PDVSA fue nuevamente objetivo de ataques DDoS"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-fb05460b66b3dd44133a243c",
+     "quote": "la web oficial de PDVSA fue nuevamente objetivo de ataques DDoS"
+    },
+    "note": "DDoS es una caracterización del relay VenariX; el post del actor no dice DDoS."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "intrusions/system_compromise",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-5b75908bbad448057062f330",
+     "quote": "afirma caída, sistemas comprometidos y operaciones detenidas"
+    }
+   }
+  ],
+  "note": "El compromiso de sistemas es sólo afirmación del actor; la fuente de #OpVenezuela no nombra a PDVSA, por lo que no se vincula campaña."
+ },
+ {
+  "id": "venezuela-data-claim-2024-10-02",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El reclamo no identifica entidad, sistema ni corpus."
+ },
+ {
+  "id": "iiwunlOOwoRd-OiN89pXM",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "apparent GitLab instance controlador.mincyt.gob.ve"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1213.003",
+    "tactic": "collection",
+    "evidence": {
+     "where": "source",
+     "source_id": "se9Gb7kBdICvlO23fiPqD",
+     "quote": "@yefrey_so publicly thanked @Mincyt_VE for the code"
+    },
+    "note": "Sólo insinuación del actor más capturas de repositorios; la fuente dice que no se demuestra descarga de código."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Vector de acceso desconocido; no se codifica T1078 porque las capturas no distinguen credenciales legítimas o comprometidas."
+ },
+ {
+  "id": "venezuela-government-website-access-sale-2024-10-16",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "venta de acceso a un sitio web gubernamental venezolano no identificado"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Oferta de acceso sin método; no se transfieren webshell/C2 de la oferta del 18 de octubre."
+ },
+ {
+  "id": "ddw-agriculture-government-domain-access-2024-10-18",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-7e677c9148935a6ca6b15650",
+     "quote": "acceso inicial a un dominio gubernamental del sector agrícola venezolano"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1505.003",
+    "tactic": "persistence",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-3b6aa3410b987e6681e3f8f9",
+     "quote": "tipo de acceso Webshell/C2"
+    },
+    "note": "Tipo de acceso alegado por el vendedor en el anuncio; no validado."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Dominio no identificado; webshell es afirmación del anuncio."
+ },
+ {
+  "id": "apjDVNLwF8JrAcYON7jGY",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sistema estatal de nómina militar"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las fuentes discrepan entre acceso remoto y sabotaje con agentes en tierra; no se codifica técnica."
+ },
+ {
+  "id": "GmGA6k4ecCgd-iqERNEr6",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Identidad de la víctima ambigua; ningún activo ni método descrito."
+ },
+ {
+  "id": "x6g47Hnsww7c61Fvzux1L",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "Una supuesta filtración de la base de datos de CANGURO C.A."
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "yDe8rVkO47Pc8XPtqUHk5",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El reclamo de 230 GB no describe activo ni cifrado."
+ },
+ {
+  "id": "sgf5Vxt1KYeSkhSxSgcue",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-lamundial-redpacket-20260705",
+     "quote": "an explicitly AI-generated summary alleges a database"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La base de datos sólo aparece en un resumen generado por IA de RedPacket; confianza muy baja."
+ },
+ {
+  "id": "Rcx-WXjotD5VOXd0y6Lxz",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las 26 partes listadas no identifican sistema ni tipo de archivo; no se codifica cifrado."
+ },
+ {
+  "id": "government-access-claim-2024-12-31",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-f9f7c65d59857e22063e92e0",
+     "quote": "rótulo Database Access / Venezuela Government"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "yC9mE1ejGFUg0IC43kjrQ",
+  "assets": [
+   {
+    "asset_type": "email",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "acceso al correo del Cuerpo de Policía Nacional Bolivariana"
+    }
+   },
+   {
+    "asset_type": "documents",
+    "primary": false,
+    "evidence": {
+     "where": "description",
+     "quote": "un listado local de documentos"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/unauthorised_information_access",
+    "evidence": {
+     "where": "source",
+     "source_id": "yGyYohByU0r_A6hPrrkUt",
+     "quote": "the post alleges confidential-information leakage, institutional-email access and a RAR file"
+    }
+   }
+  ],
+  "note": "La captura de credenciales no se codifica como T1078 porque no se describe su uso para acceder."
+ },
+ {
+  "id": "ok0hkugef_sg0tJv6QCs0",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Listado de Akira sin activo ni método; paneles de infostealers son contexto separado."
+ },
+ {
+  "id": "primero-justicia-2024-followup",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "plataforma interna SORE de Primero Justicia"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las credenciales publicadas permitían autenticarse, pero la fuente dice que el mecanismo inicial no está determinado; no se codifica T1078."
+ },
+ {
+  "id": "qTsNEjBgSvQruOcZPuepR",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "Una supuesta base de números telefónicos de Digitel"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "datalink-records-sale-2025-03-14",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-421152cb868696ac8668326c",
+     "quote": "actor Empire, Datalink, database breach"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "wxNW_F-CnDGVwIoTMux9c",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "un documento aparente de Bolivariana de Puertos"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Víctima ambigua y reclamos de Babuk2 disputados; el documento es sólo una muestra aparente. No se codifica cifrado."
+ },
+ {
+  "id": "pnb-officers-db-claim-2025-04-10",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-def59b8712a372f2986cf1d7",
+     "quote": "alegación de base de datos de funcionarios PNB"
+    }
+   },
+   {
+    "asset_type": "internal_system",
+    "primary": false,
+    "evidence": {
+     "where": "description",
+     "quote": "acceso activo a sistemas con posibilidad de manipular archivos"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "intrusions/system_compromise",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-def59b8712a372f2986cf1d7",
+     "quote": "supuesto acceso activo con oferta privada"
+    }
+   }
+  ],
+  "note": "El acceso activo es parte del mismo reclamo no verificado."
+ },
+ {
+  "id": "zQ-WNupgcJNafnEQ5mj8X",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row249-darkwebinformer-x",
+     "quote": "headed MOVISTAR VENEZUELA DATABASE"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Contenido verificado por VE sin Filtro pero origen en sistemas de Movistar no confirmado."
+ },
+ {
+  "id": "saime-documents-sale-2025-05-01",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "Una supuesta venta de documentos de ciudadanos venezolanos"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "7yMwfsCCQqnhIiKY5JvdB",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Reclamo de 30 GB sin activo ni método descritos."
+ },
+ {
+  "id": "xOkfzaH2hlJhkrEkMEFh0",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Reclamo de 70 GB sin activo ni método descritos."
+ },
+ {
+  "id": "bpA4xfL2qhFtWkbVUD4Wh",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "jAN7GShavOfRnOERLhoe4",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "upel-el-farado-2025-05-28",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "bcv-employee-medical-records-2025-06-10",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-d704488cf695d9749407b86b",
+     "quote": "menciona citas, identificaciones, tarjetas gubernamentales y documentos de tratamiento"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "ddw-zinli-100k-2025-06-27",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "Una supuesta base de datos de Zinli"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "AdGPxFaW1lzp3ODk2XZFQ",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "Las fallas de acceso a BNC APP y BNCNET"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Canales de banca en línea; la supuesta intrusión de Qilin proviene de fuentes anónimas vía VenariX y no se codifica como efecto secundario ni técnica."
+ },
+ {
+  "id": "W0C0xpPx9zGgWKjdL7i0G",
+  "assets": [
+   {
+    "asset_type": "network_infrastructure",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "UISP network-management panel claimed"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El bloqueo de servicios es reclamo del actor sin método; no se codifica técnica."
+ },
+ {
+  "id": "bI76alojvvyLk_tcPhHe_",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "vly8iob90Fuf6M27AisJc",
+     "quote": "sole image shows only mppre.gob.ve timing out with ERR_CONNECTION_TIMED_OUT"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Sólo un timeout del sitio; no se establece método ni efecto."
+ },
+ {
+  "id": "wcAQHylD5wbWVfmaup-69",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las técnicas generales del grupo en SOS no son específicas de esta víctima."
+ },
+ {
+  "id": "KddkP6mISkqkJQgIZhvs3",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1657",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "fCWFBrhph2hocKhVcuTT1",
+     "quote": "says municipal financial resources were subtracted"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El activo es una cuenta bancaria municipal, sin categoría equivalente; método no publicado."
+ },
+ {
+  "id": "pcsfoOIJN7m2d4mOfQzfZ",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "Ln2-z5vZlHF_OtDkHZR6p",
+     "quote": "notalive atribuyó una supuesta base de datos al Gobierno Bolivariano de Venezuela"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "7kusJF8Bj2OB79vQzvp0C",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "EPi-vZOyNrl1tbk3VT2Ap",
+     "quote": "reports an alleged 76.5 MB IVOO database dump offered for USD 500"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "zFDq1lOrlksdsQv29iOEt",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "Un supuesto archivo .txt de la Universidad de Carabobo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "Ux61fXwe7BKhOyV819E4g",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "YAgw_eo4-h0swB4zTV7no",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "nkXNiLzRguPwWOuG4RvD8",
+     "quote": "the post claims an exclusive Venezuelan government database dump of 18,888 lines"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "8pTQQTWU42StNDDDoTFqd",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "IsCNBhRbph8jfpuSyZXrO",
+     "quote": "the exact public thread title says WP-LOGIN, www.ipasme.gob.ve and Admin WP Login"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Oferta de login administrativo sin prueba de uso; no se codifica T1078."
+ },
+ {
+  "id": "rPyrjUP4sQsDUrxICc576",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "formatos JSON/TXT/PNG/JPG/BMP"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La alegación de robo de sistemas internos de VECERT (enero 2026) no se transfiere a este reclamo."
+ },
+ {
+  "id": "hmCHt9azYwsS4glqtZiNw",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "h3U3sUqylHXLU1wMZSW0w",
+     "quote": "the exact HvcKMvsoneria33 post names sigdme.desarrollominero.gob.ve and claims a data leak"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Plataforma web SIGDME nombrada como origen; la captura sólo muestra su pantalla de inicio de sesión."
+ },
+ {
+  "id": "bGTC2o7fJirGLxWk_LbO4",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "15,2 GB en TXT/JPG alegados"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Los hashtags OpVzla/MaduroDown aparecen sólo en un reclamo anterior distinto (contexto), por lo que no se vincula campaña."
+ },
+ {
+  "id": "aNllpBe1_T6ztaV7wCyzg",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "amJugYO_ndW6edZmZk7IJ",
+     "quote": "preserves the exact KFC Venezuela Customer & Order Database Leak title"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "jnoyQLY6hhp1iaMNxdgby",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Los TTP generales de DragonForce no se atribuyen a este caso."
+ },
+ {
+  "id": "Y30st5avYxNuYezJU1Xs-",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "BneUJcZ4qRoJgwtsRANy-",
+     "quote": "the post alleges 423,000 CSV lines and 110 MB"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "560eMcWQgGkFvLRncyAXL",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "be3d5Tpw5VzGu0bPwPJnc",
+     "quote": "current link landing names Data Militar Venezuela.rar, displays 274.68 MB"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "eK5BJtAAjsb4kUVuZREJP",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "cRrDNC2fk49h6SDvYzOPt",
+     "quote": "Bolivarian National Police Database 27k Images + .txt With ID Numbers And Full Names"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El título del actor dice Database; el contenido alegado son imágenes y un TXT."
+ },
+ {
+  "id": "4DQGugr_eqxpE6RfHOe7o",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1486",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "MjdcYbgHbgV2y7PhPE8lL",
+     "quote": "screenshot visibly shows category Encrypted"
+    },
+    "note": "Sólo la etiqueta Encrypted de la página del actor; cifrado no verificado."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/data_leak",
+    "evidence": {
+     "where": "source",
+     "source_id": "MjdcYbgHbgV2y7PhPE8lL",
+     "quote": "a 50 Gb disclosure and Financial data/Customer's data labels"
+    }
+   }
+  ]
+ },
+ {
+  "id": "DyWzqbdc8diOkObs8RI_z",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row274-0zone-daily",
+     "quote": "involving the Venezuelan Patria platform"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Origen en Plataforma Patria sólo alegado por el vendedor."
+ },
+ {
+  "id": "W1NaT2JPiU9DW5LfA4FpZ",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "zadvZYEfCqhwwSK_FjFSz",
+     "quote": "post claims CSV, PNG and PDF formats, 62 GB compressed and 102,000 information lines"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ }
+]

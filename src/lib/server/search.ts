@@ -61,7 +61,7 @@ export async function searchAll(
 				SELECT
 					i.id::text AS id,
 					i.title,
-					c.subcategory AS incident_type,
+					i.incident_type::text AS incident_type,
 					COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)::text AS date,
 					(
 						SELECT iv.name
@@ -75,11 +75,27 @@ export async function searchAll(
 				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				WHERE
 					(COALESCE(i.title, '') || ' ' || COALESCE(i.description, '')) ILIKE ${pat}
-					OR concat_ws(' ', c.category, c.subcategory) ILIKE ${pat}
+					OR concat_ws(' ', i.incident_type, c.category, c.subcategory) ILIKE ${pat}
 					OR EXISTS (
-						SELECT 1 FROM registry_incident_primary_vectors vec
-						WHERE vec.incident_id = i.id
-							AND concat_ws(' ', vec.vector, vec.vector_detail) ILIKE ${pat}
+						SELECT 1 FROM registry_incident_classifications cls
+						WHERE cls.incident_id = i.id
+							AND concat_ws(' ', cls.category, cls.subcategory) ILIKE ${pat}
+					)
+					OR EXISTS (
+						SELECT 1 FROM registry_incident_assets asset
+						WHERE asset.incident_id = i.id
+							AND asset.asset_type::text ILIKE ${pat}
+					)
+					OR EXISTS (
+						SELECT 1 FROM registry_incident_attack_techniques tech
+						WHERE tech.incident_id = i.id
+							AND concat_ws(' ', tech.attack_id, tech.attack_name, tech.tactic) ILIKE ${pat}
+					)
+					OR EXISTS (
+						SELECT 1 FROM registry_incident_campaigns camp_link
+						JOIN campaigns camp ON camp.id = camp_link.campaign_id
+						WHERE camp_link.incident_id = i.id
+							AND concat_ws(' ', camp.name, camp.aliases::text) ILIKE ${pat}
 					)
 					OR EXISTS (
 						SELECT 1 FROM registry_incident_victims iv

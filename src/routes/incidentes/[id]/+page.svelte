@@ -6,6 +6,7 @@
 		CalendarDays,
 		Clock,
 		ExternalLink,
+		Flag,
 		Globe,
 		Info,
 		ShieldAlert,
@@ -14,6 +15,7 @@
 
 	import ChipList from '$lib/components/ChipList.svelte';
 	import EntityMark from '$lib/components/EntityMark.svelte';
+	import EvidenceBadge from '$lib/components/EvidenceBadge.svelte';
 	import ExpandableText from '$lib/components/ExpandableText.svelte';
 	import ProfileList from '$lib/components/ProfileList.svelte';
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
@@ -23,31 +25,32 @@
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
 	import { safeExternalUrl } from '$lib/security/url';
+	import { attackTechniqueUrl } from '$lib/taxonomy/crosswalks';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import {
 		actorFormLabel,
 		affectedScopeLabel,
+		assetTypeLabel,
+		attackTacticLabel,
 		attributionBasisLabel,
 		confidenceLabel,
 		copy,
 		criticalityLabel,
 		criticalServiceImpactLabel,
+		evidenceLevelLabel,
+		evidenceLevelLetter,
+		evidenceOriginLabel,
 		evidenceRoleLabel,
 		eventTypeLabel,
 		formatDate,
-		functionalImpactLabel,
 		incidentCategoryLabel,
 		incidentRoleLabel,
-		incidentVectorLabel,
-		informationImpactLabel,
 		motivationLabel,
 		missingEvidenceLabel,
 		technicalDescriptorLabel,
 		orgTypeLabel,
-		publicConfidenceImpactLabel,
-		recoverabilityLabel,
 		sectorLabel,
-		severityLabel,
+		rsitTypeLabel,
 		sourceTypeLabel,
 		typeLabel,
 		victimKindLabel
@@ -75,10 +78,13 @@
 				short_description: string | null;
 				detailed_description: string | null;
 				incident_type: string | null;
+				rsit_type: string | null;
 				incident_category: string | null;
+				evidence_level: string | null;
+				evidence_level_reason: string | null;
+				attribution_note: string | null;
 				classification_rationale: string | null;
 				classification_confidence: string | null;
-				impact_level: string | null;
 			};
 			victim: {
 				id: string | null;
@@ -114,8 +120,6 @@
 				attribution_confidence: string | null;
 				attribution_basis: string | null;
 				summary: string | null;
-				attack_vector: string | null;
-				attack_vector_detail: string | null;
 				malware_family: string | null;
 				logo_path: string | null;
 			};
@@ -125,16 +129,36 @@
 				incident_role: string | null;
 				logo_path: string | null;
 			}[];
+			secondary_classifications: {
+				id: string;
+				category: string | null;
+				rsit_type: string | null;
+			}[];
+			assets: {
+				asset_type: string;
+				is_primary: boolean;
+				source_id: string | null;
+				evidence_location: string | null;
+				evidence_quote: string | null;
+			}[];
+			attack_techniques: {
+				id: string;
+				attack_id: string;
+				attack_name: string;
+				tactic: string;
+				attack_version: string;
+				confidence_level: string;
+				source_id: string | null;
+				evidence_quote: string;
+			}[];
+			campaigns: {
+				id: string;
+				name: string;
+				source_id: string | null;
+			}[];
 			severity: {
-				severity_level: string | null;
-				functional_impact: string | null;
-				information_impact: string | null;
-				recoverability: string | null;
 				affected_scope: string | null;
 				critical_service_impact: string | null;
-				public_confidence_impact: string | null;
-				confidence_level: string | null;
-				rationale: string | null;
 			};
 			timeline: {
 				best_estimated_incident_date: string | null;
@@ -149,7 +173,6 @@
 				}[];
 			};
 			impact: {
-				victim_risk_level: string | null;
 				impact_summary: string | null;
 				affected_systems: string[];
 				compromised_information: string[];
@@ -172,10 +195,12 @@
 				url: string | null;
 				title: string | null;
 				publisher_site: string | null;
+				archived_url: string | null;
 				published_at: string | null;
 				published_at_raw: string | null;
 				source_type: string | null;
 				evidence_role: string | null;
+				evidence_origin: string | null;
 				certainty: string | null;
 				supported_claims: string[];
 				uncertainty_explanation: string | null;
@@ -185,7 +210,6 @@
 				best_source_url: string | null;
 				missing_evidence: string[];
 				ambiguities_conflicts: string[];
-				review_notes: string[];
 				review_recommendation: string | null;
 			};
 			share_stats: {
@@ -193,9 +217,7 @@
 				same_type_count: number;
 				same_year_count: number | null;
 				actor_incident_count: number | null;
-				actor_high_impact_count: number | null;
 				victim_incident_count: number | null;
-				victim_high_impact_count: number | null;
 				yearly_counts: { label: string; value: number; highlight: boolean }[];
 			};
 		};
@@ -266,6 +288,18 @@
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmtNum = (value: number) => nf.format(value);
 
+	const sourceById = $derived(new Map(record.sources.map((source, index) => [source.id, { source, index: index + 1 }])));
+	function sourceLabel(sourceId: string | null | undefined) {
+		if (!sourceId) return null;
+		const entry = sourceById.get(sourceId);
+		if (!entry) return null;
+		const name = entry.source.publisher_site?.trim() || entry.source.title?.trim();
+		return name ? `[${entry.index}] ${name}` : `[${entry.index}]`;
+	}
+	const assetsWithEvidence = $derived(
+		record.assets.filter((asset) => asset.evidence_quote || asset.source_id || asset.evidence_location)
+	);
+
 	// The impact section opens when there is any figure, summary, or descriptor.
 	const hasImpact = $derived(
 		impactDetails.length > 0 ||
@@ -279,17 +313,14 @@
 	// Section labels for the classification & severity block, kept inline in the
 	// same es/en pattern the page already uses for detail and share labels.
 	const analysisLabels = $derived({
-		classification: lang === 'es' ? 'Clasificación y severidad' : 'Classification & severity',
-		category: lang === 'es' ? 'Categoría' : 'Category',
-		subtype: lang === 'es' ? 'Subtipo' : 'Subtype',
+		classification: lang === 'es' ? 'Clasificación e impacto' : 'Classification & impact',
+		category: lang === 'es' ? 'Clase RSIT' : 'RSIT class',
+		subtype: lang === 'es' ? 'Tipo RSIT' : 'RSIT type',
+		evidence: lang === 'es' ? 'Evidencia' : 'Evidence',
 		confidence: lang === 'es' ? 'Confianza' : 'Confidence',
-		severity: lang === 'es' ? 'Evaluación de severidad' : 'Severity assessment',
-		functionalImpact: lang === 'es' ? 'Impacto funcional' : 'Functional impact',
-		informationImpact: lang === 'es' ? 'Impacto en la información' : 'Information impact',
-		recoverability: lang === 'es' ? 'Recuperabilidad' : 'Recoverability',
+		observedImpact: lang === 'es' ? 'Impacto observable' : 'Observable impact',
 		affectedScope: lang === 'es' ? 'Alcance afectado' : 'Affected scope',
 		criticalService: lang === 'es' ? 'Servicio crítico' : 'Critical service',
-		publicConfidence: lang === 'es' ? 'Confianza pública' : 'Public confidence',
 		alsoAffected: lang === 'es' ? 'También afectados' : 'Also affected',
 		alsoLinked: lang === 'es' ? 'Otros actores vinculados' : 'Other linked actors',
 		exfiltration: lang === 'es' ? 'Exfiltración de datos' : 'Data exfiltration',
@@ -302,16 +333,13 @@
 		hours: 'h'
 	});
 
-	// The severity dimensions that carry a real assessment (drop 'unknown'/null so
-	// the panel shows only what analysts actually recorded).
+	// Only impact dimensions observable from public sources (scope, critical
+	// service). The composite NCISS level and its victim-internal inputs are not
+	// shown: public reporting rarely supports them (methodology, "Impacto").
 	const severityRows = $derived(
 		[
-			{ label: analysisLabels.functionalImpact, value: record.severity.functional_impact, fn: functionalImpactLabel },
-			{ label: analysisLabels.informationImpact, value: record.severity.information_impact, fn: informationImpactLabel },
 			{ label: analysisLabels.affectedScope, value: record.severity.affected_scope, fn: affectedScopeLabel },
-			{ label: analysisLabels.criticalService, value: record.severity.critical_service_impact, fn: criticalServiceImpactLabel },
-			{ label: analysisLabels.publicConfidence, value: record.severity.public_confidence_impact, fn: publicConfidenceImpactLabel },
-			{ label: analysisLabels.recoverability, value: record.severity.recoverability, fn: recoverabilityLabel }
+			{ label: analysisLabels.criticalService, value: record.severity.critical_service_impact, fn: criticalServiceImpactLabel }
 		]
 			.filter((row) => row.value && row.value !== 'unknown')
 			.map((row) => ({ label: row.label, text: row.fn(row.value, lang) }))
@@ -334,16 +362,20 @@
 				: null
 	);
 
-	const hasSeverityDetail = $derived(
-		severityRows.length > 0 ||
-			!!record.severity.rationale ||
-			(!!record.severity.severity_level && record.severity.severity_level !== 'unknown')
-	);
+	const hasSeverityDetail = $derived(severityRows.length > 0);
 	const hasClassification = $derived(
 		!!record.incident.incident_category || !!record.incident.classification_rationale
 	);
+	const secondaryClassifications = $derived(record.secondary_classifications.filter((item) => item.rsit_type));
+	// 'unknown' is the explicit "sources do not say" asset; it carries no information.
+	const assets = $derived(record.assets.filter((asset) => asset.asset_type !== 'unknown'));
+	const techniques = $derived(record.attack_techniques);
+	const attackVersion = $derived(techniques[0]?.attack_version ?? null);
+	const hasAssetsOrCampaigns = $derived(assets.length > 0 || record.campaigns.length > 0);
 	const hasAnalysis = $derived(
 		hasClassification ||
+			hasAssetsOrCampaigns ||
+			techniques.length > 0 ||
 			hasSeverityDetail ||
 			compromisedProps.length > 0 ||
 			!!exfiltrationState ||
@@ -430,7 +462,7 @@
 	const shareImage = $derived.by(() => ({
 		lang,
 		kind: outsideRegistry ? registry[record.incident.registry_status] : (lang === 'es' ? 'Incidente' : 'Incident'),
-		eyebrow: `${typeLabel(record.incident.incident_type, lang)} · ${incidentDateLabel}`,
+		eyebrow: `${typeLabel(record.incident.incident_type, lang)} · ${evidenceLevelLetter(record.incident.evidence_level)} ${evidenceLevelLabel(record.incident.evidence_level, lang)} · ${incidentDateLabel}`,
 		title: shareTitle,
 		description: record.incident.short_description,
 		metrics: [
@@ -522,6 +554,7 @@
 					<ShieldAlert class="size-3.5" />
 					{typeLabel(record.incident.incident_type, lang)}
 				</span>
+				<EvidenceBadge level={record.incident.evidence_level} {lang} size="md" />
 				<span
 					class="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase"
 				>
@@ -548,6 +581,12 @@
 				lessLabel={t.incident.showLess}
 				class="mt-3 text-base leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg"
 			/>
+			{#if record.incident.evidence_level_reason}
+				<p class="mt-4 max-w-prose text-sm leading-relaxed text-muted-foreground">
+					<span class="font-semibold text-foreground">{analysisLabels.evidence}:</span>
+					{record.incident.evidence_level_reason}
+				</p>
+			{/if}
 		</header>
 
 		<div class="mt-10 grid grid-cols-1 items-start gap-10 sm:mt-14 lg:grid-cols-[1fr_320px] lg:gap-16">
@@ -659,16 +698,29 @@
 										<dd class="mt-1 text-base font-bold text-foreground">{incidentCategoryLabel(record.incident.incident_category, lang)}</dd>
 									</div>
 								{/if}
-								{#if record.incident.incident_type}
+								{#if record.incident.rsit_type}
 									<div class="min-w-0">
 										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{analysisLabels.subtype}</dt>
-										<dd class="mt-1 text-base font-bold text-foreground">{typeLabel(record.incident.incident_type, lang)}</dd>
+										<dd class="mt-1 text-base font-bold text-foreground">{rsitTypeLabel(record.incident.rsit_type, lang)}</dd>
 									</div>
 								{/if}
 								{#if record.incident.classification_confidence && record.incident.classification_confidence !== 'unknown'}
 									<div class="min-w-0">
 										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{analysisLabels.confidence}</dt>
 										<dd class="mt-1 text-base font-bold text-foreground">{confidenceLabel(record.incident.classification_confidence, lang)}</dd>
+									</div>
+								{/if}
+								{#if secondaryClassifications.length > 0}
+									<!-- Further RSIT effects documented for the same incident, beside
+									     the primary verdict rather than replacing it. -->
+									<div class="min-w-0">
+										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t.incident.secondaryEffects}</dt>
+										{#each secondaryClassifications as effect (effect.id)}
+											<dd class="mt-1 text-base font-semibold text-foreground">
+												{rsitTypeLabel(effect.rsit_type, lang)}
+												{#if effect.category}<span class="text-sm font-normal text-muted-foreground">· {incidentCategoryLabel(effect.category, lang)}</span>{/if}
+											</dd>
+										{/each}
 									</div>
 								{/if}
 							</dl>
@@ -683,39 +735,152 @@
 							{/if}
 						{/if}
 
-						<!-- Severity assessment: the CISA/NIST dimensions the registry records,
-						     shown only where an analyst gave a value beyond "unknown". -->
-						{#if hasSeverityDetail}
-							<div class="{hasClassification ? 'mt-8' : ''} rounded-xl border border-border bg-card p-4 sm:p-5">
-								<div class="flex flex-wrap items-baseline justify-between gap-2">
-									<h3 class="text-sm font-bold tracking-wide text-foreground uppercase">{analysisLabels.severity}</h3>
-									{#if record.severity.severity_level && record.severity.severity_level !== 'unknown'}
-										<span class="rounded-md bg-primary px-2.5 py-1 text-xs font-bold tracking-wide text-primary-foreground uppercase">
-											{severityLabel(record.severity.severity_level, lang)}
-										</span>
-									{/if}
-								</div>
-								{#if severityRows.length > 0}
-									<dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
-										{#each severityRows as row (row.label)}
-											<div class="min-w-0">
-												<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{row.label}</dt>
-												<dd class="mt-1 text-sm font-semibold text-foreground">{row.text}</dd>
-											</div>
-										{/each}
-									</dl>
-								{/if}
-								{#if record.severity.rationale}
-									<div class="mt-4 border-t border-border pt-4">
-										<ExpandableText
-											text={record.severity.rationale}
-											lines={5}
-											moreLabel={t.incident.showMore}
-											lessLabel={t.incident.showLess}
-											class="text-sm leading-relaxed text-foreground/75"
-										/>
+						{#if hasAssetsOrCampaigns}
+							<!-- What the sources say was hit (primary first) and the named
+							     campaign(s) the incident belongs to. -->
+							<dl class="flex flex-wrap gap-x-10 gap-y-4 {hasClassification ? 'mt-8' : ''}">
+								{#if assets.length > 0}
+									<div class="min-w-0">
+										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t.incident.affectedAssets}</dt>
+										<dd class="mt-2 flex flex-wrap gap-2">
+											{#each assets as asset (asset.asset_type)}
+												<span
+													class="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium {asset.is_primary ? 'border-foreground/25 text-foreground' : 'border-border bg-muted/50 text-foreground/80'}"
+												>
+													{assetTypeLabel(asset.asset_type, lang)}
+													{#if asset.is_primary}<span class="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">· {t.incident.primaryAsset}</span>{/if}
+												</span>
+											{/each}
+										</dd>
+										{#if assetsWithEvidence.length > 0}
+											<details class="mt-2.5 text-xs text-muted-foreground">
+												<summary class="cursor-pointer font-medium text-muted-foreground transition-colors hover:text-foreground">
+													{t.incident.assetEvidenceToggle}
+												</summary>
+												<ul class="mt-2 space-y-2 border-l-2 border-border pl-3">
+													{#each assetsWithEvidence as asset (asset.asset_type)}
+														{@const srcLabel = sourceLabel(asset.source_id)}
+														<li>
+															<span class="font-semibold text-foreground">{assetTypeLabel(asset.asset_type, lang)}</span>
+															{#if srcLabel && asset.source_id}
+																<span aria-hidden="true">·</span>
+																<a
+																	href={`#source-${asset.source_id}`}
+																	class="text-brand underline decoration-border underline-offset-2 hover:decoration-brand"
+																>
+																	{t.incident.evidenceSourceLabel} {srcLabel}
+																</a>
+															{:else if asset.evidence_location === 'impact'}
+																<span aria-hidden="true">·</span>
+																<span>{t.incident.evidenceFromImpact}</span>
+															{:else if asset.evidence_location === 'description'}
+																<span aria-hidden="true">·</span>
+																<span>{t.incident.evidenceFromDescription}</span>
+															{/if}
+															{#if asset.evidence_quote}
+																<p class="mt-0.5 italic">“{asset.evidence_quote}”</p>
+															{/if}
+														</li>
+													{/each}
+												</ul>
+											</details>
+										{/if}
 									</div>
 								{/if}
+								{#if record.campaigns.length > 0}
+									<div class="min-w-0">
+										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t.incident.campaigns(record.campaigns.length)}</dt>
+										<dd class="mt-2 flex flex-wrap gap-2">
+											{#each record.campaigns as campaign (campaign.id)}
+												{@const campSrc = sourceLabel(campaign.source_id)}
+												<span class="inline-flex flex-wrap items-center gap-1.5">
+													<a
+														href={localizedPath(`/campanas/${encodeURIComponent(campaign.id)}`, lang)}
+														class="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm font-semibold text-brand transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring"
+													>
+														<Flag class="size-3.5 shrink-0" />
+														{campaign.name}
+													</a>
+													{#if campSrc && campaign.source_id}
+														<a
+															href={`#source-${campaign.source_id}`}
+															class="text-xs text-muted-foreground underline decoration-border underline-offset-2 hover:text-brand hover:decoration-brand"
+														>
+															{t.incident.evidenceSourceLabel} {campSrc}
+														</a>
+													{/if}
+												</span>
+											{/each}
+										</dd>
+									</div>
+								{/if}
+							</dl>
+						{/if}
+
+						{#if techniques.length > 0}
+							<!-- ATT&CK techniques a source describes, in matrix order, each with
+							     the tactic it served, the coder's confidence, the source link,
+							     and the recorded excerpt. -->
+							<div class="{hasClassification || hasAssetsOrCampaigns ? 'mt-8' : ''} rounded-xl border border-border bg-card p-4 sm:p-5">
+								<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+									<h3 class="text-sm font-bold tracking-wide text-foreground uppercase">{t.incident.attackTechniques}</h3>
+									{#if attackVersion}
+										<span class="text-xs text-muted-foreground">{t.incident.attackVersionNote(attackVersion)}</span>
+									{/if}
+								</div>
+								<ul class="mt-3 divide-y divide-border">
+									{#each techniques as technique (technique.id)}
+										{@const techSource = sourceLabel(technique.source_id)}
+										<li class="py-3 last:pb-0">
+											<div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+												<a
+													href={attackTechniqueUrl(technique.attack_id)}
+													target="_blank"
+													rel="noopener noreferrer"
+													class="group inline-flex min-w-0 items-baseline gap-2 outline-none focus-visible:underline"
+												>
+													<span class="tnum font-mono text-sm font-semibold text-brand">{technique.attack_id}</span>
+													<span class="text-sm font-semibold text-foreground group-hover:text-brand">{technique.attack_name}</span>
+													<ExternalLink class="size-3 shrink-0 self-center text-muted-foreground" />
+												</a>
+											</div>
+											<p class="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted-foreground">
+												<span>{t.incident.tactic}: <span class="font-medium text-foreground/80">{attackTacticLabel(technique.tactic, lang)}</span></span>
+												<span aria-hidden="true">·</span>
+												<span>{analysisLabels.confidence}: <span class="font-medium text-foreground/80">{confidenceLabel(technique.confidence_level, lang)}</span></span>
+												{#if techSource && technique.source_id}
+													<span aria-hidden="true">·</span>
+													<a
+														href={`#source-${technique.source_id}`}
+														class="font-medium text-brand underline decoration-border underline-offset-2 hover:decoration-brand"
+													>
+														{t.incident.evidenceSourceLabel} {techSource}
+													</a>
+												{/if}
+											</p>
+											<blockquote class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground italic" title={technique.evidence_quote}>
+												<span class="sr-only">{t.incident.recordedExcerpt}:</span>“{technique.evidence_quote}”
+											</blockquote>
+										</li>
+									{/each}
+								</ul>
+								<p class="mt-4 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">{t.incident.attackTechniquesNote}</p>
+							</div>
+						{/if}
+
+						<!-- Observable impact: dimensions public sources can support, shown only
+						     where an analyst recorded a value beyond "unknown". -->
+						{#if hasSeverityDetail}
+							<div class="{hasClassification || hasAssetsOrCampaigns || techniques.length > 0 ? 'mt-8' : ''} rounded-xl border border-border bg-card p-4 sm:p-5">
+								<h3 class="text-sm font-bold tracking-wide text-foreground uppercase">{analysisLabels.observedImpact}</h3>
+								<dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
+									{#each severityRows as row (row.label)}
+										<div class="min-w-0">
+											<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{row.label}</dt>
+											<dd class="mt-1 text-sm font-semibold text-foreground">{row.text}</dd>
+										</div>
+									{/each}
+								</dl>
 							</div>
 						{/if}
 
@@ -799,8 +964,10 @@
 						<div class="space-y-4">
 							{#each record.sources as source (source.id)}
 								{@const href = sourceHref(source.url)}
+								{@const archivedHref = sourceHref(source.archived_url)}
 								<article
-									class="min-w-0 rounded-xl border border-border bg-card p-4 wrap-anywhere sm:p-5"
+									id={`source-${source.id}`}
+									class="min-w-0 scroll-mt-24 rounded-xl border border-border bg-card p-4 wrap-anywhere sm:p-5"
 								>
 									<div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
 									<div class="min-w-0 flex-1">
@@ -826,10 +993,21 @@
 													{formatDate(source.published_at, lang) ?? source.published_at ?? source.published_at_raw}
 												</span>
 											{/if}
+											{#if archivedHref}
+												<a href={archivedHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 underline underline-offset-4 outline-none hover:text-brand focus-visible:text-brand">
+													{lang === 'es' ? 'Copia archivada' : 'Archived copy'}
+													<ExternalLink class="size-3.5 shrink-0 opacity-70" />
+												</a>
+											{/if}
 										</div>
 									</div>
 
 									<div class="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end">
+										{#if source.evidence_origin}
+											<span class="rounded-md border border-foreground/20 px-2.5 py-1 text-[10px] font-bold tracking-wider text-foreground uppercase">
+												{evidenceOriginLabel(source.evidence_origin, lang)}
+											</span>
+										{/if}
 										<span class="rounded-md bg-muted px-2.5 py-1 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
 											{evidenceRoleLabel(source.evidence_role, lang)}
 										</span>
@@ -994,9 +1172,9 @@
 							{/if}
 						</div>
 					</div>
-					{#if record.attacker.summary}
+					{#if record.attacker.summary ?? (!record.attacker.id ? record.incident.attribution_note : null)}
 						<ExpandableText
-							text={record.attacker.summary}
+							text={record.attacker.summary ?? record.incident.attribution_note ?? ''}
 							lines={5}
 							moreLabel={t.incident.showMore}
 							lessLabel={t.incident.showLess}
@@ -1024,9 +1202,6 @@
 								: []),
 							...(record.attacker.attribution_confidence && record.attacker.attribution_confidence !== 'unknown'
 								? [{ label: detailLabels.attributionConfidence, value: confidenceLabel(record.attacker.attribution_confidence, lang) }]
-								: []),
-							...(record.attacker.attack_vector
-								? [{ label: t.incident.attackVector, value: incidentVectorLabel(record.attacker.attack_vector, lang), detail: record.attacker.attack_vector_detail }]
 								: []),
 							...(record.attacker.malware_family
 								? [{ label: t.incident.malwareFamily, value: humanize(record.attacker.malware_family), capitalize: true }]

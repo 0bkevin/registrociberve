@@ -29,6 +29,7 @@
 				{ href: '/incidentes', label: t.nav.directory },
 				{ href: '/estadisticas', label: t.nav.statistics },
 				{ href: '/atacantes', label: t.nav.actors },
+				{ href: '/campanas', label: t.campaigns.title },
 				{ href: '/victimas', label: t.nav.targets }
 			]
 		},

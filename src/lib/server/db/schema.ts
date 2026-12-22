@@ -61,30 +61,58 @@ export const incidentVectorEnum = pgEnum('incident_vector', [
 
 export const actorTypeEnum = pgEnum('actor_type', ['criminal', 'hacktivist', 'state_linked', 'insider', 'unknown']);
 
-export const actorFormEnum = pgEnum('actor_form', [
-	'group',
-	'alias',
-	'coalition',
-	'forum_user',
-	'leak_site_operator',
-	'automated_source',
-	'unknown'
-]);
+export const actorFormEnum = pgEnum('actor_form', ['group', 'individual', 'brand', 'unknown']);
 
 export const motivationEnum = pgEnum('motivation', [
 	'financial',
 	'political',
 	'espionage',
-	'disruption',
+	'notoriety',
 	'unknown'
 ]);
 
-export const incidentRoleEnum = pgEnum('incident_role', [
-	'claimed_actor',
-	'attributed_actor',
-	'suspected_actor',
-	'facilitator',
-	'other',
+export const incidentRoleEnum = pgEnum('incident_role', ['perpetrator', 'facilitator']);
+
+// Public classification model (docs/incident-classification-20261104/GUIDE.md).
+export const incidentTypeEnum = pgEnum('incident_type', [
+	'data_leak',
+	'service_disruption',
+	'ransomware',
+	'defacement',
+	'account_takeover',
+	'intrusion',
+	'fraud',
+	'undetermined'
+]);
+
+export const evidenceLevelEnum = pgEnum('evidence_level', [
+	'confirmed',
+	'corroborated',
+	'claimed',
+	'disputed'
+]);
+
+export const evidenceOriginEnum = pgEnum('evidence_origin', [
+	'victim_or_authority',
+	'independent',
+	'relay',
+	'actor',
+	'context'
+]);
+
+// Affected asset, aligned with VERIS asset varieties (migration 0015).
+export const assetTypeEnum = pgEnum('asset_type', [
+	'website',
+	'database',
+	'internal_system',
+	'email',
+	'social_account',
+	'user_device',
+	'network_infrastructure',
+	'ot_ics',
+	'cloud_hosting',
+	'documents',
+	'people',
 	'unknown'
 ]);
 
@@ -130,9 +158,10 @@ export const confidenceLevelEnum = pgEnum('confidence_level', ['low', 'medium', 
 export const attributionBasisEnum = pgEnum('attribution_basis', [
 	'actor_claim',
 	'victim_statement',
+	'authority_statement',
 	'researcher_assessment',
-	'technical_evidence',
-	'media_report'
+	'media_report',
+	'contested'
 ]);
 
 export const incidentSeverityLevelEnum = pgEnum('incident_severity_level', [
@@ -234,19 +263,20 @@ export const incidentVictimRoleEnum = pgEnum('incident_victim_role', [
 ]);
 
 export const victimSectorEnum = pgEnum('victim_sector', [
-	'communication_services',
-	'consumer_discretionary',
-	'consumer_staples',
-	'education',
-	'energy',
-	'financials',
 	'government',
-	'health_care',
-	'industrials',
-	'information_technology',
-	'materials',
+	'defense_security',
+	'finance',
+	'telecommunications',
+	'media',
+	'energy_utilities',
+	'health',
+	'education',
+	'commerce_industry',
+	'transport',
+	'technology',
+	'civil_society',
+	'individuals',
 	'other',
-	'utilities',
 	'unknown'
 ]);
 
@@ -301,10 +331,19 @@ export const incidents = pgTable(
 		registryReason: text('registry_reason'),
 		registryDecidedAt: timestamp('registry_decided_at', { withTimezone: true }),
 		registryDecidedBy: text('registry_decided_by'),
+		incidentType: incidentTypeEnum('incident_type').notNull().default('undetermined'),
+		evidenceLevel: evidenceLevelEnum('evidence_level').notNull().default('claimed'),
+		evidenceLevelReason: text('evidence_level_reason'),
+		attributionNote: text('attribution_note'),
 		...timestamps
 	},
 	(table) => [
 		index('incidents_registry_status_idx').on(table.registryStatus),
+		index('incidents_incident_type_idx').on(table.incidentType),
+		index('incidents_evidence_level_idx').on(table.evidenceLevel),
+		check('incidents_evidence_reason_check', sql`
+			${table.registryStatus} <> 'included' OR NULLIF(btrim(${table.evidenceLevelReason}), '') IS NOT NULL
+		`),
 		check('incidents_registry_decision_check', sql`
 			${table.registryStatus} = 'pending_verification' OR (
 				NULLIF(btrim(${table.registryReasonCode}), '') IS NOT NULL
@@ -337,6 +376,7 @@ export const incidentEvidenceSources = pgTable(
 		accessedAt: timestamp('accessed_at', { withTimezone: true }),
 		sourceCategory: sourceCategoryEnum('source_category'),
 		evidencePurpose: evidencePurposeEnum('evidence_purpose'),
+		evidenceOrigin: evidenceOriginEnum('evidence_origin'),
 		confidenceLevel: confidenceLevelEnum('confidence_level'),
 		supportedClaims: stringArrayJson('supported_claims'),
 		language: text('language'),
@@ -376,6 +416,8 @@ export const incidentClassifications = pgTable(
 			uniqueIndex('incident_classifications_one_primary_idx')
 				.on(table.incidentId)
 				.where(sql`${table.isPrimary} IS TRUE`)
+			// incident_classifications_rsit_pair_check (migration 0014) limits ENISA_RSIT
+			// rows to the official class/type pairs listed in the classification guide.
 		]
 );
 
@@ -540,7 +582,13 @@ export const incidentAttackers = pgTable(
 			columns: [table.claimSourceId],
 			foreignColumns: [incidentEvidenceSources.id],
 			name: 'incident_attackers_claim_source_fk'
-		}).onDelete('set null')
+		}).onDelete('set null'),
+		check('incident_attackers_attribution_check', sql`
+			${table.incidentRole} IS NOT NULL
+			AND ${table.attributionBasis} IS NOT NULL
+			AND ${table.attributionConfidence} IN ('low', 'medium', 'high')
+			AND (${table.attributionBasis} NOT IN ('actor_claim', 'contested') OR ${table.attributionConfidence} = 'low')
+		`)
 	]
 );
 
@@ -636,6 +684,79 @@ export const incidentVerifications = pgTable('incident_verifications', {
 	verifiedBy: text('verified_by'),
 	...timestamps
 });
+
+// What the sources say was affected or targeted (migration 0015).
+export const incidentAssets = pgTable(
+	'incident_assets',
+	{
+		incidentId: text('incident_id')
+			.notNull()
+			.references(() => incidents.id, { onDelete: 'cascade' }),
+		assetType: assetTypeEnum('asset_type').notNull(),
+		isPrimary: boolean('is_primary').notNull().default(false),
+		sourceId: text('source_id').references(() => incidentEvidenceSources.id, { onDelete: 'set null' }),
+		evidenceLocation: text('evidence_location'),
+		evidenceQuote: text('evidence_quote'),
+		...timestamps
+	},
+	(table) => [
+		primaryKey({ columns: [table.incidentId, table.assetType] }),
+		uniqueIndex('incident_assets_one_primary_idx').on(table.incidentId).where(sql`${table.isPrimary}`),
+		index('incident_assets_type_idx').on(table.assetType)
+	]
+);
+
+// MITRE ATT&CK Enterprise technique stated by a source (migration 0015).
+export const incidentAttackTechniques = pgTable(
+	'incident_attack_techniques',
+	{
+		id: primaryId().primaryKey(),
+		incidentId: text('incident_id')
+			.notNull()
+			.references(() => incidents.id, { onDelete: 'cascade' }),
+		attackId: text('attack_id').notNull(),
+		attackName: text('attack_name').notNull(),
+		tactic: text('tactic').notNull(),
+		attackVersion: text('attack_version').notNull(),
+		sourceId: text('source_id').references(() => incidentEvidenceSources.id, { onDelete: 'set null' }),
+		evidenceQuote: text('evidence_quote').notNull(),
+		confidenceLevel: confidenceLevelEnum('confidence_level').notNull(),
+		...timestamps
+	},
+	(table) => [
+		unique('incident_attack_techniques_unique').on(table.incidentId, table.attackId, table.tactic),
+		index('incident_attack_techniques_incident_idx').on(table.incidentId),
+		index('incident_attack_techniques_attack_idx').on(table.attackId)
+	]
+);
+
+// Named, coordinated operation grouping incidents (STIX 2.1 Campaign).
+export const campaigns = pgTable('campaigns', {
+	id: primaryId().primaryKey(),
+	name: text('name').notNull().unique(),
+	aliases: stringArrayJson('aliases'),
+	description: text('description').notNull(),
+	...timestamps
+});
+
+export const incidentCampaigns = pgTable(
+	'incident_campaigns',
+	{
+		incidentId: text('incident_id')
+			.notNull()
+			.references(() => incidents.id, { onDelete: 'cascade' }),
+		campaignId: text('campaign_id')
+			.notNull()
+			.references(() => campaigns.id, { onDelete: 'cascade' }),
+		sourceId: text('source_id').references(() => incidentEvidenceSources.id, { onDelete: 'set null' }),
+		evidenceQuote: text('evidence_quote').notNull(),
+		...timestamps
+	},
+	(table) => [
+		primaryKey({ columns: [table.incidentId, table.campaignId] }),
+		index('incident_campaigns_campaign_idx').on(table.campaignId, table.incidentId)
+	]
+);
 
 export const recordCorrectionReports = pgTable(
 	'record_correction_reports',

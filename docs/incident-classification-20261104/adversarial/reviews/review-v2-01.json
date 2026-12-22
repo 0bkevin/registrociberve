@@ -1,0 +1,542 @@
+{
+  "batch": "01",
+  "reviews": [
+    {
+      "id": "-9k73TT5P0vWbzEre0PY-",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DeXpose reproduce una amenaza de publicar información si no se inicia contacto; Ransomware.live aclara que indexa material público sin acceder a los datos. La extorsión de esta marca encaja en ransomware y no demuestra cifrado ni merece subir de C. La atribución sigue siendo una reivindicación de baja confianza.",
+      "checked_sources": [
+        "oC5QtV-ATtcZPjor504uR",
+        "X81vjgAVlcHQIYOz1ItJp"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "oC5QtV-ATtcZPjor504uR",
+          "quote": "This platform indexes only publicly visible information posted by ransomware operators and",
+          "shows": "El rastreador registra anuncios públicos, no verifica el compromiso."
+        },
+        {
+          "source_id": "X81vjgAVlcHQIYOz1ItJp",
+          "quote": "The full leak will be published soon, unless a company representative contacts us via the channels provided.",
+          "shows": "La amenaza condicionada a contacto identifica el objetivo extorsivo."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "-fswzO0QKCpF_Z6Y2QZK0",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "QVNIa59qVIIDx6WALf6XT": "victim_or_authority"
+        }
+      },
+      "justification": "Alba Ciudad conserva la explicación del presidente Fernández sobre pérdida de tráfico y recuperación, suficiente para A y para una interrupción distribuida reportada. DiarioRepublica también transcribe sus palabras de reconocimiento: aunque el artículo mezcla CrediCard, esa declaración directa exige origen de víctima en vez de relay. La eliminación del actor genérico es correcta.",
+      "checked_sources": [
+        "CObIogXCjHsPPbE5tvrza",
+        "QVNIa59qVIIDx6WALf6XT"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "CObIogXCjHsPPbE5tvrza",
+          "quote": "Por eso es que se producen dos lapsos de ralentización de Internet, de 20 a 25 minutos",
+          "shows": "El representante de la operadora reconoce efectos concretos en disponibilidad."
+        },
+        {
+          "source_id": "QVNIa59qVIIDx6WALf6XT",
+          "quote": "hubo un ataque. Hay manera de sustanciarlo y demostrarlo. En Cantv tenemos equipamiento, aplicaciones y gente con conocimiento para cuidar las telecomunicaciones del país",
+          "shows": "Es una declaración textual del presidente de la víctima preservada por el medio."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "-k2Fh_FSvb55wDs3ndX5O",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El texto recuperado de White_Hunters dice que sus fuerzas derribaron el sitio y emplea etiquetas Anonymous y CyberHuntersOp. Eso sostiene una caída reclamada, sin identificar DDoS ni validar acceso interno. El otro enlace sólo muestra suspensión de cuenta; no añade prueba. El vínculo paraguas Anonymous puede conservarse con confianza baja, aunque falta representar al reclamante Cyber Hunters.",
+      "checked_sources": [
+        "bi_DYnfKSItCxnGiOQsoV",
+        "ncIug5tzL3Ik4PW4LSwd5"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "bi_DYnfKSItCxnGiOQsoV",
+          "quote": "This post is from a suspended account.\n Log in or sign up for X",
+          "shows": "La página no expone el reclamo y no puede corroborar el incidente."
+        },
+        {
+          "source_id": "ncIug5tzL3Ik4PW4LSwd5",
+          "quote": "Esto es un recordatorio de que ningún sistema es seguro cuando la verdad y la justicia digital se imponen.",
+          "shows": "El anuncio es propaganda del propio reclamante, sin medición ajena."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Cyber Hunters es el reclamante visible; considerar su enlace sin inventar actores. El hashtag Anonymous permite mantener el enlace amplio como reivindicación, no como identidad probada."
+    },
+    {
+      "id": "-ub4ZgOgjFNhM4rcTwNmS",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "MS BOTNET vincula mincyt.gob.ve con #down y su botnet, mientras TecnetOne enumera el ministerio entre sitios afectados sin describir una comprobación propia. Telegram sólo entrega un contenedor de inserción, por lo que no he visto allí la captura. Mantengo C y DDoS como método reclamado sustentado en la nota preservada, con atribución baja.",
+      "checked_sources": [
+        "A9deJW0ST7gSG6xu6H10p",
+        "MEMne1Av3G-GIKqu8JzR0",
+        "audit-row193-telegram-351"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "A9deJW0ST7gSG6xu6H10p",
+          "quote": "Consejo Nacional de ciberseguridad de Venezuela Acá va un reglado de nuestra Botnet con amor.",
+          "shows": "El propio reclamante asocia la caída a su botnet; no es telemetría independiente."
+        },
+        {
+          "source_id": "MEMne1Av3G-GIKqu8JzR0",
+          "quote": "En varias cuentas de X, los colectivos Anonymous, Cyber Hunters y GhostSec han afirmado que continuarán vulnerando la ciberseguridad",
+          "shows": "La narración secundaria se apoya en lo anunciado por las cuentas de los actores."
+        },
+        {
+          "source_id": "audit-row193-telegram-351",
+          "quote": "<script async src=\"https://telegram.org/js/telegram-widget.js?24\" data-telegram-post=\"AnonymousVzla/351\"",
+          "shows": "Sólo se recuperó la envoltura del widget, sin texto probatorio del mensaje."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "El fetch de Telegram no permite comprobar su hashtag DDoS; se conserva según la transcripción específica del dossier."
+    },
+    {
+      "id": "-xJr6GFj08-gSOkfw7Obk",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Publimetro atribuye a GhostSec cambios de configuración destinados a impedir la recuperación remota de módems y reproduce una cita, pero no muestra comprobación en equipos o clientes. Ese objetivo encaja en sabotaje de disponibilidad y no en fuga. Peoples Dispatch respondió 403 y no agrega validación; la precisión de las cifras no justifica subir de C.",
+      "checked_sources": [
+        "GTqb4ruiIQ0_6oxk6N6DA"
+      ],
+      "unreachable_sources": [
+        "Uma0xGN5-XtDm8n-VjOBO"
+      ],
+      "evidence": [
+        {
+          "source_id": "GTqb4ruiIQ0_6oxk6N6DA",
+          "quote": "Hemos cambiado la contraseña, las configuraciones de red importantes y el protocolo TR-069",
+          "shows": "La cita del reclamante describe sabotaje de la configuración, sin autenticarlo."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "-zL0pKRok8SlnFkptbC-b",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "White_Hunters identifica el subdominio de seguridad de CENDITEL y se adjudica haberlo derribado; su respuesta conserva hora y cuenta pero el texto extraído no muestra la imagen Check-Host. Son publicaciones del mismo interesado, no dos observadores. La interrupción reclamada permite service_disruption/dos con C y autoría de baja confianza; no hay base para convertir errores en DDoS comprobado.",
+      "checked_sources": [
+        "N3293tY7ecoxpFgcfIiTO",
+        "audit-row194-whitehunters-1822710959657673060"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "N3293tY7ecoxpFgcfIiTO",
+          "quote": "del gobierno venezolano, ha sido derribado por nuestras fuerzas. Este sitio esta dedicado a la promoción",
+          "shows": "La propia cuenta se adjudica el derribo, sin aportar un testigo independiente."
+        },
+        {
+          "source_id": "audit-row194-whitehunters-1822710959657673060",
+          "quote": "@White_Hunters \n 7:05 PM · Aug 11, 2024 · 6,957",
+          "shows": "La respuesta pertenece al reclamante original y no constituye una segunda fuente ajena."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "0C95VXPGeZUF9-KR3umCV",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "actor_claim",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "El hilo de DarkForums muestra a malconguerra2 publicando una oferta de registros JSON y un contacto de Telegram; no dice que haya obtenido acceso a SUNACOOP ni ejecutado la extracción. C y data_leak se sostienen, pero el vínculo debe describir al publicador como facilitador según sección 5, en lugar de adjudicarle el ataque. La nota de Hendry Adrian no fue recuperable.",
+      "checked_sources": [
+        "my0nGqhrTf3_WJlatoq6J"
+      ],
+      "unreachable_sources": [
+        "8H7zbiUIKZNo_3HO8gSYF"
+      ],
+      "evidence": [
+        {
+          "source_id": "my0nGqhrTf3_WJlatoq6J",
+          "quote": "CONTACT TELEGRAM:   M4lconGuerr4 \n DOWNLOAD SAMPLE FILE HERE",
+          "shows": "El papel demostrado es el de ofertante o publicador de los datos, sin relato de intrusión propia."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "0c_9p24sq6-JtiM-Rxjqz",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "BreachSense presenta el anuncio Payload/Meditron y 102 GB junto a una advertencia expresa de falta de verificación. Ransomware.live ofrece otro índice del mismo reclamo y excluye obtener los datos subyacentes. Son relays de una marca extorsiva: ransomware/data_leak y C son adecuados, y los paneles de credenciales no elevan la prueba ni la atribución.",
+      "checked_sources": [
+        "gf_xFh4Jp-PasBGZ5FRf-",
+        "ud3z4VUCMNdTR75Fpi80z"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "gf_xFh4Jp-PasBGZ5FRf-",
+          "quote": "open web sources without accessing or obtaining the underlying stolen content",
+          "shows": "El índice no valida la información supuestamente sustraída."
+        },
+        {
+          "source_id": "ud3z4VUCMNdTR75Fpi80z",
+          "quote": "Breach claims on this page are published by threat actors and haven't been verified by Breachsense.",
+          "shows": "La propia fuente identifica el carácter no verificado del reclamo."
+        }
+      ],
+      "confidence": "high",
+      "notes": "TeLH0KmCBBj-yD2anjBFj duplica exactamente la URL del primer rastreador."
+    },
+    {
+      "id": "0kku5JSXz6cQz0XuoRoAD",
+      "verdict": "change",
+      "changes": {
+        "evidence_level": "corroborated",
+        "source_origins": {
+          "qcyapf4L6P9LMbbZaO0bS": "independent"
+        },
+        "evidence_reason_es": "Un medio especializado obtuvo una copia, examinó su estructura y campos y comunicó una corroboración parcial de legitimidad; no hay reconocimiento oficial ni validación pública completa del origen o del volumen.",
+        "evidence_reason_en": "A specialised outlet obtained a copy, examined its structure and fields and reported partial corroboration of legitimacy; there is no official acknowledgement or complete public validation of origin or volume."
+      },
+      "justification": "La página archivada de HackerDose va más allá de repetir a Valerie: afirma adquisición propia, analiza campos y carpetas y concluye que no proceden de scraping público, con alguna confirmación de legitimidad. GUIDE admite comprobación periodística de muestras sin exigir hash o peritaje completo para B. DailyDarkWeb sí repite el foro. Mantengo tipo de fuga y autoría reclamada baja.",
+      "checked_sources": [
+        "qcyapf4L6P9LMbbZaO0bS",
+        "coverage-source-26235781e68d9447994017fd"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "qcyapf4L6P9LMbbZaO0bS",
+          "quote": "Although we have some confirmation about the legitimacy of this database, we are awaiting for an official statement from the",
+          "shows": "El medio declara corroboración propia parcial y distingue la ausencia de respuesta oficial."
+        },
+        {
+          "source_id": "coverage-source-26235781e68d9447994017fd",
+          "quote": "According to the allegations, several vulnerabilities were discovered on the website.",
+          "shows": "Este segundo medio atribuye la información al reclamo, sin validación propia."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "0tlBPLgtSrY4b5oMNZAqK",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "X y el canal público Telegram reproducen el mismo texto de Anonymous Venezuela y el mismo enlace de descarga sobre salarios y personal militar. La divulgación es un efecto reclamado explícito y prima sobre el acceso en el tipo data_leak. La repetición en dos canales propios no es corroboración externa; ambos son actor y C, con perpetrador autoatribuido de confianza baja.",
+      "checked_sources": [
+        "LANsjp0WQ4ovrzZDW2jCc",
+        "audit-src-amb-telegram-mirror-20260705"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "LANsjp0WQ4ovrzZDW2jCc",
+          "quote": "Se expone también información detallada del personal militar, lo que podría poner en riesgo su seguridad.",
+          "shows": "El reclamante describe divulgación de personal, justificando data_leak frente a sólo intrusión."
+        },
+        {
+          "source_id": "audit-src-amb-telegram-mirror-20260705",
+          "quote": "Hacemos un llamado a los soldados a despertar y unirse al pueblo para luchar contra la opresión y la corrupción del régimen.",
+          "shows": "El canal repite la proclama del mismo actor; no es una verificación ajena."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "1FsLg8H5Atweongg5j7wV",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Binary Response etiqueta expresamente el registro de EPA como un anuncio de Royal que no equivale a un informe confirmado; Ransomware.live limita su función a indexar fuentes públicas. El estado de datos aún no publicados no niega la extorsión ni prueba ausencia de acceso. Por ser un listado de una marca ransomware corresponde ese tipo con RSIT data_leak y evidencia C, sin subir la autoría sobre baja.",
+      "checked_sources": [
+        "gWZIbcL4A1oUnuwKbiqLq",
+        "ILNxLqYQMMSz-RvdNKRa1"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "gWZIbcL4A1oUnuwKbiqLq",
+          "quote": "This platform indexes only publicly visible information posted by ransomware operators and",
+          "shows": "El registro de EPA deriva de anuncios públicos y no de comprobación del compromiso."
+        },
+        {
+          "source_id": "ILNxLqYQMMSz-RvdNKRa1",
+          "quote": "This entry reflects a claim published by royal on their dark web leak site.",
+          "shows": "La página identifica el origen extorsivo del listado, sin validarlo."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "1nyhQy_gzYBfy8RWlH5uh",
+      "verdict": "change",
+      "changes": {
+        "rsit_subcategory": "outage",
+        "source_origins": {
+          "-Ynnjyi2g6n--uhIjOL4g": "victim_or_authority"
+        }
+      },
+      "justification": "Runrunes reconoce en X ataques a sus servidores y continuidad por redes sociales; Espacio Público conserva ese mensaje textual, de modo que también es portador de declaración de víctima. La cronología sólo lo parafrasea. A se sostiene, pero ninguna pieza describe denegación de servicio: la caída reportada requiere outage en vez de dos. El PDF no fue legible con fetch.py.",
+      "checked_sources": [
+        "audit-runrunes-x-970772210750312449",
+        "-Ynnjyi2g6n--uhIjOL4g",
+        "PLwOFYwsMp1tiqMWqgM6v"
+      ],
+      "unreachable_sources": [
+        "audit-runrunes-redesayuda-2018"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-runrunes-x-970772210750312449",
+          "quote": "Nuestros servidores han estado bajo ataque desde el sábado. A pesar de la censura, seguimos informado por esta vía y por nuestro Facebook.",
+          "shows": "Reconocimiento directo del ataque por la víctima, sin especificar mecanismo DoS."
+        },
+        {
+          "source_id": "-Ynnjyi2g6n--uhIjOL4g",
+          "quote": "Nuestros servidores han estado bajo ataque desde el sábado. A pesar de la censura, seguimos informado por esta vía y por nuestro Facebook.",
+          "shows": "El medio preserva el texto de la víctima, por lo que su origen también es victim_or_authority."
+        },
+        {
+          "source_id": "PLwOFYwsMp1tiqMWqgM6v",
+          "quote": "El portal digital Runrunes informó que su servidor recibió un ataque informático desde el pasado 3 de marzo, lo que ocasionó una caída en su página web.",
+          "shows": "La cronología informa indisponibilidad sin identificar cómo se causó."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "1ouGjKkO9kM_2JneFNrs9",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El post recuperado de DailyDarkWeb habla de más de cincuenta sitios y no identifica Touch Celular; sólo sirve de contexto. La reproducción Wayback falló por texto insuficiente, por lo que no afirmo haber observado la alteración. Conservo B de forma provisional porque las notas describen inequívocamente una captura del dominio con contenido GlorySec, suficiente bajo GUIDE si se preservó como se indica.",
+      "checked_sources": [
+        "g7gSQFcrVErmZK6rUDNmd"
+      ],
+      "unreachable_sources": [
+        "h83nXRa1__Dc-D91-NgGR"
+      ],
+      "evidence": [
+        {
+          "source_id": "g7gSQFcrVErmZK6rUDNmd",
+          "quote": "GlorySec has seized over 50 Venezuelan websites for the socialistic ideas of Maduro.",
+          "shows": "El anuncio es agregado y no aporta evidencia específica sobre Touch Celular."
+        }
+      ],
+      "confidence": "low",
+      "notes": "B y el tipo descansan en la descripción precisa de la captura previamente inspeccionada, no en una reproducción accesible ahora. La marca de la página sólo permite atribución baja."
+    },
+    {
+      "id": "1trkXlpreSA-tiAAfFA5u",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "800 Noticias comunica de forma contemporánea que la web de Conviasa está caída en ese momento y fecha la alteración la tarde anterior. Esa observación periodística y las capturas descritas sostienen B, sin requerir una atribución técnica; Noticia al Minuto quedó bloqueada por 403. La modificación pública sigue siendo el efecto principal y la firma TeamHDP sólo respalda autoría reclamada baja.",
+      "checked_sources": [
+        "audit-row118-800noticias-x-1655902920934604802"
+      ],
+      "unreachable_sources": [
+        "audit-row118-noticia-al-minuto-20230509"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-row118-800noticias-x-1655902920934604802",
+          "quote": "- Ocurrió la tarde de este lunes.\n- Para este momento la web de la aerolínea está caída.",
+          "shows": "El medio reporta el estado contemporáneo del sitio, fuera de una mera cita del actor."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "28LbMQE3yABdXPc7r5qma",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El Diario distingue el reclamo de enero contra 100%Banco del caso de abril contra Banco de Venezuela, cuya negación no se puede trasladar a esta fila. Para 100%Banco sólo remite al índice Redpack y a una fecha límite. Ransomware.live registra Lockbit3 sin inspeccionar datos. La extorsión corresponde a ransomware con C, no D ni confirmación, y no permite elevar la autoría.",
+      "checked_sources": [
+        "Amy3ESPCG2PacbOVtwhWK",
+        "1UIF0rJ6a9XpJltEXjBjV"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "Amy3ESPCG2PacbOVtwhWK",
+          "quote": "En su momento 100 % Banco no emitió ningún pronunciamiento sobre el tema públicamente.",
+          "shows": "El artículo no conserva reconocimiento ni negación de este banco sobre el reclamo."
+        },
+        {
+          "source_id": "1UIF0rJ6a9XpJltEXjBjV",
+          "quote": "This platform indexes only publicly visible information posted by ransomware operators and",
+          "shows": "El tracker registra el anuncio y no aporta comprobación independiente del efecto."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "2bhI3LRJ6nTy07BbhPWuI",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VenariX describe expresamente una desfiguración de Tu Ticket, pero no explica haber visitado el sitio o validado la captura. DailyDarkWeb introduce las caídas como afirmaciones de GlorySec. OWNZYOU respondió 522 y su carácter de copia enviada por el actor no bastaría por sí solo para B. Mantengo defacement, C y atribución baja; las menciones agregadas a datos no demuestran una fuga de esta víctima.",
+      "checked_sources": [
+        "--sOpJMdwWOywJ4Xbbpqu",
+        "ibjwxdot0s2k-o9aAgxV9"
+      ],
+      "unreachable_sources": [
+        "audit-row134-evidence-ownzyou-233074"
+      ],
+      "evidence": [
+        {
+          "source_id": "--sOpJMdwWOywJ4Xbbpqu",
+          "quote": "venta online de entradas para eventos públicos y privados de entretenimiento...",
+          "shows": "La cuenta identifica la víctima concreta en el anuncio marcado WebDefacement, sin método de verificación."
+        },
+        {
+          "source_id": "ibjwxdot0s2k-o9aAgxV9",
+          "quote": "According to GlorySec, all these sites are now offline due to their intervention.",
+          "shows": "El artículo atribuye la información al grupo, no a observaciones independientes."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "2eCgRljE7emYUP6n_Jzim",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Reuters relata entrevistas propias con un administrador que conocía la migración y con personas capaces de evaluar las capturas. Eso sí constituye comprobación periodística y sostiene B para la divulgación; el administrador no es identificado ni citado como portavoz, así que no lo convierto en reconocimiento oficial A. La Patilla está bloqueada. La verificación del efecto no demuestra técnicamente quién operó bajo TeamHDP.",
+      "checked_sources": [
+        "audit-src-carnet-reuters-2018"
+      ],
+      "unreachable_sources": [
+        "H2hx0b0ZSZ59ycmnKmUBT"
+      ],
+      "evidence": [
+        {
+          "source_id": "audit-src-carnet-reuters-2018",
+          "quote": "Las personas familiarizadas con la base de datos dijeron que las capturas de pantalla parecen auténticas.",
+          "shows": "Reuters contrastó las capturas con personas conocedoras del sistema y no sólo con el actor."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "38mBgBtIPdLiMlBsVbFBR",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "TecMundo dice que accedió a los documentos, pero no relata un contraste con afectados o con el sistema de origen que autentique la publicación atribuida a la Fuerza Aérea. El post de Anonymous del 5 de agosto enumera páginas, sin reivindicar este paquete de SKY. Mantengo data_leak/C y origen relay para la noticia, pero el enlace a Anonymous depende de un rumor expresamente no confirmado y debe revisarse fuera de los cambios permitidos.",
+      "checked_sources": [
+        "uldFoSOR357_ONdoaxYp-",
+        "C6-lchBMKZrAGwti4Aqch"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "uldFoSOR357_ONdoaxYp-",
+          "quote": "Até o momento, não há reivindicação de um grupo em específico para o ataque — rumores circulam sobre uma possível ação da célula CyberHunters, do grupo hackativista Anonymous, a confirmar.",
+          "shows": "La atribución a Anonymous es un rumor, no una reivindicación de esta publicación."
+        },
+        {
+          "source_id": "C6-lchBMKZrAGwti4Aqch",
+          "quote": "MILITARES CÓMPLICES, QUÉ APUNTAN SUS ARMAS AL PUEBLO Y SIRVEN A NARCO GENERALES Y LA CÚPULA DEL DICTADOR.",
+          "shows": "El mensaje posterior trata de páginas militares y no autentica el paquete de datos anterior."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Recomiendo retirar el enlace a Anonymous o dejarlo expresamente como rumor en la nota de atribución; el formato permitido no admite eliminar este enlace ni crear el de SKY. No se propone atribución a un nuevo actor."
+    },
+    {
+      "id": "3JnpV19wMCxKSjcw4DnaP",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "El ministerio publica tanto el reconocimiento del ataque de INPSASEL como la advertencia de que las publicaciones de dos días no eran oficiales. Ese efecto sobre integridad permite defacement sin identificar el mensaje alterado, y A está sustentado por la víctima a través de su ministerio. VenariX habla de una base de datos sin enlazarla con la modificación del portal: no debe convertir este aviso en confirmación de robo ni introducir un actor.",
+      "checked_sources": [
+        "x5WbbC9JlmvABL_Oy2T1P",
+        "discovery-source-f786fcc9410c6cd17d2ca1f9"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "x5WbbC9JlmvABL_Oy2T1P",
+          "quote": "que toda información publicada en el portal web https://www.inpsasel.gob.ve/ entre el 30 y el 31 de julio del 2024, es información no oficial.",
+          "shows": "El aviso oficial identifica una ventana de contenido no autorizado, sin confirmar una fuga."
+        },
+        {
+          "source_id": "discovery-source-f786fcc9410c6cd17d2ca1f9",
+          "quote": "Un usuario de un foro de #hackers publica base de datos vinculada a Instituto Nacional de Prevención",
+          "shows": "El monitor transmite otra alegación de datos, sin validar su continuidad con el ataque al portal."
+        }
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "3iTX-cLq8c0hBGHpdIRQ1",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Front Line Defenders documenta el borrado y sustitución del comunicado con una firma concreta y distingue que la navegación general siguió disponible. Es un informe institucional del efecto, no la reproducción de una reivindicación previa, por lo que B y defacement resultan razonables. Las dos lenguas son una sola investigación; ni la firma prueba identidad ni el informe constituye reconocimiento propio de Transparencia.",
+      "checked_sources": [
+        "1XM5bY0O3HHG7CcCQlG5y",
+        "gyHe5OCjuqfv5-poHNCoE"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "1XM5bY0O3HHG7CcCQlG5y",
+          "quote": "The hacker deleted the content of the statement and left their signature “Mister Spy Bot V3”, however access to the Transparencia Venezuela website was not compromised.",
+          "shows": "El informe describe modificación pública y firma, sin indisponibilidad general ni identificación forense."
+        },
+        {
+          "source_id": "gyHe5OCjuqfv5-poHNCoE",
+          "quote": "El atacante eliminó el contenido de la declaración y dejó su firma \"Mister Spy Bot V3\". No obstante, el ataque no afectó al acceso a la página web de la organización.",
+          "shows": "La traducción conserva el mismo alcance y no es otra observación independiente."
+        }
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "3sqsQ-94sXGTy_n3wg0Vh",
+      "verdict": "change",
+      "changes": {
+        "actor_links": [
+          {
+            "attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+            "action": "keep",
+            "incident_role": "facilitator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "0.zone identifica a malconguerra2 como vendedor y presenta la descripción de campos como algo que ese vendedor afirma. Su aviso niega evaluar autenticidad; VECERT respondió 403. El efecto reclamado es oferta de datos, de modo que data_leak/C se mantiene, pero no hay alegación verificable de que el vendedor ejecutase la intrusión: corresponde facilitador atribuido por un reporte secundario y confianza baja.",
+      "checked_sources": [
+        "fTySTey_c7niZ8rHtLU9J"
+      ],
+      "unreachable_sources": [
+        "vecert-dates-source-101d061b31feb11fd9f65405"
+      ],
+      "evidence": [
+        {
+          "source_id": "fTySTey_c7niZ8rHtLU9J",
+          "quote": "售卖者称他正在售卖一份委内瑞拉科学、刑事与法医调查部CICPC数据，数据字段：姓名，性别，手机号等。",
+          "shows": "La frase atribuye al vendedor una oferta de datos del CICPC; no lo identifica como intruso original."
+        }
+      ],
+      "confidence": "high"
+    }
+  ]
+}

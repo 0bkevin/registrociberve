@@ -1,0 +1,24 @@
+{
+	"batch": "11",
+	"default": "accept",
+	"note": "Changes accepted after reading quotes unless listed.",
+	"decisions": {
+		"H7-w_sd3CWLwpIxDYXrnv": {
+			"decision": "modify",
+			"note": "\"parece atribuirse el ataque\" is the journalist's reading, not the actor's words: basis media_report.",
+			"override": {
+				"add_actor_links": [
+					{
+						"attacker_id": "p8RMUS2EKoIEhVdafk2qa",
+						"incident_role": "perpetrator",
+						"attribution_basis": "media_report",
+						"attribution_confidence": "low",
+						"claim_source_id": "audit-row112-andres-x-1648714108999458818",
+						"observed_summary_es": "Andrés Azpúrua informa que x00x01x01 parece atribuirse el ataque y publica capturas de supuesto acceso a la red del banco; no autentica la intrusión ni la identidad del operador.",
+						"observed_summary_en": "Andrés Azpúrua reports that x00x01x01 appears to claim the attack and posts screenshots of alleged access to the bank network; this does not authenticate the intrusion or the operator’s identity."
+					}
+				]
+			}
+		}
+	}
+}

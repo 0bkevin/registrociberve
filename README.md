@@ -8,6 +8,12 @@ Bun is the only supported package manager for this repository. Keep the
 committed `bun.lock` in sync and use `bun install`, `bun run ...`, and `bunx ...`
 for project commands.
 
+## Licencia y cita
+
+Los datos se publican con licencia [CC BY 4.0](LICENSE-DATA.md); el código no
+tiene una licencia abierta. Para citar el registro, usa
+[CITATION.cff](CITATION.cff).
+
 ## Developing
 
 Install dependencies with Bun, then start a development server:

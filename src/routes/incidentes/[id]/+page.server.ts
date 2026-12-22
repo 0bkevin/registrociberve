@@ -3,6 +3,7 @@ import { error } from '@sveltejs/kit';
 import { createDb, dbSql as sql } from '$lib/server/db';
 import { arrayRefs, fieldRef, translateRefs } from '$lib/server/translation';
 import type { RegistryStatus } from '$lib/registry';
+import { ATTACK_TACTICS } from '$lib/taxonomy/crosswalks';
 
 import type { PageServerLoad } from './$types';
 
@@ -34,10 +35,13 @@ type IncidentRecord = {
 		short_description: string | null;
 		detailed_description: string | null;
 		incident_type: string | null;
+		rsit_type: string | null;
 		incident_category: string | null;
+		evidence_level: string | null;
+		evidence_level_reason: string | null;
+		attribution_note: string | null;
 		classification_rationale: string | null;
 		classification_confidence: string | null;
-		impact_level: string | null;
 	};
 	victim: {
 		id: string | null;
@@ -66,23 +70,40 @@ type IncidentRecord = {
 		attribution_confidence: string | null;
 		attribution_basis: string | null;
 		summary: string | null;
-		attack_vector_id: string | null;
-		attack_vector: string | null;
-		attack_vector_detail: string | null;
 		malware_family: string | null;
 		logo_path: string | null;
 	};
 	additional_attackers: AdditionalAttacker[];
+	secondary_classifications: {
+		id: string;
+		category: string | null;
+		rsit_type: string | null;
+	}[];
+	assets: {
+		asset_type: string;
+		is_primary: boolean;
+		source_id: string | null;
+		evidence_location: string | null;
+		evidence_quote: string | null;
+	}[];
+	attack_techniques: {
+		id: string;
+		attack_id: string;
+		attack_name: string;
+		tactic: string;
+		attack_version: string;
+		confidence_level: string;
+		source_id: string | null;
+		evidence_quote: string;
+	}[];
+	campaigns: {
+		id: string;
+		name: string;
+		source_id: string | null;
+	}[];
 	severity: {
-		severity_level: string | null;
-		functional_impact: string | null;
-		information_impact: string | null;
-		recoverability: string | null;
 		affected_scope: string | null;
 		critical_service_impact: string | null;
-		public_confidence_impact: string | null;
-		confidence_level: string | null;
-		rationale: string | null;
 	};
 	timeline: {
 		best_estimated_incident_date: string | null;
@@ -98,7 +119,6 @@ type IncidentRecord = {
 		}[];
 	};
 	impact: {
-		victim_risk_level: string | null;
 		impact_summary: string | null;
 		affected_systems: string[];
 		compromised_information: string[];
@@ -121,10 +141,12 @@ type IncidentRecord = {
 		url: string | null;
 		title: string | null;
 		publisher_site: string | null;
+		archived_url: string | null;
 		published_at: string | null;
 		published_at_raw: string | null;
 		source_type: string | null;
 		evidence_role: string | null;
+		evidence_origin: string | null;
 		certainty: string | null;
 		supported_claims: string[];
 		uncertainty_explanation: string | null;
@@ -135,7 +157,6 @@ type IncidentRecord = {
 		best_source_url: string | null;
 		missing_evidence: string[];
 		ambiguities_conflicts: string[];
-		review_notes: string[];
 		review_recommendation: string | null;
 	};
 	share_stats: {
@@ -143,12 +164,13 @@ type IncidentRecord = {
 		same_type_count: number;
 		same_year_count: number | null;
 		actor_incident_count: number | null;
-		actor_high_impact_count: number | null;
 		victim_incident_count: number | null;
-		victim_high_impact_count: number | null;
 		yearly_counts: { label: string; value: number; highlight: boolean }[];
 	};
 };
+
+// Techniques read in ATT&CK matrix order (initial access before impact).
+const tacticOrder = new Map<string, number>(ATTACK_TACTICS.map((tactic, index) => [tactic.shortname, index]));
 
 const stringArray = (value: unknown) => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []);
 
@@ -168,11 +190,14 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'title', i.title,
 					'short_description', i.description,
 					'detailed_description', i.description,
-					'incident_type', c.subcategory,
+					'incident_type', i.incident_type,
+					'rsit_type', c.subcategory,
 					'incident_category', c.category,
+					'evidence_level', i.evidence_level,
+					'evidence_level_reason', i.evidence_level_reason,
+					'attribution_note', i.attribution_note,
 					'classification_rationale', c.rationale,
-					'classification_confidence', c.confidence_level,
-					'impact_level', severity.severity_level
+					'classification_confidence', c.confidence_level
 				) AS incident,
 				jsonb_build_object(
 					'id', v.victim_id::text,
@@ -202,22 +227,16 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'attribution_confidence', a.attribution_confidence,
 					'attribution_basis', a.attribution_basis,
 					'summary', a.observed_summary,
-					'attack_vector_id', vec.id::text,
-					'attack_vector', vec.vector,
-					'attack_vector_detail', vec.vector_detail,
 					'malware_family', a.observed_malware_family
 				) AS attacker,
 				COALESCE(extra_attackers.items, '[]'::jsonb) AS additional_attackers,
+				COALESCE(secondary.items, '[]'::jsonb) AS secondary_classifications,
+				COALESCE(assets.items, '[]'::jsonb) AS assets,
+				COALESCE(techniques.items, '[]'::jsonb) AS attack_techniques,
+				COALESCE(campaign_links.items, '[]'::jsonb) AS campaigns,
 				jsonb_build_object(
-					'severity_level', severity.severity_level,
-					'functional_impact', severity.functional_impact,
-					'information_impact', severity.information_impact,
-					'recoverability', severity.recoverability,
 					'affected_scope', severity.affected_scope,
-					'critical_service_impact', severity.critical_service_impact,
-					'public_confidence_impact', severity.public_confidence_impact,
-					'confidence_level', severity.confidence_level,
-					'rationale', severity.rationale
+					'critical_service_impact', severity.critical_service_impact
 				) AS severity,
 				jsonb_build_object(
 					'best_estimated_incident_date', t.primary_timeline_date::text,
@@ -228,7 +247,6 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'events', COALESCE(events.items, '[]'::jsonb)
 				) AS timeline,
 				jsonb_build_object(
-					'victim_risk_level', severity.severity_level,
 					'impact_summary', imp.impact_description,
 					'affected_systems', COALESCE(imp.affected_system_types, '[]'::jsonb),
 					'compromised_information', COALESCE(imp.exposed_data_types, '[]'::jsonb),
@@ -252,7 +270,6 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'best_source_url', ver.strongest_source_url,
 					'missing_evidence', COALESCE(ver.missing_evidence_items, '[]'::jsonb),
 					'ambiguities_conflicts', COALESCE(ver.conflicting_evidence_items, '[]'::jsonb),
-					'review_notes', COALESCE(ver.analyst_notes, '[]'::jsonb),
 					'review_recommendation', NULL::text
 				) AS verification,
 				share.stats AS share_stats
@@ -298,12 +315,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					FROM incident_attackers ia
 					WHERE ia.incident_id = i.id
 					ORDER BY
-						CASE ia.incident_role
-							WHEN 'claimed_actor' THEN 0
-							WHEN 'attributed_actor' THEN 1
-							WHEN 'suspected_actor' THEN 2
-							ELSE 3
-						END,
+						CASE ia.incident_role WHEN 'perpetrator' THEN 0 ELSE 1 END,
+						CASE ia.attribution_confidence WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END,
 						ia.name ASC NULLS LAST,
 						ia.attacker_id ASC
 					LIMIT 1
@@ -322,12 +335,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					FROM (
 						SELECT ia.*, row_number() OVER (
 							ORDER BY
-								CASE ia.incident_role
-									WHEN 'claimed_actor' THEN 0
-									WHEN 'attributed_actor' THEN 1
-									WHEN 'suspected_actor' THEN 2
-									ELSE 3
-								END,
+								CASE ia.incident_role WHEN 'perpetrator' THEN 0 ELSE 1 END,
+								CASE ia.attribution_confidence WHEN 'high' THEN 0 WHEN 'medium' THEN 1 ELSE 2 END,
 								ia.name ASC NULLS LAST,
 								ia.attacker_id ASC
 						) AS ord
@@ -345,12 +354,65 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					LIMIT 1
 				) c ON true
 				LEFT JOIN LATERAL (
-					SELECT vector.*
-					FROM incident_vectors vector
-					WHERE vector.incident_id = i.id
-					ORDER BY vector.is_primary DESC, vector.created_at ASC, vector.id ASC
-					LIMIT 1
-				) vec ON true
+					SELECT jsonb_agg(
+						jsonb_build_object(
+							'id', classification.id::text,
+							'category', classification.category,
+							'rsit_type', classification.subcategory
+						)
+						ORDER BY classification.created_at ASC, classification.id ASC
+					) AS items
+					FROM registry_incident_classifications classification
+					WHERE classification.incident_id = i.id
+						AND NOT classification.is_primary
+						AND classification.id IS DISTINCT FROM c.id
+				) secondary ON true
+				-- Taxonomy alignment (migration 0015): public-scope views only, so an
+				-- incident outside the registry shows none of these.
+				LEFT JOIN LATERAL (
+					SELECT jsonb_agg(
+						jsonb_build_object(
+							'asset_type', asset.asset_type,
+							'is_primary', asset.is_primary,
+							'source_id', asset.source_id::text,
+							'evidence_location', asset.evidence_location,
+							'evidence_quote', asset.evidence_quote
+						)
+						ORDER BY asset.is_primary DESC, asset.asset_type ASC
+					) AS items
+					FROM registry_incident_assets asset
+					WHERE asset.incident_id = i.id
+				) assets ON true
+				LEFT JOIN LATERAL (
+					SELECT jsonb_agg(
+						jsonb_build_object(
+							'id', technique.id,
+							'attack_id', technique.attack_id,
+							'attack_name', technique.attack_name,
+							'tactic', technique.tactic,
+							'attack_version', technique.attack_version,
+							'confidence_level', technique.confidence_level,
+							'source_id', technique.source_id::text,
+							'evidence_quote', technique.evidence_quote
+						)
+						ORDER BY technique.attack_id ASC
+					) AS items
+					FROM registry_incident_attack_techniques technique
+					WHERE technique.incident_id = i.id
+				) techniques ON true
+				LEFT JOIN LATERAL (
+					SELECT jsonb_agg(
+						jsonb_build_object(
+							'id', campaign.id,
+							'name', campaign.name,
+							'source_id', link.source_id::text
+						)
+						ORDER BY campaign.name ASC
+					) AS items
+					FROM registry_incident_campaigns link
+					JOIN campaigns campaign ON campaign.id = link.campaign_id
+					WHERE link.incident_id = i.id
+				) campaign_links ON true
 			LEFT JOIN incident_severity_assessments severity ON severity.incident_id = i.id
 			LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 			LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
@@ -375,10 +437,12 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						'url', url,
 						'title', title,
 						'publisher_site', publisher_name,
+						'archived_url', archived_url,
 						'published_at', published_at::text,
 						'published_at_raw', NULL::text,
 						'source_type', source_category,
 						'evidence_role', evidence_purpose,
+						'evidence_origin', evidence_origin,
 						'certainty', confidence_level,
 						'supported_claims', COALESCE(supported_claims, '[]'::jsonb),
 						'uncertainty_explanation', uncertainty_explanation,
@@ -408,8 +472,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'registry_total', (SELECT count(*)::int FROM main_registry_incidents),
 					'same_type_count', (
 						SELECT count(*)::int
-						FROM registry_incident_primary_classifications same_type
-						WHERE same_type.subcategory = c.subcategory
+						FROM main_registry_incidents same_type
+						WHERE same_type.incident_type = i.incident_type
 					),
 					'same_year_count', (
 						SELECT count(*)::int
@@ -427,32 +491,12 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 							WHERE actor_link.attacker_id = a.attacker_id
 						)
 					END,
-					'actor_high_impact_count', CASE
-						WHEN a.attacker_id IS NULL THEN NULL
-						ELSE (
-							SELECT count(DISTINCT actor_link.incident_id)::int
-							FROM registry_incident_attackers actor_link
-							JOIN registry_incident_severity_assessments actor_severity ON actor_severity.incident_id = actor_link.incident_id
-							WHERE actor_link.attacker_id = a.attacker_id
-								AND actor_severity.severity_level IN ('high', 'severe', 'emergency')
-						)
-					END,
 					'victim_incident_count', CASE
 						WHEN v.victim_id IS NULL THEN NULL
 						ELSE (
 							SELECT count(DISTINCT victim_link.incident_id)::int
 							FROM registry_incident_victims victim_link
 							WHERE victim_link.victim_id = v.victim_id
-						)
-					END,
-					'victim_high_impact_count', CASE
-						WHEN v.victim_id IS NULL THEN NULL
-						ELSE (
-							SELECT count(DISTINCT victim_link.incident_id)::int
-							FROM registry_incident_victims victim_link
-							JOIN registry_incident_severity_assessments victim_severity ON victim_severity.incident_id = victim_link.incident_id
-							WHERE victim_link.victim_id = v.victim_id
-								AND victim_severity.severity_level IN ('high', 'severe', 'emergency')
 						)
 					END,
 					'yearly_counts', (
@@ -497,6 +541,9 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				...record.attacker,
 				aliases: stringArray(record.attacker.aliases)
 			},
+			attack_techniques: record.attack_techniques.toSorted(
+				(a, b) => (tacticOrder.get(a.tactic) ?? Infinity) - (tacticOrder.get(b.tactic) ?? Infinity)
+			),
 			impact: {
 				...record.impact,
 				affected_systems: stringArray(record.impact.affected_systems),
@@ -511,8 +558,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			verification: {
 				...record.verification,
 				missing_evidence: stringArray(record.verification.missing_evidence),
-				ambiguities_conflicts: stringArray(record.verification.ambiguities_conflicts),
-				review_notes: stringArray(record.verification.review_notes)
+				ambiguities_conflicts: stringArray(record.verification.ambiguities_conflicts)
 			}
 		};
 
@@ -524,6 +570,18 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					recordType: 'incident',
 					recordId: translatedRecord.incident.id,
 					fieldName: 'registry_reason'
+				}),
+				fieldRef(translatedRecord.incident, 'evidence_level_reason', {
+					context: 'Why the incident has this evidence level',
+					recordType: 'incident',
+					recordId: translatedRecord.incident.id,
+					fieldName: 'evidence_level_reason'
+				}),
+				fieldRef(translatedRecord.incident, 'attribution_note', {
+					context: 'Why the incident is not attributed to an actor',
+					recordType: 'incident',
+					recordId: translatedRecord.incident.id,
+					fieldName: 'attribution_note'
 				}),
 				fieldRef(translatedRecord.incident, 'title', {
 					context: 'Incident title',
@@ -570,18 +628,6 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					recordType: 'incident_classification',
 					recordId: translatedRecord.incident.classification_id,
 					fieldName: 'rationale'
-				}),
-				fieldRef(translatedRecord.severity, 'rationale', {
-					context: 'Incident severity assessment rationale',
-					recordType: 'incident_severity_assessment',
-					recordId: translatedRecord.incident.id,
-					fieldName: 'rationale'
-				}),
-				fieldRef(translatedRecord.attacker, 'attack_vector_detail', {
-					context: 'Incident attack vector detail',
-					recordType: 'incident_vector',
-					recordId: translatedRecord.attacker.attack_vector_id,
-					fieldName: 'vector_detail'
 				}),
 				fieldRef(translatedRecord.verification, 'review_recommendation', {
 					context: 'Incident review recommendation',
@@ -652,12 +698,6 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					recordType: 'incident_verification',
 					recordId: translatedRecord.incident.id,
 					fieldName: 'conflicting_evidence_items'
-				}),
-				...arrayRefs(translatedRecord.verification.review_notes, {
-					context: 'Incident verification analyst note',
-					recordType: 'incident_verification',
-					recordId: translatedRecord.incident.id,
-					fieldName: 'analyst_notes'
 				})
 			],
 			platform

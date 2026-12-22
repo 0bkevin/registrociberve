@@ -3,16 +3,16 @@
 	 * The interactive dot story. One fixed canvas draws one dot per incident:
 	 * first spelling "Venezuela" in the hero's headline, then flowing down into
 	 * the sticky unit chart across five arrangements (year, category, sector,
-	 * severity, evidence). Below the hero, everything hangs from the left thread.
+	 * critical service impact, evidence). Below the hero, everything hangs from the left thread.
 	 */
 	import { onMount, type Snippet } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { ArrowRight } from '@lucide/svelte';
 
-	import { formatDate, incidentCategoryLabel, monthLabel, sectorLabel, severityLabel } from '$lib/i18n';
+	import { EVIDENCE_LEVELS, criticalServiceImpactLabel, evidenceLevelLabel, formatDate, incidentCategoryLabel, monthLabel, typeLabel } from '$lib/i18n';
 	import { localizedPath } from '$lib/seo';
 	import type { LandingData } from '$lib/landing/types';
-	import { RAMP, incidentTypeName, monthIndex, pct, textLink, ymd } from '$lib/landing/helpers';
+	import { RAMP, SERVICE_IMPACTS, flowNameOf, hasServiceImpact, monthIndex, pct, textLink, ymd } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import Hero from './Hero.svelte';
 	import Rail from './Rail.svelte';
@@ -69,7 +69,7 @@
 
 	const groupBy = (
 		keys: string[],
-		order: string[],
+		order: readonly string[],
 		label: (k: string) => string,
 		href?: (k: string) => string | undefined,
 		sort = byCat
@@ -102,19 +102,10 @@
 		const top = rankKeys(raw, [OTHER]).slice(0, 6);
 		return raw.map((k) => (top.includes(k) ? k : OTHER));
 	});
-	const SEV = ['emergency', 'severe', 'high', 'medium', 'low', 'unknown'];
-	const SEV_TINT: Record<string, number> = { emergency: 100, severe: 90, high: 78, medium: 56, low: 34 };
-	const sevKeys = $derived(items.map((it) => (it.severity && SEV.includes(it.severity) ? it.severity : 'unknown')));
-	const EVI = ['vo', 'v', 'o', 'none'];
-	const EVI_TINT: Record<string, number> = { vo: 100, v: 70, o: 46 };
-	const eviKeys = $derived(items.map((it) => (it.verified ? (it.official ? 'vo' : 'v') : it.official ? 'o' : 'none')));
-	const eviName = (k: string) =>
-		({
-			vo: l.L('Verificado, con declaración oficial', 'Verified, with official statement'),
-			v: l.L('Verificado', 'Verified'),
-			o: l.L('Con declaración oficial, sin verificar', 'Official statement, not verified'),
-			none: l.L('Sin verificación registrada', 'No verification on record')
-		})[k] ?? k;
+	const IMPACT_TINT: Record<string, number> = { loss_of_control: 100, disrupted: 90, degraded: 78, potential: 56, none: 34 };
+	const impactKeys = $derived(items.map((it) => it.critical_service_impact ?? 'unknown'));
+	const EVI_TINT: Record<string, number> = { confirmed: 100, corroborated: 70, claimed: 46 };
+	const eviKeys = $derived(items.map((it) => it.evidence_level));
 
 	const steps = $derived<Step[]>([
 		{
@@ -150,7 +141,7 @@
 			groups: groupBy(
 				sectorKeys,
 				[...rankKeys(sectorKeys, [OTHER]), OTHER],
-				(k) => (k === OTHER ? l.L('Otros sectores', 'Other sectors') : sectorLabel(k, l.lang)),
+				(k) => (k === OTHER ? l.L('Otros sectores', 'Other sectors') : flowNameOf('sector', k, l.lang)),
 				(k) => (k === OTHER ? undefined : localizedPath(`/incidentes?sector=${encodeURIComponent(k)}`, l.lang))
 			),
 			keyOf: sectorKeys,
@@ -158,13 +149,13 @@
 			legend: true
 		},
 		{
-			id: 'severity',
-			short: l.L('Gravedad', 'Severity'),
-			label: l.L('Por gravedad', 'By severity'),
+			id: 'impact',
+			short: l.L('Impacto', 'Impact'),
+			label: l.L('Impacto en servicios críticos', 'Critical service impact'),
 			kind: 'rows',
-			groups: groupBy(sevKeys, SEV, (k) => severityLabel(k, l.lang), undefined, (a, b) => a - b),
-			keyOf: sevKeys,
-			color: (i) => (SEV_TINT[sevKeys[i]] ? tint(SEV_TINT[sevKeys[i]]) : GREY),
+			groups: groupBy(impactKeys, SERVICE_IMPACTS, (k) => criticalServiceImpactLabel(k, l.lang), undefined, (a, b) => a - b),
+			keyOf: impactKeys,
+			color: (i) => (IMPACT_TINT[impactKeys[i]] ? tint(IMPACT_TINT[impactKeys[i]]) : GREY),
 			legend: false
 		},
 		{
@@ -172,7 +163,7 @@
 			short: l.L('Evidencia', 'Evidence'),
 			label: l.L('Por evidencia', 'By evidence'),
 			kind: 'rows',
-			groups: groupBy(eviKeys, EVI, eviName, undefined, (a, b) => a - b),
+			groups: groupBy(eviKeys, EVIDENCE_LEVELS, (k) => evidenceLevelLabel(k, l.lang), undefined, (a, b) => a - b),
 			keyOf: eviKeys,
 			color: (i) => (EVI_TINT[eviKeys[i]] ? tint(EVI_TINT[eviKeys[i]]) : GREY),
 			legend: false
@@ -195,10 +186,10 @@
 	const top2CatShare = $derived(((steps[1].groups[0]?.items.length ?? 0) + (steps[1].groups[1]?.items.length ?? 0)) / total);
 	const topSector = $derived(steps[2].groups.find((g) => g.key !== OTHER));
 	const secondSector = $derived(steps[2].groups.filter((g) => g.key !== OTHER)[1]);
-	const sevHigh = $derived(count(sevKeys, (k) => ['high', 'severe', 'emergency'].includes(k)));
-	const sevMedium = $derived(count(sevKeys, (k) => k === 'medium'));
-	const verified = $derived(count(eviKeys, (k) => k === 'vo' || k === 'v'));
-	const official = $derived(count(eviKeys, (k) => k === 'vo' || k === 'o'));
+	const impacted = $derived(items.filter(hasServiceImpact).length);
+	const unknownImpact = $derived(count(impactKeys, (k) => k === 'unknown'));
+	const confirmed = $derived(count(eviKeys, (k) => k === 'confirmed' || k === 'corroborated'));
+	const official = $derived(items.filter((i) => i.official).length);
 	const medianSources = $derived.by(() => {
 		const xs = items.map((i) => i.sources).sort((a, b) => a - b);
 		return xs.length ? xs[Math.floor(xs.length / 2)] : 0;
@@ -230,7 +221,7 @@
 			),
 			facts: [
 				...(topType
-					? [{ label: l.L('Tipo más frecuente', 'Most frequent type'), value: `${incidentTypeName(topType.label, l.lang)} · ${l.fmt(topType.count)}` }]
+					? [{ label: l.L('Tipo más frecuente', 'Most frequent type'), value: `${typeLabel(topType.label, l.lang)} · ${l.fmt(topType.count)}` }]
 					: []),
 				{ label: l.L('Categorías distintas', 'Distinct categories'), value: l.fmt(categories.length) }
 			],
@@ -247,21 +238,21 @@
 			link: { href: localizedPath('/victimas', l.lang), text: l.L('Ver organizaciones', 'View organizations') }
 		},
 		{
-			fig: pct(sevHigh / total),
-			text: l.L('con gravedad alta o mayor.', 'rated high severity or above.'),
-			sub: l.L('La gravedad depende del impacto operativo y de la sensibilidad de los datos.', 'Severity depends on operational impact and data sensitivity.'),
+			fig: pct(impacted / total),
+			text: l.L('con impacto en servicios críticos.', 'affected critical services.'),
+			sub: l.L('Incluye degradación, interrupción o pérdida de control del servicio.', 'Includes service degradation, disruption or loss of control.'),
 			facts: [
-				{ label: l.L('Alta, severa o emergencia', 'High, severe or emergency'), value: `${l.fmt(sevHigh)} ${l.L('de', 'of')} ${l.fmt(N)}` },
-				{ label: l.L('Gravedad media', 'Medium severity'), value: `${l.fmt(sevMedium)} (${pct(sevMedium / total)})` }
+				{ label: l.L('Con impacto', 'With impact'), value: `${l.fmt(impacted)} ${l.L('de', 'of')} ${l.fmt(N)}` },
+				{ label: l.L('Impacto desconocido', 'Unknown impact'), value: `${l.fmt(unknownImpact)} (${pct(unknownImpact / total)})` }
 			],
 			link: { href: localizedPath('/estadisticas', l.lang), text: l.t.cta.statistics }
 		},
 		{
-			fig: pct(verified / total),
-			text: l.L('revisados por el registro.', 'reviewed by the registry.'),
+			fig: pct(confirmed / total),
+			text: l.L('confirmados o corroborados.', 'confirmed or corroborated.'),
 			sub: l.L(
-				'La revisión de fuentes públicas no equivale a una confirmación oficial.',
-				'Reviewing public sources is not the same as official confirmation.'
+				'Una fuente independiente puede corroborar un caso sin confirmación oficial.',
+				'An independent source can corroborate a case without official confirmation.'
 			),
 			facts: [
 				{ label: l.L('Declaración oficial', 'Official statement'), value: `${l.fmt(official)} (${pct(official / total)})` },

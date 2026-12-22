@@ -4,28 +4,67 @@ The production target is Appwrite Cloud in the New York region. It uses the
 GitHub Student Education organization and does not require the paid Appwrite
 PostgreSQL add-on.
 
+## Current release — taxonomy alignment (2026-12-22)
+
+Deployment `6b2ac360deb65e4030ad` was activated on 2026-12-22 at 18:44 UTC. It ships the [taxonomy alignment](../incident-taxonomy-alignment-20261219/README.md) together with migration `0015_taxonomy_alignment`. The receipt is [appwrite-taxonomy-release-20261222.json](appwrite-taxonomy-release-20261222.json).
+
+- **Runtime:** `runtime-taxonomy-20261222`, SHA-256 `bbf4e923a5a069f9769d3301698f3e4275ea2106630f3c4f2fce9fd17b568634` (20 tables, 16 public registry views; 535 public incidents, 586 assets, 178 ATT&CK v20.1 techniques across 150 incidents, 10 campaigns / 64 links, 54 secondary RSIT rows across 51 incidents). It was prepared from `runtime-source-audit-20261222`; it also corrects the base classification, sources or text of 51 incidents and adds one.
+- **Archive:** `registry_taxonomy_20261222`, 12,754 rows, read back and compared with the snapshot without differences.
+- **Site variables:** `APPWRITE_SNAPSHOT_FILE_ID=runtime-taxonomy-20261222` and `APPWRITE_ARCHIVE_TABLE_ID=registry_taxonomy_20261222`.
+- **Live check after activation:**
+  - `/api/dataset` reports the counts above and `/api/stix` returns 2,391 objects;
+  - the sitemap lists 535 incidents, and a random sample of 60 incident pages returned 200;
+  - the main pages return 200 and an unknown incident returns 404;
+  - the last 100 Site logs show no 5xx responses.
+- **Steps:** `release/stage.ts` and `release/publish.py` in the package run each step separately: `upload`, `archive`, `verify`, `deploy`, `status`, `activate`.
+- **Next registry release:** start from `runtime-taxonomy-20261222` and from code that includes migration 0015. A package built on an older runtime would undo the corrections and the coding.
+- **`prod` branch:** the Site is connected to it, and a push there builds that branch's code. It does not contain this release yet, so bring this code into `prod` before pushing anything else to it.
+
+**Rollback:** reactivate deployment `6b2abdd7c6fc5dacc67e` and set `APPWRITE_SNAPSHOT_FILE_ID=runtime-source-audit-20261222` and `APPWRITE_ARCHIVE_TABLE_ID=registry_source_audit_20261222`. Both resources are unchanged.
+
+## Previous release log (2026-11-05)
+
+Deployment `6aebc8750c77239a7914` was activated on 2026-11-05. It ships the [classification model](../incident-classification-20261104/README.md) together with migration 0014.
+
+- **Runtime:** `runtime-classification-20261104`, SHA-256 `b8e5645453abdbc7800c525a82a91a87a79217be48e82984ced7777552211d46`. After upload it was downloaded again and the hash matched. It was prepared by `prepare-snapshot.ts` from `runtime-followup-20261102`.
+- **Archive:** `registry_classification_20261104`, 9,400 rows. Every payload was compared with the runtime, with 0 mismatches and 0 extras.
+- **Site variables:** `APPWRITE_SNAPSHOT_FILE_ID=runtime-classification-20261104` and `APPWRITE_ARCHIVE_TABLE_ID=registry_classification_20261104`.
+- **Live check after activation:**
+  - `/api/incidents` reports 396 incidents, with IDs identical to the previous release;
+  - evidence levels are 71 A, 48 B, 274 C and 3 D;
+  - every validation route returns 200;
+  - the Site logs show no 5xx responses.
+
+**Rollback:**
+
+1. Reactivate deployment `6ae91734a128280cc4fa` (2026-11-02), which embeds `runtime-followup-20261102`.
+2. Set `APPWRITE_SNAPSHOT_FILE_ID=runtime-followup-20261102` and `APPWRITE_ARCHIVE_TABLE_ID=registry_followup_20261102`.
+
+Both resources are unchanged. The two 2026-11-02 releases (thundernet, followup) were made outside this repository. Their resources are `runtime-thundernet-20261102` / `registry_thundernet_20261102` and `runtime-followup-20261102` / `registry_followup_20261102`.
+
+The sections below describe the 2026-10-27 release and the general procedure.
+
 ## Resources
 
 - Project: `Registro CiberVE` (`6a9a7e24002d7090b4bd`)
 - Site: `Registro CiberVE` (`registrociberve`), SvelteKit SSR on Node 22
 - TablesDB database: `registrociberve`
-- Current reviewed archive table: `registry_kfc_20261027`
-- Previous archive table (rollback): `registry_intech_20261017`
+- Current reviewed archive table: `registry_classification_20261104`
+- Previous archive table (rollback): `registry_followup_20261102`
 - Preserved pre-audit archive table: `postgres_rows`
 - Write tables: `incident_submissions`, `record_correction_reports`
 - Storage bucket: `database-backups`
 - Reviewed source dump: `kfc-reviewed-20261013` (local preparation/restore artifact)
 - Preserved original source dump: `prod-20260829`
-- Current runtime snapshot: `runtime-kfc-20261027`
-- Previous runtime snapshot (rollback): `runtime-intech-20261017`
+- Current runtime snapshot: `runtime-classification-20261104`
+- Previous runtime snapshot (rollback): `runtime-followup-20261102`
 - Pre-release backup: `backup-pre-20261008`
 - Preserved original runtime snapshot: `runtime-20260829`
 
 All database tables and storage files are private. The Site's runtime key has
 only the `rows.write` scope required by the two public forms.
 
-The current production release is deployment `6ae0698a551cd0ca9631`,
-activated 2026-10-27. It serves runtime `runtime-kfc-20261027` (SHA-256
+The 2026-10-27 release was deployment `6ae0698a551cd0ca9631`. It served runtime `runtime-kfc-20261027` (SHA-256
 `00f8d776ff898863c4a6960019b65457973c46609ace170525505bcdc7a4ed33`) and archive
 `registry_kfc_20261027` (8,881 rows, payload-verified). It removes the 135
 reviewed victim-site sources described in the [source cleanup](../source-cleanup-20261027/README.md)
@@ -113,8 +152,8 @@ Required Site variables:
 ```txt
 APPWRITE_EMBEDDED_DATABASE=on
 APPWRITE_DATABASE_ID=registrociberve
-APPWRITE_ARCHIVE_TABLE_ID=registry_intech_20261017
-APPWRITE_SNAPSHOT_FILE_ID=runtime-intech-20261017
+APPWRITE_ARCHIVE_TABLE_ID=registry_classification_20261104
+APPWRITE_SNAPSHOT_FILE_ID=runtime-classification-20261104
 GT_RUNTIME_FALLBACK=off
 PUBLIC_TURNSTILE_SITE_KEY=<public key>
 TURNSTILE_SECRET_KEY=<secret>

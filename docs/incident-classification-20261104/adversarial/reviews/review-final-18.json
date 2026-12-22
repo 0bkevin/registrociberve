@@ -1,0 +1,708 @@
+{
+  "batch": "18",
+  "reviews": [
+    {
+      "id": "pnb-cutzinger-2026-09-04",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DailyDarkWeb explicitly disclaims authenticating the police material, and its FxEmbed mirror adds no observation. VECERT supplies only an unconfirmed multi-target listing. A leak claim therefore remains C, with relay origins and a low-confidence facilitator link for the account that posted the dataset.",
+      "checked_sources": [
+        "discovery-source-5505e80157b93d543201c8cc",
+        "discovery-source-d19d10b8d918771abcdf4e74",
+        "deep-source-83b5e075aed7b4a459895242"
+      ],
+      "unreachable_sources": [
+        "discovery-source-67fd13d7e4fde0b4dcaf9bc4"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-5505e80157b93d543201c8cc",
+          "quote": "DDW has not independently verified that the Policía Nacional Bolivariana was compromised or authenticated any data allegedly obtained by the threat actor.",
+          "shows": "Direct disclaimer rules out independent corroboration of this police leak."
+        },
+        {
+          "source_id": "discovery-source-d19d10b8d918771abcdf4e74",
+          "quote": "However, the currently visible portion of the forum post does not disclose the dataset size, specific data fields, method of compromise, or sufficient technical evidence to establish the scope of the incident.",
+          "shows": "The mirror preserves the same limited account rather than new verification."
+        },
+        {
+          "source_id": "deep-source-83b5e075aed7b4a459895242",
+          "quote": "🇻🇪 CPNB Bolivarian National Police, cutzinger, Venezuela",
+          "shows": "The monitor lists the police and alias but supplies no evidence of extraction."
+        }
+      ],
+      "confidence": "high",
+      "notes": "UnderCode returned 403. No established link to an earlier PNB corpus; do not merge based on the victim name alone."
+    },
+    {
+      "id": "BQ5j35c4hnNSKMOyYWFQU",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "a1eea5a4ce259e80b911d": "victim_or_authority",
+          "38e1d527f4ed0e10d7595": "victim_or_authority",
+          "audit-row285-official-x": "victim_or_authority"
+        }
+      },
+      "justification": "El Nacional preserves PDVSA’s own continuity statement, while Security Affairs and The Record also quote the company directly. Con el Mazo Dando preserves the opening of the same notice. Those three origins must follow the preserved-words rule. Administrative impact plus reported offline systems sustains service disruption/A; no distributed flooding or link to Lotus is demonstrated.",
+      "checked_sources": [
+        "vgeDvHAgSY0pm5yNf4RvQ",
+        "ldAAZOrl7neQfd6zTiZXg",
+        "9wjf9MuT3drP0MkmL6Lxt",
+        "a1eea5a4ce259e80b911d",
+        "38e1d527f4ed0e10d7595",
+        "ec2ea2058b54510d448a4",
+        "audit-row285-pdvsa-telegram",
+        "audit-row285-official-x"
+      ],
+      "unreachable_sources": [
+        "ced76b709ea0064146f37"
+      ],
+      "evidence": [
+        {
+          "source_id": "vgeDvHAgSY0pm5yNf4RvQ",
+          "quote": "There is currently no proof that Lotus Wiper was used in the PDVSA incident.",
+          "shows": "Lotus research is context and cannot establish sabotage in this PDVSA event."
+        },
+        {
+          "source_id": "ldAAZOrl7neQfd6zTiZXg",
+          "quote": "The malware was uploaded to a publicly available platform in mid-December from a machine in Venezuela and has been analyzed by researchers at Kaspersky.",
+          "shows": "The technical article concerns a broader wiper campaign, not a proven PDVSA mechanism."
+        },
+        {
+          "source_id": "9wjf9MuT3drP0MkmL6Lxt",
+          "quote": "“Se mantiene la continuidad operativa de la industria mediante la implantación de protocolos seguros que permiten sus actividades regulares”, señaló Pdvsa en el texto difundido.",
+          "shows": "A named victim statement is preserved, supporting A with limits on operational impact."
+        },
+        {
+          "source_id": "a1eea5a4ce259e80b911d",
+          "quote": "“This attempt at aggression adds to the public strategy of the U.S. government to take over Venezuelan oil by force and piracy,” the company said.",
+          "shows": "The Record preserves the victim’s words and therefore qualifies as victim_or_authority."
+        },
+        {
+          "source_id": "38e1d527f4ed0e10d7595",
+          "quote": "“Thanks to the expertise of Pdvsa’s human talent, operational areas were not affected in any way; the attack was limited to its administrative system,” reads a statement published by the company on Telegram.",
+          "shows": "Security Affairs preserves a victim acknowledgement and its scope limitation."
+        },
+        {
+          "source_id": "ec2ea2058b54510d448a4",
+          "quote": "47. Petróleos de Venezuela, S.A. (PDVSA), Venezuela’s state-owned oil and gas company, experienced a significant cyberattack that disrupted its administrative systems, leading to cancellations or delays in export cargo coordination while core oil production and refining activities continued. PDVSA acknowledged the breach and said its operations remained unaffected, but external sources reported that key internal systems stayed offline and forced manual workarounds, slowing export logistics and d",
+          "shows": "The annual roundup repeats an administrative disruption; its assertions are not separate verification."
+        },
+        {
+          "source_id": "audit-row285-pdvsa-telegram",
+          "quote": "<script async src=\"https://telegram.org/js/telegram-widget.js?24\" data-telegram-post=\"PDVSA_Ve/6099\" data-width=\"100%\"></script>",
+          "shows": "The fetched Telegram wrapper identifies the post but contains no readable statement."
+        },
+        {
+          "source_id": "audit-row285-official-x",
+          "quote": "Petróleos de Venezuela, S.A. (PDVSA) informa al pueblo venezolano y a la comunidad internacional que la empresa fue objeto de un ataque cibernético dirigido a detener su operatividad.",
+          "shows": "This repost preserves PDVSA’s notice verbatim and is not merely an unattributed relay."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Telegram fetched only a widget wrapper; the A rating instead rests on readable preserved statements. Cyber occurrence is acknowledged, while export impact and US attribution remain separate disputed questions. Cubadebate was unreachable."
+    },
+    {
+      "id": "pnb-stw-monitor-claim-2026-06-13",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "iQBlack names the Bolivarian police only within STW’s regional chronology; its concrete email-session discussion belongs to BCV. That cannot be transferred to police systems. The undetermined/C decision and absence of an actor link avoid conflating STW aliases or inventing a target-specific effect.",
+      "checked_sources": [
+        "vecert-dates-source-fac4fed30eb6dc819dccc894"
+      ],
+      "unreachable_sources": [
+        "vecert-dates-source-f6d36bf564427ec6d6eeea1b"
+      ],
+      "evidence": [
+        {
+          "source_id": "vecert-dates-source-fac4fed30eb6dc819dccc894",
+          "quote": "Venezuela’s Bolivarian National Police and Universidad Tecnológica de la Sierra Hidalguense.",
+          "shows": "The police occur in a regional list, not a documented police account compromise."
+        }
+      ],
+      "confidence": "high",
+      "notes": "The record is excluded and has no linked victim entity. Its title names PNB, but the evidence does not delimit an incident. No STW actor or alias match was found in the supplied attackers index."
+    },
+    {
+      "id": "ok0hkugef_sg0tJv6QCs0",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Ransomware.live’s archived entry pairs Farmatodo with Akira; Breachsense expressly labels its breach claims unverified. Neither validates encryption or theft, and the credential enrichment is separate. The ransomware-brand precedence supports ransomware/data_leak at C with a low actor-claim attribution.",
+      "checked_sources": [
+        "1KzXh1kzuyhWk66W4pMP8",
+        "audit-row245-breachsense"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "1KzXh1kzuyhWk66W4pMP8",
+          "quote": "farmatodo.com \n Group: \n akira \n Discovered by ransomware.live: 2025-01-31",
+          "shows": "The archived monitor records the target/group pairing without verifying the effect."
+        },
+        {
+          "source_id": "audit-row245-breachsense",
+          "quote": "Breach claims on this page are published by threat actors and haven't been verified by Breachsense.",
+          "shows": "The tracker explicitly disclaims verification, so it remains a relay."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Tracker discovery dates differ (31 January versus 3 February); neither is proof of the date of compromise."
+    },
+    {
+      "id": "university-access-claim-2026-01-03",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Dark Web Informer describes a direct MySQL access offer, not publication of a database. The FxEmbed copy repeats it and provides no working-access test. Intrusion/system_compromise at C and a facilitator role for dead remain appropriate; the university cannot be identified from the asserted revenue.",
+      "checked_sources": [
+        "discovery-source-58bc60817b99f7d3083226b2",
+        "discovery-source-655cf28aeb6bb557a16f28c9",
+        "discovery-source-6fff7c26026e43cb54b7fc27"
+      ],
+      "unreachable_sources": [
+        "vecert-dates-source-9aae10def4190246bb6b8717",
+        "vecert-dates-source-ca05f281faa062318c04fe25"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-58bc60817b99f7d3083226b2",
+          "quote": "The seller is offering direct database access to an unnamed Venezuelan university with claimed annual revenue of $325.3 million.",
+          "shows": "The effect being sold is access; no university identity or successful access is established."
+        },
+        {
+          "source_id": "discovery-source-655cf28aeb6bb557a16f28c9",
+          "quote": "The seller is offering direct database access to an unnamed Venezuelan university with claimed annual revenue of $325.3 million.",
+          "shows": "The mirror repeats the access-sale wording without corroborating functionality."
+        },
+        {
+          "source_id": "discovery-source-6fff7c26026e43cb54b7fc27",
+          "quote": "����\u0000\u0010JFIF\u0000\u0001\u0001\u0000\u0000\u0001\u0000\u0001\u0000\u0000��\u0000C\u0000\u0005\u0003\u0004\u0004\u0004\u0003\u0005\u0004\u0004\u0004\u0005\u0005\u0005\u0006\u0007 \b\u0007\u0007\u0007\u0007\u000f \u0011\u000f\u0012\u0012\u0011\u000f\u0011\u0011\u0013\u0016\u001c\u0017\u0013\u0014\u001a\u0015\u0011\u0011\u0018!\u0018\u001a\u001d\u001d\u001f\u001f\u001f\u0013\u0017\"$\"\u001e$\u001c\u001e\u001f\u001e��\u0000C\u0001\u0005\u0005\u0005\u0007\u0006\u0007\u000e\b\b\u000e\u001e\u0014\u0011\u0014\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e\u001e��\u0000\u0011\b\u0001�\u0007U\u0003\u0001\"\u0000\u0002\u0011\u0001\u0003\u0011\u0001��\u0000\u001b\u0000\u0001",
+          "shows": "This is a raw JFIF response rather than extracted offer text; it cannot substantiate the screenshot contents."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The image cache contains decoded JPEG bytes, not readable evidence. Its actor origin is retained from the documented preserved advert, not independently revalidated here. VECERT and the original forum were unreachable. No identifiable victim entity exists."
+    },
+    {
+      "id": "GJsVEnOBA9CbIpL6nTfIK",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "AuYDts8vpOEcuYn1GRAcG": "independent"
+        }
+      },
+      "justification": "DataBreaches reports its own search for an insurer notice and two email enquiries, so this source is independent under the guide’s contacted-victim rule. Its description of apparent insurance screenshots does not authenticate stolen records, and silence is not acknowledgement. Retain C and ransomware-brand precedence; the other four sources simply index or relay ALPHV’s claim.",
+      "checked_sources": [
+        "jldUYQQBI9xMVvNfn67gA",
+        "tZq2WSVRax8tfHEK9l3sn",
+        "U_17B8EZOZOph-CDtRxjc",
+        "AtVec7wQk1ds-xNgdCvKs",
+        "AuYDts8vpOEcuYn1GRAcG"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "jldUYQQBI9xMVvNfn67gA",
+          "quote": "This platform indexes only publicly visible information posted by ransomware operators and\n open web sources without accessing or obtaining the underlying stolen content .",
+          "shows": "The tracker describes its derivative role, not independent validation."
+        },
+        {
+          "source_id": "tZq2WSVRax8tfHEK9l3sn",
+          "quote": "They claims to have access to Sensitive insurance data, Personal data, Financial and accounting docs , Contracts and NDA doc, Databases and customer files, etc.",
+          "shows": "FalconFeeds repeats ALPHV’s stated scope without verification."
+        },
+        {
+          "source_id": "U_17B8EZOZOph-CDtRxjc",
+          "quote": "Data Breach Report Victim laoccidental.com Threat Actor ALPHV Date Discovered Apr 24, 2023",
+          "shows": "Breachsense supplies a tracker listing and actor association, not an acknowledgement."
+        },
+        {
+          "source_id": "AtVec7wQk1ds-xNgdCvKs",
+          "quote": "This victim has been identified as a duplicate of another entry in our database.",
+          "shows": "The duplicate tracker flag warrants provenance caution, not a new incident."
+        },
+        {
+          "source_id": "AuYDts8vpOEcuYn1GRAcG",
+          "quote": "DataBreaches found no notice of any incident on the insurer’s website or their social networks. Nor did they respond to DataBreaches’ email inquiries of April 21 and April 25.",
+          "shows": "The outlet independently contacted the insurer but obtained no confirmation."
+        }
+      ],
+      "confidence": "high",
+      "notes": "jldUYQQBI9xMVvNfn67gA and AtVec7wQk1ds-xNgdCvKs are the same URL; they are not independent corroboration. The tracker itself flags a duplicate entry."
+    },
+    {
+      "id": "n33-nelson-bocaranda-twitter-2011-09",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "audit-src-n33-nelson-bocaranda-twitter-2011-09-1": "independent"
+        },
+        "evidence_level": "corroborated",
+        "evidence_reason_es": "Un reportaje de CPJ basado en entrevistas identifica a Bocaranda como víctima de hackeo en la campaña contra periodistas; no aporta una declaración suya ni fija la fecha de la toma de cuenta.",
+        "evidence_reason_en": "A CPJ report based on interviews identifies Bocaranda as a hacking victim in the campaign against journalists; it provides neither a statement from him nor the date of the account takeover.",
+        "actor_links": [
+          {
+            "attacker_id": "attacker-n33",
+            "action": "keep",
+            "incident_role": "perpetrator",
+            "attribution_basis": "media_report",
+            "attribution_confidence": "low"
+          }
+        ]
+      },
+      "justification": "CPJ’s original reporting interviews named observers and victims and explicitly calls Bocaranda another hacking victim, rather than merely reproducing an N33 target list. This supports B for the reported account attack, not A or a precise September date. The Bocaranda-specific attribution is journalistic; the quoted N33 admissions concern Pacheco and Padrón, so actor_claim is too specific.",
+      "checked_sources": [
+        "audit-src-n33-nelson-bocaranda-twitter-2011-09-1",
+        "audit-src-n33-nelson-bocaranda-twitter-2011-09-2"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-n33-nelson-bocaranda-twitter-2011-09-1",
+          "quote": "Another hacking victim was Nelson Bocaranda, a widely read gossip columnist for the Caracas daily El Universal who has nearly 700,000 Twitter followers.",
+          "shows": "CPJ expressly identifies a completed hacking victim within its original interview-based report."
+        },
+        {
+          "source_id": "audit-src-n33-nelson-bocaranda-twitter-2011-09-2",
+          "quote": "%PDF-1.4 %���� \n1 0 obj \n > \n/Parent 899 0 R \n/MediaBox [0.0000 0.0000 354.3310 538.5830] \n/CropBox [0.0000 0.0000 354.3310 538.5830] \n/BleedBox [0.0000 0.0000 354.3310 538.5830] \n",
+          "shows": "The saved response is PDF object syntax, not extracted reporting; it cannot independently validate the historical threat."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The contemporaneous IPYS source is raw PDF in this fetch, so its stored announced-target account could not be independently re-read. The 2012 CPJ report supports the victim description but does not establish September 2011 as a completed takeover date; flag the date and precise account effect for editorial follow-up."
+    },
+    {
+      "id": "unes-5k-staff-title-2026-08-09",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The recovered August DarkForums body contains a staff-database offer with SQLITE/CVS, 4 MB and more than 5K records, despite the older dossier saying the body was unavailable. There is no authenticity test or institutional response. Data leak/C, actor origin and facilitator fit; the January 1 TB posts and Hacker Alert entry remain context for another claim.",
+      "checked_sources": [
+        "discovery-source-f544f34eb47ae7b2933fba6c",
+        "discovery-source-c379bc83e0589889da4628d0",
+        "discovery-source-d1db25904da44d1ed2b77fa6",
+        "discovery-source-4e756713076b4f5a05388d80"
+      ],
+      "unreachable_sources": [
+        "discovery-source-fe2ee57449910f1549c2b7fd"
+      ],
+      "evidence": [
+        {
+          "source_id": "discovery-source-f544f34eb47ae7b2933fba6c",
+          "quote": "CONTENT DESCRIPTION: \n FORMAT: SQLITE, CVS \n SIZE  FILE:   4MB \n RECORDS:  +5K",
+          "shows": "The actual forum body supplies a concrete dataset offer, not only a monitor title."
+        },
+        {
+          "source_id": "discovery-source-c379bc83e0589889da4628d0",
+          "quote": "TEACHER:  2.3 k FOLDERS \n STUDENTS: 228K FOLDERS \n CERTIFICATE: 148.5K FOLDERS AND OTHERS FILES",
+          "shows": "The older 1 TB claim has different scope and cannot authenticate this 5K offer."
+        },
+        {
+          "source_id": "discovery-source-d1db25904da44d1ed2b77fa6",
+          "quote": "VENEZUELA (UNES) 1TB NATIONAL EXPERIMENTAL UNIVERSITY OF SECURITY 27/12/2025(selling)",
+          "shows": "Hacker Alert concerns the earlier 1 TB sale rather than this August staff database."
+        },
+        {
+          "source_id": "discovery-source-4e756713076b4f5a05388d80",
+          "quote": "You have not unlocked this post's content yet. Points required: 50",
+          "shows": "The repost is gated and supplies no independent sample validation."
+        }
+      ],
+      "confidence": "high",
+      "notes": "The excluded status, title “Referencia no verificable” and dossier claim that the body was unrecoverable are stale relative to the fetched August thread. Reassess admission editorially; no proof of duplication with the older 1 TB claim."
+    },
+    {
+      "id": "radio-fe-alegria-whatsapp-impersonation-2023-08-14",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The accessible IPYS thread reports impersonation calls designed to obtain account codes, supporting phishing rather than completed account takeover. The original Radio notice is dated September 8 and says the calls happened again, so it remains later context. The stored description of the unavailable Voces del Sur page explicitly preserves the victim warning, sufficient to retain A provisionally under the preserved-words rule.",
+      "checked_sources": [
+        "atomic-source-f9dcfccfc4c30b3398b10acb",
+        "atomic-source-f2312a86356b143079717a65"
+      ],
+      "unreachable_sources": [
+        "atomic-source-88c973887cfaad4225c87f6f"
+      ],
+      "evidence": [
+        {
+          "source_id": "atomic-source-f9dcfccfc4c30b3398b10acb",
+          "quote": "2/5 #AvanceIPYSve | A través de comunicados, los medios denunciaron que los desconocidos realizaron llamadas, vía WhatsApp, a los miembros de sus grupos de noticias para exigirles códigos y robar las cuentas de los lectores en esta plataforma.",
+          "shows": "The thread reports phishing calls; it does not establish successful theft of accounts."
+        },
+        {
+          "source_id": "atomic-source-f2312a86356b143079717a65",
+          "quote": "Nuevamente hemos recibido alertas y denuncias de personas a las que han llamado para “verificar” códigos de WhatsApp",
+          "shows": "The victim reports recurrence in September; it is not a dated August 14 notice."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The decisive Voces del Sur URL returned 429. A rests on its documented preserved victim words, not on directly revalidated text here. Radio’s September statement must not be backdated to August 14."
+    },
+    {
+      "id": "AMN_9Kh_Cdq_iNnJFM9Ww",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "n-7lO4CTV9_urzMgLriYY": "victim_or_authority",
+          "Ex9LfKekeOE_V41G1l2L3": "victim_or_authority",
+          "nn_xTdtHyiTRjjgEYs5Hu": "victim_or_authority"
+        }
+      },
+      "justification": "Notiprensa Digital, El Universal and RT all preserve the Assembly notice in quotation marks; their relay labels violate the same preserved-words rule already applied to Globovisión and Mazo. The notice documents the portal interruption, keeping A and service_disruption/dos. The earlier actor post is not technically linked to the August 16 notice, and the Instagram shell proves nothing about the incident.",
+      "checked_sources": [
+        "tiZwrjZDAcBVSSdUAYcPW",
+        "u7dTpwSdRfL4t_oY48GQu",
+        "n-7lO4CTV9_urzMgLriYY",
+        "Ex9LfKekeOE_V41G1l2L3",
+        "nn_xTdtHyiTRjjgEYs5Hu",
+        "ZmjIy83ntYmooZ5WZiGPv",
+        "KU3F1XLGnB-K-m3RRRR-e"
+      ],
+      "unreachable_sources": [
+        "2dQqWCBiQwmQbvahyovx2"
+      ],
+      "evidence": [
+        {
+          "source_id": "tiZwrjZDAcBVSSdUAYcPW",
+          "quote": "\"Se les informa que, en vista del ciberataque a nuestra página web , estaremos publicando las notas de la Asamblea Nacional en el canal de Telegram\", informó el parlamento.",
+          "shows": "Globovisión preserves the institution’s acknowledgement of the incident."
+        },
+        {
+          "source_id": "u7dTpwSdRfL4t_oY48GQu",
+          "quote": "\"Se les informa que, en vista del ciberataque a nuestra página web, estaremos publicando las notas de la Asamblea Nacional en el canal de Telegram \", indicó.",
+          "shows": "Mazo preserves the same victim words; it is not independent technical corroboration."
+        },
+        {
+          "source_id": "n-7lO4CTV9_urzMgLriYY",
+          "quote": "«Se les informa que, en vista del ciberataque a nuestra página web, estaremos publicando las notas de la Asamblea Nacional en el canal de Telegram», informó el parlamento.",
+          "shows": "Notiprensa must also receive the victim-statement origin."
+        },
+        {
+          "source_id": "Ex9LfKekeOE_V41G1l2L3",
+          "quote": "\"Se les informa que, en vista del ciberataque a nuestra página web, estaremos publicando las notas de la Asamblea Nacional en el canal de Telegram\", indicó.",
+          "shows": "El Universal quotes the Assembly directly, satisfying the preserved-words rule."
+        },
+        {
+          "source_id": "nn_xTdtHyiTRjjgEYs5Hu",
+          "quote": "\"Se les informa que en vista del ciberataque a nuestra página web, estaremos publicando las notas de la Asamblea Nacional en el canal de Telegram\", informó el organismo en un comunicado difundido por medios locales.",
+          "shows": "RT preserves the notice despite relying on local media to obtain it."
+        },
+        {
+          "source_id": "ZmjIy83ntYmooZ5WZiGPv",
+          "quote": "No importa cuántos servicios de AWS contraten, eso no será suficiente para detenernos",
+          "shows": "This is an actor’s threat/claim, not independent observation of the later incident."
+        },
+        {
+          "source_id": "KU3F1XLGnB-K-m3RRRR-e",
+          "quote": "Contact Uploading & Non-Users \n Meta Verified",
+          "shows": "Instagram returned navigation only; this is not readable incident evidence."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Instagram is a fetched login/navigation shell. Do not infer who caused the acknowledged outage from a prior campaign post; no new actor link proposed. Alnavio was unreachable."
+    },
+    {
+      "id": "eK5BJtAAjsb4kUVuZREJP",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The PNB seller explicitly appends “Hacked By” with its own alias, which supports perpetrator rather than the default facilitator treatment of data sellers. The ban for scamming undermines trust but is not a victim denial or analysis disproving this specific dataset. The direct forum source therefore remains actor, data_leak/C, and actor_claim/low.",
+      "checked_sources": [
+        "cRrDNC2fk49h6SDvYzOPt"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "cRrDNC2fk49h6SDvYzOPt",
+          "quote": "Contact: Telegram t.me/HvcKMvSoneria33 \n :catspin: Hacked By: HvcKMvsoneria33 :catspin:",
+          "shows": "The author explicitly claims hacking, supporting the perpetrator exception to the seller rule."
+        },
+        {
+          "source_id": "cRrDNC2fk49h6SDvYzOPt",
+          "quote": "Ban reason: scammer + farm rep (Permanent)",
+          "shows": "The account sanction raises a credibility concern but does not refute this particular claim."
+        }
+      ],
+      "confidence": "high",
+      "notes": "The banning reason should remain visible as a credibility limitation; it alone does not warrant disputed evidence."
+    },
+    {
+      "id": "vnNnWMyZEUs-2cdl6WPkO",
+      "verdict": "change",
+      "changes": {
+        "source_origins": {
+          "fPzWBTPELp9pLnLh5PMG9": "independent"
+        }
+      },
+      "justification": "ESET’s own press release reports its telemetry, including more than 200 Venezuelan dropper detections, so it is an independent-origin source rather than background. It is dependent on the same ESET investigation, not another independent witness. Technical samples, IoCs and Proofpoint’s observations sustain intrusion/malware_distribution at B; none identifies a named Venezuelan victim or a state sponsor.",
+      "checked_sources": [
+        "Ylhk4iO4N9YM2jm6vVkGJ",
+        "fPzWBTPELp9pLnLh5PMG9",
+        "A4KZK30OOqnSufUJ9Tkg-",
+        "audit-row92-proofpoint-ta2721-20210719",
+        "audit-row92-eset-ioc-bandook"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "Ylhk4iO4N9YM2jm6vVkGJ",
+          "quote": "Although we have seen more than 200 detections for the malware droppers in Venezuela in 2021, we have not identified a specific vertical targeted by this malicious campaign.",
+          "shows": "ESET documents telemetry but does not provide a count of unique victims."
+        },
+        {
+          "source_id": "fPzWBTPELp9pLnLh5PMG9",
+          "quote": "ESET has seen more than 200 detections for the malware droppers in Venezuela in 2021; however, a specific vertical targeted by this malicious campaign could not be identified.",
+          "shows": "This first-party research summary bears directly on occurrence and is independent in origin."
+        },
+        {
+          "source_id": "A4KZK30OOqnSufUJ9Tkg-",
+          "quote": "Dubbed \" Bandidos \" by ESET owing to the use of an upgraded variant of Bandook malware",
+          "shows": "The Hacker News relays ESET’s research and does not add its own telemetry."
+        },
+        {
+          "source_id": "audit-row92-proofpoint-ta2721-20210719",
+          "quote": "Proofpoint researchers began tracking this group in January 2021 and have observed TA2721 distribute email threats delivering Bandook every week since April. The campaigns are low volume, with fewer than 300 messages per campaign. The threats target entities globally, but the threat actors mostly im",
+          "shows": "Proofpoint supplies its own observation of related activity, not attribution of the whole historical campaign."
+        },
+        {
+          "source_id": "audit-row92-eset-ioc-bandook",
+          "quote": "An analysis of Bandook targeting Venezuela is available as a\n blogpost on WeLiveSecurity .",
+          "shows": "ESET publishes research artefacts for the same campaign; this is not a separate victim admission."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Existing actor “Operadores no atribuidos de la campaña Bandidos/Bandook” is a placeholder and violates GUIDE §5; orchestrator should remove it and move the uncertainty to attribution_note. Proofpoint’s TA2721 assessment does not identify the operator of the whole campaign from 2015. No automatic alias merge or replacement link proposed."
+    },
+    {
+      "id": "yC9mE1ejGFUg0IC43kjrQ",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "Alph4_Sec specifically alleges police information leakage and published institutional-email credentials, so data_leak is the principal effect even though access is also alleged. The post provides no demonstrated authentication or police response. C, relay origin and removal of the unknown placeholder hold; Deface Peru is an explicit missing attribution that cannot be added from the supplied index.",
+      "checked_sources": [
+        "yGyYohByU0r_A6hPrrkUt"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "yGyYohByU0r_A6hPrrkUt",
+          "quote": "El grupo Deface Peru ha llevado a cabo un ataque contra la Policía Nacional Bolivariana (PNB), logrando filtrar información confidencial y publicar credenciales de acceso al correo institucional.",
+          "shows": "The informant names Deface Peru and describes leakage, but does not provide independent validation."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Deface Peru is explicitly named, but no name/alias match exists in attackers-index.json. Orchestrator must resolve the missing actor entity/link; do not invent one. The source timestamp is January 26 UTC / January 25 VET."
+    },
+    {
+      "id": "tbguardians-mppeuct-2017-07-31",
+      "verdict": "change",
+      "changes": {
+        "incident_type": "service_disruption",
+        "rsit_category": "availability",
+        "rsit_subcategory": "dos",
+        "evidence_reason_es": "Espacio Público recoge la lista de portales atacados atribuida al grupo y señala que a las 16:00 solo Comunas y la PNB continuaban caídos; esto respalda una alegación de interrupción previa del MPPEUCT, sin confirmación técnica o institucional.",
+        "evidence_reason_en": "Espacio Público reports the list of attacked portals attributed to the group and says that at 16:00 only Comunas and the PNB remained down; this supports a claim of earlier MPPEUCT disruption, without technical or institutional confirmation."
+      },
+      "justification": "Espacio Público does more than name an unspecified breached site: after listing MPPEUCT it says only the final two portals remained down at 16:00, placing the ministry in the earlier takedown sequence. This supports a claimed service disruption, without evidence of distributed flooding. C and the low actor-claim attribution remain appropriate; Freedom House is campaign context and PanAm Post could not be fetched.",
+      "checked_sources": [
+        "tbguardians-mppeuct-2017-07-31-source-1",
+        "tbguardians-mppeuct-2017-07-31-source-3"
+      ],
+      "unreachable_sources": [
+        "tbguardians-mppeuct-2017-07-31-source-2"
+      ],
+      "evidence": [
+        {
+          "source_id": "tbguardians-mppeuct-2017-07-31-source-1",
+          "quote": "Ministerio del Poder Popular para la Educación Universitaria, Ciencia y Tecnología, Venezolana de Televisión, despacho de la Presidencia, Tribunal Supremo de Justicia, TVES, Ministerio del Poder Popular para la Comunas y la Policía Nacional Bolivariana; a las 4:00 pm sólo los dos últimos continuaban caídos.",
+          "shows": "The listed ministry belongs to a sequence of sites described as previously down, not an effect-free target list."
+        },
+        {
+          "source_id": "tbguardians-mppeuct-2017-07-31-source-3",
+          "quote": "The Binary Guardians affected at least 40 government websites, including the national electoral council (CNE).",
+          "shows": "Freedom House supports the wider campaign but does not identify this ministry’s technical effect."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The disruption inference comes from the list’s temporal wording; it does not establish a duration, live observation, DDoS, altered content or the exact domain. Do not identify MPPEUCT with the ambiguous Ministerio de Educación reference."
+    },
+    {
+      "id": "corpoelec-cpnb-blackhex-metadata-2026-09-24",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "VECERT’s opening explicitly links DDoS and hacktivism to Venezuela, then names the two targets under that section and recommends mitigation of reported denial traffic. That is enough for a contextual DDoS claim, not verification. C, relay origins and low media-report attribution hold; FxEmbed is the same alert, not a second measurement.",
+      "checked_sources": [
+        "discovery-source-ec1a6a79fce5e99a84c257b2",
+        "discovery-source-c11542217a27c7195656ae02"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-ec1a6a79fce5e99a84c257b2",
+          "quote": "Venezuela 🇻🇪 (Reports #15615, #15614): The group BlackHex Brotherhood appears in the console with hacktivism actions targeting critical and government infrastructure",
+          "shows": "The alert associates the named group and targets but supplies no measured impact."
+        },
+        {
+          "source_id": "discovery-source-c11542217a27c7195656ae02",
+          "quote": "alongside Denial-of-Service (DDoS) and hacktivism campaigns targeting the United Arab Emirates and Venezuela.",
+          "shows": "The mirrored text explicitly includes Venezuela in its DDoS framing; distribution is claimed, not demonstrated."
+        }
+      ],
+      "confidence": "high",
+      "notes": "This excluded composite row does not establish one joint operation or two distinct incidents. Its title remains broad; do not transfer credential-exposure details from other alert entries to these targets."
+    },
+    {
+      "id": "Dj2983SV_VggJW0pMwmnR",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The VECERT post attributes a 5,000-company database leak to GordonFreeman. Telecomunicaciones360 explicitly bases its account on VECERT, and La Red, DiarioBitcoin and DDW repeat the alleged scope without an independent sample test or RAPIKOM acknowledgement. Data_leak/C and low media_report attribution fit; fetched binary responses from two outlets do not add corroboration.",
+      "checked_sources": [
+        "audit-src-rapikom-vecert-x-20260831",
+        "1Amnbz8lbQ6O8g3rKwDKN",
+        "yBgCiA6ZOq0HUEqX1p2cI",
+        "XT326HtOLc0oKqp1qRZbb",
+        "J5MoqbwaXxwN0bDZHOwC6",
+        "bNGjMdINdbYsWYwH9VzIo",
+        "coverage-source-12c03502c61c12d88109fe3e"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "audit-src-rapikom-vecert-x-20260831",
+          "quote": "The threat actor GordonFreeman has leaked a comprehensive database containing highly sensitive information for 5,000 business affiliates.",
+          "shows": "This is the monitor’s allegation and nominal attribution, not an authenticated dataset."
+        },
+        {
+          "source_id": "1Amnbz8lbQ6O8g3rKwDKN",
+          "quote": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��WmS�6\u0010�+�o�>��y��\u0004��8��)--\u001cw�\u0017F�7�@��$� ��+C�\u000e�\u000e��ko�I��}{��h��S��[�@R��ζ�&�eI\u0014� p ,��V�\u0018�)3\u0016\\\u0014\u0014nJ7��ٌ)����2��\u0005���A��J\u0011�4�a&8�j�AD&�`�Z�$D� �pF\u0015�a��`�\u0011��Ģ�A��\u0018�Q��fq@��\u0002�",
+          "shows": "The response contains compressed/binary bytes, not readable article text; it supplies no usable verification."
+        },
+        {
+          "source_id": "yBgCiA6ZOq0HUEqX1p2cI",
+          "quote": "Según reportes especializados, estos ataques destacan la falta de inversión en seguridad cibernética",
+          "shows": "The article relies on specialist reports rather than demonstrating a data validation process."
+        },
+        {
+          "source_id": "XT326HtOLc0oKqp1qRZbb",
+          "quote": "El responsable, un hacker que utiliza el seudónim o «GordonFreeman» , puso en jaque la confianza digital en un entorno donde la protección de datos aún parece un desafío postergado",
+          "shows": "La Red repeats the attribution without forensic reasoning or a RAPIKOM statement."
+        },
+        {
+          "source_id": "J5MoqbwaXxwN0bDZHOwC6",
+          "quote": "Según la empresa de análisis de seguridad Vecert, a Yummy le robaron la identidad y datos de más de 30 mil choferes, entre los que destacan fotografía, así como sus datos personales.\n En el caso de Rapikom el hackeo fue de la base de datos de unas cinco mil empresas afiliadas, con información releva",
+          "shows": "This article expressly cites VECERT as its source for the linked coverage."
+        },
+        {
+          "source_id": "bNGjMdINdbYsWYwH9VzIo",
+          "quote": "�\b\u0000\u0000\u0000\u0000\u0000\u0000��[s�H�0�lE|�� o[d�\u0000\u0001�N��d�-�e�-���\u001e��\b\u0014IH �\u0006@],kc~���\"v^6� S\u00036�Y���\u0002v�\u0013m��\u0015��\u001f\u0010`�2&��8d\u0011\u0005�N��E\u001d���\u0013���c�u\u0014\u00040�H!\u0012iG9q�hб\u0001��T�R\"��D\u000eu�Т.�\u0018�Pz�b]�?RE�W�Y��\u001c!\u0016\u0019�ްN�^=q\u0002�ֲ��'8",
+          "shows": "The cached response is binary/compressed output and cannot be treated as readable incident evidence."
+        },
+        {
+          "source_id": "coverage-source-12c03502c61c12d88109fe3e",
+          "quote": "An unidentified party has published a database online claiming to contain the records of 5,000 companies and affiliates",
+          "shows": "DDW reports the same alleged offer without verifying its authenticity."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "2001online and La Patilla fetched OK at transport level but the saved texts are unreadable compressed bytes. Their relay origins are retained from documented provenance, not independently validated article bodies. No evidence of RAPIKOM confirmation should be inferred from Yummy’s separate acknowledgement."
+    },
+    {
+      "id": "MI2toi6FSKEMLPkCb8NE7",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The reachable DiarioBitcoin story expressly bases its account on information made public by the attackers and comments by Giuseppe Gangi. It does not demonstrate validation of the alleged 200,000 Movilnet records. The original forum is unavailable in this fetch; its documented Hacked By line supports keeping the four low-confidence claimant links and C, with no change inferred from access failure.",
+      "checked_sources": [
+        "U-IdPSVqTrAe7MQSlP_pK"
+      ],
+      "unreachable_sources": [
+        "fRseAcET7Eon-IelmKGt6"
+      ],
+      "evidence": [
+        {
+          "source_id": "U-IdPSVqTrAe7MQSlP_pK",
+          "quote": "De acuerdo con la información divulgada públicamente por los atacantes y comentada por Giuseppe Gangi, la base expuesta contendría suficientes elementos para perfilar con precisión a cientos de miles de personas.",
+          "shows": "The report derives from attackers’ material and commentary rather than independently authenticated records."
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The forum source was unreachable. Its origin and four actor links rely on clearly documented prior recovery; DiarioBitcoin does not independently identify all four. No verified corpus size, actual exfiltration or exact IDOR endpoint is established."
+    },
+    {
+      "id": "VXbVQQ0ZLMSuH-O4VfyAl",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "The DarkForums body advertises shipping histories and agency data, while VECERT reports the sale and BreachHistory explicitly awaits corporate confirmation. Visible apparent JSON is not authenticated victim data. Data_leak/C is therefore justified; malconguerra2 is a facilitator because the thread offers material without an explicit assertion that this account performed the extraction.",
+      "checked_sources": [
+        "BvX-4Tf_9xzkL6iQ49eDh",
+        "vB1a6e_mW9O3BNl2fggwT",
+        "audit-src-mrw-vecert-20260904"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "BvX-4Tf_9xzkL6iQ49eDh",
+          "quote": "FORMAT: JSON , XLS \n SIZE  FILE: 10GB  \n RECORDS HISTORY SHIPPING: 7,697,654 \n RECORDS  AGENCIES:  390",
+          "shows": "The forum provides claimed scope and formats, not proof of successful acquisition."
+        },
+        {
+          "source_id": "vB1a6e_mW9O3BNl2fggwT",
+          "quote": "Treat as high-sensitivity shipping intelligence pending MRW corporate confirmation.",
+          "shows": "The aggregator acknowledges missing confirmation and does not validate the claimed corpus."
+        },
+        {
+          "source_id": "audit-src-mrw-vecert-20260904",
+          "quote": "Threat actor \"malconguerra2\" has put up for sale a database containing over 7.6 million confidential records",
+          "shows": "The monitor describes a data sale and does not establish the seller as the intruder."
+        }
+      ],
+      "confidence": "high",
+      "notes": "Forum heading and message date differ by a day; neither establishes the extraction date. Do not copy personal sample records into the public reason."
+    },
+    {
+      "id": "inea-database-sale-2026-07-13",
+      "verdict": "agree",
+      "changes": {},
+      "justification": "DWI explicitly reports a forum actor claiming both breach and data acquisition at INEA, and VECERT attributes that compromise claim to GordonFreeman acting for L4TAMFUCK3R$. DDW says independent verification is absent. Thus data_leak/C and perpetrator/actor_claim/low fit both actors, while the 2025 offer stays context and the mirror/reply provide no independent witness.",
+      "checked_sources": [
+        "discovery-source-345d0875fd8fba90136520eb",
+        "discovery-source-3c65d0001a3c9d751855654b",
+        "discovery-source-8b89cbf143507c3ed4cd9692",
+        "discovery-source-2c728b5d50e5782c202f0682",
+        "discovery-source-bffdbbb359ec1705a889b06a",
+        "discovery-source-7cea0bb081ded16c2069c8fc"
+      ],
+      "unreachable_sources": [],
+      "evidence": [
+        {
+          "source_id": "discovery-source-345d0875fd8fba90136520eb",
+          "quote": "A forum actor claims to have breached Venezuela’s National Institute of Aquatic Spaces, known as INEA, and obtained data tied to maritime personnel and companies.",
+          "shows": "The reported claim includes extraction, supporting perpetrator rather than a seller-only facilitator."
+        },
+        {
+          "source_id": "discovery-source-3c65d0001a3c9d751855654b",
+          "quote": "Dark Web Informer on X: \"2/2🚨🇻🇪\" / X \n Post",
+          "shows": "The reply is part of the same thread and supplies no independent evidence in its short body."
+        },
+        {
+          "source_id": "discovery-source-8b89cbf143507c3ed4cd9692",
+          "quote": "Analyst Note: These claims have not been independently verified.",
+          "shows": "DDW expressly labels the maritime-data claims unverified."
+        },
+        {
+          "source_id": "discovery-source-2c728b5d50e5782c202f0682",
+          "quote": "The threat actor using the alias GordonFreeman, acting on behalf of the collective L4TAMFUCK3R$ (and invoking the hacktivist campaign OpHecatombeVzla), has announced the alleged complete compromise",
+          "shows": "VECERT explicitly conveys both aliases’ compromise claim without validating it."
+        },
+        {
+          "source_id": "discovery-source-bffdbbb359ec1705a889b06a",
+          "quote": "2:58 PM · Jun 17, 2025 · 3,955\n Views\n 1 \n 8 \n 3 \n Log in or sign up for X\n See what’s hap",
+          "shows": "The earlier offer is separately dated and cannot establish a new acquisition in July 2026."
+        },
+        {
+          "source_id": "discovery-source-7cea0bb081ded16c2069c8fc",
+          "quote": "The actor says the material includes 5.4GB of user images and data, along with 102.36GB of corporate records and legal documents, and is asking $800.",
+          "shows": "The mirror repeats the offer’s claimed size and price; it is not a sample analysis."
+        }
+      ],
+      "confidence": "high",
+      "notes": "No corpus comparison proves whether the 2026 offer repeats the 2025 sale. Keep that uncertainty and avoid asserting either a duplicate or a fresh extraction."
+    }
+  ]
+}

@@ -1,0 +1,3982 @@
+[
+	{
+		"id": "-fswzO0QKCpF_Z6Y2QZK0",
+		"batch": "01",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Alba Ciudad conserva la explicación del presidente Fernández sobre pérdida de tráfico y recuperación, suficiente para A y para una interrupción distribuida reportada. DiarioRepublica también transcribe sus palabras de reconocimiento: aunque el artículo mezcla CrediCard, esa declaración directa exige origen de víctima en vez de relay. La eliminación del actor genérico es correcta."
+	},
+	{
+		"id": "0C95VXPGeZUF9-KR3umCV",
+		"batch": "01",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "El hilo de DarkForums muestra a malconguerra2 publicando una oferta de registros JSON y un contacto de Telegram; no dice que haya obtenido acceso a SUNACOOP ni ejecutado la extracción. C y data_leak se sostienen, pero el vínculo debe describir al publicador como facilitador según sección 5, en lugar de adjudicarle el ataque. La nota de Hendry Adrian no fue recuperable."
+	},
+	{
+		"id": "0kku5JSXz6cQz0XuoRoAD",
+		"batch": "01",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "La página archivada de HackerDose va más allá de repetir a Valerie: afirma adquisición propia, analiza campos y carpetas y concluye que no proceden de scraping público, con alguna confirmación de legitimidad. GUIDE admite comprobación periodística de muestras sin exigir hash o peritaje completo para B. DailyDarkWeb sí repite el foro. Mantengo tipo de fuga y autoría reclamada baja."
+	},
+	{
+		"id": "1nyhQy_gzYBfy8RWlH5uh",
+		"batch": "01",
+		"action": "accept",
+		"fields": [
+			"rsit_subcategory",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Runrunes reconoce en X ataques a sus servidores y continuidad por redes sociales; Espacio Público conserva ese mensaje textual, de modo que también es portador de declaración de víctima. La cronología sólo lo parafrasea. A se sostiene, pero ninguna pieza describe denegación de servicio: la caída reportada requiere outage en vez de dos. El PDF no fue legible con fetch.py."
+	},
+	{
+		"id": "3sqsQ-94sXGTy_n3wg0Vh",
+		"batch": "01",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "0.zone identifica a malconguerra2 como vendedor y presenta la descripción de campos como algo que ese vendedor afirma. Su aviso niega evaluar autenticidad; VECERT respondió 403. El efecto reclamado es oferta de datos, de modo que data_leak/C se mantiene, pero no hay alegación verificable de que el vendedor ejecutase la intrusión: corresponde facilitador atribuido por un reporte secundario y confianza baja."
+	},
+	{
+		"id": "4HlvGdU617QavQC3F1knn",
+		"batch": "02",
+		"action": "accept",
+		"fields": [
+			"rsit_secondary",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "CNN reports repeated seizure of the CNE Twitter account as well as the altered website, warranting a secondary ordinary account compromise without assuming system administrator privileges. Lucena's acknowledgement supports A. CNN and El Tiempo both preserve her direct statement and therefore count as victim_or_authority under the quoted-statement rule; the group's interview remains self-attribution."
+	},
+	{
+		"id": "4XKtXAr3gHUFGizbrZLXs",
+		"batch": "02",
+		"action": "accept",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "The first mstrbotnet post says DOWN and the follow-up only says the state page has problems, using a different spelling of the domain. Neither names a DoS mechanism. Availability remains the reported effect, so undetermined would lose information, but outage avoids inferring the cause; C and low self-attribution remain justified."
+	},
+	{
+		"id": "8lUbKOkxV6ntHJ0XTyJEy",
+		"batch": "02",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Vendata's own recovered post explicitly connects DDoS to access problems, supporting service_disruption/ddos and A without public traffic logs. Espacio Público embeds that statement verbatim, meeting the quoted-victim rule. The victim profile and article identify IPYS as a founding organization, so its incident statements are parent-body evidence rather than unrelated relays; the exact IPYS fetches are currently empty shells. Removing the unknown-actor placeholder is correct."
+	},
+	{
+		"id": "8pTQQTWU42StNDDDoTFqd",
+		"batch": "02",
+		"action": "accept",
+		"fields": [
+			"actor_links",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "The exact X Forums source could not be retrieved, leaving no newly visible credential or access evidence. The preserved metadata is sufficient only for a tentative administrative-access offer, consistent with intrusion at C. However the identified author is an automated forum publisher, not the access provider: relay origin and a low report-based facilitator link describe its documented role more accurately than actor self-attribution."
+	},
+	{
+		"id": "9ASyjgkTVnfbc4jpnSn2f",
+		"batch": "03",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "Cazadores repeatedly qualifies fabrication as possible and shows that a similar XML can be generated, which demonstrates feasibility rather than falsity of this particular material. Its separate rebuttal concerns the military-dismissal narrative. The actor claims disclosure, so data_leak holds, but D exceeds the guide's finding-of-falsity threshold; C records the unverified claim more accurately."
+	},
+	{
+		"id": "AB3sc5BlpziNZ5XiZm5mT",
+		"batch": "03",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Con-Café transcribes Digitel acknowledging preventive blocking, sufficient for A even though it denies user-data compromise. VE sin Filtro explicitly reports a preliminary review and leaves counts unresolved. Medusa extortion therefore remains ransomware/data_leak with claim-only attribution. VOA directly quotes Digitel, and Naldoxx preserves its statement per the source record, so those origins should follow the reproduced-statement rule."
+	},
+	{
+		"id": "AdGPxFaW1lzp3ODk2XZFQ",
+		"batch": "03",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Primicia's June 30 article directly reproduces BNC's acknowledgement, and El Estímulo quotes the bank on affected services and information safeguards. Both therefore count as victim statements. The later Primicia reports provide continuity, not malicious-cause verification. Keeping service_disruption/outage and A is justified; the Qilin allegation remains low-confidence media attribution."
+	},
+	{
+		"id": "BQ5j35c4hnNSKMOyYWFQU",
+		"batch": "03",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "The Record explicitly observes the website down and attributes broader cargo problems to Reuters sources, while El Nacional preserves a direct PDVSA communiqué quotation and its administrative-system acknowledgement. This supports A with the limited scope already stated. The Telegram fetch exposes only an embed shell, and Lotus context cannot establish a PDVSA wiper attack."
+	},
+	{
+		"id": "Bu5gfIv0xG6XhbXrx2OkK",
+		"batch": "03",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Scharfenberg's two posts acknowledge the attack and explain redistribution of the investigation. IPYS's reproduced account describes flooding, sufficient for the DDoS detail without identifying an operator. CPJ additionally quotes editor Deniz about the traffic impact, so its origin should be victim_or_authority, while A and removal of the unknown actor remain correct."
+	},
+	{
+		"id": "DyWzqbdc8diOkObs8RI_z",
+		"batch": "03",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "The Chinese daily report labels HvcKMvsoneria33 as seller and says its monitoring system does not determine authenticity. It alleges a Patria dataset sale, so data_leak and C hold. There is no statement that this seller carried out the original access; the guide's broker/seller role is facilitator, not perpetrator. The standalone URL has no usable body."
+	},
+	{
+		"id": "EPrs1TEjQlRHlshc5LlRw",
+		"batch": "03",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Runrun's first report describes false posts and deletion, and its follow-up reports recovery by its director. El Estímulo separately describes the altered account. AP directly quotes Bocaranda acknowledging stolen followers and work with Twitter, qualifying as victim_or_authority. A and account_takeover are solid; the suspended X responses cannot themselves verify the original tweets or the SIM mechanism."
+	},
+	{
+		"id": "F6z03694W4m6BfsCNY8Yf",
+		"batch": "03",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "Primera Edición explicitly says it checked mp.gob.ve and found it down, independently supporting outage/B. The Anonymous post merely tells Tarek the page has problems, rather than taking responsibility. The article supplies the attribution to Anonymous; therefore the existing link can be retained only as low-confidence media_report, with Cyber Hunters' more specific list flagged separately."
+	},
+	{
+		"id": "GMfAVkM-T9cyrjGY_Sf4T",
+		"batch": "04",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "BreachSense advierte que no verifica los reclamos y sólo asigna a Kazu el dominio y los 36,3 MB; RansomLook reproduce la entrada de SINCOOP. La venta mantiene data_leak y nivel C, pero esa oferta no identifica al autor del acceso: Kazu debe figurar como vendedor/facilitador conforme a la sección 5."
+	},
+	{
+		"id": "Gl-XwlbP22xVEbQyv4m8i",
+		"batch": "04",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "Dark Web Informer dice que malconguerra2 publicó un listado y describe campos visibles, pero no dice haber autenticado el corpus ni atribuye técnicamente el acceso. Conservo data_leak/C y orígenes relay; el publicador del conjunto debe quedar como facilitador, sin inferir que realizó la intrusión. Cybersecurity Times no se pudo recuperar."
+	},
+	{
+		"id": "H7-w_sd3CWLwpIxDYXrnv",
+		"batch": "04",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El Diario conserva textualmente el comunicado del Banco de Venezuela, por lo que su origen debe reflejar esa declaración de la víctima. El banco afirma normalidad de canales y seguridad, sin abordar expresamente el robo interno: mantengo C, ransomware y atribución baja a LockBit; el titular periodístico de negación no basta para convertir el caso en D."
+	},
+	{
+		"id": "I6-rrPUvtiMBpKpzf8IUp",
+		"batch": "04",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "FinanzasTech incluye explícitamente Saime entre las páginas que hackers dejaron fuera de línea, pero no presenta un reclamo primario específico de Anonymous ni una medición. Efecto Cocuyo no se pudo cargar; sus notas sólo documentan normalidad posterior. Mantengo outage/C y cambio la base del vínculo a reporte mediático, que es la atribución realmente disponible."
+	},
+	{
+		"id": "I6lWDrc43DlisHCs75Nvd",
+		"batch": "04",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "La única fuente, el post de VECERT, devolvió 503 y no pude leer evidencia nueva. Las notas conservadas describen una oferta atribuida por el monitor a ShinchanReal, sin post propio ni organización víctima. El tipo data_leak/C sigue siendo apropiado; vendedor atribuido por un tercero requiere rol facilitador y base media_report, no perpetrador por actor_claim."
+	},
+	{
+		"id": "IrP50tiPyqlt8YMmHyZoh",
+		"batch": "04",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "DiarioBitcoin reconoce que lo confirmado se limita a una alerta y que siguen sin conocerse vector, fecha de acceso y magnitud. El foro ya devuelve 404. Mantengo C, data_leak y orígenes actor/relay según su procedencia, pero GordonFreeman sólo está sustentado como publicador de registros, no como autor demostrado del acceso; corresponde facilitador."
+	},
+	{
+		"id": "IxmdRxD8qwJv7I4PAbB34",
+		"batch": "04",
+		"action": "accept",
+		"fields": [
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "2001Online describe la intervención del servicio de mensajería y su restauración, apoyándose en fuentes judiciales ajenas al reclamante; B sigue siendo razonable sin un portavoz identificado que permita A. AlbertoNews precisa que la mensajería era interna de los jueces: no es alteración de contenido público, por lo que cambio defacement a intrusion/application_compromise. TeamHDP queda atribuido por su claim con confianza baja."
+	},
+	{
+		"id": "KddkP6mISkqkJQgIZhvs3",
+		"batch": "04",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Notitarde identifica al alcalde Soto y reproduce sus declaraciones sobre activación de seguridad y recuperación de fondos. Es una declaración de la víctima preservada por un tercero y debe marcarse victim_or_authority. Aunque Instagram no carga, esta reproducción sostiene A; la sustracción de recursos mantiene fraud/unauthorised_use_of_resources y es correcto retirar al actor desconocido."
+	},
+	{
+		"id": "L5V1o_pVhQ9HJAgiZQbJp",
+		"batch": "04",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "El hilo de BaphyHack dice que comparte la base como primera contribución y expone campos aparentes; no dice ni demuestra cómo consiguió acceso. Telecomunicaciones360 atribuye su noticia a VECERT y usa lenguaje de apariencia. Mantengo data_leak/C y el origen actor del hilo, pero el publicador es facilitador bajo la sección 5, sin sustento para llamarlo perpetrador."
+	},
+	{
+		"id": "L86NoJj8HVnZyXKLl0E7O",
+		"batch": "04",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Diario 2001 cita literalmente el comunicado de Avelina reconociendo el hackeo y la denuncia al CICPC: es victim_or_authority aunque Instagram no cargue. BreachSense aún registra RansomHub y declara no verificar reclamos. Conservo A por el acceso reconocido y ransomware por la extorsión alegada, sin convertir la etiqueta ni Akira en hechos confirmados; contested/low es correcto."
+	},
+	{
+		"id": "NhPBnh7eLqkha_YNxgh1j",
+		"batch": "05",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Kontigo admits both theft phases and unauthorised table access in its postmortem, so A is secure. Fraud remains the main financial effect despite account access being the mechanism. Protos, American Banker and DiarioBitcoin preserve direct company statements, which the cross-batch rule classifies as victim_or_authority rather than relay."
+	},
+	{
+		"id": "Nu_y5Vb7UuC8pJM4cDnCe",
+		"batch": "05",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "EFE, Correo del Caroní and Cuba en Resumen quote the named minister acknowledging fare-system collapse and card recharge restoration. These preserved official words sustain A even though Instagram is unavailable, and their origins must reflect the cross-batch rule. No text establishes DDoS or technical attribution beyond the minister’s allegation."
+	},
+	{
+		"id": "OsFmNS2GkwW0_LCeDJBr9",
+		"batch": "05",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Versión Final preserves Faría’s GSM acknowledgement, and the SecurityWeek, Inquirer and Oneindia copies directly quote Roa on users losing communication. Those quotations are official evidence under the cross-batch rule, sustaining A for the outage while leaving cyber causation unresolved. AP separates the GSM investigation from physical cuts."
+	},
+	{
+		"id": "QuzKZquBrCgGtzx2rzXUJ",
+		"batch": "05",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "The fetched embassy accounts acknowledge hacked pages, and Mexico specifies false published information, establishing confirmed defacement without identifying the attacker. Infobae, RT, Espacio Público and AP also preserve direct embassy or ministry statements, so their origins should follow the official-quotation rule, not relay or independent."
+	},
+	{
+		"id": "Sn0Bjgf3qBb0yHMdJUQSi",
+		"batch": "06",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "Forum offer; thread does not claim the intrusion. Seller = facilitator (GUIDE 5). Cross-batch consistency pass pending.",
+		"reviewer_justification": "El hilo del INTT ofrece documentos y contacto de Telegram, pero no atribuye al usuario la intrusión que los habría obtenido. La función demostrada de malconguerra2 es publicar/ofrecer material, por lo que aplica facilitator según la sección 5. El aviso chino declara que no comprueba autenticidad: data_leak y C permanecen adecuados."
+	},
+	{
+		"id": "UacgPE1qSXFFVjeMZhRG0",
+		"batch": "06",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": "Verbatim CEO statements preserved by outlets = victim_or_authority (cross-batch rule).",
+		"reviewer_justification": "El Nacional conserva dos aclaraciones directas de Zavarce que reconocen nombres y fotos filtrados. El Diario y Telecomunicaciones360 también citan literalmente al CEO, aunque cubren inicialmente el intento. Según la regla de declaraciones preservadas, esas tres fuentes son victim_or_authority. Se mantiene A para la filtración limitada y no se confirma a GordonFreeman."
+	},
+	{
+		"id": "VXbVQQ0ZLMSuH-O4VfyAl",
+		"batch": "06",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "Same rule: offer/sale only.",
+		"reviewer_justification": "El hilo de MRW presenta al usuario como publicador de una oferta con muestras; VECERT dice expresamente que puso la base a la venta. Ninguno establece que malconguerra2 ejecutara el acceso inicial. Su papel documentado encaja en facilitator; se conservan actor_claim/low, data_leak y C porque los registros aparentes no están autenticados."
+	},
+	{
+		"id": "W1NaT2JPiU9DW5LfA4FpZ",
+		"batch": "06",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "Same rule: offer/sale only.",
+		"reviewer_justification": "El anuncio de CPNB enumera documentos y formatos, ofrece contacto y cierra el contenido tras registro; no dice que el autor ejecutara una intrusión. La atribución respaldada es la publicación de material, que la sección 5 clasifica como facilitator. C y data_leak permanecen; el índice VECERT no pudo recuperarse y no aporta autenticación."
+	},
+	{
+		"id": "WZYm6RNXHoKdCgg3r-V9r",
+		"batch": "06",
+		"action": "accept",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "No DoS mechanism stated; outage.",
+		"reviewer_justification": "White_Hunters afirma haber desactivado austria.gob.ve y comprometido su estructura, pero no describe tráfico, agotamiento de recursos ni otro mecanismo DoS. Uso outage para el efecto alegado, coherente con MPPEF y SAINGO. Se mantienen service_disruption/C, origen actor y atribución baja; el 403 descrito no identifica una técnica."
+	},
+	{
+		"id": "YSgFEhfY81-uC4lXb1QyO",
+		"batch": "07",
+		"action": "accept",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "La Iguana afirma directamente que regresó tras estar fuera de línea un rato, lo que sostiene A y el tipo de interrupción. No publica mecanismo de denegación de servicio: escoger dos convierte un efecto observado en una técnica no establecida. Propongo outage, manteniendo la razón y la ausencia de actor identificado."
+	},
+	{
+		"id": "Z979BripPzMqeFyxcivkn",
+		"batch": "07",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El Diario describe su propia caída y cita su aviso de HTTP DDoS; A y la clasificación de disponibilidad están respaldados. Espacio Público reproduce literalmente el aviso de la víctima entre comillas y lo atribuye al medio. Por la regla de declaraciones preservadas, esa fuente también debe ser victim_or_authority, aunque no aporte telemetría propia."
+	},
+	{
+		"id": "ZsERpd3VKAHBNI88y0VC5",
+		"batch": "07",
+		"action": "accept",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "El post de mstrbotnet se refiere al sitio personal de Saab y dice que duró poco; no identifica inundación, DoS ni DDoS. Las capturas descritas son compatibles con fallos diversos del host. Mantengo service_disruption/C pero propongo outage en vez de dos; la afiliación declarada a CyberHunters permite conservar el vínculo de reivindicación a baja confianza."
+	},
+	{
+		"id": "_a-UuLUjQohAGu5eJZQOv",
+		"batch": "07",
+		"action": "accept",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "El Nacional atribuye la lista del SENIAT a White_Hunters y el post vincula la campaña con Anonymous. El Estímulo, leído mediante la misma URL viva preservada en el expediente Movilnet, dice que comprobó la inaccesibilidad; eso sostiene B sólo para el efecto puntual. Ninguno establece DoS específico del SENIAT: corresponde outage y no dos."
+	},
+	{
+		"id": "_ydtE4S4mOxAvZjoUaqrm",
+		"batch": "07",
+		"action": "accept",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "TecnetOne enumera la página de Movilnet entre sitios fuera de servicio, pero sólo da estadísticas de técnicas para toda la campaña. La URL de X devuelve aviso de cuenta suspendida. El tipo de interrupción alegada y C son adecuados; dos presupone un mecanismo que no se publica para esta víctima, por lo que propongo outage."
+	},
+	{
+		"id": "a-jJuKjCJaR8D8DXeV6ON",
+		"batch": "07",
+		"action": "accept",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "paginaweb.app ofrece una narración genérica del ataque a BANFANB sin medición ni detalle de tráfico. El Telegram sólo devuelve el widget, y ni la verificación ni el PDF oficial cargaron. Mantengo A con confianza limitada porque las notas preservan la inclusión nominal por el ministro y la razón ya delimita su alcance general, permitida por la guía. No hay sustento para dos: propongo outage."
+	},
+	{
+		"id": "accion-solidaria-webattack-2017-03-09",
+		"batch": "07",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Espacio Público cita al director Reyna describiendo la imposibilidad de informar de medicamentos: es reconocimiento directo preservado por un tercero y su origen debe cambiar. PROVEA informa pérdida de contenido y el post contemporáneo denuncia la caída. A se sostiene aun sin texto legible del PDF conjunto; sabotaje es coherente con contenido eliminado y servicio interrumpido, sin atribuir DDoS."
+	},
+	{
+		"id": "anonvz-atmb-op15o-defacement-2013-10-16",
+		"batch": "07",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "HackRead afirma que al publicar los sitios aún mostraban las páginas alteradas, una observación temporal del efecto que excede repetir el anuncio: corresponde independent. Zone-H fecha el espejo de etm en octubre y el de atmb en julio, por lo que no deben unirse. Defacement/B y atribución por reclamo de baja confianza se mantienen; el texto extraído del espejo sólo muestra su cabecera, no el contenido incrustado."
+	},
+	{
+		"id": "anonvz-policia-vargas-op15o-defacement-2013-10-16",
+		"batch": "08",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": "TechWorm states its own observation of the defaced pages.",
+		"reviewer_justification": "HackRead distingue el anuncio de Facebook de una comprobación al publicar y enumera el dominio policial. TechWorm también dice que las páginas aún mostraban la alteración y cita a Vargas; por ello su origen merece independent. B sigue siendo razonable sin autenticar la identidad de Anonymous."
+	},
+	{
+		"id": "apjDVNLwF8JrAcYON7jGY",
+		"batch": "08",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": "WIRED relies on former officials of the alleged perpetrator; no independent verification of effect.",
+		"reviewer_justification": "WIRED atribuye el resultado a cuatro antiguos funcionarios del lado estadounidense y recoge versiones divergentes del mecanismo. No muestra entrevistas con soldados afectados ni verificación de pagos; Lawfare cita expresamente a WIRED. C se mantiene, pero independent exagera la independencia respecto del ejecutor alegado."
+	},
+	{
+		"id": "aygrHrU0JLPmwCje8YHt9",
+		"batch": "08",
+		"action": "accept",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "No DoS mechanism stated.",
+		"reviewer_justification": "La publicación de la propia Bolsa reconoce ciberataques; Diario Vea reproduce la alteración del funcionamiento y la continuidad de operaciones bursátiles. A está justificado. Sin descripción de inundación o denegación de servicio, outage refleja el efecto conocido con mayor precisión que dos."
+	},
+	{
+		"id": "banavih-dataset-sale-2026-06-23",
+		"batch": "08",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "Attribution comes from the monitor, not an actor claim.",
+		"reviewer_justification": "DWI declara que la oferta sigue sin verificar y DDW plantea sus consecuencias bajo la condición de autenticidad. Ambos respaldan venta alegada y C. GordonFreeman no se atribuye el hecho en los textos recuperados; su mención como líder en la captura documentada requiere media_report, no actor_claim."
+	},
+	{
+		"id": "bcv-15gb-forum-title-2026-08-09",
+		"batch": "08",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "Monitor label only; alias mismatch.",
+		"reviewer_justification": "El panel de agosto está bloqueado y la página accesible de DWI describe a Cypher404x en junio de 2025. No demuestra otro corpus ni identifica al operador de agosto. El enlace a BlackHex depende de la etiqueta del monitor, especialmente ante el alias discordante; debe constar como media_report."
+	},
+	{
+		"id": "bmSXVuWY5VBnF6U9yJtf-",
+		"batch": "08",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": "Reason clarified: mitigated attempt, no outage confirmed.",
+		"reviewer_justification": "La cuenta del comando reconoce el intento y dice que no pudieron derribarlo. El Diario conserva la misma declaración, sin medición propia del tráfico. A puede describir el intento reconocido, y service_disruption su objetivo; conviene que la razón lo explicite sin convertir solicitudes en ataques individuales medidos."
+	},
+	{
+		"id": "cazadores-fake-news-ddos-2023-09-14",
+		"batch": "09",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "The full Cazadores X text itself calls this the second DDoS attack, contradicting the reason's implication that this label comes only from later reports. Espacio Público quotes director González and Radio Fe y Alegría embeds the victim warning, so both qualify as preserved victim statements. Availability/ddos and A remain supported; removal of the unknown actor is appropriate."
+	},
+	{
+		"id": "cofavic-web-attack-2017-03-20",
+		"batch": "09",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "The March COFAVIC tweet directly reports temporary disabling and restoration, which supports service_disruption/dos and A without establishing a distributed mechanism. PROVEA reproduces that complete official tweet with its author and date; its relay label misses a preserved victim acknowledgement. No attribution evidence identifies an operator."
+	},
+	{
+		"id": "comanditos-phishing-2024",
+		"batch": "09",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "VE sin Filtro describes inspecting the deceptive form, including its extra email and street-activity fields. Cazadores and El Diario preserve Rocha's acknowledgement of a parallel registration page and people signing up there. Fraud/phishing and A are justified despite the unavailable original video; the two readable articles should carry the preserved victim origin. No verified operator follows from the spokesperson's political attribution."
+	},
+	{
+		"id": "conviasa-portal-claim-2024-08-02",
+		"batch": "09",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "The archived EFE copy directly quotes Velásquez acknowledging an attack on Conviasa. Aviacionline contains the same ministerial acknowledgement as well as attributed user outage observations, so victim_or_authority is the stronger origin. These support A and service_disruption/dos without proving DDoS or data compromise. The missing Anonymous link is an editorial attribution gap, not permission to invent one."
+	},
+	{
+		"id": "conviasa-sensitive-data-disclosure-claim-2024-08-05",
+		"batch": "09",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "The VenariX mirror asserts publication by CyberHunters, while teleSUR and Prensa Mercosur quote a minister about a released payroll without identifying the August 5 post, attachments, or actor. Acknowledging some Conviasa disclosure cannot authenticate this narrowly bounded publication. Keep data_leak and the low media-based actor link, lower to C, and retain the broader official accounts as context for this record."
+	},
+	{
+		"id": "datalink-records-sale-2025-03-14",
+		"batch": "09",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "Dark Web Informer's public overview attributes a forum sale to Empire and quotes a price, while the FxTwitter copy merely advertises that article. Neither establishes Empire as the original intruder or describes independent record authentication. Data_leak/C and relay origins hold, but the actor's supported role is seller, which section 5 classifies as facilitator; low claim-based confidence remains appropriate."
+	},
+	{
+		"id": "diario-panorama-domain-impersonation-2023-05-03",
+		"batch": "10",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "IPYS y Espacio Público preservan citas directas de Panorama sobre el uso no autorizado de su marca: bajo la regla transversal son victim_or_authority, aunque también aporten observaciones. El archivo muestra un portal de noticias. A/fraud/masquerade se sostienen sin resolver la titularidad jurídica del dominio."
+	},
+	{
+		"id": "e4a8rYfSAQj2sNLYt3qey",
+		"batch": "10",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Las cuentas oficiales de Aporrea reconocen ataques y restauración pendiente; Venezuelanalysis conserva su explicación explícita de DDoS y La Iguana reproduce sus tuits. Estas dos reproducciones de palabras de la víctima deben contar como victim_or_authority. El nivel A permanece; el enlace de 2023 ya está correctamente limitado a contexto."
+	},
+	{
+		"id": "eBe3lGlKUH5OIODTc-3sy",
+		"batch": "10",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Rayma expresa que trabaja para activar su página y vuelve a decir que sigue intentando montarla, suficiente reconocimiento de indisponibilidad para A/outage. Maduradas y Espacio Público preservan sus palabras y publicaciones exactas, por lo que su origen debe ser victim_or_authority. No hay base para añadir DDoS, filtración o un responsable."
+	},
+	{
+		"id": "ej9E2UltcECjRGdlqq_mW",
+		"batch": "10",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "DarkForums ahora entrega cuerpo, usuario malconguerra2 y fecha del 21 de enero, así que la razón vigente describe incorrectamente un hilo no recuperable. El contenido coincide con la republicación UpDap y el índice atribuye la oferta al mismo alias. Persisten muestras restringidas y ausencia de verificación; data_leak/C y el vínculo de reclamo siguen siendo apropiados."
+	},
+	{
+		"id": "el-pitazo-ddos-2017-03-09",
+		"batch": "10",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El comunicado directo devuelve 403, pero el tuit oficial confirma su publicación y las entrevistas conservan palabras de César Batiz sobre el ataque. Caracas Chronicles cita que no penetraron el portal; Univision preserva el comunicado. Se conserva A/DDoS y se corrigen orígenes por citas de la víctima, sin atribuir las IP a operadores."
+	},
+	{
+		"id": "el-pitazo-ddos-2019-09-30",
+		"batch": "10",
+		"action": "rejected",
+		"note": "Downgrade rested only on a 429 fetch failure; stored audit records an IPYS interview with the director. Rule: an established press-freedom monitor documenting the case after contacting the victim = independent (B); verbatim victim words = A; mere repetition of public claims = relay."
+	},
+	{
+		"id": "f2FjqgqffnxCQajaprD-f",
+		"batch": "10",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "La cuenta bancaria reconoce plataforma pendiente de restablecimiento y cierre de oficinas. El Diario preserva su mensaje, mientras EFE y Primicia citan literalmente el comunicado gubernamental: los tres requieren victim_or_authority. El nivel A confirma la interrupción; explicaciones internas alternativas no niegan ese efecto ni prueban la causa maliciosa."
+	},
+	{
+		"id": "fHn-CfDb6wWFj3ftxdkNJ",
+		"batch": "10",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Brinztech explica que no encuentra artefactos verificables y sólo plantea que el nombre o la oferta podrían ser falsos: no demuestra falsedad para D. Dark Web Informer transmite el reclamo y enumera campos, sin autenticar registros. La página de Cyberfeed sólo informa suspensión de cuenta, por lo que debe quedar context y no relay del incidente."
+	},
+	{
+		"id": "gA28R8GIKXbbXHuY5xZIl",
+		"batch": "11",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El Vigilante embeds SistemFail and labels an image as a portal capture, but never says its reporters visited or independently archived the altered page. Its fetched text also lacks the claimed observation that the portal would not open normally. NTN24 describes the same messages without explaining any separate verification. These reproductions support the defacement claim, not level B; TeamHDP remains a low-confidence claimant."
+	},
+	{
+		"id": "gnN0kBdyfjg6P13qhskqI",
+		"batch": "11",
+		"action": "accept",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "The CNTI post says the domain fell and tags numerous accounts, but does not identify flooding or a distributed denial mechanism. Check Point discusses coordinated DDoS in the wider campaign without identifying this target. The public service_disruption type and claimed level remain apt; importing ddos from the campaign into this specific outage exceeds the source."
+	},
+	{
+		"id": "iDKUp2AqJZ74hN_hRyyTQ",
+		"batch": "11",
+		"action": "accept",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "White_Hunters specifically claims to have brought Patria down, while CW+ attributes its parallel sentence to social-media reporting. Meganoticias likewise lists downed portals without publishing a measurement. The specific actor post describes no distributed traffic or flooding; the ddos detail is therefore too narrow, although service_disruption and C still fit. An unsourced reply saying it opens normally does not establish a credible technical refutation sufficient for D."
+	},
+	{
+		"id": "intt-40m-records-claim-2023-08-25",
+		"batch": "12",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "VenariX escribe allegedly y presumably y cita a VeBreaking; este último nombra TeamHDP sin presentar una reivindicación directa. La alegada sustracción justifica data_leak/C, pero ambos vínculos proceden de reportes de terceros, no de declaraciones observadas de los actores."
+	},
+	{
+		"id": "iokDDdcnSNeqTLe9VmXjx",
+		"batch": "12",
+		"action": "accept",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "El Vigilante describe su propia inspección y coloca ucs.gob.ve entre los portales caídos: basta para B por indisponibilidad puntual. No presenta mediciones de inundación ni afirma un DDoS específico contra UCS; outage es más preciso. El archivo de El Estímulo devolvió contenido binario ilegible."
+	},
+	{
+		"id": "kqvO4WH3hsXzWVg3Pf32L",
+		"batch": "12",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "BigBrother dice tener filas de información y las ofrece en Sellers Place, sin atribuirse la intrusión o extracción original. IBreaches reconoce que no verificó el compromiso. Mantengo data_leak/C, pero el rol documentado es poseedor/vendedor de datos, facilitator según la sección 5, no ejecutor demostrado o reivindicado del acceso."
+	},
+	{
+		"id": "lBwyzh4PJw43goq0TcTXq",
+		"batch": "13",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "La recuperación anunciada en X por Chataing sostiene A y el efecto es la pérdida de una cuenta personal, no una filtración autenticada. Espacio Público y El Carabobeño reproducen literalmente su aviso de hackeo, y La Región cita su biografía temporal: esos tres orígenes deben ser de víctima según la regla transversal."
+	},
+	{
+		"id": "la-gran-aldea-ddos-2023-11-23",
+		"batch": "13",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El post oficial de La Gran Aldea reconoce ataques al portal y Espacio Público conserva palabras del director sobre millones de consultas automatizadas. A y DDoS son adecuados como incidente reconocido; la entrevista y el post de IPYS que incorpora el aviso oficial cuentan como fuentes de víctima, no como mediciones independientes."
+	},
+	{
+		"id": "lulzsecperu-psuv-twitter-takeover-2014-02-14",
+		"batch": "13",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Los mensajes de El Aissami y Rodríguez reconocen la pérdida de control de @PartidoPSUV, por lo que A y toma de cuenta se mantienen. La Voz conserva íntegro el comunicado partidista y su atribución a LulzSecPeru: debe etiquetarse como víctima, mientras victim_statement/low sigue reflejando una acusación sin razonamiento técnico."
+	},
+	{
+		"id": "m4gbJkgk3rEA1rMW9tuzW",
+		"batch": "13",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "CryptoSlate atribuye el hallazgo a NFTherder y no relata comprobación propia del acceso: su origen debe ser relay. El archivo del perfil y la alerta contemporánea de IPYS sí sostienen la cuenta alterada. Conservo A porque las notas describen inequívocamente el aviso de Instagram preservado por IPYS, aunque esa página hoy rechaza el acceso."
+	},
+	{
+		"id": "maiquetia-flight-screen-claim-2021-07-06",
+		"batch": "13",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "IAIM niega tanto el hackeo como la pertenencia de la imagen a su sistema, lo que sostiene D para la desfiguración alegada. Fe y Alegría e Impacto preservan esa negativa textualmente y deben contar como declaraciones de víctima. ObservatorioFN afirma una consulta propia a organismos de seguridad: es verificación periodística atribuida, aunque anónima y contradicha, no mera repetición del actor."
+	},
+	{
+		"id": "mud-unidadvenezuela-defacement-2017-07-29",
+		"batch": "13",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Unidad Venezuela reconoce directamente el hackeo y Diario República describe contenido político y mantenimiento posterior: defacement/A está sustentado. La Prensa inserta el aviso oficial completo, y 2001 conserva frases de la respuesta de la organización; ambos deben contar como declaraciones de víctima preservadas, aunque no prueben método ni responsable."
+	},
+	{
+		"id": "mud-unidadvenezuela-defacement-2017-08-06",
+		"batch": "13",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Los dos posts de Unidad Venezuela dicen nuevamente y de nuevo, confirmando un segundo episodio. El Carabobeño describe un video de Mélenchon y reproduce esos posts: mantiene defacement/A, pero su origen debe reconocer la declaración de víctima que preserva. No hay base para añadir actor ni inferir afectación de datos internos."
+	},
+	{
+		"id": "n33-berenice-gomez-twitter-2011-09",
+		"batch": "13",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "La nota de Espacio Público no se limita a enumerar víctimas: atribuye a Gómez y Padrón una declaración conjunta al presentar su denuncia. Esa voz directa preservada cumple la regla de A y contradice la razón actual que niega declaraciones conservadas. CPJ entrevista fuentes sobre amenazas y el informe anual distingue sus dos correos y Twitter; no se demuestra extracción ni atribución forense."
+	},
+	{
+		"id": "n33-ibeyise-pacheco-twitter-2011-09",
+		"batch": "13",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "CPJ identifica a Pacheco en la campaña y Espacio Público la incluye entre quienes perdieron cuentas, suficiente documentación periodística para mantener B. La cita conjunta sobre la denuncia corresponde a Gómez y Padrón, no a Pacheco. El texto anual recuperado para esta fuente solo muestra estadísticas generales de libertad de expresión, sin el registro individual prometido; su aporte visible es contextual."
+	},
+	{
+		"id": "n33-leonardo-padron-twitter-2011-09",
+		"batch": "14",
+		"action": "rejected",
+		"note": "CPJ quote concerns the stalled legal case, not an acknowledgement of the takeover; A already rests on the AP interview."
+	},
+	{
+		"id": "noticiero-digital-ddos-2019-08-30",
+		"batch": "14",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": "Director quoted verbatim: named victim spokesperson -> A under the cross-batch rule.",
+		"reviewer_justification": "Crónica Uno quotes director Juan Eduardo Smith saying the page was inaccessible and off the air for nearly five days. A named victim spokesperson’s preserved statement is victim_or_authority under the cross-batch rule, even in a newspaper interview. Upgrade B to A; retain disruption/ddos as the reported effect and no actor link. Freedom House is derivative campaign context."
+	},
+	{
+		"id": "nx4NOkggZBo1YjurOQKWj",
+		"batch": "14",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": "Direct company quote preserved.",
+		"reviewer_justification": "Cashea’s own technical report explicitly identifies exfiltration and explains automated Merchant Web queries, establishing data_leak/A without authenticating the forum volume or alias. El Diario also directly quotes the company’s response, so calling that source a relay misses preserved first-party testimony. 2001 and Con-Café paraphrase the response without readable verbatim statement text; their relay status remains defensible."
+	},
+	{
+		"id": "okXI2zOvXk-o1qPBtdR6l",
+		"batch": "14",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": "Infobae quotes both victim notices.",
+		"reviewer_justification": "The recovered teleSUR notice acknowledges the publishing-user compromise and Villegas acknowledges the short-lived website hack. Infobae describes the inserted political articles, supporting defacement, and directly quotes both victim notices; its relay label must therefore become victim_or_authority. A is sound, but the acknowledgement does not validate TeamHDP’s claimed continuing access."
+	},
+	{
+		"id": "pQcmzVHdaOhBiJ1COLl7h",
+		"batch": "14",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "Anonymous channel re-published a claim naming CyberHuntersOp: facilitator.",
+		"reviewer_justification": "The fetched Telegram page contains an embed instruction, not the post body or outage measurements. The dossier nevertheless clearly separates AnonymousVzla as publisher from CyberHuntersOp as the named operator. Preserve disruption/C, but classify the existing Anonymous link as facilitator rather than claimed perpetrator; no new Cyber Hunters link is invented."
+	},
+	{
+		"id": "palpitar-instagram-claim-2022-12-15",
+		"batch": "14",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": "Director's preserved testimony.",
+		"reviewer_justification": "Espacio Público quotes director Briceño describing the alternate account’s hacking and deletion, which supplies the direct acknowledgement needed for A. Its independent label should change to victim_or_authority. The X post only redirects readers to another account, so it supports the replacement channel but cannot by itself establish a takeover; the director’s interview sustains the reported type."
+	},
+	{
+		"id": "palpitar-instagram-claim-2022-12-20",
+		"batch": "14",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": "Director explicitly says the account was hacked on the 20th; reason rebased on readable source.",
+		"reviewer_justification": "The X response exposes only a sabotage hashtag, not the alleged statement inside the attachment. However, Espacio Público quotes Briceño specifically saying the new account was hacked on Tuesday the 20th. That supports retaining account_takeover/A rather than changing to disruption merely because of the communiqué’s wording; correct the source origin and base the reason on the readable interview."
+	},
+	{
+		"id": "palpitar-instagram-claim-2022-12-25",
+		"batch": "14",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": "Reason no longer claims unverifiable details.",
+		"reviewer_justification": "Espacio Público records the fourth account’s compromise on December 25 and quotes Briceño acknowledging the attacks against his staff. That preserved victim testimony supports A and warrants changing the NGO source origin. The December 26 X response labels an official communiqué but does not transcribe its image, so the reason should avoid claiming this fetch verifies removal from search."
+	},
+	{
+		"id": "pcsfoOIJN7m2d4mOfQzfZ",
+		"batch": "14",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "Offer only: facilitator (consistent with malconguerra2 rulings).",
+		"reviewer_justification": "The recovered notalive thread lists a database format and column names, then gives a Telegram contact. It does not say this account performed an intrusion or stole the database. Data_leak/C and actor source origin fit the offer, but GUIDE section 5 makes a forum publisher/data holder a facilitator unless perpetration is alleged. Change that role while retaining low-confidence claim attribution."
+	},
+	{
+		"id": "porlamar-flight-screen-claim-2021-07-06",
+		"batch": "15",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El Diario remite a Últimas Noticias para Porlamar; la verificación del Observatorio que cita trata de Maiquetía. El Carabobeño atribuye la detención a fuentes judiciales sin nombre, pero no verifica la alteración. Ese seguimiento judicial no satisface B para el efecto informático; defacement sigue siendo el tipo reclamado."
+	},
+	{
+		"id": "q7O1j6KMokMLjwB3XxfFi",
+		"batch": "15",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Los archivos de Analítica explican que su equipo perdió usuario y clave y luego recuperó el canal; Emilio Figueredo aporta una alerta fechada el 29. Es toma de cuenta/A. Espacio Público conserva literalmente el anuncio de recuperación del medio, por lo que esa fuente también cuenta como declaración de víctima según la regla de citas preservadas."
+	},
+	{
+		"id": "qTsNEjBgSvQruOcZPuepR",
+		"batch": "15",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Daily Dark Web sólo narra el post del foro, pero HEROIC afirma expresamente que verificó registros únicos en su índice. Esa actuación propia supera el simple eco y satisface B con reservas de procedencia. La discrepancia de cantidades no demuestra falsedad ni autoriza A; data_leak y atribución de baja confianza permanecen."
+	},
+	{
+		"id": "qkl4sB9dwLXkDRlrWlHfg",
+		"batch": "15",
+		"action": "accept",
+		"fields": [
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "VenariX sólo usa el verbo hackea y describe la función de distribución de combustible; no afirma acceso, robo, alteración ni una caída. El feed de SISGECCOM muestra fallas ordinarias de noviembre, ajenas al aviso de agosto. GUIDE reserva undetermined para este reclamo genérico sin efecto; C y la atribución mediática débil siguen siendo correctos."
+	},
+	{
+		"id": "qpev-whatsapp-impersonation-2023-08-16",
+		"batch": "15",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "QPEV reconoce directamente un número ajeno que usa su identidad y llama a su audiencia: el intento de engaño sostiene fraude/phishing/A sin inferir cuentas robadas. Voces del Sur reproduce el aviso textual de QPEV y además relata la comprobación del perfil por IPYS; clasificar todo ese recurso como simple relay pierde la declaración de víctima preservada."
+	},
+	{
+		"id": "rOFddVEFPuIyUI6tDnmcM",
+		"batch": "15",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El tuit de la Asamblea reconoce explícitamente el hackeo de los canales de Capitolio TV y anuncia alternativas. A y account_takeover son apropiados. Espacio Público y El Nacional conservan el comunicado íntegro de representantes del canal; bajo la regla de declaraciones preservadas ambos merecen origen victim_or_authority, aunque el hospedaje sea periodístico."
+	},
+	{
+		"id": "rQcv0TIwPnLhQtSvBLPaq",
+		"batch": "15",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "White_Hunters no se limita a afirmar explotación: dice que los objetivos quedaron totalmente inoperativos y niega DDoS. El efecto principal es interrupción por sabotaje alegado, no acceso sin consecuencia descrita. El Vigilante verificó Updrone activo en agosto, lo que no refuta la reivindicación de abril; se conserva C y la atribución propia débil."
+	},
+	{
+		"id": "radio-fe-alegria-whatsapp-impersonation-2023-08-14",
+		"batch": "15",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "La misma URL de Voces del Sur recuperada durante el caso QPEV conserva una cita literal del portal radial y una entrevista a su subdirector sobre tres receptores de llamadas. Eso satisface la excepción de víctima citada y permite A para phishing. La URL asignada a esta ficha devuelve 429; septiembre sigue siendo contexto y no se usa para fechar agosto."
+	},
+	{
+		"id": "rdn-whatsapp-impersonation-2023-07-21",
+		"batch": "15",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Voces del Sur, leído bajo la fuente del caso QPEV con idéntica URL, reproduce entre comillas el comunicado de RDN sobre números que usan fraudulentamente su imagen. La ausencia del original en la ficha no impide A con esa cita identificada. El hilo de IPYS por sí solo es relay y no determina el día de julio; phishing describe el intento de obtener datos y códigos."
+	},
+	{
+		"id": "rpc-system-compromise-manipulation-undated",
+		"batch": "15",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Scribd devuelve únicamente Client Challenge; no entrega el supuesto informe ni acredita su emisor. CRESPIAL describe el sistema RPC y el IPC, sin noticia de incidente. La autoría no autenticada no cumple origen victim_or_authority: se trata de un relato atribuido de segunda mano. Mantengo intrusión/C por las notas de alegación concreta, sin convertir el encabezado institucional en confirmación."
+	},
+	{
+		"id": "s7OT_fxdSGCYVNRKlOOiu",
+		"batch": "16",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El mensaje recuperado de La Gran Aldea reconoce DDoS y acceso limitado, de modo que A y availability/ddos son adecuados. Espacio Público conserva literalmente ese aviso: por la regla de citas de víctimas debe ser victim_or_authority. TalCual, hoy 404, también conserva el aviso según su descripción explícita; no es una mera repetición de un atacante."
+	},
+	{
+		"id": "syaXlJl-MeXqCHWSKKOoI",
+		"batch": "16",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El mensaje oficial recuperado de CEV reconoce el hackeo y trabajos de recuperación; sustenta A sin identificar técnica y permite mantener outage con el antecedente de IPYS. Univision sólo incluye a la CEV en la oleada. El Pitazo hoy devuelve 403 y su ficha no conserva ninguna afirmación inspeccionada: corresponde a contexto de procedencia, no a relay que respalde el hecho."
+	},
+	{
+		"id": "tbguardians-armada-2017-08-07",
+		"batch": "16",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "IT Projects define el ataque como Deface, explica el reemplazo de portadas y ofrece inmediatamente la lista de portales atacados, incluidos ambos dominios de Armada. Esa es una modalidad alegada suficiente para el tipo; exigir captura confunde tipo con verificación. BBC/Los Angeles Times no individualiza su comprobación para Armada: mantengo C y atribución mediática baja."
+	},
+	{
+		"id": "tbguardians-asamblea-nacional-2017-08-07",
+		"batch": "16",
+		"action": "modify",
+		"fields": [
+			"source_origins"
+		],
+		"note": "El Pitazo/EFE source is blocked and was not read; keep its origin. A holds via Versión Final's verbatim quote.",
+		"reviewer_justification": "AsambleaVE reconoce el hackeo y Fran Monroy enumera Asamblea entre las caídas. Versión Final conserva el aviso literal de la víctima y debe contar como origen oficial; El Pitazo lo preserva según su ficha, aunque hoy está bloqueado. Runrun conserva observaciones del mensaje visible y del periodista, por lo que supera un relay del atacante. Defacement/A y autoría mediática baja se mantienen."
+	},
+	{
+		"id": "tbguardians-cantv-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El estado de Monroy dice caídas y nombra Cantv: basta para B por observación periodística, sin demostrar DDoS. Runrun.es conserva literalmente esa observación ajena al atacante, por lo que reducir toda esa fuente a relay omite evidencia independiente. Mantengo outage y la atribución reivindicada de confianza baja."
+	},
+	{
+		"id": "tbguardians-caracas-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "IT Projects no presenta una lista aislada de blancos futuros: la titula páginas atacadas después de describir reemplazo de páginas principales. Caracas figura dentro de ese conjunto. Clasifico el efecto que ese medio reporta como defacement, conservando C porque no explica haber comprobado caracas.gob.ve. El Pitazo devuelve 403; no sustenta una subida de nivel."
+	},
+	{
+		"id": "tbguardians-ciara-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "Leí la única fuente de CIARA: IT Projects sitúa ciara.gov.ve bajo su lista de páginas atacadas y previamente explica que las páginas principales fueron reemplazadas. Hay un efecto reportado aunque no una observación de CIARA. La ausencia de segunda fuente limita la evidencia a C; no justifica borrar el tipo descrito por esa publicación. La atribución mediática permanece baja."
+	},
+	{
+		"id": "tbguardians-cne-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": "BBC paraphrases an unnamed spokesperson: B for this record. Probable duplicate of 4HlvGdU617QavQC3F1knn (named CNE president statement, A) -> editorial merge follow-up.",
+		"reviewer_justification": "Reuters describe el panfleto y el video de Chaplin en el CNE y Escobar dice así está la web a esta hora: B es sólido para defacement. Pero la copia de BBC solo narra que un vocero confirmó el hackeo; no reproduce sus palabras ni identifica al portavoz. Bajo la distinción entre declaración preservada y paráfrasis, esa pieza es periodismo independiente y no una declaración oficial conservada que permita A. Los textos de X no permiten inspeccionar las imágenes, por lo que no afirmo haberlas visto."
+	},
+	{
+		"id": "tbguardians-despegar-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Despegar figura en la enumeración de páginas caídas publicada por Monroy, que se recuperó tanto en X como dentro de Runrun.es. Ese testimonio periodístico apoya outage/B sin confirmar la causa ni reservas afectadas. La copia literal de la observación hace que Runrun.es aporte evidencia independiente además de reivindicaciones; el vínculo mediático al grupo sigue siendo de confianza baja."
+	},
+	{
+		"id": "tbguardians-digitel-web-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Para Digitel, el mensaje recuperado de Monroy ofrece una observación pública de caída y Runrun.es la reproduce con su autor. No es una declaración de Digitel ni una medición de su red móvil: outage/B y la razón limitada al portal se mantienen. Corrijo la procedencia de Runrun.es porque conserva esa observación externa a los hackers, aunque otras partes de la nota sí retransmitan sus reclamos."
+	},
+	{
+		"id": "tbguardians-directv-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "La frase de IT Projects sobre empresas privadas en el deface nombra directamente Directv.com.ve, de modo que aquí ni siquiera hace falta inferir el efecto de la lista general. Undetermined omite un efecto claramente reportado. Mantengo C, origen relay y atribución mediática baja: el artículo no explica haber inspeccionado DIRECTV y AFP/UOL fue inaccesible. No se infiere interrupción televisiva."
+	},
+	{
+		"id": "tbguardians-ejercito-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "IT Projects enlaza www.ejercito.mil.ve en su relación de portales atacados tras describir el reemplazo político de contenido. Eso define el tipo reportado, no su certeza. BBC incluye al Ejército pero reserva su comprobación explícita a Cencoex y PNB, por lo que no elevo C ni cambio sus orígenes relay. La atribución mediática baja no permite deducir acceso a redes militares."
+	},
+	{
+		"id": "tbguardians-farmatodo-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Monroy identifica Farmatodo en un estado contemporáneo sobre páginas caídas; Runrun.es conserva sus palabras y firma. B está sustentado por ese observador, sin precisar interrupción de farmacias o pagos. El origen del artículo no debe quedar como simple relay del atacante cuando incorpora esa evidencia independiente. Conservo tipo outage y atribución mediática baja, sin convertir la coincidencia temporal en causalidad probada."
+	},
+	{
+		"id": "tbguardians-fona-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "FONA.GOB.VE aparece en IT Projects bajo páginas atacadas, no en una simple enumeración de objetivos sin modalidad. El texto antecedente atribuye reemplazo de páginas principales a ese ataque; propongo defacement reportado con C. El Pitazo falló con 403 y no invento corroboración adicional. No hay fundamento para A, B, un método concreto o cambios en el vínculo mediático de confianza baja."
+	},
+	{
+		"id": "tbguardians-inces-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "Maduradas dice INCE en su breve lista, pero el detalle de fondo negro y video se refiere al CNE. IT Projects sí preserva INCES.GOB.VE dentro de su ataque descrito como Deface. Esa distinción permite tipar el reporte como defacement/C sin trasladar las capturas del CNE a INCES. Ambas piezas siguen siendo relay para este instituto y la atribución mediática de confianza baja es adecuada."
+	},
+	{
+		"id": "tbguardians-inpsasel-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "La lectura de IT Projects permite encontrar el dominio de INPSASEL en una lista presentada como resultado de un ataque de reemplazo de contenido. La decisión actual exige implícitamente prueba de ese efecto para asignar tipo, cuando la guía permite clasificar lo reportado. Por eso cambio a defacement y mantengo C/relay. El Pitazo no cargó y el enlace al grupo continúa siendo únicamente mediático y de confianza baja."
+	},
+	{
+		"id": "tbguardians-intt-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "El cable EFE recuperado en 14ymedio atribuye al grupo la inclusión del instituto de transporte y solo constata condiciones del conjunto. No lo convierto en verificación individual. IT Projects añade el dominio INTT.GOB.VE al relato de sustitución de contenido, suficiente para un tipo defacement reportado pero no para B. La base actor_claim y su confianza baja se ajustan al cable que leí."
+	},
+	{
+		"id": "tbguardians-ivss-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "El Seguro Social aparece en la parte del cable EFE que depende de lo asegurado por los atacantes; la constatación agregada posterior no resuelve su estado particular. IT Projects identifica IVSS.GOB.VE bajo su relato de Deface. Clasifico esa alegación como alteración con C, sin confundirla con afectación de prestaciones o bases de datos. El enlace actoral reivindicado de confianza baja y los orígenes relay permanecen correctos."
+	},
+	{
+		"id": "tbguardians-mercadolibre-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El post de Monroy nombra Mercado Libre entre páginas caídas y Runrun.es lo conserva íntegro. Esa evidencia de disponibilidad se distingue de los mensajes generales del actor presentes en la misma nota. B/outage se mantienen sin ampliar el efecto a transacciones; el artículo merece origen independiente por preservar la observación que sostiene B. La relación con TBGuardians permanece como atribución mediática baja."
+	},
+	{
+		"id": "tbguardians-movilnet-web-2017-08-07",
+		"batch": "17",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "IT Projects enumera movilnet.com.ve dos veces en una lista del ataque que describe como Deface: el efecto secundariamente reportado es alteración, aunque no haya artefacto de Movilnet. Alba Ciudad separa expresamente la falla GSM de los ataques al directorio de dominios; ninguna cita identifica este portal como alterado. Mantengo esa fuente como contexto y el nivel C, sin trasladar la confirmación de siete millones de líneas afectadas a esta fila web."
+	},
+	{
+		"id": "tbguardians-presidencia-2017-08-07",
+		"batch": "18",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "IT Projects calls the incident Deface, describes homepage replacement and explicitly lists Presidencia.gob.ve. This is enough to classify the reported effect even without proving it. IBTimes separately reports restoration of the president's homepage but gives no independent acquisition; retain C and low media attribution."
+	},
+	{
+		"id": "tbguardians-saime-2017-08-07",
+		"batch": "18",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "The fetched IT Projects article puts saime.gob.ve in its attacked-portals list directly after describing Deface and replacement of homepages. The claim therefore specifies a type, although it remains unverified. BBC only names SAIME among targets and checks other portals, so it does not raise SAIME to B."
+	},
+	{
+		"id": "tbguardians-tsj-2017-08-07",
+		"batch": "18",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Runrun's EFE text describes the message seen on opening the TSJ site, rather than merely repeating a hacker's assertion. Its origin should therefore be independent just like the equivalent EFE cable. Monroy also names TSJ as down. B and defacement hold despite the El Economista failure; attribution remains low."
+	},
+	{
+		"id": "tbguardians-viceministerio-africa-2017-08-07",
+		"batch": "18",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "The archived IT Projects page explicitly lists viceministerioparaafrica.gob.ve beneath its account of homepage replacement with political messages. That is a reported defacement effect, sufficient for type under the GUIDE even though it supplies no independent victim-specific verification. Keep C and the low media attribution; El Pitazo is blocked."
+	},
+	{
+		"id": "tuyeros-sale-claim-2026-01-09",
+		"batch": "18",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "DWI and its mirror describe a $300 data-sale offer naming GeeksforGeeks. They do not say this alias performed the underlying extraction; the evidenced role is offering the material, so facilitator with low media attribution better fits section 5. The claimed sale still belongs to data_leak/C, not ransomware or verified theft."
+	},
+	{
+		"id": "ucab-credentials-2026-09-20",
+		"batch": "18",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "VECERT's fetched alert associates UCAB's Human Talent portal with a global credential dump while marking its status unreviewed and unconfirmed. This sustains data_leak/C and relay origins. LinxProdX is attributed by VECERT, with no preserved self-attribution here, so the link basis should be media_report at low confidence."
+	},
+	{
+		"id": "university-access-claim-2026-01-03",
+		"batch": "18",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "DWI identifies dead as the seller of alleged MySQL access and says there are no samples. The mirrored post adds no proof of a working connection or the university's identity. An access offer is intrusion/C, but the supported actor role is an access broker rather than a demonstrated intruder; use facilitator and low media attribution."
+	},
+	{
+		"id": "unnamed-venezuela-equipment-supplier-rdp-2026-07-24",
+		"batch": "18",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "The live DWI page now contains the full text and says the advertised access includes an AD user account, remote tools and roughly 2TB of accessible data, explicitly unverified. FxTwitter remains truncated. This is an intrusion/access-sale claim, not a published-data leak; InitVector's documented seller role warrants facilitator and low media attribution."
+	},
+	{
+		"id": "v42LSGfpbVEBlqV9138Mb",
+		"batch": "18",
+		"action": "rejected",
+		"note": "Archived copy was binary, but the live El Estimulo article (fetched as source gWxamf9MvFqYBTM0UMOqk, line 42-43) lists CICPC among portals that cannot be seen and states 'El Estímulo comprobó que ninguna de estas páginas web puede ser visualizada'. Independent observation: B stays."
+	},
+	{
+		"id": "venezuela-creditcard-270k-claim-2026-09-17",
+		"batch": "19",
+		"action": "accept",
+		"fields": [
+			"actor_links",
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "Shinleaks dice haber adquirido el conjunto y ofrece vender el archivo completo, con campos y muestra visibles: ya no es exacto reducir la evidencia a metadatos. Esa adquisición y reventa justifican facilitador, no autor de la intrusión. La muestra del vendedor no autentica los datos, por lo que mantengo data_leak/C y origen actor; VECERT no fue accesible."
+	},
+	{
+		"id": "wxNW_F-CnDGVwIoTMux9c",
+		"batch": "19",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "VenariX expresa incertidumbre sobre el dominio y plantea Bolipuertos como posibilidad, no como víctima establecida. Halcyon escribe el 18 de marzo, antes del post del 19; BankInfoSecurity cita reutilización en otras víctimas sin analizar este documento. No hay refutación específica que justifique D: esos análisis son contexto aquí, y corresponde ransomware/data_leak C con atribución baja."
+	},
+	{
+		"id": "zFDq1lOrlksdsQv29iOEt",
+		"batch": "20",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "El hilo de notalive anuncia un fichero de texto y presenta campos y ejemplos, sin demostrar de dónde salieron. Eso sostiene data_leak/C y origen actor. La actividad observable del alias es publicar y ofrecer los datos; no se atribuye una intrusión, por lo que corresponde facilitador según la sección 5."
+	},
+	{
+		"id": "zQ-WNupgcJNafnEQ5mj8X",
+		"batch": "20",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "VE sin Filtro declara verificación propia de los datos y separa esa constatación de su procedencia empresarial; B y data_leak están bien delimitados. Dark Web Informer documenta una venta y los medios derivan de la ONG. Cypher404x está identificado como oferente/publicador, no como autor demostrado o autodeclarado de la extracción, y debe figurar como facilitador."
+	},
+	{
+		"id": "zkrb6VuxAWwoUb9IMsUYg",
+		"batch": "20",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "DarkForums contiene reservas y otros registros aparentes atribuidos a BT Travel; VECERT los anuncia y DiarioBitcoin reproduce la alerta, sin explicar autenticación propia. C y data_leak son adecuados. La evidencia vincula a malconguerra2 con la publicación del foro; asignarle perpetrador convierte esa actividad en autoría de la obtención, cuando el rol documentado es facilitador."
+	},
+	{
+		"id": "-4-TxxGJejKYA34DiKXSu",
+		"batch": "20",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "La URL atribuida a W0nd3rGhost muestra suspensión y ningún mensaje sobre la Lotería. El expediente tampoco conserva una reproducción del supuesto DDoS. Se mantiene C como referencia histórica, pero asignar ddos especifica una técnica que ninguna fuente disponible describe; procede other/undetermined sin declarar falso el caso."
+	},
+	{
+		"id": "-bLXoTByx_gaHGBqBLvL-",
+		"batch": "20",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "IlasanKurosaki no aporta hoy texto legible sobre el INH: el resultado es el aviso de suspensión. No hay medición ni reproducción que especifique saturación. La clasificación ddos excede incluso el contenido reclamado que puede reconstruirse, por lo que cambio el tipo y RSIT a indeterminados y conservo C."
+	},
+	{
+		"id": "92TxZfxke6BpxkvSSCdnU",
+		"batch": "20",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "El enlace HvcKMvsoneria33 recuperado no identifica infraestructura del SEBIN ni del SENIAT: sólo indica suspensión de cuenta. Undetermined/C evita concretar un efecto inexistente en el material visible. Corrijo la razón porque la respuesta observada no dice Not found; la incertidumbre sobre institución y operación permanece."
+	},
+	{
+		"id": "9OtgrDQnDGzYjLhDpNVZN",
+		"batch": "20",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "El intento archivado de Wond3rGhost no recuperó el mensaje y la página actual sólo indica suspensión. Nada legible en la fuente describe datos de Hidrolara; conservar data_leak convertiría una etiqueta del catálogo en un efecto documentado. C permanece, pero la tipificación debe ser indeterminada y la relación con ColHackers queda pendiente."
+	},
+	{
+		"id": "FRlHWHDvBLzUZAaLbA3sY",
+		"batch": "20",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Segu-Info sitúa SoftVoid en un conjunto de alias de Chronus, pero no aporta un incidente de Digitel. VECERT respondió 403; incluso su descripción almacenada se limita a un nodo de objetivo. Ese nodo es contexto, no reproducción de una acción de filtración. Corresponde undetermined/C hasta recuperar una afirmación de efecto."
+	},
+	{
+		"id": "I-KVwzXK4SmYdBqfSYMhj",
+		"batch": "20",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El comunicado de El Pitazo reconoce la caída y expresa desconocimiento sobre ataque, sosteniendo A/outage. Knight Center, Alianza y La Verdad preservan declaraciones directas del medio, que cuentan como origen víctima bajo la regla transversal. El tuit de SNTP transmite una conclusión sin describir comprobación propia, por lo que independiente es excesivo."
+	},
+	{
+		"id": "KNAmlMPZuHYksRZgotsCg",
+		"batch": "20",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "El estado asociado a MINEC no permite leer una mención a minec.gob.ve ni una técnica de ataque; el contenido descargado termina en suspensión de cuenta. No confundo la ausencia de prueba con una refutación, por eso C se mantiene. Sí retiro la especificidad de DDoS, que no está sustentada por un reclamo reconstruible."
+	},
+	{
+		"id": "l4lRNuFi3Yqdq3Fpp9Gpb",
+		"batch": "20",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El supuesto mensaje de 0xlpl0it no es legible y VECERT bloqueó la consulta. La ficha histórica de UBA sólo asocia dominio y alias; no transmite una acción de filtración. Ambos sirven como contexto de procedencia, no como publicación atribuible a vansel. Cambio a undetermined/C y señalo el enlace de actor sin resolver, sin inventar identidad entre alias."
+	},
+	{
+		"id": "l9deo1Sf7m8ljyQ4EThxy",
+		"batch": "20",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "El permalink de Wond3rGhost correspondiente a Prensa Presidencial no contiene un reclamo visible y devuelve suspensión. Ni un sitio presidencial mencionado en otra campaña ni la existencia de GhostSec permiten deducir saturación de este dominio. Mantengo C y retiro la clasificación ddos para reflejar que no se puede identificar la acción supuestamente anunciada."
+	},
+	{
+		"id": "navzYsYJHxV_TTY4S-w4H",
+		"batch": "21",
+		"action": "accept",
+		"fields": [
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "Los dos intentos de recuperación fallaron: VECERT devolvió 403 y Telegram no ofreció contenido suficiente. El expediente tampoco conserva una afirmación de extracción ni publicación de datos: un nombre de objetivo en un índice no permite elegir data_leak. C se mantiene por la procedencia histórica, con confianza baja."
+	},
+	{
+		"id": "3P32wC-JM5wnfqAxAuFJI",
+		"batch": "21",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El Pitazo declara en su post que llevaba semanas bloqueado y Batiz explica directamente el efecto a LJR y Prodavinci. Esas entrevistas son declaraciones preservadas de la víctima y requieren victim_or_authority. OONI y los posts de IPYS documentan mediciones, mientras VE sin Filtro usa lenguaje preliminar; A y outage siguen siendo adecuados sin atribuir una orden concreta."
+	},
+	{
+		"id": "3UxDQPLI0ZjHhmId6QvN6",
+		"batch": "21",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "El texto completo de VECERT sí menciona internal access y sensitive information exposure, además de un conjunto restringido o cifrado. Esto excede una vulnerabilidad genérica y permite clasificar acceso alegado como intrusion; no demuestra una publicación de datos, por lo que no elijo data_leak. El agregador sigue siendo relay y la evidencia C."
+	},
+	{
+		"id": "7jYdB8McRD6ph_fz_jilY",
+		"batch": "21",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Notitarde preserva una cita literal de Jiménez que nombra al Banco Central entre los atacados, suficiente para A conforme a la regla de listas oficiales. Radio Miraflores sólo parafrasea la inclusión del BCV y su cita literal habla de plataformas en general: para este objetivo corresponde relay. Ni Koeyú ni el listado del blog delimitan un efecto técnico del BCV; undetermined permanece."
+	},
+	{
+		"id": "A01ZZ1ybmAzWdvwCA1GjZ",
+		"batch": "21",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "Daily Dark Web presenta la finalidad de la operación como interrupción y atribuye al grupo que todos los objetivos están offline. La réplica de X repite seized sin verificación. El efecto principal explícito es sacar sitios de línea, por lo que outage es más fiel que system_compromise; el texto no especifica DDoS. La amenaza de datos es posterior y no cambia C."
+	},
+	{
+		"id": "Fa9VLCaHV-Kxy55gRytle",
+		"batch": "21",
+		"action": "accept",
+		"fields": [
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "El enlace del 2 de agosto no conserva más que un aviso de suspensión; el post de White_Hunters que sí carga es del 5 y habla genéricamente de sitios comprometidos. No describe DDoS ni establece que sea la misma acción anterior. Sin efecto recuperable para el evento del 2, corresponde undetermined, manteniendo C como referencia histórica."
+	},
+	{
+		"id": "Fa_h1SB76ewehMBM1payZ",
+		"batch": "21",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "La cuenta de COFAVIC reconoce que el segundo ataque dejó su web temporalmente inutilizable. PROVEA conserva literalmente el mismo mensaje y lo atribuye con fecha a COFAVIC, de modo que debe recibir origen de víctima aunque sea otra publicación. A y outage quedan respaldados; retirar el marcador de actor evita una atribución ficticia."
+	},
+	{
+		"id": "S0g7rEt8ONiUsG1p7zbUn",
+		"batch": "21",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"incident_type",
+			"rsit_category",
+			"rsit_subcategory"
+		],
+		"note": null,
+		"reviewer_justification": "El mensaje recuperado de AnonymousVene10 concluye explícitamente que TVES estará OffTheAir, después de anunciar el fin de su concesión digital. Aunque la formulación es retórica, sí declara un efecto de disponibilidad y el GUIDE exige clasificar ese objetivo sin exigir un mecanismo probado. El Estímulo trata otros portales y no corrobora TVES; corresponde outage/C."
+	},
+	{
+		"id": "T9lpRuxr4raFg57LPuaoA",
+		"batch": "21",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "Globovisión conserva declaraciones literales de Bernal sobre cuentas vaciadas y seguimiento electrónico, junto con los embeds de Rico y Bernal y la explicación de pantallas espejo. Esto sostiene A/fraude y una atribución oficial con explicación investigadora, sin demostrar brecha del banco. El texto recuperado no muestra la cifra de más de 200 afectados y su frase sobre detenidos es internamente inconsistente; retiro esos conteos del motivo."
+	},
+	{
+		"id": "TOOkbj2cZAwK894SMniaH",
+		"batch": "21",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Los dos posts oficiales de Televen separan la falla TDA de la web que funcionaba normalmente, lo que sustenta D frente a la insinuación de ataque web. Primera Edición conserva literalmente el comunicado técnico del canal y debe contar como origen de víctima; su otra nota sólo reproduce el mensaje del reclamante. Telegram devolvió un contenedor de embed sin texto del mensaje, por lo que no confirma su contenido."
+	},
+	{
+		"id": "VJP6uzzISiTQmDVWfIijq",
+		"batch": "22",
+		"action": "rejected",
+		"note": "The record is a cyber incident; the blackout is real but its cyber cause is exactly what is contested. A would imply a confirmed cyberattack. D stays."
+	},
+	{
+		"id": "ZOwEqnbK63nHE7LiUxpR8",
+		"batch": "22",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "The Cyber Express no se limita a retransmitir un reclamo: preserva una respuesta directa del portavoz de Smartmatic que explica por qué la imagen no acredita su compromiso. Debe contar como víctima conforme a la regla transversal. VE sin Filtro y Cazadores examinan Odoo y la terminología de campaña, apoyando D. El tipo conserva la divulgación electoral alegada y el actor genérico retirado no debe restaurarse."
+	},
+	{
+		"id": "credicard-frog-claim-2024-11-13",
+		"batch": "22",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": null,
+		"reviewer_justification": "La vista pública del artículo de noviembre identifica a frog en el encabezado y describe una base supuestamente filtrada. No conserva una declaración original de frog ni un enlace verificable a ella: quien atribuye en la evidencia accesible es DarkWebInformer, por lo que corresponde media_report. Las dos fichas permanecen como alegaciones C, sin comprobación de autenticidad."
+	},
+	{
+		"id": "el-pitazo-whatsapp-phishing-2023-05-26",
+		"batch": "22",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "La tarjeta inicial de El Pitazo incluye en sus respuestas una descripción específica de llamadas que piden códigos, así que A y phishing se sostienen sin inventar cuentas tomadas. El estado de IPYS atribuye explícitamente su información a la alerta del medio y no muestra una comprobación adicional: para ese estado corresponde relay. La nota extensa de Voces del Sur devolvió 429."
+	},
+	{
+		"id": "esZJ-HeGTrF-4CoKzRqjS",
+		"batch": "22",
+		"action": "accept",
+		"fields": [
+			"actor_links",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El comunicado del MPPEE nombra subestaciones y líneas fuera de servicio, sosteniendo A para el corte. CyberScoop examina daños visibles y no confirma causalidad informática. La atribución oficial carece de razonamiento técnico publicado que justifique medium conforme al apartado 5; propongo low. El Estímulo reproduce directamente el comunicado, de modo que su origen debe preservar esa voz de la víctima."
+	},
+	{
+		"id": "kntYvGJCHQ9uzqYrbLQaB",
+		"batch": "22",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El observatorio afirma una comprobación con seguridad aeroportuaria y El Carabobeño relata actuaciones judiciales en Porlamar. IAIM niega expresamente la imagen de Maiquetía y publica operatividad. Mantengo B con cautela para el resumen de dos objetivos: el desmentido no abarca Porlamar. Radio Fe y Alegría preserva literalmente la voz oficial, así que debe figurar como victim_or_authority. El PDF recuperado es binario sin texto del artículo utilizable."
+	},
+	{
+		"id": "lEYcKC9qiUkcrX7Fg-uky",
+		"batch": "22",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "El reproductor de VTV no entregó contenido, pero Ciudad CCS conserva una cita directa de Jiménez que reconoce ataques al CFG jueves y viernes. La regla de declaraciones oficiales preservadas permite mantener A aun sin el video. No se describe el efecto específico del CFG, por lo que undetermined sigue siendo correcto y no corresponde asignarle el mecanismo de SNI o Cantv. La cita directa exige corregir el origen de Ciudad CCS."
+	},
+	{
+		"id": "n33-luis-carlos-diaz-twitter-2011-09",
+		"batch": "23",
+		"action": "accept",
+		"fields": [
+			"actor_links",
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "CPJ identifica a Díaz como entrevistado y reproduce su reconocimiento de intrusiones repetidas. La regla de testimonio de víctima conservado por terceros exige origen victim_or_authority y A. Su atribución a N33 no publica razonamiento específico del caso que justifique confianza media."
+	},
+	{
+		"id": "ouYF7Tgq8eNV7ELw2xNY7",
+		"batch": "23",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Aviacionline no sólo recoge observaciones de usuarios: reproduce literalmente al presidente de Conviasa reconociendo el ataque y el resguardo de información. Última Hora conserva otra cita directa del mismo funcionario. Ambas cumplen victim_or_authority; A y la confianza baja en Anonymous siguen justificados sin inferir DDoS."
+	},
+	{
+		"id": "qpev-false-copyright-restriction-2023-03-04",
+		"batch": "23",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Voces del Sur conserva una cita textual del jefe de redacción de El Nacional sobre la usurpación y entrevistas identificadas acerca de las restricciones. Deniz confirma directamente el correo falso en X. Es suplantación fraudulenta confirmada, sin evidencia de toma de cuentas; la fuente de entrevistas debe contar como testimonio de víctima."
+	},
+	{
+		"id": "rdn-whatsapp-phishing-2023-07-21",
+		"batch": "23",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "La nota de Voces del Sur incorpora palabras textuales de Correo y Radio Fe y Alegría; por ello aplica el origen de víctima conservada por terceros. El hilo de IPYS sólo resume sus denuncias y no muestra comprobación propia. Las alertas de QPEV y de los dos medios prueban phishing reportado, no cuentas sustraídas."
+	},
+	{
+		"id": "tAywzFCALYrs94_kFuqHZ",
+		"batch": "23",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Emol/EFE reproduce literalmente al ministro reconociendo ataques a 61 páginas; The World conserva otra cita de esa declaración y describe DDoS como parte del agregado. Son testimonios de autoridad aunque dependan de una sola declaración. A no verifica 61 incidentes por dominio, y Anonymous permanece con atribución de reclamo baja."
+	},
+	{
+		"id": "tCJ7XuydwX_ysN_I_Eg8c",
+		"batch": "23",
+		"action": "accept",
+		"fields": [
+			"evidence_level",
+			"evidence_reason_en",
+			"evidence_reason_es",
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "CBS y NBC reproducen la entrevista AP donde Padrón describe quedar excluido de su cuenta; CPJ entrevista a Díaz y Espacio Público cita la denuncia de afectados. Estos reconocimientos permiten A en el agregado, sin multiplicar casos por las copias de AP ni convertir las hipótesis estatales en autoría probada."
+	},
+	{
+		"id": "terroahover-cantv-forum-claim-2026-09-13",
+		"batch": "23",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "DarkForums permite leer ahora el mensaje de TerroahOver con categorías técnicas y una jactancia sobre CANTV, así que ya no es correcto decir que no se recuperó el hilo. La presentación de documentos sostiene la clasificación de divulgación alegada y C; la mención de TerroahGroup no demuestra participación técnica separada."
+	},
+	{
+		"id": "unes-5k-staff-title-2026-08-09",
+		"batch": "23",
+		"action": "accept",
+		"fields": [
+			"evidence_reason_en",
+			"evidence_reason_es"
+		],
+		"note": null,
+		"reviewer_justification": "El hilo de DarkForums ahora se recupera con autor, descripción de formatos, tamaño y contacto de Telegram; es incorrecto mantener que sólo existe un título sin cuerpo. Es una oferta de datos alegada y sigue en C: ni la cantidad anunciada ni el corpus se autentican, y no se enlaza técnicamente con el reclamo previo de 1 TB."
+	},
+	{
+		"id": "zyDNUoQJEOExpIjuG2rSY",
+		"batch": "23",
+		"action": "accept",
+		"fields": [
+			"source_origins"
+		],
+		"note": null,
+		"reviewer_justification": "Espacio Público reproduce al director explicando el hackeo de cuentas alternativas y distingue la suspensión inicial por Meta. Eso sostiene A por efectos reconocidos, sin probar el mecanismo. Los posts de Palpitar sólo exponen textos breves sin transcribir sus imágenes; IPYS sí declara observación OONI propia de potencial bloqueo DNS en el hilo separado."
+	},
+	{
+		"id": "1nyhQy_gzYBfy8RWlH5uh",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "4XKtXAr3gHUFGizbrZLXs",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "A01ZZ1ybmAzWdvwCA1GjZ",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "AMN_9Kh_Cdq_iNnJFM9Ww",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "AdGPxFaW1lzp3ODk2XZFQ",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "BQ5j35c4hnNSKMOyYWFQU",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "CcSOrlgfwmiLScnEm9Fg8",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "F1hvIk3Wg50zmMramqEme",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "F6z03694W4m6BfsCNY8Yf",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "FVzEWCx27cBJNMSVK3h21",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "Fa_h1SB76ewehMBM1payZ",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "HnIzthKUDRFGqHVgqWILO",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "I6-rrPUvtiMBpKpzf8IUp",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "IVfFcoFxxwxCkZ9zYcpSj",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "IbISe63LmwqifGSslOdws",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "ItKOkD4lOVEbH6puUooMj",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "K5lIn4nmB07XeeUzyCi7S",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "MrCwXMMNRaaUBHlX8KWno",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "NPFXT8BQ0WR3DUuM1OCRE",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "Nu_y5Vb7UuC8pJM4cDnCe",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "O740EjEPPUgOUv0LihwoI",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "OsFmNS2GkwW0_LCeDJBr9",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "Q7uresNMeJZxrUY5Re6gR",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "QiWTnt3SIbbREle1aoa5r",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "Qnj6u3vQ3OjZQuMJ_pcsd",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "QwSu217YhKyZ1zsGiEx9k",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "QytqLv_c8jB6pY3EyC7by",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "RKbJ30RZbYO-8O5WqWWBV",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "S0g7rEt8ONiUsG1p7zbUn",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "SSOMAOUgeC106qCQdb8oU",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "Sugs0S-Q1gVLJoEtpjfEe",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "TVU6TIOtdikqIEgDOSz9_",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "WZYm6RNXHoKdCgg3r-V9r",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "W_gWAMWabOfv-7BwPFR0b",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "YSgFEhfY81-uC4lXb1QyO",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "ZERY3QpFnFaM1xKZ0gt0x",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "ZsERpd3VKAHBNI88y0VC5",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "_a-UuLUjQohAGu5eJZQOv",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "_ydtE4S4mOxAvZjoUaqrm",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "a-jJuKjCJaR8D8DXeV6ON",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "aygrHrU0JLPmwCje8YHt9",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "cMpIdctbNs0jR8dNfP_l8",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "eBe3lGlKUH5OIODTc-3sy",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "esZJ-HeGTrF-4CoKzRqjS",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> sabotage (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "f2FjqgqffnxCQajaprD-f",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "gnN0kBdyfjg6P13qhskqI",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "iokDDdcnSNeqTLe9VmXjx",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "jzaglp8RASnBbnh6Cgydp",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "kH91YDjCyblj_StzsLj3b",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "laFbAljfAswiIYmvspnoK",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "syaXlJl-MeXqCHWSKKOoI",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "tbguardians-cantv-2017-08-07",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "tbguardians-cencoex-2017-08-07",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "tbguardians-cicpc-2017-08-07",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "tbguardians-despegar-2017-08-07",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "tbguardians-digitel-web-2017-08-07",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "tbguardians-farmatodo-2017-08-07",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "tbguardians-mercadolibre-2017-08-07",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "tbguardians-movistar-web-2017-08-07",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "tbguardians-pnb-2017-08-07",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "tbguardians-vtv-2017-07-31",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "v42LSGfpbVEBlqV9138Mb",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "z1UOTv9AWk0dA6BlG_-sY",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "ztT5VUv3wIZMP1LfBXDkV",
+		"batch": "global",
+		"action": "normalise_rsit_availability",
+		"fields": [
+			"rsit_subcategory"
+		],
+		"note": "outage -> dos (GUIDE section 2 availability definitions)"
+	},
+	{
+		"id": "0kku5JSXz6cQz0XuoRoAD",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "HackerDose attributes exploitation of military-site vulnerabilities to Valerie, which alleges intrusion rather than merely distributing the archive. The original actor post is not recovered, so the attribution remains a low-confidence media report.",
+		"attacker_id": "Tq2kA5dldipPuKYMqscK_",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "38mBgBtIPdLiMlBsVbFBR",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "TecMundo identifies SKY as the publisher and describes the Anonymous connection only as an unconfirmed rumor. There is no readable claim that Anonymous performed access or extraction; within the required two-role choice the existing link can only represent alleged publication, with low confidence.",
+		"attacker_id": "Y6U2rKAq9xx95wyOVClM8",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "3UxDQPLI0ZjHhmId6QvN6",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "VECERT attributes a claim including internal access to Omoikane, rather than just an offer to resell data. That access allegation supports perpetrator under the stated rule, while its ambiguous wording and monitor-only provenance keep confidence low.",
+		"attacker_id": "P1whjg18p5cg0c6wApQpK",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "3v6KbObMmFodn3p-T9gK8",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The actor offers CATROPAEJ information and a download for redistribution, but does not say it accessed a system or extracted the records. Political threats and calls for dissemination do not establish an intrusion claim.",
+		"attacker_id": "Y6U2rKAq9xx95wyOVClM8",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "46IsQOWu3K4CIxB9dTSwC",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The monitor describes prtsc selling an alleged 360NET dump. Neither the listed infrastructure files nor hypothetical consequences attribute acquisition through intrusion to this seller, so the documented role is facilitator.",
+		"attacker_id": "lXW0YnoYYfvt313tdGK_J",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "5A9TrA9Q92xro0IHpIgrH",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The PDVSA report attributes obtaining the records through exploitation to the actor it identifies as GordonFreeman. This alleges extraction through intrusion; only media/monitor attribution is available in this packet, so confidence remains low.",
+		"attacker_id": "hzZuA28kxDmr21I5NkLrE",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "8_1kCyIXV34fmssOe8chK",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The VECERT text alone describes possession, but the attached Alan Inc report explicitly alleges a hack by MDGhost. Under the strongest-readable-text rule this allegation supports perpetrator, with media_report and low confidence because the actor’s original claim is absent.",
+		"attacker_id": "5HpL0rCOK2YkBXiKCBpk7",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "DOJMpHJAaWTYPLruuY-jg",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "DiarioBitcoin attributes both theft and disclosure of Krece data to the linked alias, rather than just an offer. Krece’s acknowledgment of limited access does not identify the actor; the alias attribution comes from media repeating specialized alerts and remains low-confidence.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "Dj2983SV_VggJW0pMwmnR",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The VECERT alert only describes leaking a database, but this additional report explicitly attributes extraction to Gordon Freeman. That stronger readable allegation supports perpetrator without implying independently authenticated access or records.",
+		"attacker_id": "hzZuA28kxDmr21I5NkLrE",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "G1GVPdn0UIpFp3QyHuWVw",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The sale report includes an explicit exploitation claim, which is stronger than advertising banking records alone. The packet’s other attribution record connects GordonFreeman to the Bancrecer event; the quoted report does not itself name him, so the combined media attribution stays low-confidence.",
+		"attacker_id": "hzZuA28kxDmr21I5NkLrE",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "KaUxFIx9PHUTIAWyM6l7T",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The stored weekly-report note expressly attributes breaching PSUV systems to GlorySec. The cached page has no readable GlorySec/PSUV article text and the actor’s original post was not recovered; the preserved media allegation supports perpetrator with low confidence.",
+		"attacker_id": "Z1i8aqpXvu2pFhslmjy6h",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "LAnRXIoRdrXP4aAWAreyh",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "DailyDarkWeb describes GlorySec claiming malware deployment and infiltration of company systems. That is an alleged attack operation, not data brokerage. Its secondary report does not verify the number of companies or the actor’s control of them.",
+		"attacker_id": "Z1i8aqpXvu2pFhslmjy6h",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "N7IDaXgWTh6i_gqZASVYK",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "REDSEG describes GlorySec’s claim to have obtained system-access credentials, and expressly frames it as having access to BCV systems. This alleges intrusion capability rather than a dataset offer; the original post and functional access are not independently established.",
+		"attacker_id": "Z1i8aqpXvu2pFhslmjy6h",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "U6WPMk6VEh1tRm8iDLgiE",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "Dark Web Informer names GordonFreeman as a participant in the joint Conviasa compromise and exfiltration claim. The explicit system-compromise allegation supports perpetrator, while the unrecovered actor thread leaves attribution dependent on a monitor.",
+		"attacker_id": "hzZuA28kxDmr21I5NkLrE",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "U6WPMk6VEh1tRm8iDLgiE",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The report individually names Shukaku_Daemon alongside GordonFreeman and describes their joint compromise of MAPAS-2 and KIU terminals. His alleged role is in the intrusion, not simply distributing the 165 GB package; the attribution is monitor-based and low-confidence.",
+		"attacker_id": "audit-attacker-shukaku-daemon-20260904",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "UacgPE1qSXFFVjeMZhRG0",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The only actor-specific stored alert note attributes a data claim to GordonFreeman without saying he performed extraction or intrusion. Readable victim statements confirm a limited breach but do not identify its operator. They cannot by themselves turn this dataset claimant into the intruder.",
+		"attacker_id": "hzZuA28kxDmr21I5NkLrE",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "UtEfx9noKIrz-w9RUZGW9",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "Dataconfirmada expressly alleges TeamHDP breached the ministry’s security before publishing Armada files. This is an intrusion allegation, not just a publication notice; the media report supplies the attribution and does not independently authenticate the operation.",
+		"attacker_id": "vkTBRBHSOzCVdcOhyH66K",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "W4lrlzhOG90zuhbxGMPr5",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The recorded primary thread associates this label with a Movistar data publication through its signature. No readable text alleges that this label carried out access or extraction; the monitor’s comparison with Cypher404x’s older breach does not attribute that older intrusion to the signed collectiv",
+		"attacker_id": "attacker-l4t4mfuck3rs",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "W4lrlzhOG90zuhbxGMPr5",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The primary-thread record and this monitor identify GordonFreeman as the publisher. The monitor calls it an apparent continuation of a breach initiated by Cypher404x, but does not explicitly say GordonFreeman performed the access or extraction; publication alone supports facilitator.",
+		"attacker_id": "hzZuA28kxDmr21I5NkLrE",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "Wsjt1BbW2PvA7Ck3Ue65K",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The label appears on a Digitel dataset listing, with apparent subscriber records but no claim that the collective entered systems or extracted them. The primary page is unreadable in cache, so the stored actor-post note supports only a publication association.",
+		"attacker_id": "attacker-l4t4mfuck3rs",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "Wsjt1BbW2PvA7Ck3Ue65K",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "GordonFreeman is the recorded author of the Digitel listing. Neither the stored primary-source description nor the incident text attributes intrusion or extraction to him; detailed apparent customer rows and a claimed 394K count do not supply that missing claim.",
+		"attacker_id": "hzZuA28kxDmr21I5NkLrE",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "X6OzPo3gmSFVO9vjcVjrQ",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The author advertises a PNB information collection and its formats and size, with a gated download area. The visible post never claims he accessed police systems or extracted the documents, so its detailed contents support publication only.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "XkeMKxe-WacUJAUTbJGry",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The primary post presents an updated military collection without claiming the author intruded or extracted it. The additional stored VECERT note says he published allegedly stolen data, not that he stole it himself. Neither the sensitive fields nor alleged internal origin establishes his role in acq",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "Y30st5avYxNuYezJU1Xs-",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The Cordialito page currently contains only a secure-access gateway. Its stored primary-post record identifies the author and a dataset with fields and sizes, but contains no assertion that malconguerra2 accessed or extracted it; the supported role is publication.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "YAgw_eo4-h0swB4zTV7no",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "Privilege labels the INCES collection an exclusive government dump and lists target, lines, year and fields. Exclusive and unreleased describe the offered material; neither term claims privilege carried out unauthorized access or extraction.",
+		"attacker_id": "wMHBk4ZJPZS-K0Xf_v0Xn",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "YG6r6aiURg85ffqxLrVbe",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The reproduced CriptoNoticias report expressly describes compromising the BCV platform database under the L4TAMFUCK3R$ collective. This alleges participation in the breach, not just attaching a brand to a listing; the unrecovered actor original leaves attribution media-based and low-confidence.",
+		"attacker_id": "attacker-l4t4mfuck3rs",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "YG6r6aiURg85ffqxLrVbe",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "GordonFreeman is explicitly named as claiming he compromised and leaked the Sovereign Gold Platform database. That stronger breach allegation supports perpetrator, even though no original actor post, forensic attribution or BCV confirmation establishes his involvement.",
+		"attacker_id": "hzZuA28kxDmr21I5NkLrE",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "Yb_FnBUQT8m13YftC7m1L",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "VECERT names GordonFreeman as a collaborator in publication. Its general exfiltration language does not say this collaborator performed access or extraction; only the monitor supplies the attribution.",
+		"attacker_id": "hzZuA28kxDmr21I5NkLrE",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "Yb_FnBUQT8m13YftC7m1L",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The readable allegation identifies cantpwn as the publisher of the IPSFA database. It does not attribute the underlying intrusion or extraction to cantpwn, and no original actor post is recovered.",
+		"attacker_id": "DRewHfKimb6srsh64wlpg",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "aNllpBe1_T6ztaV7wCyzg",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The report describes iDaddy advertising and selling the KFC dataset. Calling the material stolen does not establish that this seller stole it; the documented actor claim concerns a sale, so facilitator applies.",
+		"attacker_id": "rcx75ESvPaSE5Xsbfnq4m",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "bGTC2o7fJirGLxWk_LbO4",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The Milicia thread advertises information, formats, a contact and a sample link under malconguerra2. It does not claim that the author accessed a system or extracted the material, so publication supports facilitator only.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "banavih-dataset-sale-2026-06-23",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "DailyDarkWeb attributes a BANAVIH database sale claim to the group. Neither that offer nor the stated volume alleges that the group itself performed an intrusion or extraction, so the collective is a facilitator.",
+		"attacker_id": "attacker-l4t4mfuck3rs",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "banavih-dataset-sale-2026-06-23",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The BANAVIH text describes a dataset sale, while the packet identifies GordonFreeman only as a leader mentioned in the captured offer. No readable statement makes him the intruder or extractor; the nominal monitor attribution remains low.",
+		"attacker_id": "hzZuA28kxDmr21I5NkLrE",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "banavih-dataset-sale-2026-06-23",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "cantpwn is the offer’s visible author according to the record. The readable sale claim concerns possession and brokerage of the BANAVIH corpus, not a claim of obtaining access or performing extraction.",
+		"attacker_id": "DRewHfKimb6srsh64wlpg",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "bcv-15gb-forum-title-2026-08-09",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The only available source note preserves an actor-attributed statement of BCV compromise, rather than merely a sale. That supports perpetrator as an allegation, with low confidence because the monitor label and message alias are not proven equivalent.",
+		"attacker_id": "ezEMQqr4H6OKpploHQqxi",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "c-pMalXMyanDpySaZtJXj",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The raffles post provides apparent sample records and download offers under malconguerra2. The readable author text does not claim intrusion or extraction from the platforms; making samples available supports facilitator.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "cn6r31fd9pAfncxYnCb30",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The forum cache is a browser gateway, but the readable monitoring report identifies malconguerra2 as freely distributing the SENIAT dump. Distribution does not allege that the same account carried out access or extraction.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "conviasa-sensitive-data-disclosure-claim-2024-08-05",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "VenariX attributes publication of sensitive data to CyberHunters. The separate reference to a 2023 hack names TeamHDP, not this actor in this event; publication alone supports facilitator with monitor-based attribution.",
+		"attacker_id": "pcUsH_IKGdLyiovuK9clD",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "credicard-frog-claim-2024-11-13",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The accessible DWI title attributes a leak to frog, while the substantive article is subscriber-only. The readable wording alleges publication, with no claim that frog breached Credicard or extracted the database.",
+		"attacker_id": "discovery-frog-credicard",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "crespo-claim-2026-10-03",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The Crespo report documents a posted collection, advertised counts and an offered sample. It does not claim malconguerra2 performed an intrusion or extraction; the actor link is only the nominal monitoring attribution.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "culture-photos-claim-2026-09-07",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "Obtaining and publishing photographs describes holding a dataset, equivalent to acquired material under the rule. The text does not say malconguerra2 accessed ministry systems or extracted these images, so facilitator applies.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "ej9E2UltcECjRGdlqq_mW",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The UNES author enumerates material and a claimed total size, with sample links. “Found documents” does not claim unauthorized system access or extraction by this actor; this is a data offer supporting facilitator.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "fHn-CfDb6wWFj3ftxdkNJ",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The report names [Mod] Tanaka alongside a forum listing of records. Neither this text nor the generic Brinztech discussion attributes extraction to Tanaka specifically, so the supported role is publisher/facilitator and the basis is media_report.",
+		"attacker_id": "dLxOUSMLBhPz4XbJnI_QI",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "goal-empresas-data-offer-2023-04-26",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The GOAL post and the captured “Leaked by Chucky” label concern releasing a database. No readable claim attributes hacking, access or extraction to Chucky; facilitator describes the documented publication claim.",
+		"attacker_id": "discovery-chucky-goal-claim",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "guaicaipuro-claim-2026-09-14",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The Guaicaipuro statement claims obtaining a collection of data, not obtaining access to a system or performing extraction. Dataset acquisition and publication alone fall under facilitator, even with apparent institutional samples.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "hAsK2KN8_jZWSVyXbT7bv",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The article preserves Anonymous’s announcement that it extracted the PSUV database. That expressly attributes extraction to the group, satisfying perpetrator without requiring technical confirmation or a recovered primary post.",
+		"attacker_id": "Y6U2rKAq9xx95wyOVClM8",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "hogares-patria-claim-2026-05-12",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The readable Hogares alert describes publication of case listings and references to compromised data, rather than a statement that NoLimitsSystem carried out access or extraction. Its association comes from a monitoring card, so facilitator and media_report fit the available text.",
+		"attacker_id": "discovery-nolimitssystem",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "hogares-patria-claim-2026-05-12",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "NemorisHacking is associated with messages and publication of cases in the monitor alert. Generic offensive targeting and compromised-data references do not identify this group as the Hogares intruder; the documented role is publication/facilitation with low monitor attribution.",
+		"attacker_id": "discovery-nemorishacking",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "iiwunlOOwoRd-OiN89pXM",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The actor thanks MINCYT for code and publishes repository screenshots. This implies holding or seeing material but does not state that the actor intruded, bypassed authorization or extracted code; facilitator is supported by the actual readable self-claim.",
+		"attacker_id": "PK6nehW4a9v8orQ3_MTNw",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "inces-j1nx5-data-sale-2026-06-24",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The INCES claim attributed to J1NX5 is a dataset sale with field descriptions. It does not claim that J1NX5 breached INCES or performed extraction; record count and sensitivity cannot substitute for an intrusion claim.",
+		"attacker_id": "attacker-j1nx5",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "insopesca-saren-credentials-2026-09-24",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The monitor places D1STRICT9619 under credential exposure and lists Insopesca and SAREN alerts. It does not allege the actor obtained unauthorized access or stole the credentials; exposure/holding supports facilitator with monitor-only attribution.",
+		"attacker_id": "discovery-d1strict9619",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "intt-40m-records-claim-2023-08-25",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "VenariX describes x01x00 as having obtained records, not as the person who stole or extracted them. The separate TeamHDP hacking allegation cannot be transferred between aliases; this dataset-holder attribution supports facilitator.",
+		"attacker_id": "discovery-x01x00",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "intt-claim-2025-11-29",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The INTT alert names HvcKMvsoneria33 as the author of a database sale. This particular claim contains no “Hacked By” statement or allegation of extraction by the seller, so claims in the actor’s other incidents must not change this facilitator decision.",
+		"attacker_id": "QyjeyMJJhxKT79dL8j_0w",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "jfLw0wzIKIkOI8K-75zz4",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The Chacao forum post enumerates allegedly confidential material, formats and a hidden sample. It does not claim that malconguerra2 intruded into police systems or extracted these files; publishing the offer supports facilitator.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "kfc-malconguerra2-claim-2026-10-13",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The October KFC thread offers alleged confidential data and apparent JSON samples under malconguerra2. Its text does not claim that this actor accessed KFC systems or performed extraction, and earlier KFC claims cannot supply that missing allegation.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "kfc-vleakz-claim-2026-07-20",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "VECERT attributes readiness of a dump and prospective disclosure to vLeakz. It does not say vLeakz accessed or extracted KFC systems; possession and planned publication support facilitator only.",
+		"attacker_id": "discovery-vleakz",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "mSbWQM0bLBm_nDhFKDGFT",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The inaccessible forum is preserved as a publication under this group label. Neither that note nor the incident description attributes an intrusion or extraction to the group, so the role is facilitator.",
+		"attacker_id": "attacker-l4t4mfuck3rs",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "minhvi-shell-claim-2026-08-10",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The Pharaoh Team association is a monitor reference with SEO metadata, not a claim to hold or exercise shell access. Within the required two-role output, a named association without an intrusion allegation supports only facilitator.",
+		"attacker_id": "discovery-pharaoh-team",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "ndyqDVosKyKbue15tMLH5",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The cached X page blocks the post body. The stored account documents an announcement, Telegram link and file image, but no claim by Cyber Hunters to intrude or extract the data; publication alone supports facilitator.",
+		"attacker_id": "pcUsH_IKGdLyiovuK9clD",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "netuno-claim-2026-09-14",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The readable monitor directly attributes an infrastructure-compromise claim to TerroahOver. This exceeds possession or publication and supports perpetrator; the original forum account is not available in this record.",
+		"attacker_id": "discovery-terroahover",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "netuno-claim-2026-09-14",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The same intrusion claim expressly identifies the claimant with TerroahGroup, linking the group to the alleged NetUNO compromise. This supports a claimed perpetrator role while leaving membership and technical participation unverified.",
+		"attacker_id": "discovery-terroahgroup",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "nx4NOkggZBo1YjurOQKWj",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The named allegation concerns malconguerra2 publishing a database. Cashea describes access and exfiltration by an unnamed external actor, which cannot establish that this publishing account conducted the intrusion; facilitator is supported.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "patria-claim-2026-09-02",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The Patria monitor expressly distinguishes a claimed system breach from redistribution. The packet links the incident claim to GordonFreeman through monitoring; this supports perpetrator on media attribution with low confidence.",
+		"attacker_id": "hzZuA28kxDmr21I5NkLrE",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "pedidosya-credentials-2026-08-01",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "EsqueleSquad is described as publishing a sample and making the SQL dump available free. No readable statement alleges that the actor accessed or extracted PedidosYa systems, so distribution supports facilitator.",
+		"attacker_id": "discovery-esquelesquad",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "pnb-cutzinger-2026-09-04",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "DDW attributes posting alleged PNB data to Cutzinger. Its generic discussion of a possible compromise does not say Cutzinger performed one; LEAK BY is a publication credit, so the supported role is facilitator.",
+		"attacker_id": "discovery-cutzinger",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "qTsNEjBgSvQruOcZPuepR",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The readable Digitel report describes a database leak, while the stored screenshot identifies Gatito_FBI_NZ as publisher. Neither alleges that the alias carried out access or extraction; generic breach language does not change publication into perpetration.",
+		"attacker_id": "KCMSFpJUvgYeQgByCqFiT",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "rPyrjUP4sQsDUrxICc576",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The forum post advertises updated armed-forces information and its contents. It does not claim that malconguerra2 accessed or extracted the source systems; sensitive biometric categories and large sizes cannot supply that missing allegation.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "sHT52nWrOjrrm_Y6wGYHT",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "Although VECERT describes a sale, this readable media account explicitly says MDGhost claims infrastructure compromise. The stronger intrusion allegation supports perpetrator, with media_report because the original actor announcement was not recovered.",
+		"attacker_id": "5HpL0rCOK2YkBXiKCBpk7",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "saime-claim-2026-08-21",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The SAIME account claims release of an updated dataset allegedly obtained from the agency. Obtaining or possessing data does not itself assert intrusion or extraction by malconguerra2, and ThreatMon also describes a listing, so facilitator applies.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "saime-foreign-ids-2026-08",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The specific attributed action is possession and sale of foreigner records. The alert labels extraction as unconfirmed and leaves provenance unresolved, but does not say malconguerra2 personally extracted them; the named holder remains facilitator.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "sebin-cicpc-rosters-2026-04-19",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "DWI names GordonFreeman as a participant and says the actors obtained the SEBIN/CICPC data during their joint pentesting operation. This asserts their operational acquisition, exceeding a free release alone and supporting perpetrator.",
+		"attacker_id": "hzZuA28kxDmr21I5NkLrE",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "sebin-cicpc-rosters-2026-04-19",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The monitor explicitly names Shukaku_Daemon as GordonFreeman's collaborator in the joint pentesting account. That links this alias to the claimed operation obtaining the records and supports perpetrator, without validating authorization or actual involvement.",
+		"attacker_id": "audit-attacker-shukaku-daemon-20260904",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "siverc-malconguerra2-2026-06-22",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The original SIVERC post describes the platform and lists documents, records and sample contents. It contains no assertion that malconguerra2 breached or extracted the platform; the monitor likewise describes releasing a dataset, supporting facilitator.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "ucab-credentials-2026-09-20",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The alert attributes collection and publication of a credential dump to LinxProdX. It does not allege that LinxProdX holds working UCAB access or performed an intrusion; recommendations to revoke credentials are not an access claim, so facilitator applies.",
+		"attacker_id": "discovery-linxprodx",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "unes-5k-staff-title-2026-08-09",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The recovered UNES forum body lists a staff database, file formats, size and contact details. It adds a readable publication to the historical card but no claim of access or extraction by malconguerra2, supporting facilitator.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "upel-el-farado-2025-05-28",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The actor roundup links el_farado to a UPEL data-breach entry, but supplies no assertion that the alias carried out intrusion or extraction. The article is a short gated alert; a generic breach label and nominal dataset association support facilitator only.",
+		"attacker_id": "discovery-el-farado",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "x6g47Hnsww7c61Fvzux1L",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The readable monitor says rootkik leaked CANGURO data. It does not attribute source-system intrusion or extraction to rootkik, and a forum screenshot showing possession is insufficient to infer either; the supported role is facilitator.",
+		"attacker_id": "gyKDgcXQ9zC8BcCjPocI6",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "media_report",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "xI-WLDZtAkOK6KaI8NQG7",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The Ridery forum post describes the app, publishes apparent driver records and credits Sp33dM4x. It never claims malconguerra2 obtained unauthorized access or performed extraction, so the publishing account is a facilitator.",
+		"attacker_id": "eqjBezLkdMfDpUyTHdOXv",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	},
+	{
+		"id": "ytYUi4iVfC_IynX2CYZoq",
+		"batch": "roles",
+		"action": "accept",
+		"fields": [
+			"actor_links"
+		],
+		"note": "The readable TSJ post threatens exposure under a BlackHexBrotherHood hashtag but does not claim the group accessed or extracted a system. Stored images show an apparent dumping tool without identifying its operator; publication of such material supports facilitator only.",
+		"attacker_id": "ezEMQqr4H6OKpploHQqxi",
+		"from": {
+			"incident_role": "perpetrator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		},
+		"to": {
+			"incident_role": "facilitator",
+			"attribution_basis": "actor_claim",
+			"attribution_confidence": "low"
+		}
+	}
+]

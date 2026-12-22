@@ -1,0 +1,17 @@
+{
+	"decisions": {
+		"discovery-laboratorio-vargas-unresolved": {
+			"decision": "reject",
+			"note": "Legal identity unresolved, but every source describes a clinical laboratory with patient medical data: sector follows the described activity (health)."
+		},
+		"Gu1pv8pXVmPwkTgkr3Rrg": {
+			"decision": "reject",
+			"note": "State operators are classified by activity (GUIDE 7; cf. Conviasa, PDVSA): racetracks and betting = commerce_industry, consistent with Lotería de Caracas."
+		},
+		"eBpQ_vVXuY12tIihRWHD0": {
+			"decision": "reject",
+			"note": "Dataset is the armed forces personnel records (institutional source); defense_security tells readers which domain was hit."
+		}
+	},
+	"note": "All other entity changes accepted after review (Meditron, MPPD per GUIDE 7, Héroes de la Salud, SIVERC/INHRR, TV Zamora ISP, vestado51 users; 8 actor form/motivation corrections)."
+}

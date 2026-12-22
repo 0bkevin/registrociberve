@@ -3,10 +3,10 @@
 	 * Institutional silence, drawn as one: a flat line with a tick per incident
 	 * in date order, broken only where the affected organization spoke publicly.
 	 */
-	import { formatDate } from '$lib/i18n';
+	import { EVIDENCE_LEVELS, evidenceLevelDescription, evidenceLevelLabel, formatDate } from '$lib/i18n';
 	import { localizedPath } from '$lib/seo';
 	import type { LandingData, RegistryIncident } from '$lib/landing/types';
-	import { enter, pct, reveal, tierOf, ymd, type EvidenceTier } from '$lib/landing/helpers';
+	import { enter, hasServiceImpact, pct, reveal, ymd } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import Section from './Section.svelte';
 
@@ -14,19 +14,18 @@
 	const l = useLocale();
 
 	const items = $derived(data.incidents.filter((i) => i.date));
-	const high = (i: RegistryIncident) => i.severity === 'high' || i.severity === 'severe' || i.severity === 'emergency';
 
 	const total = $derived(data.incidents.length || 1);
 	const official = (rows: RegistryIncident[]) => rows.filter((i) => i.official === true).length;
 	const noOfficial = $derived(total - official(data.incidents));
 	const pub = $derived(data.incidents.filter((i) => i.public_service === true));
-	const grave = $derived(data.incidents.filter(high));
+	const impacted = $derived(data.incidents.filter(hasServiceImpact));
 
-	type Scope = 'all' | 'public' | 'high';
+	type Scope = 'all' | 'public' | 'impact';
 	let scope = $state<Scope>('all');
 	const inScope = $derived.by(() => {
 		if (scope === 'public') return (i: RegistryIncident) => i.public_service === true;
-		if (scope === 'high') return high;
+		if (scope === 'impact') return hasServiceImpact;
 		return () => true;
 	});
 	const incidentCount = (n: number, of: number) =>
@@ -45,41 +44,20 @@
 			note: incidentCount(official(pub), pub.length)
 		},
 		{
-			key: 'high',
-			fig: pct(official(grave) / Math.max(1, grave.length)),
-			label: l.L('Respuesta en casos de gravedad alta o mayor', 'Response in high severity cases or above'),
-			note: incidentCount(official(grave), grave.length)
+			key: 'impact',
+			fig: pct(official(impacted) / Math.max(1, impacted.length)),
+			label: l.L('Respuesta ante impacto en servicios críticos', 'Response when critical services were affected'),
+			note: incidentCount(official(impacted), impacted.length)
 		}
 	]);
 
-	const tierCount = $derived.by(() => {
-		const m: Record<EvidenceTier, number> = { official: 0, verified: 0, sourced: 0, none: 0 };
-		for (const it of data.incidents) m[tierOf(it)]++;
-		return m;
-	});
-	const tiers = $derived([
-		{
-			key: 'official',
-			n: tierCount.official,
-			tone: 'var(--brand)',
-			label: l.L('Con comunicado oficial', 'With official statement'),
-			desc: l.L('La organización afectada se pronunció públicamente.', 'The affected organization made a public statement.')
-		},
-		{
-			key: 'verified',
-			n: tierCount.verified,
-			tone: 'color-mix(in oklch, var(--foreground) 62%, var(--background))',
-			label: l.L('Revisado por el registro', 'Reviewed by the registry'),
-			desc: l.L('Verificado contra fuentes públicas, sin comunicado oficial.', 'Cross-checked against public sources, no official statement.')
-		},
-		{
-			key: 'sourced',
-			n: tierCount.sourced,
-			tone: 'color-mix(in oklch, var(--foreground) 24%, var(--background))',
-			label: l.L('Solo fuentes públicas', 'Public sources only'),
-			desc: l.L('Documentado con fuentes citadas, aún sin revisión editorial.', 'Documented with cited sources, pending editorial review.')
-		}
-	]);
+	const tiers = $derived(EVIDENCE_LEVELS.map((key, i) => ({
+		key,
+		n: data.incidents.filter((it) => it.evidence_level === key).length,
+		tone: i === 0 ? 'var(--brand)' : `color-mix(in oklch, var(--foreground) ${100 - i * 25}%, var(--background))`,
+		label: evidenceLevelLabel(key, l.lang),
+		desc: evidenceLevelDescription(key, l.lang)
+	})));
 
 	let W = $state(890);
 	const H = 220;
@@ -180,13 +158,13 @@
 	</p>
 
 	<div class="mt-10 border-t border-border pt-10" {@attach reveal()}>
-		<h3 class="text-sm font-semibold text-foreground">{l.L('Estado de verificación', 'Verification status')}</h3>
+		<h3 class="text-sm font-semibold text-foreground">{l.L('Nivel de evidencia', 'Evidence level')}</h3>
 		<div class="mt-4 flex h-3 gap-[3px]" aria-hidden="true">
 			{#each tiers as row (row.key)}
 				{#if row.n > 0}<span class="h-full rounded-full" style="flex: {row.n} 1 0; background: {row.tone}"></span>{/if}
 			{/each}
 		</div>
-		<dl class="mt-7 grid gap-x-8 gap-y-7 sm:grid-cols-3">
+		<dl class="mt-7 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
 			{#each tiers as row (row.key)}
 				<div>
 					<dt class="flex items-center gap-2 text-sm font-semibold text-foreground">

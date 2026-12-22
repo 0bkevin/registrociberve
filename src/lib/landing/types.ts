@@ -10,6 +10,7 @@ export type RecentIncident = {
 	id: string;
 	title: string;
 	incident_type: string | null;
+	evidence_level: string | null;
 	victim_id: string | null;
 	victim_name: string | null;
 	attacker_id: string | null;
@@ -44,10 +45,9 @@ export type RegistryIncident = {
 	actor: string | null;
 	sources: number;
 	category: string | null;
-	vector: string | null;
-	severity: string | null;
+	asset_type: string | null;
+	critical_service_impact: string | null;
 	affected_scope: string | null;
-	information_impact: string | null;
 	org_type: string | null;
 	criticality: string | null;
 	public_service: boolean | null;
@@ -58,7 +58,7 @@ export type RegistryIncident = {
 	started: string | null;
 	claimed: string | null;
 	reported: string | null;
-	verified: boolean;
+	evidence_level: string;
 	official: boolean | null;
 	confidentiality: boolean | null;
 	integrity: boolean | null;

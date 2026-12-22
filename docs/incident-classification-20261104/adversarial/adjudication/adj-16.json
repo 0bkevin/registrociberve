@@ -1,0 +1,3 @@
+{ "batch": "16", "default": "accept", "decisions": {
+	"tbguardians-asamblea-nacional-2017-08-07": { "decision": "modify", "drop_source_origins": ["tbguardians-asamblea-nacional-2017-08-07-source-1"], "note": "El Pitazo/EFE source is blocked and was not read; keep its origin. A holds via Versión Final's verbatim quote." }
+} }

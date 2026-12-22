@@ -1,0 +1,1524 @@
+[
+ {
+  "id": "tbguardians-ivss-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público reportado del IVSS"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales venezolanos (7 de agosto de 2017)",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-ivss-2017-08-07-source-3",
+     "quote": "EFE reports that the actor claimed Seguro Social among about 20 additional pages"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Sin efecto técnico individualizado: la caracterización de defacement es de la campaña agregada, no de este objetivo, por lo que no se codifica técnica."
+ },
+ {
+  "id": "tbguardians-mercadolibre-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público de Mercado Libre"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales venezolanos (7 de agosto de 2017)",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-mercadolibre-2017-08-07-source-3",
+     "quote": "vincula esa lista con la campaña atribuida a The Binary Guardians"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Caída reportada sin método; #Festihackers es la etiqueta de la publicación de Fran Monroy, no una operación nombrada por el actor, y no se codifica como campaña."
+ },
+ {
+  "id": "tbguardians-movilnet-web-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público reportado de Movilnet"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales venezolanos (7 de agosto de 2017)",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-movilnet-web-2017-08-07-source-1",
+     "quote": "Supports inclusion in the reported campaign"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Sin efecto técnico individualizado: la caracterización de defacement es de la campaña agregada, no de este objetivo, por lo que no se codifica técnica. La falla GSM posterior es un incidente separado."
+ },
+ {
+  "id": "tbguardians-movistar-web-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público de Movistar Venezuela"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales venezolanos (7 de agosto de 2017)",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-movistar-web-2017-08-07-source-1",
+     "quote": "vincula la lista con la campaña atribuida a The Binary Guardians"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Caída reportada sin método; no se codifica técnica de DoS ni #Festihackers como campaña."
+ },
+ {
+  "id": "tbguardians-pnb-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público policianacional.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales venezolanos (7 de agosto de 2017)",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-pnb-2017-08-07-source-3",
+     "quote": "nombra PNB entre objetivos de cuerpos de seguridad"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "BBC reporta el sitio fuera de línea sin causa técnica; no se codifica técnica."
+ },
+ {
+  "id": "tbguardians-presidencia-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público reportado presidencia.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales venezolanos (7 de agosto de 2017)",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-presidencia-2017-08-07-source-3",
+     "quote": "atribuye al grupo una lista de aproximadamente 20 páginas adicionales que incluye Presidencia"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Sin efecto técnico individualizado: la caracterización de defacement es de la campaña agregada, no de este objetivo, por lo que no se codifica técnica."
+ },
+ {
+  "id": "tbguardians-saime-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público reportado del SAIME"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales venezolanos (7 de agosto de 2017)",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-saime-2017-08-07-source-1",
+     "quote": "nombra SAIME en una lista de 25 objetivos reportados"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Sin efecto técnico individualizado: la caracterización de defacement es de la campaña agregada, no de este objetivo, por lo que no se codifica técnica."
+ },
+ {
+  "id": "tbguardians-tsj-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público del TSJ"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-tsj-2017-08-07-source-5",
+     "quote": "reproduce una captura donde el navegador muestra tsj.gob.ve con contenido alterado de Operación David y Charles Chaplin"
+    }
+   }
+  ],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales venezolanos (7 de agosto de 2017)",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-tsj-2017-08-07-source-6",
+     "quote": "nombra la Supreme Court entre aproximadamente 40 sitios"
+    }
+   }
+  ],
+  "secondary_rsit": [
+   {
+    "pair": "availability/outage",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-tsj-x-894596214196404225",
+     "quote": "nombra TSJ entre páginas caídas"
+    }
+   }
+  ],
+  "note": "Operación David aparece como contenido político del defacement, no como operación cibernética coordinada (IBTimes: el grupo no tenía contacto con ella); no se vincula como campaña."
+ },
+ {
+  "id": "tbguardians-viceministerio-africa-2017-08-07",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público reportado del Viceministerio para África"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "Campaña de The Binary Guardians contra portales venezolanos (7 de agosto de 2017)",
+    "evidence": {
+     "where": "source",
+     "source_id": "tbguardians-viceministerio-africa-2017-08-07-source-1",
+     "quote": "nombra Viceministerio para África entre al menos 25 objetivos reportados"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Sin efecto técnico individualizado: la caracterización de defacement es de la campaña agregada, no de este objetivo, por lo que no se codifica técnica."
+ },
+ {
+  "id": "OsFmNS2GkwW0_LCeDJBr9",
+  "assets": [
+   {
+    "asset_type": "network_infrastructure",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "plataforma móvil GSM de Movilnet reportada"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Causa cibernética solo alegada por autoridades; sin mecanismo declarado no se codifica técnica ni se vincula a la campaña web de The Binary Guardians."
+ },
+ {
+  "id": "rOFddVEFPuIyUI6tDnmcM",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "I9ywNgeHnmGa6s6fxwsFz",
+     "quote": "identifica YouTube, Twitter e Instagram fuera del control del Parlamento"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "I9ywNgeHnmGa6s6fxwsFz",
+     "quote": "identifica YouTube, Twitter e Instagram fuera del control del Parlamento"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "availability/outage",
+    "evidence": {
+     "where": "source",
+     "source_id": "I9ywNgeHnmGa6s6fxwsFz",
+     "quote": "reporta más de 120.000 suscriptores sin acceso a los debates"
+    }
+   }
+  ],
+  "note": "Método de acceso desconocido; la interrupción de transmisiones parlamentarias se registra como efecto secundario de disponibilidad."
+ },
+ {
+  "id": "eBe3lGlKUH5OIODTc-3sy",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-rayma-x-957345409084608514",
+     "quote": "la víctima afirma que su página web fue hackeada"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Hackeo o derribo sin método; no se codifica técnica."
+ },
+ {
+  "id": "1nyhQy_gzYBfy8RWlH5uh",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "-Ynnjyi2g6n--uhIjOL4g",
+     "quote": "Espacio Público informó que la situación ocasionó la caída del sitio web"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Ataque a servidores sin mecanismo establecido (no se distingue DoS/DDoS); no se codifica técnica."
+ },
+ {
+  "id": "8lUbKOkxV6ntHJ0XTyJEy",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público de datos abiertos vendata.org"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-vendata-x-993948929665454080",
+     "quote": "la organización afectada afirma que sufre un ataque DDoS potente"
+    },
+    "note": "DDoS declarado por la víctima; sin telemetría publicada."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "3iTX-cLq8c0hBGHpdIRQ1",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "página pública del sitio web"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "1XM5bY0O3HHG7CcCQlG5y",
+     "quote": "Front Line Defenders reported alteration and deletion of the 27 June statement content"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La serie de ataques contra Transparencia Venezuela no es una campaña nombrada."
+ },
+ {
+  "id": "pIBNukPRjrEvDna3HhDuH",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web de noticias"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-elpitazo-ddos-20180629-primary",
+     "quote": "la víctima reporta dos ataques DDoS entre el 29 y 30 de junio"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "cMpIdctbNs0jR8dNfP_l8",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "sD86jQ4-qAI1MFsZ1k9JW",
+     "quote": "puntodecorte.com comenzó a sufrir fallas que impedían acceder al contenido"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "intrusions/system_compromise",
+    "evidence": {
+     "where": "source",
+     "source_id": "MhKjwB7gbTxMdPLPCT2eR",
+     "quote": "atribuye al análisis técnico de Punto de Corte ingresos no autorizados paralelos"
+    }
+   }
+  ],
+  "note": "Los ingresos no autorizados son una declaración de la víctima sin peritaje; el cifrado masivo fue solo un objetivo aparente, por lo que no se codifica T1486."
+ },
+ {
+  "id": "iVr_e58s5j5R5efJNGj9N",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter @SebastianaB"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-barraez-redesayuda-2018",
+     "quote": "Barráez describe pérdida de control administrativo, falta de acceso a contraseña y correo de respaldo"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Método de acceso desconocido según la propia víctima."
+ },
+ {
+  "id": "QuzKZquBrCgGtzx2rzXUJ",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portales web públicos de embajadas venezolanas"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "sKqSr1-yZ2Zr1XnaxDfcL",
+     "quote": "muestran capturas de los portales de México, Brasil, Argentina y Rusia con comunicados falsos"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La retirada temporal de portales fue una medida de respuesta de la Cancillería, no un efecto del ataque; el alojamiento compartido es explicación de un informante y no se codifica como T1199."
+ },
+ {
+  "id": "xhQeffEyhlDdt_LmLdurp",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "mM_U5O6lyFyoCywdYm06h",
+     "quote": "DNS injection affecting requests for voluntariosxvenezuela.com"
+    }
+   },
+   {
+    "asset_type": "network_infrastructure",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "mM_U5O6lyFyoCywdYm06h",
+     "quote": "DNS injection affecting requests for voluntariosxvenezuela.com inside CANTV/Movilnet networks"
+    }
+   },
+   {
+    "asset_type": "people",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "mM_U5O6lyFyoCywdYm06h",
+     "quote": "the false form collected names, national identification numbers, email addresses and telephone numbers"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1598",
+    "tactic": "reconnaissance",
+    "evidence": {
+     "where": "source",
+     "source_id": "mM_U5O6lyFyoCywdYm06h",
+     "quote": "the false form collected names, national identification numbers, email addresses and telephone numbers"
+    }
+   },
+   {
+    "attack_id": "T1565.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row81-kaspersky-20190213",
+     "quote": "Kaspersky independently observed the legitimate and deceptive domains resolving inside Venezuela to the deceptive-domain owner"
+    }
+   },
+   {
+    "attack_id": "T1583.001",
+    "tactic": "resource-development",
+    "evidence": {
+     "where": "source",
+     "source_id": "mM_U5O6lyFyoCywdYm06h",
+     "quote": "linked the false-domain registration information to a CONATEL office"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/data_leak",
+    "evidence": {
+     "where": "source",
+     "source_id": "fFcdkt3v4bxc0_29zvYaV",
+     "quote": "pro-Maduro accounts and websites began publishing personal-data lists on February 17"
+    }
+   }
+  ],
+  "note": "La publicación posterior de listas es un efecto distinto; la cadena forense completa entre el clon y cada registro no está establecida."
+ },
+ {
+  "id": "Bu5gfIv0xG6XhbXrx2OkK",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "r_Csem4D7l7CYT7hAc4sZ",
+     "quote": "up to nine million requests in one hour"
+    },
+    "note": "Volumen de solicitudes reportado por IPYS; sin telemetría cruda."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El origen geográfico ruso del tráfico no es atribución de actor."
+ },
+ {
+  "id": "h1xlgiXHX-rD_tmmynI_j",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web personal de noticias sebastianasinsecretos.com"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La etiqueta DDoS de una cronología de RedesAyuda no está sustentada en el pasaje específico; no se codifica técnica."
+ },
+ {
+  "id": "noticiero-digital-ddos-2019-08-30",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "dejó la página inaccesible casi cinco días"
+    }
+   },
+   {
+    "asset_type": "database",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-d78cfde62341e9fa4f5f05b2",
+     "quote": "saturación de la base de datos y casi cinco días de inaccesibilidad"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-d78cfde62341e9fa4f5f05b2",
+     "quote": "el director de Noticiero Digital describió el último DDoS del 30 de agosto al 3 de septiembre"
+    },
+    "note": "DDoS según entrevista al director; sin telemetría."
+   },
+   {
+    "attack_id": "T1499",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-d78cfde62341e9fa4f5f05b2",
+     "quote": "unos 50 millones de solicitudes en un día, saturación de la base de datos"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "cnve24-attack-report-2019-09-14",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-51f469fcab3a4a54fe671858",
+     "quote": "más de mil solicitudes simultáneas contra CNVE24 y pérdida temporal de acceso"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-51f469fcab3a4a54fe671858",
+     "quote": "más de mil solicitudes simultáneas contra CNVE24"
+    },
+    "note": "Cifra atribuida, sin telemetría; Crónica Uno sitúa el caso entre ataques DDoS contra medios."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El activo es la plataforma web informativa de CNVE24."
+ },
+ {
+  "id": "el-pitazo-ddos-2019-09-30",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "El portal elpitazo.net sufrió un DDoS reportado"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-28bbb0f3b269ed5c153e8f23",
+     "quote": "reporta un DDoS contra elpitazo.net"
+    }
+   },
+   {
+    "attack_id": "T1499",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-28bbb0f3b269ed5c153e8f23",
+     "quote": "consumió recursos del servidor, dejó la página fuera de línea dos días"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "u7ljGln6-R5Ofk7VVcVJG",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "acceso a la plataforma legítima"
+    }
+   },
+   {
+    "asset_type": "network_infrastructure",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "resolución DNS de CANTV para heroesdesaludve.info"
+    }
+   },
+   {
+    "asset_type": "people",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "a2qkZp2ugNcLKvfFw_9xB",
+     "quote": "the clone requested identity, residence, contact, work and official-document information"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1598",
+    "tactic": "reconnaissance",
+    "evidence": {
+     "where": "source",
+     "source_id": "a2qkZp2ugNcLKvfFw_9xB",
+     "quote": "the clone requested identity, residence, contact, work and official-document information"
+    }
+   },
+   {
+    "attack_id": "T1565.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "a2qkZp2ugNcLKvfFw_9xB",
+     "quote": "VE sin Filtro observed false CANTV DNS responses for heroesdesaludve.info"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "No hay conteo de formularios enviados ni prueba de extracción efectiva, por lo que no se añade fuga de datos."
+ },
+ {
+  "id": "Z979BripPzMqeFyxcivkn",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web de noticias eldiario.com"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "w3ze_GEXltAWd-2Ce4XwJ",
+     "quote": "after what it described as an HTTP DDoS attack"
+    }
+   },
+   {
+    "attack_id": "T1499.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "w3ze_GEXltAWd-2Ce4XwJ",
+     "quote": "the victim reported 18.23 million homepage requests in under one hour"
+    },
+    "note": "Inundación HTTP contra la página de inicio según la víctima."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "s7OT_fxdSGCYVNRKlOOiu",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal de noticias lagranaldea.com"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row89-x-lagranaldea-20200911",
+     "quote": "La Gran Aldea stated that its portal was receiving a DDoS attack"
+    }
+   },
+   {
+    "attack_id": "T1499",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "9NjFxRjjREHT7RlMUZ53_",
+     "quote": "up to 700 spam visits per minute, collapse of the server"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Duración en conflicto entre fuentes."
+ },
+ {
+  "id": "ldlp-dgcim-db-destruction-claim-2020-09",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row90-x-ldlp-1306948795830333442",
+     "quote": "publicly claimed that it had destroyed a DGCIM database"
+    }
+   },
+   {
+    "asset_type": "email",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row90-x-ldlp-1306948795830333442",
+     "quote": "attached media depicts a DGCIM-labeled mail inbox"
+    }
+   },
+   {
+    "asset_type": "internal_system",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "correo y sistemas internos de la DGCIM (capturas no autenticadas)"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1485",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row90-x-ldlp-1306948795830333442",
+     "quote": "publicly claimed that it had destroyed a DGCIM database"
+    },
+    "note": "Solo reivindicación del actor; destrucción no verificada."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "intrusions/system_compromise",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-ldlp-dgcim-db-destruction-claim-2020-09-1",
+     "quote": "@LDLP2020 publicly claimed access to SEBIN and DGCIM systems"
+    }
+   }
+  ],
+  "note": "Todo procede de la reivindicación del actor con capturas no autenticadas."
+ },
+ {
+  "id": "ldlp-sebin-db-destruction-claim-2020-03",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row86-ldlp-x-20200918",
+     "quote": "destruction of the SEBIN database"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1485",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row86-ldlp-x-20200918",
+     "quote": "publicly claimed that its first objective in March was destruction of the SEBIN database"
+    },
+    "note": "Solo reivindicación del actor; destrucción no verificada."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las sesiones FreeRDP aparecen solo en capturas descritas por el registro, no en las fuentes, y no prueban el vector; no se codifica T1021.001."
+ },
+ {
+  "id": "maiquetia-flight-screen-claim-2021-07-06",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-53318ccde1aa62f6a8f4b3f6",
+     "quote": "una pantalla de información de vuelos de Maiquetía mostró «Maduro-Dictador» y «DEA»"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.001",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-53318ccde1aa62f6a8f4b3f6",
+     "quote": "una pantalla de información de vuelos de Maiquetía mostró «Maduro-Dictador» y «DEA»"
+    },
+    "note": "Alegación disputada: IAIM niega que sus pantallas fueran hackeadas."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Pantallas de información de vuelos codificadas como sistema interno; el reclamo de TeamHDP no tiene contenido recuperado."
+ },
+ {
+  "id": "porlamar-flight-screen-claim-2021-07-06",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-0e5fad028c6a5a3ab910ab88",
+     "quote": "pantallas de información de vuelos de Santiago Mariño"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.001",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-01a6abfe47b97608182ce88a",
+     "quote": "reporta una alteración de pantallas en Porlamar el 6 de julio"
+    },
+    "note": "Alteración reportada por prensa con fuentes judiciales, sin autenticación técnica."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "iyhuKwhkyYDNo5Zo7Yz1j",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Solo listados de rastreadores bajo LockBit2; no se codifica cifrado ni exfiltración."
+ },
+ {
+  "id": "IxmdRxD8qwJv7I4PAbB34",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "servicio de mensajería de texto de la Sala de Casación Civil del TSJ"
+    }
+   },
+   {
+    "asset_type": "database",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "4MKjgFW5vk3jTFWPlpQlB",
+     "quote": "jaqueó base de datos del TSJ para dejar estos mensajes"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/unauthorised_information_access",
+    "evidence": {
+     "where": "source",
+     "source_id": "4MKjgFW5vk3jTFWPlpQlB",
+     "quote": "TeamHDP claimed it downloaded personnel and collaborator information"
+    }
+   }
+  ],
+  "note": "La descarga de datos del personal es solo reclamo del actor relayado por AlbertoNews; el envío masivo de mensajes no tiene técnica ATT&CK clara y no se codifica."
+ },
+ {
+  "id": "5xd-GbXZCXHIOY7XjyAU0",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-5xd-GbXZCXHIOY7XjyAU0-5",
+     "quote": "publicly linked seven DOCX reports and one PPT work plan"
+    }
+   },
+   {
+    "asset_type": "database",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "nwUZ9cRxUM1CVdiD06TaO",
+     "quote": "TeamHDP alleged access to DGCIM databases"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El acceso a bases de datos de la DGCIM es una alegación del actor relayada; no hay método de obtención."
+ },
+ {
+  "id": "f2FjqgqffnxCQajaprD-f",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row96-x-bdv-1439937378857127939",
+     "quote": "the platform and systems had been fully restored"
+    }
+   },
+   {
+    "asset_type": "website",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "banca en línea"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Causa cibernética solo alegada por el Gobierno; la alteración de datos fue descrita como intención, por lo que no se codifica técnica."
+ },
+ {
+  "id": "k8NVJo5ewtmkOzNO8yEh-",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Solo listados públicos bajo LockBit2; sin evidencia de cifrado ni exfiltración."
+ },
+ {
+  "id": "vk4PihG4SEcsLET7wuBhN",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Listados y alegación de demanda de rescate; no se confirma ejecución de ransomware ni cifrado."
+ },
+ {
+  "id": "m4gbJkgk3rEA1rMW9tuzW",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter/X"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "7rf7V0QcsuXx4O6DTLT-2",
+     "quote": "as of 21 June the account had not been recovered"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "fraud/phishing",
+    "evidence": {
+     "where": "source",
+     "source_id": "G_t28LU8AMNePncVqpnuu",
+     "quote": "it reports that MetaMask classified the linked page as phishing"
+    }
+   }
+  ],
+  "note": "El phishing NFT se dirigió a seguidores, no a El Universal, por lo que no se codifica T1566; las pérdidas de NFT son alegaciones de usuarios."
+ },
+ {
+  "id": "fona-taxpayer-registration-data-leak-claim-2022-06-15",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "Una supuesta filtración de una base del Fondo Nacional Antidrogas (FONA)"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Alegación de @DailyDarkWeb sin actor ni evidencia técnica."
+ },
+ {
+  "id": "UtEfx9noKIrz-w9RUZGW9",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row100-dataconfirmada-part1-20220627",
+     "quote": "makes a TeamHDP-attributed claim of more than 5,000 files from the Junta"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Archivos no autenticados; sin método de acceso."
+ },
+ {
+  "id": "iikS7zH4GPKkaboDeIr3i",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "cuenta de Twitter"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "fraud/phishing",
+    "evidence": {
+     "where": "source",
+     "source_id": "AxILj1eGXkJjX9EQ6POFg",
+     "quote": "the links were intended to obtain account information or access keys"
+    }
+   }
+  ],
+  "note": "No se afirma que el IVSS perdiera el acceso a la cuenta, por lo que no se codifica T1531."
+ },
+ {
+  "id": "h-as78_M4ksA25eSk-9pk",
+  "assets": [
+   {
+    "asset_type": "email",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "f0g3OuKD8CqXUn5QRj52b",
+     "quote": "the release says emails extend to 3 May 2022"
+    }
+   },
+   {
+    "asset_type": "documents",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row102-armando-20230430",
+     "quote": "review of an Oryx Environmental Management document"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "ExtractivistLeaks",
+    "evidence": {
+     "where": "source",
+     "source_id": "f0g3OuKD8CqXUn5QRj52b",
+     "quote": "the release lists Oryx Resources of Venezuela and claims approximately 133 GB"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "Publicación de Guacamaya dentro de ExtractivistLeaks; método de acceso no establecido para Oryx."
+ },
+ {
+  "id": "LgLyuj0rXfmED2tutNLiZ",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Solo listados de rastreadores bajo LockBit."
+ },
+ {
+  "id": "FCX7Qi7Qkl7nFghFkr96v",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Listados LockBit y Dispossessor sin archivos verificables."
+ },
+ {
+  "id": "palpitar-instagram-claim-2022-12-15",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-5143abccd4638e64223a9e64",
+     "quote": "esa primera cuenta alternativa fue reportada como hackeada y eliminada el 15 de diciembre de 2022"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1531",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-5143abccd4638e64223a9e64",
+     "quote": "fue reportada como hackeada y eliminada el 15 de diciembre de 2022"
+    },
+    "note": "Eliminación de la cuenta reportada por la víctima."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Secuencia de ataques contra cuentas de Palpitar sin nombre de campaña."
+ },
+ {
+  "id": "TZLSHWHEQ5tCsjaPsO5yv",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Reclamo de Play con volcado alegado; sin sistema ni datos autenticados."
+ },
+ {
+  "id": "palpitar-instagram-claim-2022-12-20",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-49945f88ccb5b908cd6cf6a2",
+     "quote": "el canal de Instagram fue temporalmente silenciado"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Silenciamiento temporal sin acceso no autorizado establecido; no se codifica técnica."
+ },
+ {
+  "id": "palpitar-instagram-claim-2022-12-25",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "atomic-source-5be692785ab22e8470e76ef8",
+     "quote": "reporta que @palpitartrujillanoficial fue hackeada y retirada de las búsquedas"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Retiro de las búsquedas no equivale a eliminación o bloqueo del propietario; no se codifica T1531."
+ },
+ {
+  "id": "Rv_JPQ7HZUVFUjgnpmGZZ",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-telares-hacknotice-20260706",
+     "quote": "alleges that Bl00dy encrypted network servers at telarespg.com"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1486",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-telares-hacknotice-20260706",
+     "quote": "alleges that Bl00dy encrypted network servers at telarespg.com"
+    },
+    "note": "Alegación del actor repetida por HackNotice; cifrado no verificado."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/data_leak",
+    "evidence": {
+     "where": "source",
+     "source_id": "jdrrNOLSEpIoCxlrdBzLf",
+     "quote": "the actor posted screenshots and CSV files as alleged proof on Telegram"
+    }
+   }
+  ],
+  "note": "Todo procede de reclamos del actor relayados."
+ },
+ {
+  "id": "28LbMQE3yABdXPc7r5qma",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "-qkMNw7iyUoQswdbRH-0O",
+     "quote": "the listing claims miscellaneous documents, all exfiltrated data"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Reclamo de LockBit 3.0; Ransomfeed registra 0 GB publicados."
+ },
+ {
+  "id": "1FsLg8H5Atweongg5j7wV",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Listado de Royal; datos no publicados."
+ },
+ {
+  "id": "okXI2zOvXk-o1qPBtdR6l",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web en español"
+    }
+   },
+   {
+    "asset_type": "email",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row111-teamhdp-x-1646002135190872065",
+     "quote": "four attached images show teleSUR email correspondence dated 2018 and 2020"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "PgCLQ8rGGTAcCMBAjOJuX",
+     "quote": "two unauthorized political articles on the Spanish teleSUR portal"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/unauthorised_information_access",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row111-teamhdp-x-1646002135190872065",
+     "quote": "The account claimed it remained inside teleSUR and was reviewing correspondence"
+    }
+   }
+  ],
+  "note": "El usuario con facultades de publicación afectado no basta para codificar T1078 (no se dice que se usaran credenciales); el acceso a correspondencia es solo reclamo del actor."
+ },
+ {
+  "id": "H7-w_sd3CWLwpIxDYXrnv",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "TjtJ6mrWsCne5ckk9O8SQ",
+     "quote": "alleged sample files including an identity card, invoices and payment relations"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1486",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row112-vesinfiltro-x-1648761189965389846",
+     "quote": "the actor claimed internal data were encrypted"
+    },
+    "note": "Solo reclamo de LockBit relayado por VE sin Filtro; el banco afirmó operación normal."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El reclamo separado de acceso a la red de x00x01x01 no se codifica."
+ },
+ {
+  "id": "GJsVEnOBA9CbIpL6nTfIK",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "AtVec7wQk1ds-xNgdCvKs",
+     "quote": "27 apparent sample images including identification, insurance, bank-receipt and spreadsheet material"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Reclamo de ALPHV con muestras no autenticadas; sin método."
+ }
+]

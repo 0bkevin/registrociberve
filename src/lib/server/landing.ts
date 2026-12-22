@@ -63,9 +63,8 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 				ORDER BY year ASC, month ASC
 			`),
 			connection.db.execute<CountRow>(sql`
-				SELECT COALESCE(c.subcategory, 'undetermined') AS label, count(*)::int AS count
+				SELECT i.incident_type::text AS label, count(*)::int AS count
 				FROM main_registry_incidents i
-				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				GROUP BY label
 				ORDER BY count DESC, label ASC
 			`),
@@ -96,7 +95,8 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 				SELECT
 					i.id::text AS id,
 					i.title,
-					c.subcategory AS incident_type,
+					i.incident_type::text AS incident_type,
+					i.evidence_level::text AS evidence_level,
 					v.victim_id,
 					v.name AS victim_name,
 					v.logo_path AS victim_logo_path,
@@ -123,7 +123,6 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					SELECT count(id)::int AS evidence_count
 					FROM registry_incident_evidence_sources WHERE incident_id = i.id
 				) evidence ON true
-				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
 				ORDER BY
 					COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) DESC NULLS LAST,
 					i.title ASC
@@ -134,7 +133,8 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					i.id::text AS id,
 					i.title,
 					COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)::text AS date,
-					c.subcategory AS type,
+					i.incident_type::text AS type,
+					i.evidence_level::text AS evidence_level,
 					v.sector,
 					v.victim_id,
 					v.name AS victim,
@@ -142,10 +142,9 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					a.name AS actor,
 					COALESCE(e.n, 0)::int AS sources,
 					c.category::text AS category,
-					pv.vector::text AS vector,
-					sa.severity_level::text AS severity,
+					asset.asset_type::text AS asset_type,
+					sa.critical_service_impact::text AS critical_service_impact,
 					sa.affected_scope::text AS affected_scope,
-					sa.information_impact::text AS information_impact,
 					v.org_type,
 					v.criticality,
 					v.public_service,
@@ -156,7 +155,6 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					t.probable_start_date::text AS started,
 					t.attacker_claimed_at::text AS claimed,
 					t.publicly_reported_at::text AS reported,
-					(vf.verified_at IS NOT NULL) AS verified,
 					vf.has_official_statement AS official,
 					im.confidentiality_impacted AS confidentiality,
 					im.integrity_impacted AS integrity,
@@ -188,7 +186,7 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					SELECT count(*)::int AS n FROM registry_incident_evidence_sources es WHERE es.incident_id = i.id
 				) e ON true
 				LEFT JOIN attackers aa ON aa.id = a.attacker_id
-				LEFT JOIN registry_incident_primary_vectors pv ON pv.incident_id = i.id
+				LEFT JOIN registry_incident_assets asset ON asset.incident_id = i.id AND asset.is_primary
 				LEFT JOIN registry_incident_severity_assessments sa ON sa.incident_id = i.id
 				LEFT JOIN registry_incident_verifications vf ON vf.incident_id = i.id
 				LEFT JOIN registry_incident_impacts im ON im.incident_id = i.id
