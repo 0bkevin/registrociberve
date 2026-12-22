@@ -91,6 +91,54 @@ export function inview(threshold = 0.2): Attachment<HTMLElement> {
 	};
 }
 
+/** Runs `cb` once when the element scrolls into view, or was already passed. */
+function once(el: HTMLElement, margin: string, cb: () => void) {
+	const io = new IntersectionObserver(
+		(entries) => {
+			if (!entries.some((e) => e.isIntersecting || e.boundingClientRect.bottom < 0)) return;
+			io.disconnect();
+			cb();
+		},
+		{ rootMargin: margin }
+	);
+	io.observe(el);
+	return () => io.disconnect();
+}
+
+/**
+ * One-time entrance for content that starts below the fold. The markup is
+ * visible by default, so nothing depends on scripts to be readable. Reduced
+ * motion keeps the fade and drops the movement.
+ */
+export function reveal(delay = 0, y = 16): Attachment<HTMLElement> {
+	return (el) => {
+		if (el.getBoundingClientRect().top < window.innerHeight) return;
+		const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		el.style.opacity = '0';
+		return once(el, '0px 0px -10% 0px', () => {
+			el.style.opacity = '';
+			el.animate([{ opacity: 0, transform: still ? 'none' : `translateY(${y}px)` }, { opacity: 1, transform: 'none' }], {
+				duration: 600,
+				delay,
+				easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+				fill: 'backwards'
+			});
+		});
+	};
+}
+
+/**
+ * Marks a chart `data-enter="wait"` while it sits below the fold and `"in"`
+ * once it is reached, so its marks can enter through CSS transitions.
+ */
+export function enter(margin = '0px 0px -22% 0px'): Attachment<HTMLElement> {
+	return (el) => {
+		if (el.getBoundingClientRect().top < window.innerHeight) return;
+		el.dataset.enter = 'wait';
+		return once(el, margin, () => (el.dataset.enter = 'in'));
+	};
+}
+
 const EXTRA_INCIDENT_TYPES: Record<string, [es: string, en: string]> = {
 	unauthorised_access_to_information_systems: ['Acceso no autorizado a sistemas', 'Unauthorised access to systems'],
 	unauthorised_financial_transaction: ['Transacción financiera no autorizada', 'Unauthorised financial transaction'],
