@@ -12,7 +12,7 @@ This branch prepares the [taxonomy alignment](../incident-taxonomy-alignment-202
 Appwrite yet.
 
 - **Input runtime (current production, checked 2026-12-22):** `runtime-source-audit-20261222`, SHA-256 `4ba8ea97fdc375394a6bace6435bafe65e478e04cd847ec4162919a8f761b51c` (Site deployment `6b2abdd7c6fc5dacc67e`, archive table `registry_source_audit_20261222`). If production moves past this runtime, rebase the package before releasing.
-- **Prepared runtime artifact:** `runtime-taxonomy-20261222`, SHA-256 `8a92c53dd915a3d912825e100343c0475af110deb42559c14783967450abe85e` (20 tables, 16 public registry views; 534 public incidents, 585 assets, 178 ATT&CK v20.1 techniques across 150 incidents, 10 campaigns / 64 links, 54 secondary RSIT rows across 51 incidents). Unlike the r2 build, it also corrects the base classification or sources of 50 incidents.
+- **Prepared runtime artifact:** `runtime-taxonomy-20261222`, SHA-256 `bbf4e923a5a069f9769d3301698f3e4275ea2106630f3c4f2fce9fd17b568634` (20 tables, 16 public registry views; 535 public incidents, 586 assets, 178 ATT&CK v20.1 techniques across 150 incidents, 10 campaigns / 64 links, 54 secondary RSIT rows across 51 incidents). Unlike the r2 build, it also corrects the base classification or sources of 51 incidents and adds one.
 - **Archive coverage:** `scripts/migrate-postgres-archive-to-appwrite.ts` now exports all 20 tables (including `campaigns`, `incident_assets`, `incident_attack_techniques`, `incident_campaigns`) and asserts exact parity with `docs/incident-registry-counts.json`.
 - **Pre-activation checks:**
   1. Upload `runtime-taxonomy-20261222.tar.gz` to Storage bucket `database-backups`, download again and confirm SHA-256.
