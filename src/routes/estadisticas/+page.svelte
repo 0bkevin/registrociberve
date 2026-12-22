@@ -1403,8 +1403,8 @@
 		types: es ? 'Tipos de incidente' : 'Incident types',
 		assets: es ? 'Activo afectado principal' : 'Primary affected asset',
 		assetsNote: es
-			? 'Qué fue afectado o atacado según las fuentes; un activo principal por incidente.'
-			: 'What the sources say was affected or targeted; one primary asset per incident.',
+			? 'Qué fue afectado o atacado según las fuentes o el resumen del registro; un activo principal por incidente.'
+			: 'What was affected or targeted, according to the sources or the registry summary; one primary asset per incident.',
 		tactics: es ? 'Tácticas ATT&CK' : 'ATT&CK tactics',
 		techniques: es ? 'Técnicas ATT&CK más frecuentes' : 'Most frequent ATT&CK techniques',
 		technique: es ? 'Técnica' : 'Technique',
