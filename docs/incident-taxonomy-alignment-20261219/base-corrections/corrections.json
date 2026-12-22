@@ -1138,6 +1138,19 @@
 					}
 				}
 			]
+		},
+		{
+			"incident": "ransomware-punta-larga-medusalocker-claim-2026-12-18",
+			"reasons": [
+				"The notice, read on 2026-12-22 at https://www.ransomlook.io/group/bavacai and in the DeXpose article, says only “Organization with 16 emails extracted. Domain: o.j..ut”. The record presented them as messages of the organization and did not mention that the domain does not match."
+			],
+			"fields": {
+				"description": {
+					"from": "El 18 de diciembre de 2026, Agropecuaria Punta Larga, empresa agrícola de Palo Negro, estado Aragua, apareció en un sitio de extorsión que DeXpose atribuye a MedusaLocker y que RansomLook indexa como «bavacai». El anuncio solo dice que se extrajeron 16 correos electrónicos de la organización y no incluye muestra, volumen ni plazo. No se localizó una confirmación de la empresa ni evidencia pública de acceso, cifrado, extracción de datos o impacto operacional.",
+					"to": "El 18 de diciembre de 2026, Agropecuaria Punta Larga, empresa agrícola de Palo Negro, estado Aragua, apareció en un sitio de extorsión que DeXpose atribuye a MedusaLocker y que RansomLook indexa como «bavacai». El anuncio solo dice «Organization with 16 emails extracted. Domain: o.j..ut»: no aclara si son mensajes o direcciones de correo, el dominio que indica no es el de la empresa y no incluye muestra, volumen ni plazo. No se localizó una confirmación de la empresa ni evidencia pública de acceso, cifrado, extracción de datos o impacto operacional.",
+					"en": "On December 18, 2026, Agropecuaria Punta Larga, an agricultural company in Palo Negro, Aragua state, appeared on an extortion site that DeXpose attributes to MedusaLocker and RansomLook indexes as “bavacai”. The notice only says “Organization with 16 emails extracted. Domain: o.j..ut”: it does not clarify whether these are messages or addresses, the domain it gives is not the company’s, and it includes no sample, volume or deadline. No company confirmation or public evidence of access, encryption, data theft or operational impact was found."
+				}
+			}
 		}
 	]
 }
