@@ -1,18 +1,21 @@
 <script lang="ts">
 	/**
 	 * Production homepage built on the Crónica visual direction:
-	 * One continuous left thread from the wine hero's dot spine through the
-	 * interactive 360-dot story, record totals, 2024 → 2025–2026 shift & stakes,
-	 * actors & repeat victimization, transparency gap, and latest entries.
+	 * one continuous left thread from the wine hero's dots through the dot
+	 * story, totals, the turn since 2024, what is at stake, actors, repeat
+	 * targets, institutional silence and the latest entries. Two full-width wine
+	 * bands bring the hero's field back at the page's two main findings.
 	 */
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import type { LandingData } from '$lib/landing/types';
 	import Story from './Story.svelte';
 	import Totals from './Totals.svelte';
-	import ShiftAndStakes from './ShiftAndStakes.svelte';
+	import Shift from './Shift.svelte';
+	import Stakes from './Stakes.svelte';
 	import ActorsAndTargets from './ActorsAndTargets.svelte';
-	import Transparency from './Transparency.svelte';
+	import Repeats from './Repeats.svelte';
+	import Silence from './Silence.svelte';
 	import Recent from './Recent.svelte';
 
 	let { data }: { data: LandingData } = $props();
@@ -24,9 +27,11 @@
 	<main class="pb-24 sm:pb-32">
 		<Story {data}>
 			<Totals {data} />
-			<ShiftAndStakes {data} />
+			<Shift {data} />
+			<Stakes {data} />
 			<ActorsAndTargets {data} />
-			<Transparency {data} />
+			<Repeats {data} />
+			<Silence {data} />
 			<Recent {data} />
 		</Story>
 	</main>
@@ -41,6 +46,10 @@
 		--px: 1.25rem;
 		--rail-x: 0.45rem;
 		--rail-w: 1.75rem;
+		--pin: 0px;
+	}
+	:global(html[data-nav='shown']) .home {
+		--pin: 3.5rem;
 	}
 	@media (min-width: 640px) {
 		.home {
@@ -51,12 +60,8 @@
 		.home {
 			--top: 6rem;
 			--bottom: 2.5rem;
-			--len: calc(100svh - var(--top) - var(--bottom));
-			--fs: calc(var(--len) * 0.2185);
-			--thick: calc(var(--fs) * 0.86);
-			--gap-h: clamp(2rem, 5vw, 5.5rem);
-			--rail-x: calc(var(--thick) / 2);
-			--rail-w: calc(var(--thick) + var(--gap-h));
+			--rail-x: 0.6rem;
+			--rail-w: clamp(7.5rem, 9.5vw, 8.75rem);
 		}
 	}
 </style>
