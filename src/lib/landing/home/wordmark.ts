@@ -1,6 +1,6 @@
 /**
  * Samples a hexagonal dot grid inside a rendered word so incident `i` in date
- * order lands on point `i` along the wordmark spine.
+ * order lands on point `i` along the wordmark.
  */
 
 export type WordPoint = { x: number; y: number };
@@ -54,7 +54,8 @@ export function sampleWord(el: HTMLElement, n: number): Wordmark | null {
 	const grid = (p: number) => {
 		const pts: WordPoint[] = [];
 		const dy = p * 0.866;
-		for (let row = 0, y = dy / 2; y < H; row++, y += dy) {
+		// Rows are counted up from the baseline, so every letter stands on one row.
+		for (let row = 0, y = base - p * 0.46; y > 0; row++, y -= dy) {
 			for (let x = (row % 2 ? p : p / 2); x < W; x += p) if (inside(x, y)) pts.push({ x, y });
 		}
 		return pts;

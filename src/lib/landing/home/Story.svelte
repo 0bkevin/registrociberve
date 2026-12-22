@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
 	 * The interactive dot story. One fixed canvas draws one dot per incident:
-	 * first spelling "Venezuela" along the hero's spine, then flowing down into
+	 * first spelling "Venezuela" in the hero's headline, then flowing down into
 	 * the sticky unit chart across five arrangements (year, category, sector,
 	 * severity, evidence). Below the hero, everything hangs from the left thread.
 	 */
@@ -344,7 +344,6 @@
 		for (let i = 0; i < n; i++) {
 			jx[i] = (Math.random() - 0.5) * 160;
 			jy[i] = (Math.random() - 0.5) * 70;
-			idelay[i] = (i / n) * 750 + Math.random() * 260;
 		}
 		placed = false;
 	}
@@ -398,7 +397,7 @@
 	function paintHero() {
 		if (!res) return;
 		const accent = res.get('var(--hero-accent)');
-		const older = res.get('color-mix(in oklch, var(--hero-foreground) 52%, transparent)');
+		const older = res.get('color-mix(in oklch, var(--hero-foreground) 80%, var(--hero))');
 		for (let i = 0; i < isRecent.length; i++) heroCol.set(isRecent[i] ? accent : older, i * 4);
 	}
 
@@ -416,11 +415,12 @@
 		word = w;
 		for (let i = 0; i < N; i++) {
 			const p = w.points[i];
-			sx[i] = p.x + (Math.random() - 0.5) * w.w * 0.3;
-			sy[i] = p.y + (0.4 + Math.random() * 5.5) * w.h;
+			sx[i] = p.x + (Math.random() - 0.5) * w.r * 3;
+			sy[i] = p.y + (Math.random() - 0.5) * w.r * 5;
+			idelay[i] = (p.x / Math.max(1, w.w)) * 600 + Math.random() * 90;
 		}
 		if (first) {
-			introStart = reduced ? -1e9 : performance.now() + 120;
+			introStart = reduced ? -1e9 : performance.now() + 60;
 			wordReady = true;
 		}
 		wake();
@@ -520,7 +520,7 @@
 		let follow = -1;
 		const direct = window.matchMedia('(pointer: coarse)').matches;
 		wake = () => {
-			awakeUntil = performance.now() + 160;
+			awakeUntil = performance.now() + 340;
 			if (raf || !visible) return;
 			last = performance.now();
 			raf = requestAnimationFrame(frame);
@@ -544,7 +544,7 @@
 				now < awakeUntil ||
 				tt !== goal ||
 				now - moveStart < MOVE + SPREAD + 60 ||
-				(introStart > 0 && now - introStart < 2300);
+				(introStart > 0 && now - introStart < 1400);
 			lens.k += ((lens.on ? 1 : 0) - lens.k) * toward(lens.on ? 110 : 160);
 			lens.x += (lens.tx - lens.x) * toward(60);
 			lens.y += (lens.ty - lens.y) * toward(60);
@@ -595,7 +595,7 @@
 					let wy = 0;
 					let ia = 1;
 					if (hasWord) {
-						const ik = introStart < 0 ? 1 : easeOut(clamp01((now - introStart - idelay[i]) / 1150));
+						const ik = introStart < 0 ? 1 : easeOut(clamp01((now - introStart - idelay[i]) / 460));
 						const p = word!.points[i];
 						const lx = sx[i] + (p.x - sx[i]) * ik - hw;
 						const ly = sy[i] + (p.y - sy[i]) * ik - hh;
@@ -772,7 +772,7 @@
 <Rail>
 	<section bind:this={storyEl} class="story mx-auto max-w-6xl px-5 sm:px-6">
 		<div class="inner lg:grid lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-x-12">
-			<div bind:this={chartEl} class="chart sticky top-0 z-10 flex h-[46svh] flex-col border-b border-border/60 bg-background pt-3 pb-2 sm:h-[48svh] lg:col-start-2 lg:row-start-1 lg:h-svh lg:self-start lg:border-b-0 lg:pt-20 lg:pb-10">
+			<div bind:this={chartEl} class="chart sticky z-10 flex h-[46svh] flex-col border-b border-border/60 bg-background pt-3 pb-2 sm:h-[48svh] lg:col-start-2 lg:row-start-1 lg:h-svh lg:self-start lg:border-b-0 lg:pt-20 lg:pb-10">
 				<nav aria-label={l.L('Pasos', 'Steps')} class="grid grid-cols-5 gap-1.5 sm:gap-3">
 					{#each steps as s, k (s.id)}
 						<button type="button" class="group flex min-h-[44px] min-w-0 flex-col justify-center text-left outline-none transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]" onclick={() => goStep(k)} aria-current={active === k ? 'step' : undefined}>
@@ -934,12 +934,15 @@
 		padding-left: var(--rail-w);
 	}
 	.chart {
+		top: var(--pin);
+		transition: top 300ms var(--ease-out);
 		margin-left: calc(-1 * (var(--rail-w) + var(--px)));
 		margin-right: calc(-1 * var(--px));
 		padding-inline: var(--px);
 	}
 	@media (min-width: 1024px) {
 		.chart {
+			top: 0;
 			margin: 0;
 			padding-inline: 0;
 		}
