@@ -83,5 +83,22 @@
 		"campaigns": [],
 		"secondary_rsit": [],
 		"note": "Solo se alegan «datos técnicos y personales»; no se nombra un sistema, documentos ni cifrado."
+	},
+	{
+		"id": "inpsasel-ctf-database-claim-2024-07-30",
+		"assets": [
+			{
+				"asset_type": "database",
+				"primary": true,
+				"evidence": {
+					"where": "source",
+					"source_id": "inpsasel-ctf-database-claim-2024-07-30-threatmon",
+					"quote": "haber filtrado la base de datos del INPSASEL"
+				}
+			}
+		],
+		"techniques": [],
+		"campaigns": [],
+		"secondary_rsit": []
 	}
 ]

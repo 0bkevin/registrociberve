@@ -1151,6 +1151,51 @@
 					"en": "On December 18, 2026, Agropecuaria Punta Larga, an agricultural company in Palo Negro, Aragua state, appeared on an extortion site that DeXpose attributes to MedusaLocker and RansomLook indexes as “bavacai”. The notice only says “Organization with 16 emails extracted. Domain: o.j..ut”: it does not clarify whether these are messages or addresses, the domain it gives is not the company’s, and it includes no sample, volume or deadline. No company confirmation or public evidence of access, encryption, data theft or operational impact was found."
 				}
 			}
+		},
+		{
+			"incident": "3JnpV19wMCxKSjcw4DnaP",
+			"reasons": [
+				"The leak claimed by «ctf» is a different act, by a named actor, with no established link to the attack on the portal. It now has its own record.",
+				"The impact text cited a VenariX post that is no longer among the sources."
+			],
+			"fields": {
+				"description": {
+					"from": "El portal de INPSASEL sufrió ataques cibernéticos según un aviso institucional publicado por el MPPPST el 31 de julio de 2024. El organismo dijo que trabajaba con un equipo especializado y advirtió que toda información publicada en inpsasel.gob.ve entre el 30 y el 31 de julio no era oficial. La fuente confirma el comunicado institucional y el alcance web, pero no identifica método, autor, duración, contenido alterado ni afectación del servicio. El 30 de julio, ThreatMon había reportado que un usuario llamado «ctf» decía haber filtrado en un foro una base del INPSASEL con 1.356 líneas de datos personales; el aviso oficial no la menciona y no se ha establecido si guarda relación con el ataque al portal.",
+					"to": "El portal de INPSASEL sufrió ataques cibernéticos según un aviso institucional publicado por el MPPPST el 31 de julio de 2024. El organismo dijo que trabajaba con un equipo especializado y advirtió que toda información publicada en inpsasel.gob.ve entre el 30 y el 31 de julio no era oficial. La fuente confirma el comunicado institucional y el alcance web, pero no identifica método, autor, duración, contenido alterado ni afectación del servicio. El 30 de julio, ThreatMon había reportado que un usuario llamado «ctf» decía haber filtrado una base del INPSASEL con 1.356 líneas; el aviso oficial no la menciona y no se ha establecido si guarda relación con el ataque al portal, por lo que se registra como un incidente aparte."
+				},
+				"impact_description": {
+					"from": "INPSASEL declaró que su portal sufrió ataques y que el contenido publicado durante el 30 y el 31 de julio no era oficial, lo que sustenta una afectación de integridad del portal según la víctima. No se publicaron el contenido concreto, método, registros técnicos, duración, indisponibilidad, acceso a sistemas internos ni evidencia de exfiltración. El comunicado oficial no menciona ninguna base de datos o 1.356 registros. La publicación de VenariX adjunta difunde un reclamo separado o no vinculado de extracción; no demuestra continuidad con el ataque al portal ni confirma datos.",
+					"to": "INPSASEL declaró que su portal sufrió ataques y que el contenido publicado durante el 30 y el 31 de julio no era oficial, lo que sustenta una afectación de integridad del portal según la víctima. No se publicaron el contenido concreto, método, registros técnicos, duración, indisponibilidad, acceso a sistemas internos ni evidencia de exfiltración. El comunicado oficial no menciona ninguna base de datos o 1.356 registros. El reclamo de una base de datos atribuido a «ctf» se registra como un incidente aparte; no demuestra continuidad con el ataque al portal ni confirma datos."
+				}
+			}
+		}
+	],
+	"rows": [
+		{
+			"table": "incident_evidence_sources",
+			"id": "source-audit-publimetro-mppre",
+			"field": "supported_claims",
+			"reason": "Grammar: «a el Ministerio».",
+			"from": [
+				"La nota incluye a el Ministerio del Poder Popular para Relaciones Exteriores entre los sitios que los hackers habrían derribado o sacado de circulación.",
+				"Presenta la campaña de Anonymous, Cyber Hunters y GhostSec y cifras agregadas; no da fecha, técnica, duración ni medición para este sitio."
+			],
+			"to": [
+				"La nota incluye al Ministerio del Poder Popular para Relaciones Exteriores entre los sitios que los hackers habrían derribado o sacado de circulación.",
+				"Presenta la campaña de Anonymous, Cyber Hunters y GhostSec y cifras agregadas; no da fecha, técnica, duración ni medición para este sitio."
+			]
+		},
+		{
+			"table": "attackers",
+			"id": "-lx8m5Pcbb8IfC1Hall93",
+			"field": "profile_summary",
+			"reason": "The profile tied the alias to the attack on the portal; the only source ties it to the separate leak claim.",
+			"from": "Alias reportado en el registro de INPSASEL. La fuente oficial confirma un ciberataque al portal, pero no atribuye públicamente la autoría a ctf; se mantiene como atribución no verificada.",
+			"to": "Alias que, según ThreatMon, decía haber filtrado una base de datos del INPSASEL en julio de 2024. No se ha establecido quién está detrás ni si tuvo relación con el ataque al portal del organismo.",
+			"translation": {
+				"id": "rfc7DCO7OAyi_mlmx8DSB",
+				"en": "Alias that, according to ThreatMon, claimed to have leaked an INPSASEL database in July 2024. Who is behind it, and whether it had any part in the attack on the agency’s portal, has not been established."
+			}
 		}
 	]
 }

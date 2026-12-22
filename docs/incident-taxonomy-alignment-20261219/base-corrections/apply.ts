@@ -1,7 +1,8 @@
 /**
  * Apply corrections.json to rows that already exist in the input runtime.
  * Every previous value is checked before writing, so the corrections fail on
- * any other input instead of overwriting newer edits.
+ * any other input instead of overwriting newer edits. Then insert the rows of
+ * additions.json, which hold incidents split from an existing record.
  *
  * As a script it writes the corrected, pre-alignment runtime used to export the
  * coding dossiers. Never writes to Appwrite.
@@ -27,15 +28,27 @@ type Correction = {
 	}[];
 };
 
+/** A change to one row that is not an incident field. */
+type RowChange = Change<unknown> & {
+	table: string;
+	id: string;
+	field: string;
+	reason: string;
+	translation?: { id: string; en: string };
+};
+type Additions = { reason: string; rows: Record<string, Record<string, unknown>[]> };
+
 const file = new URL('./corrections.json', import.meta.url).pathname;
+const additionsFile = new URL('./additions.json', import.meta.url).pathname;
+const rowFields = new Set(['attackers.profile_summary', 'incident_evidence_sources.supported_claims']);
 const incidentFields = new Set(['incident_type', 'title', 'description', 'evidence_level', 'evidence_level_reason']);
 const impactFields = new Set(['impact_description', 'integrity_impacted', 'data_impacted']);
 const enumCasts: Record<string, string> = { incident_type: '::incident_type', evidence_level: '::evidence_level' };
-const correctedAt = '2026-12-22T18:00:00Z';
+const correctedAt = '2026-12-22T19:00:00Z';
 const digest = (value: string) => createHash('sha256').update(value).digest('hex');
 
 export async function loadCorrections() {
-	return ((await Bun.file(file).json()) as { corrections: Correction[] }).corrections;
+	return (await Bun.file(file).json()) as { corrections: Correction[]; rows: RowChange[] };
 }
 
 async function updateOne(tx: Transaction, sql: string, params: unknown[], label: string) {
@@ -43,7 +56,7 @@ async function updateOne(tx: Transaction, sql: string, params: unknown[], label:
 	assert.equal(rows.length, 1, `${label}: the stored value is not the expected previous value`);
 }
 
-/** Returns the row keys the corrections touch, by table, for the caller to verify. */
+/** Returns the row keys the corrections touch and the number of rows added, by table, for the caller to verify. */
 export async function applyCorrections(db: PGlite) {
 	const touched = new Map<string, Set<string>>();
 	const touch = (table: string, id: string) => {
@@ -51,7 +64,9 @@ export async function applyCorrections(db: PGlite) {
 		ids.add(id);
 		touched.set(table, ids);
 	};
-	const corrections = await loadCorrections();
+	const { corrections, rows: rowChanges } = await loadCorrections();
+	const { rows: additions } = (await Bun.file(additionsFile).json()) as Additions;
+	const added = new Map<string, number>();
 	await db.transaction(async (tx) => {
 		for (const c of corrections) {
 			const label = c.incident;
@@ -128,6 +143,36 @@ export async function applyCorrections(db: PGlite) {
 				touch('incident_evidence_sources', s.id);
 			}
 		}
+		for (const r of rowChanges) {
+			const label = `${r.table} ${r.id} ${r.field}`;
+			assert.ok(rowFields.has(`${r.table}.${r.field}`), `${label}: cannot be corrected`);
+			assert.ok(r.reason, `${label}: a correction needs a reason`);
+			await updateOne(
+				tx,
+				`UPDATE ${r.table} SET ${r.field} = (jsonb_populate_record(NULL::${r.table}, jsonb_build_object('${r.field}', $2::jsonb))).${r.field}, updated_at = $4
+				WHERE id = $1 AND to_jsonb(${r.field}) = $3::jsonb`,
+				[r.id, JSON.stringify(r.to), JSON.stringify(r.from), correctedAt],
+				label
+			);
+			touch(r.table, r.id);
+			if (r.translation) {
+				await updateOne(
+					tx,
+					'UPDATE record_translations SET source_hash = $2, source_text = $3, translated_text = $4, updated_at = $7 WHERE id = $1 AND record_id = $5 AND field_name = $6',
+					[r.translation.id, digest(String(r.to)), r.to, r.translation.en, r.id, r.field, correctedAt],
+					`${label} translation`
+				);
+				touch('record_translations', r.translation.id);
+			}
+		}
+		for (const [table, rows] of Object.entries(additions)) {
+			assert.match(table, /^[a-z_]+$/);
+			for (const row of rows) {
+				const columns = Object.keys(row).map((c) => `"${c}"`).join(', ');
+				await tx.query(`INSERT INTO ${table} (${columns}) SELECT ${columns} FROM jsonb_populate_record(NULL::${table}, $1::jsonb)`, [JSON.stringify(row)]);
+			}
+			if (rows.length) added.set(table, rows.length);
+		}
 		// GUIDE.md §4: the level must be backed by a source of the required origin.
 		const { rows: broken } = await tx.query<{ id: string }>(`
 			SELECT i.id FROM incidents i JOIN main_registry_incidents m ON m.id = i.id
@@ -149,7 +194,7 @@ export async function applyCorrections(db: PGlite) {
 				ELSE c.category = 'other' END`);
 		assert.deepEqual(pairs.map((r) => r.id), [], 'Public type and primary RSIT pair do not match');
 	});
-	return touched;
+	return { touched, added };
 }
 
 if (import.meta.main) {
@@ -157,9 +202,9 @@ if (import.meta.main) {
 	if (!input || !output || input === output) throw new Error('Usage: base-corrections/apply.ts INPUT OUTPUT');
 	const db = await PGlite.create({ loadDataDir: new Blob([await Bun.file(input).arrayBuffer()]) });
 	await db.exec('SET search_path TO public, drizzle');
-	const touched = await applyCorrections(db);
+	const { touched, added } = await applyCorrections(db);
 	await Bun.write(output, await db.dumpDataDir('gzip'));
 	await db.close();
-	console.log(JSON.stringify(Object.fromEntries([...touched].map(([table, ids]) => [table, ids.size]))));
+	console.log(JSON.stringify({ corrected: Object.fromEntries([...touched].map(([table, ids]) => [table, ids.size])), added: Object.fromEntries(added) }));
 	process.exit(0);
 }
