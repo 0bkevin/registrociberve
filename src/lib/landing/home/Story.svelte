@@ -434,6 +434,8 @@
 	// The lens: dots near the pointer swell and part, easing in and out.
 	const lens = { x: 0, y: 0, tx: 0, ty: 0, k: 0, on: false };
 	const LENS_R = 74;
+	/** Room between the pinned chart and a step's heading after a jump, on small screens. */
+	const STEP_GAP = 52;
 
 	let lastKey = '';
 	$effect(() => {
@@ -553,14 +555,20 @@
 			if (Math.abs(tt - t) > 0.004 || (tt === 1 && t !== 1) || (tt === 0 && t !== 0)) t = tt;
 
 			const wide = vw >= 1024;
-			const trigger = vh * (wide ? 0.66 : 0.8);
+			// A step starts when its mark crosses this line, and its bar fills until
+			// the next mark does, so every bar runs from empty to full.
+			const trigger = wide ? vh * 0.58 : (chartEl?.offsetHeight ?? vh * 0.46) + STEP_GAP + 28;
+			const marks = stepEls.map((el) => {
+				if (!el) return Infinity;
+				const r = (wide ? (el.firstElementChild ?? el) : el).getBoundingClientRect();
+				return wide ? r.top + r.height / 2 : r.top;
+			});
+			const bottom = story?.bottom ?? 0;
+			marks.push(wide ? bottom - (vh - trigger) : bottom);
 			let a = 0;
-			const prog = stepEls.map((el, k) => {
-				if (!el) return 0;
-				const r = el.getBoundingClientRect();
-				const c = wide ? (el.firstElementChild ?? el).getBoundingClientRect() : r;
-				if ((wide ? c.top + c.height / 2 : r.top) < trigger) a = k;
-				return clamp01((trigger - r.top) / r.height);
+			const prog = stepEls.map((_, k) => {
+				if (marks[k] < trigger) a = k;
+				return clamp01((trigger - marks[k]) / Math.max(1, marks[k + 1] - marks[k]));
 			});
 			if (a !== active) {
 				active = a;
@@ -757,11 +765,11 @@
 		const el = stepEls[k];
 		if (!el) return;
 		if (window.innerWidth >= 1024) {
-			el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+			(el.firstElementChild ?? el).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
 			return;
 		}
 		const chartH = chartEl?.getBoundingClientRect().height ?? Math.round(window.innerHeight * 0.46);
-		const top = el.getBoundingClientRect().top + window.scrollY - chartH - 12;
+		const top = el.getBoundingClientRect().top + window.scrollY - chartH - STEP_GAP;
 		window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
 	};
 	const labelsOpacity = $derived(clamp01((t - 0.82) / 0.18));
@@ -849,7 +857,7 @@
 			<ol class="relative lg:col-start-1 lg:row-start-1">
 				{#each steps as s, k (s.id)}
 					{@const c = copy[k]}
-					<li bind:this={stepEls[k]} class="flex min-h-[68svh] flex-col justify-start pt-6 pb-14 lg:min-h-[96svh] lg:justify-center lg:py-16 {k === steps.length - 1 ? 'lg:min-h-[110svh]' : ''}">
+					<li bind:this={stepEls[k]} class="flex min-h-[68svh] flex-col justify-start pt-6 pb-14 lg:min-h-[96svh] lg:justify-center lg:py-16 {k === steps.length - 1 ? 'lg:min-h-[140svh] lg:pb-[calc(4rem+44svh)]' : ''}">
 						<div class="step transition-opacity duration-300 {active === k ? 'opacity-100' : 'lg:opacity-20'}">
 							<p class="relative flex items-center gap-3 text-xs font-semibold text-brand">
 								<Node on={active === k} />
