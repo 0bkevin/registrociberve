@@ -17,7 +17,7 @@
 	import Hero from './Hero.svelte';
 	import Rail from './Rail.svelte';
 	import Node from './Node.svelte';
-	import { columnsLayout, rowsLayout, type Group, type Layout } from './layouts';
+	import { columnsLayout, ledgerLayout, rowsLayout, type Group, type Layout } from './layouts';
 	import { sampleWord, type Wordmark } from './wordmark';
 	import { colorResolver } from './color';
 
@@ -274,9 +274,17 @@
 
 	let W = $state(0);
 	let H = $state(0);
+	/** Below this width the story is one pinned scene instead of two columns. */
+	let narrow = $state(false);
 	const layouts = $derived<Layout[]>(
 		W > 0 && H > 0
-			? steps.map((s) => (s.kind === 'columns' ? columnsLayout(N, s.groups, W, H, 14) : rowsLayout(N, s.groups, W, H, W < 500 ? 11 : 18)))
+			? steps.map((s) =>
+					s.kind === 'columns'
+						? columnsLayout(N, s.groups, W, H, 14)
+						: narrow
+							? ledgerLayout(N, s.groups, W, H, 15)
+							: rowsLayout(N, s.groups, W, H, 18)
+				)
 			: []
 	);
 	let active = $state(0);
@@ -310,6 +318,8 @@
 	let wordEl = $state<HTMLElement | null>(null);
 	let storyEl = $state<HTMLElement | null>(null);
 	let boxEl = $state<HTMLElement | null>(null);
+	let innerEl = $state<HTMLElement | null>(null);
+	let stageEl = $state<HTMLElement | null>(null);
 	let canvasEl = $state<HTMLCanvasElement | null>(null);
 	let stepEls = $state<HTMLElement[]>([]);
 	let reduced = false;
@@ -449,8 +459,6 @@
 	// The lens: dots near the pointer swell and part, easing in and out.
 	const lens = { x: 0, y: 0, tx: 0, ty: 0, k: 0, on: false };
 	const LENS_R = 74;
-	/** Room between the pinned chart and a step's heading after a jump, on small screens. */
-	const STEP_GAP = 52;
 
 	let lastKey = '';
 	$effect(() => {
@@ -472,6 +480,10 @@
 
 	onMount(() => {
 		reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const narrowQuery = window.matchMedia('(max-width: 1023px)');
+		const onNarrow = () => (narrow = narrowQuery.matches);
+		onNarrow();
+		narrowQuery.addEventListener('change', onNarrow);
 		res = colorResolver();
 		alloc(N);
 		paintHero();
@@ -569,17 +581,22 @@
 			else lens.k = 0;
 			if (Math.abs(tt - t) > 0.004 || (tt === 1 && t !== 1) || (tt === 0 && t !== 0)) t = tt;
 
-			const wide = vw >= 1024;
 			// A step starts when its mark crosses this line, and its bar fills until
 			// the next mark does, so every bar runs from empty to full.
-			const trigger = wide ? vh * 0.58 : (chartEl?.offsetHeight ?? vh * 0.46) + STEP_GAP + 28;
-			const marks = stepEls.map((el) => {
-				if (!el) return Infinity;
-				const r = (wide ? (el.firstElementChild ?? el) : el).getBoundingClientRect();
-				return wide ? r.top + r.height / 2 : r.top;
-			});
-			const bottom = story?.bottom ?? 0;
-			marks.push(wide ? bottom - (vh - trigger) : bottom);
+			let trigger = vh * 0.58;
+			let marks: number[];
+			if (narrow) {
+				const { top, len } = scene();
+				trigger = 1;
+				marks = Array.from({ length: steps.length + 1 }, (_, k) => top + k * len);
+			} else {
+				marks = stepEls.map((el) => {
+					if (!el) return Infinity;
+					const r = (el.firstElementChild ?? el).getBoundingClientRect();
+					return r.top + r.height / 2;
+				});
+				marks.push((story?.bottom ?? 0) - (vh - trigger));
+			}
 			let a = 0;
 			const prog = stepEls.map((_, k) => {
 				if (marks[k] < trigger) a = k;
@@ -686,6 +703,7 @@
 			wake = () => {};
 			window.removeEventListener('resize', onResize);
 			window.removeEventListener('scroll', onScroll);
+			narrowQuery.removeEventListener('change', onNarrow);
 			ro.disconnect();
 			mo.disconnect();
 			io.disconnect();
@@ -776,17 +794,45 @@
 	const ariaFor = (s: Step) => `${s.label}: ${s.groups.map((g) => `${g.label || l.L('incidentes', 'incidents')} ${g.items.length}`).join(', ')}.`;
 	const showYear = (k: string, gi: number, n: number, w: number) =>
 		w >= 26 || gi === 0 || gi === n - 1 || (Number(k) % 5 === 0 && n - 1 - gi >= 3 && gi >= 3);
-	let chartEl = $state<HTMLElement | null>(null);
+	/** Where the pinned scene starts in the viewport and how far each step scrolls. */
+	const scene = () => {
+		const r = innerEl?.getBoundingClientRect();
+		return r ? { top: r.top, len: (r.height - (stageEl?.offsetHeight ?? 0)) / steps.length } : { top: 0, len: 1 };
+	};
 	const goStep = (k: number) => {
-		const el = stepEls[k];
-		if (!el) return;
-		if (window.innerWidth >= 1024) {
-			(el.firstElementChild ?? el).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-			return;
-		}
-		const chartH = chartEl?.getBoundingClientRect().height ?? Math.round(window.innerHeight * 0.46);
-		const top = el.getBoundingClientRect().top + window.scrollY - chartH - STEP_GAP;
-		window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
+		const behavior = reduced ? 'auto' : 'smooth';
+		if (narrow) {
+			const { top, len } = scene();
+			window.scrollTo({ top: window.scrollY + top + (k + 0.08) * len, behavior });
+		} else stepEls[k]?.firstElementChild?.scrollIntoView({ behavior, block: 'center' });
+	};
+
+	// Swiping sideways on the pinned scene moves one step, as tapping a tab does.
+	let touch: { x: number; y: number } | null = null;
+	function swipeStart(e: TouchEvent) {
+		const { clientX: x, clientY: y } = e.touches[0];
+		const scrolls = e.target instanceof Element && e.target.closest('.legend');
+		// The left edge belongs to the browser's back gesture.
+		touch = !narrow || e.touches.length > 1 || x < 24 || scrolls ? null : { x, y };
+	}
+	function swipeEnd(e: TouchEvent) {
+		if (!touch) return;
+		const dx = e.changedTouches[0].clientX - touch.x;
+		const dy = e.changedTouches[0].clientY - touch.y;
+		touch = null;
+		if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+		const next = active - Math.sign(dx);
+		if (next < 0 || next >= steps.length) return;
+		hover = null;
+		goStep(next);
+	}
+	const swipeable = (el: HTMLElement) => {
+		el.addEventListener('touchstart', swipeStart, { passive: true });
+		el.addEventListener('touchend', swipeEnd, { passive: true });
+		return () => {
+			el.removeEventListener('touchstart', swipeStart);
+			el.removeEventListener('touchend', swipeEnd);
+		};
 	};
 	const labelsOpacity = $derived(clamp01((t - 0.82) / 0.18));
 </script>
@@ -795,126 +841,132 @@
 
 <Rail>
 	<section bind:this={storyEl} class="story mx-auto max-w-6xl px-5 sm:px-6">
-		<div class="inner lg:grid lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-x-12">
-			<div bind:this={chartEl} class="chart sticky z-10 flex h-[46svh] flex-col border-b border-border/60 bg-background pt-3 pb-2 sm:h-[48svh] lg:col-start-2 lg:row-start-1 lg:h-svh lg:self-start lg:border-b-0 lg:pt-20 lg:pb-10">
-				<nav aria-label={l.L('Pasos', 'Steps')} class="grid grid-cols-5 gap-1.5 sm:gap-3">
-					{#each steps as s, k (s.id)}
-						<button type="button" class="group flex min-h-[44px] min-w-0 flex-col justify-center text-left outline-none transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]" onclick={() => goStep(k)} aria-current={active === k ? 'step' : undefined}>
-							<span class="block truncate text-[10px] font-semibold transition-colors sm:text-xs {active === k ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground'}">
-								<span class="tnum hidden opacity-50 sm:inline">0{k + 1}&nbsp;</span>{s.short}
-							</span>
-							<span class="mt-1.5 block h-[3px] overflow-hidden rounded-full bg-border group-focus-visible:ring-2 group-focus-visible:ring-ring">
-								<span class="block h-full origin-left rounded-full bg-brand" style="transform: scaleX({k < active ? 1 : k === active ? Math.max(0.06, progress[k]) : 0})"></span>
-							</span>
-						</button>
-					{/each}
-				</nav>
-				<div class="mt-1.5 flex h-5 items-baseline justify-between gap-3 text-xs sm:mt-3" style="opacity: {labelsOpacity}">
-					{#key step.id}
-						<p class="caption font-semibold text-foreground">{step.label}</p>
-					{/key}
-					<p class="tnum text-muted-foreground">{l.fmt(N)} · {l.L('1 punto = 1 incidente', '1 dot = 1 incident')}</p>
-				</div>
-				<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_no_noninteractive_element_interactions -->
-				<div
-					bind:this={boxEl}
-					bind:clientWidth={W}
-					bind:clientHeight={H}
-					class="relative mt-1.5 min-h-0 flex-1 sm:mt-2 {hover?.where === 'chart' ? 'cursor-pointer' : ''}"
-					role="img"
-					aria-label={ariaFor(step)}
-					onpointermove={pickChart}
-					onpointerdown={pickChart}
-					onpointerleave={(e) => {
-						if (e.pointerType !== 'mouse' || hover?.where !== 'chart') return;
-						hover = null;
-						wake();
-					}}
-					onclick={open}
-				>
-					{#if lay}
-						{#key `${step.id}-${W}-${H}`}
-							<div class="labels pointer-events-none absolute inset-0" style="opacity: {labelsOpacity}">
-								{#if lay.kind === 'columns'}
-									{#each lay.boxes as b, gi (b.key)}
-										{@const g = step.groups[gi]}
-										<span class="tnum absolute -translate-x-1/2 -translate-y-full text-[10px] font-semibold sm:text-[11px] {g.key === peak?.key ? 'text-foreground' : 'text-muted-foreground'}" style="left: {b.tx}px; top: {b.ty}px">{g.items.length}</span>
-										{#if showYear(g.key, gi, lay.boxes.length, b.w)}
-											<a href={g.href} class="pointer-events-auto tnum absolute -translate-x-1/2 text-[10px] font-semibold whitespace-nowrap text-muted-foreground outline-none hover:text-brand focus-visible:text-brand sm:text-[11px]" style="left: {b.x}px; top: {b.y}px">{b.w >= 26 || gi === 0 || gi === lay.boxes.length - 1 || g.key === 'undated' ? g.label : `’${g.label.slice(2)}`}</a>
-										{/if}
-									{/each}
-									{#if lay.base}<span class="absolute inset-x-0 h-px bg-border" style="top: {lay.base + 3}px"></span>{/if}
-								{:else}
-									{#each lay.boxes as b, gi (b.key)}
-										{@const g = step.groups[gi]}
-										<!-- svelte-ignore a11y_no_static_element_interactions -->
-										<svelte:element
-											this={g.href ? 'a' : 'button'}
-											href={g.href}
-											type={g.href ? undefined : 'button'}
-											class="pointer-events-auto absolute flex max-w-full items-baseline gap-1.5 rounded text-[11px] leading-none font-semibold text-foreground outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-ring sm:gap-2 sm:text-[13px]"
-											style="left: {b.x}px; top: {b.y}px"
-											onclick={g.href ? undefined : () => togglePin({ by: 'group', key: g.key })}
-											{...peeks({ by: 'group', key: g.key })}
-										>
-											<span class="truncate">{g.label}</span>
-											<span class="tnum font-normal text-muted-foreground">{l.fmt(g.items.length)} · {share(g.items.length)}</span>
-										</svelte:element>
-									{/each}
-								{/if}
-							</div>
+		<div bind:this={innerEl} class="inner lg:grid lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-x-12">
+			<div bind:this={stageEl} class="stage" {@attach swipeable}>
+				<div class="chart lg:sticky lg:top-0 lg:z-10 lg:col-start-2 lg:row-start-1 lg:flex lg:h-svh lg:flex-col lg:self-start lg:bg-background lg:pt-20 lg:pb-10">
+					<nav aria-label={l.L('Pasos', 'Steps')} class="tabs grid grid-cols-5 gap-1.5 sm:gap-3">
+						{#each steps as s, k (s.id)}
+							<button type="button" class="group flex min-h-[44px] min-w-0 flex-col justify-center text-left outline-none transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]" onclick={() => goStep(k)} aria-current={active === k ? 'step' : undefined}>
+								<span class="block truncate text-[11px] font-semibold transition-colors sm:text-xs {active === k ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground'}">
+									<span class="tnum hidden opacity-50 sm:inline">0{k + 1}&nbsp;</span>{s.short}
+								</span>
+								<span class="mt-1.5 block h-[3px] overflow-hidden rounded-full bg-border group-focus-visible:ring-2 group-focus-visible:ring-ring">
+									<span class="block h-full origin-left rounded-full bg-brand" style="transform: scaleX({k < active ? 1 : k === active ? Math.max(0.06, progress[k]) : 0})"></span>
+								</span>
+							</button>
+						{/each}
+					</nav>
+					<div class="cap flex h-5 items-baseline justify-between gap-3 text-xs lg:mt-3" style="opacity: {labelsOpacity}">
+						{#key step.id}
+							<p class="caption font-semibold text-foreground">{step.label}</p>
 						{/key}
-					{/if}
-				</div>
-			</div>
-
-			<ol class="relative lg:col-start-1 lg:row-start-1">
-				{#each steps as s, k (s.id)}
-					{@const c = copy[k]}
-					<li bind:this={stepEls[k]} class="flex min-h-[68svh] flex-col justify-start pt-6 pb-14 lg:min-h-[96svh] lg:justify-center lg:py-16 {k === steps.length - 1 ? 'lg:min-h-[140svh] lg:pb-[calc(4rem+44svh)]' : ''}">
-						<div class="step transition-opacity duration-300 {active === k ? 'opacity-100' : 'lg:opacity-20'}">
-							<p class="relative flex items-center gap-3 text-xs font-semibold text-brand">
-								<Node on={active === k} />
-								<span class="tnum">0{k + 1}</span>
-								<span class="h-px w-8 bg-brand/40"></span>
-								<span>{s.label}</span>
-							</p>
-							<p class="figure-num tnum mt-5 text-[clamp(4.5rem,9vw,8.5rem)] leading-[0.82] font-bold tracking-[-0.05em] text-foreground">{c.fig}</p>
-							<p class="mt-4 text-lg leading-snug font-semibold text-foreground">{c.text}</p>
-							<p class="mt-2 text-sm leading-relaxed text-muted-foreground">{c.sub}</p>
-							{#if c.facts.length}
-								<dl class="mt-5 space-y-2 border-t border-border pt-3.5 text-xs">
-									{#each c.facts as fact (fact.label)}
-										<div class="flex items-baseline justify-between gap-3">
-											<dt class="text-muted-foreground">{fact.label}</dt>
-											<dd class="tnum text-right font-semibold text-foreground">{fact.value}</dd>
-										</div>
-									{/each}
-								</dl>
-							{/if}
-							{#if s.legend}
-								<ul class="mt-5 flex flex-wrap gap-1.5">
-									{#each catLegend as cat (cat.key)}
-										<li>
-											<button
-												type="button"
-												aria-pressed={pin?.by === 'cat' && pin.key === cat.key}
-												class="inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 py-1 text-xs transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring {focus?.key === cat.key ? 'bg-foreground text-background' : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'}"
-												onclick={() => togglePin({ by: 'cat', key: cat.key })}
-												{...peeks({ by: 'cat', key: cat.key })}
+						<p class="tnum text-muted-foreground">{l.fmt(N)} · {l.L('1 punto = 1 incidente', '1 dot = 1 incident')}</p>
+					</div>
+					<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_no_noninteractive_element_interactions -->
+					<div
+						bind:this={boxEl}
+						bind:clientWidth={W}
+						bind:clientHeight={H}
+						class="box relative min-h-0 lg:mt-2 lg:flex-1 {hover?.where === 'chart' ? 'cursor-pointer' : ''}"
+						role="img"
+						aria-label={ariaFor(step)}
+						onpointermove={pickChart}
+						onpointerdown={pickChart}
+						onpointerleave={(e) => {
+							if (e.pointerType !== 'mouse' || hover?.where !== 'chart') return;
+							hover = null;
+							wake();
+						}}
+						onclick={open}
+					>
+						{#if lay}
+							{#key `${step.id}-${W}-${H}`}
+								<div class="labels pointer-events-none absolute inset-0" style="opacity: {labelsOpacity}">
+									{#if lay.kind === 'columns'}
+										{#each lay.boxes as b, gi (b.key)}
+											{@const g = step.groups[gi]}
+											<span class="tnum absolute -translate-x-1/2 -translate-y-full text-[10px] font-semibold sm:text-[11px] {g.key === peak?.key ? 'text-foreground' : 'text-muted-foreground'}" style="left: {b.tx}px; top: {b.ty}px">{g.items.length}</span>
+											{#if showYear(g.key, gi, lay.boxes.length, b.w)}
+												<a href={g.href} class="pointer-events-auto tnum absolute -translate-x-1/2 text-[10px] font-semibold whitespace-nowrap text-muted-foreground outline-none hover:text-brand focus-visible:text-brand sm:text-[11px]" style="left: {b.x}px; top: {b.y}px">{b.w >= 26 || gi === 0 || gi === lay.boxes.length - 1 || g.key === 'undated' ? g.label : `’${g.label.slice(2)}`}</a>
+											{/if}
+										{/each}
+										{#if lay.base}<span class="absolute inset-x-0 h-px bg-border" style="top: {lay.base + 3}px"></span>{/if}
+									{:else}
+										{#each lay.boxes as b, gi (b.key)}
+											{@const g = step.groups[gi]}
+											<!-- svelte-ignore a11y_no_static_element_interactions -->
+											<svelte:element
+												this={g.href ? 'a' : 'button'}
+												href={g.href}
+												type={g.href ? undefined : 'button'}
+												class="absolute flex max-w-full items-baseline gap-1.5 rounded font-semibold text-foreground outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-ring {lay.kind === 'ledger' ? `text-left text-[13px] leading-4 *:pointer-events-auto ${lay.stacked ? 'flex-col !gap-0' : ''}` : 'pointer-events-auto text-[13px] leading-none lg:gap-2'}"
+												style="left: {b.x}px; top: {b.y}px{lay.kind === 'ledger' ? '; right: 0' : ''}"
+												onclick={g.href ? undefined : () => togglePin({ by: 'group', key: g.key })}
+												{...peeks({ by: 'group', key: g.key })}
 											>
-												<span class="size-2 rounded-full" style="background: {cat.color}"></span>
-												{cat.label}
-											</button>
-										</li>
-									{/each}
-								</ul>
-							{/if}
-							<a href={c.link.href} class="{textLink} mt-6">{c.link.text}<ArrowRight class="size-4 transition-transform group-hover:translate-x-0.5" /></a>
-						</div>
-					</li>
-				{/each}
-			</ol>
+												<span class={lay.kind === 'ledger' ? '' : 'truncate'} style={lay.kind === 'ledger' ? `width: ${b.w}px` : undefined}>{g.label}</span>
+												<span class="tnum font-normal text-muted-foreground {lay.kind === 'ledger' ? `text-xs leading-4 ${lay.stacked ? '' : 'ml-auto'}` : ''}">{l.fmt(g.items.length)} · {share(g.items.length)}</span>
+											</svelte:element>
+										{/each}
+									{/if}
+								</div>
+							{/key}
+						{/if}
+					</div>
+				</div>
+
+				<ol class="lg:relative lg:col-start-1 lg:row-start-1">
+					{#each steps as s, k (s.id)}
+						{@const c = copy[k]}
+						<li bind:this={stepEls[k]} class="lg:flex lg:min-h-[96svh] lg:flex-col lg:justify-center lg:py-16 {k === steps.length - 1 ? 'lg:min-h-[140svh] lg:pb-[calc(4rem+44svh)]' : ''}">
+							<div class="step" class:on={active === k} class:past={k < active}>
+								<div class="part head">
+									<p class="eyebrow relative flex items-center gap-3 text-xs font-semibold text-brand">
+										<Node on={active === k} />
+										<span class="tnum">0{k + 1}</span>
+										<span class="h-px w-8 bg-brand/40"></span>
+										<span>{s.label}</span>
+									</p>
+									<p class="figure-num tnum fig text-[clamp(4.5rem,9vw,8.5rem)] leading-[0.82] lg:mt-5 font-bold tracking-[-0.05em] text-foreground">{c.fig}</p>
+									<p class="say text-lg leading-snug lg:mt-4 font-semibold text-foreground">{c.text}</p>
+									<p class="sub text-sm leading-relaxed text-muted-foreground lg:mt-2">{c.sub}</p>
+								</div>
+								<div class="part foot">
+									{#if c.facts.length}
+										<dl class="facts text-xs lg:mt-5 lg:space-y-2 lg:border-t lg:border-border lg:pt-3.5">
+											{#each c.facts as fact (fact.label)}
+												<div class="lg:flex lg:items-baseline lg:justify-between lg:gap-3">
+													<dt class="text-muted-foreground">{fact.label}</dt>
+													<dd class="tnum font-semibold lg:text-right text-foreground">{fact.value}</dd>
+												</div>
+											{/each}
+										</dl>
+									{/if}
+									{#if s.legend}
+										<ul class="legend flex gap-1.5 lg:mt-5 lg:flex-wrap">
+											{#each catLegend as cat (cat.key)}
+												<li>
+													<button
+														type="button"
+														aria-pressed={pin?.by === 'cat' && pin.key === cat.key}
+														class="inline-flex min-h-[34px] items-center gap-1.5 rounded-full whitespace-nowrap px-3 py-1 text-xs transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring {focus?.key === cat.key ? 'bg-foreground text-background' : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'}"
+														onclick={() => togglePin({ by: 'cat', key: cat.key })}
+														{...peeks({ by: 'cat', key: cat.key })}
+													>
+														<span class="size-2 rounded-full" style="background: {cat.color}"></span>
+														{cat.label}
+													</button>
+												</li>
+											{/each}
+										</ul>
+									{/if}
+									<a href={c.link.href} class="{textLink} lg:mt-6">{c.link.text}<ArrowRight class="size-4 transition-transform group-hover:translate-x-0.5" /></a>
+								</div>
+							</div>
+						</li>
+					{/each}
+				</ol>
+			</div>
 		</div>
 	</section>
 	{@render children?.()}
@@ -949,21 +1001,179 @@
 {/if}
 
 <style>
-	.inner {
-		padding-left: var(--rail-w);
-	}
-	.chart {
-		top: var(--pin);
-		transition: top 300ms var(--ease-out);
-		margin-left: calc(-1 * (var(--rail-w) + var(--px)));
-		margin-right: calc(-1 * var(--px));
-		padding-inline: var(--px);
-	}
 	@media (min-width: 1024px) {
-		.chart {
+		.inner {
+			padding-left: var(--rail-w);
+		}
+		.stage {
+			display: contents;
+		}
+		.step {
+			opacity: 0.2;
+			transition: opacity 300ms ease;
+		}
+		.step.on {
+			opacity: 1;
+		}
+	}
+	/*
+	 * Narrow screens: one pinned scene per step. Headline, chart and facts share
+	 * the viewport and change together while the page scrolls underneath, so no
+	 * text is ever cut by the chart.
+	 */
+	@media (max-width: 1023px) {
+		.inner {
+			height: calc(100svh + 5 * 62svh);
+		}
+		.stage {
+			position: sticky;
 			top: 0;
-			margin: 0;
-			padding-inline: 0;
+			z-index: 10;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+			height: 100svh;
+			margin-inline: calc(-1 * var(--px));
+			padding: 0.5rem var(--px) 2.4rem;
+			background: var(--background);
+			/* Covers the strip a collapsed browser toolbar uncovers. */
+			box-shadow: 0 5rem 0 var(--background);
+			/* Makes room for the navbar, which returns when scrolling up. */
+			transform: translateY(calc(var(--pin) * 0.74));
+			transition: transform 300ms var(--ease-out);
+			touch-action: pan-y pinch-zoom;
+		}
+		.chart,
+		ol,
+		li,
+		.step {
+			display: contents;
+		}
+		.tabs {
+			grid-row: 1;
+		}
+		.part {
+			grid-column: 1;
+			opacity: 0;
+			visibility: hidden;
+			transform: translateY(14px);
+			transition:
+				opacity 120ms ease,
+				transform 120ms ease,
+				visibility 0s 120ms;
+		}
+		.past .part {
+			transform: translateY(-14px);
+		}
+		.on .part {
+			opacity: 1;
+			visibility: visible;
+			transform: none;
+			transition:
+				opacity 280ms var(--ease-out) 100ms,
+				transform 420ms var(--ease-out) 100ms,
+				visibility 0s 100ms;
+		}
+		.head {
+			grid-row: 2;
+			display: grid;
+			grid-template-columns: auto minmax(0, 1fr);
+			align-content: start;
+			align-items: end;
+			column-gap: 1rem;
+			margin-top: 1rem;
+		}
+		.eyebrow {
+			display: none;
+		}
+		.fig {
+			font-size: clamp(3.6rem, 19vw, 6.5rem);
+		}
+		.say {
+			font-size: clamp(1.0625rem, 4.2vw, 1.375rem);
+			line-height: 1.18;
+			text-wrap: balance;
+		}
+		.sub {
+			grid-column: 1 / -1;
+			margin-top: 0.8rem;
+			font-size: clamp(0.875rem, 2.4vw, 1rem);
+			line-height: 1.4;
+			text-wrap: pretty;
+		}
+		.cap {
+			grid-row: 3;
+			height: auto;
+			margin-top: 0.9rem;
+			border-top: 1px solid var(--border);
+			padding-top: 0.6rem;
+		}
+		.box {
+			grid-row: 4;
+			margin-top: 0.75rem;
+		}
+		.foot {
+			grid-row: 5;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			margin-top: 0.75rem;
+		}
+		.facts {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			column-gap: 1rem;
+			border-top: 1px solid var(--border);
+			padding-top: 0.6rem;
+		}
+		.legend {
+			order: -1;
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			scrollbar-width: none;
+			margin-inline: calc(-1 * var(--px));
+			padding: 0 var(--px) 0.7rem;
+			mask-image: linear-gradient(to right, transparent, #000 var(--px), #000 calc(100% - 2.5rem), transparent);
+		}
+	}
+	@media (min-width: 640px) and (max-width: 1023px) and (min-height: 601px) {
+		.stage {
+			padding-bottom: 3.5rem;
+			transform: translateY(calc(var(--pin) * 1.05));
+		}
+	}
+	/* Short phones keep the headline, the chart and the way on. */
+	@media (max-width: 1023px) and (max-height: 600px) {
+		.sub,
+		.facts {
+			display: none;
+		}
+	}
+	/* Phones on their side: headline left, chart right. */
+	@media (max-width: 1023px) and (max-height: 480px) {
+		.stage {
+			grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+			grid-template-rows: auto auto minmax(0, 1fr);
+			column-gap: 2rem;
+			padding-bottom: 0.75rem;
+		}
+		.tabs {
+			grid-column: 1 / -1;
+		}
+		.cap,
+		.legend {
+			display: none;
+		}
+		.head {
+			grid-template-columns: 1fr;
+			row-gap: 0.75rem;
+		}
+		.box {
+			grid-column: 2;
+			grid-row: 2 / span 2;
+		}
+		.foot {
+			grid-row: 3;
 		}
 	}
 	.labels {
@@ -982,8 +1192,13 @@
 		.caption {
 			animation: none;
 		}
-		.step {
+		.step,
+		.stage {
 			transition: none;
+		}
+		.part,
+		.past .part {
+			transform: none;
 		}
 	}
 </style>
