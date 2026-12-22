@@ -1,10 +1,33 @@
 /**
- * Samples a hexagonal dot grid inside a rendered word so incident `i` in date
- * order lands on point `i` along the wordmark.
+ * Where the hero's dots rest: on a hexagonal grid inside a rendered word, or on
+ * a plain grid filling a box. Incident `i` in date order lands on point `i`.
  */
 
 export type WordPoint = { x: number; y: number };
 export type Wordmark = { points: WordPoint[]; r: number; pitch: number; w: number; h: number };
+
+/** An even grid as wide as the box, with the largest spacing its height allows. */
+export function fieldGrid(el: HTMLElement, n: number): Wordmark | null {
+	const W = el.offsetWidth;
+	const H = el.offsetHeight;
+	if (!n || W < 10 || H < 10) return null;
+	const R = 0.2;
+	const pitchOf = (cols: number) => W / (cols - 1 + 2 * R);
+	const heightOf = (cols: number) => (Math.ceil(n / cols) - 1 + 2 * R) * pitchOf(cols);
+	let cols = 12;
+	while (cols < 72 && heightOf(cols) > H) cols++;
+	// A few more columns are worth it when they leave the last row full.
+	const missing = (c: number) => Math.ceil(n / c) * c - n;
+	const from = cols;
+	for (let c = from + 1; c <= from + 6; c++) if (missing(c) < missing(cols)) cols = c;
+	const pitch = pitchOf(cols);
+	const top = Math.max(0, (H - heightOf(cols)) / 2);
+	const points = Array.from({ length: n }, (_, i) => ({
+		x: ((i % cols) + R) * pitch,
+		y: top + (Math.floor(i / cols) + R) * pitch
+	}));
+	return { points, r: pitch * R, pitch, w: W, h: H };
+}
 
 export function sampleWord(el: HTMLElement, n: number): Wordmark | null {
 	const text = el.textContent?.trim() ?? '';

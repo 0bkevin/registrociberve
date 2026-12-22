@@ -18,7 +18,7 @@
 	import Rail from './Rail.svelte';
 	import Node from './Node.svelte';
 	import { columnsLayout, ledgerLayout, rowsLayout, type Group, type Layout } from './layouts';
-	import { sampleWord, type Wordmark } from './wordmark';
+	import { fieldGrid, sampleWord, type Wordmark } from './wordmark';
 	import { colorResolver } from './color';
 
 	let { data, children }: { data: LandingData; children?: Snippet } = $props();
@@ -429,12 +429,12 @@
 	function wordFrame() {
 		if (!wordEl || !word) return null;
 		const r = wordEl.getBoundingClientRect();
-		return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, up: r.height > r.width };
+		return { cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
 	}
 
 	function sample() {
 		if (!wordEl || !N) return;
-		const w = sampleWord(wordEl, N);
+		const w = 'field' in wordEl.dataset ? fieldGrid(wordEl, N) : sampleWord(wordEl, N);
 		if (!w) return;
 		const first = !word;
 		word = w;
@@ -645,8 +645,8 @@
 						const p = word!.points[i];
 						const lx = sx[i] + (p.x - sx[i]) * ik - hw;
 						const ly = sy[i] + (p.y - sy[i]) * ik - hh;
-						wx = wf!.up ? wf!.cx + ly : wf!.cx + lx;
-						wy = wf!.up ? wf!.cy - lx : wf!.cy + ly;
+						wx = wf!.cx + lx;
+						wy = wf!.cy + ly;
 						ia = ik;
 					}
 					const d0 = (i / n) * 0.45;
@@ -721,8 +721,8 @@
 		pointerType = e.pointerType;
 		const f = wordFrame();
 		if (!word || !f || t > 0.02 || !wordReady) return;
-		const x = f.up ? word.w / 2 - (e.clientY - f.cy) : e.clientX - f.cx + word.w / 2;
-		const y = f.up ? e.clientX - f.cx + word.h / 2 : e.clientY - f.cy + word.h / 2;
+		const x = e.clientX - f.cx + word.w / 2;
+		const y = e.clientY - f.cy + word.h / 2;
 		let best = -1;
 		let bd = (word.pitch * 1.1) ** 2;
 		word.points.forEach((p, i) => {

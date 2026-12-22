@@ -1,8 +1,11 @@
 <script lang="ts">
 	/**
 	 * Introductory full-viewport wine hero. The headline ends in one giant
-	 * "Venezuela", which the story's canvas writes with a dot per incident.
+	 * "Venezuela", which the story's canvas writes with a dot per incident. On
+	 * upright phones the headline is plain type and the same dots form a fine
+	 * grid that takes the height left between it and the buttons.
 	 */
+	import { MediaQuery } from 'svelte/reactivity';
 	import { ArrowDown, ArrowRight } from '@lucide/svelte';
 
 	import { localizedPath } from '$lib/seo';
@@ -23,6 +26,13 @@
 	} = $props();
 	const l = useLocale();
 
+	const upright = new MediaQuery('(max-width: 767px) and (orientation: portrait)', false);
+	let inlineEl = $state<HTMLElement | null>(null);
+	let fieldEl = $state<HTMLElement | null>(null);
+	$effect(() => {
+		wordEl = upright.current ? fieldEl : inlineEl;
+	});
+
 	const head = $derived.by(() => {
 		const h = l.t.hero.headline;
 		const i = h.lastIndexOf(' ');
@@ -36,8 +46,9 @@
 	<div class="frame relative mx-auto flex h-full w-full max-w-6xl flex-col px-5 sm:px-6">
 		<h1 class="my-auto">
 			<span class="lead rise" style="--d: 60ms">{head.lead}</span>
-			<span bind:this={wordEl} class="word"><span class="ink" class:dotted>{head.word}</span></span>
+			<span bind:this={inlineEl} class="word"><span class="ink" class:dotted>{head.word}</span></span>
 		</h1>
+		<div bind:this={fieldEl} class="field" data-field aria-hidden="true"></div>
 
 		<div class="foot rise" style="--d: 260ms">
 			<div>
@@ -121,8 +132,46 @@
 		line-height: 1.5;
 		text-wrap: pretty;
 	}
+	.field,
 	.cue {
 		display: none;
+	}
+	@media (max-width: 767px) and (orientation: portrait) {
+		.frame {
+			--top: clamp(4.25rem, 12.5svh, 5.5rem);
+			/* "ciberseguridad", the longest word, fills the line. */
+			--fs: min(var(--measure) / 6.95, 7.8svh);
+		}
+		h1 {
+			margin: 0;
+			font-size: var(--fs);
+			font-weight: 700;
+			line-height: 1.04;
+			letter-spacing: -0.045em;
+			text-wrap: balance;
+		}
+		.lead,
+		.word {
+			display: inline;
+			margin: 0;
+			padding: 0;
+			font-size: inherit;
+			line-height: inherit;
+			letter-spacing: inherit;
+		}
+		.ink,
+		.ink.dotted {
+			display: inline;
+			color: inherit;
+			clip-path: none;
+			transition: none;
+		}
+		.field {
+			display: block;
+			flex: 1;
+			min-height: 0;
+			margin-block: clamp(1.125rem, 4svh, 2.25rem);
+		}
 	}
 	@media (min-width: 768px) {
 		.lead {
