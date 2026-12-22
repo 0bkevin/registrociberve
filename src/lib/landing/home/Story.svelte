@@ -276,7 +276,7 @@
 	let H = $state(0);
 	const layouts = $derived<Layout[]>(
 		W > 0 && H > 0
-			? steps.map((s) => (s.kind === 'columns' ? columnsLayout(N, s.groups, W, H, 14) : rowsLayout(N, s.groups, W, H, W < 500 ? 11 : 14)))
+			? steps.map((s) => (s.kind === 'columns' ? columnsLayout(N, s.groups, W, H, 14) : rowsLayout(N, s.groups, W, H, W < 500 ? 11 : 18)))
 			: []
 	);
 	let active = $state(0);
@@ -326,7 +326,8 @@
 	let placed = false;
 	let res: ReturnType<typeof colorResolver> | null = null;
 
-	const MOVE = 1050;
+	const MOVE = 820;
+	const SPREAD = 240;
 	const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
 	const easeOut = (k: number) => 1 - (1 - k) ** 3;
 	const clamp01 = (k: number) => (k < 0 ? 0 : k > 1 ? 1 : k);
@@ -377,7 +378,7 @@
 				colFrom[i * 4 + c] = colCur[i * 4 + c];
 				colTo[i * 4 + c] = col[c];
 			}
-			delay[i] = Math.round((d.x / Math.max(1, layout.dots.length ? W : 1)) * 380 + (i % 7) * 14);
+			delay[i] = (d.x / Math.max(1, W)) * SPREAD + (i % 7) * 8;
 		}
 		if (instant || !placed) {
 			fx.set(tx);
@@ -391,6 +392,7 @@
 		}
 		placed = true;
 		moveStart = now;
+		wake();
 	}
 
 	function paintHero() {
@@ -421,7 +423,17 @@
 			introStart = reduced ? -1e9 : performance.now() + 120;
 			wordReady = true;
 		}
+		wake();
 	}
+
+	/*
+	 * The frame loop sleeps when nothing moves. Scrolling, resizing, pointing at
+	 * a dot or changing the arrangement wakes it.
+	 */
+	let wake = () => {};
+	// The lens: dots near the pointer swell and part, easing in and out.
+	const lens = { x: 0, y: 0, tx: 0, ty: 0, k: 0, on: false };
+	const LENS_R = 74;
 
 	let lastKey = '';
 	$effect(() => {
@@ -438,6 +450,7 @@
 		const s = step;
 		if (!s || alphaTo.length !== N) return;
 		for (let i = 0; i < N; i++) alphaTo[i] = f ? (isDim(i) ? 0.14 : 1) : 1;
+		wake();
 	});
 
 	onMount(() => {
@@ -464,6 +477,7 @@
 		document.fonts?.ready.then(() => sample());
 		const onResize = () => {
 			fit();
+			wake();
 			clearTimeout(resampleTimer);
 			resampleTimer = window.setTimeout(sample, 160);
 		};
@@ -484,6 +498,7 @@
 			res?.reset();
 			paintHero();
 			if (lay && step) retarget(lay, step, true);
+			wake();
 		});
 		mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
 
@@ -491,19 +506,50 @@
 		const io = new IntersectionObserver((entries) => {
 			for (const e of entries) seen.set(e.target, e.isIntersecting);
 			visible = [...seen.values()].some(Boolean);
-			if (visible && !raf) raf = requestAnimationFrame(frame);
+			if (visible) wake();
 		});
 		const seen = new Map<Element, boolean>();
 		if (wordEl) io.observe(wordEl.closest('section') ?? wordEl);
 		if (storyEl) io.observe(storyEl);
 
 		let raf = 0;
+		let last = 0;
+		let awakeUntil = 0;
+		// Follows the scroll position with a short lag, which turns wheel steps
+		// into one continuous fall. Direct on touch, where the finger leads.
+		let follow = -1;
+		const direct = window.matchMedia('(pointer: coarse)').matches;
+		wake = () => {
+			awakeUntil = performance.now() + 160;
+			if (raf || !visible) return;
+			last = performance.now();
+			raf = requestAnimationFrame(frame);
+		};
+		const onScroll = () => wake();
+		window.addEventListener('scroll', onScroll, { passive: true });
+
 		const frame = (now: number) => {
 			raf = 0;
+			const dt = Math.min(64, Math.max(1, now - last));
+			last = now;
+			const toward = (ms: number) => 1 - Math.exp(-dt / ms);
 			const n = cx.length;
 			const story = storyEl?.getBoundingClientRect();
 			const span = vh * 0.75;
-			const tt = story ? clamp01((span - story.top) / span) : 0;
+			const goal = story ? clamp01((span - story.top) / span) : 0;
+			follow = follow < 0 || reduced || direct ? goal : follow + (goal - follow) * toward(85);
+			if (Math.abs(goal - follow) < 0.0008) follow = goal;
+			const tt = follow;
+			let busy =
+				now < awakeUntil ||
+				tt !== goal ||
+				now - moveStart < MOVE + SPREAD + 60 ||
+				(introStart > 0 && now - introStart < 2300);
+			lens.k += ((lens.on ? 1 : 0) - lens.k) * toward(lens.on ? 110 : 160);
+			lens.x += (lens.tx - lens.x) * toward(60);
+			lens.y += (lens.ty - lens.y) * toward(60);
+			if (lens.k > 0.004) busy = true;
+			else lens.k = 0;
 			if (Math.abs(tt - t) > 0.004 || (tt === 1 && t !== 1) || (tt === 0 && t !== 0)) t = tt;
 
 			const wide = vw >= 1024;
@@ -521,7 +567,7 @@
 				hover = null;
 				focus = null;
 			}
-			if (prog.some((p, k) => Math.abs(p - progress[k]) > 0.01)) progress = prog;
+			if (prog.some((p, k) => Math.abs(p - progress[k]) > 0.004)) progress = prog;
 
 			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 			ctx.clearRect(0, 0, vw, vh);
@@ -532,7 +578,15 @@
 				const hasWord = !!(word && wf && word.points.length === n);
 				const hw = word ? word.w / 2 : 0;
 				const hh = word ? word.h / 2 : 0;
-				for (let i = 0; i < n; i++) alpha[i] += (alphaTo[i] - alpha[i]) * 0.18;
+				const fade = toward(70);
+				for (let i = 0; i < n; i++) {
+					const gap = alphaTo[i] - alpha[i];
+					if (Math.abs(gap) < 0.004) alpha[i] = alphaTo[i];
+					else {
+						alpha[i] += gap * fade;
+						busy = true;
+					}
+				}
 				let hx = 0;
 				let hy = 0;
 				let hr = 0;
@@ -555,9 +609,22 @@
 					const chx = (br?.left ?? 0) + cx[i];
 					const chy = (br?.top ?? 0) + cy[i];
 					const arc = Math.sin(Math.PI * k);
-					const x = hasWord ? wx + (chx - wx) * k + arc * jx[i] : chx;
-					const y = hasWord ? wy + (chy - wy) * k + arc * jy[i] : chy;
-					const r = hasWord ? word!.r + (cr[i] - word!.r) * k : cr[i];
+					let x = hasWord ? wx + (chx - wx) * k + arc * jx[i] : chx;
+					let y = hasWord ? wy + (chy - wy) * k + arc * jy[i] : chy;
+					let r = hasWord ? word!.r + (cr[i] - word!.r) * k : cr[i];
+					if (lens.k && k === 0) {
+						const dx = x - lens.x;
+						const dy = y - lens.y;
+						const dist = Math.hypot(dx, dy);
+						if (dist < LENS_R) {
+							const f = lens.k * (0.5 + 0.5 * Math.cos((Math.PI * dist) / LENS_R));
+							r *= 1 + 0.42 * f;
+							if (dist > 1) {
+								x += (dx / dist) * f * 7;
+								y += (dy / dist) * f * 7;
+							}
+						}
+					}
 					if (x < -20 || y < -20 || x > vw + 20 || y > vh + 20) continue;
 					const o = i * 4;
 					const mix = (c: number) => heroCol[o + c] + (colCur[o + c] - heroCol[o + c]) * k;
@@ -585,14 +652,16 @@
 					if (Math.abs(hx - hover.x) > 0.5 || Math.abs(hy - hover.y) > 0.5) hover = { ...hover, x: hx, y: hy };
 				}
 			}
-			if (visible) raf = requestAnimationFrame(frame);
+			if (visible && busy) raf = requestAnimationFrame(frame);
 		};
-		raf = requestAnimationFrame(frame);
+		wake();
 
 		return () => {
 			if (raf) cancelAnimationFrame(raf);
 			clearTimeout(resampleTimer);
+			wake = () => {};
 			window.removeEventListener('resize', onResize);
+			window.removeEventListener('scroll', onScroll);
 			ro.disconnect();
 			mo.disconnect();
 			io.disconnect();
@@ -616,7 +685,17 @@
 				best = i;
 			}
 		});
+		if (!reduced && e.pointerType === 'mouse') {
+			if (!lens.on && lens.k < 0.05) {
+				lens.x = e.clientX;
+				lens.y = e.clientY;
+			}
+			lens.tx = e.clientX;
+			lens.ty = e.clientY;
+			lens.on = true;
+		}
 		hover = best >= 0 ? { i: best, x: e.clientX, y: e.clientY, where: 'word' } : null;
+		wake();
 	}
 	function pickChart(e: PointerEvent) {
 		pointerType = e.pointerType;
@@ -634,6 +713,7 @@
 			}
 		}
 		hover = best >= 0 ? { i: best, x: e.clientX, y: e.clientY, where: 'chart' } : null;
+		wake();
 	}
 	function open() {
 		if (!hover) return;
@@ -646,7 +726,11 @@
 	$effect(() => {
 		const el = wordEl;
 		if (!el) return;
-		const leave = () => (hover = null);
+		const leave = () => {
+			hover = null;
+			lens.on = false;
+			wake();
+		};
 		el.addEventListener('pointermove', pickWord);
 		el.addEventListener('pointerdown', pickWord);
 		el.addEventListener('pointerleave', leave);
@@ -659,7 +743,9 @@
 		};
 	});
 	$effect(() => {
-		if (t > 0.02 && hover?.where === 'word') hover = null;
+		if (t <= 0.02) return;
+		lens.on = false;
+		if (hover?.where === 'word') hover = null;
 	});
 
 	const hoverIt = $derived(hover ? items[hover.i] : null);
@@ -686,7 +772,7 @@
 <Rail>
 	<section bind:this={storyEl} class="story mx-auto max-w-6xl px-5 sm:px-6">
 		<div class="inner lg:grid lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-x-12">
-			<div bind:this={chartEl} class="chart sticky top-0 z-10 flex h-[46svh] flex-col border-b border-border/60 bg-background/95 pt-3 pb-2 backdrop-blur-xs sm:h-[48svh] lg:col-start-2 lg:row-start-1 lg:h-svh lg:self-start lg:border-b-0 lg:bg-background lg:pt-20 lg:pb-10 lg:backdrop-blur-none">
+			<div bind:this={chartEl} class="chart sticky top-0 z-10 flex h-[46svh] flex-col border-b border-border/60 bg-background pt-3 pb-2 sm:h-[48svh] lg:col-start-2 lg:row-start-1 lg:h-svh lg:self-start lg:border-b-0 lg:pt-20 lg:pb-10">
 				<nav aria-label={l.L('Pasos', 'Steps')} class="grid grid-cols-5 gap-1.5 sm:gap-3">
 					{#each steps as s, k (s.id)}
 						<button type="button" class="group flex min-h-[44px] min-w-0 flex-col justify-center text-left outline-none transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97]" onclick={() => goStep(k)} aria-current={active === k ? 'step' : undefined}>
@@ -694,7 +780,7 @@
 								<span class="tnum hidden opacity-50 sm:inline">0{k + 1}&nbsp;</span>{s.short}
 							</span>
 							<span class="mt-1.5 block h-[3px] overflow-hidden rounded-full bg-border group-focus-visible:ring-2 group-focus-visible:ring-ring">
-								<span class="block h-full rounded-full bg-brand transition-[width] duration-150" style="width: {(k < active ? 1 : k === active ? Math.max(0.06, progress[k]) : 0) * 100}%"></span>
+								<span class="block h-full origin-left rounded-full bg-brand" style="transform: scaleX({k < active ? 1 : k === active ? Math.max(0.06, progress[k]) : 0})"></span>
 							</span>
 						</button>
 					{/each}
@@ -716,7 +802,9 @@
 					onpointermove={pickChart}
 					onpointerdown={pickChart}
 					onpointerleave={(e) => {
-						if (e.pointerType === 'mouse' && hover?.where === 'chart') hover = null;
+						if (e.pointerType !== 'mouse' || hover?.where !== 'chart') return;
+						hover = null;
+						wake();
 					}}
 					onclick={open}
 				>
@@ -762,7 +850,7 @@
 				{#each steps as s, k (s.id)}
 					{@const c = copy[k]}
 					<li bind:this={stepEls[k]} class="flex min-h-[68svh] flex-col justify-start pt-6 pb-14 lg:min-h-[96svh] lg:justify-center lg:py-16 {k === steps.length - 1 ? 'lg:min-h-[110svh]' : ''}">
-						<div class="step transition-[opacity,translate] duration-700 {active === k ? 'opacity-100' : 'lg:translate-y-3 lg:opacity-25'}">
+						<div class="step transition-opacity duration-300 {active === k ? 'opacity-100' : 'lg:opacity-20'}">
 							<p class="relative flex items-center gap-3 text-xs font-semibold text-brand">
 								<Node on={active === k} />
 								<span class="tnum">0{k + 1}</span>
@@ -857,10 +945,10 @@
 		}
 	}
 	.labels {
-		animation: fade-in 500ms ease 650ms both;
+		animation: fade-in 260ms var(--ease-out) 420ms both;
 	}
 	.caption {
-		animation: fade-in 400ms ease both;
+		animation: fade-in 260ms var(--ease-out) both;
 	}
 	@keyframes fade-in {
 		from {
