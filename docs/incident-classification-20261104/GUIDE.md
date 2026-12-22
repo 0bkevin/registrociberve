@@ -60,6 +60,10 @@ Availability subtypes follow the RSIT definitions:
 - `sabotage`: deliberate physical or logical sabotage, such as wiping a service or cutting infrastructure.
 - `outage`: unavailability whose cause is non-malicious or unknown, such as a power or equipment failure, or an outage reported with no attack claimed. Do not use it for claimed takedowns.
 
+An interruption that the operator attributes to its own protective measures after a failed attempt is `outage`, with the attempt as a secondary effect. An attack that the victim says it stopped without effect is type `intrusion` (`intrusion_attempts`), not `service_disruption`.
+
+A ransomware listing on a leak site with no other evidence is `data_leak`, never `malicious_code/infected_system`.
+
 Forum sellers: an account that only offers, sells, shares or "acquired" a dataset is a `facilitator`. It is a `perpetrator` only when it claims, or a source alleges, that it carried out the intrusion or extraction.
 
 Full allowed list (enforced by a CHECK constraint):
@@ -162,6 +166,9 @@ political parties, unions, religious orgs) · `individuals` (natural persons) ·
 
 - **Preserved words.** An outlet that quotes a named victim or authority verbatim, or embeds or preserves its post, counts as `victim_or_authority` for that statement.
 - **Monitors.** An established press-freedom or human-rights monitor (IPYS, Espacio Público, SNTP and similar) that documents the case after contacting the victim, but paraphrases the victim's words, counts as `independent`. A monitor that only repeats public claims counts as `relay`.
+- **Press notes.** An article that publishes the victim's press note or communiqué counts as `victim_or_authority`, even when the outlet rewords parts of it. A second-hand report that the victim "confirmed" the incident to another outlet, without its words, does not; the source keeps its own origin.
+- **Observed defacements.** An outlet that describes the altered page as its reporters saw it, transcribes the message shown or publishes a capture counts as `independent`, and one such source is enough for `corroborated`. An outlet that only cites another outlet's report is `relay`.
+- **Self-reported attempts.** When the only evidence is the affected party's statement that an attack was attempted or stopped, and no effect was observed, the level is `claimed` although the source is `victim_or_authority`. The same applies when the party's statement does not settle whether there was an intrusion at all (for example a platform suspension, or a wrong figure on its own website).
 - **Disputed cause.** When the effect is real but the cyber cause is the contested part of the record (for example a blackout blamed on an attack), the level reflects the cyber claim: `disputed`, not `confirmed`.
 
 ---
@@ -213,6 +220,18 @@ vector table stays in the database for provenance but is no longer shown.
 `context`. Adjudication may lower it (see `adjudication.json`). `high` is
 reserved for converging technical analyses and is not used yet.
 
+Rules settled when batch 9 was coded (2026-12-22), applied to old and new
+incidents alike:
+
+- **`T1531` in account takeovers** needs a source saying that the owner lost
+  access or control, had to recover the account, or that the account was
+  deleted. "Hacked" alone is not enough. It is not coded when the loss is
+  disputed or may be a platform suspension.
+- **"Fuerza bruta" for an outage** is not `T1110` unless the source mentions
+  passwords or accounts.
+- **"Ransomware" as a label** is not `T1486`; the source must say that data was
+  encrypted or locked.
+
 ## 11. Campaigns (`campaigns`, `incident_campaigns`)
 
 A campaign is a named, coordinated operation that groups several incidents
@@ -229,6 +248,11 @@ The primary RSIT pair stays as the main effect. An additional official RSIT
 pair (`taxonomy_version = '1003'`) is added only when a source reports a
 second, distinct effect of the same incident, for example a defacement that
 also published data. Confidence follows the cited source's origin, as in §10.
+
+Taking a site offline in response to an attack is containment, not a second
+effect. A hijacked account used to ask its contacts for money adds
+`fraud/masquerade`; a promotion posted from it (for example of a
+cryptocurrency) does not, unless a source calls it a fraud.
 
 ## 13. Crosswalks to external standards
 
