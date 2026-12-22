@@ -503,12 +503,17 @@
 		fit();
 
 		let resampleTimer = 0;
+		// Turning a phone settles its width a moment after the resize event.
+		const refit = () => {
+			fit();
+			sample();
+		};
 		document.fonts?.ready.then(() => sample());
 		const onResize = () => {
 			fit();
 			wake();
 			clearTimeout(resampleTimer);
-			resampleTimer = window.setTimeout(sample, 160);
+			resampleTimer = window.setTimeout(refit, 160);
 		};
 		window.addEventListener('resize', onResize);
 
@@ -519,7 +524,7 @@
 			if (size === lastSize) return;
 			lastSize = size;
 			clearTimeout(resampleTimer);
-			resampleTimer = window.setTimeout(sample, 120);
+			resampleTimer = window.setTimeout(refit, 120);
 		});
 		if (wordEl) ro.observe(wordEl);
 
