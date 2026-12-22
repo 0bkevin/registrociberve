@@ -1,3 +1,5 @@
+import { DATA_LICENSE } from '$lib/data-license';
+
 export const SITE_NAME = 'RegistroCiberVE';
 const SITE_DESCRIPTION =
 	'Registro de incidentes de ciberseguridad en Venezuela, con fechas, actores, objetivos y fuentes.';
@@ -107,6 +109,17 @@ export function createRegistryDatasetJsonLd(
 		inLanguage: schemaLanguageFor(lang),
 		creator: { '@id': `${origin}/#organization` },
 		publisher: { '@id': `${origin}/#organization` },
+		license: DATA_LICENSE.url,
+		isAccessibleForFree: true,
+		distribution: [
+			['application/stix+json', '/api/stix'],
+			['application/json', '/api/dataset'],
+			['text/csv', '/api/dataset?format=csv']
+		].map(([encodingFormat, path]) => ({
+			'@type': 'DataDownload',
+			encodingFormat,
+			contentUrl: `${origin}${path}`
+		})),
 		spatialCoverage: {
 			'@type': 'Place',
 			name: 'Venezuela'

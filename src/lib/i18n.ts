@@ -319,6 +319,9 @@ type Dict = {
 		exportsLede: string;
 		exportsItems: { label: string; format: string; href: string; description: string }[];
 		exportsNote: string;
+		exportsLicense: string;
+		exportsLicenseLink: string;
+		exportsLicenseScope: string;
 		referencesTitle: string;
 		referencesLede: string;
 		retrievedPrefix: string;
@@ -928,6 +931,10 @@ const es: Dict = {
 		],
 		exportsNote:
 			'Las exportaciones incluyen únicamente incidentes incluidos en el registro público y conservan los textos en su idioma fuente (español).',
+		exportsLicense: 'Puedes reutilizar los datos, también con fines comerciales, si citas RegistroCiberVE. Licencia:',
+		exportsLicenseLink: 'Creative Commons Atribución 4.0 (CC BY 4.0)',
+		exportsLicenseScope:
+			'La licencia no cubre los fragmentos citados ni los documentos enlazados, que pertenecen a sus titulares, ni el contenido de MITRE ATT&CK:',
 		referencesTitle: 'Referencias',
 		referencesLede: 'Fuentes usadas para la definición y la estructura metodológica (APA, 7.ª edición).',
 		retrievedPrefix: 'Recuperado el 8 de julio de 2026',
@@ -1541,6 +1548,10 @@ const en: Dict = {
 		],
 		exportsNote:
 			'Exports include only incidents included in the public registry and preserve text in its source language (Spanish).',
+		exportsLicense: 'You may reuse the data, including commercially, if you credit RegistroCiberVE. Licence:',
+		exportsLicenseLink: 'Creative Commons Attribution 4.0 (CC BY 4.0)',
+		exportsLicenseScope:
+			'The licence does not cover quoted passages or linked documents, which belong to their owners, or MITRE ATT&CK content:',
 		referencesTitle: 'References',
 		referencesLede: 'Sources used for the definition and methodological structure (APA, 7th edition).',
 		retrievedPrefix: 'Retrieved July 8, 2026',
