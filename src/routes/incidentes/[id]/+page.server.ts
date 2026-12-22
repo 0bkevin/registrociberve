@@ -141,6 +141,7 @@ type IncidentRecord = {
 		url: string | null;
 		title: string | null;
 		publisher_site: string | null;
+		archived_url: string | null;
 		published_at: string | null;
 		published_at_raw: string | null;
 		source_type: string | null;
@@ -436,6 +437,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						'url', url,
 						'title', title,
 						'publisher_site', publisher_name,
+						'archived_url', archived_url,
 						'published_at', published_at::text,
 						'published_at_raw', NULL::text,
 						'source_type', source_category,

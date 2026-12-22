@@ -195,6 +195,7 @@
 				url: string | null;
 				title: string | null;
 				publisher_site: string | null;
+				archived_url: string | null;
 				published_at: string | null;
 				published_at_raw: string | null;
 				source_type: string | null;
@@ -963,6 +964,7 @@
 						<div class="space-y-4">
 							{#each record.sources as source (source.id)}
 								{@const href = sourceHref(source.url)}
+								{@const archivedHref = sourceHref(source.archived_url)}
 								<article
 									id={`source-${source.id}`}
 									class="min-w-0 scroll-mt-24 rounded-xl border border-border bg-card p-4 wrap-anywhere sm:p-5"
@@ -990,6 +992,12 @@
 													<CalendarDays class="size-3.5 opacity-70" />
 													{formatDate(source.published_at, lang) ?? source.published_at ?? source.published_at_raw}
 												</span>
+											{/if}
+											{#if archivedHref}
+												<a href={archivedHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 underline underline-offset-4 outline-none hover:text-brand focus-visible:text-brand">
+													{lang === 'es' ? 'Copia archivada' : 'Archived copy'}
+													<ExternalLink class="size-3.5 shrink-0 opacity-70" />
+												</a>
 											{/if}
 										</div>
 									</div>
