@@ -10,6 +10,7 @@
  *
  * Text is exported in its source language (Spanish); exports are not translated.
  */
+import { ATTACK_NOTICE, ATTACK_TERMS_URL, DATA_LICENSE } from '$lib/data-license';
 import {
 	computeDataModifiedAt,
 	REGISTRY_SITE_URL,
@@ -27,7 +28,7 @@ import {
 	attackTechniqueUrl
 } from '$lib/taxonomy/crosswalks';
 
-export const DATASET_SCHEMA_VERSION = '2026-12-19';
+export const DATASET_SCHEMA_VERSION = '2026-12-22';
 
 function groupBy<T>(items: T[], key: (item: T) => string) {
 	const groups = new Map<string, T[]>();
@@ -183,6 +184,13 @@ export function buildDatasetJson(rows: RegistryExportRows, siteUrl = REGISTRY_SI
 			language: 'es',
 			methodology_url: `${siteUrl}/acerca`,
 			stix_url: `${siteUrl}/api/stix`
+		},
+		license: {
+			...DATA_LICENSE,
+			attribution: `${REGISTRY_NAME}, ${siteUrl}`,
+			excludes: 'Quoted or linked third-party material, logos and MITRE ATT&CK content',
+			attack_notice: ATTACK_NOTICE,
+			attack_terms_url: ATTACK_TERMS_URL
 		},
 		data_modified_at: computeDataModifiedAt(rows),
 		standards: {

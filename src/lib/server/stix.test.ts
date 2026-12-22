@@ -9,6 +9,7 @@ import {
 	REGISTRY_IDENTITY_ID,
 	rowsForIncident,
 	stixId,
+	LICENSE_MARKING,
 	TLP_WHITE,
 	uuidv5
 } from './stix';
@@ -203,6 +204,10 @@ describe('STIX 2.1 bundle export', () => {
 
 		const objects = bundle!.objects;
 		expect(objects[0]).toEqual(TLP_WHITE);
+		expect(objects[1]).toEqual(LICENSE_MARKING);
+		for (const object of objects.filter((o) => o.type !== 'marking-definition')) {
+			expect(object.object_marking_refs).toEqual([TLP_WHITE.id, LICENSE_MARKING.id]);
+		}
 		expect(objects.find((o) => o.id === REGISTRY_IDENTITY_ID)?.type).toBe('identity');
 
 		const incident = objects.find((o) => o.id === stixId('incident', 'inc-1'))!;
