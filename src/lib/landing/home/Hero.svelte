@@ -14,13 +14,9 @@
 	import HeroBackdrop from './HeroBackdrop.svelte';
 
 	let {
-		firstYear,
-		lastDate = null,
 		dotted = false,
 		wordEl = $bindable(null)
 	}: {
-		firstYear: string;
-		lastDate?: string | null;
 		dotted?: boolean;
 		wordEl?: HTMLElement | null;
 	} = $props();
@@ -50,18 +46,12 @@
 		</h1>
 		<div bind:this={fieldEl} class="field" data-field aria-hidden="true"></div>
 
-		<div class="foot rise" style="--d: 260ms">
-			<div>
-				<p class="lede text-hero-muted">
-					{l.L(`Incidentes documentados desde ${firstYear}, cada uno con sus fuentes.`, `Incidents documented since ${firstYear}, each with its sources.`)}
-				</p>
-				{#if lastDate}
-					<p class="mt-1.5 text-[13px] font-medium text-hero-muted/80">
-						{l.L(`Actualizado ${lastDate}`, `Updated ${lastDate}`)}
-					</p>
-				{/if}
-			</div>
-			<div class="flex flex-col gap-1.5 md:flex-row-reverse md:items-center md:gap-7">
+		<div class="rise flex items-center justify-between" style="--d: 260ms">
+			<span class="hidden items-center gap-1.5 text-xs font-semibold text-hero-muted md:inline-flex" aria-hidden="true">
+				{l.L('Desplázate', 'Scroll')}
+				<ArrowDown class="size-3.5" />
+			</span>
+			<div class="actions flex w-full flex-col gap-1.5 md:w-auto md:flex-row-reverse md:items-center md:gap-7">
 				<a href={localizedPath('/incidentes', l.lang)} class="{ctaOnWine} whitespace-nowrap">
 					{l.t.hero.ctaPrimary}
 					<ArrowRight class="size-4" />
@@ -75,10 +65,6 @@
 			</div>
 		</div>
 
-		<span class="cue" aria-hidden="true">
-			{l.L('Desplázate', 'Scroll')}
-			<ArrowDown class="size-3.5" />
-		</span>
 		<span class="tail" aria-hidden="true"></span>
 	</div>
 </section>
@@ -121,19 +107,7 @@
 	.ink.dotted {
 		clip-path: inset(-20% -4% -20% 104%);
 	}
-	.foot {
-		display: flex;
-		flex-direction: column;
-		gap: 1.5rem;
-	}
-	.lede {
-		max-width: 26rem;
-		font-size: 15px;
-		line-height: 1.5;
-		text-wrap: pretty;
-	}
-	.field,
-	.cue {
+	.field {
 		display: none;
 	}
 	@media (max-width: 767px) and (orientation: portrait) {
@@ -183,25 +157,22 @@
 		.word {
 			margin-top: 0.13em;
 		}
-		.foot {
-			flex-direction: row;
-			align-items: flex-end;
-			justify-content: space-between;
-			padding-bottom: 2.5rem;
+	}
+	@media (orientation: landscape) and (max-height: 520px) {
+		.frame {
+			--top: 4.25rem;
+			--bottom: 1rem;
+			--fs: min(var(--measure) / 4.88, 33svh);
 		}
-		.lede {
-			font-size: 17px;
+		.lead {
+			font-size: min(8.5svh, 2.5rem);
 		}
-		.cue {
-			position: absolute;
-			bottom: 1.4rem;
-			left: calc(var(--px) + var(--rail-x) + 1.1rem);
-			display: inline-flex;
+	}
+	@media (min-width: 440px) and (max-width: 767px) and (orientation: landscape) {
+		.actions {
+			flex-direction: row-reverse;
 			align-items: center;
-			gap: 0.4rem;
-			font-size: 12px;
-			font-weight: 600;
-			color: var(--hero-muted);
+			justify-content: space-between;
 		}
 	}
 

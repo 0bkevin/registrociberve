@@ -96,7 +96,6 @@
 		const hi = Math.max(...ys);
 		return [...Array.from({ length: hi - lo + 1 }, (_, i) => String(lo + i)), 'undated'];
 	});
-	const firstYear = $derived(yearOrder[0] === 'undated' ? '' : yearOrder[0]);
 	const sectorKeys = $derived.by(() => {
 		const raw = items.map((it) => (it.sector && it.sector !== 'other' ? it.sector : OTHER));
 		const top = rankKeys(raw, [OTHER]).slice(0, 6);
@@ -203,7 +202,6 @@
 		const xs = items.map((i) => i.sources).sort((a, b) => a - b);
 		return xs.length ? xs[Math.floor(xs.length / 2)] : 0;
 	});
-	const lastDate = $derived(formatDate(data.recent[0]?.incident_date ?? items.findLast((i) => i.date)?.date, l.lang));
 
 	type StepFact = { label: string; value: string };
 	const copy = $derived<
@@ -842,7 +840,7 @@
 	const labelsOpacity = $derived(clamp01((t - 0.82) / 0.18));
 </script>
 
-<Hero {firstYear} {lastDate} dotted={wordReady} bind:wordEl />
+<Hero dotted={wordReady} bind:wordEl />
 
 <Rail>
 	<section bind:this={storyEl} class="story mx-auto max-w-6xl px-5 sm:px-6">
