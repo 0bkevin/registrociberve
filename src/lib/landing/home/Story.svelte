@@ -289,7 +289,22 @@
 
 	let hover = $state<{ i: number; x: number; y: number; where: 'word' | 'chart' } | null>(null);
 	let tapped = -1;
-	let focus = $state<{ by: 'cat' | 'group'; key: string } | null>(null);
+	type Focus = { by: 'cat' | 'group'; key: string };
+	/** Hovering or tabbing onto a group previews it; clicking or tapping keeps it. */
+	let peek = $state<Focus | null>(null);
+	let pin = $state<Focus | null>(null);
+	const focus = $derived(peek ?? pin);
+	const togglePin = (f: Focus) => (pin = pin?.by === f.by && pin.key === f.key ? null : f);
+	const peeks = (f: Focus) => ({
+		onpointerenter: (e: PointerEvent) => {
+			if (e.pointerType === 'mouse') peek = f;
+		},
+		onpointerleave: () => (peek = null),
+		onfocus: (e: FocusEvent) => {
+			if (e.currentTarget instanceof Element && e.currentTarget.matches(':focus-visible')) peek = f;
+		},
+		onblur: () => (peek = null)
+	});
 	const isDim = (i: number) => (focus ? (focus.by === 'cat' ? catKey[i] !== focus.key : step.keyOf[i] !== focus.key) : false);
 
 	let wordEl = $state<HTMLElement | null>(null);
@@ -573,7 +588,8 @@
 			if (a !== active) {
 				active = a;
 				hover = null;
-				focus = null;
+				peek = null;
+				pin = null;
 			}
 			if (prog.some((p, k) => Math.abs(p - progress[k]) > 0.004)) progress = prog;
 
@@ -712,7 +728,7 @@
 		const x = e.clientX - r.left;
 		const y = e.clientY - r.top;
 		let best = -1;
-		let bd = Math.max(lay.pitch * 0.75, 7) ** 2;
+		let bd = Math.max(lay.pitch * 0.75, e.pointerType === 'mouse' ? 7 : 14) ** 2;
 		for (let i = 0; i < cx.length; i++) {
 			const dd = (cx[i] - x) ** 2 + (cy[i] - y) ** 2;
 			if (dd < bd) {
@@ -838,10 +854,8 @@
 											type={g.href ? undefined : 'button'}
 											class="pointer-events-auto absolute flex max-w-full items-baseline gap-1.5 rounded text-[11px] leading-none font-semibold text-foreground outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-ring sm:gap-2 sm:text-[13px]"
 											style="left: {b.x}px; top: {b.y}px"
-											onmouseenter={() => (focus = { by: 'group', key: g.key })}
-											onmouseleave={() => (focus = null)}
-											onfocus={() => (focus = { by: 'group', key: g.key })}
-											onblur={() => (focus = null)}
+											onclick={g.href ? undefined : () => togglePin({ by: 'group', key: g.key })}
+											{...peeks({ by: 'group', key: g.key })}
 										>
 											<span class="truncate">{g.label}</span>
 											<span class="tnum font-normal text-muted-foreground">{l.fmt(g.items.length)} · {share(g.items.length)}</span>
@@ -884,13 +898,10 @@
 										<li>
 											<button
 												type="button"
-												aria-pressed={focus?.by === 'cat' && focus.key === cat.key}
+												aria-pressed={pin?.by === 'cat' && pin.key === cat.key}
 												class="inline-flex min-h-[34px] items-center gap-1.5 rounded-full px-3 py-1 text-xs transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring {focus?.key === cat.key ? 'bg-foreground text-background' : 'bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground'}"
-												onclick={() => (focus = focus?.by === 'cat' && focus.key === cat.key ? null : { by: 'cat', key: cat.key })}
-												onmouseenter={() => (focus = { by: 'cat', key: cat.key })}
-												onmouseleave={() => (focus = null)}
-												onfocus={() => (focus = { by: 'cat', key: cat.key })}
-												onblur={() => (focus = null)}
+												onclick={() => togglePin({ by: 'cat', key: cat.key })}
+												{...peeks({ by: 'cat', key: cat.key })}
 											>
 												<span class="size-2 rounded-full" style="background: {cat.color}"></span>
 												{cat.label}
@@ -927,7 +938,7 @@
 		</p>
 		<p class="mt-1 line-clamp-2 text-[13px] leading-snug font-semibold">{hoverIt.title}</p>
 		<p class="mt-1 truncate text-xs opacity-75">
-			{hoverIt.victim ?? l.t.recent.unknownTarget}{#if hasActor} · {hoverIt.actor}{/if}
+			{hoverIt.victim ?? l.t.recent.unknownTarget}{#if hasActor}{' · '}{hoverIt.actor}{/if}
 		</p>
 		{#if pointerType !== 'mouse'}
 			<p class="mt-1.5 border-t border-current/15 pt-1 text-[10.5px] font-semibold opacity-80">
