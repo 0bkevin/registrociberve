@@ -1,7 +1,8 @@
 /**
  * The coded incidents: batches 1–8 (first pass, against runtime r2), batch 9
- * (incidents added by runtime r4) and revisions-r4.json. A revision replaces
- * the dimensions it lists; the batches themselves stay as the coders left them.
+ * (incidents added by runtime r4), batch 10 (added on 2026-12-22) and the
+ * revisions. A revision replaces the dimensions it lists, or withdraws an
+ * incident that is no longer public; the batches stay as the coders left them.
  *
  * As a script it writes the merged coding, in dossier order, for validate.ts.
  * bun docs/incident-taxonomy-alignment-20261219/coding/load.ts DOSSIERS.json MERGED.json
@@ -17,10 +18,11 @@ export type Coded = {
 	secondary_rsit?: { pair: string; evidence: Evidence }[];
 	note?: string;
 };
-type Revision = Partial<Omit<Coded, 'id'>> & { id: string; reason: string };
+type Revision = Partial<Omit<Coded, 'id'>> & { id: string; reason: string; withdrawn?: true };
 
 const here = new URL('.', import.meta.url).pathname;
-const BATCHES = 9;
+const BATCHES = 10;
+const REVISIONS = ['revisions-r4.json', 'revisions-20261222.json'];
 
 export async function loadCoded() {
 	const batches = await Promise.all(
@@ -32,13 +34,15 @@ export async function loadCoded() {
 		byId.set(item.id, item);
 	}
 	const revised = new Set<string>();
-	for (const { reason, ...revision } of (await Bun.file(`${here}revisions-r4.json`).json()) as Revision[]) {
+	const revisions = await Promise.all(REVISIONS.map(async (name) => (await Bun.file(here + name).json()) as Revision[]));
+	for (const { reason, withdrawn, ...revision } of revisions.flat()) {
 		const original = byId.get(revision.id);
 		assert.ok(original, `revision of an unknown incident ${revision.id}`);
 		assert.ok(!revised.has(revision.id), `incident revised twice ${revision.id}`);
 		assert.ok(reason, `${revision.id}: a revision needs a reason`);
 		revised.add(revision.id);
-		byId.set(revision.id, { ...original, ...revision });
+		if (withdrawn) byId.delete(revision.id);
+		else byId.set(revision.id, { ...original, ...revision });
 	}
 	return [...byId.values()];
 }

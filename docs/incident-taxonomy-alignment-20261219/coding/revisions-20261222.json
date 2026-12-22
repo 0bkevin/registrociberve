@@ -1,0 +1,32 @@
+[
+	{
+		"id": "_ydtE4S4mOxAvZjoUaqrm",
+		"reason": "The cited source was replaced in production: TecnetOne no longer serves the article and the original Publimetro note took its place.",
+		"assets": [
+			{
+				"asset_type": "website",
+				"primary": true,
+				"evidence": {
+					"where": "source",
+					"source_id": "K2-P3mxcMvPy0O2txbAq2",
+					"quote": "incluye a Movilnet entre los sitios que los hackers habrían derribado"
+				}
+			}
+		]
+	},
+	{
+		"id": "8pTQQTWU42StNDDDoTFqd",
+		"reason": "Returned to pending on 2026-12-22: its only source no longer opens.",
+		"withdrawn": true
+	},
+	{
+		"id": "iuta-alleged-database-2023-12-10",
+		"reason": "Returned to pending on 2026-12-22: the remaining source supports neither the date nor the row count.",
+		"withdrawn": true
+	},
+	{
+		"id": "rpc-system-compromise-manipulation-undated",
+		"reason": "Returned to pending on 2026-12-22: its only source was removed because its author cannot be verified.",
+		"withdrawn": true
+	}
+]
