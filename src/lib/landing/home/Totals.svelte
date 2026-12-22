@@ -1,21 +1,19 @@
 <script lang="ts">
 	/**
-	 * Record totals hanging from the thread, drawn as dot rows on one shared
-	 * scale (1 dot = 10) paired with factual context notes.
+	 * Record totals as four piles of dots on one shared scale (1 dot = 10), all
+	 * standing on the same baseline so their heights compare at a glance.
 	 */
-	import { onMount } from 'svelte';
-	import { ArrowRight } from '@lucide/svelte';
-
 	import { localizedPath } from '$lib/seo';
 	import type { LandingData } from '$lib/landing/types';
-	import { monthIndex, pct } from '$lib/landing/helpers';
+	import { enter, monthIndex, pct } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
-	import Node from './Node.svelte';
+	import Section from './Section.svelte';
 
 	let { data }: { data: LandingData } = $props();
 	const l = useLocale();
 
 	const UNIT = 10;
+	const PER = 10;
 	const totalInc = $derived(data.incidents.length || 1);
 	const recentFrom = $derived.by(() => {
 		const m = data.byMonth.slice(-12)[0];
@@ -67,101 +65,103 @@
 		}
 	]);
 
-	let seen = $state<Record<string, boolean>>({});
-	let listEl = $state<HTMLElement | null>(null);
-	onMount(() => {
-		if (!listEl) return;
-		const io = new IntersectionObserver(
-			(entries) => {
-				for (const e of entries) {
-					const k = (e.target as HTMLElement).dataset.key;
-					if (e.isIntersecting && k) seen[k] = true;
-				}
-			},
-			{ threshold: 0.25 }
-		);
-		listEl.querySelectorAll<HTMLElement>('[data-key]').forEach((n) => io.observe(n));
-		return () => io.disconnect();
-	});
+	/** Rows of a pile from the top down; the partial row, if any, sits on top. */
+	const rowsOf = (value: number) => {
+		const n = Math.max(1, Math.round(value / UNIT));
+		const rows = Math.ceil(n / PER);
+		return Array.from({ length: rows }, (_, r) => (r === 0 && n % PER ? n % PER : PER));
+	};
 </script>
 
-<section class="mx-auto max-w-6xl px-5 pt-24 sm:px-6 sm:pt-32">
-	<div class="inner">
-		<header class="relative flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-			<span class="anchor h-10 sm:h-12"><Node size="lg" on /></span>
-			<div>
-				<h2 class="text-3xl font-bold tracking-[-0.035em] text-foreground sm:text-5xl">{l.L('Resumen del registro', 'Record summary')}</h2>
-				<p class="mt-2.5 max-w-xl text-sm leading-relaxed text-muted-foreground">
-					{l.L('Todas las cifras a una misma escala para comparar volumen de incidentes, objetivos, actores y respaldo documental.', 'Every figure on one shared scale to compare incident volume, targets, actors and source coverage.')}
-				</p>
-			</div>
-			<p class="flex items-center gap-2 text-xs text-muted-foreground">
-				<span class="size-[7px] rounded-full bg-brand"></span>
-				{l.L(`1 punto = ${UNIT}`, `1 dot = ${UNIT}`)}
-			</p>
-		</header>
-
-		<ul bind:this={listEl} class="mt-12 space-y-10 sm:mt-14 sm:space-y-12">
-			{#each figures as f (f.key)}
-				{@const n = Math.max(1, Math.round(f.value / UNIT))}
-				<li data-key={f.key} class="figure grid grid-cols-[minmax(0,1fr)] items-start gap-x-10 gap-y-4 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]" class:seen={seen[f.key]}>
-					<a href={localizedPath(f.href, l.lang)} class="group block outline-none focus-visible:ring-2 focus-visible:ring-ring">
-						<span class="figure-num tnum block text-5xl leading-[0.9] font-bold tracking-[-0.04em] text-foreground sm:text-6xl">{l.fmt(f.value)}</span>
-						<span class="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground group-hover:text-brand">
-							{f.label}
-							<ArrowRight class="size-3.5 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />
-						</span>
-						<span class="mt-1 block text-xs text-muted-foreground">{f.note}</span>
-					</a>
-					<div class="dots md:pt-2" role="img" aria-label="{l.fmt(f.value)} {f.label} · {n} {l.L('puntos', 'dots')}">
-						{#each Array.from({ length: n }, (_, i) => i) as i (i)}
-							<span class="dot" style="--i: {Math.min(i, 90)}"></span>
+<Section title={l.L('Resumen del registro', 'Record summary')} lead={l.L('Todas las cifras a una misma escala para comparar volumen de incidentes, objetivos, actores y respaldo documental.', 'Every figure on one shared scale to compare incident volume, targets, actors and source coverage.')}>
+	<p class="mt-10 flex items-center gap-2 text-xs text-muted-foreground sm:mt-12">
+		<span class="size-[9px] rounded-full bg-brand"></span>
+		{l.L(`1 punto = ${UNIT}`, `1 dot = ${UNIT}`)}
+	</p>
+	<ul class="piles mt-6" {@attach enter()}>
+		{#each figures as f, i (f.key)}
+			{@const rows = rowsOf(f.value)}
+			<li class="min-w-0">
+				<a href={localizedPath(f.href, l.lang)} class="pile" style="--c: {i}">
+					<span class="block">
+						<span class="figure-num tnum block text-[clamp(2.75rem,5.4vw,4.25rem)] font-bold text-foreground">{l.fmt(f.value)}</span>
+						<span class="name mt-3 block text-sm font-semibold text-foreground">{f.label}</span>
+						<span class="mt-0.5 block text-xs text-muted-foreground">{f.note}</span>
+					</span>
+					<span class="dots" aria-hidden="true">
+						{#each rows as n, r (r)}
+							<span class="row" style="--r: {rows.length - 1 - r}; --n: {n}"></span>
 						{/each}
-					</div>
-				</li>
-			{/each}
-		</ul>
-	</div>
-</section>
+					</span>
+				</a>
+			</li>
+		{/each}
+	</ul>
+</Section>
 
 <style>
-	.inner {
-		padding-left: var(--rail-w);
+	.piles {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 3rem 1.5rem;
 	}
-	.anchor {
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 0;
+	.pile {
+		display: flex;
+		height: 100%;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 1.5rem;
+		border-bottom: 1px solid var(--border);
+		padding-bottom: 6px;
+		outline: none;
+		transition:
+			border-color 150ms ease,
+			transform 160ms var(--ease-out);
+	}
+	.pile:active {
+		transform: scale(0.985);
+	}
+	.pile:focus-visible {
+		border-color: var(--brand);
 	}
 	.dots {
-		--d: 8px;
-		display: grid;
-		grid-template-columns: repeat(auto-fill, var(--d));
-		gap: 5px;
-		max-width: calc(40 * (var(--d) + 5px));
+		display: flex;
+		flex-direction: column;
 	}
-	@media (min-width: 640px) {
-		.dots {
-			--d: 10px;
-			gap: 6px;
-			max-width: calc(40 * (var(--d) + 6px));
+	/* One element per row: the dots are a repeating gradient, cut at n of 10. */
+	.row {
+		width: calc(var(--n) * 10%);
+		aspect-ratio: var(--n);
+		background: radial-gradient(circle closest-side, var(--brand) 70%, transparent 80%) 0 0 / calc(100% / var(--n)) 100%;
+		transition:
+			opacity 320ms var(--ease-out),
+			transform 520ms var(--ease-out);
+		transition-delay: calc(var(--c) * 60ms + var(--r) * 38ms);
+	}
+	:global([data-enter='wait']) .row {
+		opacity: 0;
+		transform: translateY(-28px);
+	}
+	@media (min-width: 900px) {
+		.piles {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 2.25rem;
 		}
 	}
-	.dot {
-		width: var(--d);
-		height: var(--d);
-		border-radius: 9999px;
-		background: var(--brand);
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.dot {
-			scale: 0;
-			transition: scale 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
-			transition-delay: calc(var(--i) * 9ms);
+	@media (hover: hover) and (pointer: fine) {
+		.pile:hover {
+			border-color: var(--brand);
 		}
-		.seen .dot {
-			scale: 1;
+		.name {
+			transition: color 150ms ease;
+		}
+		.pile:hover .name {
+			color: var(--brand);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		:global([data-enter='wait']) .row {
+			transform: none;
 		}
 	}
 </style>
