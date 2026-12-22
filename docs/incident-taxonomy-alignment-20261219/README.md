@@ -1,7 +1,7 @@
-# Taxonomy alignment (2026-12-19, rebased on production r4 on 2026-12-22)
+# Taxonomy alignment (2026-12-19, rebased on current production on 2026-12-22)
 
 This package aligns the registry's classification model with current external
-standards. It also adds four dimensions to the 532 public incidents: affected
+standards. It also adds four dimensions to the 534 public incidents: affected
 assets, MITRE ATT&CK techniques, campaigns and secondary effects. The coding
 rules are in the codebook addendum,
 [`../incident-classification-20261104/GUIDE.md`](../incident-classification-20261104/GUIDE.md)
@@ -34,9 +34,10 @@ only.
 
 1. **Base corrections.** Before coding, the type, RSIT pair, evidence level and
    source origins of the public incidents were checked against the GUIDE.
-   `base-corrections/corrections.json` lists the 49 incidents that did not
+   `base-corrections/corrections.json` lists the 50 incidents that did not
    follow it, with the old value, the new value and the reason for each change:
-   45 source rows, 12 evidence levels, 9 RSIT pairs and 4 types. Where a claim
+   45 source rows, 12 evidence levels, 9 RSIT pairs, 4 types and one description
+   that said more than its sources. Where a claim
    was added to a stored source, `checkedAgainst` holds the URL, the date and
    the exact words read there. `base-corrections/apply.ts` refuses to run if a
    previous value differs from the listed one, and afterwards checks the
@@ -55,7 +56,13 @@ only.
      coding, corrected base types, and omissions found when applying the rules
      settled in batch 9.
 
-   `coding/load.ts` merges the three. Every ATT&CK technique and campaign link
+   - Batch 10 is the 5 incidents added on 2026-12-22 (Order403, Grupo Principal,
+     La Ponderosa, Punta Larga and Dragasur).
+   - `coding/revisions-20261222.json` follows the source audit of that day: it
+     cites the new source of the Movilnet incident and withdraws the coding of 3
+     incidents that went back to pending.
+
+   `coding/load.ts` merges them. Every ATT&CK technique and campaign link
    requires a same-incident `source_id` and a verbatim quote from that stored
    source record. Affected assets (except `unknown`) and secondary RSIT effects
    require a verbatim quote from a stored source or from the registry-written
@@ -72,7 +79,7 @@ only.
    - the RSIT pair is an official one;
    - there is exactly one primary asset.
 
-   The merged coding of the 532 incidents passes it. Batches 1–8 on their own no
+   The merged coding of the 534 incidents passes it. Batches 1–8 on their own no
    longer do, because some of the source text they quote changed in production.
 5. **Adjudication.** `adjudication.json` records each ruling with its reason:
    - campaign variants were merged into 10 canonical campaigns, each with a
@@ -93,7 +100,7 @@ only.
    source's `evidence_origin`.
 7. **Snapshot.** `prepare-snapshot.ts IN.tar.gz OUT.tar.gz` performs these
    steps:
-   - checks the input hash (`runtime-vecert-20261221-r4`, SHA-256 `11235f5c…`);
+   - checks the input hash (`runtime-source-audit-20261222`, SHA-256 `4ba8ea97…`);
    - applies the base corrections, migration 0015 and the SQL;
    - proves that the only existing rows that changed are the listed corrections;
    - reloads the archive and compares the counts with
@@ -105,42 +112,42 @@ only.
 
 ```sh
 P=docs/incident-taxonomy-alignment-20261219
-bun $P/base-corrections/apply.ts .tmp/runtime-r4.tar.gz .tmp/runtime-r4-corrected.tar.gz
-bun $P/export-dossiers.ts .tmp/runtime-r4-corrected.tar.gz .tmp/dossiers-r4 --allow-unpinned-snapshot
-bun $P/coding/load.ts .tmp/dossiers-r4/all.json .tmp/dossiers-r4/coded.json
-bun $P/coding/validate.ts .tmp/dossiers-r4/all.json .tmp/dossiers-r4/coded.json
+bun $P/base-corrections/apply.ts .tmp/runtime-source-audit-20261222.tar.gz .tmp/runtime-corrected.tar.gz
+bun $P/export-dossiers.ts .tmp/runtime-corrected.tar.gz .tmp/dossiers --allow-unpinned-snapshot
+bun $P/coding/load.ts .tmp/dossiers/all.json .tmp/dossiers/coded.json
+bun $P/coding/validate.ts .tmp/dossiers/all.json .tmp/dossiers/coded.json
 bun $P/build-apply-sql.ts
-bun $P/prepare-snapshot.ts .tmp/runtime-r4.tar.gz .tmp/runtime-taxonomy-r4.tar.gz
+bun $P/prepare-snapshot.ts .tmp/runtime-source-audit-20261222.tar.gz .tmp/runtime-taxonomy.tar.gz
 ```
 
-## Results (532 public incidents)
+## Results (534 public incidents)
 
 | Base classification | Before | After |
 |---|---|---|
-| Evidence level A / B / C / D | 131 / 59 / 338 / 4 | 127 / 71 / 330 / 4 |
-| `service_disruption` | 126 | 127 |
+| Evidence level A / B / C / D | 131 / 59 / 339 / 5 | 127 / 71 / 331 / 5 |
+| `service_disruption` | 127 | 128 |
 | `defacement` | 62 | 60 |
-| `intrusion` | 34 | 35 |
+| `intrusion` | 32 | 33 |
 
 The other type totals did not change.
 
 | Dimension | Rows | Incidents covered |
 |---|---|---|
-| Assets | 583 (one primary each; 174 source-backed, 322 registry-text, 87 unknown) | 532 |
-| ATT&CK techniques | 177 (32 distinct; 114 medium, 63 low confidence) | 149 |
+| Assets | 585 (one primary each; 172 source-backed, 323 registry-text, 90 unknown) | 534 |
+| ATT&CK techniques | 178 (32 distinct; 114 medium, 64 low confidence) | 150 |
 | Campaigns | 10 campaigns, 64 links | 63 |
-| Secondary RSIT effects | 56 (54 new + 2 pre-existing) | 52 |
+| Secondary RSIT effects | 54 (52 new + 2 pre-existing) | 51 |
 
 - **Primary asset:**
 
   | Asset | Incidents |
   |---|---|
   | website | 200 |
-  | database | 87 |
-  | unknown | 87 |
+  | unknown | 90 |
+  | database | 85 |
   | social_account | 57 |
   | internal_system | 42 |
-  | documents | 34 |
+  | documents | 35 |
   | network_infrastructure | 9 |
   | email | 7 |
   | people | 7 |
@@ -151,7 +158,7 @@ The other type totals did not change.
 
   | Tactic | Incidents |
   |---|---|
-  | impact | 128 |
+  | impact | 129 |
   | initial-access | 15 |
   | reconnaissance | 9 |
   | stealth | 6 |
@@ -168,14 +175,14 @@ The other type totals did not change.
   |---|---|
   | T1491.002 External Defacement | 43 |
   | T1531 Account Access Removal | 36 |
-  | T1498 Network Denial of Service | 27 |
+  | T1498 Network Denial of Service | 28 |
   | T1485 Data Destruction | 9 |
   | T1190 Exploit Public-Facing Application | 8 |
   | T1684.001 Impersonation | 6 |
 
   The full list is in `prepare-report.json`.
 
-Most incidents (383 of 532) have no documented technique. That is expected:
+Most incidents (384 of 534) have no documented technique. That is expected:
 open sources usually report the effect, not the method. Technique coverage
 must be read with that denominator, and techniques must not be extrapolated to
 uncoded incidents.
@@ -187,7 +194,7 @@ uncoded incidents.
   reviewed them yet. Until a human
   second coder is compared (`reliability/`), inter-coder reliability is not
   claimed. The 88-incident sample was drawn from the first 440 incidents, so
-  it does not represent the 92 added later.
+  it does not represent the 97 added later.
 - **Base corrections were not blind.** Unlike the coding, they used the original
   articles and posts where the stored text was not enough. The article of
   Alberto News (`relay` to `independent`) could not be opened; that change
