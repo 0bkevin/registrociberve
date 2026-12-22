@@ -72,14 +72,15 @@
 <style>
 	.frame {
 		--measure: min(100vw - 2 * var(--px), 72rem - 2 * var(--px));
-		/* "Venezuela" set in Inter Bold at -0.018em runs 4.86em wide. */
-		--fs: min(var(--measure) / 4.88, 36svh);
+		/* "Venezuela" set in Inter Bold at -0.018em runs 4.96em wide. */
+		--fs: min(var(--measure) / 4.97, var(--word-limit, 36svh));
 		padding-top: var(--top);
 		padding-bottom: var(--bottom);
 	}
 	.lead {
 		display: block;
-		max-width: 17ch;
+		max-width: 21ch;
+		text-wrap: balance;
 		font-size: clamp(2.1rem, min(10vw, 6.4svh), 3rem);
 		font-weight: 700;
 		line-height: 1.03;
@@ -149,7 +150,6 @@
 	}
 	@media (min-width: 768px) {
 		.lead {
-			max-width: 21ch;
 			font-size: clamp(2.6rem, min(5.6vw, 9svh), 5rem);
 			line-height: 1.02;
 			letter-spacing: -0.045em;
@@ -162,7 +162,7 @@
 		.frame {
 			--top: 4.25rem;
 			--bottom: 1rem;
-			--fs: min(var(--measure) / 4.88, 33svh);
+			--word-limit: 33svh;
 		}
 		.lead {
 			font-size: min(8.5svh, 2.5rem);
