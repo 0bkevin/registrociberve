@@ -1,0 +1,46 @@
+{
+	"site": "registrociberve",
+	"activatedAt": "2026-12-22T18:44:18Z",
+	"deployment": "6b2ac360deb65e4030ad",
+	"commit": "d58712c",
+	"runtime": {
+		"file": "runtime-taxonomy-20261222",
+		"sha256": "bbf4e923a5a069f9769d3301698f3e4275ea2106630f3c4f2fce9fd17b568634",
+		"bytes": 7734656
+	},
+	"archive": {
+		"table": "registry_taxonomy_20261222",
+		"rows": 12754
+	},
+	"siteVariables": {
+		"APPWRITE_SNAPSHOT_FILE_ID": "runtime-taxonomy-20261222",
+		"APPWRITE_ARCHIVE_TABLE_ID": "registry_taxonomy_20261222"
+	},
+	"previewCheck": {
+		"routes": 19,
+		"non200": 0
+	},
+	"liveCheck": {
+		"publicCounts": {
+			"incidents": 535,
+			"victims": 365,
+			"attackers": 122,
+			"campaigns": 10,
+			"sources": 1909,
+			"assets": 586,
+			"attackTechniques": 178
+		},
+		"stixObjects": 2391,
+		"sitemapIncidents": 535,
+		"incidentPagesSampled": 60,
+		"incidentPagesFailed": 0,
+		"unknownIncidentStatus": 404,
+		"siteLogsSampled": 100,
+		"siteLogs5xx": 0
+	},
+	"rollback": {
+		"deployment": "6b2abdd7c6fc5dacc67e",
+		"runtime": "runtime-source-audit-20261222",
+		"table": "registry_source_audit_20261222"
+	}
+}

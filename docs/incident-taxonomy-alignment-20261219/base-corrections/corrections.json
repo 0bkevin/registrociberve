@@ -1,0 +1,1201 @@
+{
+	"note": "Corrections to rows that already exist in production runtime r4. Every change lists the previous value, which the build checks before writing. `checkedAgainst` is the page read on that date and the exact words found there. Nothing outside this list may change (prepare-snapshot.ts proves it).",
+	"input": "runtime-vecert-20261221-r4",
+	"corrections": [
+		{
+			"incident": "prensa-cadivi-chacao-defacement-2012-08-25",
+			"reasons": [
+				"An independent source describes the altered content or messages it observed; the 12 comparable single-source defacements already in the registry are corroborated (GUIDE §4)."
+			],
+			"fields": {
+				"evidence_level": {
+					"from": "claimed",
+					"to": "corroborated"
+				},
+				"evidence_level_reason": {
+					"from": "La cobertura localizada procede de una sola línea informativa y no hay confirmación de la parte afectada ni evidencia técnica pública.",
+					"to": "Un medio describió el aspecto de ambos portales alterados mientras seguían intervenidos. No hay confirmación de las instituciones ni evidencia técnica pública.",
+					"en": "One outlet described how both altered websites looked while they were still compromised. There is no confirmation from the institutions or public technical evidence."
+				}
+			}
+		},
+		{
+			"incident": "prensa-gnb-tachira-defacement-2013-02-23",
+			"reasons": [
+				"An independent source describes the altered content or messages it observed; the 12 comparable single-source defacements already in the registry are corroborated (GUIDE §4)."
+			],
+			"fields": {
+				"evidence_level": {
+					"from": "claimed",
+					"to": "corroborated"
+				},
+				"evidence_level_reason": {
+					"from": "La cobertura localizada procede de una sola línea informativa y no hay confirmación de la parte afectada ni evidencia técnica pública.",
+					"to": "Un medio identificó las tres direcciones alteradas y transcribió el mensaje que se leía en ellas. No hay confirmación de las instituciones ni evidencia técnica pública.",
+					"en": "One outlet identified the three altered addresses and transcribed the message displayed on them. There is no confirmation from the institutions or public technical evidence."
+				}
+			}
+		},
+		{
+			"incident": "prensa-maracaibo-posible-defacement-2013-03-14",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-maracaibo-posible-defacement-2013-03-14-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Extracto (nota de prensa de la fundación): «las publicaciones de tendencia oficialista que se publicaron en ambos hackeos no contaban con la autorización de los administradores de esos dominios».",
+					"checkedAgainst": {
+						"url": "https://www.diariorepublica.com/politica/le-hackearon-la-pagina-a-la-fundacion-maracaibo-posible",
+						"retrieved": "2026-12-22",
+						"quote": "las publicaciones de tendencia oficialista que se publicaron en ambos hackeos no contaban con la autorización de los administradores de esos dominios"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-fvf-defacement-2013-03-26",
+			"reasons": [
+				"An independent source describes the altered content or messages it observed; the 12 comparable single-source defacements already in the registry are corroborated (GUIDE §4)."
+			],
+			"fields": {
+				"evidence_level": {
+					"from": "claimed",
+					"to": "corroborated"
+				},
+				"evidence_level_reason": {
+					"from": "La cobertura localizada procede de una sola línea informativa y no hay confirmación de la parte afectada ni evidencia técnica pública.",
+					"to": "Un medio publicó una captura, transcribió el mensaje e informó que el sitio seguía intervenido. No hay confirmación de la federación ni evidencia técnica pública.",
+					"en": "One outlet published a screenshot, transcribed the message and reported that the site was still compromised. There is no confirmation from the federation or public technical evidence."
+				}
+			}
+		},
+		{
+			"incident": "prensa-enrique-mendoza-twitter-2013-04-10",
+			"reasons": [
+				"An independent source describes the altered content or messages it observed; the 12 comparable single-source defacements already in the registry are corroborated (GUIDE §4)."
+			],
+			"fields": {
+				"evidence_level": {
+					"from": "claimed",
+					"to": "corroborated"
+				},
+				"evidence_level_reason": {
+					"from": "La cobertura localizada procede de una sola línea informativa y no hay confirmación de la parte afectada ni evidencia técnica pública.",
+					"to": "Un medio transcribió los mensajes publicados desde la cuenta, contrarios a la línea política de su titular. No se localizó una declaración de Mendoza; que fueran ajenos a él es la interpretación del medio.",
+					"en": "One outlet transcribed the messages posted from the account, which ran against its owner’s political position. No statement by Mendoza was found; that he did not write them is the outlet’s interpretation."
+				}
+			}
+		},
+		{
+			"incident": "prensa-maduro-psuv-twitter-2013-04-14",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-maduro-psuv-twitter-2013-04-14-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (jefe de campaña, Jorge Rodríguez): «es una desesperación de quienes no tienen votos».",
+					"checkedAgainst": {
+						"url": "https://www.diariorepublica.com/politica/hackean-cuenta-en-twitter-de-maduro",
+						"retrieved": "2026-12-22",
+						"quote": "es una desesperación de quienes no tienen votos"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-conviasa-web-2013-04-21",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-conviasa-web-2013-04-21-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Extracto (nota de prensa de la aerolínea): «La intervención ilícita no ha afectado los demás sistemas tecnológicos de la empresa, que operan con normalidad, añadió Martínez, a través de una nota de prensa».",
+					"checkedAgainst": {
+						"url": "https://www.diariorepublica.com/ciencia-y-tecnologia/hackearon-el-portal-de-conviasa",
+						"retrieved": "2026-12-22",
+						"quote": "La intervención ilícita no ha afectado los demás sistemas tecnológicos de la empresa, que operan con normalidad, añadió Martínez, a través de una nota de prensa"
+					}
+				},
+				{
+					"id": "prensa-conviasa-web-2013-04-21-source-2",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Extracto (nota de prensa de la aerolínea): «La intervención ilícita no ha afectado los demás sistemas tecnológicos de la empresa, que operan con normalidad, añadió Martínez, a través de una nota de prensa».",
+					"checkedAgainst": {
+						"url": "https://lapatilla.com/2013/04/21/hackean-portal-web-de-conviasa/",
+						"retrieved": "2026-12-22",
+						"quote": "La intervención ilícita no ha afectado los demás sistemas tecnológicos de la empresa, que operan con normalidad, añadió Martínez, a través de una nota de prensa"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-cantv-defacement-2013-05-12",
+			"reasons": [
+				"An independent source describes the altered content or messages it observed; the 12 comparable single-source defacements already in the registry are corroborated (GUIDE §4)."
+			],
+			"fields": {
+				"evidence_level": {
+					"from": "claimed",
+					"to": "corroborated"
+				},
+				"evidence_level_reason": {
+					"from": "La cobertura localizada procede de una sola línea informativa y no hay confirmación de la parte afectada ni evidencia técnica pública.",
+					"to": "Un medio comprobó la alteración, transcribió el mensaje e informó que el portal quedó después fuera de línea. No hay confirmación de CANTV ni evidencia técnica pública; el acceso a una base de datos solo lo afirma el mensaje.",
+					"en": "One outlet checked the alteration, transcribed the message and reported that the website then went offline. There is no confirmation from CANTV or public technical evidence; access to a database is only asserted by the message."
+				}
+			}
+		},
+		{
+			"incident": "prensa-cadivi-twitter-2014-01-13",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-cadivi-twitter-2014-01-13-source-2",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (mensaje de CADIVI): «Hace unos instantes la cuenta @Cadivi_Informa fue hackeada, en estos momentos trabajamos para su restitución».",
+					"checkedAgainst": {
+						"url": "https://lapatilla.com/2014/01/13/hackeada-la-cuenta-cadivi_informa/",
+						"retrieved": "2026-12-22",
+						"quote": "Hace unos instantes la cuenta @Cadivi_Informa fue hackeada, en estos momentos trabajamos para su restitución"
+					}
+				}
+			]
+		},
+		{
+			"incident": "VbBnnVqDdj0gSjelvD4dy",
+			"reasons": [
+				"The sources reproduce a takedown claim (\"CANTV Fail\", \"Down\"); none describes altered content. The RSIT pair (availability/dos) and the level reason already said so; type and title did not."
+			],
+			"fields": {
+				"incident_type": {
+					"from": "defacement",
+					"to": "service_disruption"
+				},
+				"title": {
+					"from": "Presunta desfiguración del portal de CANTV atribuida a Anonymous Venezuela",
+					"to": "Presunto derribo del portal de CANTV atribuido a Anonymous Venezuela"
+				},
+				"description": {
+					"from": "La presunta desfiguración de www.cantv.com.ve fue reivindicada en mensajes de @AnonymousVene10 dirigidos a CANTV el 22 de junio de 2014, reproducidos por dos publicaciones con las frases “CANTV Fail” y “¡HACKEADA Y ERRADICADA!”. La existencia de la reivindicación y varios mensajes de la cuenta está respaldada, pero no se recuperó una captura técnica identificable del sitio alterado, un registro HTTP ni confirmación de CANTV que pruebe el defacement. La acusación de que CANTV espiaba a ciudadanos también es una alegación del actor. El 21 de junio CANTV sí anunció un corte de fibra y atención técnica; esa avería y su impacto en telefonía e Internet son contexto separado y no prueban causalidad con el supuesto ataque. No hay evidencia pública de sistemas internos comprometidos, exfiltración o datos expuestos.",
+					"to": "El presunto derribo de www.cantv.com.ve fue reivindicado en mensajes de @AnonymousVene10 dirigidos a CANTV el 22 de junio de 2014, reproducidos por dos publicaciones con las frases “CANTV Fail” y “¡HACKEADA Y ERRADICADA!”. La existencia de la reivindicación y varios mensajes de la cuenta está respaldada, pero no se recuperó una captura técnica identificable del sitio alterado, un registro HTTP ni confirmación de CANTV que pruebe el derribo o una alteración. La acusación de que CANTV espiaba a ciudadanos también es una alegación del actor. El 21 de junio CANTV sí anunció un corte de fibra y atención técnica; esa avería y su impacto en telefonía e Internet son contexto separado y no prueban causalidad con el supuesto ataque. No hay evidencia pública de sistemas internos comprometidos, exfiltración o datos expuestos."
+				}
+			}
+		},
+		{
+			"incident": "prensa-vtv-twitter-2014-07-22",
+			"reasons": [
+				"No source carries VTV's own statement; it is paraphrased (GUIDE §4)."
+			],
+			"fields": {
+				"evidence_level": {
+					"from": "confirmed",
+					"to": "corroborated"
+				},
+				"evidence_level_reason": {
+					"from": "La parte afectada o su representante reconoció públicamente el hecho y las fuentes describen un efecto observable. No hay informe técnico público, por lo que el método y la autoría siguen sin verificarse.",
+					"to": "Un medio documentó los mensajes ajenos y comprobó que la cuenta aparecía suspendida al día siguiente. La respuesta del canal solo consta parafraseada, a través de uno de sus programas. El método y la autoría siguen sin verificarse.",
+					"en": "One outlet documented the unauthorised messages and checked that the account appeared suspended the next day. The channel’s response is only available in paraphrase, through one of its programmes. The method and authorship remain unverified."
+				}
+			}
+		},
+		{
+			"incident": "prensa-aserca-twitter-2014-08-28",
+			"reasons": [
+				"No source carries the airline's own statement; its confirmation is paraphrased second-hand (GUIDE §4).",
+				"Adds to the stored source record a fact stated in the page it links to, needed as evidence for the coding."
+			],
+			"fields": {
+				"evidence_level": {
+					"from": "confirmed",
+					"to": "corroborated"
+				},
+				"evidence_level_reason": {
+					"from": "La parte afectada o su representante reconoció públicamente el hecho y las fuentes describen un efecto observable. No hay informe técnico público, por lo que el método y la autoría siguen sin verificarse.",
+					"to": "Un medio conservó los mensajes falsos publicados desde la cuenta. Otro afirma que el departamento de prensa de la aerolínea confirmó el hackeo al diario Panorama, pero no se localizó esa declaración ni su texto. El método y la autoría siguen sin verificarse.",
+					"en": "One outlet preserved the false messages posted from the account. Another says the airline’s press department confirmed the hack to the newspaper Panorama, but neither that statement nor its wording was found. The method and authorship remain unverified."
+				}
+			},
+			"sources": [
+				{
+					"id": "prensa-aserca-twitter-2014-08-28-source-1",
+					"addClaim": "Indica que ya se trabajaba en restituir la cuenta.",
+					"checkedAgainst": {
+						"url": "https://www.diariorepublica.com/nacionales/ataque-informatico-hackean-cuenta-de-aserca-airlines-y-escriben-que-murio-diosdado-cabello",
+						"retrieved": "2026-12-22",
+						"quote": "ya se está trabajando en restituir la cuenta"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-infocentro-web-2015-05-31",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words).",
+				"The article reports an attack on the website but no altered content, so it is an intrusion, like the other \"website hacked\" reports (Reporte Confidencial, Foro Penal)."
+			],
+			"fields": {
+				"incident_type": {
+					"from": "defacement",
+					"to": "intrusion"
+				},
+				"impact_description": {
+					"from": "Efecto documentado: alteración de contenido público (portal web de Infocentro). No se documenta públicamente la exposición o extracción de datos personales.",
+					"to": "Hecho reconocido sin detalle del efecto: las fuentes no precisan qué se alteró ni si el portal dejó de funcionar (portal web de Infocentro). No se documenta públicamente la exposición o extracción de datos personales."
+				},
+				"integrity_impacted": {
+					"from": true,
+					"to": null
+				},
+				"data_impacted": {
+					"from": true,
+					"to": null
+				},
+				"evidence_level_reason": {
+					"from": "La parte afectada reconoció públicamente el hecho y se describe un efecto observable, pero solo se localizó una publicación que recoge su declaración. No hay informe técnico público, por lo que el método y la autoría siguen sin verificarse.",
+					"to": "El presidente de la Fundación Infocentro reconoció el ataque al portal en una entrevista que recoge el único artículo localizado. Las fuentes no describen qué se alteró, y el método y la autoría siguen sin verificarse.",
+					"en": "The president of the Infocentro Foundation acknowledged the attack on the website in an interview reported by the only article found. Sources do not describe what was altered, and the method and authorship remain unverified."
+				}
+			},
+			"sources": [
+				{
+					"id": "prensa-infocentro-web-2015-05-31-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (presidente de la Fundación Infocentro): «Qué hacken, que tumben todos los portales Web que quieran pero la voluntad de un pueblo no puede ser hackeada».",
+					"checkedAgainst": {
+						"url": "https://www.laiguana.tv/articulos/9747-anonymous-venezuela-hackeo-web-infocentros/",
+						"retrieved": "2026-12-22",
+						"quote": "Qué hacken, que tumben todos los portales Web que quieran pero la voluntad de un pueblo no puede ser hackeada"
+					}
+				}
+			],
+			"rsit": {
+				"from": "information_content_security/unauthorised_information_modification",
+				"to": "intrusions/application_compromise",
+				"rationale": {
+					"from": "Clasificación según lo que describen las fuentes: alteración de contenido público. No equivale a una verificación técnica.",
+					"to": "Clasificación según lo que describen las fuentes: ataque a la web de la institución, sin precisar qué se alteró. No equivale a una verificación técnica."
+				}
+			}
+		},
+		{
+			"incident": "prensa-cuatro-f-defacement-2015-11-18",
+			"reasons": [
+				"An independent source describes the altered content or messages it observed; the 12 comparable single-source defacements already in the registry are corroborated (GUIDE §4)."
+			],
+			"fields": {
+				"evidence_level": {
+					"from": "claimed",
+					"to": "corroborated"
+				},
+				"evidence_level_reason": {
+					"from": "La cobertura localizada procede de una sola línea informativa y no hay confirmación de la parte afectada ni evidencia técnica pública.",
+					"to": "Un medio describió el portal alterado tal como se veía al entrar y publicó una captura. No hay confirmación del periódico ni evidencia técnica pública.",
+					"en": "One outlet described the altered website as it appeared to visitors and published a screenshot. There is no confirmation from the newspaper or public technical evidence."
+				}
+			}
+		},
+		{
+			"incident": "prensa-fvf-twitter-2016-08-01",
+			"reasons": [
+				"Adds to the stored source record a fact stated in the page it links to, needed as evidence for the coding."
+			],
+			"sources": [
+				{
+					"id": "prensa-fvf-twitter-2016-08-01-source-2",
+					"addClaim": "Informa que la cuenta fue recuperada después.",
+					"checkedAgainst": {
+						"url": "https://www.laiguana.tv/articulos/33171-hackean-cuenta-twitter-fvf/",
+						"retrieved": "2026-12-22",
+						"quote": "posteriormente fue recuperada"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-melva-paredes-twitter-2016-08-16",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-melva-paredes-twitter-2016-08-16-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (persona afectada): «Evidentemente esto es obra de personeros del régimen».",
+					"checkedAgainst": {
+						"url": "https://lapatilla.com/2016/08/16/hackean-cuenta-de-twitter-de-la-diputada-melva-paredes/",
+						"retrieved": "2026-12-22",
+						"quote": "Evidentemente esto es obra de personeros del régimen"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-williams-davila-twitter-2016-11-01",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-williams-davila-twitter-2016-11-01-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (persona afectada): «Tenemos la información que el Hacker que robó mis redes sociales es presuntamente aquel que esta ligado con Tareck El Aissami».",
+					"checkedAgainst": {
+						"url": "https://www.diariorepublica.com/politica/williams-davila-denuncio-que-hackers-del-gobierno-secuestraron-sus-redes-sociales",
+						"retrieved": "2026-12-22",
+						"quote": "Tenemos la información que el Hacker que robó mis redes sociales es presuntamente aquel que esta ligado con Tareck El Aissami"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-computrabajo-defacement-2017-07-11",
+			"reasons": [
+				"An independent source describes the altered content or messages it observed; the 12 comparable single-source defacements already in the registry are corroborated (GUIDE §4)."
+			],
+			"fields": {
+				"evidence_level": {
+					"from": "claimed",
+					"to": "corroborated"
+				},
+				"evidence_level_reason": {
+					"from": "La cobertura localizada procede de una sola línea informativa y no hay confirmación de la parte afectada ni evidencia técnica pública.",
+					"to": "Un medio transcribió el mensaje mostrado y enlazó capturas de usuarios. No hay confirmación de la empresa ni evidencia técnica pública.",
+					"en": "One outlet transcribed the displayed message and linked users’ screenshots. There is no confirmation from the company or public technical evidence."
+				}
+			}
+		},
+		{
+			"incident": "prensa-mppre-defacement-2017-08-25",
+			"reasons": [
+				"An independent source describes the altered content or messages it observed; the 12 comparable single-source defacements already in the registry are corroborated (GUIDE §4)."
+			],
+			"fields": {
+				"evidence_level": {
+					"from": "claimed",
+					"to": "corroborated"
+				},
+				"evidence_level_reason": {
+					"from": "La cobertura localizada procede de una sola línea informativa y no hay confirmación de la parte afectada ni evidencia técnica pública.",
+					"to": "Un medio describió la imagen y la frase mostradas, enlazó una captura e informó de la restitución del portal esa tarde. No hay confirmación oficial ni evidencia técnica pública.",
+					"en": "One outlet described the image and phrase displayed, linked a screenshot and reported that the website was restored that afternoon. There is no official confirmation or public technical evidence."
+				}
+			}
+		},
+		{
+			"incident": "prensa-mud-defacement-2017-09-04",
+			"reasons": [
+				"Adds to the stored source record a fact stated in the page it links to, needed as evidence for the coding."
+			],
+			"sources": [
+				{
+					"id": "prensa-mud-defacement-2017-09-04-source-1",
+					"addClaim": "Describe la imagen de Donald Trump y el video mostrados en la portada.",
+					"checkedAgainst": {
+						"url": "https://www.elnacional.com/2017/09/pagina-web-mud-fue-hackeada-dos-veces-dia_202043/",
+						"retrieved": "2026-12-22",
+						"quote": "En el inicio de la página se mostraba una imagen de Donald Trump"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-unearte-ransomware-2017-10-02",
+			"reasons": [
+				"GUIDE §2 maps ransomware that locks data to unauthorised_information_modification; malicious_code/infected_system is not used for the ransomware type.",
+				"Adds to the stored source record a fact stated in the page it links to, needed as evidence for the coding."
+			],
+			"sources": [
+				{
+					"id": "prensa-unearte-ransomware-2017-10-02-source-1",
+					"addClaim": "Según la nota, la información de la base de datos «fue secuestrada», con una recompensa en bitcoins como exigencia.",
+					"checkedAgainst": {
+						"url": "https://www.criptonoticias.com/seguridad-bitcoin/registra-primer-caso-universidad-venezolana-ataque-ransomware/",
+						"retrieved": "2026-12-22",
+						"quote": "toda la información que contenía esta base de datos fue secuestrada, pidiendo a cambio una recompensa en bitcoins"
+					}
+				}
+			],
+			"rsit": {
+				"from": "malicious_code/infected_system",
+				"to": "information_content_security/unauthorised_information_modification",
+				"rationale": {
+					"from": "Clasificación según lo que describen las fuentes: cifrado o bloqueo de información con exigencia de pago. No equivale a una verificación técnica.",
+					"to": "Clasificación según lo que describen las fuentes: bloqueo de la información con exigencia de pago. No equivale a una verificación técnica."
+				}
+			}
+		},
+		{
+			"incident": "prensa-arias-cardenas-twitter-2017-10-15",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-arias-cardenas-twitter-2017-10-15-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (Arias Cárdenas): «El ataque a mi cuenta oficial de la Red social Twitter es una muestra del desespero».",
+					"checkedAgainst": {
+						"url": "https://www.diariorepublica.com/regionales/arias-cardenas-hackeo-a-mi-cuenta-es-muestra-del-desespero-de-mis-adversarios",
+						"retrieved": "2026-12-22",
+						"quote": "El ataque a mi cuenta oficial de la Red social Twitter es una muestra del desespero"
+					}
+				},
+				{
+					"id": "prensa-arias-cardenas-twitter-2017-10-15-source-2",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (ministro Ernesto Villegas): «La cuenta @PanchoArias2012 fue hackeada. Equipo del gobernador Árias Cárdenas trabaja para recuperarla».",
+					"checkedAgainst": {
+						"url": "https://www.el-carabobeno.com/cuenta-twitter-francisco-arias-cardenas-fue-hackeada/",
+						"retrieved": "2026-12-22",
+						"quote": "La cuenta @PanchoArias2012 fue hackeada. Equipo del gobernador Árias Cárdenas trabaja para recuperarla"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-odh-ula-web-2017-12-12",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words).",
+				"The observatory's press note says the attack meant to take the site offline and deleted elements so it could not be displayed: deletion that makes a service unusable is service_disruption/sabotage (GUIDE §1–2)."
+			],
+			"fields": {
+				"incident_type": {
+					"from": "intrusion",
+					"to": "service_disruption"
+				},
+				"impact_description": {
+					"from": "Efecto documentado: acceso o modificación no autorizados del sistema (sitio web uladdhh.org.ve). No se documenta públicamente la exposición o extracción de datos personales.",
+					"to": "Efecto documentado: eliminación de elementos del sitio que impidió visualizarlo (sitio web uladdhh.org.ve). No se documenta públicamente la exposición o extracción de datos personales."
+				}
+			},
+			"sources": [
+				{
+					"id": "prensa-odh-ula-web-2017-12-12-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Extracto (nota de prensa del observatorio): «eliminaron algunos elementos del portal, impidiendo visualizar el mismo».",
+					"checkedAgainst": {
+						"url": "https://comunicacioncontinua.com/portal-del-odh-ula-blanco-ataques-ciberneticos/",
+						"retrieved": "2026-12-22",
+						"quote": "eliminaron algunos elementos del portal, impidiendo visualizar el mismo"
+					}
+				},
+				{
+					"id": "prensa-odh-ula-web-2017-12-12-source-2",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Extracto (nota de prensa del observatorio): «eliminaron algunos elementos del portal, impidiendo visualizar el mismo».",
+					"checkedAgainst": {
+						"url": "https://www.analitica.com/sucesos/portal-del-odh-ula-es-blanco-de-ataques-ciberneticos/",
+						"retrieved": "2026-12-22",
+						"quote": "eliminaron algunos elementos del portal, impidiendo visualizar el mismo"
+					}
+				}
+			],
+			"rsit": {
+				"from": "intrusions/application_compromise",
+				"to": "availability/sabotage",
+				"rationale": {
+					"from": "Clasificación según lo que describen las fuentes: acceso o modificación no autorizados del sistema. No equivale a una verificación técnica.",
+					"to": "Clasificación según lo que describen las fuentes: eliminación de elementos del sitio que impidió visualizarlo. No equivale a una verificación técnica."
+				}
+			}
+		},
+		{
+			"incident": "prensa-tsj-web-2018-05-03",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-tsj-web-2018-05-03-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (presidente del TSJ): «Informo que actualmente la página web del TSJ ha sufrido un ataque virtual y estamos trabajando en restablecer la normalidad del servicio».",
+					"checkedAgainst": {
+						"url": "https://www.laiguana.tv/articulos/89559-hackeada-pagina-webl-tsj-dijo-maikel-moreno/",
+						"retrieved": "2026-12-22",
+						"quote": "Informo que actualmente la página web del TSJ ha sufrido un ataque virtual y estamos trabajando en restablecer la normalidad del servicio"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-armando-info-ddos-2018-07-30",
+			"reasons": [
+				"Adds to the stored source record a fact stated in the page it links to, needed as evidence for the coding."
+			],
+			"sources": [
+				{
+					"id": "prensa-armando-info-ddos-2018-07-30-source-1",
+					"addClaim": "Recoge que Joseph Poliszuk, uno de los directores, lo describió como un ataque DDoS que satura los servidores.",
+					"checkedAgainst": {
+						"url": "https://efectococuyo.com/la-humanidad/armando-info-y-cronica-uno-sufren-ataques-informaticos-que-los-mantienen-fuera-de-linea/",
+						"retrieved": "2026-12-22",
+						"quote": "se trata de un ataque DDos , es decir de denegación de servicio, que satura los servidores"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-talcual-ddos-2018-11-08",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-talcual-ddos-2018-11-08-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (comunicado del diario): «fue víctima de un ataque informático DDoS que nos mantuvo fuera de línea durante buena parte del día jueves 8 de noviembre».",
+					"checkedAgainst": {
+						"url": "https://www.elnacional.com/2018/11/tal-cual-denuncio-ataque-informatico-contra-pagina-web_259208/",
+						"retrieved": "2026-12-22",
+						"quote": "fue víctima de un ataque informático DDoS que nos mantuvo fuera de línea durante buena parte del día jueves 8 de noviembre"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-andres-camejo-instagram-2018-11-14",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-andres-camejo-instagram-2018-11-14-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (persona afectada): «Delincuentes informáticos quieren lucrarse económicamente utilizaron mi nombre. Yo no vendo ni dólares, ni euros, ni ando en negocios chuecos. No caigan en la trampa».",
+					"checkedAgainst": {
+						"url": "https://lapatilla.com/2018/11/14/cuenta-de-instagram-del-diputado-andres-eloy-camejo-fue-hackeada/",
+						"retrieved": "2026-12-22",
+						"quote": "Delincuentes informáticos quieren lucrarse económicamente utilizaron mi nombre. Yo no vendo ni dólares, ni euros, ni ando en negocios chuecos. No caigan en la trampa"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-bicentenario-attempt-2018-12-21",
+			"reasons": [
+				"The bank attributes the interruption to its own security protocols after a failed access attempt, not to a denial-of-service attack: availability/outage. The attempt is recorded as a secondary effect."
+			],
+			"rsit": {
+				"from": "availability/dos",
+				"to": "availability/outage",
+				"rationale": {
+					"from": "Clasificación según lo que describen las fuentes: interrupción o degradación del servicio. No equivale a una verificación técnica.",
+					"to": "Clasificación según lo que describen las fuentes: interrupción que el banco explicó por la activación de sus protocolos de seguridad. No equivale a una verificación técnica."
+				}
+			}
+		},
+		{
+			"incident": "prensa-angel-caridad-instagram-2019-07-05",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-angel-caridad-instagram-2019-07-05-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (persona afectada): «Con esta nueva modalidad delincuencial han estafado a tres personas».",
+					"checkedAgainst": {
+						"url": "https://cactus24.com.ve/diputado-angel-caridad-denuncio-hackeo-de-sus-redes-sociales-para-estafa/",
+						"retrieved": "2026-12-22",
+						"quote": "Con esta nueva modalidad delincuencial han estafado a tres personas"
+					}
+				},
+				{
+					"id": "prensa-angel-caridad-instagram-2019-07-05-source-2",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (persona afectada): «Con esta nueva modalidad delincuencial han estafado a tres personas».",
+					"checkedAgainst": {
+						"url": "https://lapatilla.com/2019/07/15/diputado-angel-caridad-denuncio-hackeo-de-sus-redes-sociales-para-estafar-a-ciudadanos/",
+						"retrieved": "2026-12-22",
+						"quote": "Con esta nueva modalidad delincuencial han estafado a tres personas"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-remigio-ceballos-twitter-2019-11-13",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-remigio-ceballos-twitter-2019-11-13-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (mensaje de Ceballos): «Denuncio ataque cibernético a la cuenta @CeballosIchaso».",
+					"checkedAgainst": {
+						"url": "https://www.laiguana.tv/articulos/616613-comandante-ceofanb-ataque-twitter/",
+						"retrieved": "2026-12-22",
+						"quote": "Denuncio ataque cibernético a la cuenta @CeballosIchaso"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-maikel-moreno-attempt-2020-08-11",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-maikel-moreno-attempt-2020-08-11-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (comunicado de Moreno): «seguramente proviene de los sectores que se oponen a la paz y el funcionamiento de las instituciones en el país».",
+					"checkedAgainst": {
+						"url": "https://www.elnacional.com/2020/08/maikel-moreno-denuncio-intento-de-hackeo-en-su-cuenta-de-twitter/",
+						"retrieved": "2026-12-22",
+						"quote": "seguramente proviene de los sectores que se oponen a la paz y el funcionamiento de las instituciones en el país"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-inhrr-covid-web-2020-09-07",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-inhrr-covid-web-2020-09-07-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (comunicado del instituto): «pretende crear zozobra, angustia y desasosiego a la población».",
+					"checkedAgainst": {
+						"url": "https://www.radiofeyalegrianoticias.com/denuncian-que-la-pagina-web-del-instituto-nacional-de-higiene-fue-hackeada/",
+						"retrieved": "2026-12-22",
+						"quote": "pretende crear zozobra, angustia y desasosiego a la población"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-lechuguinos-ddos-2021-07-12",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-lechuguinos-ddos-2021-07-12-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (aviso del portal): «nuestra página web Lechuguinos está siendo objeto de ataques DDOS por hackers».",
+					"checkedAgainst": {
+						"url": "https://cactus24.com.ve/hackers-sabotearon-la-pagina-web-chavista-lechuguinos/",
+						"retrieved": "2026-12-22",
+						"quote": "nuestra página web Lechuguinos está siendo objeto de ataques DDOS por hackers"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-bicentenario-attack-2021-09-23",
+			"reasons": [
+				"The bank says it stopped the attack without effect, so nothing was disrupted. It is an attempted intrusion, as its RSIT pair (intrusion_attempts/ids_alert) already said."
+			],
+			"fields": {
+				"incident_type": {
+					"from": "service_disruption",
+					"to": "intrusion"
+				}
+			}
+		},
+		{
+			"incident": "prensa-carirubana-data-loss-2021-11-15",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-carirubana-data-loss-2021-11-15-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (director general de la alcaldía): «Los especialistas se encuentran realizando los labores de restauración para continuar con las operaciones».",
+					"checkedAgainst": {
+						"url": "https://cactus24.com.ve/alcaldia-de-carirubana-sufrio-hackeo-en-el-sistema-operativo/",
+						"retrieved": "2026-12-22",
+						"quote": "Los especialistas se encuentran realizando los labores de restauración para continuar con las operaciones"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-alberto-news-ddos-2022-09-29",
+			"reasons": [
+				"IPYS documents the case with the outlet's own account but paraphrases it, so the source is independent (GUIDE §8, monitors)."
+			],
+			"sources": [
+				{
+					"id": "prensa-alberto-news-ddos-2022-09-29-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "independent"
+					},
+					"why": "Based on the stored claim; the page returned HTTP 403 on 2026-12-22 and could not be reopened."
+				}
+			]
+		},
+		{
+			"incident": "prensa-el-tubazo-facebook-2023-01-06",
+			"reasons": [
+				"IPYS documents the case with the outlet's own account but paraphrases it, so the source is independent (GUIDE §8, monitors).",
+				"The only source is a monitor that paraphrases the victim (GUIDE §8, monitors)."
+			],
+			"fields": {
+				"evidence_level": {
+					"from": "confirmed",
+					"to": "corroborated"
+				},
+				"evidence_level_reason": {
+					"from": "La parte afectada reconoció públicamente el hecho y se describe un efecto observable, pero solo se localizó una publicación que recoge su declaración. No hay informe técnico público, por lo que el método y la autoría siguen sin verificarse.",
+					"to": "IPYS Venezuela documentó la pérdida de la página con el relato del responsable web del medio, que parafrasea. No se localizó un comunicado propio. El método y la autoría siguen sin verificarse.",
+					"en": "IPYS Venezuela documented the loss of the page from the account given by the outlet’s webmaster, which it paraphrases. No statement by the outlet itself was found. The method and authorship remain unverified."
+				}
+			},
+			"sources": [
+				{
+					"id": "prensa-el-tubazo-facebook-2023-01-06-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "independent"
+					},
+					"why": "Based on the stored claim; the page returned HTTP 403 on 2026-12-22 and could not be reopened."
+				}
+			]
+		},
+		{
+			"incident": "prensa-sunagro-sica-2023-01-11",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-sunagro-sica-2023-01-11-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Extracto (comunicado del organismo): «debido a “ataques cibernéticos” que ha sufrido el Sistema Integral de Control Agroalimentario (SICA)».",
+					"checkedAgainst": {
+						"url": "https://www.descifrado.com/2023/01/12/sunagro-por-ataques-ciberneticos-al-sica-autorizaron-movilizacion-de-alimentos-sin-guia-por-48-horas/",
+						"retrieved": "2026-12-22",
+						"quote": "debido a «ataques cibernéticos» que ha sufrido el Sistema Integral de Control Agroalimentario (SICA)"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-zona-tv-cumana-2024-09-14",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-zona-tv-cumana-2024-09-14-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (presidente del canal): «habiendo sido insertado dentro del logotipo de nuestro canal, y debajo de la identificación del mismo, una frase alusiva a un personaje de la vida política de nuestro país».",
+					"checkedAgainst": {
+						"url": "https://eltiempove.com/policia-de-cumana-denuncio-que-las-plataformas-digitales-de-sus-medios-fueron-hackeadas/",
+						"retrieved": "2026-12-22",
+						"quote": "habiendo sido insertado dentro del logotipo de nuestro canal, y debajo de la identificación del mismo, una frase alusiva a un personaje de la vida política de nuestro país"
+					}
+				}
+			]
+		},
+		{
+			"incident": "prensa-edmundo-gonzalez-x-2026-01-04",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-edmundo-gonzalez-x-2026-01-04-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (Plataforma Unitaria Democrática): «Informamos que la cuenta de X del presidente Edmundo González Urrutia luego de la publicación de un video el día de hoy a las 5:00 pm fue hackeada».",
+					"checkedAgainst": {
+						"url": "https://www.elnacional.com/2026/01/hackearon-la-cuenta-en-x-de-edmundo-gonzalez/",
+						"retrieved": "2026-12-22",
+						"quote": "Informamos que la cuenta de X del presidente Edmundo González Urrutia luego de la publicación de un video el día de hoy a las 5:00 pm fue hackeada"
+					}
+				},
+				{
+					"id": "prensa-edmundo-gonzalez-x-2026-01-04-source-2",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (Plataforma Unitaria Democrática): «Informamos que la cuenta de X del presidente Edmundo González Urrutia luego de la publicación de un video el día de hoy a las 5 pm (21:00 GMT) fue hackeada».",
+					"checkedAgainst": {
+						"url": "https://caraotadigital.net/venezuela/oposicion-venezolana-informa-que-cuenta-de-x-de-edmundo-gonzalez-fue-hackeada/",
+						"retrieved": "2026-12-22",
+						"quote": "Informamos que la cuenta de X del presidente Edmundo González Urrutia luego de la publicación de un video el día de hoy a las 5 pm (21:00 GMT) fue hackeada"
+					}
+				}
+			]
+		},
+		{
+			"incident": "y3gqgb0mfajM5DddGQAF4",
+			"reasons": [
+				"Adds to the stored source record a fact stated in the page it links to, needed as evidence for the coding."
+			],
+			"sources": [
+				{
+					"id": "I5LwAyiGQm8gBYyH40S6-",
+					"addClaim": "Sitúa el reclamo bajo el nombre «OPERATION HECATOMBE VENEZUELA».",
+					"checkedAgainst": {
+						"url": "https://www.brinztech.com/breach-alerts/brinztech-alert-alleged-catastrophic-breach-of-venezuelan-government-systems",
+						"retrieved": "2026-12-22",
+						"quote": "under the banner of [OPERATION HECATOMBE VENEZUELA]"
+					}
+				},
+				{
+					"id": "X8uM2UzpfmzMIR_faWBUa",
+					"addClaim": "Recoge que los supuestos responsables afirman poseer una base de datos biográfica del SAIME con 35,2 millones de registros.",
+					"checkedAgainst": {
+						"url": "https://www.elnacional.com/2026/05/posible-filtracion-masiva-de-registros-del-saren-saime-y-cashea/",
+						"retrieved": "2026-12-22",
+						"quote": "base de datos biográfica del Saime con 35,2 millones de registros"
+					}
+				}
+			]
+		},
+		{
+			"incident": "blackhex-opzerocorruption-ddos-claims-2026-07",
+			"reasons": [
+				"Adds to the stored source record a fact stated in the page it links to, needed as evidence for the coding."
+			],
+			"sources": [
+				{
+					"id": "blackhex-opzerocorruption-ddos-claims-2026-07-aviacion",
+					"addClaim": "El mensaje original lleva la etiqueta #OpZeroCorruptionVzla.",
+					"checkedAgainst": {
+						"url": "https://x.com/BlackHexBrother/status/2076837644172968341",
+						"retrieved": "2026-12-22",
+						"quote": "#OpZeroCorruptionVzla"
+					}
+				},
+				{
+					"id": "blackhex-opzerocorruption-ddos-claims-2026-07-mpprijp",
+					"addClaim": "El mensaje original lleva la etiqueta #OpZeroCorruptionVzla.",
+					"checkedAgainst": {
+						"url": "https://x.com/BlackHexBrother/status/2078616283768070485",
+						"retrieved": "2026-12-22",
+						"quote": "#OpZeroCorruptionVzla"
+					}
+				},
+				{
+					"id": "blackhex-opzerocorruption-ddos-claims-2026-07-mppre",
+					"addClaim": "El mensaje original lleva la etiqueta #OpZeroCorruptionVzla.",
+					"checkedAgainst": {
+						"url": "https://x.com/BlackHexBrother/status/2078896885251612896",
+						"retrieved": "2026-12-22",
+						"quote": "#OpZeroCorruptionVzla"
+					}
+				},
+				{
+					"id": "blackhex-opzerocorruption-ddos-claims-2026-07-economia",
+					"addClaim": "El mensaje original lleva la etiqueta #OpZeroCorruptionVzla.",
+					"checkedAgainst": {
+						"url": "https://x.com/BlackHexBrother/status/2078971454738047327",
+						"retrieved": "2026-12-22",
+						"quote": "#OpZeroCorruptionVzla"
+					}
+				},
+				{
+					"id": "blackhex-opzerocorruption-ddos-claims-2026-07-intt",
+					"addClaim": "El mensaje original lleva la etiqueta #OpZeroCorruptionVzla.",
+					"checkedAgainst": {
+						"url": "https://x.com/BlackHexBrother/status/2079631526447186102",
+						"retrieved": "2026-12-22",
+						"quote": "#OpZeroCorruptionVzla"
+					}
+				},
+				{
+					"id": "blackhex-opzerocorruption-ddos-claims-2026-07-presidencia",
+					"addClaim": "El mensaje original lleva la etiqueta #OpZeroCorruptionVzla.",
+					"checkedAgainst": {
+						"url": "https://x.com/BlackHexBrother/status/2079735880126734773",
+						"retrieved": "2026-12-22",
+						"quote": "#OpZeroCorruptionVzla"
+					}
+				},
+				{
+					"id": "blackhex-opzerocorruption-ddos-claims-2026-07-vtv",
+					"addClaim": "El mensaje original lleva la etiqueta #OpZeroCorruptionVzla.",
+					"checkedAgainst": {
+						"url": "https://x.com/BlackHexBrother/status/2081194612614373868",
+						"retrieved": "2026-12-22",
+						"quote": "#OpZeroCorruptionVzla"
+					}
+				}
+			]
+		},
+		{
+			"incident": "vecert-tsj-mailbox-release-threat-2026-11-04",
+			"reasons": [
+				"VE sin Filtro reported the publication of the mailboxes, so the pair is no longer other/undetermined."
+			],
+			"rsit": {
+				"from": "other/undetermined",
+				"to": "information_content_security/data_leak",
+				"rationale": {
+					"from": "Clasificación de la alegación reportada, no confirmación del hecho técnico.",
+					"to": "Clasificación según lo que describen las fuentes: publicación de correos atribuidos a 5.294 direcciones del TSJ. No confirma que todos los mensajes sean auténticos o íntegros."
+				}
+			}
+		},
+		{
+			"incident": "ransomware-thermo-group-medusalocker-claim-2026-11-11",
+			"reasons": [
+				"The only evidence is a leak-site listing: data_leak, not infected_system (GUIDE §2), as in the other listings."
+			],
+			"rsit": {
+				"from": "malicious_code/infected_system",
+				"to": "information_content_security/data_leak",
+				"rationale": {
+					"from": "Clasificación de la alegación o evento reportado, preservando los límites de confirmación.",
+					"to": "Clasificación de la alegación reportada: listado de extorsión atribuido a MedusaLocker. No confirma ejecución de ransomware, cifrado ni extracción de datos."
+				}
+			}
+		},
+		{
+			"incident": "ransomware-minppal-vexy-claim-2026-11-12",
+			"reasons": [
+				"The only evidence is a leak-site listing: data_leak, not infected_system (GUIDE §2), as in the other listings."
+			],
+			"rsit": {
+				"from": "malicious_code/infected_system",
+				"to": "information_content_security/data_leak",
+				"rationale": {
+					"from": "Clasificación de la alegación o evento reportado, preservando los límites de confirmación.",
+					"to": "Clasificación de la alegación reportada: listado de extorsión atribuido a Vexy. No confirma ejecución de ransomware, cifrado ni extracción de datos."
+				}
+			}
+		},
+		{
+			"incident": "ransomware-genica-lockbit5-claim-2026-11-21",
+			"reasons": [
+				"The only evidence is a leak-site listing: data_leak, not infected_system (GUIDE §2), as in the other listings."
+			],
+			"rsit": {
+				"from": "malicious_code/infected_system",
+				"to": "information_content_security/data_leak",
+				"rationale": {
+					"from": "Clasificación de la alegación o evento reportado, preservando los límites de confirmación.",
+					"to": "Clasificación de la alegación reportada: listado de extorsión atribuido a LockBit 5.0. No confirma ejecución de ransomware, cifrado ni extracción de datos."
+				}
+			}
+		},
+		{
+			"incident": "vesinfiltro-constructores-api-exposure-2026-11-21",
+			"reasons": [
+				"All three sources are independent; none is from the victim or an authority (GUIDE §4)."
+			],
+			"fields": {
+				"evidence_level": {
+					"from": "confirmed",
+					"to": "corroborated"
+				},
+				"evidence_level_reason": {
+					"from": "VE sin Filtro verificó técnicamente de forma independiente ambos endpoints sin autenticación y confirmó su mitigación tras notificar al equipo responsable de la plataforma Constructores.",
+					"to": "VE sin Filtro verificó por su cuenta ambos endpoints sin autenticación y comprobó su corrección después de notificar al equipo responsable de la plataforma Constructores. No se localizó un reconocimiento público de ese equipo.",
+					"en": "VE sin Filtro independently verified both unauthenticated endpoints and checked that they were fixed after it notified the team responsible for the Constructores platform. No public acknowledgement by that team was found."
+				}
+			}
+		},
+		{
+			"incident": "ransomware-sisalud-rhysida-claim-2026-11-28",
+			"reasons": [
+				"The only evidence is a leak-site listing: data_leak, not infected_system (GUIDE §2), as in the other listings."
+			],
+			"rsit": {
+				"from": "malicious_code/infected_system",
+				"to": "information_content_security/data_leak",
+				"rationale": {
+					"from": "Clasificación de la alegación o evento reportado, preservando los límites de confirmación.",
+					"to": "Clasificación de la alegación reportada: listado de extorsión atribuido a Rhysida. No confirma ejecución de ransomware, cifrado ni extracción de datos."
+				}
+			}
+		},
+		{
+			"incident": "prensa-cpu-maracaibo-attempt-2026-12-16",
+			"reasons": [
+				"The article reproduces the words of the victim, its spokesperson or an authority, so the source is victim_or_authority (GUIDE §8, preserved words)."
+			],
+			"sources": [
+				{
+					"id": "prensa-cpu-maracaibo-attempt-2026-12-16-source-1",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (alcalde Giancarlo Di Martino): «Tuvimos información de un posible hackeo en la Dirección de Informática del Centro de Procesamiento Urbano».",
+					"checkedAgainst": {
+						"url": "https://diarioversionfinal.com/ciudad/di-martino-abortamos-a-tiempo-un-intento-de-hackeo-al-sistema-y-la-data-urbana-de-maracaibo/",
+						"retrieved": "2026-12-22",
+						"quote": "Tuvimos información de un posible hackeo en la Dirección de Informática del Centro de Procesamiento Urbano"
+					}
+				},
+				{
+					"id": "prensa-cpu-maracaibo-attempt-2026-12-16-source-2",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (alcalde Giancarlo Di Martino): «Tuvimos información de un posible hackeo en la Dirección de Informática del Centro de Procesamiento Urbano».",
+					"checkedAgainst": {
+						"url": "https://laverdad.com/di-martino-reporta-intento-de-hackeo-al-sistema-y-la-data-urbana-de-maracaibo/",
+						"retrieved": "2026-12-22",
+						"quote": "Tuvimos información de un posible hackeo en la Dirección de Informática del Centro de Procesamiento Urbano"
+					}
+				},
+				{
+					"id": "prensa-cpu-maracaibo-attempt-2026-12-16-source-3",
+					"origin": {
+						"from": "relay",
+						"to": "victim_or_authority"
+					},
+					"addClaim": "Cita textual (alcalde Giancarlo Di Martino): «Tuvimos información de un posible hackeo en la Dirección de Informática del Centro de Procesamiento Urbano».",
+					"checkedAgainst": {
+						"url": "https://www.diariorepublica.com/sin-categoria/alcalde-giancarlo-di-martino-frustra-intento-de-hackeo-al-centro-de-procesamiento-urbano",
+						"retrieved": "2026-12-22",
+						"quote": "Tuvimos información de un posible hackeo en la Dirección de Informática del Centro de Procesamiento Urbano"
+					}
+				}
+			]
+		},
+		{
+			"incident": "ransomware-punta-larga-medusalocker-claim-2026-12-18",
+			"reasons": [
+				"The notice, read on 2026-12-22 at https://www.ransomlook.io/group/bavacai and in the DeXpose article, says only “Organization with 16 emails extracted. Domain: o.j..ut”. The record presented them as messages of the organization and did not mention that the domain does not match."
+			],
+			"fields": {
+				"description": {
+					"from": "El 18 de diciembre de 2026, Agropecuaria Punta Larga, empresa agrícola de Palo Negro, estado Aragua, apareció en un sitio de extorsión que DeXpose atribuye a MedusaLocker y que RansomLook indexa como «bavacai». El anuncio solo dice que se extrajeron 16 correos electrónicos de la organización y no incluye muestra, volumen ni plazo. No se localizó una confirmación de la empresa ni evidencia pública de acceso, cifrado, extracción de datos o impacto operacional.",
+					"to": "El 18 de diciembre de 2026, Agropecuaria Punta Larga, empresa agrícola de Palo Negro, estado Aragua, apareció en un sitio de extorsión que DeXpose atribuye a MedusaLocker y que RansomLook indexa como «bavacai». El anuncio solo dice «Organization with 16 emails extracted. Domain: o.j..ut»: no aclara si son mensajes o direcciones de correo, el dominio que indica no es el de la empresa y no incluye muestra, volumen ni plazo. No se localizó una confirmación de la empresa ni evidencia pública de acceso, cifrado, extracción de datos o impacto operacional.",
+					"en": "On December 18, 2026, Agropecuaria Punta Larga, an agricultural company in Palo Negro, Aragua state, appeared on an extortion site that DeXpose attributes to MedusaLocker and RansomLook indexes as “bavacai”. The notice only says “Organization with 16 emails extracted. Domain: o.j..ut”: it does not clarify whether these are messages or addresses, the domain it gives is not the company’s, and it includes no sample, volume or deadline. No company confirmation or public evidence of access, encryption, data theft or operational impact was found."
+				}
+			}
+		},
+		{
+			"incident": "3JnpV19wMCxKSjcw4DnaP",
+			"reasons": [
+				"The leak claimed by «ctf» is a different act, by a named actor, with no established link to the attack on the portal. It now has its own record.",
+				"The impact text cited a VenariX post that is no longer among the sources."
+			],
+			"fields": {
+				"description": {
+					"from": "El portal de INPSASEL sufrió ataques cibernéticos según un aviso institucional publicado por el MPPPST el 31 de julio de 2024. El organismo dijo que trabajaba con un equipo especializado y advirtió que toda información publicada en inpsasel.gob.ve entre el 30 y el 31 de julio no era oficial. La fuente confirma el comunicado institucional y el alcance web, pero no identifica método, autor, duración, contenido alterado ni afectación del servicio. El 30 de julio, ThreatMon había reportado que un usuario llamado «ctf» decía haber filtrado en un foro una base del INPSASEL con 1.356 líneas de datos personales; el aviso oficial no la menciona y no se ha establecido si guarda relación con el ataque al portal.",
+					"to": "El portal de INPSASEL sufrió ataques cibernéticos según un aviso institucional publicado por el MPPPST el 31 de julio de 2024. El organismo dijo que trabajaba con un equipo especializado y advirtió que toda información publicada en inpsasel.gob.ve entre el 30 y el 31 de julio no era oficial. La fuente confirma el comunicado institucional y el alcance web, pero no identifica método, autor, duración, contenido alterado ni afectación del servicio. El 30 de julio, ThreatMon había reportado que un usuario llamado «ctf» decía haber filtrado una base del INPSASEL con 1.356 líneas; el aviso oficial no la menciona y no se ha establecido si guarda relación con el ataque al portal, por lo que se registra como un incidente aparte."
+				},
+				"impact_description": {
+					"from": "INPSASEL declaró que su portal sufrió ataques y que el contenido publicado durante el 30 y el 31 de julio no era oficial, lo que sustenta una afectación de integridad del portal según la víctima. No se publicaron el contenido concreto, método, registros técnicos, duración, indisponibilidad, acceso a sistemas internos ni evidencia de exfiltración. El comunicado oficial no menciona ninguna base de datos o 1.356 registros. La publicación de VenariX adjunta difunde un reclamo separado o no vinculado de extracción; no demuestra continuidad con el ataque al portal ni confirma datos.",
+					"to": "INPSASEL declaró que su portal sufrió ataques y que el contenido publicado durante el 30 y el 31 de julio no era oficial, lo que sustenta una afectación de integridad del portal según la víctima. No se publicaron el contenido concreto, método, registros técnicos, duración, indisponibilidad, acceso a sistemas internos ni evidencia de exfiltración. El comunicado oficial no menciona ninguna base de datos o 1.356 registros. El reclamo de una base de datos atribuido a «ctf» se registra como un incidente aparte; no demuestra continuidad con el ataque al portal ni confirma datos."
+				}
+			}
+		}
+	],
+	"rows": [
+		{
+			"table": "incident_evidence_sources",
+			"id": "source-audit-publimetro-mppre",
+			"field": "supported_claims",
+			"reason": "Grammar: «a el Ministerio».",
+			"from": [
+				"La nota incluye a el Ministerio del Poder Popular para Relaciones Exteriores entre los sitios que los hackers habrían derribado o sacado de circulación.",
+				"Presenta la campaña de Anonymous, Cyber Hunters y GhostSec y cifras agregadas; no da fecha, técnica, duración ni medición para este sitio."
+			],
+			"to": [
+				"La nota incluye al Ministerio del Poder Popular para Relaciones Exteriores entre los sitios que los hackers habrían derribado o sacado de circulación.",
+				"Presenta la campaña de Anonymous, Cyber Hunters y GhostSec y cifras agregadas; no da fecha, técnica, duración ni medición para este sitio."
+			]
+		},
+		{
+			"table": "attackers",
+			"id": "-lx8m5Pcbb8IfC1Hall93",
+			"field": "profile_summary",
+			"reason": "The profile tied the alias to the attack on the portal; the only source ties it to the separate leak claim.",
+			"from": "Alias reportado en el registro de INPSASEL. La fuente oficial confirma un ciberataque al portal, pero no atribuye públicamente la autoría a ctf; se mantiene como atribución no verificada.",
+			"to": "Alias que, según ThreatMon, decía haber filtrado una base de datos del INPSASEL en julio de 2024. No se ha establecido quién está detrás ni si tuvo relación con el ataque al portal del organismo.",
+			"translation": {
+				"id": "rfc7DCO7OAyi_mlmx8DSB",
+				"en": "Alias that, according to ThreatMon, claimed to have leaked an INPSASEL database in July 2024. Who is behind it, and whether it had any part in the attack on the agency’s portal, has not been established."
+			}
+		}
+	]
+}

@@ -29,6 +29,7 @@
 		{ id: 'categories', title: t.about.categoryGuideTitle },
 		{ id: 'evidence-levels', title: t.about.evidenceGuideTitle },
 		{ id: 'limits', title: t.about.limitationsTitle },
+		{ id: 'exports', title: t.about.exportsTitle },
 		{ id: 'references', title: t.about.referencesTitle },
 		{ id: 'author', title: t.about.authorTitle }
 	]);
@@ -46,11 +47,6 @@
 			retrieved: true
 		},
 		{
-			id: 'cisa-notification',
-			text: 'Cybersecurity and Infrastructure Security Agency. (2017). Federal Incident Notification Guidelines.',
-			url: 'https://www.cisa.gov/federal-incident-notification-guidelines'
-		},
-		{
 			id: 'ccn-guia-nacional',
 			text: 'Consejo Nacional de Ciberseguridad. (2020). Guía nacional de notificación y gestión de ciberincidentes. Instituto Nacional de Ciberseguridad (INCIBE).',
 			url: 'https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_nacional_notificacion_gestion_ciberincidentes.pdf'
@@ -59,6 +55,11 @@
 			id: 'cyberpeace-methodology',
 			text: 'CyberPeace Institute. (n.d.). Data and methodology. Cyber Attacks in Times of Conflict Platform.',
 			url: 'https://cyberconflicts.protect.ngo/faq/data-and-methodology'
+		},
+		{
+			id: 'eu-nis2',
+			text: 'European Parliament & Council of the European Union. (2022). Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union (NIS 2 Directive). Official Journal of the European Union, L 333.',
+			url: 'https://eur-lex.europa.eu/eli/dir/2022/2555/oj'
 		},
 		{
 			id: 'enisa-rsit',
@@ -76,6 +77,11 @@
 			id: 'iso-27035',
 			text: 'International Organization for Standardization & International Electrotechnical Commission. (2023). ISO/IEC 27035-1:2023 Information technology, Information security incident management, Part 1: Principles and process.',
 			url: 'https://www.iso.org/standard/78973.html'
+		},
+		{
+			id: 'mitre-attack',
+			text: 'MITRE Corporation. (2026). MITRE ATT&CK Enterprise (Version 20.1).',
+			url: 'https://attack.mitre.org/'
 		},
 		{
 			id: 'nist-csf',
@@ -98,6 +104,16 @@
 			text: 'National Institute of Standards and Technology. (n.d.-b). Incident. In Computer Security Resource Center glossary.',
 			url: 'https://csrc.nist.gov/glossary/term/incident',
 			retrieved: true
+		},
+		{
+			id: 'oasis-stix',
+			text: 'OASIS. (2021). STIX Version 2.1 (OASIS Standard).',
+			url: 'https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html'
+		},
+		{
+			id: 'veris',
+			text: 'VERIS Community. (2025). Vocabulary for Event Recording and Incident Sharing (VERIS) (Version 1.4.0). GitHub.',
+			url: 'https://github.com/vz-risk/veris'
 		}
 	];
 </script>
@@ -288,8 +304,31 @@
 				</ul>
 			</section>
 
-			<section id="references" class="scroll-mt-24 pt-10">
+			<section id="exports" class="scroll-mt-24 pt-10">
 				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 5)}</p>
+				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.exportsTitle}</h2>
+				<p class="mt-5 text-sm leading-relaxed text-muted-foreground">{t.about.exportsLede}</p>
+				<ul class="mt-6 space-y-3">
+					{#each t.about.exportsItems as item (item.href)}
+						<li class="rounded-lg border border-border bg-card p-4">
+							<div class="flex flex-wrap items-baseline justify-between gap-2">
+								<a
+									href={item.href}
+									class="text-sm font-semibold text-brand underline decoration-border underline-offset-2 transition-colors hover:decoration-brand"
+								>
+									{item.label}
+								</a>
+								<span class="font-mono text-xs text-muted-foreground">{item.format}</span>
+							</div>
+							<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+						</li>
+					{/each}
+				</ul>
+				<p class="mt-4 text-xs leading-relaxed text-muted-foreground">{t.about.exportsNote}</p>
+			</section>
+
+			<section id="references" class="scroll-mt-24 pt-10">
+				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 6)}</p>
 				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.referencesTitle}</h2>
 				<p class="mt-5 text-sm leading-relaxed text-muted-foreground">{t.about.referencesLede}</p>
 				<ol class="mt-7 space-y-4">
@@ -309,7 +348,7 @@
 			</section>
 
 			<section id="author" class="mt-10 scroll-mt-24 border-t border-border pt-10">
-				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 6)}</p>
+				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 7)}</p>
 				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.authorTitle}</h2>
 				<div class="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center">
 					<img

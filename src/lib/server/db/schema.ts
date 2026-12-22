@@ -100,6 +100,22 @@ export const evidenceOriginEnum = pgEnum('evidence_origin', [
 	'context'
 ]);
 
+// Affected asset, aligned with VERIS asset varieties (migration 0015).
+export const assetTypeEnum = pgEnum('asset_type', [
+	'website',
+	'database',
+	'internal_system',
+	'email',
+	'social_account',
+	'user_device',
+	'network_infrastructure',
+	'ot_ics',
+	'cloud_hosting',
+	'documents',
+	'people',
+	'unknown'
+]);
+
 export const eventTypeEnum = pgEnum('event_type', [
 	'discovery',
 	'compromise',
@@ -668,6 +684,79 @@ export const incidentVerifications = pgTable('incident_verifications', {
 	verifiedBy: text('verified_by'),
 	...timestamps
 });
+
+// What the sources say was affected or targeted (migration 0015).
+export const incidentAssets = pgTable(
+	'incident_assets',
+	{
+		incidentId: text('incident_id')
+			.notNull()
+			.references(() => incidents.id, { onDelete: 'cascade' }),
+		assetType: assetTypeEnum('asset_type').notNull(),
+		isPrimary: boolean('is_primary').notNull().default(false),
+		sourceId: text('source_id').references(() => incidentEvidenceSources.id, { onDelete: 'set null' }),
+		evidenceLocation: text('evidence_location'),
+		evidenceQuote: text('evidence_quote'),
+		...timestamps
+	},
+	(table) => [
+		primaryKey({ columns: [table.incidentId, table.assetType] }),
+		uniqueIndex('incident_assets_one_primary_idx').on(table.incidentId).where(sql`${table.isPrimary}`),
+		index('incident_assets_type_idx').on(table.assetType)
+	]
+);
+
+// MITRE ATT&CK Enterprise technique stated by a source (migration 0015).
+export const incidentAttackTechniques = pgTable(
+	'incident_attack_techniques',
+	{
+		id: primaryId().primaryKey(),
+		incidentId: text('incident_id')
+			.notNull()
+			.references(() => incidents.id, { onDelete: 'cascade' }),
+		attackId: text('attack_id').notNull(),
+		attackName: text('attack_name').notNull(),
+		tactic: text('tactic').notNull(),
+		attackVersion: text('attack_version').notNull(),
+		sourceId: text('source_id').references(() => incidentEvidenceSources.id, { onDelete: 'set null' }),
+		evidenceQuote: text('evidence_quote').notNull(),
+		confidenceLevel: confidenceLevelEnum('confidence_level').notNull(),
+		...timestamps
+	},
+	(table) => [
+		unique('incident_attack_techniques_unique').on(table.incidentId, table.attackId, table.tactic),
+		index('incident_attack_techniques_incident_idx').on(table.incidentId),
+		index('incident_attack_techniques_attack_idx').on(table.attackId)
+	]
+);
+
+// Named, coordinated operation grouping incidents (STIX 2.1 Campaign).
+export const campaigns = pgTable('campaigns', {
+	id: primaryId().primaryKey(),
+	name: text('name').notNull().unique(),
+	aliases: stringArrayJson('aliases'),
+	description: text('description').notNull(),
+	...timestamps
+});
+
+export const incidentCampaigns = pgTable(
+	'incident_campaigns',
+	{
+		incidentId: text('incident_id')
+			.notNull()
+			.references(() => incidents.id, { onDelete: 'cascade' }),
+		campaignId: text('campaign_id')
+			.notNull()
+			.references(() => campaigns.id, { onDelete: 'cascade' }),
+		sourceId: text('source_id').references(() => incidentEvidenceSources.id, { onDelete: 'set null' }),
+		evidenceQuote: text('evidence_quote').notNull(),
+		...timestamps
+	},
+	(table) => [
+		primaryKey({ columns: [table.incidentId, table.campaignId] }),
+		index('incident_campaigns_campaign_idx').on(table.campaignId, table.incidentId)
+	]
+);
 
 export const recordCorrectionReports = pgTable(
 	'record_correction_reports',

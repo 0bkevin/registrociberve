@@ -1,4 +1,5 @@
 import { PGlite } from '@electric-sql/pglite';
+import { REQUIRED_REGISTRY_VIEWS } from '../src/lib/server/db/registry-views';
 
 const sourcePath = process.env.PGLITE_SOURCE_SQL ?? '/tmp/registrociberve-pglite.sql';
 const outputPath =
@@ -69,6 +70,10 @@ for (const [status, expected] of Object.entries(manifest.registryStatuses)) {
 const included = await database.query<{ count: number }>('SELECT count(*)::int AS count FROM main_registry_incidents');
 if (included.rows[0]?.count !== manifest.registryStatuses.included) {
 	throw new Error('The embedded main registry does not match the inclusion decisions');
+}
+for (const view of REQUIRED_REGISTRY_VIEWS) {
+	const { rows } = await database.query<{ present: boolean }>('SELECT to_regclass($1) IS NOT NULL AS present', [`public.${view}`]);
+	if (!rows[0]?.present) throw new Error(`Snapshot is missing required registry view: ${view}`);
 }
 
 const archive = await database.dumpDataDir('gzip');

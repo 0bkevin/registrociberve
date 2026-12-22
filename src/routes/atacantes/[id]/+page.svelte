@@ -15,7 +15,7 @@
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
-	import { actorFormLabel, actorTypeLabel, copy, formatDate, motivationLabel, severityLabel, technicalDescriptorLabel, typeLabel } from '$lib/i18n';
+	import { actorFormLabel, actorTypeLabel, copy, formatDate, motivationLabel, evidenceLevelLabel, technicalDescriptorLabel, typeLabel } from '$lib/i18n';
 	import {
 		buildSeoTitle,
 		compactText,
@@ -33,7 +33,6 @@
 	short_description: string | null;
 	incident_type: string | null;
 	evidence_level: string | null;
-	impact_level: string | null;
 	incident_date: string | null;
 		victim_name: string | null;
 		victim_sector: string | null;
@@ -63,7 +62,7 @@
 		incident_count: number;
 		first_incident_date: string | null;
 		last_incident_date: string | null;
-		high_impact_count: number;
+		confirmed_count: number;
 	};
 	share_stats: {
 		registry_total: number;
@@ -101,9 +100,11 @@
 	// the same shallow-URL convention the incidents directory uses.
 	const initialParams = untrack(() => page.url.searchParams);
 	const initialSort = initialParams.get('sort');
+	// Evidence levels in A–D order, for the evidence facet.
+	const EVIDENCE_ORDER = ['confirmed', 'corroborated', 'claimed', 'disputed'];
 	let incidentSearch = $state(initialParams.get('search') ?? '');
 	let incidentTypeFilter = $state(initialParams.get('type') ?? 'all');
-	let incidentImpactFilter = $state(initialParams.get('impact') ?? 'all');
+	let incidentEvidenceFilter = $state(initialParams.get('evidence') ?? 'all');
 	let incidentSort = $state<IncidentSort>(
 		INCIDENT_SORTS.includes(initialSort as IncidentSort) ? (initialSort as IncidentSort) : 'date_desc'
 	);
@@ -111,8 +112,8 @@
 	const incidentTypeOptions = $derived(
 		[...new Set(incidents.map((i) => i.incident_type).filter((v): v is string => Boolean(v)))].sort()
 	);
-	const incidentImpactOptions = $derived(
-		[...new Set(incidents.map((i) => i.impact_level).filter((v): v is string => Boolean(v)))].sort()
+	const incidentEvidenceOptions = $derived(
+		EVIDENCE_ORDER.filter((level) => incidents.some((i) => i.evidence_level === level))
 	);
 
 	const filteredIncidents = $derived.by(() => {
@@ -127,8 +128,8 @@
 						.toLowerCase()
 						.includes(q);
 				const matchesType = incidentTypeFilter === 'all' || incident.incident_type === incidentTypeFilter;
-				const matchesImpact = incidentImpactFilter === 'all' || incident.impact_level === incidentImpactFilter;
-				return matchesSearch && matchesType && matchesImpact;
+				const matchesEvidence = incidentEvidenceFilter === 'all' || incident.evidence_level === incidentEvidenceFilter;
+				return matchesSearch && matchesType && matchesEvidence;
 			})
 			.sort((l, r) => {
 				if (incidentSort === 'date_asc') return (l.incident_date ?? '').localeCompare(r.incident_date ?? '');
@@ -139,12 +140,12 @@
 	});
 
 	const hasIncidentFilters = $derived(
-		incidentSearch.trim() !== '' || incidentTypeFilter !== 'all' || incidentImpactFilter !== 'all'
+		incidentSearch.trim() !== '' || incidentTypeFilter !== 'all' || incidentEvidenceFilter !== 'all'
 	);
 	function resetIncidentFilters() {
 		incidentSearch = '';
 		incidentTypeFilter = 'all';
-		incidentImpactFilter = 'all';
+		incidentEvidenceFilter = 'all';
 	}
 	const showIncidentControls = $derived(incidents.length > INCIDENT_CONTROLS_THRESHOLD);
 
@@ -154,7 +155,7 @@
 		const params = new URLSearchParams({ lang });
 		if (incidentSearch.trim()) params.set('search', incidentSearch.trim());
 		if (incidentTypeFilter !== 'all') params.set('type', incidentTypeFilter);
-		if (incidentImpactFilter !== 'all') params.set('impact', incidentImpactFilter);
+		if (incidentEvidenceFilter !== 'all') params.set('evidence', incidentEvidenceFilter);
 		if (incidentSort !== 'date_desc') params.set('sort', incidentSort);
 		const query = params.toString();
 		history.replaceState(history.state, '', query ? `${page.url.pathname}?${query}` : page.url.pathname);
@@ -169,7 +170,7 @@
 	const incidentSortLabel = $derived(incidentSortKeys.find((s) => s.key === incidentSort)?.label() ?? '');
 
 	let incidentTypeOpen = $state(false);
-	let incidentImpactOpen = $state(false);
+	let incidentEvidenceOpen = $state(false);
 	let incidentSortOpen = $state(false);
 
 	function clickOutside(node: HTMLElement, onOutside: () => void) {
@@ -285,7 +286,7 @@
 	const shareTitle = $derived(attacker.name ?? t.recent.unknownActor);
 	const shareLabels = $derived({
 		incidents: t.incident.statIncidents,
-		highImpact: t.incident.highImpact,
+		confirmed: t.incident.confirmedCount,
 		rank: lang === 'es' ? 'Rango' : 'Rank',
 		malware: 'Malware',
 		actorForm: lang === 'es' ? 'Forma del actor' : 'Actor form',
@@ -342,7 +343,7 @@
 				value: `${fmtNum(summary.incident_count)} / ${fmtNum(record.share_stats.registry_total)}`,
 				strong: true
 			},
-			{ label: shareLabels.highImpact, value: fmtNum(summary.high_impact_count) },
+			{ label: shareLabels.confirmed, value: fmtNum(summary.confirmed_count) },
 			{ label: shareLabels.rank, value: rankText },
 			{ label: shareLabels.malware, value: shareMalware },
 			{ label: shareLabels.firstSeen, value: yearOf(summary.first_incident_date) }
@@ -402,7 +403,7 @@
 <svelte:window
 	onkeydown={(ev) =>
 		ev.key === 'Escape' &&
-		((incidentTypeOpen = false), (incidentImpactOpen = false), (incidentSortOpen = false))}
+		((incidentTypeOpen = false), (incidentEvidenceOpen = false), (incidentSortOpen = false))}
 />
 
 <main class="bg-background text-foreground">
@@ -451,8 +452,8 @@
 				<dd class="figure-num mt-2 text-3xl font-semibold text-foreground">{fmtNum(summary.incident_count)}</dd>
 			</div>
 			<div class="bg-card p-4 sm:p-5">
-				<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.incident.highImpact}</dt>
-				<dd class="figure-num mt-2 text-3xl font-semibold text-foreground">{fmtNum(summary.high_impact_count)}</dd>
+				<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.incident.confirmedCount}</dt>
+				<dd class="figure-num mt-2 text-3xl font-semibold text-foreground">{fmtNum(summary.confirmed_count)}</dd>
 			</div>
 			<div class="bg-card p-4 sm:p-5">
 				<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.incident.firstSeen}</dt>
@@ -533,7 +534,7 @@
 											type="button"
 											onclick={() => {
 												incidentTypeOpen = !incidentTypeOpen;
-												incidentImpactOpen = false;
+												incidentEvidenceOpen = false;
 												incidentSortOpen = false;
 											}}
 											aria-expanded={incidentTypeOpen}
@@ -594,33 +595,33 @@
 									</div>
 								{/if}
 
-								<!-- Impact facet -->
-								{#if incidentImpactOptions.length > 1}
-									<div class="relative" use:clickOutside={() => (incidentImpactOpen = false)}>
+								<!-- Evidence facet -->
+								{#if incidentEvidenceOptions.length > 1}
+									<div class="relative" use:clickOutside={() => (incidentEvidenceOpen = false)}>
 										<button
 											type="button"
 											onclick={() => {
-												incidentImpactOpen = !incidentImpactOpen;
+												incidentEvidenceOpen = !incidentEvidenceOpen;
 												incidentTypeOpen = false;
 												incidentSortOpen = false;
 											}}
-											aria-expanded={incidentImpactOpen}
+											aria-expanded={incidentEvidenceOpen}
 											aria-haspopup="listbox"
 											class={[
 												'inline-flex h-9 items-center gap-1.5 rounded-lg border bg-transparent px-3 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/30 aria-expanded:bg-muted max-sm:w-full max-sm:justify-center',
-												incidentImpactFilter !== 'all'
+												incidentEvidenceFilter !== 'all'
 													? 'border-brand/30 text-foreground'
 													: 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
 											]}
 										>
-											<span class="shrink-0 text-muted-foreground">{t.incident.filterImpact}:</span>
-											<span class="min-w-0 flex-1 truncate font-medium {incidentImpactFilter !== 'all' ? 'text-brand' : 'text-foreground'}">
-												{incidentImpactFilter === 'all' ? t.directory.anyOption : severityLabel(incidentImpactFilter, lang)}
+											<span class="shrink-0 text-muted-foreground">{t.incident.filterEvidence}:</span>
+											<span class="min-w-0 flex-1 truncate font-medium {incidentEvidenceFilter !== 'all' ? 'text-brand' : 'text-foreground'}">
+												{incidentEvidenceFilter === 'all' ? t.directory.anyOption : evidenceLevelLabel(incidentEvidenceFilter, lang)}
 											</span>
 											<ChevronDown class="size-3.5 shrink-0 opacity-60" />
 										</button>
 
-										{#if incidentImpactOpen}
+										{#if incidentEvidenceOpen}
 											<div
 												role="listbox"
 												tabindex="-1"
@@ -629,32 +630,32 @@
 												<button
 													type="button"
 													role="option"
-													aria-selected={incidentImpactFilter === 'all'}
+													aria-selected={incidentEvidenceFilter === 'all'}
 													onclick={() => {
-														incidentImpactFilter = 'all';
-														incidentImpactOpen = false;
+														incidentEvidenceFilter = 'all';
+														incidentEvidenceOpen = false;
 													}}
 													class={[
 														'flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors outline-none hover:bg-muted focus-visible:bg-muted',
-														incidentImpactFilter === 'all' ? 'text-foreground' : 'text-muted-foreground'
+														incidentEvidenceFilter === 'all' ? 'text-foreground' : 'text-muted-foreground'
 													]}
 												>
 													<span class="flex-1">{t.directory.anyOption}</span>
-													{#if incidentImpactFilter === 'all'}<Check class="size-4 text-brand" />{/if}
+													{#if incidentEvidenceFilter === 'all'}<Check class="size-4 text-brand" />{/if}
 												</button>
-												{#each incidentImpactOptions as opt (opt)}
+												{#each incidentEvidenceOptions as opt (opt)}
 													<button
 														type="button"
 														role="option"
-														aria-selected={incidentImpactFilter === opt}
+														aria-selected={incidentEvidenceFilter === opt}
 														onclick={() => {
-															incidentImpactFilter = opt;
-															incidentImpactOpen = false;
+															incidentEvidenceFilter = opt;
+															incidentEvidenceOpen = false;
 														}}
 														class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
 													>
-														<span class="flex-1 truncate">{severityLabel(opt, lang)}</span>
-														{#if incidentImpactFilter === opt}<Check class="size-4 text-brand" />{/if}
+														<span class="flex-1 truncate">{evidenceLevelLabel(opt, lang)}</span>
+														{#if incidentEvidenceFilter === opt}<Check class="size-4 text-brand" />{/if}
 													</button>
 												{/each}
 											</div>
@@ -669,7 +670,7 @@
 										onclick={() => {
 											incidentSortOpen = !incidentSortOpen;
 											incidentTypeOpen = false;
-											incidentImpactOpen = false;
+											incidentEvidenceOpen = false;
 										}}
 										aria-expanded={incidentSortOpen}
 										aria-haspopup="listbox"

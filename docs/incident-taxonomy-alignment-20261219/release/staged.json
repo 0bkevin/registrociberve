@@ -1,0 +1,20 @@
+{
+	"table": "registry_taxonomy_20261222",
+	"runtime": "runtime-taxonomy-20261222",
+	"replaces": {
+		"table": "registry_source_audit_20261222",
+		"runtime": "runtime-source-audit-20261222",
+		"deployment": "6b2abdd7c6fc5dacc67e"
+	},
+	"rows": 12754,
+	"canonicalSha256": "30b82009dfdc01198c793fa223cb10e7d8204c9ffdace0b5ee13cc14c1d2c70b",
+	"runtimeSha256": "bbf4e923a5a069f9769d3301698f3e4275ea2106630f3c4f2fce9fd17b568634",
+	"runtimeBytes": 7734656,
+	"publicScope": {
+		"incidents": 535,
+		"sources": 1909,
+		"events": 903,
+		"victims": 365,
+		"attackers": 122
+	}
+}

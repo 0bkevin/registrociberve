@@ -1,3 +1,4 @@
+import { ATTACK_TACTICS } from '$lib/taxonomy/crosswalks';
 import type { Lang } from '$lib/ui';
 
 /**
@@ -150,15 +151,28 @@ type Dict = {
 		domain: string;
 		industry: string;
 		website: string;
-		attackVector: string;
 		malwareFamily: string;
+		secondaryEffects: string;
+		affectedAssets: string;
+		primaryAsset: string;
+		attackTechniques: string;
+		attackVersionNote: (version: string) => string;
+		attackTechniquesNote: string;
+		tactic: string;
+		sourceQuote: string;
+		recordedExcerpt: string;
+		evidenceSourceLabel: string;
+		evidenceFromDescription: string;
+		evidenceFromImpact: string;
+		assetEvidenceToggle: string;
+		campaigns: (n: number) => string;
 		exposedRecords: string;
 		affectedPeople: string;
 		backActors: string;
 		backTargets: string;
 		linkedIncidents: string;
 		statIncidents: string;
-		highImpact: string;
+		confirmedCount: string;
 		firstSeen: string;
 		latestSeen: string;
 		actorProfile: string;
@@ -168,7 +182,7 @@ type Dict = {
 		noIncidents: string;
 		filterSearchTargets: string;
 		filterSearchActors: string;
-		filterImpact: string;
+		filterEvidence: string;
 		filterNoMatches: string;
 		sortTargetAsc: string;
 		sortActorAsc: string;
@@ -235,6 +249,20 @@ type Dict = {
 		loadError: string;
 		retry: string;
 	};
+	campaigns: {
+		metaTitle: string;
+		metaDescription: string;
+		title: string;
+		lede: string;
+		count: (n: number) => string;
+		kicker: string;
+		back: string;
+		dateRange: string;
+		statCampaigns: string;
+		statIncidents: string;
+		empty: string;
+		detailDescription: (name: string, incidents: number) => string;
+	};
 	entity: {
 		actorsMetaTitle: string;
 		actorsMetaDescription: string;
@@ -287,6 +315,10 @@ type Dict = {
 		evidenceGuideRows: { level: string; meaning: string }[];
 		limitationsTitle: string;
 		limitations: string[];
+		exportsTitle: string;
+		exportsLede: string;
+		exportsItems: { label: string; format: string; href: string; description: string }[];
+		exportsNote: string;
 		referencesTitle: string;
 		referencesLede: string;
 		retrievedPrefix: string;
@@ -463,15 +495,28 @@ const es: Dict = {
 		domain: 'Dominio',
 		industry: 'Industria',
 		website: 'Sitio web',
-		attackVector: 'Vector de ataque',
 		malwareFamily: 'Familia de malware',
+		secondaryEffects: 'Efectos secundarios',
+		affectedAssets: 'Activos afectados',
+		primaryAsset: 'Principal',
+		attackTechniques: 'Técnicas observadas',
+		attackVersionNote: (version) => `MITRE ATT&CK v${version}`,
+		attackTechniquesNote: 'Solo se registran técnicas descritas por una fuente; la confianza depende del origen de esa fuente.',
+		tactic: 'Táctica',
+		sourceQuote: 'Cita de la fuente',
+		recordedExcerpt: 'Extracto registrado de la fuente',
+		evidenceSourceLabel: 'Fuente',
+		evidenceFromDescription: 'Descripción del registro',
+		evidenceFromImpact: 'Impacto del registro',
+		assetEvidenceToggle: 'Ver evidencia de activos',
+		campaigns: (n) => (n === 1 ? 'Campaña' : 'Campañas'),
 		exposedRecords: 'Registros expuestos',
 		affectedPeople: 'Personas afectadas',
 		backActors: 'Todos los actores',
 		backTargets: 'Todos los objetivos',
 		linkedIncidents: 'Incidentes vinculados',
 		statIncidents: 'Incidentes',
-		highImpact: 'Alto impacto',
+		confirmedCount: 'A · Confirmados',
 		firstSeen: 'Primer registro',
 		latestSeen: 'Último registro',
 		actorProfile: 'Perfil del actor',
@@ -481,7 +526,7 @@ const es: Dict = {
 		noIncidents: 'No hay incidentes vinculados.',
 		filterSearchTargets: 'Buscar por título, objetivo o descripción',
 		filterSearchActors: 'Buscar por título, actor o descripción',
-		filterImpact: 'Impacto',
+		filterEvidence: 'Evidencia',
 		filterNoMatches: 'Ningún incidente coincide',
 		sortTargetAsc: 'Objetivo A–Z',
 		sortActorAsc: 'Actor A–Z',
@@ -564,6 +609,21 @@ const es: Dict = {
 		loadError: 'No se pudieron cargar más incidentes.',
 		retry: 'Reintentar'
 	},
+	campaigns: {
+		metaTitle: 'Campañas',
+		metaDescription: 'Operaciones coordinadas que agrupan incidentes cibernéticos documentados en Venezuela, con alias, fechas y los incidentes vinculados por fuentes públicas.',
+		title: 'Campañas',
+		lede: 'Operaciones con nombre que agrupan varios incidentes. Un incidente solo se vincula cuando una fuente lo relaciona con la campaña.',
+		count: (n) => (n === 1 ? '1 campaña' : `${n} campañas`),
+		kicker: 'Campaña',
+		back: 'Todas las campañas',
+		dateRange: 'Periodo',
+		statCampaigns: 'campañas',
+		statIncidents: 'incidentes vinculados',
+		empty: 'No hay campañas registradas.',
+		detailDescription: (name, incidents) =>
+			`${name} agrupa ${incidents === 1 ? '1 incidente documentado' : `${incidents} incidentes documentados`} en RegistroCiberVE.`
+	},
 	entity: {
 		actorsMetaTitle: 'Actores de amenaza',
 		actorsMetaDescription:
@@ -603,7 +663,7 @@ const es: Dict = {
 		lede:
 			'Este informe explica cómo RegistroCiberVE define, clasifica y documenta incidentes de ciberseguridad que afectan a Venezuela. El criterio central es separar hechos verificables, inferencias y reclamos de terceros.',
 		updatedLabel: 'Actualizado',
-		updatedDate: '4 de noviembre de 2026',
+		updatedDate: '19 de diciembre de 2026',
 		tocTitle: 'Contenido',
 		summaryTitle: 'Resumen',
 		summaryParagraphs: [
@@ -643,15 +703,24 @@ const es: Dict = {
 					'Cada incidente tiene uno de ocho tipos públicos: filtración o venta de datos, interrupción de servicio, ransomware o extorsión, desfiguración o alteración, toma de cuentas, intrusión o acceso no autorizado, fraude o suplantación, y sin determinar. El tipo describe lo que el actor afirmó o las fuentes reportaron como objetivo o efecto, aunque no esté verificado. Una lista corta y fija sigue la práctica de los registros públicos de incidentes y evita que la incertidumbre se mezcle con el tipo (CyberPeace Institute, n.d.).',
 					'Detrás del tipo público se conserva una clasificación detallada con los pares oficiales de clase y tipo de la Reference Security Incident Taxonomy (RSIT) de la European Union Agency for Cybersecurity (ENISA) y la comunidad Task Force Computer Security Incident Response Teams (TF-CSIRT), con la terminología en español de la Guía Nacional de Notificación y Gestión de Ciberincidentes. La base de datos rechaza subcategorías fuera de esa lista (European Union Agency for Cybersecurity, n.d.; Consejo Nacional de Ciberseguridad, 2020).',
 					'El nivel de evidencia es una dimensión separada del tipo y de la atribución. A · Confirmado: la víctima o una autoridad reconoció el incidente. B · Corroborado: una fuente independiente del actor observó o verificó el efecto. C · No verificado: sólo consta la afirmación del actor o reportes que la repiten. D · Disputado: la víctima, una autoridad o un análisis independiente contradice la afirmación. Cada nivel se justifica con una razón breve (CyberPeace Institute, n.d.).',
-					'Cada fuente se marca según su origen: víctima o autoridad, verificación independiente, repetición del reclamo, publicación del actor o contexto. Un medio o un rastreador que sólo repite un reclamo no lo corrobora. El vector de entrada se conserva cuando la fuente lo permite, pero no se usa como filtro público porque la mayoría de los casos públicos no lo documenta (Nelson et al., 2025).'
+					'Cada fuente se marca según su origen: víctima o autoridad, verificación independiente, repetición del reclamo, publicación del actor o contexto. Un medio o un rastreador que sólo repite un reclamo no lo corrobora. El registro ya no publica el vector de entrada de cada incidente: seguía la lista de la revisión 2 de NIST SP 800-61, retirada en 2025, y la revisión 3 no incluye esa lista (Nelson et al., 2025).'
+				]
+			},
+			{
+				id: 'tecnicas',
+				title: 'Activos, técnicas y campañas',
+				paragraphs: [
+					'Cada incidente registra el activo afectado según las fuentes o el resumen del registro, e indica en cuál se basa: sitio web, base de datos, sistema interno, correo, cuenta en redes sociales, dispositivo de usuario, infraestructura de red, sistema industrial, servicio en la nube, documentos o personas. Uno es el principal. Si no consta, el activo queda como desconocido. Las categorías siguen el criterio de activos de VERIS (VERIS Community, 2025).',
+					'El método se describe con técnicas de MITRE ATT&CK Enterprise, versión 20.1, sólo cuando una fuente lo menciona con palabras que corresponden a la técnica. Nunca se deduce del tipo de incidente ni de la reputación del actor. Cada técnica cita su fuente y el fragmento textual que la respalda, y su confianza depende del origen de esa fuente. La mayoría de los casos públicos no documenta el método, así que la ausencia de una técnica no significa que no se haya usado (MITRE Corporation, 2026).',
+					'Una campaña agrupa incidentes de una operación coordinada con nombre, como una operación con etiqueta o una campaña que una fuente nombra. Un incidente se vincula sólo cuando una de sus fuentes lo ubica dentro de esa campaña. Si una fuente reporta un segundo efecto del mismo incidente, se agrega como efecto secundario con otro par oficial RSIT.'
 				]
 			},
 			{
 				id: 'impacto',
-				title: 'Impacto y severidad',
+				title: 'Impacto',
 				paragraphs: [
 					'El impacto se registra por dimensión. El esquema distingue confidencialidad, integridad, disponibilidad, datos, personas, sistemas, dinero y disponibilidad del servicio. También conserva conteos, tipos de datos expuestos, tipos de archivos, sistemas afectados, identificadores Common Vulnerabilities and Exposures (CVE) y una descripción de impacto cuando la fuente lo permite. Esta separación evita que una etiqueta general oculte el efecto real del incidente (Agrafiotis et al., 2018).',
-					'La severidad se registra como una evaluación documental compuesta: impacto funcional, impacto de información, recuperabilidad, alcance afectado, impacto en servicios críticos y confianza pública, con criterios de la Cybersecurity and Infrastructure Security Agency (CISA), del National Cyber Incident Scoring System (NCISS) y de NIST Special Publication (SP) 800-61. No es un puntaje oficial de riesgo nacional y no se usa como filtro público mientras la mayoría de los casos no permita evaluarla (Cybersecurity and Infrastructure Security Agency, n.d., 2017; Nelson et al., 2025).'
+					'El registro no publica un nivel compuesto de severidad. El National Cyber Incident Scoring System (NCISS) de la Cybersecurity and Infrastructure Security Agency (CISA) requiere información interna de la víctima, como el impacto funcional, el impacto sobre la información o la recuperabilidad, que las fuentes públicas rara vez aportan. Por eso sólo se muestra el impacto observable: el alcance afectado y si se afectó un servicio crítico (Cybersecurity and Infrastructure Security Agency, n.d.).'
 				]
 			},
 			{
@@ -682,7 +751,7 @@ const es: Dict = {
 		],
 		methodologyTitle: 'Aplicación al modelo de datos',
 		methodologyLede:
-			'La tabla resume cómo se traduce la metodología en campos consultables. El esquema actual complementa el incidente con tablas separadas para clasificaciones, vectores, impactos, severidad, fuentes, verificación, víctimas y actores. Esta separación permite corregir una dimensión sin alterar las demás.',
+			'La tabla resume cómo se traduce la metodología en campos consultables. El esquema actual complementa el incidente con tablas separadas para clasificaciones, activos, técnicas, campañas, impactos, fuentes, verificación, víctimas y actores. Esta separación permite corregir una dimensión sin alterar las demás.',
 		methodologyColumns: {
 			dimension: 'Dimensión',
 			criterion: 'Criterio aplicado',
@@ -693,19 +762,31 @@ const es: Dict = {
 				dimension: 'Identificación',
 				criterion:
 					'El título y la descripción identifican qué ocurrió. El tipo, la clasificación RSIT, el nivel de evidencia, el impacto y la atribución se documentan en dimensiones separadas para no mezclar hechos observables con evaluación analítica.',
-				references: 'NIST SP 800-61'
+				references: 'NIST SP 800-61r3'
 			},
 			{
 				dimension: 'Fechas y cronología',
 				criterion:
 					'La fecha pública, la fecha reclamada por el actor, la fecha primaria de cronología y los eventos ordenados separan descubrimiento, compromiso, exfiltración, publicación, reclamo, divulgación, remediación y actualizaciones.',
-				references: 'ISO/IEC 27035; NIST SP 800-61'
+				references: 'ISO/IEC 27035; NIST SP 800-61r3'
 			},
 			{
 				dimension: 'Clasificación',
 				criterion:
-					'Un tipo público entre ocho y un par oficial de clase y tipo RSIT, con taxonomía, versión, fuente y justificación. La base de datos sólo admite pares oficiales y una clasificación primaria por incidente.',
+					'Un tipo público entre ocho y un par oficial de clase y tipo RSIT, con taxonomía, versión, fuente y justificación. La base de datos sólo admite pares oficiales y una clasificación primaria por incidente; los efectos secundarios se registran como pares adicionales.',
 				references: 'ENISA/TF-CSIRT RSIT; Guía Nacional de Notificación'
+			},
+			{
+				dimension: 'Activo y técnica',
+				criterion:
+					'Activo afectado, con uno principal, y técnicas de MITRE ATT&CK con táctica, fuente, cita textual y confianza según el origen de la fuente.',
+				references: 'MITRE ATT&CK v20.1; VERIS 1.4'
+			},
+			{
+				dimension: 'Campaña',
+				criterion:
+					'Operaciones coordinadas con nombre. Cada vínculo con un incidente cita la fuente que lo respalda.',
+				references: 'STIX 2.1'
 			},
 			{
 				dimension: 'Nivel de evidencia',
@@ -714,22 +795,22 @@ const es: Dict = {
 				references: 'CyberPeace Institute; ISO/IEC 27035'
 			},
 			{
-				dimension: 'Impacto y severidad',
+				dimension: 'Impacto',
 				criterion:
-					'Impactos por dimensión, datos expuestos, sistemas afectados, identificadores CVE, alcance, recuperabilidad, confianza pública y vector de entrada se registran como campos separados.',
-				references: 'CISA NCISS; NIST SP 800-61; Agrafiotis et al.'
+					'Impactos por dimensión, datos expuestos, sistemas afectados, identificadores CVE, alcance afectado e impacto en servicios críticos se registran como campos separados. No se publica un nivel compuesto de severidad.',
+				references: 'Agrafiotis et al.; CISA NCISS'
 			},
 			{
 				dimension: 'Víctima',
 				criterion:
-					'Sector, tipo de víctima, criticidad, servicio público y rol se registran por separado para distinguir sujeto afectado, infraestructura y grupo de titulares de datos.',
-				references: 'NIST CSF 2.0; CISA NCISS'
+					'Sector, tipo de víctima, criticidad, servicio público y rol se registran por separado para distinguir sujeto afectado, infraestructura y grupo de titulares de datos. El sector tiene equivalencias con STIX 2.1 y la Directiva NIS2.',
+				references: 'NIST CSF 2.0; STIX 2.1; Directiva NIS2'
 			},
 			{
 				dimension: 'Actor',
 				criterion:
-					'Tipo de actor, forma (grupo, individuo, marca o movimiento), motivación, rol, base de atribución, confianza y fuente del reclamo se registran como campos distintos.',
-				references: 'CISA NCISS; NIST SP 800-61'
+					'Tipo de actor, forma (grupo, individuo, marca o movimiento), motivación, rol, base de atribución, confianza y fuente del reclamo se registran como campos distintos. El tipo y la motivación tienen equivalencias con STIX 2.1.',
+				references: 'STIX 2.1; NIST SP 800-61r3'
 			},
 			{
 				dimension: 'Evidencia',
@@ -788,7 +869,7 @@ const es: Dict = {
 		],
 		evidenceGuideTitle: 'Niveles de evidencia',
 		evidenceGuideLede:
-			'El nivel de evidencia indica qué tan sólida es la prueba pública de que el incidente ocurrió. No indica quién lo hizo: la atribución se registra aparte.',
+			'El nivel de evidencia indica qué tan sólida es la prueba pública de que el incidente ocurrió. No indica quién lo hizo: la atribución se registra aparte. Las letras A–D son propias del registro y no equivalen a las letras de fiabilidad de la fuente del código del Almirantazgo (Admiralty code); se aproximan, en cambio, a su escala de credibilidad de la información, del 1 al 6.',
 		evidenceGuideRows: [
 			{
 				level: 'A · Confirmado',
@@ -815,9 +896,38 @@ const es: Dict = {
 		limitations: [
 			'El registro usa fuentes públicas. Cuando la evidencia es insuficiente, el campo queda como desconocido o con baja confianza.',
 			'El nivel de evidencia describe las fuentes públicas disponibles, no la verdad técnica del incidente. Un reconocimiento oficial confirma que la víctima o la autoridad admite el hecho, no su causa ni su autoría.',
-			'La severidad expresa una evaluación documental del registro, distinta de una declaración oficial de emergencia o riesgo nacional.',
+			'Las técnicas ATT&CK sólo se registran cuando una fuente describe el método. Su ausencia no significa que no se haya usado.',
+			'Los activos, las técnicas, las campañas y los efectos secundarios se codificaron con modelos de inteligencia artificial, con validación automática de cada cita textual y una adjudicación documentada que también hizo una inteligencia artificial. La fiabilidad entre codificadores humanos todavía no se ha medido.',
 			'La atribución se mantiene separada del incidente. Un reclamo del actor, una declaración de la víctima y una evaluación técnica conservan pesos probatorios distintos.'
 		],
+		exportsTitle: 'Datos abiertos y exportación',
+		exportsLede:
+			'El registro público puede descargarse completo en formatos legibles por máquina, con correspondencias explícitas a ENISA RSIT, MITRE ATT&CK v20.1, STIX 2.1, VERIS 1.4, NIS2 y credibilidad del Almirantazgo.',
+		exportsItems: [
+			{
+				label: 'Bundle STIX 2.1',
+				format: 'application/stix+json',
+				href: '/api/stix?download=1',
+				description:
+					'Objetos incident, identity, threat-actor, attack-pattern, campaign y relaciones trazables (también disponible por incidente en /api/stix?incident=<id>).'
+			},
+			{
+				label: 'Dataset completo (JSON)',
+				format: 'application/json',
+				href: '/api/dataset?format=json&download=1',
+				description:
+					'Incidentes públicos con fuentes, activos afectados, técnicas ATT&CK, campañas y correspondencias a estándares externos.'
+			},
+			{
+				label: 'Tabla plana de incidentes (CSV)',
+				format: 'text/csv',
+				href: '/api/dataset?format=csv&download=1',
+				description:
+					'Una fila por incidente público (RFC 4180, UTF-8) con columnas multivalor codificadas como arreglos JSON; pensado para R, Python y análisis programático. Si se abre en una hoja de cálculo, importe todas las columnas como texto sin formato (algunos identificadores comienzan por «-»).'
+			}
+		],
+		exportsNote:
+			'Las exportaciones incluyen únicamente incidentes incluidos en el registro público y conservan los textos en su idioma fuente (español).',
 		referencesTitle: 'Referencias',
 		referencesLede: 'Fuentes usadas para la definición y la estructura metodológica (APA, 7.ª edición).',
 		retrievedPrefix: 'Recuperado el 8 de julio de 2026',
@@ -998,15 +1108,28 @@ const en: Dict = {
 		domain: 'Domain',
 		industry: 'Industry',
 		website: 'Website',
-		attackVector: 'Attack vector',
 		malwareFamily: 'Malware family',
+		secondaryEffects: 'Secondary effects',
+		affectedAssets: 'Affected assets',
+		primaryAsset: 'Primary',
+		attackTechniques: 'Observed techniques',
+		attackVersionNote: (version) => `MITRE ATT&CK v${version}`,
+		attackTechniquesNote: 'Only techniques described by a source are recorded; confidence follows that source’s origin.',
+		tactic: 'Tactic',
+		sourceQuote: 'Source quote',
+		recordedExcerpt: 'Recorded source excerpt',
+		evidenceSourceLabel: 'Source',
+		evidenceFromDescription: 'Registry description',
+		evidenceFromImpact: 'Registry impact',
+		assetEvidenceToggle: 'View asset evidence',
+		campaigns: (n) => (n === 1 ? 'Campaign' : 'Campaigns'),
 		exposedRecords: 'Exposed records',
 		affectedPeople: 'Affected people',
 		backActors: 'All threat actors',
 		backTargets: 'All targets',
 		linkedIncidents: 'Linked incidents',
 		statIncidents: 'Incidents',
-		highImpact: 'High impact',
+		confirmedCount: 'A · Confirmed',
 		firstSeen: 'First seen',
 		latestSeen: 'Latest seen',
 		actorProfile: 'Actor profile',
@@ -1016,7 +1139,7 @@ const en: Dict = {
 		noIncidents: 'No linked incidents recorded.',
 		filterSearchTargets: 'Search by title, target, or description',
 		filterSearchActors: 'Search by title, actor, or description',
-		filterImpact: 'Impact',
+		filterEvidence: 'Evidence',
 		filterNoMatches: 'No incidents match',
 		sortTargetAsc: 'Target A–Z',
 		sortActorAsc: 'Actor A–Z',
@@ -1099,6 +1222,21 @@ const en: Dict = {
 		loadError: 'Unable to load more incidents.',
 		retry: 'Try again'
 	},
+	campaigns: {
+		metaTitle: 'Campaigns',
+		metaDescription: 'Coordinated operations that group documented cyber incidents in Venezuela, with aliases, dates and the incidents public sources link to them.',
+		title: 'Campaigns',
+		lede: 'Named operations that group several incidents. An incident is linked only when a source ties it to the campaign.',
+		count: (n) => (n === 1 ? '1 campaign' : `${n} campaigns`),
+		kicker: 'Campaign',
+		back: 'All campaigns',
+		dateRange: 'Period',
+		statCampaigns: 'campaigns',
+		statIncidents: 'linked incidents',
+		empty: 'No campaigns are recorded.',
+		detailDescription: (name, incidents) =>
+			`${name} groups ${incidents === 1 ? '1 documented incident' : `${incidents} documented incidents`} in RegistroCiberVE.`
+	},
 	entity: {
 		actorsMetaTitle: 'Threat actors',
 		actorsMetaDescription:
@@ -1138,7 +1276,7 @@ const en: Dict = {
 		lede:
 			'This report explains how RegistroCiberVE defines, classifies, and documents cybersecurity incidents affecting Venezuela. The central criterion is to keep verifiable facts, inferences, and third-party claims separate.',
 		updatedLabel: 'Updated',
-		updatedDate: 'November 4, 2026',
+		updatedDate: 'December 19, 2026',
 		tocTitle: 'Contents',
 		summaryTitle: 'Summary',
 		summaryParagraphs: [
@@ -1178,15 +1316,24 @@ const en: Dict = {
 					'Each incident has one of eight public types: data leak or sale, service disruption, ransomware or extortion, defacement or tampering, account takeover, intrusion or unauthorised access, fraud or impersonation, and undetermined. The type describes what the actor claimed or the sources reported as the objective or effect, even when it is unverified. A short, fixed list follows the practice of public incident registries and keeps uncertainty out of the type (CyberPeace Institute, n.d.).',
 					'Behind the public type, the registry keeps a detailed classification using the official class/type pairs of the Reference Security Incident Taxonomy (RSIT) from the European Union Agency for Cybersecurity (ENISA) and the Task Force Computer Security Incident Response Teams (TF-CSIRT) community, with Spanish terminology from Spain\'s national incident notification guide. The database rejects subcategories outside that list (European Union Agency for Cybersecurity, n.d.; Consejo Nacional de Ciberseguridad, 2020).',
 					'The evidence level is separate from type and attribution. A · Confirmed: the victim or an authority acknowledged the incident. B · Corroborated: a source independent of the actor observed or verified the effect. C · Unverified: only the actor\'s claim or reports repeating it exist. D · Disputed: the victim, an authority, or an independent analysis contradicts the claim. Each level is justified with a short reason (CyberPeace Institute, n.d.).',
-					'Each source is marked by origin: victim or authority, independent verification, relay of the claim, the actor\'s own post, or context. A media outlet or tracker that only repeats a claim does not corroborate it. The entry vector is kept when the source supports it, but it is not a public filter because most public cases do not document it (Nelson et al., 2025).'
+					'Each source is marked by origin: victim or authority, independent verification, relay of the claim, the actor\'s own post, or context. A media outlet or tracker that only repeats a claim does not corroborate it. The registry no longer publishes the entry vector of each incident: it followed the list in NIST SP 800-61 Revision 2, withdrawn in 2025, and Revision 3 has no such list (Nelson et al., 2025).'
+				]
+			},
+			{
+				id: 'techniques',
+				title: 'Assets, techniques, and campaigns',
+				paragraphs: [
+					'Each incident records the affected asset as described by the sources or by the registry’s own summary, and states which one it rests on: website, database, internal system, email, social media account, user device, network infrastructure, industrial control system, cloud service, documents, or people. One is primary. When it is not stated, the asset is unknown. The categories follow the VERIS asset criteria (VERIS Community, 2025).',
+					'The method is described with MITRE ATT&CK Enterprise techniques, version 20.1, only when a source states it in words that match the technique. It is never inferred from the incident type or the actor\'s reputation. Each technique cites its source and the verbatim passage that supports it, and its confidence depends on that source\'s origin. Most public cases do not document the method, so the absence of a technique does not mean none was used (MITRE Corporation, 2026).',
+					'A campaign groups incidents from a named, coordinated operation, such as a hashtag operation or a campaign named by a source. An incident is linked only when one of its own sources places it within that campaign. When a source reports a second effect of the same incident, it is added as a secondary effect with another official RSIT pair.'
 				]
 			},
 			{
 				id: 'impact',
-				title: 'Impact and severity',
+				title: 'Impact',
 				paragraphs: [
 					'Impact is recorded by dimension. The schema distinguishes confidentiality, integrity, availability, data, people, systems, money, and service availability. It also keeps counts, exposed data types, file types, affected systems, Common Vulnerabilities and Exposures (CVE) identifiers, and an impact description when the source supports one. This separation prevents a general label from hiding the actual effect of the incident (Agrafiotis et al., 2018).',
-					'Severity is recorded as a composite documentary assessment: functional impact, information impact, recoverability, affected scope, critical service impact, and public confidence, using criteria from the Cybersecurity and Infrastructure Security Agency (CISA), the National Cyber Incident Scoring System (NCISS), and NIST Special Publication (SP) 800-61. It is not an official national risk score and is not a public filter while most cases cannot be assessed (Cybersecurity and Infrastructure Security Agency, n.d., 2017; Nelson et al., 2025).'
+					'The registry does not publish a composite severity level. The Cybersecurity and Infrastructure Security Agency (CISA) National Cyber Incident Scoring System (NCISS) requires information internal to the victim, such as functional impact, information impact, or recoverability, that public sources rarely provide. Only observable impact is shown: the affected scope and whether a critical service was affected (Cybersecurity and Infrastructure Security Agency, n.d.).'
 				]
 			},
 			{
@@ -1217,7 +1364,7 @@ const en: Dict = {
 		],
 		methodologyTitle: 'Application to the data model',
 		methodologyLede:
-			'The table summarizes how the methodology is translated into searchable fields. The current schema complements the incident with separate tables for classifications, vectors, impacts, severity, sources, verification, victims, and actors. This separation lets one dimension be corrected without changing the others.',
+			'The table summarizes how the methodology is translated into searchable fields. The current schema complements the incident with separate tables for classifications, assets, techniques, campaigns, impacts, sources, verification, victims, and actors. This separation lets one dimension be corrected without changing the others.',
 		methodologyColumns: {
 			dimension: 'Dimension',
 			criterion: 'Applied criterion',
@@ -1228,19 +1375,31 @@ const en: Dict = {
 				dimension: 'Identification',
 				criterion:
 					'Title and description identify what happened. Type, RSIT classification, evidence level, impact, and attribution are documented as separate dimensions so observable facts are not mixed with analytical assessment.',
-				references: 'NIST SP 800-61'
+				references: 'NIST SP 800-61r3'
 			},
 			{
 				dimension: 'Dates and chronology',
 				criterion:
 					'Public report date, actor claim date, primary chronology date, and ordered events separate discovery, compromise, exfiltration, publication, claim, disclosure, remediation, and updates.',
-				references: 'ISO/IEC 27035; NIST SP 800-61'
+				references: 'ISO/IEC 27035; NIST SP 800-61r3'
 			},
 			{
 				dimension: 'Classification',
 				criterion:
-					'One of eight public types plus an official RSIT class/type pair, with taxonomy, version, source, and rationale. The database only accepts official pairs and one primary classification per incident.',
+					'One of eight public types plus an official RSIT class/type pair, with taxonomy, version, source, and rationale. The database only accepts official pairs and one primary classification per incident; secondary effects are stored as additional pairs.',
 				references: 'ENISA/TF-CSIRT RSIT; Spanish national notification guide'
+			},
+			{
+				dimension: 'Asset and technique',
+				criterion:
+					'Affected assets, one primary, and MITRE ATT&CK techniques with tactic, source, verbatim quote, and confidence based on the source\'s origin.',
+				references: 'MITRE ATT&CK v20.1; VERIS 1.4'
+			},
+			{
+				dimension: 'Campaign',
+				criterion:
+					'Named, coordinated operations. Each link to an incident cites the source that supports it.',
+				references: 'STIX 2.1'
 			},
 			{
 				dimension: 'Evidence level',
@@ -1249,22 +1408,22 @@ const en: Dict = {
 				references: 'CyberPeace Institute; ISO/IEC 27035'
 			},
 			{
-				dimension: 'Impact and severity',
+				dimension: 'Impact',
 				criterion:
-					'Impact dimensions, exposed data, affected systems, CVE identifiers, scope, recoverability, public confidence, and entry vector are recorded as separate fields.',
-				references: 'CISA NCISS; NIST SP 800-61; Agrafiotis et al.'
+					'Impact dimensions, exposed data, affected systems, CVE identifiers, affected scope, and critical service impact are recorded as separate fields. No composite severity level is published.',
+				references: 'Agrafiotis et al.; CISA NCISS'
 			},
 			{
 				dimension: 'Victim',
 				criterion:
-					'Sector, victim kind, criticality, public service status, and role are stored separately to distinguish the affected subject, infrastructure, and data subject group.',
-				references: 'NIST CSF 2.0; CISA NCISS'
+					'Sector, victim kind, criticality, public service status, and role are stored separately to distinguish the affected subject, infrastructure, and data subject group. Sectors have equivalents in STIX 2.1 and the NIS2 Directive.',
+				references: 'NIST CSF 2.0; STIX 2.1; NIS2 Directive'
 			},
 			{
 				dimension: 'Actor',
 				criterion:
-					'Actor type, form (group, individual, brand or umbrella), motivation, role, attribution basis, confidence, and claim source are stored as distinct fields.',
-				references: 'CISA NCISS; NIST SP 800-61'
+					'Actor type, form (group, individual, brand or umbrella), motivation, role, attribution basis, confidence, and claim source are stored as distinct fields. Type and motivation have equivalents in STIX 2.1.',
+				references: 'STIX 2.1; NIST SP 800-61r3'
 			},
 			{
 				dimension: 'Evidence',
@@ -1323,7 +1482,7 @@ const en: Dict = {
 		],
 		evidenceGuideTitle: 'Evidence levels',
 		evidenceGuideLede:
-			'The evidence level shows how strong the public evidence is that the incident happened. It does not say who did it: attribution is recorded separately.',
+			'The evidence level shows how strong the public evidence is that the incident happened. It does not say who did it: attribution is recorded separately. The letters A–D are the registry\'s own and are not the Admiralty code\'s source-reliability letters; they approximate its information-credibility scale, 1 to 6, instead.',
 		evidenceGuideRows: [
 			{
 				level: 'A · Confirmed',
@@ -1350,9 +1509,38 @@ const en: Dict = {
 		limitations: [
 			'The registry uses public sources. When evidence is insufficient, the field remains unknown or low confidence.',
 			'The evidence level describes the public sources available, not the technical truth of the incident. An official acknowledgement confirms that the victim or authority admits the event, not its cause or attribution.',
-			'Severity expresses a documentary assessment by the registry, distinct from an official emergency declaration or national risk rating.',
+			'ATT&CK techniques are recorded only when a source describes the method. Their absence does not mean none was used.',
+			'Assets, techniques, campaigns, and secondary effects were coded with artificial intelligence models, with automatic validation of every verbatim quote and a documented adjudication, also made by artificial intelligence. Reliability between human coders has not yet been measured.',
 			'Attribution remains separate from the incident. An actor claim, a victim statement, and a technical assessment carry different evidentiary weight.'
 		],
+		exportsTitle: 'Open data and exports',
+		exportsLede:
+			'The public registry is available in machine-readable formats with explicit crosswalks to ENISA RSIT, MITRE ATT&CK v20.1, STIX 2.1, VERIS 1.4, NIS2, and Admiralty credibility.',
+		exportsItems: [
+			{
+				label: 'STIX 2.1 bundle',
+				format: 'application/stix+json',
+				href: '/api/stix?download=1',
+				description:
+					'Incident, identity, threat-actor, attack-pattern, campaign SDOs and traceable relationships (also available per incident via /api/stix?incident=<id>).'
+			},
+			{
+				label: 'Full dataset (JSON)',
+				format: 'application/json',
+				href: '/api/dataset?format=json&download=1',
+				description:
+					'Public incidents with sources, affected assets, ATT&CK techniques, campaigns, and external-standard crosswalks.'
+			},
+			{
+				label: 'Flat incident table (CSV)',
+				format: 'text/csv',
+				href: '/api/dataset?format=csv&download=1',
+				description:
+					'One row per public incident (RFC 4180, UTF-8) with multi-value columns encoded as JSON arrays, designed for R, Python, and programmatic analysis. When importing into a spreadsheet application, import all columns as plain text (some canonical IDs start with "-").'
+			}
+		],
+		exportsNote:
+			'Exports include only incidents included in the public registry and preserve text in its source language (Spanish).',
 		referencesTitle: 'References',
 		referencesLede: 'Sources used for the definition and methodological structure (APA, 7th edition).',
 		retrievedPrefix: 'Retrieved July 8, 2026',
@@ -2166,6 +2354,60 @@ const MISSING_EVIDENCE_LABELS: Record<Lang, Record<string, string>> = {
 	}
 };
 
+const ASSET_TYPE_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		website: 'Sitio web',
+		database: 'Base de datos',
+		internal_system: 'Sistema interno',
+		email: 'Correo electrónico',
+		social_account: 'Cuenta en redes sociales',
+		user_device: 'Dispositivo de usuario',
+		network_infrastructure: 'Infraestructura de red',
+		ot_ics: 'Sistemas industriales (OT/ICS)',
+		cloud_hosting: 'Nube o alojamiento',
+		documents: 'Documentos',
+		people: 'Personas',
+		unknown: 'Sin determinar'
+	},
+	en: {
+		website: 'Website',
+		database: 'Database',
+		internal_system: 'Internal system',
+		email: 'Email',
+		social_account: 'Social media account',
+		user_device: 'User device',
+		network_infrastructure: 'Network infrastructure',
+		ot_ics: 'Industrial systems (OT/ICS)',
+		cloud_hosting: 'Cloud or hosting',
+		documents: 'Documents',
+		people: 'People',
+		unknown: 'Undetermined'
+	}
+};
+
+// ATT&CK v20.1 tactic names. English follows MITRE; Spanish is the registry's
+// own rendering (MITRE publishes no Spanish names).
+const ATTACK_TACTIC_LABELS: Record<Lang, Record<string, string>> = {
+	es: {
+		reconnaissance: 'Reconocimiento',
+		'resource-development': 'Desarrollo de recursos',
+		'initial-access': 'Acceso inicial',
+		execution: 'Ejecución',
+		persistence: 'Persistencia',
+		'privilege-escalation': 'Escalada de privilegios',
+		stealth: 'Sigilo',
+		'defense-impairment': 'Debilitamiento de defensas',
+		'credential-access': 'Acceso a credenciales',
+		discovery: 'Descubrimiento',
+		'lateral-movement': 'Movimiento lateral',
+		collection: 'Recolección',
+		'command-and-control': 'Comando y control',
+		exfiltration: 'Exfiltración',
+		impact: 'Impacto'
+	},
+	en: Object.fromEntries(ATTACK_TACTICS.map((tactic) => [tactic.shortname, tactic.name]))
+};
+
 const humanize = (value: string) => value.replaceAll('_', ' ');
 
 function descriptorLookup(maps: Record<Lang, Record<string, string>>, value: string | null | undefined, lang: Lang) {
@@ -2250,6 +2492,10 @@ export const technicalDescriptorLabel = (value: string | null | undefined, lang:
 };
 export const missingEvidenceLabel = (value: string | null | undefined, lang: Lang) =>
 	descriptorLookup(MISSING_EVIDENCE_LABELS, value, lang);
+export const assetTypeLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(ASSET_TYPE_LABELS, lang, value);
+export const attackTacticLabel = (value: string | null | undefined, lang: Lang) =>
+	lookup(ATTACK_TACTIC_LABELS, lang, value);
 
 // --- Date formatting -------------------------------------------------------
 

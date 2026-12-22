@@ -1,0 +1,265 @@
+{
+	"reason": "The leak claimed by «ctf» was only context in the record of the attack on the INPSASEL portal. It is a separate, dated and specific claim, so it gets its own record (approved by the maintainer on 2026-12-22).",
+	"rows": {
+		"incidents": [
+			{
+				"id": "inpsasel-ctf-database-claim-2024-07-30",
+				"title": "Presunta divulgación de una base de datos del INPSASEL atribuida a ctf",
+				"description": "El 30 de julio de 2024, ThreatMon informó que un usuario llamado «ctf» decía haber filtrado una base de datos del Instituto Nacional de Prevención, Salud y Seguridad Laborales (INPSASEL). Según el reclamo, contiene 1.356 líneas con identificación, nombre, correo, datos de contacto y dirección. No se conserva una muestra verificable ni se localizó una confirmación del organismo. El INPSASEL informó al día siguiente de ataques contra su portal web, pero su aviso no menciona una base de datos y no se ha establecido si ambos hechos guardan relación.",
+				"incident_type": "data_leak",
+				"evidence_level": "claimed",
+				"evidence_level_reason": "Solo ThreatMon recoge el reclamo del actor; no hay muestra verificable ni confirmación del organismo.",
+				"registry_status": "included",
+				"registry_reason": "Reclamo público, fechado y específico contra un organismo público venezolano, separado del ataque a su portal porque no se ha establecido que guarden relación.",
+				"registry_reason_code": "registry_criteria_met",
+				"registry_decided_at": "2026-12-22T19:00:00+00:00",
+				"registry_decided_by": "Claude Code: revisión de clasificación 2026-12-22",
+				"attribution_note": "Atribución nominal: ThreatMon identifica al usuario como «ctf»; no hay autoría técnica demostrada.",
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"updated_at": "2026-12-22T19:00:00+00:00"
+			}
+		],
+		"incident_victims": [
+			{
+				"name": "Instituto Nacional de Prevención, Salud y Seguridad Laborales (INPSASEL)",
+				"domain": "inpsasel.gob.ve",
+				"sector": "government",
+				"industry": "agencias gubernamentales",
+				"victim_id": "Sjvd9s2mHj9v3J_mRg6_l",
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"updated_at": "2026-12-22T19:00:00+00:00",
+				"criticality": "essential",
+				"incident_id": "inpsasel-ctf-database-claim-2024-07-30",
+				"victim_kind": "organization",
+				"website_url": "http://www.inpsasel.gob.ve/",
+				"public_service": true,
+				"organization_type": "government",
+				"incident_victim_role": "direct_victim"
+			}
+		],
+		"incident_evidence_sources": [
+			{
+				"id": "inpsasel-ctf-database-claim-2024-07-30-threatmon",
+				"url": "https://x.com/MonThreat/status/1818283673923276830",
+				"title": "Alleged Leakage of INPSASEL Database",
+				"language": "en",
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"news_scope": "Venezuela",
+				"updated_at": "2026-12-22T19:00:00+00:00",
+				"accessed_at": null,
+				"incident_id": "inpsasel-ctf-database-claim-2024-07-30",
+				"archived_url": null,
+				"published_at": "2024-07-30",
+				"traceability": [
+					{
+						"checked_at": "2026-12-22",
+						"inspection": "Texto completo de la publicación leído."
+					}
+				],
+				"display_order": 1,
+				"publisher_name": "ThreatMon (@MonThreat)",
+				"accessed_at_raw": "Consulta documentada en la revisión del 2026-12-22.",
+				"evidence_origin": "relay",
+				"source_category": "social_media",
+				"confidence_level": "low",
+				"evidence_purpose": "primary",
+				"published_at_raw": "2024-07-30T13:53:04Z (09:53 VET)",
+				"supported_claims": [
+					"Informa que «ctf» decía haber filtrado la base de datos del INPSASEL, con 1.356 líneas: identificación, nombre, correo, contacto y dirección."
+				],
+				"relevance_explanation": "Única fuente localizada del reclamo; da la fecha, el alias y el contenido alegado.",
+				"uncertainty_explanation": "Alerta de monitoreo que retransmite lo publicado por el actor; no aporta validación técnica propia."
+			}
+		],
+		"incident_attackers": [
+			{
+				"incident_id": "inpsasel-ctf-database-claim-2024-07-30",
+				"attacker_id": "-lx8m5Pcbb8IfC1Hall93",
+				"name": "ctf",
+				"aliases": [],
+				"incident_role": "facilitator",
+				"claim_source_id": "inpsasel-ctf-database-claim-2024-07-30-threatmon",
+				"observed_summary": "ThreatMon atribuye la divulgación al alias «ctf»; no consta que dijera haber realizado la intrusión.",
+				"attribution_basis": "actor_claim",
+				"attribution_confidence": "low",
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"updated_at": "2026-12-22T19:00:00+00:00"
+			}
+		],
+		"incident_classifications": [
+			{
+				"id": "inpsasel-ctf-database-claim-2024-07-30-rsit",
+				"incident_id": "inpsasel-ctf-database-claim-2024-07-30",
+				"taxonomy": "ENISA_RSIT",
+				"taxonomy_version": "1003",
+				"category": "information_content_security",
+				"subcategory": "data_leak",
+				"is_primary": true,
+				"confidence_level": "low",
+				"source_id": "inpsasel-ctf-database-claim-2024-07-30-threatmon",
+				"rationale": "Clasificación de la alegación reportada, preservando los límites de confirmación.",
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"updated_at": "2026-12-22T19:00:00+00:00"
+			}
+		],
+		"incident_impacts": [
+			{
+				"incident_id": "inpsasel-ctf-database-claim-2024-07-30",
+				"cve_ids": [],
+				"exposed_data_types": [
+					"registros aparentes de identidad, contacto y domicilio"
+				],
+				"exposed_file_types": [],
+				"affected_system_types": [],
+				"exfiltration_claimed": true,
+				"contains_personal_data": true,
+				"impact_description": "El actor afirma haber divulgado 1.356 líneas con datos personales de una base del INPSASEL; no se verificaron el contenido, su procedencia ni las personas afectadas.",
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"updated_at": "2026-12-22T19:00:00+00:00"
+			}
+		],
+		"incident_severity_assessments": [
+			{
+				"incident_id": "inpsasel-ctf-database-claim-2024-07-30",
+				"affected_scope": "unknown",
+				"recoverability": "unknown",
+				"severity_level": "unknown",
+				"confidence_level": "unknown",
+				"functional_impact": "unknown",
+				"information_impact": "unknown",
+				"critical_service_impact": "unknown",
+				"public_confidence_impact": "unknown",
+				"rationale": "Existe un reclamo atribuido al actor, pero no evidencia pública verificable de los datos ni de su impacto.",
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"updated_at": "2026-12-22T19:00:00+00:00"
+			}
+		],
+		"incident_vectors": [
+			{
+				"id": "inpsasel-ctf-database-claim-2024-07-30-vector",
+				"incident_id": "inpsasel-ctf-database-claim-2024-07-30",
+				"vector": "unknown",
+				"is_primary": true,
+				"confidence_level": "unknown",
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"updated_at": "2026-12-22T19:00:00+00:00"
+			}
+		],
+		"incident_verifications": [
+			{
+				"incident_id": "inpsasel-ctf-database-claim-2024-07-30",
+				"analyst_notes": [
+					"Se separa del ataque al portal del INPSASEL (30–31 de julio de 2024): ninguna fuente vincula ambos hechos.",
+					"Una búsqueda del 2026-12-22 no localizó otra publicación sobre este reclamo."
+				],
+				"strongest_source_url": "https://x.com/MonThreat/status/1818283673923276830",
+				"review_recommendation": "Mantener como reclamo de baja confianza.",
+				"has_official_statement": false,
+				"missing_evidence_items": [
+					"Publicación original del actor",
+					"Muestra o hash verificable",
+					"Confirmación del organismo"
+				],
+				"conflicting_evidence_items": [],
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"updated_at": "2026-12-22T19:00:00+00:00"
+			}
+		],
+		"incident_date_summaries": [
+			{
+				"incident_id": "inpsasel-ctf-database-claim-2024-07-30",
+				"attacker_claimed_at": null,
+				"publicly_reported_at": "2024-07-30",
+				"primary_timeline_date": "2024-07-30",
+				"best_estimated_incident_date_confidence": "unknown",
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"updated_at": "2026-12-22T19:00:00+00:00"
+			}
+		],
+		"incident_chronology_events": [
+			{
+				"id": "inpsasel-ctf-database-claim-2024-07-30-ev1",
+				"incident_id": "inpsasel-ctf-database-claim-2024-07-30",
+				"sequence": 1,
+				"event_type": "claim",
+				"occurred_at": "2024-07-30",
+				"event_date_raw": "2024-07-30T13:53:04Z (ThreatMon)",
+				"description": "ThreatMon informó que «ctf» decía haber filtrado una base de datos del INPSASEL con 1.356 líneas.",
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"updated_at": "2026-12-22T19:00:00+00:00"
+			}
+		],
+		"record_translations": [
+			{
+				"id": "inpsasel-ctf-database-claim-2024-07-30-title-en",
+				"record_type": "incident",
+				"record_id": "inpsasel-ctf-database-claim-2024-07-30",
+				"field_name": "title",
+				"source_locale": "es",
+				"target_locale": "en",
+				"source_hash": "270c27ed6236ce6ae03c045d6aebc6cdab6c1aff27250881759ac2083068708a",
+				"source_text": "Presunta divulgación de una base de datos del INPSASEL atribuida a ctf",
+				"translated_text": "Alleged disclosure of an INPSASEL database attributed to ctf",
+				"provider": "editorial",
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"updated_at": "2026-12-22T19:00:00+00:00"
+			},
+			{
+				"id": "inpsasel-ctf-database-claim-2024-07-30-description-en",
+				"record_type": "incident",
+				"record_id": "inpsasel-ctf-database-claim-2024-07-30",
+				"field_name": "description",
+				"source_locale": "es",
+				"target_locale": "en",
+				"source_hash": "7d04075706338d0ed3777bdcba35b1883052d888da768ce080cacb21f1f4d743",
+				"source_text": "El 30 de julio de 2024, ThreatMon informó que un usuario llamado «ctf» decía haber filtrado una base de datos del Instituto Nacional de Prevención, Salud y Seguridad Laborales (INPSASEL). Según el reclamo, contiene 1.356 líneas con identificación, nombre, correo, datos de contacto y dirección. No se conserva una muestra verificable ni se localizó una confirmación del organismo. El INPSASEL informó al día siguiente de ataques contra su portal web, pero su aviso no menciona una base de datos y no se ha establecido si ambos hechos guardan relación.",
+				"translated_text": "On July 30, 2024, ThreatMon reported that a user named “ctf” claimed to have leaked a database belonging to Venezuela’s National Institute for Occupational Prevention, Health and Safety (INPSASEL). According to the claim, it contains 1,356 lines with ID, name, email, contact details and address. No verifiable sample is preserved and no confirmation from the agency was found. INPSASEL reported attacks on its web portal the next day, but its notice does not mention a database, and no link between the two events has been established.",
+				"provider": "editorial",
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"updated_at": "2026-12-22T19:00:00+00:00"
+			},
+			{
+				"id": "inpsasel-ctf-database-claim-2024-07-30-evidence-level-reason-en",
+				"record_type": "incident",
+				"record_id": "inpsasel-ctf-database-claim-2024-07-30",
+				"field_name": "evidence_level_reason",
+				"source_locale": "es",
+				"target_locale": "en",
+				"source_hash": "ebff8964bc86c66bfbdd7afb574eb140f040e611867e103aa03fc7ee352dfd26",
+				"source_text": "Solo ThreatMon recoge el reclamo del actor; no hay muestra verificable ni confirmación del organismo.",
+				"translated_text": "Only ThreatMon relays the actor’s claim; there is no verifiable sample or confirmation from the agency.",
+				"provider": "editorial",
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"updated_at": "2026-12-22T19:00:00+00:00"
+			},
+			{
+				"id": "inpsasel-ctf-database-claim-2024-07-30-registry-reason-en",
+				"record_type": "incident",
+				"record_id": "inpsasel-ctf-database-claim-2024-07-30",
+				"field_name": "registry_reason",
+				"source_locale": "es",
+				"target_locale": "en",
+				"source_hash": "51abcfb95d8172a4d6dfd9b3aead156839f86d90d68344b323c0cdf499a1f9af",
+				"source_text": "Reclamo público, fechado y específico contra un organismo público venezolano, separado del ataque a su portal porque no se ha establecido que guarden relación.",
+				"translated_text": "Public, dated and specific claim against a Venezuelan public agency, kept apart from the attack on its portal because no link between them has been established.",
+				"provider": "editorial",
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"updated_at": "2026-12-22T19:00:00+00:00"
+			},
+			{
+				"id": "inpsasel-ctf-database-claim-2024-07-30-industry-en",
+				"record_type": "incident_victim",
+				"record_id": "inpsasel-ctf-database-claim-2024-07-30:Sjvd9s2mHj9v3J_mRg6_l",
+				"field_name": "industry",
+				"source_locale": "es",
+				"target_locale": "en",
+				"source_hash": "8a9d83aeb7729c502ffc3fb243f698fed5dc99d4ee3d38f93650c711bc3bd114",
+				"source_text": "agencias gubernamentales",
+				"translated_text": "government agencies",
+				"provider": "editorial",
+				"created_at": "2026-12-22T19:00:00+00:00",
+				"updated_at": "2026-12-22T19:00:00+00:00"
+			}
+		]
+	}
+}

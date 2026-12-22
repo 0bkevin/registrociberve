@@ -8,7 +8,6 @@ export type IncidentRow = {
 	short_description: string | null;
 	incident_type: string | null;
 	evidence_level: string | null;
-	impact_level: string | null;
 	victim_id: string | null;
 	victim_name: string | null;
 	sector: string | null;
@@ -165,17 +164,32 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 				OR i.incident_type::text ILIKE ${`%${search}%`}
 				OR EXISTS (
 					SELECT 1
-					FROM registry_incident_primary_classifications c_search
+					FROM registry_incident_classifications c_search
 					WHERE
 						c_search.incident_id = i.id
 						AND concat_ws(' ', c_search.category, c_search.subcategory) ILIKE ${`%${search}%`}
 				)
 				OR EXISTS (
 					SELECT 1
-					FROM registry_incident_primary_vectors vec_search
+					FROM registry_incident_assets asset_search
 					WHERE
-						vec_search.incident_id = i.id
-						AND concat_ws(' ', vec_search.vector, vec_search.vector_detail) ILIKE ${`%${search}%`}
+						asset_search.incident_id = i.id
+						AND asset_search.asset_type::text ILIKE ${`%${search}%`}
+				)
+				OR EXISTS (
+					SELECT 1
+					FROM registry_incident_attack_techniques tech_search
+					WHERE
+						tech_search.incident_id = i.id
+						AND concat_ws(' ', tech_search.attack_id, tech_search.attack_name, tech_search.tactic) ILIKE ${`%${search}%`}
+				)
+				OR EXISTS (
+					SELECT 1
+					FROM registry_incident_campaigns camp_link
+					JOIN campaigns camp ON camp.id = camp_link.campaign_id
+					WHERE
+						camp_link.incident_id = i.id
+						AND concat_ws(' ', camp.name, camp.aliases::text) ILIKE ${`%${search}%`}
 				)
 				OR EXISTS (
 					SELECT 1
@@ -378,7 +392,6 @@ export async function loadIncidentPage(
 				i.description AS short_description,
 				i.incident_type::text AS incident_type,
 				i.evidence_level::text AS evidence_level,
-				severity.severity_level AS impact_level,
 				v.victim_id,
 				v.name AS victim_name,
 				v.sector,
@@ -416,7 +429,6 @@ export async function loadIncidentPage(
 				ORDER BY a_item.name ASC NULLS LAST, a_item.attacker_id ASC
 				LIMIT 1
 			) a ON true
-			LEFT JOIN registry_incident_severity_assessments severity ON severity.incident_id = i.id
 			LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
 			LEFT JOIN registry_incident_impacts imp ON imp.incident_id = i.id
 			LEFT JOIN LATERAL (

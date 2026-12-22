@@ -1,0 +1,953 @@
+[
+ {
+  "id": "ytYUi4iVfC_IynX2CYZoq",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "tsj-cheo070777-x-1986182680522690952",
+     "quote": "second original image appears to show a tool fetching database TEPUY tables"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "#BlackHexBrotherHood is an actor-identity hashtag, not a named operation; no campaign linked."
+ },
+ {
+  "id": "GMfAVkM-T9cyrjGY_Sf4T",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row277-ransomlook",
+     "quote": "RansomLook Kazu listing — Venezuela’s Cooperative Registration and Management System"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Coded database because the claim targets a named registration (records) system; content not verified."
+ },
+ {
+  "id": "zunfxYaPfhkTDjMHTM_3f",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Ransomware listing claims exfiltration/160 GB but names no system or method; encryption not evidenced."
+ },
+ {
+  "id": "ddw-miticket-11k-2025-11-14",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "A CSV of rows attributed to the platform; no affected system named, so asset left unknown."
+ },
+ {
+  "id": "seniat-defacement-claim-2025-11-22",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-a7a604cd17b4995492993abe",
+     "quote": "describió anuncios de defacement"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-a7a604cd17b4995492993abe",
+     "quote": "describió anuncios de defacement"
+    },
+    "note": "Actor-announced defacement relayed by VECERT; alteration not confirmed."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Separate cheo070777 payroll/registry disclosure allegation not linked as secondary effect because continuity with this episode is unproven."
+ },
+ {
+  "id": "bM7j28catjesPY-EESLxi",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "AFhNvfjgQGjaItfOz92eX",
+     "quote": "claim of payroll databases attributed to 31 Venezuelan state institutions"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "intt-claim-2025-11-29",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-8918a688be604daf10ffa7aa",
+     "quote": "Venezuela INTT Drivers License Database"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "cbICNMuWzPEeKup0ZPSvQ",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "ROyGBJ1VbBx51wM2jivDv",
+     "quote": "alleges FortiOS firewall access with Admin plus CLI permissions"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Access-sale claim; CVE-2025-64446 link is speculative per the source, so no technique coded."
+ },
+ {
+  "id": "BQ5j35c4hnNSKMOyYWFQU",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sistema administrativo según PDVSA"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Systems offline/manual work reported but no method stated; Lotus wiper explicitly not linked, so no technique coded."
+ },
+ {
+  "id": "mnCvSu9BwIRwg9pLNi2io",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "cl0oyIFIaFHFDvRUDZ3Hr",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "X6OzPo3gmSFVO9vjcVjrQ",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "TCeOAO0nV_QqcO1iJgID1",
+     "quote": "post alleges JSON, PNG and PDF plus police/family identity and education documents"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "Tuq7B_DKqCAhKiVneMBFd",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "5mbobIucocoJPCmJpQyus",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "jfLw0wzIKIkOI8K-75zz4",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "NoozHPHt27zgTZTyN00SD",
+     "quote": "post labels formats PNG, XLSX and PDF"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "ej9E2UltcECjRGdlqq_mW",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row299-updap",
+     "quote": "thread alleges student, teacher and certificate folder counts and multiple document categories"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "An image shows an inetpub backup path, but it is unauthenticated, so no web-server asset or technique coded."
+ },
+ {
+  "id": "university-access-claim-2026-01-03",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-58bc60817b99f7d3083226b2",
+     "quote": "acceso directo a una base MySQL de una universidad venezolana no identificada"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "I6lWDrc43DlisHCs75Nvd",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "NhPBnh7eLqkha_YNxgh1j",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "authentication service"
+    }
+   },
+   {
+    "asset_type": "database",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "user-information table"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1190",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row295-postmortem",
+     "quote": "attributes the 5 January attack to Apple OIDC issuer-validation failure and fraudulently minted valid JWTs"
+    },
+    "note": "Exploited issuer-validation flaw in the public-facing OIDC gateway, per the company."
+   },
+   {
+    "attack_id": "T1606",
+    "tactic": "credential-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row295-postmortem",
+     "quote": "fraudulently minted valid JWTs"
+    }
+   },
+   {
+    "attack_id": "T1550.001",
+    "tactic": "lateral-movement",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row295-postmortem",
+     "quote": "reports a second 8 January drain of 56,913 USDC from 258 of the same wallets via reused Thirdweb session JWTs"
+    }
+   },
+   {
+    "attack_id": "T1657",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "3Mh1oMaO00jcUReQWv2bo",
+     "quote": "reports 340,905.28 USDC drained"
+    }
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/unauthorised_information_access",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row295-postmortem",
+     "quote": "reports unauthorized table access on 28 December and 3 January exposing emails and authentication-provider IDs"
+    }
+   }
+  ],
+  "note": "Technical details are company statements; affected user accounts/embedded wallets are captured via the auth service and table assets."
+ },
+ {
+  "id": "tuyeros-sale-claim-2026-01-09",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "6OU7kNt2-w73Di7TIs9li",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "Sn0Bjgf3qBb0yHMdJUQSi",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "Obxoxd0DqwSOieyPGMjU9",
+     "quote": "post alleges 500 GB comprising 380 GB PDFs and 120 GB JPGs"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "3sqsQ-94sXGTy_n3wg0Vh",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "XkeMKxe-WacUJAUTbJGry",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "deep-source-6b2dd9f80665405f45df9090",
+     "quote": "allegedly stolen from internal Venezuelan military systems"
+    }
+   },
+   {
+    "asset_type": "documents",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "1v7nzDj-KL2C29n6DuT38",
+     "quote": "DOCUMENTS VENEZUELA ARMED FORCES MASSIVE 420GB"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Internal-system origin is only the monitor's relay of the allegation."
+ },
+ {
+  "id": "venezuelan-citizens-36m-2026-01-27",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "bNj0BhOusDCN5Ju0lkGDc",
+  "assets": [
+   {
+    "asset_type": "email",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "NKdP-8_xqgmwjbwL4w8jW",
+     "quote": "the post names the BCV GroupWise webmail URL"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "A plaintext credential was posted but no source states it was used to log in, so T1078 not coded."
+ },
+ {
+  "id": "G1GVPdn0UIpFp3QyHuWVw",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-bancrecer-brinztech-20260705",
+     "quote": "The Alleged Database of Bancrecer Venezuela is on Sale"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "nx4NOkggZBo1YjurOQKWj",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "cashea-official-technical-report-2026",
+     "quote": "Cashea confirms unauthorized access and exfiltration from Merchant Web"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1078",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "cashea-official-technical-report-2026",
+     "quote": "Cashea identifies externally compromised valid partner-employee credentials"
+    }
+   },
+   {
+    "attack_id": "T1119",
+    "tactic": "collection",
+    "evidence": {
+     "where": "source",
+     "source_id": "cashea-official-technical-report-2026",
+     "quote": "automated requests, weak API authorization"
+    },
+    "note": "Automated sequential API queries used to collect data, per Cashea."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Merchant Web treated as the merchant-facing web application; exfiltration channel not stated."
+ },
+ {
+  "id": "91NlaY9zG5I1e1Hnjleqm",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "Gl-XwlbP22xVEbQyv4m8i",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "3ksWMVOIuQa4WJbOam3CA",
+     "quote": "Dark Web Informer published a public FEVP database-sale claim"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "W-il9FSVwlPWd8kJoAUUm",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Actor posts show tables and a text file but name no database or source system."
+ },
+ {
+  "id": "xhCPSqAGEU7BS7q4GTMxp",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "650.000 registros del sistema SUVE del Metro de Caracas"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Alleged balance manipulation is speculation in the video, so no T1565 or secondary effect coded."
+ },
+ {
+  "id": "DOJMpHJAaWTYPLruuY-jg",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-krece-eldiario-20260706",
+     "quote": "confirms unauthorized access to part of its systems"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "Dj2983SV_VggJW0pMwmnR",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "description",
+     "quote": "una base de datos de RAPIKOM con unos 5.000 registros de empresas"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "UacgPE1qSXFFVjeMZhRG0",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Company fixed an unspecified vulnerability; component not named, so no asset or T1190 coded."
+ },
+ {
+  "id": "rtCGQ9FrPXuD-ZK0-OJkF",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "mBbxRG7QfiiMi5_7OY6UD",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "zkrb6VuxAWwoUb9IMsUYg",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "Z0HiCp8XQUAwE2ppKVhLQ",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "-9k73TT5P0vWbzEre0PY-",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "s-PhzpICS_APwyswtsr5w",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "ddw-kaleamarket-20000-2026-03-31",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-79d87132d60452ed485e1242",
+     "quote": "una base que atribuye a KaleaMarket por US$150"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "iG5c-PpJ63AE7o-JqR5e1",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "c-pMalXMyanDpySaZtJXj",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "6T_CEZzPTyxVobEqPg5kS",
+  "assets": [
+   {
+    "asset_type": "cloud_hosting",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "plataforma de terceros SmartOLT"
+    }
+   },
+   {
+    "asset_type": "network_infrastructure",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "panel de gestión y monitoreo GPON/OLT"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1078",
+    "tactic": "initial-access",
+    "evidence": {
+     "where": "source",
+     "source_id": "VbUFRQ6GLvFhLUD3bR5jS",
+     "quote": "customer, service, speed and address data were visible to a read-only account"
+    },
+    "note": "How the read-only account credentials were obtained is not established."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/unauthorised_information_access",
+    "evidence": {
+     "where": "source",
+     "source_id": "VbUFRQ6GLvFhLUD3bR5jS",
+     "quote": "customer, service, speed and address data were visible to a read-only account"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ZIJpwH6ybmc9xcCj7aE3s",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "4nlch1dTjv2LHI_Pb_srO",
+  "assets": [
+   {
+    "asset_type": "ot_ics",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "MmQWjPVmcHMQNFEuTbXMe",
+     "quote": "the post alleges SCADA/OT control, protocol/PLC manipulation"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Actor claims of SCADA/PLC manipulation, lateral movement and exfiltration are too generic to map to specific Enterprise techniques."
+ },
+ {
+  "id": "RtWkIdDOBivtUrZ-bt8g9",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "VXbVQQ0ZLMSuH-O4VfyAl",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "IrP50tiPyqlt8YMmHyZoh",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "pgJ4q2O6h7qSejqAyD-WS",
+     "quote": "eight apparent RIF documents plus a document-directory screenshot"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "L5V1o_pVhQ9HJAgiZQbJp",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "6wsdBvB2iZP2w81tUul6s",
+     "quote": "smartbuy.online complete database leak"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "U6WPMk6VEh1tRm8iDLgiE",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "cc0rQ9ytKPQ0STzNbjFTV",
+     "quote": "KIU/MAPAS-2 access, network persistence, disabled backups"
+    }
+   },
+   {
+    "asset_type": "database",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "720gppq3YRJc_XnL4WJ8s",
+     "quote": "DATABASE CONVIASA AIRLINES (VENEZUELA) 2026 165GB Exfiltrated Data"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1490",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "cc0rQ9ytKPQ0STzNbjFTV",
+     "quote": "network persistence, disabled backups"
+    },
+    "note": "Actor claim relayed by Dark Web Informer; not verified."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Disruption was only threatened, so no availability secondary effect."
+ },
+ {
+  "id": "sebin-cicpc-rosters-2026-04-19",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "fHn-CfDb6wWFj3ftxdkNJ",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "5A9TrA9Q92xro0IHpIgrH",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Claim cites an unspecified critical vulnerability in a state entity; no system named, so no T1190."
+ }
+]

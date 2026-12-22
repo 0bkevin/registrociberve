@@ -1,4 +1,6 @@
+import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import manifest from '../docs/incident-registry-counts.json';
 
 const databaseId = process.env.APPWRITE_DATABASE_ID ?? 'registrociberve';
 const tableId = process.env.APPWRITE_ARCHIVE_TABLE_ID;
@@ -11,7 +13,11 @@ const batchSize = Number.parseInt(process.env.APPWRITE_BATCH_SIZE ?? '100', 10);
 
 const tables = [
 	{ name: 'attackers', keys: ['id'] },
+	{ name: 'campaigns', keys: ['id'] },
+	{ name: 'incident_assets', keys: ['incident_id', 'asset_type'] },
+	{ name: 'incident_attack_techniques', keys: ['id'] },
 	{ name: 'incident_attackers', keys: ['incident_id', 'attacker_id'] },
+	{ name: 'incident_campaigns', keys: ['incident_id', 'campaign_id'] },
 	{ name: 'incident_chronology_events', keys: ['id'] },
 	{ name: 'incident_classifications', keys: ['id'] },
 	{ name: 'incident_date_summaries', keys: ['incident_id'] },
@@ -102,6 +108,14 @@ async function main() {
 	if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 1000) {
 		throw new Error('APPWRITE_BATCH_SIZE must be an integer between 1 and 1000.');
 	}
+
+	const configuredTables = tables.map((table) => table.name).sort();
+	const manifestTables = Object.keys(manifest.tables).sort();
+	assert.deepEqual(
+		configuredTables,
+		manifestTables,
+		'Appwrite archive exporter tables must cover every table in docs/incident-registry-counts.json'
+	);
 
 	let imported = 0;
 	for (const table of tables) {

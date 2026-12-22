@@ -1,0 +1,1087 @@
+[
+ {
+  "id": "Q7uresNMeJZxrUY5Re6gR",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público caracas.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El texto DDoS del post del actor no pudo inspeccionarse y EsPaja no determinó el tipo de ataque; no se codifica técnica."
+ },
+ {
+  "id": "cantv-anonymous-ddos-claim-2024-08-04",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-aa320d98de5b69e9f593384c",
+     "quote": "Publicación de VenariX en Español sobre un supuesto DDoS contra CANTV"
+    },
+    "note": "Reclamo DDoS difundido por un relay; sin medición ni post original del actor."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "No se identifica el servicio de CANTV afectado; la campaña oficial mencionada no tiene nombre propio."
+ },
+ {
+  "id": "hAsK2KN8_jZWSVyXbT7bv",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "crY6jNFUf_J5g5MfwVuCk",
+     "quote": "el artículo afirma que Anonymous anunció el sábado haber extraído la base de datos del PSUV"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Extracción sólo alegada; ninguna fuente describe método."
+ },
+ {
+  "id": "teamhdp-bancamiga-account-data-claim-2024-08-04",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-teamhdp-bancamiga-account-data-claim-2024-08-04-1",
+     "quote": "Team HDP filtra base de datos de Bancamiga Banco Universal"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Sin vector de acceso descrito."
+ },
+ {
+  "id": "teamhdp-tsj-access-claim-2024-08-04",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "subdominios y sistemas web atribuidos al TSJ en material del reclamante"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/data_leak",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-src-teamhdp-tsj-access-claim-2024-08-04-1",
+     "quote": "Hackers del Team HDP filtran a las redes datos de Bancamiga y el Tribunal Supremo de Justicia de Venezuela"
+    }
+   }
+  ],
+  "note": "Las aparentes cadenas de acceso publicadas no demuestran uso de credenciales válidas, por lo que no se codifica T1078; la filtración es alegada."
+ },
+ {
+  "id": "HnIzthKUDRFGqHVgqWILO",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público www.dgim.mil.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Check Point (#OpVenezuela) no nombra DGCIM, por lo que no se vincula la campaña; #CyberHuntersOp es etiqueta del actor, no operación."
+ },
+ {
+  "id": "I6-rrPUvtiMBpKpzf8IUp",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público SAIME mencionado como objetivo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [
+   {
+    "name": "#OpVenezuela",
+    "evidence": {
+     "where": "source",
+     "source_id": "PBd4XJmiv1pvUHaK3YY0r",
+     "quote": "la Figura 2 muestra una imagen identificada como AnonHuntersLatam que enumera subdominios de siic.saime.gob.ve con marcas X"
+    }
+   }
+  ],
+  "secondary_rsit": [],
+  "note": "El informe de Check Point sobre #OpVenezuela reproduce un listado de objetivos con subdominios de SAIME; no valida ataque ni caída."
+ },
+ {
+  "id": "QytqLv_c8jB6pY3EyC7by",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web o portal público mindefensa.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Check Point documenta #OpVenezuela pero no nombra MPPD; no se vincula la campaña."
+ },
+ {
+  "id": "WCT-x5R_FL84_8GuGwqF_",
+  "assets": [
+   {
+    "asset_type": "social_account",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "canal de Dailymotion @Tribuna_Popular"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "information_content_security/unauthorised_information_modification",
+    "evidence": {
+     "where": "impact",
+     "quote": "La alteración pública actual del canal es visible"
+    }
+   }
+  ],
+  "note": "Método de acceso no documentado; la amenaza de filtrar datos no se codifica como filtración. La fuente de Check Point almacenada no menciona #OpVenezuela."
+ },
+ {
+  "id": "conviasa-sensitive-data-disclosure-claim-2024-08-05",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Datos sensibles sin sistema descrito; las declaraciones ministeriales sobre la nómina no se vinculan a este reclamo."
+ },
+ {
+  "id": "FVzEWCx27cBJNMSVK3h21",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público cgr.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "«Derribar» 45 sitios no describe el método; la lista de 45 sitios no es una operación con nombre."
+ },
+ {
+  "id": "QiWTnt3SIbbREle1aoa5r",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público vtv.gob.ve"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-4733d1b1786eddbb628c188d",
+     "quote": "Mención de DDoS de VTV del 9 de agosto"
+    },
+    "note": "DDoS sólo afirmado por un relay sin fuente original ni medición."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El Estímulo no nombra VTV."
+ },
+ {
+  "id": "qkl4sB9dwLXkDRlrWlHfg",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "MJfJ6cEw6E7hlh6kbtd52",
+     "quote": "la publicación identifica sisgeccom.org.ve y ubica la plataforma en Bolívar, Venezuela"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "«Hackeado» sin método ni efecto descrito."
+ },
+ {
+  "id": "auiyx7h1shYu4_2vVqrYG",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El reclamo no identifica endpoint, método ni efecto."
+ },
+ {
+  "id": "televen-satellite-admin-claim-2024-08-09",
+  "assets": [
+   {
+    "asset_type": "network_infrastructure",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-461876374b8cf8a7fbbcaf6d",
+     "quote": "desconexión de un circuito de red por satélite"
+    }
+   },
+   {
+    "asset_type": "internal_system",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-461876374b8cf8a7fbbcaf6d",
+     "quote": "control de un dispositivo administrador"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "availability/outage",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-461876374b8cf8a7fbbcaf6d",
+     "quote": "desconexión de un circuito de red por satélite"
+    }
+   }
+  ],
+  "note": "Acceso, desconexión y control sólo alegados por el actor; la falla TDA comunicada por Televen no se vincula causalmente."
+ },
+ {
+  "id": "-k2Fh_FSvb55wDs3ndX5O",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público municipal"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "intrusions/system_compromise",
+    "evidence": {
+     "where": "source",
+     "source_id": "ncIug5tzL3Ik4PW4LSwd5",
+     "quote": "la cuenta afirmó que el sitio no estaba operativo y que la infraestructura estaba comprometida"
+    }
+   }
+  ],
+  "note": "Compromiso de infraestructura sólo reclamado por el actor; #TangoDown es etiqueta genérica, no operación nombrada."
+ },
+ {
+  "id": "4XKtXAr3gHUFGizbrZLXs",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público www.minhvi.gob.ve mencionado en el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El post tiene menciones de campaña sin nombre almacenado y Check Point es sólo contexto; no se vincula #OpVenezuela."
+ },
+ {
+  "id": "IVfFcoFxxwxCkZ9zYcpSj",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio público www.psuv.org.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La descripción menciona una caracterización DDoS secundaria que no consta en las fuentes almacenadas; Check Point no nombra PSUV."
+ },
+ {
+  "id": "Qnj6u3vQ3OjZQuMJ_pcsd",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público venez.pl mencionado en el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El post no menciona DDoS; #CyberHuntersOp es etiqueta del actor."
+ },
+ {
+  "id": "TVU6TIOtdikqIEgDOSz9_",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público mppef.gob.ve mencionado en el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "intrusions/system_compromise",
+    "evidence": {
+     "where": "description",
+     "quote": "La presunta desactivación de mppef.gob.ve y compromiso de su estructura fueron reclamados"
+    }
+   }
+  ],
+  "note": "Compromiso de estructura sólo reclamado; la captura muestra HTTP 404."
+ },
+ {
+  "id": "WZYm6RNXHoKdCgg3r-V9r",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público austria.gob.ve mencionado en el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "intrusions/system_compromise",
+    "evidence": {
+     "where": "description",
+     "quote": "compromiso de su estructura fueron reclamados por @White_Hunters/Cyber Hunters"
+    }
+   }
+  ],
+  "note": "Compromiso de estructura sólo reclamado por el actor."
+ },
+ {
+  "id": "ZsERpd3VKAHBNI88y0VC5",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web personal tarekwilliamsaab.com mencionado en el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Check Point (#OpVenezuela) no nombra este objetivo; no se vincula."
+ },
+ {
+  "id": "cTc8wvbkLsG_FDGy5Rb6W",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público tachira.gob.ve mencionado en el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "«Bajarlo» no describe el método."
+ },
+ {
+  "id": "gnN0kBdyfjg6P13qhskqI",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público cnti.gob.ve mencionado en el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Check Point (#OpVenezuela) no nombra CNTI; no se vincula."
+ },
+ {
+  "id": "jzaglp8RASnBbnh6Cgydp",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público consuladodevenezuelaenmadrid.com mencionado en el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "intrusions/system_compromise",
+    "evidence": {
+     "where": "source",
+     "source_id": "vF0fyZg45i9Dao-iT5QG3",
+     "quote": "el post también alegó que la estructura estaba comprometida sin aportar prueba de acceso"
+    }
+   }
+  ],
+  "note": "Compromiso de estructura sólo reclamado, sin prueba de acceso."
+ },
+ {
+  "id": "-zL0pKRok8SlnFkptbC-b",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público seguridad.cenditel.gob.ve mencionado en el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "#TangoDown/#CyberHuntersOp son etiquetas, no una operación nombrada."
+ },
+ {
+  "id": "Nu_y5Vb7UuC8pJM4cDnCe",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sistema de cobro de pasajes y recarga de tarjetas del Metro"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Un relay menciona DDoS al Metro, pero la propia fuente lo separa del efecto declarado sobre cobro/recarga; no se codifica técnica."
+ },
+ {
+  "id": "Sugs0S-Q1gVLJoEtpjfEe",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público www.bauxilum.com.ve mencionado en el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "YSgFEhfY81-uC4lXb1QyO",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal web público laiguana.tv"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La víctima no identifica método; la afirmación DDoS de VenariX y la estadística nacional no son específicas, por lo que no se codifica T1498."
+ },
+ {
+  "id": "conviasa-portal-claim-2024-08-11",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "Indisponibilidad puntual reportada/reclamada del portal público www.conviasa.aero"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Ni el ministro ni el actor describen el método."
+ },
+ {
+  "id": "kH91YDjCyblj_StzsLj3b",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público radiomiraflores.net.ve mencionado en el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "rjZaBwk1sNtvHcP8tVOnj",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "b3Qtn1sYNvjFCJfmGqBLN",
+     "quote": "la cuenta @White_Hunters publicó que masqueseguridad.info había sido derribado"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "K5lIn4nmB07XeeUzyCi7S",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público mppre.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El título menciona #OpVenezuela, pero ninguna fuente almacenada vincula al MPPRE con esa etiqueta (Check Point no lo nombra); no se vincula la campaña."
+ },
+ {
+  "id": "NPFXT8BQ0WR3DUuM1OCRE",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público ultimasnoticias.com.ve mencionado en el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "jij-WkePpLZNm6fcbuDmE",
+  "assets": [
+   {
+    "asset_type": "network_infrastructure",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "infraestructura o servicios de red CANTV alegados"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El secuestro/falsificación de IP alegado no tiene técnica ATT&CK Enterprise clara; el DDoS repetido por CubaSí es otra alegación."
+ },
+ {
+  "id": "-ub4ZgOgjFNhM4rcTwNmS",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público mincyt.gob.ve mencionado en los reclamos"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1498",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row193-telegram-351",
+     "quote": "el mensaje incluye #DDoS y #CyberHuntersOp"
+    },
+    "note": "Método sólo reclamado por el actor (#DDoS y alusión a botnet), sin verificación."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "intrusions/system_compromise",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row193-telegram-351",
+     "quote": "el canal @AnonymousVzla afirmó que mincyt.gob.ve había sido comprometido y su acceso cerrado"
+    }
+   }
+  ],
+  "note": "El compromiso es sólo reclamado; El Estímulo/Check Point no nombran MINCYT, así que no se vincula #OpVenezuela."
+ },
+ {
+  "id": "CcSOrlgfwmiLScnEm9Fg8",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público banavih.gob.ve mencionado en el reclamo y listado ministerial"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "intrusions/system_compromise",
+    "evidence": {
+     "where": "source",
+     "source_id": "jxLE8Ek01L0HL3hR9LCAA",
+     "quote": "@White_Hunters afirmó que banavih.gob.ve fue neutralizado y que su acceso estaba comprometido"
+    }
+   }
+  ],
+  "note": "Compromiso de acceso sólo reclamado por el actor."
+ },
+ {
+  "id": "LJetAACb3KZJYjG8EnCsG",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "billetera gubernamental alegada"
+    }
+   },
+   {
+    "asset_type": "website",
+    "primary": false,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal bcv.org.ve mencionado #OffLine"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Acceso a la billetera y #OffLine del BCV sólo reclamados; la etiqueta #OffLine es ambigua y no se codifica efecto secundario."
+ },
+ {
+  "id": "QwSu217YhKyZ1zsGiEx9k",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal público WebPI webpi.sapi.gob.ve mencionado en el reclamo"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "_ydtE4S4mOxAvZjoUaqrm",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "K2-P3mxcMvPy0O2txbAq2",
+     "quote": "afirma que hackers dejaron fuera de servicio la página de Movilnet"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El título menciona #OpVenezuela, pero las fuentes almacenadas no nombran la operación para Movilnet; no se vincula."
+ },
+ {
+  "id": "aygrHrU0JLPmwCje8YHt9",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio web público bolsadecaracas.com"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La BVC habla de ciberataques sin método."
+ },
+ {
+  "id": "AMN_9Kh_Cdq_iNnJFM9Ww",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "Los medios describieron el portal público como suspendido"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Sin método publicado; las publicaciones de campaña anteriores no se conectan con el aviso."
+ },
+ {
+  "id": "myZNaYd_6UdR73jF7T73K",
+  "assets": [
+   {
+    "asset_type": "database",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row212-anonvene10-1824579525344367044",
+     "quote": "claims extraction of a super-classified document from CEOFANB databases"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Extracción sólo reclamada; el enlace temporal es publicación, no un canal de exfiltración descrito."
+ },
+ {
+  "id": "5Ep37g35MsaL7DZvaKYZr",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "portal secretariauba.net.ve (reclamado)"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Las credenciales aparentes y la sesión mostrada no prueban uso de credenciales válidas, por lo que no se codifica T1078; Check Point no menciona UBA."
+ },
+ {
+  "id": "R3HWcvv3MTLJ9jJkTagiF",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row211-ransomwarelive-braincipher",
+     "quote": "the screenshot displays apparent internal correspondence, payment records and identity-document images"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Ninguna fuente afirma cifrado ni vector; la extorsión alegada no se codifica como T1486 ni T1657."
+ },
+ {
+  "id": "YkOLVXE64yOarrtO_HMfE",
+  "assets": [
+   {
+    "asset_type": "internal_system",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sistemas y redes sociales del SEBIN (reclamados; no confirmados)"
+    }
+   },
+   {
+    "asset_type": "social_account",
+    "primary": false,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row219-whitehunters-1824852297823785296",
+     "quote": "the same text claimed SEBIN social networks were taken"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [
+   {
+    "pair": "intrusions/system_compromise",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row219-whitehunters-1824852297823785296",
+     "quote": "the exact actor-controlled account publicly claimed total control of SEBIN"
+    }
+   },
+   {
+    "pair": "intrusions/unprivileged_account_compromise",
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row219-whitehunters-1824852297823785296",
+     "quote": "the same text claimed SEBIN social networks were taken"
+    }
+   }
+  ],
+  "note": "Control y toma de redes sólo reclamados por el actor; Check Point no menciona SEBIN."
+ },
+ {
+  "id": "9ASyjgkTVnfbc4jpnSn2f",
+  "assets": [
+   {
+    "asset_type": "documents",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "audit-row209-anonvene10-1825248273768362084",
+     "quote": "publica una imagen de un supuesto registro XML y una resolución del Ministerio de la Defensa"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "La interceptación no tiene método descrito y Cazadores de Fake News cuestiona su autenticidad."
+ },
+ {
+  "id": "eDQ0jmgiW87yQIRqXqeRx",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio público digitel.com.ve / superficie HTTP-BigIP alegada"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El post no menciona DDoS; Check Point no nombra Digitel."
+ },
+ {
+  "id": "h5WDJHHBBnm67pkYOUoEW",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Reclamo genérico de hackeo sin sistema, método ni efecto."
+ },
+ {
+  "id": "xvcenso-ghostsec-claim-2024-08-20",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "No se establece el activo técnico ni el método."
+ },
+ {
+  "id": "psuv-nueva-esparta-defacement-claim-2024-08-21",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "source",
+     "source_id": "deep-source-a03cadd89e1b4473f31d9e68",
+     "quote": "Top host label http://nuevaesparta.psuv.org.ve/"
+    }
+   }
+  ],
+  "techniques": [
+   {
+    "attack_id": "T1491.002",
+    "tactic": "impact",
+    "evidence": {
+     "where": "source",
+     "source_id": "discovery-source-cd9c528e593cb2917fc38836",
+     "quote": "VenariX dijo que CyberHuntersOp/Anonymous/GhostSec desfiguraron un sitio del PSUV en Nueva Esparta"
+    },
+    "note": "Desfiguración reportada por un relay con imágenes no autenticadas."
+   }
+  ],
+  "campaigns": [],
+  "secondary_rsit": []
+ },
+ {
+  "id": "559BhbLZt_nMSVYGLDlMs",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio público y ruta de radio en vivo miraflorestv.com.ve/radio-en-vivo/"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "El post no menciona DDoS."
+ },
+ {
+  "id": "3v6KbObMmFodn3p-T9gK8",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Datos personales publicados vía MEGA sin sistema de origen descrito."
+ },
+ {
+  "id": "SSOMAOUgeC106qCQdb8oU",
+  "assets": [
+   {
+    "asset_type": "website",
+    "primary": true,
+    "evidence": {
+     "where": "impact",
+     "quote": "sitio público imprentanacional.gob.ve"
+    }
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "Check Point (#OpVenezuela) no menciona SAINGO; no se vincula."
+ },
+ {
+  "id": "ndyqDVosKyKbue15tMLH5",
+  "assets": [
+   {
+    "asset_type": "unknown",
+    "primary": true
+   }
+  ],
+  "techniques": [],
+  "campaigns": [],
+  "secondary_rsit": [],
+  "note": "«6 millones de datos» sin sistema ni base de datos descrita."
+ }
+]
