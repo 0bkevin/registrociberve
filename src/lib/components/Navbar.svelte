@@ -10,7 +10,7 @@
 	 * and bilingual.
 	 *
 	 * `overHero` is the landing's mode: position fixed, floating over the wine with
-	 * hero-tone text until scrolled. Off (the default), the bar is sticky and reads
+	 * hero-tone text, and it takes those tones again over any `data-wine` band. Off (the default), the bar is sticky and reads
 	 * in solid tones from the first pixel, since inner pages have no hero behind it.
 	 */
 	import { getContext } from 'svelte';
@@ -48,12 +48,14 @@
 	let scrolled = $state(false);
 	let hidden = $state(false);
 	let menuOpen = $state(false);
+	// svelte-ignore state_referenced_locally
+	let onWine = $state(overHero);
 	let isMac = $state(true);
 
 	const shortcut = $derived(isMac ? '⌘K' : 'Ctrl K');
-	// Hero tones only apply while floating untouched over the wine; once scrolled,
-	// or on any page without a hero, the bar reads in solid neutral tones.
-	const solid = $derived(scrolled || !overHero);
+	// Hero tones apply while the bar floats over wine; anywhere else it reads in
+	// solid neutral tones.
+	const solid = $derived(!onWine);
 
 	// The bar floats transparent, then solidifies once scrolled past the fold. It
 	// auto-hides on a downward scroll and slides back the instant the user scrolls
@@ -71,6 +73,14 @@
 			else if (delta > 6) hidden = true;
 			else if (delta < -6) hidden = false;
 			lastY = y;
+			if (overHero) {
+				onWine = [...document.querySelectorAll('[data-wine]')].some((el) => {
+					const r = el.getBoundingClientRect();
+					return r.top <= 32 && r.bottom > 32;
+				});
+				// Lets pinned charts on small screens make room for the bar.
+				document.documentElement.dataset.nav = hidden || y < 80 ? 'hidden' : 'shown';
+			}
 			ticking = false;
 		};
 		const onScroll = () => {
@@ -81,7 +91,10 @@
 		};
 		update();
 		window.addEventListener('scroll', onScroll, { passive: true });
-		return () => window.removeEventListener('scroll', onScroll);
+		return () => {
+			window.removeEventListener('scroll', onScroll);
+			delete document.documentElement.dataset.nav;
+		};
 	});
 
 	// The sheet is a transient overlay: close it the moment navigation lands.
@@ -93,11 +106,13 @@
 <header
 	class={[
 		overHero ? 'fixed' : 'sticky',
-		'inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[translate,background-color,border-color,backdrop-filter] duration-300 ease-[var(--ease-out)] will-change-transform motion-reduce:transition-none',
+		'inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[translate,background-color,border-color] duration-300 ease-[var(--ease-out)] will-change-transform motion-reduce:transition-none',
 		hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0',
-		scrolled
-			? 'border-b border-border bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/72'
-			: 'border-b border-transparent'
+		!scrolled
+			? 'border-b border-transparent'
+			: solid
+				? 'border-b border-border bg-background/92 backdrop-blur-md'
+				: 'border-b border-hero-line bg-hero/88 backdrop-blur-md'
 	]}
 >
 	<div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5 sm:px-6 md:h-16">
