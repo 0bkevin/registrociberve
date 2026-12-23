@@ -52,7 +52,7 @@ Neutrals are faintly tinted toward the vinotinto hue (chroma ~0.006), never pure
 
 ## Motion
 - 150–250ms, ease-out (quart/expo), state changes and feedback only. No bounce, no orchestrated page-load sequences. Respect `prefers-reduced-motion`.
-- One exception, at the foot of the page: a light trails the mouse over the footer wordmark and its dots turn cream. It settles without a bounce, moves nothing, does not exist on touch, and becomes a plain brightening under reduced motion. Keep it the only effect that follows the pointer.
+- One exception, at the foot of the page: under the mouse, each dot of the footer wordmark lights and swells on its own, then goes out at its own pace (`Wordmark.svelte`). Nothing moves, touch does not trigger it, and under reduced motion the dots only change color. Keep it the only effect that follows the pointer.
 
 ## Anti-Patterns (Bans)
 - Playful/whimsical SaaS, neon/Web3 "hacker" looks, generic stock dashboards.
