@@ -37,7 +37,7 @@
 		<span class="stack">
 			<span class="sr-only">{l.L('Objetivos', 'Targets')}: {targets.map((target) => target.name).join(', ')}</span>
 			{#each targets as target (target.id)}
-				<EntityMark name={target.name} src={target.logo} size="sm" class="stacked" />
+				<EntityMark name={target.name} src={target.logo} size="sm" class="logo" />
 			{/each}
 			{#if actor.counterpartTotal > targets.length}<span class="tnum more">+{l.fmt(actor.counterpartTotal - targets.length)}</span>{/if}
 		</span>
@@ -112,19 +112,19 @@
 		grid-row: 1;
 		flex-shrink: 0;
 		align-items: center;
+		gap: 0.25rem;
 	}
-	.stack :global(.stacked) {
-		width: 1.625rem;
-		height: 1.625rem;
-		font-size: 9px;
-		box-shadow: 0 0 0 2px var(--card);
-	}
-	.stack :global(.stacked + .stacked) {
-		margin-left: -0.5rem;
+	.stack :global(.logo) {
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 6px;
+		padding: 0;
+		font-size: 8.5px;
+		letter-spacing: 0;
 	}
 	.more {
 		display: none;
-		padding-left: 0.4rem;
+		padding-left: 0.2rem;
 		font-size: 13px;
 		font-weight: 600;
 	}
@@ -134,14 +134,13 @@
 	}
 	@media (min-width: 1024px) {
 		.card {
-			grid-template-columns: 2.75rem 13rem minmax(0, 1fr) 9.5rem 6.5rem;
+			grid-template-columns: 2.75rem 13rem minmax(0, 1fr) 9.5rem 7.25rem;
 			min-height: 4.25rem;
 			column-gap: 1rem;
 			border: 0;
 			border-radius: 0;
 			padding: 0;
 			background: none;
-			--card: var(--background);
 		}
 		.mark {
 			grid-row: auto;
@@ -189,7 +188,6 @@
 	@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
 		.card:hover {
 			background: var(--muted);
-			--card: var(--muted);
 		}
 	}
 </style>

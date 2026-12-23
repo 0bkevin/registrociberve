@@ -28,7 +28,7 @@
 
 <section aria-label={title}>
 	<h2 class="sr-only">{title}</h2>
-	<ul class="tiles">
+	<ul class="tiles" class:many={options.length > 6}>
 		{#each options as option (option.value)}
 			{@const on = selected.includes(option.value)}
 			<li>
@@ -50,9 +50,12 @@
 <style>
 	.tiles {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
 		gap: 0.25rem 0.5rem;
 		margin: 0 -0.6rem;
+	}
+	.many {
+		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
 	}
 	.tile {
 		display: block;
@@ -127,12 +130,15 @@
 	}
 	@media (max-width: 639px) {
 		.tiles {
-			display: grid;
-			grid-auto-columns: 12.25rem;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		/* Too many for the width: they scroll sideways, three to a column. */
+		.many {
+			grid-auto-columns: 14rem;
 			grid-auto-flow: column;
 			grid-template-columns: none;
 			grid-template-rows: repeat(3, auto);
-			gap: 0.1rem 0.75rem;
+			gap: 0.1rem 0.25rem;
 			margin-inline: -1.25rem;
 			padding: 3px 0.65rem;
 			overflow-x: auto;

@@ -5,6 +5,7 @@
 	import EntityDirectory from '$lib/components/registry/EntityDirectory.svelte';
 	import TargetCard from '$lib/components/registry/TargetCard.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
+	import { flowNameOf } from '$lib/landing/helpers';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, orgTypeLabel, sectorLabel } from '$lib/i18n';
 	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor } from '$lib/seo';
@@ -50,7 +51,7 @@
 		items={data.victims}
 		searchLabel={e.searchVictims}
 		searchText={(v) => [v.name, v.domain, v.sector && sectorLabel(v.sector, lang), v.industry, v.organization_type && orgTypeLabel(v.organization_type, lang)]}
-		facet={{ key: 'sector', title: e.sectorFacet, of: (v) => v.sector, label: (v) => sectorLabel(v, lang) }}
+		facet={{ key: 'sector', title: e.sectorFacet, of: (v) => v.sector, label: (v) => sectorLabel(v, lang), short: (v) => flowNameOf('sector', v, lang) }}
 		count={e.victimsCount}
 		emptyTitle={e.emptyVictims}
 	>

@@ -17,9 +17,12 @@
 	const MAX = 6;
 	const marks = $derived(target.marks.toReversed());
 	const shown = $derived(marks.length > MAX ? marks.slice(0, MAX - 1) : marks);
-	const context = $derived(
-		[...new Set([target.sector && sectorLabel(target.sector, l.lang), target.organization_type && orgTypeLabel(target.organization_type, l.lang)])].filter(Boolean).join(' · ')
-	);
+	const context = $derived.by(() => {
+		const sector = target.sector ? sectorLabel(target.sector, l.lang) : '';
+		const kind = target.organization_type ? orgTypeLabel(target.organization_type, l.lang) : '';
+		// "Government and public administration · Government" says it twice.
+		return [sector, sector.startsWith(kind) ? '' : kind].filter(Boolean).join(' · ');
+	});
 </script>
 
 <a href={localizedPath(`/victimas/${encodeURIComponent(target.id)}`, l.lang)} class="card">
@@ -35,13 +38,13 @@
 			{#each shown as mark, i (i)}<InkGlyph type={mark.type} evidence={mark.evidence} class="size-9" />{/each}
 			{#if marks.length > shown.length}<span class="tnum pl-1.5 text-[13px] font-semibold text-muted-foreground">+{l.fmt(marks.length - shown.length)}</span>{/if}
 		</span>
-		<span class="facts">
+		<span class="facts" class:below={marks.length > 1}>
 			{#if marks.length === 1}
 				<span class="block text-[13px] leading-snug font-semibold">{typeLabel(marks[0].type, l.lang)}</span>
 				<span class="block text-[13px] text-muted-foreground">{evidenceLevelLabel(marks[0].evidence, l.lang)} · {formatDate(target.last_incident_date, l.lang)}</span>
 			{:else}
-				<span class="tnum text-[13px] leading-snug font-semibold sm:block">{l.t.entity.incidents(target.incident_count)}</span>
-				<span class="text-[13px] text-muted-foreground sm:block"><span class="mr-1 sm:hidden" aria-hidden="true">·</span><span class="max-[374px]:sr-only">{l.L('Último', 'Latest')}:</span>{' '}{formatDate(target.last_incident_date, l.lang)}</span>
+				<span class="tnum font-semibold">{l.t.entity.incidents(target.incident_count)}</span>
+				<span class="text-muted-foreground"><span class="mr-1" aria-hidden="true">·</span><span class="max-[374px]:sr-only">{l.L('Último', 'Latest')}:</span>{' '}{formatDate(target.last_incident_date, l.lang)}</span>
 			{/if}
 		</span>
 	</span>
@@ -161,7 +164,10 @@
 			display: flex;
 			flex-wrap: wrap;
 			align-items: center;
-			gap: 0.6rem 0.75rem;
+			gap: 0.65rem 0.75rem;
+		}
+		.below {
+			flex-basis: 100%;
 		}
 	}
 	@media (hover: hover) and (pointer: fine) {

@@ -41,7 +41,7 @@
 		searchLabel: string;
 		searchText: (item: T) => (string | null | undefined)[];
 		/** The property the directory is organised by: actor type, or sector. */
-		facet: { key: string; title: string; of: (item: T) => string | null; label: (value: string) => string };
+		facet: { key: string; title: string; of: (item: T) => string | null; label: (value: string) => string; /** For the tiles, where the full name does not fit. */ short?: (value: string) => string };
 		count: (n: number) => string;
 		emptyTitle: string;
 		aside?: Snippet;
@@ -96,7 +96,7 @@
 		const size = new Map<string, number>();
 		for (const item of items) size.set(groupOf(item), (size.get(groupOf(item)) ?? 0) + 1);
 		return [...counts]
-			.map(([value, n]) => ({ value, label: facet.label(value), count: n, total: size.get(value) ?? 0 }))
+			.map(([value, n]) => ({ value, label: (facet.short ?? facet.label)(value), count: n, total: size.get(value) ?? 0 }))
 			.sort((a, b) => Number(a.value === 'unknown') - Number(b.value === 'unknown') || (size.get(b.value) ?? 0) - (size.get(a.value) ?? 0) || a.label.localeCompare(b.label));
 	});
 	const present = (pick: (mark: EntityLinks['marks'][number]) => string | null | undefined) => [

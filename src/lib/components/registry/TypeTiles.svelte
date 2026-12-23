@@ -102,6 +102,10 @@
 		}
 	}
 	@media (min-width: 1024px) {
+		li {
+			min-width: 0;
+			flex-shrink: 1;
+		}
 		.all {
 			display: grid;
 			grid-auto-columns: minmax(0, 1fr);
