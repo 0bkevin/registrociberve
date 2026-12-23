@@ -339,7 +339,7 @@
 							{ label: shareLabels.targetKind, value: victimKindLabel(victim.victim_kind, lang) },
 							{ label: shareLabels.criticality, value: criticalityLabel(victim.criticality, lang) },
 							{ label: shareLabels.publicService, value: victim.public_service == null ? t.incident.unknown : victim.public_service ? (lang === 'es' ? 'Sí' : 'Yes') : 'No' },
-							...(victimWebsiteHref && victim.domain ? [] : [{ label: t.incident.domain, value: victim.domain ?? t.incident.noDomain, mono: !!victim.domain }]),
+							...(!victimWebsiteHref && victim.domain ? [{ label: t.incident.domain, value: victim.domain, mono: true }] : []),
 							...(employeeRange ? [{ label: t.incident.employees, value: employeeRange, num: true }] : [])
 						]}
 					/>

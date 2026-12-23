@@ -95,44 +95,44 @@
 			</li>
 		</ul>
 
-		<div class="notes">
-			<div class="supports">
-				<h4>{l.L('Qué respalda', 'What it supports')}</h4>
+		{#if source.supported_claims.length || source.uncertainty_explanation || source.relevance_explanation}
+			<div class="notes">
 				{#if source.supported_claims.length > 0}
-					<ul class="claims">
-						{#each source.supported_claims as claim, i (i)}<li>{claim}</li>{/each}
-					</ul>
-				{:else}
-					<p class="text-muted-foreground">{l.L('No hay afirmaciones respaldadas registradas para esta fuente.', 'No supported claims are recorded for this source.')}</p>
+					<div class="supports">
+						<h4>{l.L('Qué respalda', 'What it supports')}</h4>
+						<ul class="claims">
+							{#each source.supported_claims as claim, i (i)}<li>{claim}</li>{/each}
+						</ul>
+					</div>
+				{/if}
+				{#if source.uncertainty_explanation || source.relevance_explanation}
+					<details class="more">
+						<summary>
+							{source.uncertainty_explanation && source.relevance_explanation
+								? l.L('Límites y relación con el caso', 'Limits and relevance to this case')
+								: source.uncertainty_explanation
+									? l.L('Límites de la evidencia', 'Evidence limits')
+									: l.L('Relación con el caso', 'Relevance to this case')}
+							<ChevronDown class="size-4" aria-hidden="true" />
+						</summary>
+						<div class="limits">
+							{#if source.uncertainty_explanation}
+								<div>
+									{#if source.relevance_explanation}<h4>{l.L('Límites de la evidencia', 'Evidence limits')}</h4>{/if}
+									<p>{source.uncertainty_explanation}</p>
+								</div>
+							{/if}
+							{#if source.relevance_explanation}
+								<div>
+									{#if source.uncertainty_explanation}<h4>{l.L('Relación con el caso', 'Relevance to this case')}</h4>{/if}
+									<p>{source.relevance_explanation}</p>
+								</div>
+							{/if}
+						</div>
+					</details>
 				{/if}
 			</div>
-			{#if source.uncertainty_explanation || source.relevance_explanation}
-				<details class="more">
-					<summary>
-						{source.uncertainty_explanation && source.relevance_explanation
-							? l.L('Límites y relación con el caso', 'Limits and relevance to this case')
-							: source.uncertainty_explanation
-								? l.L('Límites de la evidencia', 'Evidence limits')
-								: l.L('Relación con el caso', 'Relevance to this case')}
-						<ChevronDown class="size-4" aria-hidden="true" />
-					</summary>
-					<div class="limits">
-						{#if source.uncertainty_explanation}
-							<div>
-								<h4>{l.L('Límites de la evidencia', 'Evidence limits')}</h4>
-								<p>{source.uncertainty_explanation}</p>
-							</div>
-						{/if}
-						{#if source.relevance_explanation}
-							<div>
-								<h4>{l.L('Relación con el caso', 'Relevance to this case')}</h4>
-								<p>{source.relevance_explanation}</p>
-							</div>
-						{/if}
-					</div>
-				</details>
-			{/if}
-		</div>
+		{/if}
 
 		{#if archived}
 			<a href={archived} target="_blank" rel="noopener noreferrer" class="tap mt-4 inline-flex min-h-8 items-center gap-1.5 self-start text-[13px] font-semibold text-brand outline-none hover:underline focus-visible:underline">

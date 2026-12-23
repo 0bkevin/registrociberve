@@ -188,7 +188,6 @@ type Dict = {
 		noAliases: string;
 		viewEvidence: string;
 		inspectSite: string;
-		noDomain: string;
 		noDescription: string;
 		noShortDescription: string;
 		showMore: string;
@@ -530,7 +529,6 @@ const es: Dict = {
 		noAliases: 'Sin alias registrados.',
 		viewEvidence: 'Ver evidencia principal',
 		inspectSite: 'Inspeccionar sitio del objetivo',
-		noDomain: 'Sin dominio registrado',
 		noDescription: 'No hay una descripción detallada de este incidente.',
 		noShortDescription: 'No hay una descripción breve de este incidente.',
 		showMore: 'Ver más',
@@ -1142,7 +1140,6 @@ const en: Dict = {
 		noAliases: 'No aliases recorded.',
 		viewEvidence: 'View primary evidence',
 		inspectSite: 'Inspect target website',
-		noDomain: 'No domain recorded',
 		noDescription: 'No detailed description is available for this incident.',
 		noShortDescription: 'No short description is available for this incident.',
 		showMore: 'Show more',

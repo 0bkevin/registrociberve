@@ -53,7 +53,7 @@
 			? {
 					trigger: 'Reportar incidente',
 					title: 'Reportar nuevo incidente',
-					description: 'Comparte un título claro y al menos una fuente verificable.',
+					description: 'Hace falta al menos una fuente verificable.',
 					titleLabel: 'Título del incidente',
 					titlePlaceholder: 'Ejemplo: Filtración de datos en...',
 					linksLegend: 'Fuentes',
@@ -76,7 +76,7 @@
 			: {
 					trigger: 'Report incident',
 					title: 'Report a new incident',
-					description: 'Share a clear title and at least one verifiable source.',
+					description: 'At least one verifiable source is required.',
 					titleLabel: 'Incident title',
 					titlePlaceholder: 'Example: Data leak affecting...',
 					linksLegend: 'Sources',

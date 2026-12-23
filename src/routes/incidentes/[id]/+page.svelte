@@ -858,7 +858,7 @@
 							{:else}
 								<p class="name">{record.victim.name ?? t.recent.unknownTarget}</p>
 							{/if}
-							<p class="truncate text-[13px] text-muted-foreground">{record.victim.domain ?? t.incident.noDomain}</p>
+							{#if record.victim.domain}<p class="truncate text-[13px] text-muted-foreground">{record.victim.domain}</p>{/if}
 						</div>
 					</div>
 					<ProfileList
