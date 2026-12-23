@@ -4,7 +4,21 @@ The production target is Appwrite Cloud in the New York region. It uses the
 GitHub Student Education organization and does not require the paid Appwrite
 PostgreSQL add-on.
 
-## Current release — taxonomy alignment (2026-12-22)
+## Current release — inner pages and exposure figures (2026-12-23)
+
+Deployment `6b2c05676584a982ba56` has been live since 2026-12-23. Appwrite built it from `prod` at commit `e375cb0`: the redesign of the inner pages (#16) and the [exposure figures](../exposure-figures-20261223/README.md) (#17), with migration `0016_exposure_figures`. The receipt is [appwrite-exposure-figures-release-20261223.json](appwrite-exposure-figures-release-20261223.json).
+
+- **Runtime:** `runtime-exposure-figures-20261223`, SHA-256 `0034a595dd097458732670a60d40f219f0b0cbe342e7f294b59376f097357b0f`, prepared from the live `runtime-intt-confirmation-20261223`. It adds 144 amounts and corrects 98 theft flags; no other data change.
+- **Archive:** `registry_exposure_figures_20261223`, 12,979 rows, read back and compared with the snapshot without differences.
+- **Site variables:** `APPWRITE_SNAPSHOT_FILE_ID=runtime-exposure-figures-20261223` and `APPWRITE_ARCHIVE_TABLE_ID=registry_exposure_figures_20261223`.
+- **Steps:** upload the runtime and the archive, read both back, point the variables to them, then fast-forward `prod` to `main`. The push builds and activates. If the build fails, put the variables back.
+- **Next registry release:** start from `runtime-exposure-figures-20261223` and from code that includes migration 0016.
+
+**Rollback:** reactivate deployment `6b2bcde976334086a12f` and set `APPWRITE_SNAPSHOT_FILE_ID=runtime-intt-confirmation-20261223` and `APPWRITE_ARCHIVE_TABLE_ID=registry_intt_confirmation_20261223`. Both resources are unchanged.
+
+Two releases between this one and the taxonomy alignment were made outside `main`: `runtime-darkweb-sweep-20261222-r2` (deployment `6b2b0b638d572df28e80`) and `runtime-intt-confirmation-20261223`.
+
+## Previous release — taxonomy alignment (2026-12-22)
 
 Deployment `6b2ae463b5a414029eb0` has been live since 2026-12-22, about 21:01 UTC. Appwrite built it from `prod` at commit `a86e333`, which adds the CC BY 4.0 data licence to the release first activated that day at 18:44 UTC (deployment `6b2ac360deb65e4030ad`). It ships the [taxonomy alignment](../incident-taxonomy-alignment-20261219/README.md) together with migration `0015_taxonomy_alignment`. The receipt is [appwrite-taxonomy-release-20261222.json](appwrite-taxonomy-release-20261222.json).
 
@@ -17,7 +31,7 @@ Deployment `6b2ae463b5a414029eb0` has been live since 2026-12-22, about 21:01 UT
   - the main pages return 200 and an unknown incident returns 404;
   - the last 100 Site logs show no 5xx responses.
 - **Steps:** `release/stage.ts` and `release/publish.py` in the package run each step separately: `upload`, `archive`, `verify`, `deploy`, `status`, `activate`.
-- **Next registry release:** start from `runtime-taxonomy-20261222` and from code that includes migration 0015. A package built on an older runtime would undo the corrections and the coding.
+- **Next registry release:** superseded, see the current release. A package built on an older runtime would undo the corrections and the coding.
 - **`prod` branch:** the Site is connected to it, and a push there builds and activates that commit. `prod` was fast-forwarded to `main` for this release. Keep it that way: merge to `main` first, then fast-forward `prod`.
 - **Activation gap:** for up to about 30 seconds after the switch, the site closed most connections without a response. It recovered without intervention. Wait a minute before judging a new deployment.
 
@@ -50,15 +64,15 @@ The sections below describe the 2026-10-27 release and the general procedure.
 - Project: `Registro CiberVE` (`6a9a7e24002d7090b4bd`)
 - Site: `Registro CiberVE` (`registrociberve`), SvelteKit SSR on Node 22
 - TablesDB database: `registrociberve`
-- Current reviewed archive table: `registry_classification_20261104`
-- Previous archive table (rollback): `registry_followup_20261102`
+- Current reviewed archive table: `registry_exposure_figures_20261223`
+- Previous archive table (rollback): `registry_intt_confirmation_20261223`
 - Preserved pre-audit archive table: `postgres_rows`
 - Write tables: `incident_submissions`, `record_correction_reports`
 - Storage bucket: `database-backups`
 - Reviewed source dump: `kfc-reviewed-20261013` (local preparation/restore artifact)
 - Preserved original source dump: `prod-20260829`
-- Current runtime snapshot: `runtime-classification-20261104`
-- Previous runtime snapshot (rollback): `runtime-followup-20261102`
+- Current runtime snapshot: `runtime-exposure-figures-20261223`
+- Previous runtime snapshot (rollback): `runtime-intt-confirmation-20261223`
 - Pre-release backup: `backup-pre-20261008`
 - Preserved original runtime snapshot: `runtime-20260829`
 
