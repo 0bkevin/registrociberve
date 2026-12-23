@@ -41,6 +41,11 @@
 	const follows = (p: FlowPath) => !picked || p[picked.dim] === picked.key;
 	const reached = $derived(new Set(flow.paths.filter(follows).flatMap((p) => DIMS.map((dim) => `${dim}|${p[dim]}`))));
 	const same = (a: Picked | null, dim: Dim, key: string) => a?.dim === dim && a.key === key;
+	/** A name as part of a sentence; those of actors keep their capitals. */
+	const inline = (dim: Dim, key: string) => {
+		const name = label(dim, key, view);
+		return dim === 'actor' && view === 'name' ? name : name.charAt(0).toLocaleLowerCase(l.locale) + name.slice(1);
+	};
 	const reading = $derived.by(() => {
 		if (!picked) return null;
 		const { dim: own, key } = picked;
@@ -49,12 +54,12 @@
 			const sums = new Map<string, number>();
 			for (const p of paths) sums.set(p[dim], (sums.get(p[dim]) ?? 0) + p.count);
 			const first = [...sums].filter(([k]) => k !== REST && k !== NONE).sort((a, b) => b[1] - a[1])[0];
-			const name = first && label(dim, first[0], view);
-			// Names of actors keep their capitals; the rest reads as part of the sentence.
-			return first ? `${dim === 'actor' && view === 'name' ? name : name.charAt(0).toLocaleLowerCase(l.locale) + name.slice(1)} (${l.fmt(first[1])})` : [];
+			return first ? `${inline(dim, first[0])} (${l.fmt(first[1])})` : [];
 		});
 		return { name: label(own, key, view), count: flow.nodes[own].find((n) => n.key === key)!.count, top };
 	});
+	/** Until a name is followed: the largest group whose three ends are known. */
+	const largest = $derived(flow.paths.filter((p) => !DIMS.some((dim) => [REST, NONE, 'unknown', 'undetermined'].includes(p[dim]))).sort((a, b) => b.count - a.count)[0]);
 	const filterOf = ({ dim, key }: Picked): ChartFilterMeta | null =>
 		key === REST || key === NONE ? null : { filters: [{ param: dim === 'actor' ? (view === 'kind' ? 'actor_type' : 'actor') : dim, values: [key] }] };
 	const pinnedFilter = $derived(pinned && filterOf(pinned));
@@ -74,8 +79,8 @@
 		{#if reading}
 			<strong>{reading.name}</strong>: {incidents(reading.count)}{#if reading.top.length}. {l.L('Sobre todo', 'Mostly')} {reading.top.join(l.L(/^h?i/i.test(reading.top[1] ?? '') ? ' e ' : ' y ', ' and '))}{/if}.
 			{#if pinnedFilter && picked === pinned}<button type="button" class="filter" onclick={() => onpick(pinnedFilter)}>{l.L('Filtrar la página', 'Filter the page')}</button>{/if}
-		{:else}
-			{l.L('Cada banda es un grupo de incidentes; cuanto más gruesa, más son. Elige un nombre para seguir las suyas.', 'Each band is a group of incidents; the thicker, the more there are. Choose a name to follow its own.')}
+		{:else if largest}
+			{l.L('El grupo más grande', 'The largest group')}: {inline('actor', largest.actor)} {l.L('contra', 'against')} {inline('sector', largest.sector)}, {inline('type', largest.type)} ({incidents(largest.count)}).
 		{/if}
 	</p>
 </div>

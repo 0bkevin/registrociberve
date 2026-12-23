@@ -33,7 +33,7 @@
 </script>
 
 <p class="reading">
-	{#if at}<span class="font-semibold text-foreground">{name(at.month)}:</span> {incidents(at.count)}{:else}{l.L('Una columna por mes. Los números señalan los meses que explica la lista.', 'One column per month. The numbers mark the months the list explains.')}{/if}
+	{#if at}<span class="font-semibold text-foreground">{name(at.month)}:</span> {incidents(at.count)}{/if}
 </p>
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div class="months" style="--n: {months.length}" aria-hidden="true">

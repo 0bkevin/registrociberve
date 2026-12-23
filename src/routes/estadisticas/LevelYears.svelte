@@ -22,7 +22,7 @@
 </script>
 
 <p class="reading">
-	{#if at?.count}<span class="font-semibold text-foreground">{at.year}:</span> {levelsText(at.levels, EVIDENCE_LEVELS, l.lang)}{:else}{l.L('Cada columna es el 100% de un año; el número, el porcentaje confirmado.', 'Each column is 100% of a year; the number, the confirmed percentage.')}{/if}
+	{#if at?.count}<span class="font-semibold text-foreground">{at.year}:</span> {levelsText(at.levels, EVIDENCE_LEVELS, l.lang)}{:else}{l.L('El número bajo cada columna es el porcentaje confirmado.', 'The number under each column is the confirmed percentage.')}{/if}
 </p>
 <div class="years" data-frame style="--n: {years.length}">
 	{#each years as y (y.year)}

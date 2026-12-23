@@ -59,8 +59,6 @@
 <p class="reading">
 	{#if focus}
 		<span class="font-semibold text-foreground">{focus.label}, {focus.year}:</span> {incidents(focus.n)}
-	{:else}
-		{l.L('Un círculo por año. Cuanto más grande, más incidentes.', 'One circle per year. The larger it is, the more incidents.')}
 	{/if}
 </p>
 <div class="grid-years" data-frame style="--n: {years.length}">
@@ -105,7 +103,7 @@
 <style>
 	.reading {
 		min-height: 1.4rem;
-		margin-bottom: 1rem;
+		margin-bottom: 0.25rem;
 		font-size: 0.875rem;
 		line-height: 1.4;
 		color: var(--muted-foreground);

@@ -165,7 +165,7 @@
 				)
 			: ''
 	);
-	const quarterNote = $derived(L('Cada círculo es un trimestre: cuanto más grande, más incidentes.', 'Each circle is a quarter: the larger, the more incidents.'));
+	const quarterNote = $derived(L('Cada círculo es un trimestre.', 'Each circle is a quarter.'));
 	const turnNote = $derived(
 		otherActors.unknown || otherActors.state
 			? L(
@@ -307,10 +307,7 @@
 
 		{#if total === 0}
 			<div class="mt-10">
-				<EmptyState
-					title={L('Ningún incidente cumple estos filtros', 'No incident matches these filters')}
-					body={L('Quita alguno de los filtros o amplía el periodo para volver a ver las estadísticas.', 'Remove one of the filters or widen the period to see the statistics again.')}
-				>
+				<EmptyState title={L('Ningún incidente cumple estos filtros', 'No incident matches these filters')}>
 					<button type="button" class="tap inline-flex h-9 items-center rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground outline-none transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background" onclick={clearPageFilters}>{t.clearFilters}</button>
 				</EmptyState>
 			</div>
@@ -431,7 +428,7 @@
 						<RankBars rows={rows.officialByType} {isOn} onpick={pickRow} />
 					</figure>
 					<figure id="figura-response" data-frame>
-						{@render head('response', L(`Incidentes con comunicado, sobre el total de cada sector con ${ENOUGH} o más.`, `Incidents with a statement, out of the total of each sector with ${ENOUGH} or more.`))}
+						{@render head('response', L(`Solo sectores con ${ENOUGH} incidentes o más.`, `Only sectors with ${ENOUGH} incidents or more.`))}
 						<RankBars rows={rows.officialBySector} {isOn} onpick={pickRow} />
 					</figure>
 				</Chapter>
@@ -491,7 +488,7 @@
 			<section class="research">
 				<h2>{L('Para investigar con estos datos', 'To research with this data')}</h2>
 				<p>
-					{L('Cada gráfico descarga su tabla en CSV, con los filtros puestos, desde el botón de compartir. También puedes llevarte el registro completo.', 'Each chart downloads its table as CSV, with the filters applied, from its share button. You can also take the whole registry.')}
+					{L('Cada gráfico descarga su tabla en CSV, con los filtros puestos, desde el botón de compartir.', 'Each chart downloads its table as CSV, with the filters applied, from its share button.')}
 				</p>
 				<ul>
 					{#each copy(lang).about.exportsItems as item (item.href)}
