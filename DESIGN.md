@@ -35,12 +35,16 @@ Neutrals are faintly tinted toward the vinotinto hue (chroma ~0.006), never pure
 
 ## Components & Layout
 - **One app shell**: a single sticky top nav + footer, mounted in the layout; mobile collapses to a sheet. Persisted, SSR-safe theme toggle (no flash) on every surface, statistics included.
-- **Radius**: softly rounded, ~6–10px (base ~`0.5rem`). One scale (sm/md/lg + full for pills); no mixing md/lg/xl/full ad hoc.
+- **Radius**: controls 6–10px, cards and sheets 14–18px, pills full.
 - **Elevation**: borders-first (1px tinted borders). Shadows only for true overlays (menus, sheets, sticky-on-scroll). No decorative card/timeline shadows.
 - **Feedback messages**: icon + label, color-independent and scoped to the action.
-- **Buttons**: vinotinto primary (filled, white text); neutral secondary (outline); ghost. Same vocabulary everywhere.
-- **Tables / rows**: dense, bordered, hover-tint; the directory list is the canonical pattern.
-- **Records**: content + sticky-rail grid (incident detail pattern).
+- **Buttons**: vinotinto primary (filled, white text); neutral secondary (outline); ghost. Same vocabulary everywhere. Compact: 36px for actions and filters, 32px for sharing and secondary actions, 28px for chips and the footer switches. On touch screens the `tap` utility extends only the touch area to 44px; never enlarge the button itself.
+- **Ink follows evidence**: confirmed is solid wine, corroborated tinted, unverified light or outlined, disputed hatched. Always with its letter or name, never by color alone. Claims outside the registry stay off the registry's ink.
+- **Type motifs**: each of the eight incident types has a 9×9 dot motif (`TypeGlyph`). It identifies the type; do not use it as decoration.
+- **Dots count**: in lists, directories and activity, one dot is one incident. Bars in rankings use the same dots at scale.
+- **Directories**: search, filters with counts, removable chips, order, and page, all in the URL. Shared by `EntityDirectory` and `ListFilters`.
+- **Error page**: the plain large status, message, path and three links. Keep it bare.
+- **Records**: a wine header with who, whom, when and evidence level, then content with a sticky rail.
 - **Charts (statistics)**: a wine-family categorical ramp, `--chart-1..6` (vinotinto, rose, brick, plum, amber, mauve), stepped per theme and CVD-validated (adjacent-pair ΔE and ≥3:1 surface contrast). Single-series marks stay plain vinotinto (`--brand`); the ramp exists only for multi-category charts. Still no rainbow grab-bag, and no colors outside the tokens.
 - **Mobile-first**: every layout designed small-screen-first, then scaled.
 
