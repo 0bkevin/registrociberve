@@ -4,8 +4,9 @@
 	 * lines below the `sm` breakpoint and reveals the rest behind a "show more"
 	 * toggle. From `sm` up the clamp is lifted entirely (CSS), so desktop reading
 	 * is untouched and the toggle never appears. The clamp itself is pure CSS, so
-	 * the server already renders the shortened view with no layout shift; only the
-	 * toggle button hydrates in once we measure that the text actually overflows.
+	 * the server already renders the shortened view with no layout shift. Until we
+	 * can measure whether the text overflows, its length says if the toggle is
+	 * likely needed, so that hydration does not push the page down.
 	 * `always` keeps the clamp on every width, for text that supports another.
 	 */
 	import { ChevronDown } from '@lucide/svelte';
@@ -14,6 +15,7 @@
 		text,
 		lines = 6,
 		always = false,
+		perLine = 80,
 		moreLabel,
 		lessLabel,
 		class: className = ''
@@ -21,14 +23,20 @@
 		text: string;
 		lines?: number;
 		always?: boolean;
+		/** Characters that fit in a line from `sm` up, for the first guess. */
+		perLine?: number;
 		moreLabel: string;
 		lessLabel: string;
 		class?: string;
 	} = $props();
 
 	let expanded = $state(false);
-	let overflowing = $state(false);
+	let overflowing = $state<boolean>();
 	let el = $state<HTMLParagraphElement>();
+
+	const PER_LINE_ON_PHONES = 45;
+	const likelyOnPhones = $derived(overflowing ?? text.length > lines * PER_LINE_ON_PHONES);
+	const likelyFromSm = $derived(always && (overflowing ?? text.length > lines * perLine));
 
 	// Only worth a toggle when the clamped view actually hides something, and only
 	// on phones (the clamp is lifted at `sm`). Measured while collapsed; once we
@@ -57,12 +65,12 @@
 	{text}
 </p>
 
-{#if overflowing}
+{#if likelyOnPhones || likelyFromSm}
 	<button
 		type="button"
 		onclick={() => (expanded = !expanded)}
 		aria-expanded={expanded}
-		class={['mt-1 inline-flex tap min-h-8 items-center gap-1 text-sm font-semibold text-brand outline-none transition-colors hover:text-brand/80 focus-visible:underline', !always && 'sm:hidden']}
+		class={['mt-1 inline-flex tap min-h-8 items-center gap-1 text-sm font-semibold text-brand outline-none transition-colors hover:text-brand/80 focus-visible:underline', !likelyOnPhones && 'max-sm:hidden', !likelyFromSm && 'sm:hidden']}
 	>
 		{expanded ? lessLabel : moreLabel}
 		<ChevronDown class="size-4 transition-transform duration-200 {expanded ? 'rotate-180' : ''}" />

@@ -908,6 +908,7 @@
 							<ExpandableText
 								text={attributionText}
 								lines={4}
+								perLine={42}
 								always
 								moreLabel={t.incident.showMore}
 								lessLabel={t.incident.showLess}
