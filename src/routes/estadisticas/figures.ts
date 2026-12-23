@@ -98,7 +98,7 @@ export function rowsOf(data: Statistics, lang: Lang) {
 			),
 		victims: entities(data.byVictim, 'victims', 'victim', '/victimas'),
 		actors: entities(data.byAttacker, 'actors', 'actor', '/atacantes'),
-		officialBySector: enough(sectors)
+		officialBySector: enough(sectors.filter((s) => s.sector !== 'unknown'))
 			.toSorted((a, b) => b.official / b.count - a.official / a.count || b.count - a.count)
 			.map(({ sector, count, official }): RankRow => ({ label: sectorLabel(sector, lang), value: official, of: count, filter: by('sector', sector) })),
 		officialByType: enough(officialByType(data)).map(({ type, count, official }): RankRow => ({ label: typeLabel(type, lang), glyph: type, value: official, of: count, filter: by('type', type) })),
@@ -163,6 +163,26 @@ export function figuresOf(data: Statistics, lang: Lang) {
 		: '';
 	const ofType = (kind: string) => data.byActorType.filter((r) => r.actor_type === kind).reduce((n, r) => n + r.count, 0);
 	const [unknownActors, stateActors] = [ofType('unknown'), ofType('state_linked')];
+	const incCount = (n: number) => `${fmt(n)} ${n === 1 ? L('incidente', 'incident') : L('incidentes', 'incidents')}`;
+	const turnNote =
+		unknownActors && stateActors
+			? L(
+					`No incluye a los actores de tipo desconocido (${incCount(unknownActors)}) ni a los vinculados a un Estado (${incCount(stateActors)}).`,
+					`It leaves out actors of unknown type (${incCount(unknownActors)}) and state-linked ones (${incCount(stateActors)}).`
+				)
+			: unknownActors
+				? L(
+						`No incluye a los actores de tipo desconocido (${incCount(unknownActors)}).`,
+						`It leaves out actors of unknown type (${incCount(unknownActors)}).`
+					)
+				: stateActors
+					? L(
+							`No incluye a los actores vinculados a un Estado (${incCount(stateActors)}).`,
+							`It leaves out state-linked actors (${incCount(stateActors)}).`
+						)
+					: '';
+	const knownSectorCount = sectorsOf(data).filter((s) => s.sector !== 'unknown').length;
+	const allOfficialTypes = officialByType(data).length;
 	const theft = findings.theft();
 	const theftRows = [
 		{ label: L('Robo reclamado', 'Claimed theft'), value: theft.claims },
@@ -221,13 +241,7 @@ export function figuresOf(data: Statistics, lang: Lang) {
 		},
 		turn: {
 			empty: !split.rows.length,
-			note:
-				unknownActors || stateActors
-					? L(
-							`No incluye a los actores de tipo desconocido (${fmt(unknownActors)} incidentes) ni a los vinculados a un Estado (${fmt(stateActors)}).`,
-							`It leaves out actors of unknown type (${fmt(unknownActors)} incidents) and state-linked ones (${fmt(stateActors)}).`
-						)
-					: '',
+			note: turnNote,
 			title: L('Criminales y hacktivistas, año por año', 'Criminals and hacktivists, year by year'),
 			finding: findings.turn(),
 			table: () => [[year, criminals, hacktivists], ...turnOf(data).map((y) => [y.year, y.criminal, y.hacktivist])]
@@ -251,8 +265,8 @@ export function figuresOf(data: Statistics, lang: Lang) {
 			empty: !theft.claims,
 			table: listed(L('Robo de datos', 'Data theft'), theftRows)
 		},
-		responseTypes: { empty: !rows.officialByType.length, caveat: statements, title: L('Comunicados oficiales por tipo de incidente', 'Official statements by incident type'), finding: findings.response(), table: rated(type, rows.officialByType) },
-		response: { empty: !rows.officialBySector.length, note: L(`Solo sectores con ${ENOUGH} incidentes o más.`, `Only sectors with ${ENOUGH} incidents or more.`), caveat: statements, title: L('Comunicados oficiales por sector', 'Official statements by sector'), table: rated(sector, rows.officialBySector) },
+		responseTypes: { empty: !rows.officialByType.length, note: rows.officialByType.length < allOfficialTypes ? L(`Solo tipos con ${ENOUGH} incidentes o más.`, `Only types with ${ENOUGH} incidents or more.`) : undefined, caveat: statements, title: L('Comunicados oficiales por tipo de incidente', 'Official statements by incident type'), finding: findings.response(), table: rated(type, rows.officialByType) },
+		response: { empty: !rows.officialBySector.length, note: rows.officialBySector.length < knownSectorCount ? L(`Solo sectores con ${ENOUGH} incidentes o más.`, `Only sectors with ${ENOUGH} incidents or more.`) : undefined, caveat: statements, title: L('Comunicados oficiales por sector', 'Official statements by sector'), table: rated(sector, rows.officialBySector) },
 		sourceMix: { empty: !rows.sources.length, title: L('De dónde vienen las fuentes', 'Where the sources come from'), finding: findings.sources(), table: listed(L('Categoría', 'Category'), rows.sources, L('Fuentes', 'Sources')) },
 		sourceYears: {
 			empty: trend.years.length < 2,

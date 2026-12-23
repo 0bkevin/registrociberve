@@ -311,11 +311,12 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 			ORDER BY value ASC
 		`,
 		query<{ value: string }[]>`
-			SELECT name AS value
-			FROM registry_incident_victims
-			WHERE name IS NOT NULL AND name <> ''
-			GROUP BY name
-			ORDER BY count(DISTINCT incident_id) DESC, name ASC
+			SELECT COALESCE(entity.name, v.name) AS value
+			FROM registry_incident_victims v
+			LEFT JOIN victims entity ON entity.id = v.victim_id
+			WHERE COALESCE(entity.name, v.name) IS NOT NULL AND COALESCE(entity.name, v.name) <> ''
+			GROUP BY 1
+			ORDER BY count(DISTINCT v.incident_id) DESC, value ASC
 			LIMIT 80
 		`,
 		query<{ value: string }[]>`
@@ -324,13 +325,14 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 			ORDER BY value ASC
 		`,
 		query<{ value: string }[]>`
-			SELECT name AS value
-			FROM registry_incident_attackers
-			WHERE name IS NOT NULL
-				AND name <> ''
-				AND lower(name) NOT IN ('unknown', 'unknown threat actor')
-			GROUP BY name
-			ORDER BY count(DISTINCT incident_id) DESC, name ASC
+			SELECT COALESCE(entity.name, a.name) AS value
+			FROM registry_incident_attackers a
+			LEFT JOIN attackers entity ON entity.id = a.attacker_id
+			WHERE COALESCE(entity.name, a.name) IS NOT NULL
+				AND COALESCE(entity.name, a.name) <> ''
+				AND lower(COALESCE(entity.name, a.name)) NOT IN ('unknown', 'unknown threat actor')
+			GROUP BY 1
+			ORDER BY count(DISTINCT a.incident_id) DESC, value ASC
 			LIMIT 80
 		`,
 		query<{ value: string }[]>`
@@ -470,19 +472,33 @@ export async function loadStatistics(
 			}
 			${
 				filters.sector.length
-					? sql`AND EXISTS (
-						SELECT 1 FROM registry_incident_victims fsec
-						WHERE fsec.incident_id = ${id}
-							AND COALESCE(fsec.sector::text, 'unknown') = ANY(${textArray(filters.sector)})
+					? sql`AND (
+						EXISTS (
+							SELECT 1 FROM registry_incident_victims fsec
+							WHERE fsec.incident_id = ${id}
+								AND COALESCE(fsec.sector::text, 'unknown') = ANY(${textArray(filters.sector)})
+						)
+						${
+							filters.sector.includes('unknown')
+								? sql`OR NOT EXISTS (SELECT 1 FROM registry_incident_victims fsec_none WHERE fsec_none.incident_id = ${id})`
+								: sql``
+						}
 					)`
 					: sql``
 			}
 			${
 				filters.org.length
-					? sql`AND EXISTS (
-						SELECT 1 FROM registry_incident_victims forg
-						WHERE forg.incident_id = ${id}
-							AND COALESCE(forg.organization_type::text, 'unknown') = ANY(${textArray(filters.org)})
+					? sql`AND (
+						EXISTS (
+							SELECT 1 FROM registry_incident_victims forg
+							WHERE forg.incident_id = ${id}
+								AND COALESCE(forg.organization_type::text, 'unknown') = ANY(${textArray(filters.org)})
+						)
+						${
+							filters.org.includes('unknown')
+								? sql`OR NOT EXISTS (SELECT 1 FROM registry_incident_victims forg_none WHERE forg_none.incident_id = ${id})`
+								: sql``
+						}
 					)`
 					: sql``
 			}
@@ -490,17 +506,28 @@ export async function loadStatistics(
 				filters.victim.length
 					? sql`AND EXISTS (
 						SELECT 1 FROM registry_incident_victims fvictim
+						LEFT JOIN victims fv_entity ON fv_entity.id = fvictim.victim_id
 						WHERE fvictim.incident_id = ${id}
-							AND fvictim.name = ANY(${textArray(filters.victim)})
+							AND (
+								COALESCE(fv_entity.name, fvictim.name) = ANY(${textArray(filters.victim)})
+								OR fvictim.name = ANY(${textArray(filters.victim)})
+							)
 					)`
 					: sql``
 			}
 			${
 				filters.criticality.length
-					? sql`AND EXISTS (
-						SELECT 1 FROM registry_incident_victims fcrit
-						WHERE fcrit.incident_id = ${id}
-							AND COALESCE(fcrit.criticality::text, 'unknown') = ANY(${textArray(filters.criticality)})
+					? sql`AND (
+						EXISTS (
+							SELECT 1 FROM registry_incident_victims fcrit
+							WHERE fcrit.incident_id = ${id}
+								AND COALESCE(fcrit.criticality::text, 'unknown') = ANY(${textArray(filters.criticality)})
+						)
+						${
+							filters.criticality.includes('unknown')
+								? sql`OR NOT EXISTS (SELECT 1 FROM registry_incident_victims fcrit_none WHERE fcrit_none.incident_id = ${id})`
+								: sql``
+						}
 					)`
 					: sql``
 			}
@@ -520,7 +547,12 @@ export async function loadStatistics(
 				filters.actor.length
 					? sql`AND EXISTS (
 						SELECT 1 FROM registry_incident_attackers factor
-						WHERE factor.incident_id = ${id} AND factor.name = ANY(${textArray(filters.actor)})
+						LEFT JOIN attackers fa_entity ON fa_entity.id = factor.attacker_id
+						WHERE factor.incident_id = ${id}
+							AND (
+								COALESCE(fa_entity.name, factor.name) = ANY(${textArray(filters.actor)})
+								OR factor.name = ANY(${textArray(filters.actor)})
+							)
 					)`
 					: sql``
 			}
@@ -836,11 +868,15 @@ export async function loadStatistics(
 					COALESCE(im.exfiltration_confirmed, false) AS theft_confirmed,
 					(SELECT COALESCE(json_agg(DISTINCT v.sector::text) FILTER (WHERE v.sector IS NOT NULL), '[]') FROM registry_incident_victims v WHERE v.incident_id = i.id) AS sectors,
 					(SELECT COALESCE(json_agg(DISTINCT v.organization_type::text) FILTER (WHERE v.organization_type IS NOT NULL), '[]') FROM registry_incident_victims v WHERE v.incident_id = i.id) AS orgs,
-					(SELECT COALESCE(json_agg(DISTINCT v.name), '[]') FROM registry_incident_victims v WHERE v.incident_id = i.id) AS victims,
+					(SELECT COALESCE(json_agg(DISTINCT COALESCE(entity.name, v.name)), '[]')
+						FROM registry_incident_victims v LEFT JOIN victims entity ON entity.id = v.victim_id
+						WHERE v.incident_id = i.id) AS victims,
 					(SELECT COALESCE(json_agg(DISTINCT COALESCE(entity.actor_type::text, 'unknown')), '[]')
 						FROM registry_incident_attackers a LEFT JOIN attackers entity ON entity.id = a.attacker_id
 						WHERE a.incident_id = i.id) AS actor_types,
-					(SELECT COALESCE(json_agg(DISTINCT a.name), '[]') FROM registry_incident_attackers a WHERE a.incident_id = i.id) AS actors,
+					(SELECT COALESCE(json_agg(DISTINCT COALESCE(entity.name, a.name)), '[]')
+						FROM registry_incident_attackers a LEFT JOIN attackers entity ON entity.id = a.attacker_id
+						WHERE a.incident_id = i.id) AS actors,
 					(SELECT COALESCE(json_agg(DISTINCT s.source_category::text) FILTER (WHERE s.source_category IS NOT NULL), '[]') FROM registry_incident_evidence_sources s WHERE s.incident_id = i.id) AS sources,
 					(SELECT COALESCE(json_agg(DISTINCT c.campaign_id), '[]') FROM registry_incident_campaigns c WHERE c.incident_id = i.id) AS campaigns
 				FROM main_registry_incidents i
@@ -903,31 +939,31 @@ export async function loadStatistics(
 				WHERE true ${scope('t.incident_id')}
 			`,
 			query<EntityRow[]>`
-				SELECT v.name AS label, min(v.victim_id::text) AS id, min(entity.logo_path) AS logo, count(DISTINCT v.incident_id)::int AS count
+				SELECT COALESCE(entity.name, v.name) AS label, min(v.victim_id::text) AS id, min(entity.logo_path) AS logo, count(DISTINCT v.incident_id)::int AS count
 				FROM registry_incident_victims v
 				LEFT JOIN victims entity ON entity.id = v.victim_id
-				WHERE v.name IS NOT NULL
-					AND v.name <> ''
+				WHERE COALESCE(entity.name, v.name) IS NOT NULL
+					AND COALESCE(entity.name, v.name) <> ''
 					${scope('v.incident_id')}
-				GROUP BY v.name
-				ORDER BY count DESC, v.name ASC
+				GROUP BY 1
+				ORDER BY count DESC, label ASC
 				LIMIT 12
 			`,
 			query<ActorRow[]>`
 				SELECT
-					a.name AS label,
+					COALESCE(entity.name, a.name) AS label,
 					min(a.attacker_id::text) AS id,
 					min(entity.logo_path) AS logo,
 					min(entity.actor_type::text) AS actor_type,
 					count(DISTINCT a.incident_id)::int AS count
 				FROM registry_incident_attackers a
 				LEFT JOIN attackers entity ON entity.id = a.attacker_id
-				WHERE a.name IS NOT NULL
-					AND a.name <> ''
-					AND lower(a.name) NOT IN ('unknown', 'unknown threat actor')
+				WHERE COALESCE(entity.name, a.name) IS NOT NULL
+					AND COALESCE(entity.name, a.name) <> ''
+					AND lower(COALESCE(entity.name, a.name)) NOT IN ('unknown', 'unknown threat actor')
 					${scope('a.incident_id')}
-				GROUP BY a.name
-				ORDER BY count DESC, a.name ASC
+				GROUP BY 1
+				ORDER BY count DESC, label ASC
 				LIMIT 12
 			`,
 			// Who comes back: targets hit more than once, actors seen only once.

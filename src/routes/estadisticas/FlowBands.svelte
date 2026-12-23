@@ -10,7 +10,7 @@
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import type { Statistics } from '$lib/server/statistics';
 	import { actorKind } from './figures';
-	import { DIMS, FEWER, NONE, REST, flowOf, layoutFlow, type ActorView, type Dim, type FlowPath } from './flow';
+	import { DIMS, FEWER, NONE, REST, flowOf, flowTopOf, layoutFlow, type ActorView, type Dim, type FlowPath } from './flow';
 
 	let {
 		data,
@@ -60,13 +60,7 @@
 	const reading = $derived.by(() => {
 		if (!picked) return null;
 		const { dim: own, key } = picked;
-		const paths = flow.paths.filter((p) => p[own] === key);
-		const top = DIMS.filter((dim) => dim !== own).flatMap((dim) => {
-			const sums = new Map<string, number>();
-			for (const p of paths) sums.set(p[dim], (sums.get(p[dim]) ?? 0) + p.count);
-			const first = [...sums].filter(([k]) => k !== REST && k !== NONE).sort((a, b) => b[1] - a[1])[0];
-			return first ? `${inline(dim, first[0])} (${l.fmt(first[1])})` : [];
-		});
+		const top = flowTopOf(flow, own, key).map(({ dim, key: k, count }) => `${inline(dim, k)} (${l.fmt(count)})`);
 		return { name: label(own, key, view), count: flow.nodes[own].find((n) => n.key === key)!.count, top };
 	});
 	/** Until a name is followed: the largest group whose three ends are known. */

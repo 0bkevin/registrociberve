@@ -74,6 +74,7 @@
 	});
 	const shown = $derived(columns.reduce((n, c) => n + c.items.length, 0));
 	const peak = $derived(columns.reduce<Column | null>((best, c) => (c.items.length > (best?.items.length ?? 0) ? c : best), null));
+	const uniquePeak = $derived(!!peak && columns.filter((c) => c.items.length === peak.items.length).length === 1);
 	/** In a picture the dots grow until the tallest column fills it, or the columns touch. */
 	const printed = $derived.by(() => {
 		const row = unit === 'year' ? 4 : 1;
@@ -123,7 +124,7 @@
 	<!-- On its own line, so a longer reading never pushes the controls. -->
 	<p data-screen class="relative mt-1.5 min-h-[3.6rem] text-sm leading-snug text-muted-foreground sm:min-h-10 lg:min-h-5">
 		{#if at?.items.length}
-			{#if !focus && unit === 'month'}{l.L('Mes con más incidentes: ', 'Busiest month: ')}{/if}<span class="font-semibold text-foreground">{focus ? upper(name(at)) : name(at)}</span>,
+			{#if !focus && unit === 'month' && uniquePeak}{l.L('Mes con más incidentes: ', 'Busiest month: ')}{/if}<span class="font-semibold text-foreground">{focus || !uniquePeak ? upper(name(at)) : name(at)}</span>,
 			<span class="tnum">{l.fmt(at.items.length)}</span>
 			({split(at)})
 		{:else if at}

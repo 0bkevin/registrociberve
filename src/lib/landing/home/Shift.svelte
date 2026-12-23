@@ -167,7 +167,7 @@
 			</p>
 			<p class="mt-3 text-sm leading-relaxed text-pretty text-muted-foreground">
 				{l.L(
-					`${l.fmt(leaks)} casos afectaron la seguridad de la información y ${l.fmt(malware)} involucraron código malicioso. El registro atribuye ${l.fmt(hAfter)} incidentes a hacktivistas.`,
+					`${l.fmt(leaks)} casos afectaron la seguridad de la información y ${malware === 1 ? '1 involucró código malicioso' : `${l.fmt(malware)} involucraron código malicioso`}. El registro atribuye ${l.fmt(hAfter)} incidentes a hacktivistas.`,
 					`${l.fmt(leaks)} cases affected information security and ${l.fmt(malware)} involved malicious code. The registry attributes ${l.fmt(hAfter)} incidents to hacktivists.`
 				)}
 			</p>

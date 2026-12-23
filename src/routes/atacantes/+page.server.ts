@@ -89,7 +89,7 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 			SELECT
 				count(*)::int AS total,
 				count(DISTINCT actor_type)::int AS actor_types,
-				(SELECT count(*)::int FROM registry_incident_attackers WHERE attacker_id IS NOT NULL) AS linked_incidents
+				(SELECT count(DISTINCT incident_id)::int FROM registry_incident_attackers WHERE attacker_id IS NOT NULL) AS linked_incidents
 			FROM attackers a
 			WHERE EXISTS (SELECT 1 FROM registry_incident_attackers ia WHERE ia.attacker_id = a.id)
 		`);

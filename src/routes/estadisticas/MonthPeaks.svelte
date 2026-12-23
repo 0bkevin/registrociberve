@@ -43,9 +43,9 @@
 <div class="months" style:--n={months.length} style:height={height && `${height}px`} aria-hidden="true">
 	{#each months as m, i (m.month)}
 		{@const peak = peaks.findIndex((p) => p.month === m.month)}
-		<span class={['month', { peak: peak >= 0, on: focus === m.month }]} onpointerenter={() => (focus = m.month)} onpointerleave={() => (focus = null)} onclick={() => m.count && pick(m.month)}>
+		<span class={['month', { peak: peak >= 0, on: focus === m.month }]} style="--share: {m.count / max}" onpointerenter={() => (focus = m.month)} onpointerleave={() => (focus = null)} onclick={() => m.count && pick(m.month)}>
 			{#if peak >= 0}<b class={{ end: i > months.length - 3 }}>{peak + 1}</b>{/if}
-			<i style="--share: {m.count / max}"></i>
+			<i></i>
 		</span>
 	{/each}
 </div>
@@ -125,10 +125,11 @@
 		color: var(--background);
 	}
 	b {
-		margin-bottom: 4px;
+		position: absolute;
+		bottom: calc(var(--share) * 100% + 4px);
 	}
 	b.end {
-		align-self: flex-end;
+		right: 0;
 	}
 	.axis {
 		position: relative;

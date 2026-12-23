@@ -123,7 +123,7 @@
 	);
 	const victimYearItems = $derived(yearlyItems(uniqueIncidents));
 	const topActorItems = $derived(
-		countByLabel(incidents, (incident) => incident.attacker_name ?? t.recent.unknownActor)
+		data.actors.slice(0, 5).map((actor) => ({ label: actor.name, value: actor.count }))
 	);
 	// The yearly series of the share image. The year series is continuous and starts at the target's first
 	// active year (its first recorded incident), running through the last, so the

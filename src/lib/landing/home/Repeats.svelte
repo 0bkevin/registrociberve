@@ -30,6 +30,7 @@
 				name: t.name,
 				logo: t.logo_path,
 				meta: `${sectorLabel(t.sector, l.lang)}${t.public_service ? ` · ${l.L('Servicio público', 'Public service')}` : ''}`,
+				count: t.count,
 				items: t.incident_ids.flatMap((id) => byId.get(id) ?? []).filter((i) => i.date)
 			}))
 	);

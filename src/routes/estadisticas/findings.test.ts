@@ -1,9 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 
 import type { Statistics } from '$lib/server/statistics';
-import { csvOf } from './figures';
+import { csvOf, figuresOf } from './figures';
 import { findingsOf, peaksOf, percent, sidesOf, splitOf } from './findings';
-import { DIMS, flowOf, layoutFlow, NONE } from './flow';
+import { DIMS, flowOf, flowTopOf, layoutFlow, NONE } from './flow';
 
 type Incident = Statistics['incidents'][number];
 const incident = (type: string, year: number, level = 'claimed', more: Partial<Incident> = {}): Incident => ({
@@ -111,5 +111,45 @@ describe('statistics findings', () => {
 	});
 	test('keeps a share that rounds to nothing visible', () => {
 		expect([percent(1, 535), percent(0, 535), percent(3, 0)]).toEqual(['<1%', '0%', '0%']);
+	});
+	test('counts each incident once in flow hover summaries across multi-actor and multi-sector records', () => {
+		const multi = statistics(
+			[
+				incident('data_leak', 2026, 'claimed', { sectors: ['government', 'finance'], actor_types: ['criminal', 'unknown'] }),
+				incident('data_leak', 2026, 'claimed', { sectors: ['government'], actor_types: ['criminal'] })
+			],
+			{
+				bySectorType: [
+					{ sector: 'government', type: 'data_leak', count: 2, official: 0 },
+					{ sector: 'finance', type: 'data_leak', count: 1, official: 0 }
+				]
+			}
+		);
+		const flow = flowOf(multi, 'kind');
+		expect(flowTopOf(flow, 'sector', 'government')).toEqual([
+			{ dim: 'actor', key: 'criminal', count: 2 },
+			{ dim: 'type', key: 'data_leak', count: 2 }
+		]);
+		expect(flowTopOf(flow, 'type', 'data_leak')).toEqual([
+			{ dim: 'actor', key: 'criminal', count: 2 },
+			{ dim: 'sector', key: 'government', count: 2 }
+		]);
+	});
+	test('matches notes and singular grammar to small filtered subsets', () => {
+		const small = statistics(
+			[
+				incident('data_leak', 2026, 'claimed', { actor_types: ['unknown'] }),
+				incident('ransomware', 2026, 'confirmed'),
+				incident('ransomware', 2026, 'confirmed')
+			],
+			{
+				byActorType: [{ actor_type: 'unknown', type: 'data_leak', count: 1 }]
+			}
+		);
+		expect(findingsOf(small, 'en').evidence()).toBe('1 of 3 incidents (33%) remains unverified.');
+		const figs = figuresOf(small, 'es').figures;
+		expect(figs.response.note).toBeUndefined();
+		expect(figs.responseTypes.note).toBeUndefined();
+		expect(figs.turn.note).toBe('No incluye a los actores de tipo desconocido (1 incidente).');
 	});
 });

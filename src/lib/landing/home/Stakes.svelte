@@ -24,9 +24,9 @@
 	const lines = $derived.by(() => {
 		const publicService = count((i) => i.public_service === true);
 		const isCritical: Line['test'] = (i) => i.criticality === 'critical' || i.criticality === 'essential';
-		const isState: Line['test'] = (i) => i.org_type === 'government' || i.org_type === 'state_owned' || i.org_type === 'public';
+		const isState: Line['test'] = (i) => i.org_types.some((o) => o === 'government' || o === 'state_owned' || o === 'public');
 		const critical = count((i) => i.criticality === 'critical');
-		const privateOrg = count((i) => i.org_type === 'private');
+		const privateOrg = count((i) => i.org_types.includes('private'));
 		const defs: Line[] = [
 			{
 				key: 'public',
