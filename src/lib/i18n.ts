@@ -932,7 +932,7 @@ const es: Dict = {
 		authorCredit: 'Elaborado por',
 		authorName: 'Kevin Bravo',
 		authorBio:
-			'Product engineer con 5 años de experiencia y estudiante de la Maestría en Gerencia Pública del Instituto de Estudios Superiores de Administración (IESA).',
+			'Ingeniero líder en Standard, con más de 5 años de experiencia, y estudiante de la Maestría en Gerencia Pública del Instituto de Estudios Superiores de Administración (IESA).',
 		authorImageAlt: 'Foto de Kevin Bravo',
 		authorWebsiteUrl: 'https://kevinbravo.com'
 	},
@@ -1543,7 +1543,7 @@ const en: Dict = {
 		authorCredit: 'Prepared by',
 		authorName: 'Kevin Bravo',
 		authorBio:
-			'Product engineer with 5 years of experience and student in the Master in Public Management at Instituto de Estudios Superiores de Administración (IESA).',
+			'Lead engineer at Standard, with more than 5 years of experience, and student in the Master in Public Management at Instituto de Estudios Superiores de Administración (IESA).',
 		authorImageAlt: 'Photo of Kevin Bravo',
 		authorWebsiteUrl: 'https://kevinbravo.com'
 	},
