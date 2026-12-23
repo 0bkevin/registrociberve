@@ -714,15 +714,15 @@
 				{#if hasImpact}
 					<RecordSection id="impacto" title={L('Impacto', 'Impact')}>
 						{#if amounts.length}
-							<dl class="mb-7 flex flex-wrap gap-x-14 gap-y-6">
+							<dl class="mb-7 grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-x-6 gap-y-6">
 								{#each amounts as figure (figure.label)}
-									<div class="flex max-w-full flex-col-reverse justify-end">
+									<div class="flex flex-col-reverse justify-end">
 										<dt class="mt-2 text-sm text-muted-foreground">
 											{figure.label}
 											{#if figure.source}<span class="block text-[13px]">{figure.source}</span>{/if}
 											{#if figure.doubtful}<span class="block max-w-[34ch] text-[13px]">{L('No entra en los totales: incluye otros países o no está claro qué cuenta.', 'Left out of the totals: it includes other countries or it is unclear what it counts.')}</span>{/if}
 										</dt>
-										<dd class="figure-num text-[clamp(2.25rem,6vw,3.25rem)] font-bold text-foreground">{fmtNum(figure.n)}</dd>
+										<dd class="figure-num text-[2.25rem] font-bold text-foreground lg:text-[2.5rem]">{fmtNum(figure.n)}</dd>
 									</div>
 								{/each}
 							</dl>
