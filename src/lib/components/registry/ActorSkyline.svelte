@@ -15,7 +15,7 @@
 
 	const columns = $derived(actors.toSorted((a, b) => b.incident_count - a.incident_count || (a.name ?? '').localeCompare(b.name ?? '')));
 	const visible = $derived(new Set(shown.map((actor) => actor.id)));
-	let pointed = $state<Actor>();
+	let pointed = $state.raw<Actor>();
 	const read = $derived(pointed ?? columns.find((actor) => visible.has(actor.id)));
 </script>
 
