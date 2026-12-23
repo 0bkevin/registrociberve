@@ -1,0 +1,284 @@
+<script lang="ts">
+	/**
+	 * The page's opening figure: every incident is a dot in the month, or the
+	 * year, it happened, inked by how well it is evidenced. A column filters the
+	 * page to its period.
+	 */
+	import type { Snippet } from 'svelte';
+
+	import { EVIDENCE_LEVELS, evidenceLevelLabel } from '$lib/i18n';
+	import type { MonthPoint, RegistryIncident } from '$lib/landing/types';
+	import { useLocale } from '$lib/landing/locale.svelte';
+
+	let {
+		incidents,
+		byMonth,
+		actions,
+		onpick
+	}: {
+		incidents: RegistryIncident[];
+		byMonth: MonthPoint[];
+		actions?: Snippet;
+		onpick: (from: string, to: string) => void;
+	} = $props();
+	const l = useLocale();
+
+	type Column = { key: string; year: number; month: number | null; items: RegistryIncident[]; first: boolean };
+
+	const long = $derived(byMonth.length > 36);
+	let choice = $state<'month' | 'year' | null>(null);
+	const unit = $derived(long ? 'year' : (choice ?? 'month'));
+
+	const rank = (i: RegistryIncident) => EVIDENCE_LEVELS.findIndex((level) => level === i.evidence_level);
+	const grouped = $derived.by(() => {
+		const map = new Map<string, RegistryIncident[]>();
+		for (const incident of incidents) {
+			if (!incident.date) continue;
+			const key = incident.date.slice(0, unit === 'year' ? 4 : 7);
+			const list = map.get(key);
+			if (list) list.push(incident);
+			else map.set(key, [incident]);
+		}
+		for (const list of map.values()) list.sort((a, b) => rank(a) - rank(b));
+		return map;
+	});
+	const columns = $derived.by<Column[]>(() => {
+		if (unit === 'year') {
+			const years = [...grouped.keys()].map(Number);
+			if (!years.length) return [];
+			const from = Math.min(...years);
+			return Array.from({ length: Math.max(...years) - from + 1 }, (_, i) => {
+				const key = String(from + i);
+				return { key, year: from + i, month: null, items: grouped.get(key) ?? [], first: true };
+			});
+		}
+		return byMonth.map((p, i) => {
+			const key = `${p.year}-${String(p.month).padStart(2, '0')}`;
+			return { key, year: p.year, month: p.month, items: grouped.get(key) ?? [], first: i === 0 || p.month === 1 };
+		});
+	});
+	const shown = $derived(columns.reduce((n, c) => n + c.items.length, 0));
+	const peak = $derived(columns.reduce<Column | null>((best, c) => (c.items.length > (best?.items.length ?? 0) ? c : best), null));
+	const levels = $derived(EVIDENCE_LEVELS.filter((level) => incidents.some((i) => i.evidence_level === level)));
+
+	const monthLong = $derived(new Intl.DateTimeFormat(l.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }));
+	const monthShort = $derived(new Intl.DateTimeFormat(l.locale, { month: 'short', timeZone: 'UTC' }));
+	const name = (c: Column) => (c.month ? monthLong.format(new Date(Date.UTC(c.year, c.month - 1, 1))) : String(c.year));
+	const short = (month: number) => monthShort.format(new Date(Date.UTC(2026, month - 1, 1))).replace('.', '');
+	const upper = (s: string) => s.charAt(0).toLocaleUpperCase(l.locale) + s.slice(1);
+	const split = (c: Column) =>
+		EVIDENCE_LEVELS.map((level) => ({ level, n: c.items.filter((i) => i.evidence_level === level).length }))
+			.filter((x) => x.n)
+			.map((x) => `${x.n} ${evidenceLevelLabel(x.level, l.lang).toLowerCase()}${l.lang === 'es' && x.n !== 1 ? 's' : ''}`)
+			.join(', ');
+
+	let focus = $state<string | null>(null);
+	const at = $derived(columns.find((c) => c.key === focus) ?? peak);
+	const pick = (c: Column) => {
+		if (!c.month) return onpick(`${c.year}-01-01`, `${c.year}-12-31`);
+		const last = new Date(Date.UTC(c.year, c.month, 0)).getUTCDate();
+		onpick(`${c.key}-01`, `${c.key}-${last}`);
+	};
+</script>
+
+<section class="wine-field relative overflow-hidden rounded-[18px] px-4 pt-5 pb-4 sm:px-8 sm:pt-7 sm:pb-6">
+	<span class="hero-grain pointer-events-none absolute inset-0" aria-hidden="true"></span>
+	<header class="relative flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+		<div class="min-w-0">
+			<h2 class="text-[1.375rem] leading-tight font-bold tracking-[-0.03em] sm:text-[1.625rem]">
+				{unit === 'month' ? l.L('Incidentes por mes', 'Incidents by month') : l.L('Incidentes por año', 'Incidents by year')}
+			</h2>
+			<p class="mt-1.5 min-h-10 text-sm leading-snug text-muted-foreground sm:min-h-5">
+				{#if at?.items.length}
+					{#if !focus}{unit === 'month' ? l.L('Mes con más incidentes: ', 'Busiest month: ') : l.L('Año con más incidentes: ', 'Busiest year: ')}{/if}<span class="font-semibold text-foreground">{focus ? upper(name(at)) : name(at)}</span>,
+					<span class="tnum">{l.fmt(at.items.length)}</span>
+					({split(at)})
+				{:else if at}
+					<span class="font-semibold text-foreground">{upper(name(at))}</span>, {l.L('sin incidentes registrados', 'no recorded incidents')}
+				{/if}
+			</p>
+		</div>
+		<div class="flex items-center gap-1.5">
+			{#if !long}
+				<div class="flex rounded-[10px] bg-muted p-[3px] text-[13px] font-semibold" role="group" aria-label={l.L('Agrupar por', 'Group by')}>
+					{#each ['month', 'year'] as const as u (u)}
+						<button type="button" class="unit" aria-pressed={unit === u} onclick={() => ((choice = u), (focus = null))}>{u === 'month' ? l.L('Mes', 'Month') : l.L('Año', 'Year')}</button>
+					{/each}
+				</div>
+			{/if}
+			{@render actions?.()}
+		</div>
+	</header>
+
+	<div class="columns" data-unit={unit} style="--n: {columns.length}" role="group" aria-label={l.L('Incidentes por periodo', 'Incidents by period')}>
+		{#each columns as c, i (c.key)}
+			<button
+				type="button"
+				class="column"
+				class:start={c.first && i > 0 && unit === 'month'}
+				disabled={!c.items.length}
+				aria-label="{upper(name(c))}: {c.items.length} {c.items.length === 1 ? l.L('incidente', 'incident') : l.L('incidentes', 'incidents')}"
+				onclick={() => pick(c)}
+				onpointerenter={() => (focus = c.key)}
+				onpointerleave={() => (focus = null)}
+				onfocus={() => (focus = c.key)}
+				onblur={() => (focus = null)}
+			>
+				<span class="dots" aria-hidden="true">{#each c.items as incident (incident.id)}<i data-evidence={incident.evidence_level}></i>{/each}</span>
+				<span class="tick" aria-hidden="true">
+					{#if c.month}<span class="lg:hidden">{short(c.month).charAt(0).toUpperCase()}</span><span class="hidden lg:inline">{short(c.month)}</span>{:else}<span class="sm:hidden">{String(c.year).slice(2)}</span><span class="hidden sm:inline">{c.year}</span>{/if}
+				</span>
+			</button>
+		{/each}
+	</div>
+	{#if unit === 'month'}
+		<div class="years" style="--n: {columns.length}" aria-hidden="true">
+			{#each columns as c, i (c.key)}{#if c.first}<span class="tnum" style="grid-column-start: {i + 1}">{c.year}</span>{/if}{/each}
+		</div>
+	{/if}
+
+	<ul class="relative mt-4 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-border pt-4 text-[13px] text-muted-foreground">
+		{#each levels as level (level)}<li class="flex items-center gap-1.5"><i data-evidence={level} aria-hidden="true"></i>{evidenceLevelLabel(level, l.lang)}</li>{/each}
+		<li class="tnum sm:ml-auto">{l.L(`Un punto, un incidente. ${l.fmt(shown)} de ${l.fmt(incidents.length)} en esta vista.`, `One dot, one incident. ${l.fmt(shown)} of ${l.fmt(incidents.length)} in this view.`)}</li>
+	</ul>
+</section>
+
+<style>
+	.unit {
+		min-height: 2rem;
+		border-radius: 7px;
+		padding-inline: 0.75rem;
+		color: var(--muted-foreground);
+		outline: none;
+		transition:
+			background-color 150ms ease,
+			color 150ms ease;
+	}
+	.unit[aria-pressed='true'] {
+		background: var(--foreground);
+		color: var(--background);
+	}
+	.unit:focus-visible {
+		box-shadow: 0 0 0 2px var(--ring);
+	}
+	.columns {
+		--dot: 9px;
+		--row: 2;
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(var(--n), minmax(0, 5rem));
+		align-items: stretch;
+		margin-top: 1.25rem;
+	}
+	.columns[data-unit='year'] {
+		--dot: 4px;
+		--row: 3;
+	}
+	.column {
+		display: flex;
+		min-width: 0;
+		min-height: 11rem;
+		flex-direction: column;
+		justify-content: flex-end;
+		border-radius: 8px;
+		padding: 0.5rem 1px 0.35rem;
+		outline: none;
+		transition: background-color 150ms ease;
+	}
+	.column.start {
+		position: relative;
+	}
+	.column.start::before {
+		position: absolute;
+		inset-block: 0;
+		left: 0;
+		width: 1px;
+		background: var(--border);
+		content: '';
+	}
+	.dots {
+		display: flex;
+		max-width: calc(var(--row) * (var(--dot) + 2px));
+		flex-wrap: wrap-reverse;
+		align-content: flex-start;
+		gap: 2px;
+		margin-inline: auto;
+	}
+	.columns[data-unit='month'] .dots {
+		--row: 1;
+	}
+	i {
+		display: block;
+		width: var(--dot, 10px);
+		height: var(--dot, 10px);
+		flex-shrink: 0;
+		border-radius: 50%;
+		box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--foreground) 62%, transparent);
+	}
+	i[data-evidence='confirmed'] {
+		background: var(--foreground);
+		box-shadow: none;
+	}
+	i[data-evidence='corroborated'] {
+		background: var(--hero-accent);
+		box-shadow: none;
+	}
+	i[data-evidence='disputed'] {
+		background: repeating-linear-gradient(135deg, var(--foreground) 0 1.5px, transparent 1.5px 3px);
+	}
+	.tick {
+		margin-top: 0.5rem;
+		text-align: center;
+		font-size: 11px;
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+		color: var(--muted-foreground);
+	}
+	.years {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(var(--n), minmax(0, 5rem));
+		font-size: 13px;
+		font-weight: 600;
+	}
+	.years span {
+		width: 0;
+		padding-left: 2px;
+	}
+	.column:focus-visible {
+		box-shadow: 0 0 0 2px var(--ring);
+	}
+	.column:focus-visible,
+	.column:active {
+		background: oklch(1 0 0 / 0.08);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.column:not(:disabled):hover {
+			background: oklch(1 0 0 / 0.08);
+		}
+	}
+	@media (min-width: 640px) {
+		.columns[data-unit='month'] {
+			--dot: 11px;
+		}
+		.columns[data-unit='year'] {
+			--dot: 4px;
+			--row: 5;
+		}
+		.columns[data-unit='month'] .dots {
+			--row: 2;
+		}
+	}
+	@media (min-width: 1024px) {
+		.columns[data-unit='month'] {
+			--dot: 14px;
+		}
+		.columns[data-unit='year'] {
+			--dot: 6px;
+			--row: 6;
+		}
+		.column {
+			min-height: 14.5rem;
+		}
+	}
+</style>
