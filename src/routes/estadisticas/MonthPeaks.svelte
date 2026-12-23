@@ -70,6 +70,16 @@
 		line-height: 1.4;
 		color: var(--muted-foreground);
 	}
+	/* Touch has no pointer to read under: keep only the space above the figure. */
+	@media (hover: none) {
+		.reading {
+			height: 0.75rem;
+			min-height: 0;
+			margin-bottom: 0;
+			overflow: hidden;
+			visibility: hidden;
+		}
+	}
 	.months {
 		display: grid;
 		grid-template-columns: repeat(var(--n), minmax(0, 1fr));

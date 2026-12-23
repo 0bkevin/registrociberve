@@ -62,7 +62,7 @@
 		{/each}
 	</ul>
 </div>
-<p class="foot">{l.L('Parte de los incidentes de cada año con al menos una fuente de ese tipo. Un incidente puede tener varias.', 'Part of each year’s incidents with at least one source of that kind. An incident can have several.')}</p>
+<p class="foot">{l.L('Un incidente puede tener fuentes de varios tipos.', 'An incident can have sources of several kinds.')}</p>
 
 <style>
 	.chart {

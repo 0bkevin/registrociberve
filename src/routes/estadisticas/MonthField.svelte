@@ -106,7 +106,7 @@
 	<!-- On its own line, so a longer reading never pushes the controls. -->
 	<p class="relative mt-1.5 min-h-[3.6rem] text-sm leading-snug text-muted-foreground sm:min-h-10 lg:min-h-5">
 		{#if at?.items.length}
-			{#if !focus}{unit === 'month' ? l.L('Mes con más incidentes: ', 'Busiest month: ') : l.L('Año con más incidentes: ', 'Busiest year: ')}{/if}<span class="font-semibold text-foreground">{focus ? upper(name(at)) : name(at)}</span>,
+			{#if !focus && unit === 'month'}{l.L('Mes con más incidentes: ', 'Busiest month: ')}{/if}<span class="font-semibold text-foreground">{focus ? upper(name(at)) : name(at)}</span>,
 			<span class="tnum">{l.fmt(at.items.length)}</span>
 			({split(at)})
 		{:else if at}

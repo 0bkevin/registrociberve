@@ -13,8 +13,7 @@
 	<div class="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14">
 		<div class="flex items-start justify-between gap-3">
 			<div>
-				<h3 class="text-sm font-semibold text-muted-foreground">{l.L('Robo de datos: reclamado y confirmado', 'Data theft: claimed and confirmed')}</h3>
-				<p class="mt-2 text-xl leading-snug font-bold tracking-[-0.025em] text-pretty sm:text-2xl">{text}</p>
+				<h3 class="text-xl leading-snug font-bold tracking-[-0.025em] text-pretty sm:text-2xl">{text}</h3>
 			</div>
 			{@render actions?.()}
 		</div>

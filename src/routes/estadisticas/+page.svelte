@@ -202,7 +202,7 @@
 			chartDataUrl: await drawFigure(option(tokens), lang),
 			title: imageTitle,
 			rangeLabel,
-			footnote: `${finding ? `${finding} ` : ''}${L('Incidentes de ciberseguridad en Venezuela. El código abre este gráfico con sus filtros.', 'Cybersecurity incidents in Venezuela. The code opens this chart with its filters.')}`,
+			footnote: `${finding ? `${finding} ` : ''}${L('Incidentes de ciberseguridad en Venezuela.', 'Cybersecurity incidents in Venezuela.')}`,
 			url: linkTo(key),
 			tokens: { ...tokens, background: getComputedStyle(document.documentElement).getPropertyValue('--background').trim() }
 		});

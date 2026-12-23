@@ -22,7 +22,7 @@
 </script>
 
 <p class="reading">
-	{#if at?.count}<span class="font-semibold text-foreground">{at.year}:</span> {levelsText(at.levels, EVIDENCE_LEVELS, l.lang)}{:else}{l.L('El número bajo cada columna es el porcentaje confirmado.', 'The number under each column is the confirmed percentage.')}{/if}
+	{#if at?.count}<span class="font-semibold text-foreground">{at.year}:</span> {levelsText(at.levels, EVIDENCE_LEVELS, l.lang)}{/if}
 </p>
 <div class="years" data-frame style="--n: {years.length}">
 	{#each years as y (y.year)}
@@ -56,11 +56,21 @@
 
 <style>
 	.reading {
-		min-height: 2.45rem;
+		min-height: 1.4rem;
 		margin-bottom: 0.5rem;
 		font-size: 0.875rem;
 		line-height: 1.4;
 		color: var(--muted-foreground);
+	}
+	/* Touch has no pointer to read under: keep only the space above the figure. */
+	@media (hover: none) {
+		.reading {
+			height: 0.75rem;
+			min-height: 0;
+			margin-bottom: 0;
+			overflow: hidden;
+			visibility: hidden;
+		}
 	}
 	.years {
 		display: grid;
