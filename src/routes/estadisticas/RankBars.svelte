@@ -12,6 +12,8 @@
 		of?: number;
 		/** Printed instead of the value. */
 		shown?: string;
+		/** How sure the amount is: rings when it is only claimed, tinted when corroborated. Solid by default. */
+		ink?: 'claimed' | 'corroborated';
 	};
 </script>
 
@@ -68,7 +70,7 @@
 							</span>
 						</span>
 						<span class="track" aria-hidden="true">
-							<span class="bar" class:none={!row.value} style="--share: {share(row)}"></span>
+							<span class={['bar', row.ink, { none: !row.value }]} style="--share: {share(row)}"></span>
 						</span>
 					</span>
 				</button>
@@ -144,6 +146,12 @@
 		width: max(var(--dot, 7px), round(down, calc(var(--share) * 100%), var(--dot, 7px)));
 		height: var(--dot, 7px);
 		background: radial-gradient(circle closest-side, var(--brand) 76%, transparent 88%) 0 0 / var(--dot, 7px) var(--dot, 7px);
+	}
+	.bar.claimed {
+		background-image: radial-gradient(circle closest-side, transparent 44%, var(--brand) 58% 78%, transparent 90%);
+	}
+	.bar.corroborated {
+		background-image: radial-gradient(circle closest-side, color-mix(in oklch, var(--brand) 52%, var(--background)) 76%, transparent 88%);
 	}
 	.bar.none {
 		width: 0;

@@ -198,9 +198,9 @@ export function figuresOf(data: Statistics, lang: Lang) {
 	const withIncidents = ({ total, incidents, unit }: ExposureTotal) =>
 		incidents ? `${unit === 'records' ? roundAmount(total, lang) : amountText(total, unit, lang)} · ${incCount(incidents)}` : '0';
 	const volumeRows: RankRow[] = [
-		{ label: basisNames.claimed, value: volume.claimed.total, shown: withIncidents(volume.claimed) },
-		{ label: L('Reclamado, contando una vez lo que podría repetirse', 'Claimed, counting once what may be repeated'), value: volume.claimed.distinct, shown: roundAmount(volume.claimed.distinct, lang) },
-		{ label: basisNames.counted, value: volume.counted.total, shown: withIncidents(volume.counted) },
+		{ label: basisNames.claimed, value: volume.claimed.total, ink: 'claimed', shown: withIncidents(volume.claimed) },
+		{ label: L('Reclamado, contando una vez lo que podría repetirse', 'Claimed, counting once what may be repeated'), value: volume.claimed.distinct, ink: 'claimed', shown: roundAmount(volume.claimed.distinct, lang) },
+		{ label: basisNames.counted, value: volume.counted.total, ink: 'corroborated', shown: withIncidents(volume.counted) },
 		{ label: basisNames.confirmed, value: volume.confirmed.total, shown: withIncidents(volume.confirmed) }
 	];
 	const statements = L('Que no conste un comunicado no prueba que no exista.', 'No statement on record does not prove there was none.');
