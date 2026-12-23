@@ -17,7 +17,7 @@ describe('disclosure-delay chart localization', () => {
 			const text = tooltip.formatter({ seriesType: 'boxplot', name: 'DDoS', value: [0, 1000, 1500, 2500, 3500, 4000] });
 			expect(text).toContain(lang === 'es' ? 'mediana <b>2.500</b>' : 'median <b>2,500</b>');
 			expect(text).toContain(lang === 'es' ? 'mín–máx 1.000–4.000' : 'min–max 1,000–4,000');
-			const axis = option.yAxis as { axisLabel: { formatter: (value: number) => string } };
+			const axis = option.xAxis as { axisLabel: { formatter: (value: number) => string } };
 			expect(axis.axisLabel.formatter(12345)).toBe(lang === 'es' ? '12.345' : '12,345');
 		});
 	}

@@ -40,29 +40,30 @@
 	}
 
 	const itemClass =
-		'flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-[13px] outline-none transition-colors data-highlighted:bg-accent data-highlighted:text-accent-foreground';
+		'flex min-h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 text-sm outline-none transition-colors data-highlighted:bg-muted pointer-coarse:min-h-10';
 </script>
 
 <DropdownMenu.Root>
 	<DropdownMenu.Trigger
 		class={cn(
-			'rounded-md p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground',
+			'tap flex size-8 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-muted',
 			className
 		)}
 		aria-label={es ? 'Compartir gráfico' : 'Share chart'}
 		title={es ? 'Compartir gráfico' : 'Share chart'}
 	>
 		{#if done}
-			<Check class="size-3.5 text-brand" />
+			<Check class="size-4 text-brand" />
 		{:else}
-			<Share2 class="size-3.5" />
+			<Share2 class="size-4" />
 		{/if}
 	</DropdownMenu.Trigger>
 	<DropdownMenu.Portal>
 		<DropdownMenu.Content
+			preventScroll={false}
 			sideOffset={6}
 			align="end"
-			class="z-[70] w-44 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg"
+			class="menu-pop z-[70] w-48 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-xl outline-none"
 		>
 			<DropdownMenu.Item class={itemClass} onSelect={() => run(onCopyLink)}>
 				<Link class="size-3.5" />

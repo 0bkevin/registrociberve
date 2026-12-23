@@ -3,26 +3,36 @@
 	 * Cited sources unit chart ("Cada cuadro, una fuente citada") + scaled
 	 * publisher mastheads (extracted from Índice).
 	 */
+	import type { Snippet } from 'svelte';
+
 	import { confidenceLabel, sourceTypeLabel } from '$lib/i18n';
 	import type { RegistryEvidence, RegistryPublisher } from '$lib/landing/types';
 	import { pct } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
+	import FigureHead from '../FigureHead.svelte';
 
 	let {
 		evidence,
-		publishers
+		publishers,
+		kindActions,
+		publisherActions,
+		onpublisher
 	}: {
 		evidence: RegistryEvidence[];
 		publishers: RegistryPublisher[];
+		kindActions?: Snippet;
+		publisherActions?: Snippet;
+		/** Narrows the page to the sources of one publisher. */
+		onpublisher: (name: string) => void;
 	} = $props();
 	const l = useLocale();
 
 	const CONF = ['high', 'medium', 'low', 'unknown'] as const;
 	const confFill: Record<string, string> = {
 		high: 'var(--brand)',
-		medium: 'color-mix(in oklch, var(--brand) 52%, var(--background))',
-		low: 'color-mix(in oklch, var(--brand) 26%, var(--background))',
-		unknown: 'var(--muted)'
+		medium: 'color-mix(in oklch, var(--brand) 52%, var(--card))',
+		low: 'color-mix(in oklch, var(--brand) 26%, var(--card))',
+		unknown: 'color-mix(in oklch, var(--foreground) 12%, var(--card))'
 	};
 	const confKey = (c: string) => ((CONF as readonly string[]).includes(c) ? c : 'unknown');
 
@@ -51,8 +61,8 @@
 	const CELL = 12;
 	const GAP = 3;
 	const shapes = [
-		{ key: 'wide', cls: 'hidden sm:block', cols: 56 },
-		{ key: 'narrow', cls: 'sm:hidden', cols: 28 }
+		{ key: 'wide', cls: 'hidden sm:block', cols: 84 },
+		{ key: 'narrow', cls: 'sm:hidden', cols: 40 }
 	];
 
 	let picked = $state<string | null>(null);
@@ -66,17 +76,16 @@
 {#if bands.length > 0}
 	<div class="space-y-10">
 		<div>
-			<div class="flex flex-wrap items-baseline justify-between gap-3">
-				<div>
-					<h3 class="text-sm font-semibold text-foreground">{l.L('Cada cuadro, una fuente citada', 'Each square, one cited source')}</h3>
-					<p class="mt-1 text-xs text-muted-foreground">
-						{l.L(
-							`${l.fmt(totalSources)} fuentes agrupadas por tipo y sombreadas por confianza (${pct(highShare)} alta). Señala un tipo para aislarlo; clic para fijarlo.`,
-							`${l.fmt(totalSources)} sources grouped by kind and shaded by confidence (${pct(highShare)} high). Hover a kind to isolate it; click to pin.`
-						)}
-					</p>
-				</div>
-				<ul class="flex flex-wrap gap-3.5 text-xs text-muted-foreground">
+			<FigureHead
+				title={l.L('Cada cuadro, una fuente citada', 'Each square, one cited source')}
+				note={l.L(
+					`${l.fmt(totalSources)} fuentes por tipo, sombreadas por la confianza que merece cada una (${pct(highShare)} alta).`,
+					`${l.fmt(totalSources)} sources by kind, shaded by the confidence each one earns (${pct(highShare)} high).`
+				)}
+				actions={kindActions}
+			/>
+			<div class="mt-3">
+				<ul class="flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-muted-foreground">
 					{#each CONF.slice(0, 3) as k (k)}
 						<li class="flex items-center gap-1.5">
 							<span class="size-2.5 rounded-[2px]" style="background: {confFill[k]}"></span>
@@ -127,7 +136,7 @@
 				{/each}
 			</ol>
 			{#if picked}
-				<button type="button" class="mt-2.5 text-xs font-semibold text-brand hover:underline" onclick={() => (picked = null)}>
+				<button type="button" class="mt-2 tap min-h-8 text-[13px] font-semibold text-brand hover:underline" onclick={() => (picked = null)}>
 					{l.L('Mostrar todas las fuentes', 'Show all source kinds')}
 				</button>
 			{/if}
@@ -135,17 +144,22 @@
 
 		{#if topPublishers.length > 0}
 			<div>
-				<h3 class="text-sm font-semibold text-foreground">{l.L('Medios y plataformas más citados', 'Most cited publishers & platforms')}</h3>
-				<p class="mt-1 text-xs text-muted-foreground">{l.L('El tamaño tipográfico sigue al número de citas dentro del filtro activo.', 'Type scale reflects citation count within the active filter.')}</p>
+				<FigureHead
+					title={l.L('Medios y plataformas más citados', 'Most cited publishers and platforms')}
+					note={l.L('El tamaño del nombre sigue a sus citas. Elegir uno deja solo los incidentes que lo citan.', 'The size of a name follows its citations. Picking one keeps only the incidents that cite it.')}
+					actions={publisherActions}
+				/>
 				<p class="mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-2 leading-none">
 					{#each topPublishers as p, i (p.name)}
-						<span
-							class="inline-flex max-w-full items-baseline gap-1 font-bold tracking-[-0.03em] break-all {i === 0 ? 'text-brand' : 'text-foreground/85'}"
+						<button
+							type="button"
+							onclick={() => onpublisher(p.name)}
+							class="inline-flex tap min-h-8 max-w-full items-baseline gap-1 rounded-md text-left font-bold tracking-[-0.03em] outline-none transition-colors [overflow-wrap:anywhere] hover:text-brand focus-visible:ring-2 focus-visible:ring-ring {i === 0 ? 'text-brand' : 'text-foreground/85'}"
 							style="font-size: clamp(0.9rem, {0.85 + Math.sqrt(p.count / pubMax) * 1.35}rem, 2.2rem)"
-							title="{p.name} · {p.count}"
+							aria-label="{p.name}: {p.count}"
 						>
 							{p.name}<sup class="tnum font-semibold tracking-normal text-muted-foreground" style="font-size: max(0.65rem, 0.34em)">{p.count}</sup>
-						</span>
+						</button>
 					{/each}
 				</p>
 			</div>

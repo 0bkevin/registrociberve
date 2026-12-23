@@ -79,7 +79,7 @@ export function horizontalBar(
 			data: data.map((r) => r.label),
 			axisLine: { show: false },
 			axisTick: { show: false },
-			axisLabel: { color: t.foreground, fontFamily: t.font, fontSize: 13, width: 150, overflow: 'truncate' }
+			axisLabel: { color: t.foreground, fontFamily: t.font, fontSize: 13, width: 280, overflow: 'break' }
 		},
 		series: [
 			{
@@ -327,7 +327,7 @@ export function sankey(
 
 /**
  * Boxplot: distribution per category (e.g. reporting delay by incident type).
- * Vertical, monochrome: hollow wine boxes, neutral whiskers. `data` items are
+ * Horizontal, monochrome: hollow wine boxes, neutral whiskers. `data` items are
  * the 5-number summary [min, Q1, median, Q3, max], aligned to `categories`.
  */
 export function boxplot(
@@ -341,7 +341,7 @@ export function boxplot(
 	const range = lang === 'es' ? 'mín–máx' : 'min–max';
 	return {
 		animationDuration: 500,
-		grid: { left: 2, right: 10, top: 12, bottom: 64, containLabel: true },
+		grid: { left: 2, right: 10, top: 12, bottom: 2, containLabel: true },
 		tooltip: {
 			...tooltip(t, 'item'),
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -351,14 +351,15 @@ export function boxplot(
 				return `${p.name}<br/>${median} <b>${fmt(v[2])}</b><br/>Q1–Q3 ${fmt(v[1])}–${fmt(v[3])}<br/>${range} ${fmt(v[0])}–${fmt(v[4])}`;
 			}
 		},
-		xAxis: {
+		yAxis: {
 			type: 'category',
 			data: categories,
+			inverse: true,
 			axisLine: { lineStyle: { color: t.border } },
 			axisTick: { show: false },
-			axisLabel: { color: t.muted, fontFamily: t.font, fontSize: 11, interval: 0, rotate: 30 }
+			axisLabel: { color: t.foreground, fontFamily: t.font, fontSize: 13, interval: 0, width: 220, overflow: 'break' }
 		},
-		yAxis: {
+		xAxis: {
 			type: 'value',
 			splitLine: { lineStyle: { color: t.track } },
 			axisLabel: { color: t.muted, fontFamily: t.font, fontSize: 11, formatter: fmt }

@@ -18,6 +18,8 @@
 	type Props = {
 		option: EChartsOption;
 		lang: Lang;
+		/** What the canvas shows, for readers who cannot see it. */
+		label?: string;
 		theme?: string | object | null;
 		initOptions?: EChartsInitOpts;
 		setOptionOptions?: SetOptionOpts;
@@ -32,6 +34,7 @@
 	let {
 		option,
 		lang,
+		label,
 		theme = null,
 		initOptions,
 		setOptionOptions,
@@ -84,4 +87,4 @@
 	});
 </script>
 
-<div bind:this={container} class={cn('h-80 w-full', onpointclick && 'cursor-pointer', className)} {style}></div>
+<div bind:this={container} role={label ? 'img' : undefined} aria-label={label} class={cn('h-80 w-full', onpointclick && 'cursor-pointer', className)} {style}></div>

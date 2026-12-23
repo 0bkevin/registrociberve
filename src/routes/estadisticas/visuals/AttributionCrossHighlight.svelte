@@ -4,12 +4,20 @@
 	 * (extracted from Índice). Hovering either side lights the corresponding
 	 * slice across the other.
 	 */
+	import type { Snippet } from 'svelte';
+
 	import { attributionBasisLabel, confidenceLabel } from '$lib/i18n';
 	import type { RegistryIncident } from '$lib/landing/types';
 	import { pct } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
+	import FigureHead from '../FigureHead.svelte';
 
-	let { incidents }: { incidents: RegistryIncident[] } = $props();
+	let {
+		incidents,
+		basisNote,
+		confidenceActions,
+		basisActions
+	}: { incidents: RegistryIncident[]; basisNote: string; confidenceActions?: Snippet; basisActions?: Snippet } = $props();
 	const l = useLocale();
 	const total = $derived(incidents.length || 1);
 
@@ -17,9 +25,9 @@
 	type Level = (typeof LEVELS)[number];
 	const fill: Record<Level, string> = {
 		high: 'var(--brand)',
-		medium: 'color-mix(in oklch, var(--brand) 58%, var(--background))',
-		low: 'color-mix(in oklch, var(--brand) 26%, var(--background))',
-		unknown: 'color-mix(in oklch, var(--muted-foreground) 35%, var(--background))',
+		medium: 'color-mix(in oklch, var(--brand) 58%, var(--card))',
+		low: 'color-mix(in oklch, var(--brand) 26%, var(--card))',
+		unknown: 'color-mix(in oklch, var(--muted-foreground) 35%, var(--card))',
 		none: 'transparent'
 	};
 	const levelOf = (c: string | null, hasActor: boolean): Level =>
@@ -97,14 +105,9 @@
 	<div class="grid gap-10 lg:grid-cols-2">
 		<!-- Confidence ladder -->
 		<div>
-			<div class="flex items-baseline justify-between gap-3">
-				<h3 class="text-sm font-semibold text-foreground">{l.L('Cruce interactivo: confianza de la atribución', 'Interactive cross-cut: attribution confidence')}</h3>
-				<p class="text-xs text-muted-foreground">{l.L('Incidentes por nivel', 'Incidents by level')}</p>
-			</div>
+			<FigureHead title={l.L('Confianza de la atribución', 'Attribution confidence')} note={l.L('Elegir un nivel lo resalta en las bases de la derecha.', 'Picking a level highlights it across the bases beside it.')} actions={confidenceActions} />
 			<!-- svelte-ignore a11y_no_static_element_interactions -->
-			<div class="relative mt-6 grid grid-cols-[6rem_minmax(0,1fr)_4.25rem] sm:grid-cols-[7.5rem_minmax(0,1fr)_4.5rem]" onmouseleave={clearHover}>
-				<span class="rail absolute -top-2 -bottom-2 left-[6rem] w-[4px] rounded-full sm:left-[7.5rem]" aria-hidden="true"></span>
-				<span class="rail absolute -top-2 -bottom-2 right-[4.25rem] w-[4px] rounded-full sm:right-[4.5rem]" aria-hidden="true"></span>
+			<div class="relative mt-3 grid grid-cols-[6rem_minmax(0,1fr)_4.25rem] sm:grid-cols-[7.5rem_minmax(0,1fr)_4.5rem]" onmouseleave={clearHover}>
 				{#each ladder as r (r.k)}
 					{@const on = focusLevel === r.k}
 					<button
@@ -116,15 +119,15 @@
 						onfocus={() => ((hoverLevel = r.k), (hoverBasis = null))}
 						onblur={clearHover}
 					>
-						<span class="truncate pr-3 text-xs sm:text-sm transition-colors {on ? 'font-semibold text-brand' : focusLevel ? 'text-muted-foreground' : 'text-foreground'}">{levelName(r.k)}</span>
-						<span class="relative mx-[4px] block h-3.5 overflow-hidden rounded-[3px] bg-muted/70">
+						<span class="truncate pr-3 text-[14px] transition-colors {on ? 'font-semibold text-brand' : focusLevel ? 'text-muted-foreground' : 'text-foreground'}">{levelName(r.k)}</span>
+						<span class="relative block h-3.5 overflow-hidden rounded-[3px] bg-muted/70">
 							<span
 								class="absolute inset-y-0 left-0 block transition-opacity duration-200 {r.k === 'none' ? 'border border-dashed border-muted-foreground/50' : ''}"
 								style="width: {(r.count / ladderMax) * 100}%; background: {fill[r.k]}; opacity: {focusLevel && !on ? 0.28 : 1}"
 							></span>
 						</span>
-						<span class="tnum pl-3 text-right text-xs font-semibold text-foreground sm:text-sm">
-							{l.fmt(r.count)}<span class="block text-[10.5px] font-normal text-muted-foreground">{pct(r.count / total)}</span>
+						<span class="tnum pl-3 text-right text-[14px] font-semibold text-foreground">
+							{l.fmt(r.count)}<span class="block text-xs font-normal text-muted-foreground">{pct(r.count / total)}</span>
 						</span>
 					</button>
 				{/each}
@@ -133,18 +136,15 @@
 
 		<!-- Basis × confidence -->
 		<div>
-			<div class="flex flex-wrap items-baseline justify-between gap-2">
-				<h3 class="text-sm font-semibold text-foreground">{l.L('En qué se apoya cada atribución', 'What each attribution rests on')}</h3>
-				<p class="min-h-4 text-xs text-muted-foreground" aria-live="polite">
-					{readout ?? l.L('Señala un nivel o barra para cruzar ambos ejes', 'Hover a level or bar to cross-highlight')}
-				</p>
-			</div>
+			<FigureHead title={l.L('Base de la atribución', 'Attribution basis')} actions={basisActions}>
+				<p class="mt-1.5 min-h-5 text-[13px] text-muted-foreground" aria-live="polite">{readout ?? basisNote}</p>
+			</FigureHead>
 			<ul class="mt-4 border-t border-border" onmouseleave={clearHover}>
 				{#each bases as b (b.key)}
-					<li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 border-b border-border py-2.5 sm:grid-cols-[11rem_minmax(0,1fr)_2.75rem]">
-						<span class="col-start-1 row-start-1 min-w-0 truncate text-xs sm:text-sm transition-colors {focusBasis === b.key ? 'font-semibold text-brand' : 'text-foreground'}">{attributionBasisLabel(b.key, l.lang)}</span>
+					<li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 border-b border-border py-2.5 sm:grid-cols-[13rem_minmax(0,1fr)_2.75rem]">
+						<span class="col-start-1 row-start-1 min-w-0 leading-snug text-[14px] transition-colors {focusBasis === b.key ? 'font-semibold text-brand' : 'text-foreground'}">{attributionBasisLabel(b.key, l.lang)}</span>
 						<span class="tnum col-start-2 row-start-1 text-right text-xs font-semibold text-foreground sm:col-start-3 sm:text-sm">{l.fmt(b.count)}</span>
-						<span class="col-span-2 row-start-2 flex h-4 gap-[2px] sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:h-3.5" style="width: {Math.max(2, (b.count / basisMax) * 100)}%">
+						<span class="col-span-2 row-start-2 flex h-6 gap-[2px] sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:h-3.5" style="width: {Math.max(2, (b.count / basisMax) * 100)}%">
 							{#each LEVELS as k (k)}
 								{#if b.by[k]}
 									{@const lit = (!focusLevel || focusLevel === k) && (!focusBasis || focusBasis === b.key)}
@@ -173,9 +173,3 @@
 		</div>
 	</div>
 {/if}
-
-<style>
-	.rail {
-		background: color-mix(in oklch, var(--foreground) 15%, transparent);
-	}
-</style>

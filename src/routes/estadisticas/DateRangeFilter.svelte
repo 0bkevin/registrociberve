@@ -62,26 +62,26 @@
 <Popover.Root bind:open>
 	<Popover.Trigger
 		class={cn(
-			'inline-flex h-8 items-center gap-2 rounded-md border border-border px-2.5 text-xs font-medium text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50',
-			(from || to) && 'text-foreground',
+			'tap inline-flex h-9 max-w-full items-center gap-2 rounded-lg border border-input px-3 text-sm font-medium text-foreground transition-colors duration-150 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-muted',
+			(from || to) && 'border-brand/50 bg-brand/8',
 			className
 		)}
-		aria-label={es ? 'Rango de fechas' : 'Date range'}
+		aria-label="{es ? 'Periodo' : 'Period'}: {triggerLabel}"
 	>
-		<CalendarRange class="size-3.5 shrink-0" />
+		<CalendarRange class="size-4 shrink-0" aria-hidden="true" />
 		<span class="truncate">{triggerLabel}</span>
-		<ChevronDown class={cn('size-3 shrink-0 transition-transform', open && 'rotate-180')} />
+		<ChevronDown class={cn('size-3.5 shrink-0 opacity-60 transition-transform', open && 'rotate-180')} />
 	</Popover.Trigger>
 	<Popover.Portal>
 		<Popover.Content
 			sideOffset={6}
 			align="start"
-			class="z-[60] w-60 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg"
+			class="menu-pop z-[60] w-64 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-xl outline-none"
 		>
 			{#each presets as p (p.key)}
 				<button
 					type="button"
-					class="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[13px] transition-colors hover:bg-accent hover:text-accent-foreground"
+					class="flex w-full items-center min-h-9 gap-2 rounded-lg px-2.5 text-left text-sm outline-none transition-colors hover:bg-muted focus-visible:bg-muted pointer-coarse:min-h-10"
 					onclick={() => pick(p.from, p.to, true)}
 				>
 					<Check class={cn('size-4 shrink-0', active?.key === p.key ? 'text-brand' : 'opacity-0')} />
@@ -89,16 +89,16 @@
 				</button>
 			{/each}
 			<div class="mt-1 border-t border-border px-2.5 pt-2.5 pb-1.5">
-				<p class="mb-2 text-[11px] font-semibold tracking-[0.1em] text-muted-foreground uppercase">
+				<p class="mb-2 text-[13px] font-semibold text-foreground">
 					{es ? 'Personalizado' : 'Custom'}
 				</p>
-				<div class="grid grid-cols-[auto_1fr] items-center gap-x-2 gap-y-1.5 text-xs text-muted-foreground">
+				<div class="grid grid-cols-[auto_1fr] items-center gap-x-2 gap-y-1.5 text-[13px] text-muted-foreground">
 					<span>{es ? 'Desde' : 'From'}</span>
 					<input
 						type="date"
 						aria-label={es ? 'Fecha inicial' : 'Start date'}
 						{lang}
-						class="tnum h-7 min-w-0 rounded-md border border-input bg-transparent px-1.5 text-xs text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+						class="tnum h-9 min-w-0 rounded-lg border border-input bg-transparent px-2.5 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
 						value={from}
 						max={to || undefined}
 						onchange={(e) => pick(e.currentTarget.value, to)}
@@ -108,7 +108,7 @@
 						type="date"
 						aria-label={es ? 'Fecha final' : 'End date'}
 						{lang}
-						class="tnum h-7 min-w-0 rounded-md border border-input bg-transparent px-1.5 text-xs text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
+						class="tnum h-9 min-w-0 rounded-lg border border-input bg-transparent px-2.5 text-sm text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none"
 						value={to}
 						min={from || undefined}
 						onchange={(e) => pick(from, e.currentTarget.value)}

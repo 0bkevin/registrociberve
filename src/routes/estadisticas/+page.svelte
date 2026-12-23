@@ -1,17 +1,19 @@
 <script lang="ts">
-	import { getContext, onMount } from 'svelte';
+	import { getContext, onMount, type Snippet } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { browser } from '$app/environment';
 	import { goto, replaceState } from '$app/navigation';
-	import { page } from '$app/state';
-	import { ChevronDown, ExternalLink, ListFilter, Maximize2, X } from '@lucide/svelte';
-	import type { ECharts, EChartsOption } from 'echarts';
+	import { navigating, page } from '$app/state';
+	import { ExternalLink, Maximize2, SlidersHorizontal } from '@lucide/svelte';
+	import type { EChartsOption } from 'echarts';
+	import spanishLocale from 'echarts/lib/i18n/langES.js';
 
 	import {
 		actorTypeLabel,
 		assetTypeLabel,
 		attackTacticLabel,
 		criticalityLabel,
+		EVIDENCE_LEVELS,
 		evidenceLevelLabel,
 		evidenceLevelLetter,
 		monthLabel,
@@ -26,9 +28,21 @@
 	import * as Dialog from '$lib/components/ui/dialog/index.js';
 	import * as Drawer from '$lib/components/ui/drawer/index.js';
 	import EChart from '$lib/components/charts/EChart.svelte';
+	import EmptyState from '$lib/components/registry/EmptyState.svelte';
+	import FilterChips from '$lib/components/registry/FilterChips.svelte';
+	import FilterMenu from '$lib/components/registry/FilterMenu.svelte';
+	import PageHeader from '$lib/components/registry/PageHeader.svelte';
+	import RecordSection from '$lib/components/registry/RecordSection.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
+	import Buckets from './Buckets.svelte';
 	import DateRangeFilter from './DateRangeFilter.svelte';
-	import FacetFilter from './FacetFilter.svelte';
+	import DelayRows, { type DelayRow } from './DelayRows.svelte';
+	import FigureHead from './FigureHead.svelte';
+	import HeatGrid from './HeatGrid.svelte';
+	import MonthField from './MonthField.svelte';
+	import RankBars, { type RankRow } from './RankBars.svelte';
+	import SectionBar from './SectionBar.svelte';
+	import ShareBar, { type ShareRow } from './ShareBar.svelte';
 	import ShareMenu from './ShareMenu.svelte';
 	import { composeShareImage } from './shareImage';
 	import type { VisualDataset } from '$lib/landing/types';
@@ -40,7 +54,7 @@
 	import CompletenessMatrix from './visuals/CompletenessMatrix.svelte';
 	import CiaImpactGrids from './visuals/CiaImpactGrids.svelte';
 	import ServiceImpactBand from './visuals/ServiceImpactBand.svelte';
-	import { createBreadcrumbJsonLd, localeFor } from '$lib/seo';
+	import { createBreadcrumbJsonLd, localeFor, localizedPath } from '$lib/seo';
 	import {
 		area,
 		boxplot,
@@ -99,7 +113,6 @@
 		| 'data_type'
 		| 'impact_dim'
 		| 'must';
-	type FilterChip = { id: string; param: FacetParam; group: string; label: string; value: string };
 	type EChartClickEvent = { data?: unknown };
 
 	type StatisticsPageData = {
@@ -431,8 +444,8 @@
 		};
 	}
 
-	const toFilterRows = (arr: CountRow[], kind: LabelKind, param: FacetParam, max = 8): Row[] =>
-		arr.slice(0, max).map((r) => ({
+	const toFilterRows = (arr: CountRow[], kind: LabelKind, param: FacetParam): Row[] =>
+		arr.map((r) => ({
 			label: labelFor(r.label, kind),
 			value: r.count,
 			filter: filterFor(param, r.value ?? r.label)
@@ -565,7 +578,6 @@
 			max
 		};
 	}
-	type Matrix = ReturnType<typeof buildMatrix>;
 
 	// ── Reporting delay by incident type (boxplot) ────────────────────────────
 	// Linear-interpolated percentile over a sorted numeric array.
@@ -596,6 +608,16 @@
 			categories,
 			stats: stats.map((value, i) => ({ value, filter: filterFor('type', kept[i][0]) }))
 		};
+	}
+	function delayRowsOf(d: StatisticsPageData): DelayRow[] {
+		const byType = new Map<string, number[]>();
+		for (const r of d.reportingDelays) byType.set(r.type, [...(byType.get(r.type) ?? []), r.days]);
+		return [...byType]
+			.map(([type, list]) => {
+				const days = list.sort((a, b) => a - b);
+				return { type, label: labelFor(type, 'type'), days, median: Math.round(quantile(days, 0.5)), max: days[days.length - 1], filter: filterFor('type', type) };
+			})
+			.sort((a, b) => b.days.length - a.days.length);
 	}
 
 	// ── Official response from the targeted organization ──────────────────────
@@ -810,41 +832,96 @@
 
 	// ── Chart registry: every expandable chart, keyed, buildable from any
 	//    payload (the page's or the modal's range-filtered fetch) ─────────────
-	type EchartKey =
-		| 'activity'
-		| 'typesRiver'
-		| 'sankey'
-		| 'reportingBox'
-		| 'response'
-		| 'responseDelay'
+	type RankKey =
 		| 'types'
-		| 'evidenceLevels'
 		| 'assets'
 		| 'tactics'
 		| 'affectedScope'
 		| 'sectors'
 		| 'criticality'
-		| 'publicService'
 		| 'victims'
 		| 'actors'
 		| 'motivation'
 		| 'attribution'
 		| 'attributionBasis'
 		| 'sourceMix'
-		| 'sourcesPer'
 		| 'strength'
 		| 'publishers'
-		| 'lag'
-		| 'exposed'
 		| 'dataTypes'
 		| 'impactDimensions'
 		| 'impact';
+	type BucketKey = 'responseDelay' | 'sourcesPer' | 'lag' | 'exposed';
+	type ShareKey = 'evidenceLevels' | 'publicService' | 'response';
+	type CanvasKey = 'activity' | 'typesRiver' | 'sankey' | 'reportingBox';
+	type EchartKey = RankKey | BucketKey | ShareKey | CanvasKey;
 	type MatrixKey = 'sectorType' | 'actorSector' | 'orgType';
 	// HTML tables: expandable and linkable, but not rasterized for share images.
 	type TableKey = 'techniques';
 	type ChartKey = EchartKey | MatrixKey | TableKey;
 
-	const chartBuilders: Record<EchartKey, (d: StatisticsPageData) => EChartsOption> = {
+	// A name printed by the statistics query, matched to its record in the dataset.
+	const actorRecords = $derived(new Map((data.visualDataset?.incidents ?? []).flatMap((i) => (i.actor && i.actor_id ? [[i.actor, i.actor_id] as const] : []))));
+	const victimRecords = $derived(new Map((data.visualDataset?.incidents ?? []).flatMap((i) => (i.victim && i.victim_id ? [[i.victim, i.victim_id] as const] : []))));
+	const actorLogos = $derived(new Map((data.visualDataset?.actors ?? []).map((a) => [a.name, a.logo_path])));
+	const recordHref = (base: string, id: string | undefined) => (id ? localizedPath(`${base}/${id}`, lang) : undefined);
+
+	const rankSets: Record<RankKey, (d: StatisticsPageData) => RankRow[]> = {
+		types: (d) => d.byAttackType.map((r) => ({ label: labelFor(r.label, 'type'), value: r.count, glyph: r.label, filter: filterFor('type', r.label) })),
+		assets: (d) => toFilterRows(d.byPrimaryAsset, 'asset', 'asset'),
+		tactics: (d) => toFilterRows(inOrder(d.byAttackTactic, TACTIC_ORDER), 'tactic', 'tactic'),
+		affectedScope: (d) => toFilterRows(d.byAffectedScope, 'scope', 'scope'),
+		sectors: (d) => toFilterRows(d.bySector, 'sector', 'sector'),
+		criticality: (d) => toFilterRows(inOrder(d.byVictimCriticality, CRITICALITY_ORDER), 'criticality', 'criticality'),
+		victims: (d) =>
+			d.byVictim.map((r) => ({ label: r.label, value: r.count, filter: filterFor('victim', r.label), href: recordHref('/victimas', victimRecords.get(r.label)) })),
+		actors: (d) =>
+			d.byAttacker.map((r) => ({
+				label: r.label,
+				value: r.count,
+				mark: { name: r.label, logo: actorLogos.get(r.label) },
+				filter: filterFor('actor', r.label),
+				href: recordHref('/atacantes', actorRecords.get(r.label))
+			})),
+		motivation: (d) => toFilterRows(d.byActorMotivation, 'motivation', 'motivation'),
+		attribution: (d) => toFilterRows(inOrder(d.byAttributionConfidence, CONFIDENCE_ORDER), 'confidence', 'attribution_confidence'),
+		attributionBasis: (d) => d.byAttributionBasis.map((r) => ({ label: attributionBasisLabel(r.label), value: r.count })),
+		sourceMix: (d) => d.bySourceCategory.map((r) => ({ label: sourceCategoryLabel(r.label), value: r.count, filter: filterFor('source', r.label) })),
+		strength: (d) => evidenceStrengthRowsOf(d),
+		publishers: (d) => d.topPublishers.map((r) => ({ label: r.label, value: r.count, filter: filterFor('publisher', publisherKey(r.label)) })),
+		dataTypes: (d) => toFilterRows(d.exposedDataTypes, 'data_type', 'data_type').map((r) => ({ ...r, label: r.label.charAt(0).toLocaleUpperCase() + r.label.slice(1) })),
+		impactDimensions: (d) => toFilterRows(d.impactDimensions, 'impact_dim', 'impact_dim'),
+		impact: (d) => impactRowsOf(d)
+	};
+	// Percentages only where every row counts incidents of the same selection.
+	const PER_INCIDENT: readonly RankKey[] = ['types', 'assets', 'sectors', 'criticality', 'affectedScope', 'strength', 'impact', 'impactDimensions'];
+	/** Rankings that take the whole width of the sheet, in two columns. */
+	const WIDE_RANKS: readonly RankKey[] = ['strength', 'dataTypes'];
+	const isRankKey = (key: ChartKey): key is RankKey => key in rankSets;
+
+	const bucketSets: Record<BucketKey, (d: StatisticsPageData) => Row[]> = {
+		responseDelay: (d) => responseDelayOf(d).rows,
+		sourcesPer: (d) => toFilterRows(d.byEvidenceBucket, 'bucket', 'source_count'),
+		lag: (d) => toFilterRows(d.byTimelineLagBucket, 'lag', 'lag'),
+		exposed: (d) => toFilterRows(d.exposedRecordBuckets, 'bucket', 'exposed')
+	};
+	const isBucketKey = (key: ChartKey): key is BucketKey => key in bucketSets;
+
+	const SHARE_INKS = ['full', 'soft', 'open'] as const;
+	const shareSets: Record<ShareKey, (d: StatisticsPageData) => ShareRow[]> = {
+		// Ordinal A–D scale: keep the evidence order, never rank by count.
+		evidenceLevels: (d) =>
+			EVIDENCE_LEVELS.map((level) => ({
+				label: evidenceLevelLabel(level, lang),
+				value: d.byEvidenceLevel.find((r) => r.label === level)?.count ?? 0,
+				ink: level,
+				filter: filterFor('level', level)
+			})),
+		publicService: (d) => publicServiceRowsOf(d).map((r, i) => ({ ...r, ink: SHARE_INKS[i] })),
+		response: (d) => responseRowsOf(d).map((r, i) => ({ ...r, ink: SHARE_INKS[i] }))
+	};
+	const isShareKey = (key: ChartKey): key is ShareKey => key in shareSets;
+
+	const canvasBuilders: Record<CanvasKey, (d: StatisticsPageData) => EChartsOption> = {
 		activity: (d) =>
 			area(d.byMonth.map((p) => ({ label: monthLabel(p.year, p.month, lang), value: p.count, filter: rangeFilter(p.year, p.month) })), tokens, fmt),
 		typesRiver: (d) => {
@@ -858,76 +935,32 @@
 		reportingBox: (d) => {
 			const b = reportingBoxOf(d);
 			return boxplot(b.categories, b.stats, tokens, fmt, lang);
-		},
-		response: (d) => donut(responseRowsOf(d), tokens, fmt),
-		responseDelay: (d) => horizontalBar(responseDelayOf(d).rows, tokens, fmt),
-		types: (d) => horizontalBar(toFilterRows(d.byAttackType, 'type', 'type', 8), tokens, fmt),
-		// Ordinal A–D scale: keep the evidence order, never rank by count.
-		evidenceLevels: (d) => horizontalBar(toFilterRows(d.byEvidenceLevel, 'level', 'level', 4), tokens, fmt),
-		assets: (d) => horizontalBar(toFilterRows(d.byPrimaryAsset, 'asset', 'asset', 12), tokens, fmt),
-		tactics: (d) =>
-			horizontalBar(toFilterRows(inOrder(d.byAttackTactic, TACTIC_ORDER), 'tactic', 'tactic', 15), tokens, fmt),
-		affectedScope: (d) => horizontalBar(toFilterRows(d.byAffectedScope, 'scope', 'scope', 9), tokens, fmt),
-		sectors: (d) => horizontalBar(toFilterRows(d.bySector, 'sector', 'sector', 8), tokens, fmt),
-		criticality: (d) =>
-			horizontalBar(toFilterRows(inOrder(d.byVictimCriticality, CRITICALITY_ORDER), 'criticality', 'criticality', 5), tokens, fmt),
-		publicService: (d) => donut(publicServiceRowsOf(d), tokens, fmt),
-		victims: (d) => horizontalBar(toFilterRows(d.byVictim, 'generic', 'victim', 10), tokens, fmt),
-		actors: (d) => horizontalBar(toFilterRows(d.byAttacker, 'generic', 'actor', 10), tokens, fmt),
-		motivation: (d) => horizontalBar(toFilterRows(d.byActorMotivation, 'motivation', 'motivation', 6), tokens, fmt),
-		attribution: (d) =>
-			horizontalBar(
-				toFilterRows(inOrder(d.byAttributionConfidence, CONFIDENCE_ORDER), 'confidence', 'attribution_confidence', 4),
-				tokens,
-				fmt
-			),
-		attributionBasis: (d) =>
-			horizontalBar(
-				d.byAttributionBasis.slice(0, 6).map((r) => ({ label: attributionBasisLabel(r.label), value: r.count })),
-				tokens,
-				fmt
-			),
-		sourceMix: (d) =>
-			horizontalBar(
-				d.bySourceCategory.slice(0, 8).map((r) => ({
-					label: sourceCategoryLabel(r.label),
-					value: r.count,
-					filter: filterFor('source', r.label)
-				})),
-				tokens,
-				fmt
-			),
-		sourcesPer: (d) => horizontalBar(toFilterRows(d.byEvidenceBucket, 'bucket', 'source_count', 6), tokens, fmt),
-		strength: (d) => horizontalBar(evidenceStrengthRowsOf(d), tokens, fmt),
-		publishers: (d) =>
-			horizontalBar(
-				d.topPublishers.slice(0, 8).map((r) => ({ label: r.label, value: r.count, filter: filterFor('publisher', publisherKey(r.label)) })),
-				tokens,
-				fmt
-			),
-		lag: (d) => horizontalBar(toFilterRows(d.byTimelineLagBucket, 'lag', 'lag', 5), tokens, fmt),
-		exposed: (d) => horizontalBar(toFilterRows(d.exposedRecordBuckets, 'bucket', 'exposed', 5), tokens, fmt),
-		dataTypes: (d) => horizontalBar(toFilterRows(d.exposedDataTypes, 'data_type', 'data_type', 8), tokens, fmt),
-		impactDimensions: (d) => horizontalBar(toFilterRows(d.impactDimensions, 'impact_dim', 'impact_dim', 8), tokens, fmt),
-		impact: (d) => horizontalBar(impactRowsOf(d), tokens, fmt)
+		}
 	};
-	const chartOption = (key: EchartKey, d: StatisticsPageData) => chartBuilders[key](d);
-	const chartPointFilters = (key: EchartKey, d: StatisticsPageData) =>
+	const isCanvasKey = (key: ChartKey): key is CanvasKey => key in canvasBuilders;
+	/** Every figure as an ECharts option: what the shared image is drawn from. */
+	const chartOption = (key: EchartKey, d: StatisticsPageData): EChartsOption => {
+		if (isRankKey(key)) return horizontalBar(rankSets[key](d).slice(0, 10), tokens, fmt);
+		if (isBucketKey(key)) return horizontalBar(bucketSets[key](d), tokens, fmt);
+		if (isShareKey(key)) return key === 'evidenceLevels' ? horizontalBar(shareSets[key](d), tokens, fmt) : donut(shareSets[key](d), tokens, fmt);
+		return canvasBuilders[key](d);
+	};
+	const chartPointFilters = (key: CanvasKey, d: StatisticsPageData) =>
 		key === 'typesRiver' ? typesRiverOf(d).filters : undefined;
 
-	const matrixBuilders: Record<MatrixKey, (d: StatisticsPageData) => Matrix> = {
+	const matrixBuilders = {
 		// Sectors down the side, incident types across the top.
-		sectorType: (d) => buildMatrix(d.sectorTypeMatrix, 'incident_type', 'sector', 'type', 'sector'),
+		sectorType: (d: StatisticsPageData) => buildMatrix(d.sectorTypeMatrix, 'incident_type', 'sector', 'type', 'sector'),
 		// Actors down the side (long names fit the wide left column), sectors across.
-		actorSector: (d) => buildMatrix(d.actorSectorMatrix, 'sector', 'actor', 'sector', 'generic'),
+		actorSector: (d: StatisticsPageData) => buildMatrix(d.actorSectorMatrix, 'sector', 'actor', 'sector', 'generic'),
 		// Organization ownership down the side, incident types across the top.
-		orgType: (d) => buildMatrix(d.orgTypeMatrix, 'incident_type', 'org_type', 'type', 'org')
+		orgType: (d: StatisticsPageData) => buildMatrix(d.orgTypeMatrix, 'incident_type', 'org_type', 'type', 'org')
 	};
 	const matrixFor = (key: MatrixKey, d: StatisticsPageData) => matrixBuilders[key](d);
 	const MATRIX_KEYS: readonly ChartKey[] = ['sectorType', 'actorSector', 'orgType'];
 	const isMatrixKey = (key: ChartKey): key is MatrixKey => MATRIX_KEYS.includes(key);
 	const TABLE_KEYS: readonly ChartKey[] = ['techniques'];
-	const isEchartKey = (key: ChartKey): key is EchartKey => key in chartBuilders;
+	const isEchartKey = (key: ChartKey): key is EchartKey => isRankKey(key) || isBucketKey(key) || isShareKey(key) || isCanvasKey(key);
 
 	// ── Page-level filters: URL-driven so the server load re-filters ─────────
 	// Derive active filters from server-parsed `data.filters` so the UI never
@@ -935,148 +968,39 @@
 	// the server ignored.
 	const pageFrom = $derived(data.filters?.range?.from === '1970-01-01' ? '' : (data.filters?.range?.from ?? ''));
 	const pageTo = $derived(data.filters?.range?.to === '2100-12-31' ? '' : (data.filters?.range?.to ?? ''));
-	const facetParams: readonly FacetParam[] = [
-		'type',
-		'level',
-		'asset',
-		'tactic',
-		'technique',
-		'scope',
-		'sector',
-		'org',
-		'victim',
-		'criticality',
-		'public_service',
-		'actor',
-		'actor_type',
-		'motivation',
-		'attribution_confidence',
-		'source',
-		'source_count',
-		'lag',
-		'response',
-		'response_delay',
-		'publisher',
-		'evidence',
-		'exposed',
-		'data_type',
-		'impact_dim',
-		'must'
-	];
-	function listParam(name: FacetParam): string[] {
-		const f = data.filters;
-		if (!f) return [];
-		switch (name) {
-			case 'type':
-				return f.type;
-			case 'level':
-				return f.level;
-			case 'asset':
-				return f.asset;
-			case 'tactic':
-				return f.tactic;
-			case 'technique':
-				return f.technique;
-			case 'scope':
-				return f.scope;
-			case 'sector':
-				return f.sector;
-			case 'org':
-				return f.org;
-			case 'victim':
-				return f.victim;
-			case 'criticality':
-				return f.criticality;
-			case 'public_service':
-				return f.publicService;
-			case 'actor':
-				return f.actor;
-			case 'actor_type':
-				return f.actorType;
-			case 'motivation':
-				return f.motivation;
-			case 'attribution_confidence':
-				return f.attributionConfidence;
-			case 'source':
-				return f.source;
-			case 'source_count':
-				return f.sourceCount;
-			case 'lag':
-				return f.lag;
-			case 'response':
-				return f.response;
-			case 'response_delay':
-				return f.responseDelay;
-			case 'publisher':
-				return f.publisher;
-			case 'evidence':
-				return f.evidence;
-			case 'exposed':
-				return f.exposed;
-			case 'data_type':
-				return f.dataType;
-			case 'impact_dim':
-				return f.impactDim;
-			case 'must':
-				return f.must;
-		}
-	}
-	const pageTypes = $derived(listParam('type'));
-	const pageLevels = $derived(listParam('level'));
-	const pageAssets = $derived(listParam('asset'));
-	const pageTactics = $derived(listParam('tactic'));
-	const pageTechniques = $derived(listParam('technique'));
-	const pageScope = $derived(listParam('scope'));
-	const pageSectors = $derived(listParam('sector'));
-	const pageOrgTypes = $derived(listParam('org'));
-	const pageVictims = $derived(listParam('victim'));
-	const pageCriticality = $derived(listParam('criticality'));
-	const pagePublicService = $derived(listParam('public_service'));
-	const pageActors = $derived(listParam('actor'));
-	const pageActorTypes = $derived(listParam('actor_type'));
-	const pageMotivation = $derived(listParam('motivation'));
-	const pageAttributionConfidence = $derived(listParam('attribution_confidence'));
-	const pageSources = $derived(listParam('source'));
-	const pageSourceCounts = $derived(listParam('source_count'));
-	const pageLags = $derived(listParam('lag'));
-	const pageResponse = $derived(listParam('response'));
-	const pageResponseDelay = $derived(listParam('response_delay'));
-	const pagePublishers = $derived(listParam('publisher'));
-	const pageEvidence = $derived(listParam('evidence'));
-	const pageExposed = $derived(listParam('exposed'));
-	const pageDataTypes = $derived(listParam('data_type'));
-	const pageImpactDim = $derived(listParam('impact_dim'));
-	const pageMust = $derived(listParam('must'));
-	const activeFacetCount = $derived(
-		pageTypes.length +
-			pageLevels.length +
-			pageAssets.length +
-			pageTactics.length +
-			pageTechniques.length +
-			pageScope.length +
-			pageSectors.length +
-			pageOrgTypes.length +
-			pageVictims.length +
-			pageCriticality.length +
-			pagePublicService.length +
-			pageActors.length +
-			pageActorTypes.length +
-			pageMotivation.length +
-			pageAttributionConfidence.length +
-			pageSources.length +
-			pageSourceCounts.length +
-			pageLags.length +
-			pageResponse.length +
-			pageResponseDelay.length +
-			pagePublishers.length +
-			pageEvidence.length +
-			pageExposed.length +
-			pageDataTypes.length +
-			pageImpactDim.length +
-			pageMust.length
-	);
-	const activeFilterCount = $derived(activeFacetCount + (pageFrom || pageTo ? 1 : 0));
-	const hasActiveFilters = $derived(activeFilterCount > 0);
+	/** URL parameter → its key in the filters the server parsed. */
+	const FILTER_KEYS = {
+		type: 'type',
+		level: 'level',
+		asset: 'asset',
+		tactic: 'tactic',
+		technique: 'technique',
+		scope: 'scope',
+		sector: 'sector',
+		org: 'org',
+		victim: 'victim',
+		criticality: 'criticality',
+		public_service: 'publicService',
+		actor: 'actor',
+		actor_type: 'actorType',
+		motivation: 'motivation',
+		attribution_confidence: 'attributionConfidence',
+		source: 'source',
+		source_count: 'sourceCount',
+		lag: 'lag',
+		response: 'response',
+		response_delay: 'responseDelay',
+		publisher: 'publisher',
+		evidence: 'evidence',
+		exposed: 'exposed',
+		data_type: 'dataType',
+		impact_dim: 'impactDim',
+		must: 'must'
+	} as const satisfies Record<FacetParam, string>;
+	const isFacetParam = (name: string): name is FacetParam => name in FILTER_KEYS;
+	const facetParams = Object.keys(FILTER_KEYS).filter(isFacetParam);
+	const listParam = (name: FacetParam): string[] => data.filters?.[FILTER_KEYS[name]] ?? [];
+	const activeFilterCount = $derived(facetParams.reduce((n, name) => n + listParam(name).length, 0) + (pageFrom || pageTo ? 1 : 0));
 	let filtersOpen = $state(false);
 	const filterOptions = $derived({
 		type: asOptions(data.filterOptions.types, (value) => typeLabel(value, lang)),
@@ -1130,15 +1054,6 @@
 	function optionLabel(options: FacetOption[], value: string) {
 		return options.find((option) => option.value === value)?.label ?? humanize(value);
 	}
-	function chipsFor(param: FacetParam, group: string, values: string[], options: FacetOption[]): FilterChip[] {
-		return values.map((value) => ({
-			id: `${param}:${value}`,
-			param,
-			group,
-			label: optionLabel(options, value),
-			value
-		}));
-	}
 	function queryParamsFor(from: string, to: string) {
 		const params = new URLSearchParams(page.url.searchParams);
 		params.set('lang', lang);
@@ -1163,9 +1078,6 @@
 		else params.delete(name);
 		navigateWith(params);
 	}
-	function removeFilterChip(chip: FilterChip) {
-		setPageList(chip.param, listParam(chip.param).filter((value) => value !== chip.value));
-	}
 	function clearPageFilters() {
 		const params = new URLSearchParams(page.url.searchParams);
 		params.delete('from');
@@ -1188,7 +1100,7 @@
 			params.set('to', filter.range.to);
 		}
 		for (const item of filter.filters ?? []) {
-			if (!(facetParams as readonly string[]).includes(item.param)) continue;
+			if (!isFacetParam(item.param)) continue;
 			const values = item.values.map((value) => value.trim()).filter(Boolean);
 			if (values.length) params.set(item.param, values.join(','));
 			else params.delete(item.param);
@@ -1196,6 +1108,22 @@
 		void navigateWith(params).then(() => {
 			if (modalOpen) modalOpen = false;
 		});
+	}
+	/** A row stays marked while it is what the page is filtered by. */
+	const isOn = (row: Row) => {
+		const filters = row.filter?.filters ?? [];
+		return (
+			filters.length > 0 &&
+			filters.every(({ param, values }) => {
+				const active = isFacetParam(param) ? listParam(param) : [];
+				return active.length === values.length && values.every((v) => active.includes(v));
+			})
+		);
+	};
+	function pickRow(row: Row, from = pageFrom, to = pageTo) {
+		if (!row.filter) return;
+		if (isOn(row)) applyChartFilters({ filters: row.filter.filters?.map((f) => ({ param: f.param, values: [] })) }, from, to);
+		else applyChartFilters(row.filter, from, to);
 	}
 	function applyChartClick(event: EChartClickEvent, from = pageFrom, to = pageTo) {
 		const filter = chartFilterFromDatum(event.data);
@@ -1210,9 +1138,7 @@
 	let modalTo = $state('');
 	let modalData = $state<StatisticsPageData | null>(null);
 	let modalLoading = $state(false);
-	let modalChart = $state<ECharts>();
-	// Page-level chart instances, keyed, so sharing works without opening the modal.
-	const pageCharts = $state<Partial<Record<EchartKey, ECharts>>>({});
+	let modalFailed = $state(false);
 	let fetchSeq = 0;
 
 	function openExpanded(key: ChartKey) {
@@ -1221,6 +1147,7 @@
 		modalTo = pageTo;
 		modalData = null;
 		modalLoading = false;
+		modalFailed = false;
 		fetchSeq++;
 		modalOpen = true;
 	}
@@ -1229,6 +1156,7 @@
 		modalFrom = from;
 		modalTo = to;
 		const seq = ++fetchSeq;
+		modalFailed = false;
 		// The page payload already covers the page's own range: no fetch needed.
 		if (from === pageFrom && to === pageTo) {
 			modalData = null;
@@ -1245,18 +1173,21 @@
 			if (seq === fetchSeq) modalData = payload;
 		} catch (err) {
 			console.error(err);
+			if (seq === fetchSeq) modalFailed = true;
 		} finally {
 			if (seq === fetchSeq) modalLoading = false;
 		}
 	}
 	// The dataset the expanded chart reads: the modal's own fetch, else the page's.
 	const modalSource = $derived(modalData ?? data);
+	const refreshing = $derived(navigating.to?.route.id === '/estadisticas');
+	const visual = $derived(data.visualDataset?.incidents.length ? data.visualDataset : null);
 
 	// ── Share: deep link (?chart=…&from=…&to=…) + branded image card. The same
 	//    handlers serve every figure header (page range) and the modal (its own
 	//    range) — each chart's ShareMenu closes over its key and range. ───────
 	const isChartKey = (k: string | null): k is ChartKey =>
-		!!k && (k in chartBuilders || ([...MATRIX_KEYS, ...TABLE_KEYS] as readonly string[]).includes(k));
+		!!k && k in chartTitles;
 	function shareUrlFor(key: ChartKey, from: string, to: string) {
 		const params = queryParamsFor(from, to);
 		params.set('chart', key);
@@ -1265,13 +1196,23 @@
 	async function copyLinkFor(key: ChartKey, from: string, to: string) {
 		await navigator.clipboard.writeText(shareUrlFor(key, from, to));
 	}
-	async function copyImageFor(key: EchartKey, inst: ECharts | undefined, from: string, to: string) {
-		if (!inst) throw new Error('chart instance not ready');
+	/** Drawn off screen at the card's own size, so a phone shares the same image as a desktop. */
+	async function chartImage(key: EchartKey, d: StatisticsPageData) {
+		const echarts = await import('echarts');
+		const inst = echarts.init(document.createElement('div'), null, { width: 1104, height: 370, locale: es ? spanishLocale : 'EN' });
+		try {
+			inst.setOption({ ...chartOption(key, d), animation: false });
+			return inst.getDataURL({ pixelRatio: 2 });
+		} finally {
+			inst.dispose();
+		}
+	}
+	async function copyImageFor(key: EchartKey, d: StatisticsPageData, from: string, to: string) {
 		const title = chartTitles[key];
 		const rangeLabel = rangeLabelOf(from, to);
 		const url = shareUrlFor(key, from, to);
 		const blob = await composeShareImage({
-			chartDataUrl: inst.getDataURL({ pixelRatio: 2 }),
+			chartDataUrl: await chartImage(key, d),
 			title,
 			rangeLabel,
 			footnote: es
@@ -1328,11 +1269,12 @@
 		actors: es ? 'Actores' : 'Actors',
 		exposed: es ? 'Datos expuestos' : 'Exposed records'
 	});
-	const kpis = $derived<{ key: KpiMetric; label: string; value: string; delta: string }[]>([
-		{ key: 'incidents', label: kpiLabels.incidents, value: fmt(data.summary.total_incidents), delta: `+${fmt(data.kpiTrends.incidents.delta)}` },
-		{ key: 'organizations', label: kpiLabels.organizations, value: fmt(data.summary.total_victims), delta: `+${fmt(data.kpiTrends.organizations.delta)}` },
-		{ key: 'actors', label: kpiLabels.actors, value: fmt(data.summary.total_attackers), delta: `+${fmt(data.kpiTrends.actors.delta)}` },
-		{ key: 'exposed', label: kpiLabels.exposed, value: fmtCompact(totalExposed), delta: `+${fmtCompact(data.kpiTrends.exposed.delta)}` }
+	const kpis = $derived([
+		{ key: 'incidents' as const, value: fmt(data.summary.total_incidents), delta: fmt(data.kpiTrends.incidents.delta) },
+		{ key: 'organizations' as const, value: fmt(data.summary.total_victims), delta: fmt(data.kpiTrends.organizations.delta) },
+		{ key: 'actors' as const, value: fmt(data.summary.total_attackers), delta: fmt(data.kpiTrends.actors.delta) },
+		// Most selections carry no usable count of exposed records: leave the figure out rather than print a zero.
+		...(totalExposed ? [{ key: 'exposed' as const, value: fmtCompact(totalExposed), delta: fmtCompact(data.kpiTrends.exposed.delta) }] : [])
 	]);
 	const sparkLabels = (key: KpiMetric) =>
 		data.kpiTrends[key].labels?.map((point) => monthLabel(point.year, point.month, lang)) ?? [];
@@ -1361,14 +1303,39 @@
 		lede: es
 			? 'Actividad, evidencia e impacto de los incidentes documentados.'
 			: 'Activity, evidence, and impact of the documented incidents.',
-		refineData: es ? 'Refinar datos' : 'Refine data',
 		clearFilters: es ? 'Limpiar filtros' : 'Clear filters',
-		filterSearch: es ? 'Buscar...' : 'Search...',
-		filterEmpty: es ? 'Sin opciones' : 'No options',
-		removeFilter: (label: string) => (es ? `Quitar ${label}` : `Remove ${label}`),
 		groupIncident: es ? 'Incidente' : 'Incident',
-		groupTarget: es ? 'Objetivo y actor' : 'Target and actor',
-		groupEvidence: es ? 'Evidencia e impacto' : 'Evidence and impact',
+		groupTarget: es ? 'Objetivo' : 'Target',
+		groupActor: es ? 'Actor' : 'Actor',
+		groupEvidence: es ? 'Evidencia' : 'Evidence',
+		groupImpact: es ? 'Impacto y respuesta' : 'Impact and response',
+		filters: es ? 'Filtros' : 'Filters',
+		period: es ? 'Periodo' : 'Period',
+		seeAll: (n: number) => (es ? `Ver las ${n}` : `See all ${n}`),
+		seeResults: (n: number) => (es ? `Ver ${fmt(n)} ${n === 1 ? 'incidente' : 'incidentes'}` : `See ${fmt(n)} ${n === 1 ? 'incident' : 'incidents'}`),
+		emptyTitle: es ? 'Ningún incidente cumple estos filtros' : 'No incident matches these filters',
+		emptyBody: es ? 'Quita alguno de los filtros o amplía el periodo para volver a ver las estadísticas.' : 'Remove one of the filters or widen the period to see the statistics again.',
+		noData: es ? 'Ningún incidente de esta selección tiene este dato.' : 'No incident in this selection has this information.',
+		loadFailed: es ? 'No se pudieron cargar los datos de este periodo.' : 'The data for this period could not be loaded.',
+		retry: es ? 'Reintentar' : 'Try again',
+		of: es ? 'de' : 'of',
+		added: (n: string) => (es ? `+${n} en 30 días` : `+${n} in 30 days`),
+		last12: es ? 'últimos 12 meses' : 'last 12 months',
+		sourcesCited: es ? 'Fuentes citadas' : 'Cited sources',
+		withArchive: es ? 'con copia archivada' : 'with an archived copy',
+		window: (label: string) =>
+			label === '30_days'
+				? es ? 'incidentes en los últimos 30 días' : 'incidents in the last 30 days'
+				: label === '90_days'
+					? es ? 'en los últimos 90 días' : 'in the last 90 days'
+					: es ? 'en los últimos 12 meses' : 'in the last 12 months',
+		mTargets: es ? 'Objetivos' : 'Targets',
+		mActors: es ? 'Actores' : 'Actors',
+		mImpact: es ? 'Impacto' : 'Impact',
+		crossings: es ? 'Cruces' : 'Cross-tabulations',
+		exposedEmpty: es
+			? 'Ningún incidente de esta selección tiene un recuento de registros expuestos que se pueda sumar.'
+			: 'No incident in this selection has an exposed-record count that can be added up.',
 		filterType: es ? 'Tipo' : 'Type',
 		filterLevel: es ? 'Nivel de evidencia' : 'Evidence level',
 		filterAsset: es ? 'Activo afectado' : 'Affected asset',
@@ -1395,14 +1362,8 @@
 		filterDataType: es ? 'Dato expuesto' : 'Exposed data',
 		filterImpactDim: es ? 'Dimensión de impacto' : 'Impact dimension',
 		filterMust: es ? 'Debe incluir' : 'Must include',
-		m1: es ? 'Actividad' : 'Activity',
-		m2: es ? 'Quién y a quién' : 'Who and whom',
-		mHow: es ? 'Activos y técnicas' : 'Assets and techniques',
+		mHow: es ? 'Tipos y técnicas' : 'Types and techniques',
 		m3: es ? 'Evidencia y fuentes' : 'Evidence and sources',
-		m4: es ? 'Cronología e impacto' : 'Timeline and impact',
-		peak: es ? 'Mes pico' : 'Peak month',
-		new30: es ? 'nuevos · 30 d' : 'new · 30d',
-		windows: { d30: es ? '30 días' : '30 days', d90: es ? '90 días' : '90 days', y1: es ? '12 meses' : '12 months' },
 		expand: es ? 'Expandir gráfico' : 'Expand chart',
 		activityChart: es ? 'Actividad mensual' : 'Monthly activity',
 		typesTrend: es ? 'Tipos de incidente en el tiempo' : 'Incident types over time',
@@ -1417,8 +1378,6 @@
 			: 'What was affected or targeted, according to the sources or the registry summary; one primary asset per incident.',
 		tactics: es ? 'Tácticas ATT&CK' : 'ATT&CK tactics',
 		techniques: es ? 'Técnicas ATT&CK más frecuentes' : 'Most frequent ATT&CK techniques',
-		technique: es ? 'Técnica' : 'Technique',
-		incidentsCol: es ? 'Incidentes' : 'Incidents',
 		attackCoverage: es ? 'incidentes con al menos una técnica documentada' : 'incidents with at least one documented technique',
 		attackNote: es
 			? `MITRE ATT&CK Enterprise v${ATTACK_VERSION}. Solo se codifica una técnica cuando una fuente describe el método; el resto no se cuenta como ausencia. Un incidente puede tener técnicas en varias tácticas.`
@@ -1433,7 +1392,7 @@
 		sectors: es ? 'Sectores afectados' : 'Affected sectors',
 		criticality: es ? 'Criticidad del objetivo' : 'Target criticality',
 		publicService: es ? 'Exposición de servicios públicos' : 'Public-service exposure',
-		publicServiceNote: es ? 'incidentes involucran servicios públicos' : 'incidents involve public services',
+		publicServiceNote: es ? 'de los incidentes involucran servicios públicos' : 'of the incidents involve public services',
 		victims: es ? 'Organizaciones más afectadas' : 'Most targeted organizations',
 		actors: es ? 'Actores más activos' : 'Most active actors',
 		motivation: es ? 'Motivación del actor' : 'Actor motivation',
@@ -1443,29 +1402,25 @@
 			? 'En qué se apoya la atribución de cada incidente a su actor.'
 			: 'What grounds each incident’s attribution to its actor.',
 		sourceMix: es ? 'Categorías de fuentes' : 'Source categories',
-		sourceMixNote: es
-			? 'Composición de la evidencia: comunicados, medios, reclamos de actores.'
-			: 'What the evidence is made of: statements, media, actor claims.',
 		sectorType: es ? 'Sector × tipo de incidente' : 'Sector × incident type',
 		actorSector: es ? 'Actor × sector' : 'Actor × sector',
 		orgType: es ? 'Tipo de organización × incidente' : 'Organization type × incident',
 		m5: es ? 'Respuesta y divulgación' : 'Response and disclosure',
+		boxNote: es ? 'Mediana, rango intercuartil y extremos, en días.' : 'Median, interquartile range and extremes, in days.',
 		reportingDelay: es ? 'Demora hasta divulgación, por tipo' : 'Disclosure delay, by type',
 		reportingDelayNote: es
-			? 'Días entre la fecha del incidente y su reporte público (mediana, rango intercuartil).'
-			: 'Days between the incident date and its public report (median, interquartile range).',
+			? 'Días entre la fecha del incidente y su reporte público.'
+			: 'Days between the incident date and its public report.',
 		response: es ? '¿Respondió la organización?' : 'Did the target respond?',
-		responseNote: es
-			? 'Incidentes con un comunicado oficial de la organización afectada.'
-			: 'Incidents with an official statement from the affected organization.',
-		respShare: es ? 'respondieron oficialmente' : 'responded officially',
+		respShare: es
+			? 'de los incidentes tienen un comunicado oficial de la organización afectada'
+			: 'of the incidents have an official statement from the affected organization',
 		responseDelayTitle: es ? 'Demora de la respuesta oficial' : 'Official response delay',
-		responseDelayNote: es ? 'Mediana' : 'Median',
 		based: es ? 'sobre' : 'based on',
 		respCases: es ? 'casos con respuesta fechada' : 'cases with a dated response',
 		sourcesPer: es ? 'Fuentes por incidente' : 'Sources per incident',
 		avgSources: es ? 'Promedio por incidente' : 'Average per incident',
-		max: es ? 'máx.' : 'max',
+		max: es ? 'Máximo' : 'Highest',
 		strength: es ? 'Fortaleza de la evidencia' : 'Evidence strength',
 		strengthNote: es ? 'Incidentes que cumplen cada condición.' : 'Incidents meeting each condition.',
 		archived: es ? 'Fuentes archivadas' : 'Archived sources',
@@ -1480,40 +1435,94 @@
 		totalExposed: es ? 'Total reportado' : 'Total reported',
 		dataTypes: es ? 'Tipos de datos expuestos' : 'Exposed data types'
 	});
-	const selectedFilterChips = $derived.by<FilterChip[]>(() => [
-		...chipsFor('type', t.filterType, pageTypes, filterOptions.type),
-		...chipsFor('level', t.filterLevel, pageLevels, filterOptions.level),
-		...chipsFor('asset', t.filterAsset, pageAssets, filterOptions.asset),
-		...chipsFor('tactic', t.filterTactic, pageTactics, filterOptions.tactic),
-		...chipsFor('technique', t.filterTechnique, pageTechniques, filterOptions.technique),
-		...chipsFor('scope', t.filterScope, pageScope, filterOptions.scope),
-		...chipsFor('sector', t.filterSector, pageSectors, filterOptions.sector),
-		...chipsFor('org', t.filterOrg, pageOrgTypes, filterOptions.org),
-		...chipsFor('victim', t.filterVictim, pageVictims, filterOptions.victim),
-		...chipsFor('criticality', t.filterCriticality, pageCriticality, filterOptions.criticality),
-		...chipsFor('public_service', t.filterPublicService, pagePublicService, filterOptions.publicService),
-		...chipsFor('actor_type', t.filterActorType, pageActorTypes, filterOptions.actorType),
-		...chipsFor('motivation', t.filterMotivation, pageMotivation, filterOptions.motivation),
-		...chipsFor(
-			'attribution_confidence',
-			t.filterAttributionConfidence,
-			pageAttributionConfidence,
-			filterOptions.attributionConfidence
-		),
-		...chipsFor('actor', t.filterActor, pageActors, filterOptions.actor),
-		...chipsFor('source', t.filterSource, pageSources, filterOptions.source),
-		...chipsFor('source_count', t.filterSourceCount, pageSourceCounts, filterOptions.sourceCount),
-		...chipsFor('lag', t.filterLag, pageLags, filterOptions.lag),
-		...chipsFor('response', t.filterResponse, pageResponse, filterOptions.response),
-		...chipsFor('response_delay', t.filterResponseDelay, pageResponseDelay, filterOptions.responseDelay),
-		...chipsFor('publisher', t.filterPublisher, pagePublishers, asOptions(pagePublishers, humanize)),
-		...chipsFor('evidence', t.filterEvidence, pageEvidence, filterOptions.evidence),
-		...chipsFor('exposed', t.filterExposed, pageExposed, filterOptions.exposed),
-		...chipsFor('data_type', t.filterDataType, pageDataTypes, asOptions(pageDataTypes, (value) =>
-			technicalDescriptorLabel(data.exposedDataTypes.find((row) => row.value === value)?.label ?? value, lang)
-		)),
-		...chipsFor('impact_dim', t.filterImpactDim, pageImpactDim, filterOptions.impactDim),
-		...chipsFor('must', t.filterMust, pageMust, filterOptions.must)
+	type Facet = { param: FacetParam; label: string; options: FacetOption[] };
+	const facetGroups = $derived<{ title: string; facets: Facet[] }[]>([
+		{
+			title: t.groupIncident,
+			facets: [
+				{ param: 'type', label: t.filterType, options: filterOptions.type },
+				{ param: 'level', label: t.filterLevel, options: filterOptions.level },
+				{ param: 'asset', label: t.filterAsset, options: filterOptions.asset },
+				{ param: 'scope', label: t.filterScope, options: filterOptions.scope },
+				{ param: 'tactic', label: t.filterTactic, options: filterOptions.tactic },
+				{ param: 'technique', label: t.filterTechnique, options: filterOptions.technique }
+			]
+		},
+		{
+			title: t.groupTarget,
+			facets: [
+				{ param: 'sector', label: t.filterSector, options: filterOptions.sector },
+				{ param: 'org', label: t.filterOrg, options: filterOptions.org },
+				{ param: 'victim', label: t.filterVictim, options: filterOptions.victim },
+				{ param: 'criticality', label: t.filterCriticality, options: filterOptions.criticality },
+				{ param: 'public_service', label: t.filterPublicService, options: filterOptions.publicService }
+			]
+		},
+		{
+			title: t.groupActor,
+			facets: [
+				{ param: 'actor', label: t.filterActor, options: filterOptions.actor },
+				{ param: 'actor_type', label: t.filterActorType, options: filterOptions.actorType },
+				{ param: 'motivation', label: t.filterMotivation, options: filterOptions.motivation },
+				{ param: 'attribution_confidence', label: t.filterAttributionConfidence, options: filterOptions.attributionConfidence }
+			]
+		},
+		{
+			title: t.groupEvidence,
+			facets: [
+				{ param: 'source', label: t.filterSource, options: filterOptions.source },
+				{ param: 'source_count', label: t.filterSourceCount, options: filterOptions.sourceCount },
+				{ param: 'evidence', label: t.filterEvidence, options: filterOptions.evidence },
+				{ param: 'must', label: t.filterMust, options: filterOptions.must }
+			]
+		},
+		{
+			title: t.groupImpact,
+			facets: [
+				{ param: 'impact_dim', label: t.filterImpactDim, options: filterOptions.impactDim },
+				{ param: 'exposed', label: t.filterExposed, options: filterOptions.exposed },
+				{ param: 'lag', label: t.filterLag, options: filterOptions.lag },
+				{ param: 'response', label: t.filterResponse, options: filterOptions.response },
+				{ param: 'response_delay', label: t.filterResponseDelay, options: filterOptions.responseDelay }
+			]
+		}
+	]);
+	const sections = $derived([
+		{ id: 'actividad', label: es ? 'Actividad' : 'Activity' },
+		{ id: 'tipos', label: t.mHow },
+		{ id: 'objetivos', label: t.mTargets },
+		{ id: 'actores', label: t.mActors },
+		{ id: 'evidencia', label: es ? 'Evidencia' : 'Evidence' },
+		{ id: 'impacto', label: t.mImpact },
+		{ id: 'respuesta', label: es ? 'Respuesta' : 'Response' }
+	]);
+	let cross = $state<MatrixKey | 'category'>('sectorType');
+	const crossings = $derived([
+		{ key: 'sectorType' as const, label: t.sectorType },
+		{ key: 'actorSector' as const, label: t.actorSector },
+		{ key: 'orgType' as const, label: t.orgType },
+		{ key: 'category' as const, label: es ? 'Sector × categoría RSIT' : 'Sector × RSIT category' }
+	]);
+	/** Filters reached only by picking a row, without a menu of their own. */
+	const rowFacets = $derived<Facet[]>([
+		{ param: 'publisher', label: t.filterPublisher, options: asOptions(listParam('publisher'), humanize) },
+		{
+			param: 'data_type',
+			label: t.filterDataType,
+			options: asOptions(listParam('data_type'), (value) =>
+				technicalDescriptorLabel(data.exposedDataTypes.find((row) => row.value === value)?.label ?? value, lang)
+			)
+		}
+	]);
+	const chips = $derived([
+		...(pageFrom || pageTo ? [{ key: 'range', label: rangeLabelOf(pageFrom, pageTo), remove: () => setPageRange('', '') }] : []),
+		...[...facetGroups.flatMap((group) => group.facets), ...rowFacets].flatMap(({ param, label, options }) =>
+			listParam(param).map((value) => ({
+				key: `${param}:${value}`,
+				label: `${label}: ${optionLabel(options, value)}`,
+				remove: () => setPageList(param, listParam(param).filter((v) => v !== value))
+			}))
+		)
 	]);
 
 	const chartTitles = $derived<Record<ChartKey, string>>({
@@ -1601,754 +1610,564 @@
 	structuredData={statsStructuredData}
 />
 
-<!-- A movement marker: wine ordinal · uppercase name · hairline out to the edge. -->
-{#snippet marker(ordinal: string, label: string)}
-	<div class="mb-8 flex items-center gap-4">
-		<span class="tnum text-sm font-bold text-brand">{ordinal}</span>
-		<span class="text-[11px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">{label}</span>
-		<span class="h-px flex-1 bg-border" aria-hidden="true"></span>
-	</div>
-{/snippet}
-
-<!-- The expand affordance every figure carries in its title row. -->
-{#snippet expandBtn(key: ChartKey)}
-	<button
-		type="button"
-		class="rounded-md p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-		aria-label={t.expand}
-		title={t.expand}
-		onclick={() => openExpanded(key)}
-	>
-		<Maximize2 class="size-3.5" />
+{#snippet actions(key: ChartKey)}
+	<ShareMenu
+		{lang}
+		onCopyLink={() => copyLinkFor(key, pageFrom, pageTo)}
+		onCopyImage={isEchartKey(key) ? () => copyImageFor(key, data, pageFrom, pageTo) : undefined}
+	/>
+	<button type="button" class="figure-action" aria-label="{t.expand}: {chartTitles[key]}" title={t.expand} onclick={() => openExpanded(key)}>
+		<Maximize2 class="size-4" aria-hidden="true" />
 	</button>
 {/snippet}
 
-<!-- The per-figure action cluster: one share menu + the expand affordance. -->
-{#snippet chartActions(key: ChartKey)}
-	<div class="flex items-center gap-0.5">
-		<ShareMenu
-			{lang}
-			onCopyLink={() => copyLinkFor(key, pageFrom, pageTo)}
-			onCopyImage={isEchartKey(key) ? () => copyImageFor(key, pageCharts[key], pageFrom, pageTo) : undefined}
-		/>
-		{@render expandBtn(key)}
-	</div>
-{/snippet}
-
-<!-- An open chart: a quiet title over the canvas, no card around it. -->
-{#snippet chart(key: EchartKey, title: string, h: string)}
+<!-- One figure on the sheet: title, optional caveat, the figure, optional reading. -->
+{#snippet figure(key: ChartKey, note = '', footer?: Snippet)}
 	<figure class="min-w-0">
-		<figcaption class="mb-3 flex items-center justify-between gap-2">
-			<span class="text-sm font-semibold text-foreground">{title}</span>
-			{@render chartActions(key)}
+		<figcaption class="mb-4">
+			{#snippet own()}{@render actions(key)}{/snippet}
+			<FigureHead title={chartTitles[key]} {note} actions={own} />
 		</figcaption>
-		<EChart
-			{lang}
-			option={chartOption(key, data)}
-			class={h}
-			bind:chart={pageCharts[key]}
-			pointFilters={chartPointFilters(key, data)}
-			onpointclick={applyChartClick}
-		/>
+		{@render body(key, data, pageFrom, pageTo, false)}
+		{#if footer}<p class="mt-4 text-[13px] leading-relaxed text-pretty text-muted-foreground">{@render footer()}</p>{/if}
 	</figure>
 {/snippet}
 
-<!-- The heat cells alone (shared between the page figure and the modal). -->
-{#snippet heatCells(mx: Matrix, from: string, to: string)}
-	<div class="overflow-x-auto">
-		<div
-			class="grid min-w-[560px] gap-1 text-xs"
-			style="grid-template-columns: 120px repeat({mx.xs.length}, minmax(56px, 1fr))"
-		>
-			<div></div>
-			{#each mx.xs as x (x.raw)}
-				<div class="truncate self-end pb-1 text-center font-medium text-muted-foreground">{x.label}</div>
-			{/each}
-			{#each mx.ys as y, yi (y.raw)}
-				<div class="truncate self-center py-1 pr-2 font-medium text-foreground">{y.label}</div>
-				{#each mx.cells.filter((c) => c.y === yi) as c (c.x)}
+<!-- The figure itself, shared between the page and the expanded view. -->
+{#snippet body(key: ChartKey, d: StatisticsPageData, from: string, to: string, whole: boolean)}
+	{@const pick = (row: Row) => pickRow(row, from, to)}
+	{#if isRankKey(key)}
+		<RankBars
+			rows={rankSets[key](d)}
+			total={PER_INCIDENT.includes(key) ? d.summary.total_incidents : 0}
+			limit={whole ? Infinity : 6}
+			wide={!whole && WIDE_RANKS.includes(key)}
+			{isOn}
+			onpick={pick}
+			onmore={() => openExpanded(key)}
+		/>
+	{:else if isBucketKey(key)}
+		{@const rows = bucketSets[key](d)}
+		{#if rows.length}<Buckets {rows} {isOn} onpick={pick} />{:else}<p class="text-sm leading-relaxed text-muted-foreground">{key === 'exposed' ? t.exposedEmpty : t.noData}</p>{/if}
+	{:else if isShareKey(key)}
+		<ShareBar rows={shareSets[key](d)} {isOn} onpick={pick} />
+	{:else if key === 'reportingBox'}
+		<DelayRows rows={delayRowsOf(d)} {isOn} onpick={pick} />
+		{#if whole}
+			<p class="mt-6 text-[13px] text-muted-foreground">{t.boxNote}</p>
+			{@render canvas(key, d, from, to, 'mt-3 h-96')}
+		{/if}
+	{:else if isMatrixKey(key)}
+		<HeatGrid matrix={matrixFor(key, d)} label={chartTitles[key]} onpick={(filter) => applyChartFilters(filter, from, to)} />
+	{:else if key === 'techniques'}
+		{@render techniqueTable(d, from, to, whole ? Infinity : 8)}
+	{:else if key === 'sankey'}
+		<!-- Three columns of labels need room: narrow screens scroll it sideways. -->
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+		<div class="-mx-1 overflow-x-auto overscroll-x-contain rounded-md px-1 outline-none focus-visible:ring-2 focus-visible:ring-ring" role="region" aria-label={chartTitles[key]} tabindex="0">
+			{@render canvas(key, d, from, to, whole ? 'h-[52svh] min-h-80 min-w-[40rem]' : 'h-[26rem] min-w-[40rem] sm:h-[30rem]')}
+		</div>
+	{:else if isCanvasKey(key)}
+		{@render canvas(key, d, from, to, whole ? 'h-[52svh] min-h-72' : 'h-72 sm:h-80')}
+	{/if}
+{/snippet}
+
+{#snippet canvas(key: CanvasKey, d: StatisticsPageData, from: string, to: string, size: string)}
+	<EChart
+		{lang}
+		label={chartTitles[key]}
+		option={canvasBuilders[key](d)}
+		class={size}
+		pointFilters={chartPointFilters(key, d)}
+		onpointclick={(event) => applyChartClick(event, from, to)}
+	/>
+{/snippet}
+
+{#snippet techniqueTable(d: StatisticsPageData, from: string, to: string, limit: number)}
+	{@const max = d.topAttackTechniques[0]?.count ?? 1}
+	{#if d.topAttackTechniques.length}
+		<ul class="grid gap-x-10 md:grid-cols-2">
+			{#each d.topAttackTechniques.slice(0, limit) as row (row.attack_id)}
+				{@const filter = filterFor('technique', row.attack_id)}
+				{@const on = isOn({ label: row.attack_name, value: row.count, filter })}
+				<li class="flex items-center gap-1 border-b border-border">
 					<button
 						type="button"
-						class={[
-							'tnum flex min-h-9 appearance-none items-center justify-center rounded-md border-0 p-0 transition outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-default',
-							c.value && 'cursor-pointer hover:ring-1 hover:ring-brand/35',
-							mx.max && c.value / mx.max > 0.5 ? 'text-primary-foreground' : 'text-foreground'
-						]}
-						style="--heat: {mx.max ? Math.round((c.value / mx.max) * 100) : 0}%"
-						disabled={!c.value || !c.filter}
-						aria-label={`${y.label} · ${mx.xs[c.x]?.label}: ${fmt(c.value)}`}
-						onclick={() => c.filter && applyChartFilters(c.filter, from, to)}
+						class={['technique', on && 'font-bold']}
+						aria-pressed={on}
+						onclick={() => pickRow({ label: row.attack_name, value: row.count, filter }, from, to)}
 					>
-						{c.value || ''}
+						<span class="min-w-0 flex-1 text-[14px] leading-snug">{row.attack_name}</span>
+						<span class="dots hidden w-24 sm:block" aria-hidden="true"><span style="--share: {row.count / max}"></span></span>
+						<span class="tnum w-8 text-right text-[13px] font-semibold">{fmt(row.count)}</span>
 					</button>
-				{/each}
+					<a
+						href={attackTechniqueUrl(row.attack_id)}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="tnum inline-flex min-h-11 w-28 shrink-0 items-center justify-end gap-1.5 rounded-md text-[13px] font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+					>
+						{row.attack_id}<ExternalLink class="size-3.5 opacity-70" aria-hidden="true" /><span class="sr-only">({t.opensMitre})</span>
+					</a>
+				</li>
 			{/each}
+		</ul>
+		{#if d.topAttackTechniques.length > limit}
+			<button type="button" class="tap mt-3 min-h-8 rounded-md text-[13px] font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring" onclick={() => openExpanded('techniques')}>
+				{t.seeAll(d.topAttackTechniques.length)}
+			</button>
+		{/if}
+	{:else}
+		<p class="text-sm text-muted-foreground">{t.techniquesEmpty}</p>
+	{/if}
+{/snippet}
+
+{#snippet strong(value: string)}<span class="tnum font-semibold text-foreground">{value}</span>{/snippet}
+
+<main class="bg-background pb-24 text-foreground">
+	<PageHeader title={t.title} lead={t.lede} />
+
+	<div class="mt-8 sm:mt-10">
+		<SectionBar {sections}>
+			<div class="hidden lg:block"><DateRangeFilter from={pageFrom} to={pageTo} {lang} onchange={setPageRange} /></div>
+			<button
+				type="button"
+				class={[
+					'tap inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm font-medium outline-none transition-[background-color,border-color,transform] duration-150 hover:bg-muted active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring',
+					activeFilterCount ? 'border-brand/50 bg-brand/8' : 'border-input'
+				]}
+				aria-haspopup="dialog"
+				onclick={() => (filtersOpen = true)}
+			>
+				<SlidersHorizontal class="size-4" aria-hidden="true" />
+				{t.filters}
+				{#if activeFilterCount}<span class="tnum flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground">{activeFilterCount}</span>{/if}
+			</button>
+		</SectionBar>
+	</div>
+
+	<div class={['mx-auto max-w-6xl px-5 transition-opacity duration-200 sm:px-6', refreshing && 'opacity-50']} aria-busy={refreshing}>
+		{#if chips.length}<div class="pt-5"><FilterChips {chips} onclear={clearPageFilters} /></div>{/if}
+
+		{#if data.summary.total_incidents === 0}
+			<div class="mt-10">
+				<EmptyState title={t.emptyTitle} body={t.emptyBody}>
+					<button type="button" class="tap inline-flex h-9 items-center rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground outline-none transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background" onclick={clearPageFilters}>{t.clearFilters}</button>
+				</EmptyState>
+			</div>
+		{:else}
+			<dl class="kpis">
+				{#each kpis as kpi (kpi.key)}
+					<div>
+						<dt class="text-sm font-medium text-muted-foreground">{kpiLabels[kpi.key]}</dt>
+						<dd>
+							<span class="figure-num block text-[2.25rem] font-bold sm:text-[2.75rem]">{kpi.value}</span>
+							<EChart {lang} label="{kpiLabels[kpi.key]}, {t.last12}" option={sparkOpts[kpi.key]} class="mt-3 h-9" onpointclick={applyChartClick} />
+							<span class="tnum mt-2 block text-[13px] text-muted-foreground">{t.added(kpi.delta)}</span>
+						</dd>
+					</div>
+				{/each}
+				<div>
+					<dt class="text-sm font-medium text-muted-foreground">{t.sourcesCited}</dt>
+					<dd>
+						<span class="figure-num block text-[2.25rem] font-bold sm:text-[2.75rem]">{fmt(data.summary.total_sources)}</span>
+						<span class="archived" style="--share: {archivedPct / 100}" aria-hidden="true"></span>
+						<span class="tnum mt-2 block text-[13px] text-muted-foreground">{archivedPct}% {t.withArchive}</span>
+					</dd>
+				</div>
+			</dl>
+
+			<div class="mt-10 space-y-20 sm:mt-14 sm:space-y-28">
+				<div id="actividad" class="scroll-mt-24">
+					{#if visual}
+						{#snippet activityActions()}{@render actions('activity')}{/snippet}
+						<MonthField incidents={visual.incidents} byMonth={data.byMonth} actions={activityActions} onpick={(from, to) => applyChartFilters({ range: { from, to } })} />
+						<p class="mt-4 text-sm text-muted-foreground">
+							{#each data.recentWindows as w, i (w.label)}{i ? ', ' : ''}{@render strong(fmt(w.incidents))} {t.window(w.label)}{/each}.
+						</p>
+					{/if}
+					<div class="sheet mt-10">
+						<div class="full">{@render figure('typesRiver')}</div>
+						{#if visual}
+							<div class="full"><WeeklyActivityExplorer incidents={visual.incidents} byType={data.byAttackType} bySector={data.bySector} /></div>
+						{/if}
+					</div>
+				</div>
+
+				<RecordSection id="tipos" title={t.mHow}>
+					<div class="sheet">
+						<div class="half">{@render figure('types')}</div>
+						<div class="half">{@render figure('assets', t.assetsNote)}</div>
+						<div class="half">
+							{#snippet coverage()}{@render strong(fmt(data.attackCoverage.with_technique))} {t.of} {@render strong(fmt(data.summary.total_incidents))} {t.attackCoverage}. {t.attackNote}{/snippet}
+							{@render figure('tactics', '', coverage)}
+						</div>
+						<div class="half">{@render figure('affectedScope')}</div>
+						<div class="full">{@render figure('techniques', t.techniquesNote)}</div>
+					</div>
+				</RecordSection>
+
+				<RecordSection id="objetivos" title={t.mTargets}>
+					<div class="sheet">
+						<div class="half">{@render figure('sectors')}</div>
+						<div class="half">{@render figure('victims')}</div>
+						<div class="half">{@render figure('criticality')}</div>
+						<div class="half">
+							{#snippet publicShare()}{@render strong(`${publicServicePct}%`)} {t.publicServiceNote}.{/snippet}
+							{@render figure('publicService', '', publicShare)}
+						</div>
+						<div class="full">
+							<figure class="min-w-0">
+								<figcaption class="mb-5">
+									{#snippet crossActions()}{#if cross !== 'category'}{@render actions(cross)}{/if}{/snippet}
+									<FigureHead title={t.crossings} actions={crossActions}>
+										<div class="crossings" role="group" aria-label={t.crossings}>
+											{#each crossings as option (option.key)}
+												<button type="button" aria-pressed={cross === option.key} onclick={() => (cross = option.key)}>{option.label}</button>
+											{/each}
+										</div>
+									</FigureHead>
+								</figcaption>
+								{#if cross === 'category'}
+									{#if visual}<SectorCategoryMatrix incidents={visual.incidents} />{/if}
+								{:else}
+									{@render body(cross, data, pageFrom, pageTo, false)}
+								{/if}
+							</figure>
+						</div>
+					</div>
+				</RecordSection>
+
+				<RecordSection id="actores" title={t.mActors}>
+					<div class="sheet">
+						<div class="half">{@render figure('actors')}</div>
+						<div class="half">{@render figure('motivation')}</div>
+						{#if visual}
+							<div class="full"><ActorSectorOrbit incidents={visual.incidents} actors={visual.actors} /></div>
+							<div class="full">
+								{#snippet confidenceActions()}{@render actions('attribution')}{/snippet}
+								{#snippet basisActions()}{@render actions('attributionBasis')}{/snippet}
+								<AttributionCrossHighlight incidents={visual.incidents} {confidenceActions} {basisActions} basisNote={t.attributionBasisNote} />
+							</div>
+						{/if}
+						<div class="full">{@render figure('sankey', t.flowNote)}</div>
+					</div>
+				</RecordSection>
+
+				<RecordSection id="evidencia" title={t.m3}>
+					<div class="sheet">
+						<div class="half">{@render figure('evidenceLevels')}</div>
+						<div class="half">
+							{#snippet perIncident()}{t.avgSources}: {@render strong(fmt(data.evidencePerIncident.avg))}. {t.max}: {@render strong(String(data.evidencePerIncident.max))}.{/snippet}
+							{@render figure('sourcesPer', '', perIncident)}
+						</div>
+						<div class="full">
+							{#snippet archive()}{t.archived}: {@render strong(`${archivedPct}%`)} ({fmt(data.sourceCoverage.archived)} {t.of} {fmt(data.sourceCoverage.total_sources)}).{/snippet}
+							{@render figure('strength', t.strengthNote, archive)}
+						</div>
+						{#if visual}
+							<div class="full">
+								{#snippet kindActions()}{@render actions('sourceMix')}{/snippet}
+								{#snippet publisherActions()}{@render actions('publishers')}{/snippet}
+								<SourcesUnitChart
+									evidence={visual.evidence}
+									publishers={visual.publishers}
+									{kindActions}
+									{publisherActions}
+									onpublisher={(name) => pickRow({ label: name, value: 0, filter: filterFor('publisher', publisherKey(name)) })}
+								/>
+							</div>
+							<div class="full"><CompletenessMatrix incidents={visual.incidents} /></div>
+						{/if}
+					</div>
+				</RecordSection>
+
+				<RecordSection id="impacto" title={t.mImpact}>
+					<div class="sheet">
+						<div class="half space-y-10">
+							{@render figure('impact')}
+							{#snippet reported()}{t.totalExposed}: {@render strong(fmt(totalExposed))}.{/snippet}
+							{@render figure('exposed', '', totalExposed ? reported : undefined)}
+						</div>
+						<div class="half">{@render figure('impactDimensions')}</div>
+						{#if visual}
+							<div class="full"><CiaImpactGrids incidents={visual.incidents} /></div>
+							<div class="full"><ServiceImpactBand incidents={visual.incidents} /></div>
+						{/if}
+						<div class="full">{@render figure('dataTypes')}</div>
+					</div>
+				</RecordSection>
+
+				<RecordSection id="respuesta" title={t.m5}>
+					<div class="sheet">
+						<div class="half">
+							{#snippet answered()}{@render strong(`${respondedPct}%`)} {t.respShare}.{/snippet}
+							{@render figure('response', '', answered)}
+						</div>
+						<div class="half">
+							{#snippet answerDelay()}{t.lagMedian}: {@render strong(`${fmt(responseDelay.median)} ${t.lagDays}`)}, {t.based} {fmt(responseDelay.n)} {t.respCases}.{/snippet}
+							{@render figure('responseDelay', '', responseDelay.n ? answerDelay : undefined)}
+						</div>
+						<div class="full">{@render figure('reportingBox', t.reportingDelayNote)}</div>
+						<div class="full">
+							{#snippet claimLag()}{t.lagMedian}: {@render strong(`${fmt(data.timelineLag.median_days)} ${t.lagDays}`)}, {t.based} {fmt(data.timelineLag.comparable)} {t.lagNote}.{/snippet}
+							{@render figure('lag', '', data.timelineLag.median_days != null ? claimLag : undefined)}
+						</div>
+					</div>
+				</RecordSection>
+			</div>
+		{/if}
+	</div>
+</main>
+
+<!-- Every filter in one place; each change applies at once. -->
+{#snippet filterPanel()}
+	<div class="space-y-6">
+		<div class="lg:hidden">
+			<h3 class="mb-2.5 text-sm font-semibold text-foreground">{t.period}</h3>
+			<DateRangeFilter from={pageFrom} to={pageTo} {lang} onchange={setPageRange} />
 		</div>
+		{#each facetGroups as group (group.title)}
+			<section>
+				<h3 class="mb-2.5 text-sm font-semibold text-foreground">{group.title}</h3>
+				<div class="flex flex-wrap gap-2">
+					{#each group.facets as facet (facet.param)}
+						<FilterMenu size="sm" label={facet.label} options={facet.options} selected={listParam(facet.param)} onchange={(values) => setPageList(facet.param, values)} />
+					{/each}
+				</div>
+			</section>
+		{/each}
+	</div>
+{/snippet}
+{#snippet filterFooter()}
+	<div class="flex items-center justify-between gap-3">
+		<button type="button" class="tap h-9 rounded-lg px-2 text-sm font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring disabled:invisible" disabled={!activeFilterCount} onclick={clearPageFilters}>{t.clearFilters}</button>
+		<button type="button" class="tap h-9 rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground outline-none transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-popover" aria-live="polite" onclick={() => (filtersOpen = false)}>
+			{t.seeResults(data.summary.total_incidents)}
+		</button>
 	</div>
 {/snippet}
 
-<!-- Top ATT&CK techniques table (shared between the page figure and the modal). -->
-{#snippet techniqueTable(d: StatisticsPageData, from: string, to: string)}
-	{@const maxCount = d.topAttackTechniques[0]?.count ?? 0}
-	{#if d.topAttackTechniques.length === 0}
-		<p class="rounded-lg border border-dashed border-border px-4 py-6 text-center text-xs text-muted-foreground">
-			{t.techniquesEmpty}
-		</p>
-	{:else}
-		<div class="overflow-x-auto">
-			<table class="w-full border-collapse text-left text-xs">
-				<thead>
-					<tr class="border-b border-border text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-						<th class="py-2 pr-3 font-semibold">ID</th>
-						<th class="py-2 pr-4 font-semibold">{t.technique}</th>
-						<th class="w-28 py-2 text-right font-semibold">{t.incidentsCol}</th>
-					</tr>
-				</thead>
-				<tbody class="divide-y divide-border/70">
-					{#each d.topAttackTechniques as row (row.attack_id)}
-						{@const pct = maxCount ? Math.max(4, Math.round((row.count / maxCount) * 100)) : 0}
-						<tr class="group transition-colors hover:bg-muted/40">
-							<td class="py-2 pr-3 whitespace-nowrap">
-								<a
-									href={attackTechniqueUrl(row.attack_id)}
-									target="_blank"
-									rel="noopener noreferrer"
-									title={`${row.attack_id} (${t.opensMitre})`}
-									class="tnum inline-flex items-center gap-1 font-mono text-[11px] font-medium text-brand hover:underline"
-								>
-									<span>{row.attack_id}</span>
-									<ExternalLink class="size-3 shrink-0 opacity-70" />
-									<span class="sr-only">({t.opensMitre})</span>
-								</a>
-							</td>
-							<td class="py-2 pr-4">
-								<button
-									type="button"
-									class="cursor-pointer text-left font-medium text-foreground transition-colors hover:text-brand hover:underline"
-									onclick={() =>
-										applyChartFilters({ filters: [{ param: 'technique', values: [row.attack_id] }] }, from, to)}
-								>
-									{row.attack_name}
-								</button>
-							</td>
-							<td class="py-2 text-right whitespace-nowrap">
-								<div class="flex items-center justify-end gap-2.5">
-									<span class="hidden h-1.5 w-16 overflow-hidden rounded-full bg-muted sm:inline-block" aria-hidden="true">
-										<span class="block h-full rounded-full bg-brand/75" style="width: {pct}%"></span>
-									</span>
-									<span class="tnum font-semibold text-foreground">{fmt(row.count)}</span>
-								</div>
-							</td>
-						</tr>
-					{/each}
-				</tbody>
-			</table>
+<!-- Expanded figure: the same body over the modal's own range. -->
+{#snippet expandedBody()}
+	{#if expanded}
+		{@const key = expanded}
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<DateRangeFilter from={modalFrom} to={modalTo} {lang} onchange={setModalRange} />
+			<ShareMenu
+				{lang}
+				onCopyLink={() => copyLinkFor(key, modalFrom, modalTo)}
+				onCopyImage={isEchartKey(key) ? () => copyImageFor(key, modalSource, modalFrom, modalTo) : undefined}
+			/>
+		</div>
+		{#if modalFailed}
+			<p class="mt-4 flex flex-wrap items-center gap-x-3 rounded-lg bg-muted px-4 py-2 text-sm" role="alert">
+				{t.loadFailed}
+				<button type="button" class="min-h-9 font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring" onclick={() => setModalRange(modalFrom, modalTo)}>{t.retry}</button>
+			</p>
+		{/if}
+		<div class={['mt-5 min-w-0 transition-opacity duration-200', modalLoading && 'opacity-50']} aria-busy={modalLoading}>
+			{@render body(key, modalSource, modalFrom, modalTo, true)}
 		</div>
 	{/if}
 {/snippet}
 
-<!-- A heat grid: row labels down the side, column headers across the top, each
-     cell tinted from neutral toward brand by its share of the matrix max. -->
-{#snippet heatGrid(key: MatrixKey, title: string)}
-	<figure class="min-w-0">
-		<figcaption class="mb-3 flex items-center justify-between gap-2">
-			<span class="text-sm font-semibold text-foreground">{title}</span>
-			{@render chartActions(key)}
-		</figcaption>
-		{@render heatCells(matrixFor(key, data), pageFrom, pageTo)}
-	</figure>
-{/snippet}
-
-<main class="bg-background text-foreground">
-	<div class="mx-auto max-w-6xl px-6 pt-14 pb-20 sm:pt-20">
-		<!-- Masthead -->
-		<header>
-			<h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{t.title}</h1>
-			<p class="mt-2 max-w-2xl text-sm text-muted-foreground">{t.lede}</p>
-		</header>
-
-		<!-- Filter toolbar: date stays visible; advanced facets are progressive. -->
-		<div class="mt-8 border-y border-border py-4">
-			<div class="flex flex-col gap-3">
-				<div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-					<div class="flex flex-wrap items-center gap-2">
-						<DateRangeFilter from={pageFrom} to={pageTo} {lang} onchange={setPageRange} />
-						<button
-							type="button"
-							class={[
-								'inline-flex h-8 items-center gap-2 rounded-md border px-2.5 text-xs font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
-								filtersOpen || activeFacetCount
-									? 'border-brand/30 bg-brand/5 text-foreground'
-									: 'border-border text-muted-foreground hover:bg-accent hover:text-accent-foreground'
-							]}
-							aria-expanded={filtersOpen}
-							onclick={() => (filtersOpen = !filtersOpen)}
-						>
-							<ListFilter class={['size-3.5 shrink-0', activeFacetCount && 'text-brand']} />
-							<span>{t.refineData}</span>
-							{#if activeFacetCount}
-								<span class="tnum inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-semibold text-primary-foreground">
-									{activeFacetCount}
-								</span>
-							{/if}
-							<ChevronDown class={['size-3 shrink-0 transition-transform', filtersOpen && 'rotate-180']} />
-						</button>
-					</div>
-					{#if hasActiveFilters}
-						<button
-							type="button"
-							class="inline-flex h-8 items-center gap-1.5 self-start rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring/50 sm:self-auto"
-							onclick={clearPageFilters}
-						>
-							<X class="size-3.5" />
-							<span>{t.clearFilters}</span>
-						</button>
-					{/if}
-				</div>
-
-				{#if selectedFilterChips.length}
-					<div class="flex flex-wrap items-center gap-1.5">
-						{#each selectedFilterChips as chip (chip.id)}
-							<button
-								type="button"
-								class="inline-flex h-7 max-w-full items-center gap-1.5 rounded-full border border-border bg-muted/40 px-2.5 text-xs text-foreground transition-colors outline-none hover:border-brand/30 hover:bg-brand/5 focus-visible:ring-2 focus-visible:ring-ring/50"
-								aria-label={t.removeFilter(chip.label)}
-								onclick={() => removeFilterChip(chip)}
-							>
-								<span class="shrink-0 text-muted-foreground">{chip.group}:</span>
-								<span class="truncate">{chip.label}</span>
-								<X class="size-3 shrink-0 text-muted-foreground" />
-							</button>
-						{/each}
-					</div>
-				{/if}
-
-				{#if filtersOpen}
-					<div class="grid gap-5 border-t border-border pt-4 md:grid-cols-3">
-						<div class="min-w-0">
-							<p class="mb-2 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-								{t.groupIncident}
-							</p>
-							<div class="flex flex-col gap-2">
-								<FacetFilter
-									label={t.filterType}
-									options={filterOptions.type}
-									selected={pageTypes}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('type', values)}
-								/>
-								<FacetFilter
-									label={t.filterLevel}
-									options={filterOptions.level}
-									selected={pageLevels}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('level', values)}
-								/>
-								<FacetFilter
-									label={t.filterAsset}
-									options={filterOptions.asset}
-									selected={pageAssets}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('asset', values)}
-								/>
-								<FacetFilter
-									label={t.filterTactic}
-									options={filterOptions.tactic}
-									selected={pageTactics}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('tactic', values)}
-								/>
-								<FacetFilter
-									label={t.filterTechnique}
-									options={filterOptions.technique}
-									selected={pageTechniques}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									searchable
-									onchange={(values) => setPageList('technique', values)}
-								/>
-								<FacetFilter
-									label={t.filterScope}
-									options={filterOptions.scope}
-									selected={pageScope}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('scope', values)}
-								/>
-							</div>
-						</div>
-
-						<div class="min-w-0">
-							<p class="mb-2 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-								{t.groupTarget}
-							</p>
-							<div class="flex flex-col gap-2">
-								<FacetFilter
-									label={t.filterSector}
-									options={filterOptions.sector}
-									selected={pageSectors}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('sector', values)}
-								/>
-								<FacetFilter
-									label={t.filterOrg}
-									options={filterOptions.org}
-									selected={pageOrgTypes}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('org', values)}
-								/>
-								<FacetFilter
-									label={t.filterVictim}
-									options={filterOptions.victim}
-									selected={pageVictims}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									searchable
-									onchange={(values) => setPageList('victim', values)}
-								/>
-								<FacetFilter
-									label={t.filterCriticality}
-									options={filterOptions.criticality}
-									selected={pageCriticality}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('criticality', values)}
-								/>
-								<FacetFilter
-									label={t.filterPublicService}
-									options={filterOptions.publicService}
-									selected={pagePublicService}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('public_service', values)}
-								/>
-								<FacetFilter
-									label={t.filterActorType}
-									options={filterOptions.actorType}
-									selected={pageActorTypes}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('actor_type', values)}
-								/>
-								<FacetFilter
-									label={t.filterMotivation}
-									options={filterOptions.motivation}
-									selected={pageMotivation}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('motivation', values)}
-								/>
-								<FacetFilter
-									label={t.filterAttributionConfidence}
-									options={filterOptions.attributionConfidence}
-									selected={pageAttributionConfidence}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('attribution_confidence', values)}
-								/>
-								<FacetFilter
-									label={t.filterActor}
-									options={filterOptions.actor}
-									selected={pageActors}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									searchable
-									onchange={(values) => setPageList('actor', values)}
-								/>
-							</div>
-						</div>
-
-						<div class="min-w-0">
-							<p class="mb-2 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-								{t.groupEvidence}
-							</p>
-							<div class="flex flex-col gap-2">
-								<FacetFilter
-									label={t.filterSource}
-									options={filterOptions.source}
-									selected={pageSources}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('source', values)}
-								/>
-								<FacetFilter
-									label={t.filterImpactDim}
-									options={filterOptions.impactDim}
-									selected={pageImpactDim}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('impact_dim', values)}
-								/>
-								<FacetFilter
-									label={t.filterMust}
-									options={filterOptions.must}
-									selected={pageMust}
-									clearLabel={t.clearFilters}
-									searchPlaceholder={t.filterSearch}
-									emptyLabel={t.filterEmpty}
-									class="w-full justify-between bg-background"
-									onchange={(values) => setPageList('must', values)}
-								/>
-							</div>
-						</div>
-					</div>
-				{/if}
-			</div>
-		</div>
-
-		<!-- KPI ledger cards: value + sparkline + 30-day delta, scoped to the range -->
-		<dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-			{#each kpis as kpi (kpi.key)}
-				<div class="rounded-lg border border-border bg-card p-4">
-					<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{kpi.label}</dt>
-					<dd class="tnum mt-1.5 text-3xl font-semibold text-foreground sm:text-4xl">{kpi.value}</dd>
-					<div class="mt-3 grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
-						<EChart {lang} option={sparkOpts[kpi.key]} class="h-8 min-w-0" onpointclick={applyChartClick} />
-						<span class="tnum justify-self-end text-right text-[11px] leading-none whitespace-nowrap text-muted-foreground">{kpi.delta} {t.new30}</span>
-					</div>
-				</div>
-			{/each}
-		</dl>
-
-		<!-- 01 · Activity -->
-		<section class="mt-16">
-			{@render marker('01', t.m1)}
-			<div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-start">
-				<div class="min-w-0">
-					<div class="mb-3 flex items-center justify-between gap-2">
-						<span class="text-sm font-semibold text-foreground">{t.activityChart}</span>
-						{@render chartActions('activity')}
-					</div>
-					<EChart {lang} option={chartOption('activity', data)} class="h-72 sm:h-80" bind:chart={pageCharts.activity} onpointclick={applyChartClick} />
-					{#if peakMonth.year}
-						<p class="mt-3 text-xs text-muted-foreground">
-							{t.peak}: <span class="font-medium text-foreground">{monthLabel(peakMonth.year, peakMonth.month, lang)}</span>, {fmt(peakMonth.count)}.
-						</p>
-					{/if}
-				</div>
-				<dl class="grid grid-cols-3 gap-x-6 gap-y-4 lg:grid-cols-1">
-					{#each data.recentWindows as w (w.label)}
-						<div class="border-t border-border pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-4">
-							<dt class="text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-								{w.label === '30_days' ? t.windows.d30 : w.label === '90_days' ? t.windows.d90 : t.windows.y1}
-							</dt>
-							<dd class="tnum mt-1 text-2xl font-semibold text-foreground">{fmt(w.incidents)}</dd>
-						</div>
-					{/each}
-				</dl>
-			</div>
-			<div class="mt-12">
-				{@render chart('typesRiver', t.typesTrend, 'h-72')}
-			</div>
-			{#if data.visualDataset && data.visualDataset.incidents.length > 0}
-				<div class="mt-12 border-t border-border pt-10">
-					<WeeklyActivityExplorer
-						incidents={data.visualDataset.incidents}
-						byType={data.byAttackType}
-						bySector={data.bySector}
-					/>
-				</div>
-			{/if}
-		</section>
-
-		<!-- 02 · Who and whom -->
-		<section class="mt-16">
-			{@render marker('02', t.m2)}
-			<div class="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-				{@render chart('types', t.types, 'h-64')}
-				{@render chart('evidenceLevels', t.evidenceLevels, 'h-64')}
-				{@render chart('sectors', t.sectors, 'h-64')}
-			</div>
-			<div class="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-2">
-				{@render chart('victims', t.victims, 'h-72')}
-				{@render chart('actors', t.actors, 'h-72')}
-			</div>
-			<div class="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2">
-				{@render chart('criticality', t.criticality, 'h-64')}
-				<div class="min-w-0">
-					{@render chart('publicService', t.publicService, 'h-64')}
-					<p class="mt-3 text-xs text-muted-foreground">
-						<span class="tnum font-semibold text-foreground">{publicServicePct}%</span> {t.publicServiceNote}
-						({fmt(data.publicServiceExposure.public_service_incidents)} / {fmt(data.publicServiceExposure.total_incidents)}).
-					</p>
-				</div>
-				{@render chart('motivation', t.motivation, 'h-64')}
-				{@render chart('attribution', t.attribution, 'h-64')}
-			</div>
-			<div class="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-2">
-				{@render heatGrid('sectorType', t.sectorType)}
-				{@render heatGrid('actorSector', t.actorSector)}
-			</div>
-			<div class="mt-10">
-				{@render heatGrid('orgType', t.orgType)}
-			</div>
-			<figure class="mt-12 min-w-0">
-				<figcaption class="flex items-center justify-between gap-2 text-sm font-semibold text-foreground">
-					<span>{t.flow}</span>
-					{@render chartActions('sankey')}
-				</figcaption>
-				<p class="mt-1 mb-3 max-w-2xl text-xs text-muted-foreground">{t.flowNote}</p>
-				<EChart {lang} option={chartOption('sankey', data)} class="h-96" bind:chart={pageCharts.sankey} onpointclick={applyChartClick} />
-			</figure>
-			{#if data.visualDataset && data.visualDataset.incidents.length > 0}
-				<div class="mt-12 border-t border-border pt-10">
-					<ActorSectorOrbit incidents={data.visualDataset.incidents} actors={data.visualDataset.actors} />
-				</div>
-				<div class="mt-12 border-t border-border pt-10">
-					<SectorCategoryMatrix incidents={data.visualDataset.incidents} />
-				</div>
-			{/if}
-		</section>
-
-		<!-- 03 · Assets and techniques -->
-		<section class="mt-16">
-			{@render marker('03', t.mHow)}
-			<div class="grid gap-x-12 gap-y-10 sm:grid-cols-2">
-				<div class="min-w-0">
-					{@render chart('assets', t.assets, 'h-72')}
-					<p class="mt-3 text-xs text-muted-foreground">{t.assetsNote}</p>
-				</div>
-				<div class="min-w-0">
-					{@render chart('tactics', t.tactics, 'h-72')}
-					<p class="mt-3 text-xs text-muted-foreground">
-						<span class="tnum font-semibold text-foreground">{fmt(data.attackCoverage.with_technique)}</span> /
-						<span class="tnum font-semibold text-foreground">{fmt(data.summary.total_incidents)}</span>
-						{t.attackCoverage}. {t.attackNote}
-					</p>
-				</div>
-			</div>
-			<figure class="mt-10 min-w-0">
-				<figcaption class="mb-3 flex items-center justify-between gap-2">
-					<span class="text-sm font-semibold text-foreground">{t.techniques}</span>
-					{@render chartActions('techniques')}
-				</figcaption>
-				{@render techniqueTable(data, pageFrom, pageTo)}
-				<p class="mt-3 text-xs text-muted-foreground">{t.techniquesNote}</p>
-			</figure>
-		</section>
-
-		<!-- 04 · Evidence and sources -->
-		<section class="mt-16">
-			{@render marker('04', t.m3)}
-			<div class="grid gap-x-12 gap-y-10 sm:grid-cols-2">
-				<div class="min-w-0">
-					{@render chart('sourcesPer', t.sourcesPer, 'h-56')}
-					<p class="mt-3 text-xs text-muted-foreground">
-						{t.avgSources}: <span class="tnum font-semibold text-foreground">{data.evidencePerIncident.avg}</span> · {t.max} <span class="tnum font-semibold text-foreground">{data.evidencePerIncident.max}</span>
-					</p>
-				</div>
-				<div class="min-w-0">
-					{@render chart('strength', t.strength, 'h-56')}
-					<p class="mt-3 text-xs text-muted-foreground">
-						{t.archived}: <span class="tnum font-semibold text-foreground">{archivedPct}%</span> ({fmt(data.sourceCoverage.archived)} / {fmt(data.sourceCoverage.total_sources)}). {t.strengthNote}
-					</p>
-				</div>
-			</div>
-			<div class="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2">
-				<div class="min-w-0">
-					{@render chart('sourceMix', t.sourceMix, 'h-56')}
-					<p class="mt-3 text-xs text-muted-foreground">{t.sourceMixNote}</p>
-				</div>
-				<div class="min-w-0">
-					{@render chart('attributionBasis', t.attributionBasis, 'h-56')}
-					<p class="mt-3 text-xs text-muted-foreground">{t.attributionBasisNote}</p>
-				</div>
-			</div>
-			<div class="mt-10">
-				{@render chart('publishers', t.publishers, 'h-64')}
-			</div>
-			{#if data.visualDataset && data.visualDataset.incidents.length > 0}
-				<div class="mt-12 border-t border-border pt-10">
-					<SourcesUnitChart
-						evidence={data.visualDataset.evidence}
-						publishers={data.visualDataset.publishers}
-					/>
-				</div>
-				<div class="mt-12 border-t border-border pt-10">
-					<AttributionCrossHighlight incidents={data.visualDataset.incidents} />
-				</div>
-				<div class="mt-12 border-t border-border pt-10">
-					<CompletenessMatrix incidents={data.visualDataset.incidents} />
-				</div>
-			{/if}
-		</section>
-
-		<!-- 05 · Timeline and impact -->
-		<section class="mt-16">
-			{@render marker('05', t.m4)}
-			<div class="grid gap-x-12 gap-y-10 sm:grid-cols-2">
-				<figure class="min-w-0">
-					<figcaption class="mb-3 flex items-center justify-between gap-2">
-						<span class="text-sm font-semibold text-foreground">{t.lag}</span>
-						{@render chartActions('lag')}
-					</figcaption>
-					{#if data.timelineLag.median_days != null}
-						<p class="mb-4 text-sm text-muted-foreground">
-							{t.lagMedian}: <span class="tnum text-2xl font-semibold text-foreground">{fmt(data.timelineLag.median_days)}</span> {t.lagDays}
-							<span class="text-xs">· {fmt(data.timelineLag.comparable)} {t.lagNote}</span>
-						</p>
-					{/if}
-					<EChart {lang} option={chartOption('lag', data)} class="h-44" bind:chart={pageCharts.lag} onpointclick={applyChartClick} />
-				</figure>
-				{@render chart('affectedScope', t.affectedScope, 'h-56')}
-				<div class="min-w-0">
-					{@render chart('exposed', t.exposed, 'h-52')}
-					<p class="mt-3 text-xs text-muted-foreground">
-						{t.totalExposed}: <span class="tnum font-semibold text-foreground">{fmt(totalExposed)}</span> ({fmtCompact(totalExposed)}).
-					</p>
-				</div>
-				{@render chart('impactDimensions', t.impactDimensions, 'h-56')}
-				{@render chart('impact', t.impactInd, 'h-56')}
-			</div>
-			<div class="mt-10">
-				{@render chart('dataTypes', t.dataTypes, 'h-64')}
-			</div>
-			{#if data.visualDataset && data.visualDataset.incidents.length > 0}
-				<div class="mt-12 border-t border-border pt-10">
-					<CiaImpactGrids incidents={data.visualDataset.incidents} />
-				</div>
-				<div class="mt-12 border-t border-border pt-10">
-					<ServiceImpactBand incidents={data.visualDataset.incidents} />
-				</div>
-			{/if}
-		</section>
-
-		<!-- 06 · Response and disclosure -->
-		<section class="mt-16">
-			{@render marker('06', t.m5)}
-			<figure class="min-w-0">
-				<figcaption class="flex items-center justify-between gap-2 text-sm font-semibold text-foreground">
-					<span>{t.reportingDelay}</span>
-					{@render chartActions('reportingBox')}
-				</figcaption>
-				<p class="mt-1 mb-3 max-w-2xl text-xs text-muted-foreground">{t.reportingDelayNote}</p>
-				<EChart {lang} option={chartOption('reportingBox', data)} class="h-72" bind:chart={pageCharts.reportingBox} onpointclick={applyChartClick} />
-			</figure>
-			<div class="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
-				<div class="min-w-0">
-					{@render chart('response', t.response, 'h-64')}
-					<p class="mt-3 text-xs text-muted-foreground">
-						<span class="tnum font-semibold text-foreground">{respondedPct}%</span> {t.respShare} ({fmt(data.officialResponse.responded)} / {fmt(data.officialResponse.responded + data.officialResponse.no_response + data.officialResponse.unknown)}). {t.responseNote}
-					</p>
-				</div>
-				<figure class="min-w-0">
-					<figcaption class="mb-3 flex items-center justify-between gap-2">
-						<span class="text-sm font-semibold text-foreground">{t.responseDelayTitle}</span>
-						{@render chartActions('responseDelay')}
-					</figcaption>
-					<p class="mb-4 text-sm text-muted-foreground">
-						{t.responseDelayNote}: <span class="tnum text-2xl font-semibold text-foreground">{fmt(responseDelay.median)}</span> {t.lagDays}
-						<span class="text-xs">· {t.based} {fmt(responseDelay.n)} {t.respCases}</span>
-					</p>
-					<EChart {lang} option={chartOption('responseDelay', data)} class="h-44" bind:chart={pageCharts.responseDelay} onpointclick={applyChartClick} />
-				</figure>
-			</div>
-		</section>
-	</div>
-</main>
-
-<!-- Expanded chart: the same option builders over the modal's own range. -->
-{#snippet expandedBody(chartH: string)}
-	<div class="flex flex-wrap items-center justify-between gap-2">
-		<DateRangeFilter from={modalFrom} to={modalTo} {lang} onchange={setModalRange} />
-		{#if expanded}
-			{@const key = expanded}
-			<ShareMenu
-				{lang}
-				class="border border-border p-1.5"
-				onCopyLink={() => copyLinkFor(key, modalFrom, modalTo)}
-				onCopyImage={isEchartKey(key) ? () => copyImageFor(key, modalChart, modalFrom, modalTo) : undefined}
-			/>
-		{/if}
-	</div>
-	<div class={['mt-4 min-w-0 transition-opacity', modalLoading && 'opacity-50']}>
-		{#if expanded}
-			{@const key = expanded}
-			{#if isMatrixKey(key)}
-				{@render heatCells(matrixFor(key, modalSource), modalFrom, modalTo)}
-			{:else if key === 'techniques'}
-				<div class="max-h-[60vh] overflow-y-auto pr-1">
-					{@render techniqueTable(modalSource, modalFrom, modalTo)}
-				</div>
-			{:else}
-				<EChart
-					{lang}
-					option={chartOption(key, modalSource)}
-					class={chartH}
-					bind:chart={modalChart}
-					pointFilters={chartPointFilters(key, modalSource)}
-					onpointclick={(event) => applyChartClick(event, modalFrom, modalTo)}
-				/>
-			{/if}
-		{/if}
-	</div>
-{/snippet}
-
 {#if isDesktop.current}
 	<Dialog.Root bind:open={modalOpen}>
-		<Dialog.Content class="sm:max-w-5xl">
+		<Dialog.Content class={['flex max-h-[88svh] flex-col gap-4', expanded && (isCanvasKey(expanded) || isMatrixKey(expanded) || expanded === 'techniques') ? 'sm:max-w-5xl' : 'sm:max-w-2xl']}>
 			<Dialog.Header>
-				<Dialog.Title>{expanded ? chartTitles[expanded] : ''}</Dialog.Title>
+				<Dialog.Title class="pr-8 text-xl font-bold tracking-[-0.025em]">{expanded ? chartTitles[expanded] : ''}</Dialog.Title>
 			</Dialog.Header>
-			{@render expandedBody('h-[60vh]')}
+			<div class="-mx-3 min-h-0 overflow-y-auto overscroll-contain px-3 py-1">{@render expandedBody()}</div>
+		</Dialog.Content>
+	</Dialog.Root>
+	<Dialog.Root bind:open={filtersOpen}>
+		<Dialog.Content class="flex max-h-[88svh] flex-col gap-5 sm:max-w-2xl">
+			<Dialog.Header><Dialog.Title class="text-xl font-bold tracking-[-0.025em]">{t.filters}</Dialog.Title></Dialog.Header>
+			<div class="-mx-3 min-h-0 overflow-y-auto overscroll-contain px-3 py-1">{@render filterPanel()}</div>
+			<div class="border-t border-border pt-4">{@render filterFooter()}</div>
 		</Dialog.Content>
 	</Dialog.Root>
 {:else}
 	<Drawer.Root bind:open={modalOpen}>
 		<Drawer.Content>
-			<Drawer.Header class="text-left">
-				<Drawer.Title>{expanded ? chartTitles[expanded] : ''}</Drawer.Title>
-			</Drawer.Header>
-			<div class="overflow-y-auto px-4 pb-6">
-				{@render expandedBody('h-[45vh]')}
-			</div>
+			<Drawer.Header class="text-left!"><Drawer.Title class="text-xl font-bold tracking-[-0.025em]">{expanded ? chartTitles[expanded] : ''}</Drawer.Title></Drawer.Header>
+			<div class="min-h-0 overflow-y-auto overscroll-contain px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">{@render expandedBody()}</div>
+		</Drawer.Content>
+	</Drawer.Root>
+	<Drawer.Root bind:open={filtersOpen}>
+		<Drawer.Content>
+			<Drawer.Header class="text-left!"><Drawer.Title class="text-xl font-bold tracking-[-0.025em]">{t.filters}</Drawer.Title></Drawer.Header>
+			<div class="min-h-0 overflow-y-auto overscroll-contain px-4 pb-5">{@render filterPanel()}</div>
+			<div class="border-t border-border px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">{@render filterFooter()}</div>
 		</Drawer.Content>
 	</Drawer.Root>
 {/if}
 
 <style>
-	/* Heat grid cell tint: brand mixed into muted by the per-cell --heat ratio. */
-	[style*='--heat'] {
-		background: color-mix(in oklch, var(--brand) var(--heat), var(--muted));
+	/* Figures share one sheet, ruled by hairlines instead of boxed one by one. */
+	.sheet {
+		display: grid;
+		gap: 1px;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		border-radius: 18px;
+		background: var(--border);
+	}
+	.sheet > div {
+		min-width: 0;
+		background: var(--card);
+		padding: 1.5rem 1.125rem 1.75rem;
+	}
+	.figure-action {
+		display: flex;
+		width: 2.25rem;
+		height: 2.25rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: 8px;
+		color: var(--muted-foreground);
+		outline: none;
+		transition:
+			background-color 150ms ease,
+			color 150ms ease;
+	}
+	.figure-action:focus-visible,
+	.technique:focus-visible,
+	.crossings button:focus-visible {
+		box-shadow: 0 0 0 2px var(--ring);
+	}
+	.kpis {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin-top: 2.25rem;
+	}
+	.kpis > div {
+		min-width: 0;
+		padding-block: 1rem;
+	}
+	.kpis > div:nth-child(odd) {
+		padding-right: 1.25rem;
+	}
+	.kpis > div:nth-child(even) {
+		border-left: 1px solid var(--border);
+		padding-left: 1.25rem;
+	}
+	.kpis > div:nth-child(n + 3) {
+		border-top: 1px solid var(--border);
+	}
+	.kpis dt {
+		margin-bottom: 0.75rem;
+	}
+	.archived,
+	.dots {
+		height: 7px;
+		background: radial-gradient(circle closest-side, color-mix(in oklch, var(--foreground) 11%, transparent) 60%, transparent 74%) 0 0 / 7px 7px;
+	}
+	.archived {
+		display: block;
+		margin-top: 2.375rem;
+		margin-bottom: 0.75rem;
+	}
+	.archived::before,
+	.dots > span {
+		display: block;
+		width: max(7px, round(down, calc(var(--share) * 100%), 7px));
+		height: 7px;
+		background: radial-gradient(circle closest-side, var(--brand) 76%, transparent 88%) 0 0 / 7px 7px;
+		content: '';
+	}
+	.technique {
+		display: flex;
+		min-width: 0;
+		min-height: 3rem;
+		flex: 1;
+		align-items: center;
+		gap: 0.75rem;
+		border-radius: 8px;
+		text-align: left;
+		outline: none;
+		transition: color 150ms ease;
+	}
+	.technique[aria-pressed='true'] {
+		color: var(--brand);
+	}
+	.crossings {
+		display: flex;
+		gap: 0.375rem;
+		margin-top: 0.875rem;
+		overflow-x: auto;
+		padding: 2px;
+		scrollbar-width: none;
+	}
+	.crossings button {
+		min-height: 2.25rem;
+		flex-shrink: 0;
+		border-radius: 999px;
+		background: color-mix(in oklch, var(--foreground) 5%, transparent);
+		padding-inline: 0.875rem;
+		font-size: 13px;
+		font-weight: 500;
+		outline: none;
+		transition:
+			background-color 150ms ease,
+			color 150ms ease;
+	}
+	.crossings button[aria-pressed='true'] {
+		background: var(--primary);
+		font-weight: 600;
+		color: var(--primary-foreground);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.figure-action:hover {
+			background: var(--muted);
+			color: var(--foreground);
+		}
+		.technique:hover {
+			color: var(--brand);
+		}
+		.crossings button[aria-pressed='false']:hover {
+			background: color-mix(in oklch, var(--brand) 12%, transparent);
+		}
+	}
+	@media (pointer: coarse) {
+		.figure-action {
+			width: 2.75rem;
+			height: 2.75rem;
+		}
+		.crossings button {
+			min-height: 2.75rem;
+		}
+	}
+	@media (min-width: 768px) {
+		.sheet {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.sheet > .full {
+			grid-column: 1 / -1;
+		}
+		.sheet > div {
+			padding: 1.875rem 2rem 2.125rem;
+		}
+	}
+	@media (min-width: 640px) {
+		.kpis {
+			grid-auto-columns: minmax(0, 1fr);
+			grid-auto-flow: column;
+			grid-template-columns: none;
+		}
+		.kpis > div:nth-child(n) {
+			border-top: 0;
+			padding: 0 1.5rem;
+		}
+		.kpis > div + div {
+			border-left: 1px solid var(--border);
+		}
+		.kpis > div:first-child:nth-child(n) {
+			padding-left: 0;
+		}
+		.kpis > div:last-child:nth-child(n) {
+			padding-right: 0;
+		}
 	}
 </style>
