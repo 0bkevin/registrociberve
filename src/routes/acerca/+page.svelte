@@ -1,12 +1,18 @@
 <script lang="ts">
-	import { getContext } from 'svelte';
+	import { getContext, type Snippet } from 'svelte';
+	import type { Attachment } from 'svelte/attachments';
 	import { page } from '$app/state';
+	import { ArrowDownToLine, ChevronDown } from '@lucide/svelte';
 
+	import EvidenceSwatch from '$lib/components/registry/EvidenceSwatch.svelte';
+	import { TYPE_ORDER } from '$lib/components/registry/glyphs';
+	import PageHeader from '$lib/components/registry/PageHeader.svelte';
+	import TypeGlyph from '$lib/components/registry/TypeGlyph.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { ATTACK_NOTICE, DATA_LICENSE } from '$lib/data-license';
-	import { copy } from '$lib/i18n';
-	import { buildSeoTitle, createBreadcrumbJsonLd, localeFor } from '$lib/seo';
+	import { copy, EVIDENCE_LEVELS } from '$lib/i18n';
+	import { buildSeoTitle, createBreadcrumbJsonLd, localeFor, localizedPath } from '$lib/seo';
 
 	const ui = getContext<UIState>(UI_CONTEXT);
 	const t = $derived(copy(ui.lang));
@@ -18,22 +24,35 @@
 		])
 	);
 
-	const sectionNumber = (index: number) => String(index + 1).padStart(2, '0');
 	const primarySection = $derived(t.about.sections[0]);
 	const remainingSections = $derived(t.about.sections.slice(1));
 
+	// The two keys to reading any record come before the long form.
 	const outline = $derived([
 		...(primarySection ? [{ id: primarySection.id, title: primarySection.title }] : []),
 		{ id: 'summary', title: t.about.summaryTitle },
+		{ id: 'evidence-levels', title: t.about.evidenceGuideTitle },
+		{ id: 'categories', title: t.about.categoryGuideTitle },
 		...remainingSections.map((section) => ({ id: section.id, title: section.title })),
 		{ id: 'model', title: t.about.methodologyTitle },
-		{ id: 'categories', title: t.about.categoryGuideTitle },
-		{ id: 'evidence-levels', title: t.about.evidenceGuideTitle },
 		{ id: 'limits', title: t.about.limitationsTitle },
 		{ id: 'exports', title: t.about.exportsTitle },
 		{ id: 'references', title: t.about.referencesTitle },
 		{ id: 'author', title: t.about.authorTitle }
 	]);
+
+	let current = $state('');
+	/** Marks the section being read in the outline. */
+	const track: Attachment<HTMLElement> = (article) => {
+		const sections = [...article.querySelectorAll<HTMLElement>('section[id]')];
+		const update = () => {
+			const line = window.innerHeight * 0.3;
+			current = sections.findLast((section) => section.getBoundingClientRect().top <= line)?.id ?? sections[0]?.id ?? '';
+		};
+		update();
+		window.addEventListener('scroll', update, { passive: true });
+		return () => window.removeEventListener('scroll', update);
+	};
 
 	const references = [
 		{
@@ -127,270 +146,264 @@
 	structuredData={aboutStructuredData}
 />
 
-<main class="bg-background text-foreground">
-	<section class="border-b border-border">
-		<div class="mx-auto grid max-w-6xl gap-8 px-6 py-12 lg:grid-cols-[12rem_minmax(0,48rem)] lg:gap-14 lg:py-16">
-			<div class="text-xs leading-relaxed text-muted-foreground">
-				<p>
-					<span>{t.about.updatedLabel}</span>
-					<span aria-hidden="true"> · </span>
-					<span>{t.about.updatedDate}</span>
-				</p>
-			</div>
-			<header class="min-w-0">
-				<h1 class="text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
-					{t.about.heading}
-				</h1>
-				<p class="mt-6 max-w-[68ch] text-lg leading-relaxed text-muted-foreground">{t.about.lede}</p>
-			</header>
-		</div>
+{#snippet toc()}
+	<ol>
+		{#each outline as item (item.id)}
+			<li>
+				<a href="#{item.id}" class={['toc', current === item.id && 'here']} aria-current={current === item.id ? 'location' : undefined}>{item.title}</a>
+			</li>
+		{/each}
+	</ol>
+{/snippet}
+
+{#snippet section(id: string, title: string, content: Snippet)}
+	<section {id} class="scroll-mt-24">
+		<h2 class="text-[1.625rem] leading-[1.1] font-bold tracking-[-0.035em] text-balance sm:text-[2rem]">{title}</h2>
+		<div class="prose">{@render content()}</div>
 	</section>
+{/snippet}
 
-	<div class="mx-auto grid min-w-0 max-w-6xl gap-8 px-6 lg:grid-cols-[12rem_minmax(0,48rem)] lg:gap-14">
-		<nav class="hidden py-12 lg:block" aria-label={t.about.tocTitle}>
-			<div class="sticky top-24">
-				<p class="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.about.tocTitle}</p>
-				<ol class="mt-5 space-y-3">
-					{#each outline as item, index (item.id)}
-						<li>
-							<a
-								href={`#${item.id}`}
-								class="group flex gap-3 text-sm leading-snug text-muted-foreground transition-colors hover:text-foreground"
-							>
-								<span class="font-mono text-xs text-muted-foreground/70">{sectionNumber(index)}</span>
-								<span>{item.title}</span>
-							</a>
-						</li>
-					{/each}
-				</ol>
-			</div>
+<main class="bg-background pb-24 text-foreground">
+	<PageHeader title={t.about.heading} lead={t.about.lede}>
+		<p class="mt-5 text-sm text-muted-foreground">{t.about.updatedLabel}: {t.about.updatedDate}</p>
+	</PageHeader>
+
+	<div class="mx-auto mt-10 grid max-w-6xl gap-10 px-5 sm:mt-14 sm:px-6 lg:grid-cols-[17rem_minmax(0,46rem)] lg:justify-between lg:gap-16">
+		<nav class="hidden border-t border-border pt-8 lg:block" aria-label={t.about.tocTitle}>
+			<div class="sticky top-24 max-h-[calc(100svh-7rem)] overflow-y-auto">{@render toc()}</div>
 		</nav>
+		<details class="group rounded-[14px] border border-border bg-card lg:hidden">
+			<summary class="flex min-h-13 cursor-pointer list-none items-center justify-between rounded-[14px] px-4 font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+				{t.about.tocTitle}
+				<ChevronDown class="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+			</summary>
+			<div class="border-t border-border px-4 py-2">{@render toc()}</div>
+		</details>
 
-		<article class="min-w-0 py-12">
+		<article class="min-w-0 space-y-16 sm:space-y-20 lg:border-t lg:border-border lg:pt-8" {@attach track}>
 			{#if primarySection}
-				<section id={primarySection.id} class="scroll-mt-24 border-b border-border pb-10">
-					<p class="font-mono text-xs text-brand">{sectionNumber(0)}</p>
-					<h2 class="mt-2 text-2xl font-semibold tracking-tight">{primarySection.title}</h2>
-					<div class="mt-5 space-y-4">
-						{#each primarySection.paragraphs as paragraph}
-							<p class="text-base leading-relaxed text-foreground/90">{paragraph}</p>
-						{/each}
-					</div>
-				</section>
+				{#snippet primary()}{#each primarySection.paragraphs as paragraph (paragraph)}<p>{paragraph}</p>{/each}{/snippet}
+				{@render section(primarySection.id, primarySection.title, primary)}
 			{/if}
 
-			<section id="summary" class="scroll-mt-24 border-b border-border pb-10">
-				<p class="font-mono text-xs text-brand">{sectionNumber(primarySection ? 1 : 0)}</p>
-				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.summaryTitle}</h2>
-				<div class="mt-5 space-y-4">
-					{#each t.about.summaryParagraphs as paragraph}
-						<p class="text-base leading-relaxed text-foreground/90">{paragraph}</p>
-					{/each}
-				</div>
-			</section>
+			{#snippet summary()}{#each t.about.summaryParagraphs as paragraph (paragraph)}<p>{paragraph}</p>{/each}{/snippet}
+			{@render section('summary', t.about.summaryTitle, summary)}
 
-			{#each remainingSections as reportSection, index (reportSection.id)}
-				<section id={reportSection.id} class="scroll-mt-24 border-b border-border py-10">
-					<p class="font-mono text-xs text-brand">{sectionNumber(index + (primarySection ? 2 : 1))}</p>
-					<h2 class="mt-2 text-2xl font-semibold tracking-tight">{reportSection.title}</h2>
-					<div class="mt-5 space-y-4">
-						{#each reportSection.paragraphs as paragraph}
-							<p class="text-base leading-relaxed text-foreground/90">{paragraph}</p>
-						{/each}
-					</div>
-				</section>
+			{#snippet evidence()}
+				<p>{t.about.evidenceGuideLede}</p>
+				<dl class="guide">
+					{#each t.about.evidenceGuideRows as row, i (row.level)}
+						<div>
+							<dt><EvidenceSwatch level={EVIDENCE_LEVELS[i]} class="size-12 text-lg" /><span>{row.level.replace(/^[A-D] · /, '')}</span></dt>
+							<dd>{row.meaning}</dd>
+						</div>
+					{/each}
+				</dl>
+			{/snippet}
+			{@render section('evidence-levels', t.about.evidenceGuideTitle, evidence)}
+
+			{#snippet categories()}
+				<p>{t.about.categoryGuideLede}</p>
+				<dl class="guide">
+					{#each t.about.categoryGuideRows as row, i (row.category)}
+						<div>
+							<dt>
+								<TypeGlyph type={TYPE_ORDER[i]} class="w-12 shrink-0 text-brand" />
+								<a href={localizedPath(`/incidentes?type=${TYPE_ORDER[i]}`, ui.lang)} class="underline-offset-4 outline-none hover:text-brand hover:underline focus-visible:text-brand focus-visible:underline">{row.category}</a>
+							</dt>
+							<dd>{row.meaning}</dd>
+						</div>
+					{/each}
+				</dl>
+			{/snippet}
+			{@render section('categories', t.about.categoryGuideTitle, categories)}
+
+			{#each remainingSections as part (part.id)}
+				{#snippet paragraphs()}{#each part.paragraphs as paragraph (paragraph)}<p>{paragraph}</p>{/each}{/snippet}
+				{@render section(part.id, part.title, paragraphs)}
 			{/each}
 
-			<section id="model" class="scroll-mt-24 border-b border-border py-10">
-				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 1)}</p>
-				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.methodologyTitle}</h2>
-				<p class="mt-5 text-base leading-relaxed text-muted-foreground">{t.about.methodologyLede}</p>
+			{#snippet model()}
+				<p>{t.about.methodologyLede}</p>
+				<dl class="guide">
+					{#each t.about.methodologyRows as row (row.dimension)}
+						<div>
+							<dt>{row.dimension}</dt>
+							<dd>
+								{row.criterion}
+								<span class="mt-1.5 block text-[13px]"><span class="sr-only">{t.about.methodologyColumns.references}: </span>{row.references}</span>
+							</dd>
+						</div>
+					{/each}
+				</dl>
+			{/snippet}
+			{@render section('model', t.about.methodologyTitle, model)}
 
-				<div class="mt-7 max-w-full overflow-x-auto border-y border-border">
-					<table class="w-full min-w-[42rem] border-collapse text-sm">
-						<thead>
-							<tr class="border-b border-border text-left">
-								<th class="w-36 py-3 pr-5 font-semibold text-foreground">
-									{t.about.methodologyColumns.dimension}
-								</th>
-								<th class="py-3 pr-5 font-semibold text-foreground">
-									{t.about.methodologyColumns.criterion}
-								</th>
-								<th class="w-52 py-3 font-semibold text-foreground">
-									{t.about.methodologyColumns.references}
-								</th>
-							</tr>
-						</thead>
-						<tbody>
-							{#each t.about.methodologyRows as row (row.dimension)}
-								<tr class="border-b border-border last:border-b-0">
-									<td class="py-4 pr-5 font-medium align-top text-foreground">{row.dimension}</td>
-									<td class="py-4 pr-5 leading-relaxed align-top text-muted-foreground">{row.criterion}</td>
-									<td class="py-4 leading-relaxed align-top text-muted-foreground">{row.references}</td>
-								</tr>
-							{/each}
-						</tbody>
-					</table>
-				</div>
-			</section>
-
-			<section id="categories" class="scroll-mt-24 border-b border-border py-10">
-				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 2)}</p>
-				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.categoryGuideTitle}</h2>
-				<p class="mt-5 text-base leading-relaxed text-muted-foreground">{t.about.categoryGuideLede}</p>
-
-				<div class="mt-7 max-w-full overflow-x-auto border-y border-border">
-					<table class="w-full min-w-[40rem] border-collapse text-sm">
-						<thead>
-							<tr class="border-b border-border text-left">
-								<th class="w-52 py-3 pr-5 font-semibold text-foreground">
-									{ui.lang === 'es' ? 'Tipo' : 'Type'}
-								</th>
-								<th class="py-3 font-semibold text-foreground">
-									{ui.lang === 'es' ? 'Qué significa' : 'Meaning'}
-								</th>
-							</tr>
-						</thead>
-						<tbody>
-							{#each t.about.categoryGuideRows as row (row.category)}
-								<tr class="border-b border-border last:border-b-0">
-									<td class="py-4 pr-5 font-medium align-top text-foreground">{row.category}</td>
-									<td class="py-4 leading-relaxed align-top text-muted-foreground">{row.meaning}</td>
-								</tr>
-							{/each}
-						</tbody>
-					</table>
-				</div>
-			</section>
-
-			<section id="evidence-levels" class="scroll-mt-24 border-b border-border py-10">
-				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 3)}</p>
-				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.evidenceGuideTitle}</h2>
-				<p class="mt-5 text-base leading-relaxed text-muted-foreground">{t.about.evidenceGuideLede}</p>
-
-				<div class="mt-7 max-w-full overflow-x-auto border-y border-border">
-					<table class="w-full min-w-[40rem] border-collapse text-sm">
-						<thead>
-							<tr class="border-b border-border text-left">
-								<th class="w-52 py-3 pr-5 font-semibold text-foreground">
-									{ui.lang === 'es' ? 'Nivel' : 'Level'}
-								</th>
-								<th class="py-3 font-semibold text-foreground">
-									{ui.lang === 'es' ? 'Qué significa' : 'Meaning'}
-								</th>
-							</tr>
-						</thead>
-						<tbody>
-							{#each t.about.evidenceGuideRows as row (row.level)}
-								<tr class="border-b border-border last:border-b-0">
-									<td class="py-4 pr-5 font-medium align-top text-foreground">{row.level}</td>
-									<td class="py-4 leading-relaxed align-top text-muted-foreground">{row.meaning}</td>
-								</tr>
-							{/each}
-						</tbody>
-					</table>
-				</div>
-			</section>
-
-			<section id="limits" class="scroll-mt-24 border-b border-border py-10">
-				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 4)}</p>
-				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.limitationsTitle}</h2>
-				<ul class="mt-5 space-y-3">
-					{#each t.about.limitations as limitation}
-						<li class="flex gap-3 text-base leading-relaxed text-foreground/90">
-							<span class="mt-3 h-px w-5 shrink-0 bg-border" aria-hidden="true"></span>
-							<span>{limitation}</span>
-						</li>
+			{#snippet limits()}
+				<ul class="space-y-4">
+					{#each t.about.limitations as limitation (limitation)}
+						<li class="relative pl-6 before:absolute before:top-[0.65em] before:left-0 before:size-[7px] before:rounded-full before:bg-brand">{limitation}</li>
 					{/each}
 				</ul>
-			</section>
+			{/snippet}
+			{@render section('limits', t.about.limitationsTitle, limits)}
 
-			<section id="exports" class="scroll-mt-24 pt-10">
-				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 5)}</p>
-				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.exportsTitle}</h2>
-				<p class="mt-5 text-sm leading-relaxed text-muted-foreground">{t.about.exportsLede}</p>
-				<ul class="mt-6 space-y-3">
+			{#snippet exports()}
+				<p>{t.about.exportsLede}</p>
+				<ul class="!mt-7 grid gap-3">
 					{#each t.about.exportsItems as item (item.href)}
-						<li class="rounded-lg border border-border bg-card p-4">
-							<div class="flex flex-wrap items-baseline justify-between gap-2">
-								<a
-									href={item.href}
-									class="text-sm font-semibold text-brand underline decoration-border underline-offset-2 transition-colors hover:decoration-brand"
-								>
-									{item.label}
-								</a>
-								<span class="font-mono text-xs text-muted-foreground">{item.format}</span>
-							</div>
-							<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+						<li>
+							<a href={item.href} data-sveltekit-reload class="group flex items-start gap-4 rounded-[14px] border border-border bg-card p-4 outline-none transition-[border-color,box-shadow] duration-200 hover:border-brand/45 focus-visible:ring-2 focus-visible:ring-ring sm:p-5">
+								<span class="flex size-11 shrink-0 items-center justify-center rounded-[11px] bg-primary text-primary-foreground"><ArrowDownToLine class="size-5 transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" /></span>
+								<span class="min-w-0">
+									<span class="flex flex-wrap items-baseline gap-x-3">
+										<span class="text-[17px] font-bold tracking-[-0.02em] group-hover:text-brand">{item.label}</span>
+										<span class="font-mono text-xs text-muted-foreground">{item.format}</span>
+									</span>
+									<span class="mt-1 block text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">{item.description}</span>
+								</span>
+							</a>
 						</li>
 					{/each}
 				</ul>
-				<p class="mt-6 text-sm leading-relaxed text-foreground/90">
+				<p class="!mt-7">
 					{t.about.exportsLicense}
-					<a
-						href={DATA_LICENSE.url}
-						target="_blank"
-						rel="license noopener noreferrer"
-						class="font-semibold text-brand underline decoration-border underline-offset-2 transition-colors hover:decoration-brand"
-						>{t.about.exportsLicenseLink}</a
-					>.
+					<a href={DATA_LICENSE.url} target="_blank" rel="license noopener noreferrer" class="link">{t.about.exportsLicenseLink}</a>.
 				</p>
-				<p class="mt-4 text-xs leading-relaxed text-muted-foreground">{t.about.exportsNote}</p>
-				<p class="mt-2 text-xs leading-relaxed text-muted-foreground">
-					{t.about.exportsLicenseScope}
-					<span lang="en">{ATTACK_NOTICE}</span>
-				</p>
-			</section>
+				<p class="!text-sm text-muted-foreground">{t.about.exportsNote}</p>
+				<p class="!text-sm text-muted-foreground">{t.about.exportsLicenseScope} <span lang="en">{ATTACK_NOTICE}</span></p>
+			{/snippet}
+			{@render section('exports', t.about.exportsTitle, exports)}
 
-			<section id="references" class="scroll-mt-24 pt-10">
-				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 6)}</p>
-				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.referencesTitle}</h2>
-				<p class="mt-5 text-sm leading-relaxed text-muted-foreground">{t.about.referencesLede}</p>
-				<ol class="mt-7 space-y-4">
+			{#snippet bibliography()}
+				<p>{t.about.referencesLede}</p>
+				<ol class="!mt-7 space-y-4 text-[15px] leading-relaxed">
 					{#each references as ref (ref.id)}
-						<li id={`ref-${ref.id}`} class="pl-7 text-sm leading-relaxed text-foreground/90 [text-indent:-1.75rem]">
-							{ref.text}{' '}{#if ref.retrieved}{t.about.retrievedPrefix},{' '}{t.about.retrievedFrom}{' '}{/if}<a
-								href={ref.url}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="break-words text-brand underline decoration-border underline-offset-2 transition-colors hover:decoration-brand"
-							>
-								{ref.url}
-							</a>
+						<li id="ref-{ref.id}" class="scroll-mt-24 pl-7 [text-indent:-1.75rem]">
+							{ref.text}{' '}{#if ref.retrieved}{t.about.retrievedPrefix},{' '}{t.about.retrievedFrom}{' '}{/if}<a href={ref.url} target="_blank" rel="noopener noreferrer" class="link font-normal [overflow-wrap:anywhere]">{ref.url}</a>
 						</li>
 					{/each}
 				</ol>
-			</section>
+			{/snippet}
+			{@render section('references', t.about.referencesTitle, bibliography)}
 
-			<section id="author" class="mt-10 scroll-mt-24 border-t border-border pt-10">
-				<p class="font-mono text-xs text-brand">{sectionNumber(t.about.sections.length + 7)}</p>
-				<h2 class="mt-2 text-2xl font-semibold tracking-tight">{t.about.authorTitle}</h2>
-				<div class="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center">
-					<img
-						src="/author/kevin-bravo.avif"
-						alt={t.about.authorImageAlt}
-						width="96"
-						height="96"
-						loading="lazy"
-						decoding="async"
-						class="size-24 rounded-full border border-border object-cover"
-					/>
+			{#snippet author()}
+				<div class="flex flex-col gap-5 sm:flex-row sm:items-center">
+					<img src="/author/kevin-bravo.avif" alt={t.about.authorImageAlt} width="96" height="96" loading="lazy" decoding="async" class="size-24 rounded-full object-cover" />
 					<div>
-						<p class="text-base font-semibold text-foreground">
-							<span>{t.about.authorCredit} </span>
-							<a
-								href={t.about.authorWebsiteUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="text-brand underline decoration-border underline-offset-2 transition-colors hover:decoration-brand"
-							>
-								{t.about.authorName}
-							</a>
+						<p class="!text-lg font-bold tracking-[-0.02em]">
+							{t.about.authorCredit}
+							<a href={t.about.authorWebsiteUrl} target="_blank" rel="noopener noreferrer" class="link">{t.about.authorName}</a>
 						</p>
-						<p class="mt-2 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">{t.about.authorBio}</p>
+						<p class="!mt-1.5 max-w-[60ch] !text-[15px] text-muted-foreground">{t.about.authorBio}</p>
 					</div>
 				</div>
-			</section>
+			{/snippet}
+			{@render section('author', t.about.authorTitle, author)}
 		</article>
 	</div>
 </main>
+
+<style>
+	.toc {
+		position: relative;
+		display: flex;
+		min-height: 2.75rem;
+		align-items: center;
+		padding: 0.35rem 0 0.35rem 1.1rem;
+		font-size: 14.5px;
+		/* One weight in both states: a bolder current item could wrap and push the rest. */
+		font-weight: 500;
+		line-height: 1.3;
+		color: var(--muted-foreground);
+		outline: none;
+		transition: color 150ms ease;
+	}
+	.toc::before {
+		content: '';
+		position: absolute;
+		left: 2px;
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: color-mix(in oklch, var(--muted-foreground) 45%, transparent);
+		transition:
+			background-color 150ms ease,
+			scale 200ms var(--ease-out);
+	}
+	.toc:hover,
+	.toc:focus-visible,
+	.here {
+		color: var(--foreground);
+	}
+	.toc:focus-visible {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	.here::before {
+		scale: 1.6;
+		background: var(--brand);
+	}
+	.prose {
+		margin-top: 1.25rem;
+		max-width: 70ch;
+	}
+	.prose :global(p) {
+		font-size: 1.0625rem;
+		line-height: 1.7;
+		text-wrap: pretty;
+	}
+	.prose :global(p + p) {
+		margin-top: 1.1rem;
+	}
+	.prose :global(li) {
+		line-height: 1.65;
+	}
+	.guide {
+		margin-top: 1.75rem;
+		border-top: 1px solid var(--border);
+	}
+	.guide > div {
+		display: grid;
+		gap: 0.6rem 2rem;
+		border-bottom: 1px solid var(--border);
+		padding-block: 1.15rem;
+	}
+	.guide dt {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+		font-size: 1.0625rem;
+		font-weight: 700;
+		line-height: 1.25;
+		letter-spacing: -0.02em;
+	}
+	.guide dd {
+		font-size: 15px;
+		line-height: 1.6;
+		text-wrap: pretty;
+		color: var(--muted-foreground);
+	}
+	.link {
+		font-weight: 600;
+		color: var(--brand);
+		text-decoration: underline;
+		text-decoration-color: color-mix(in oklch, var(--brand) 35%, transparent);
+		text-underline-offset: 3px;
+	}
+	.link:hover {
+		text-decoration-color: currentColor;
+	}
+	@media (min-width: 640px) {
+		.guide > div {
+			grid-template-columns: 15rem minmax(0, 1fr);
+			align-items: center;
+		}
+	}
+	@media (min-width: 1024px) {
+		.toc {
+			min-height: 2rem;
+			font-size: 13.5px;
+		}
+	}
+</style>
