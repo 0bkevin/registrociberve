@@ -340,7 +340,6 @@ type Dict = {
 		madeBy: string;
 	};
 	error: {
-		stampLabel: string;
 		notFoundTitle: string;
 		notFoundBody: string;
 		genericTitle: string;
@@ -951,7 +950,6 @@ const es: Dict = {
 		madeBy: 'Hecho por'
 	},
 	error: {
-		stampLabel: 'Sin registro',
 		notFoundTitle: 'Esta página no está en el registro',
 		notFoundBody:
 			'La dirección que buscas no existe o cambió de lugar.',
@@ -1563,7 +1561,6 @@ const en: Dict = {
 		madeBy: 'Made by'
 	},
 	error: {
-		stampLabel: 'No record',
 		notFoundTitle: 'This page isn’t in the registry',
 		notFoundBody:
 			'The address you’re looking for doesn’t exist or has moved.',
