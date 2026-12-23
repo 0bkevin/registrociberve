@@ -82,17 +82,12 @@
 
 <div bind:this={top} class="scroll-mt-24">
 	<RecordSection id="incidentes" title={l.t.incident.linkedIncidents}>
-		{#snippet aside()}
-			{#if incidents.length >= CONTROLS_FROM || filters.active}
-				<p class="tnum pb-1 text-sm text-muted-foreground" aria-live="polite">{l.t.directory.resultCount(found.length, incidents.length)}</p>
-			{/if}
-		{/snippet}
 		{#if incidents.length >= CONTROLS_FROM || filters.active}
-			<div class="mb-4 flex flex-col gap-2 lg:flex-row lg:items-center">
+			<div class="mb-3 flex flex-col gap-2 lg:flex-row lg:items-center">
 				<SearchField bind:value={filters.search} label={omit === 'victim' ? l.t.incident.filterSearchActors : l.t.incident.filterSearchTargets} class="lg:flex-1" />
 				<div class="flex flex-wrap items-center gap-2">
 					{#each menus as menu (menu.key)}
-						{#if menu.options.length > 1 || filters.list(menu.key).length}
+						{#if menu.options.length > 1}
 							<FilterMenu label={menu.label} options={menu.options} selected={filters.list(menu.key)} onchange={(v) => filters.set(menu.key, v)} />
 						{/if}
 					{/each}
@@ -108,7 +103,10 @@
 					/>
 				</div>
 			</div>
-			{#if chips.length}<div class="mb-5"><FilterChips {chips} onclear={() => filters.clear()} /></div>{/if}
+			<div class="mb-4 flex min-h-8 flex-wrap items-center gap-x-4 gap-y-2">
+				<p class="tnum text-sm text-muted-foreground" aria-live="polite">{l.t.directory.resultCount(found.length, incidents.length)}</p>
+				<FilterChips {chips} onclear={() => filters.clear()} />
+			</div>
 		{/if}
 
 		{#if visible.length}

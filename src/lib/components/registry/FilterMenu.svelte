@@ -51,15 +51,26 @@
 		]}
 		aria-label={selected.length ? `${label}: ${selected.length === 1 ? summary : l.L(`${selected.length} seleccionados`, `${selected.length} selected`)}` : label}
 	>
-		<span class="truncate">{selected.length ? summary : label}</span>
-		<ChevronDown class={['size-3.5 shrink-0 opacity-60 transition-transform duration-150', open && 'rotate-180']} aria-hidden="true" />
+		<!-- Same width with or without a selection, so nothing moves under the open menu. -->
+		<span class="truncate">{label}</span>
+		<span class="flex size-[18px] shrink-0 items-center justify-center" aria-hidden="true">
+			{#if selected.length}
+				<span class="tnum flex size-full items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground">{selected.length}</span>
+			{:else}
+				<ChevronDown class={['size-3.5 opacity-60 transition-transform duration-150', open && 'rotate-180']} />
+			{/if}
+		</span>
 	</Popover.Trigger>
 	<Popover.Portal>
 		<Popover.Content
 			sideOffset={6}
 			align="start"
 			collisionPadding={12}
-			class="menu-pop z-[60] flex max-h-[min(26rem,var(--bits-popover-content-available-height))] w-72 max-w-[calc(100vw-1.5rem)] flex-col rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-xl outline-none"
+			class={[
+				'menu-pop z-[60] flex max-h-[min(26rem,var(--bits-popover-content-available-height))] w-72 max-w-[calc(100vw-1.5rem)] flex-col rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-xl outline-none',
+				// A searchable list keeps its height while it is being narrowed.
+				options.length > 10 && 'h-[26rem]'
+			]}
 		>
 			{#if options.length > 10}
 				<label class="relative mb-1 block shrink-0">

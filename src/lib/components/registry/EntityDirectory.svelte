@@ -134,11 +134,15 @@
 </PageHeader>
 
 <section bind:this={results} class="mx-auto max-w-6xl scroll-mt-20 px-5 pt-10 sm:px-6 sm:pt-12">
-	<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-border pb-3">
-		<p class="tnum text-lg font-bold tracking-[-0.02em]" aria-live="polite">
-			{count(shown.length)}
-			{#if shown.length !== items.length}<span class="text-sm font-medium tracking-normal text-muted-foreground">{l.L('de', 'of')} {l.fmt(items.length)}</span>{/if}
-		</p>
+	<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-b border-border pb-3 sm:gap-x-6">
+		<!-- On a phone the chips go below the controls, which stay put. -->
+		<div class="flex min-h-9 min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2 max-sm:contents">
+			<p class="tnum text-lg leading-tight font-bold tracking-[-0.02em] max-sm:min-h-[2.65rem] max-sm:min-w-0 max-sm:flex-1 max-sm:content-center" aria-live="polite">
+				{count(shown.length)}
+				{#if shown.length !== items.length}<span class="max-sm:block text-sm font-medium tracking-normal text-muted-foreground">{l.L('de', 'of')} {l.fmt(items.length)}</span>{/if}
+			</p>
+			<FilterChips {chips} class="max-sm:order-last max-sm:w-full" onclear={() => filters.clear()} />
+		</div>
 		<div class="-mr-2.5 ml-auto">
 			<SelectMenu
 				label={l.t.directory.sort}
@@ -150,7 +154,6 @@
 				bind:value={filters.sort}
 			/>
 		</div>
-		{#if chips.length}<div class="w-full"><FilterChips {chips} onclear={() => filters.clear()} /></div>{/if}
 	</div>
 
 	{#if visible.length}

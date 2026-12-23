@@ -163,10 +163,10 @@
 						'relative rounded-md px-2.5 py-2 text-[13px] tracking-tight whitespace-nowrap transition-colors outline-none focus-visible:ring-2 lg:px-3',
 						solid
 							? active || pending
-								? 'font-bold text-foreground focus-visible:ring-ring'
+								? 'font-semibold text-foreground focus-visible:ring-ring'
 								: 'font-semibold text-muted-foreground hover:text-foreground focus-visible:ring-ring'
 							: active || pending
-								? 'font-bold text-hero-foreground focus-visible:ring-hero-foreground'
+								? 'font-semibold text-hero-foreground focus-visible:ring-hero-foreground'
 								: 'font-semibold text-hero-muted hover:text-hero-foreground focus-visible:ring-hero-foreground'
 					]}
 				>

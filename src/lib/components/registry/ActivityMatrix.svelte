@@ -81,9 +81,7 @@
 </div>
 <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-muted-foreground">
 	{#each levels as level (level)}<li class="flex items-center gap-1.5"><i data-evidence={level} aria-hidden="true"></i>{evidenceLevelLabel(level, l.lang)}</li>{/each}
-	{#if types.length || years.length}
-		<li class="ml-auto"><a href="#incidentes" class="font-semibold text-brand outline-none hover:underline focus-visible:underline">{l.L('Ver los incidentes filtrados', 'See the filtered incidents')}</a></li>
-	{/if}
+	<li class={['ml-auto', !types.length && !years.length && 'invisible']}><a href="#incidentes" class="font-semibold text-brand outline-none hover:underline focus-visible:underline">{l.L('Ver los incidentes filtrados', 'See the filtered incidents')}</a></li>
 	{#if undated}<li>{l.L(`${undated} sin fecha`, `${undated} undated`)}</li>{/if}
 </ul>
 
