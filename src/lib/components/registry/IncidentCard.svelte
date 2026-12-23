@@ -465,6 +465,7 @@
 		.cover,
 		.body {
 			display: contents;
+			overflow: visible;
 		}
 		.cover :global(.motif) {
 			width: 3rem;
