@@ -77,6 +77,11 @@
 			url: 'https://cyberconflicts.protect.ngo/faq/data-and-methodology'
 		},
 		{
+			id: 'edwards-2015',
+			text: 'Edwards, B., Hofmeyr, S., & Forrest, S. (2015). Hype and heavy tails: A closer look at data breaches. Workshop on the Economics of Information Security (WEIS).',
+			url: 'https://www.cs.unm.edu/~forrest/publications/weis-data-breaches-15.pdf'
+		},
+		{
 			id: 'eu-nis2',
 			text: 'European Parliament & Council of the European Union. (2022). Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union (NIS 2 Directive). Official Journal of the European Union, L 333.',
 			url: 'https://eur-lex.europa.eu/eli/dir/2022/2555/oj'
@@ -129,6 +134,11 @@
 			id: 'oasis-stix',
 			text: 'OASIS. (2021). STIX Version 2.1 (OASIS Standard).',
 			url: 'https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html'
+		},
+		{
+			id: 'prc-midyear',
+			text: 'Privacy Rights Clearinghouse. (2026). 2026 Midyear Data Breach Report.',
+			url: 'https://privacyrights.org/sites/default/files/pdfs/2026-Midyear-Data-Breach-Report.pdf'
 		},
 		{
 			id: 'veris',

@@ -713,6 +713,7 @@ const es: Dict = {
 				title: 'Impacto',
 				paragraphs: [
 					'El impacto se registra por dimensión. El esquema distingue confidencialidad, integridad, disponibilidad, datos, personas, sistemas, dinero y disponibilidad del servicio. También conserva conteos, tipos de datos expuestos, tipos de archivos, sistemas afectados, identificadores Common Vulnerabilities and Exposures (CVE) y una descripción de impacto cuando la fuente lo permite. Esta separación evita que una etiqueta general oculte el efecto real del incidente (Agrafiotis et al., 2018).',
+					'La cantidad de datos expuestos se guarda con quién la da: el afectado o una autoridad la confirma, un tercero que tuvo los datos la cuenta, o alguien la reclama. Las tres nunca se suman entre sí. Cada cifra lleva la cita que la sostiene, y los gigabytes no se convierten en registros. Un registro es una fila de datos, no una persona, y varios reclamos pueden repetir los mismos datos: por eso el total reclamado se da también contando una sola vez los que describen la misma base o población. El valor típico es la mediana, porque unos pocos reclamos enormes mueven cualquier promedio (Edwards et al., 2015; Privacy Rights Clearinghouse, 2026).',
 					'El registro no publica un nivel compuesto de severidad. El National Cyber Incident Scoring System (NCISS) de la Cybersecurity and Infrastructure Security Agency (CISA) requiere información interna de la víctima, como el impacto funcional, el impacto sobre la información o la recuperabilidad, que las fuentes públicas rara vez aportan. Por eso sólo se muestra el impacto observable: el alcance afectado y si se afectó un servicio crítico (Cybersecurity and Infrastructure Security Agency, n.d.).'
 				]
 			},
@@ -890,7 +891,7 @@ const es: Dict = {
 			'El registro usa fuentes públicas. Cuando la evidencia es insuficiente, el campo queda como desconocido o con baja confianza.',
 			'El nivel de evidencia describe las fuentes públicas disponibles, no la verdad técnica del incidente. Un reconocimiento oficial confirma que la víctima o la autoridad admite el hecho, no su causa ni su autoría.',
 			'Las técnicas ATT&CK sólo se registran cuando una fuente describe el método. Su ausencia no significa que no se haya usado.',
-			'Los activos, las técnicas, las campañas y los efectos secundarios se codificaron con modelos de inteligencia artificial, con validación automática de cada cita textual y una adjudicación documentada que también hizo una inteligencia artificial. La fiabilidad entre codificadores humanos todavía no se ha medido.',
+			'Los activos, las técnicas, las campañas, los efectos secundarios y las cantidades de datos se codificaron con modelos de inteligencia artificial, con validación automática de cada cita textual y una adjudicación documentada que también hizo una inteligencia artificial. La fiabilidad entre codificadores humanos todavía no se ha medido.',
 			'La atribución se mantiene separada del incidente. Un reclamo del actor, una declaración de la víctima y una evaluación técnica conservan pesos probatorios distintos.'
 		],
 		exportsTitle: 'Datos abiertos y exportación',
@@ -1324,6 +1325,7 @@ const en: Dict = {
 				title: 'Impact',
 				paragraphs: [
 					'Impact is recorded by dimension. The schema distinguishes confidentiality, integrity, availability, data, people, systems, money, and service availability. It also keeps counts, exposed data types, file types, affected systems, Common Vulnerabilities and Exposures (CVE) identifiers, and an impact description when the source supports one. This separation prevents a general label from hiding the actual effect of the incident (Agrafiotis et al., 2018).',
+					'The amount of exposed data is stored with who gives it: the affected party or an authority confirms it, a third party that had the data counts it, or someone claims it. The three are never added together. Each figure carries the quote that supports it, and gigabytes are not converted into records. A record is a row of data, not a person, and several claims may repeat the same data: the claimed total is therefore also given counting only once those that describe the same database or population. The typical value is the median, because a few huge claims move any average (Edwards et al., 2015; Privacy Rights Clearinghouse, 2026).',
 					'The registry does not publish a composite severity level. The Cybersecurity and Infrastructure Security Agency (CISA) National Cyber Incident Scoring System (NCISS) requires information internal to the victim, such as functional impact, information impact, or recoverability, that public sources rarely provide. Only observable impact is shown: the affected scope and whether a critical service was affected (Cybersecurity and Infrastructure Security Agency, n.d.).'
 				]
 			},
@@ -1501,7 +1503,7 @@ const en: Dict = {
 			'The registry uses public sources. When evidence is insufficient, the field remains unknown or low confidence.',
 			'The evidence level describes the public sources available, not the technical truth of the incident. An official acknowledgement confirms that the victim or authority admits the event, not its cause or attribution.',
 			'ATT&CK techniques are recorded only when a source describes the method. Their absence does not mean none was used.',
-			'Assets, techniques, campaigns, and secondary effects were coded with artificial intelligence models, with automatic validation of every verbatim quote and a documented adjudication, also made by artificial intelligence. Reliability between human coders has not yet been measured.',
+			'Assets, techniques, campaigns, secondary effects, and amounts of data were coded with artificial intelligence models, with automatic validation of every verbatim quote and a documented adjudication, also made by artificial intelligence. Reliability between human coders has not yet been measured.',
 			'Attribution remains separate from the incident. An actor claim, a victim statement, and a technical assessment carry different evidentiary weight.'
 		],
 		exportsTitle: 'Open data and exports',
