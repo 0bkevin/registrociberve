@@ -113,6 +113,11 @@ Notes:
 - `evidence_level_reason` is one or two plain sentences in Spanish (with an
   English translation) naming the strongest source class, e.g. "La alcaldía
   confirmó la caída del portal; la autoría sólo consta en la reivindicación."
+- The scale is the registry's own. It adapts the certainty levels of the
+  CyberPeace Institute (confirmed, probable, possible) and differs in three ways:
+  the victim's words quoted by an outlet are `confirmed` here and probable
+  there; claims without proof are published here as `claimed`, while that
+  database leaves them out; and `disputed` has no equivalent there.
 - The derived checks: `confirmed` requires ≥1 `victim_or_authority` source;
   `corroborated` requires ≥1 `independent` or `victim_or_authority` source;
   `disputed` requires ≥1 `victim_or_authority` or `independent` source.
@@ -302,7 +307,7 @@ One row per incident, basis and unit. The full coding instructions are in
 | `unit` | `records` (rows, lines, entries), `people`, `accounts` or `files`. |
 | `amount` | Size of the whole data set, never of a sample. When the seller separates the size of the source from what was taken, what was taken. |
 | `in_total` | False when the amount includes other countries or its meaning is unclear. |
-| `overlap_group` | Incidents that describe the same database or population, so they may hold the same data. It states a possibility, not a proven link. |
+| `overlap_group` | Incidents that describe the same database or population, so they may hold the same data. It states a possibility, not a proven link. Claims about the same institution share a group unless the records show that the data are different. |
 
 Rules:
 
@@ -311,13 +316,22 @@ Rules:
   confirm the actor's amount: Cashea confirmed the first, not the second.
 - For a total, each incident counts with its largest amount that is not a
   number of files. The claimed total is published in two ways: in full, and
-  counting only the largest incident of each overlap group.
-- A total is a number of records, never of people. The typical size is the
-  median, not the mean.
+  counting only the largest incident of each overlap group. The site also says
+  what remains without the largest claim.
+- Incidents at level D (disputed) never enter a total. A claim that the victim
+  denies in an incident of another level stays in the claimed total, and the
+  record says that it was denied.
+- A total is a number of records, never of people, even when some of its claims
+  count people or accounts. Only the amount of a single incident keeps its unit.
+  The typical size is the median, not the mean.
 
 `exfiltration_claimed` is true when someone says that data were taken, published
 or offered. A listing on an extortion site, or a phishing page that asks for
 data, does not say so by itself. `exfiltration_confirmed` is true when the
-victim or an authority says that outsiders obtained **or saw** data, which is
-what VERIS calls a confirmed disclosure; the public site calls it "exposición
-confirmada", not theft.
+victim or an authority says that outsiders obtained **or saw** data. The public
+site calls it "exposición confirmada por el afectado o una autoridad", not theft.
+This is stricter than `data_disclosure = Yes` in VERIS, which only needs some
+indication that an outsider accessed the data, whoever reports it.
+
+The three bases and the overlap groups are the registry's own: no standard says
+how to add up data that are only claimed to be stolen.

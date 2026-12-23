@@ -13,16 +13,27 @@ incidents). **It has not been published to Appwrite.**
 
 | Basis | Incidents | Records | Counting possible repeats once |
 |---|---|---|---|
-| Claimed | 107 | 597,696,192 | 331,039,111 |
+| Claimed | 107 | 597,696,192 | 331,017,211 |
 | Counted by a third party | 4 | 26,591,696 | 26,591,696 |
 | Confirmed by the victim or an authority | 1 | 30,000 | 30,000 |
 
 - The median claim is 280,000 records. The ten largest are 65 % of the total.
+- Cashea's 79,006,942 alone are 24 % of the total without repeats: 252,010,269
+  remain without them. The company confirmed the theft, not that amount. The site
+  shows both totals.
+- The INTT denies the theft of the 10 million claimed on 2026-12-22. They are in
+  the full claimed total, because claimed does not mean true. The total without
+  repeats does not change, since another INTT claim is larger.
+- 90 of the 107 claims count records, 13 people and 4 accounts. They are added as
+  records: 89 % of the total comes from claims that do count records.
 - Ten claims about the national identity registers add up to 243 million, some
   eight times the population of Venezuela (about 28.6 million in 2026, UN
   estimate). That is why the full sum cannot be read as people.
-- The only confirmed amount is Yummy's: names and photos of about 30,000 drivers.
+- The only confirmed amount is Yummy's: names and photos of about 30,000 drivers,
+  so people and not rows.
 - Seven figures stay out of every total, and thirteen count files.
+- 15 of the 144 quotes come from the registry's own description or impact text,
+  not from a stored source. They hold 0.7 % of the claimed total.
 
 | Flag | Before | After |
 |---|---|---|
@@ -49,16 +60,27 @@ not that they were extracted.
    it; no person has coded or reviewed these figures, and the agreement above is
    not a measure of reliability between human coders.
 
-Why it is built this way:
+No standard says how to add up data that are only claimed to be stolen. The three
+bases and the overlap groups are the registry's own. What they take from others:
 
 - Privacy Rights Clearinghouse counts, for each event, the largest amount
   reported, warns that its figures are exposures and not unique people, and
   gives its 2026 total with and without one claim that nobody has verified
   ([report](https://privacyrights.org/sites/default/files/pdfs/2026-Midyear-Data-Breach-Report.pdf)).
 - VERIS separates confirmed from potential disclosure and warns against double
-  counting ([attributes](https://verisframework.org/attributes.html)).
+  counting ([attributes](https://verisframework.org/attributes.html)). The
+  registry is stricter: VERIS only needs some indication that an outsider
+  accessed the data, whoever reports it, while here the victim or an authority
+  must acknowledge it. The four incidents counted by a third party could be
+  confirmed disclosures in VERIS.
 - Edwards, Hofmeyr and Forrest use the median because breach sizes have a heavy
-  tail ([WEIS 2015](https://www.cs.unm.edu/~forrest/publications/weis-data-breaches-15.pdf)).
+  tail ([Journal of Cybersecurity, 2016](https://doi.org/10.1093/cybsec/tyw003);
+  read in the [WEIS 2015 draft](https://www.cs.unm.edu/~forrest/publications/weis-data-breaches-15.pdf)).
+
+**Overlap groups.** Claims about the same institution share a group unless the
+records show that they describe different data. The two CICPC claims stay apart:
+one is a staff list of 25,200 and the other 22.6 million names and phones, which
+cannot be its staff.
 
 ## Limits
 
