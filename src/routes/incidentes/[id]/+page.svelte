@@ -1,17 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { getContext } from 'svelte';
-	import {
-		ArrowLeft,
-		CalendarDays,
-		Clock,
-		ExternalLink,
-		Flag,
-		Globe,
-		Info,
-		ShieldAlert,
-		User
-	} from '@lucide/svelte';
+	import { getContext, onMount, tick } from 'svelte';
+	import { ArrowUpRight, Check, Globe } from '@lucide/svelte';
 
 	import ChipList from '$lib/components/ChipList.svelte';
 	import EntityMark from '$lib/components/EntityMark.svelte';
@@ -21,6 +11,12 @@
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
 	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
 	import { registryCopy, registryReasonLabel, type RegistryStatus } from '$lib/registry';
+	import { Button } from '$lib/components/ui/button/index.js';
+	import CiteRecord from '$lib/components/registry/CiteRecord.svelte';
+	import RecordHero from '$lib/components/registry/RecordHero.svelte';
+	import RecordSection from '$lib/components/registry/RecordSection.svelte';
+	import SourceCard, { type RecordSource } from '$lib/components/registry/SourceCard.svelte';
+	import TypeGlyph from '$lib/components/registry/TypeGlyph.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
@@ -40,7 +36,6 @@
 		evidenceLevelLabel,
 		evidenceLevelLetter,
 		evidenceOriginLabel,
-		evidenceRoleLabel,
 		eventTypeLabel,
 		formatDate,
 		incidentCategoryLabel,
@@ -51,7 +46,6 @@
 		orgTypeLabel,
 		sectorLabel,
 		rsitTypeLabel,
-		sourceTypeLabel,
 		typeLabel,
 		victimKindLabel
 	} from '$lib/i18n';
@@ -190,22 +184,7 @@
 				integrity_impacted: boolean | null;
 				availability_impacted: boolean | null;
 			};
-			sources: {
-				id: string;
-				url: string | null;
-				title: string | null;
-				publisher_site: string | null;
-				archived_url: string | null;
-				published_at: string | null;
-				published_at_raw: string | null;
-				source_type: string | null;
-				evidence_role: string | null;
-				evidence_origin: string | null;
-				certainty: string | null;
-				supported_claims: string[];
-				uncertainty_explanation: string | null;
-				relevance_explanation: string | null;
-			}[];
+			sources: RecordSource[];
 			verification: {
 				best_source_url: string | null;
 				missing_evidence: string[];
@@ -300,20 +279,13 @@
 		record.assets.filter((asset) => asset.evidence_quote || asset.source_id || asset.evidence_location)
 	);
 
-	// The impact section opens when there is any figure, summary, or descriptor.
-	const hasImpact = $derived(
-		impactDetails.length > 0 ||
-			!!record.impact.impact_summary ||
-			record.impact.leaked_record_count != null ||
-			record.impact.affected_people_count != null
-	);
 	const yesNo = (value: boolean | null | undefined) =>
 		value == null ? t.incident.unknown : value ? (lang === 'es' ? 'Sí' : 'Yes') : 'No';
 
 	// Section labels for the classification & severity block, kept inline in the
 	// same es/en pattern the page already uses for detail and share labels.
 	const analysisLabels = $derived({
-		classification: lang === 'es' ? 'Clasificación e impacto' : 'Classification & impact',
+		classification: lang === 'es' ? 'Clasificación técnica' : 'Technical classification',
 		category: lang === 'es' ? 'Clase RSIT' : 'RSIT class',
 		subtype: lang === 'es' ? 'Tipo RSIT' : 'RSIT type',
 		evidence: lang === 'es' ? 'Evidencia' : 'Evidence',
@@ -362,7 +334,52 @@
 				: null
 	);
 
-	const hasSeverityDetail = $derived(severityRows.length > 0);
+	const hasImpactPanel = $derived(
+		compromisedProps.length > 0 ||
+			!!exfiltrationState ||
+			record.impact.service_disrupted === true ||
+			severityRows.length > 0 ||
+			record.impact.cve_ids.length > 0
+	);
+	// The registry's ink rule: the field behind the record follows its evidence.
+	const tone = $derived(
+		(['confirmed', 'corroborated', 'disputed'] as const).find((level) => level === record.incident.evidence_level) ?? 'claimed'
+	);
+	// Where the evidence comes from, strongest origin first.
+	const ORIGINS = ['victim_or_authority', 'independent', 'actor', 'relay', 'context', 'unknown'];
+	const origins = $derived(
+		ORIGINS.map((key) => ({
+			key,
+			sources: record.sources.map((source, i) => ({ id: source.id, n: i + 1, origin: source.evidence_origin ?? 'unknown' })).filter((s) => s.origin === key)
+		})).filter((o) => o.sources.length > 0)
+	);
+	const L = (es: string, en: string) => (lang === 'es' ? es : en);
+
+	// Long source lists open folded. A citation can point into the folded part, so
+	// following one unfolds the list and brings its card into view.
+	const FOLD = 6;
+	let allSources = $state(false);
+	let cited = $state('');
+	const shownSources = $derived(
+		allSources || record.sources.length <= FOLD + 1 ? record.sources : record.sources.slice(0, FOLD)
+	);
+	async function followCitation() {
+		cited = decodeURIComponent(location.hash.replace('#source-', ''));
+		if (!record.sources.some((source) => source.id === cited) || shownSources.some((source) => source.id === cited)) return;
+		allSources = true;
+		await tick();
+		document.getElementById(`source-${cited}`)?.scrollIntoView();
+	}
+	onMount(followCitation);
+
+	// The impact section opens when there is any figure, summary, or descriptor.
+	const hasImpact = $derived(
+		hasImpactPanel ||
+			impactDetails.length > 0 ||
+			!!record.impact.impact_summary ||
+			record.impact.leaked_record_count != null ||
+			record.impact.affected_people_count != null
+	);
 	const hasClassification = $derived(
 		!!record.incident.incident_category || !!record.incident.classification_rationale
 	);
@@ -375,12 +392,7 @@
 	const hasAnalysis = $derived(
 		hasClassification ||
 			hasAssetsOrCampaigns ||
-			techniques.length > 0 ||
-			hasSeverityDetail ||
-			compromisedProps.length > 0 ||
-			!!exfiltrationState ||
-			record.impact.service_disrupted === true ||
-			record.impact.cve_ids.length > 0
+			techniques.length > 0
 	);
 
 	const additionalVictims = $derived(record.additional_victims ?? []);
@@ -524,202 +536,223 @@
 	robots={outsideRegistry ? 'noindex, follow' : undefined}
 />
 
-<main class="bg-background text-foreground">
-	<div class="mx-auto max-w-6xl px-6 py-6 sm:py-10">
-		<div class="flex items-center justify-between gap-4">
-			<a
-				href={outsideRegistry ? `/reclamos?lang=${lang}` : `/incidentes?lang=${lang}`}
-				class="group inline-flex min-w-0 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:underline"
-			>
-				<ArrowLeft class="size-4 shrink-0 transition-transform group-hover:-translate-x-0.5" />
-				<span class="truncate">{outsideRegistry ? registry.title : t.incident.back}</span>
-			</a>
-			<RecordShareMenu lang={lang} title={shareTitle} text={seoDescription} url={shareUrl} image={shareImage} />
-		</div>
+<svelte:window onhashchange={followCitation} />
 
-		<!-- Full-width header: the title and lede run edge to edge across the page. -->
+<main class="bg-background pb-24 text-foreground">
+	<RecordHero
+		{tone}
+		back={outsideRegistry
+			? { href: localizedPath('/reclamos', lang), label: registry.title }
+			: { href: localizedPath('/incidentes', lang), label: t.incident.back }}
+	>
+		{#snippet actions()}
+			<RecordShareMenu {lang} title={shareTitle} text={seoDescription} url={shareUrl} image={shareImage} />
+		{/snippet}
+		{#snippet art()}
+			<TypeGlyph type={record.incident.incident_type} outline={tone === 'claimed' || tone === 'disputed'} />
+		{/snippet}
+
+		<p class="flex min-h-[3.9rem] flex-wrap content-start items-center gap-x-3 gap-y-2 pr-20 text-sm font-semibold text-brand md:min-h-0 md:pr-0">
+			{typeLabel(record.incident.incident_type, lang)}
+			<EvidenceBadge level={record.incident.evidence_level} {lang} size="md" />
+		</p>
+		<h1 class="headline">{record.incident.title ?? L('Incidente sin título', 'Untitled incident')}</h1>
+
+		<!-- Who and whom, in the same form the cards use. -->
+		<div class="parties">
+			{#snippet party(name: string, role: string, href: string | null, logo: string | null, brand: boolean, extra: number, known: boolean)}
+				<svelte:element this={href ? 'a' : 'div'} {href} class={['party', href && 'linked']}>
+					<EntityMark name={known ? name : null} src={logo} size="md" tone={brand ? 'brand' : 'neutral'} loading="eager" />
+					<span class="min-w-0">
+						<span class="block text-[13px] text-muted-foreground">{role}</span>
+						<span class="party-name">{name}{extra > 0 ? L(` y ${extra} más`, ` and ${extra} more`) : ''}</span>
+					</span>
+				</svelte:element>
+			{/snippet}
+			{@render party(record.attacker.name ?? L('Sin actor identificado', 'No identified actor'), record.attacker.name ? L('Atribuido a', 'Attributed to') : L('Atribución', 'Attribution'), attackerHref, record.attacker.logo_path, true, additionalAttackers.length, !!record.attacker.name)}
+			<span class="thread" class:open={!record.attacker.name} aria-hidden="true"></span>
+			{@render party(record.victim.name ?? t.recent.unknownTarget, record.victim.sector ? sectorLabel(record.victim.sector, lang) : t.incident.target, victimHref, record.victim.logo_path, false, additionalVictims.length, !!record.victim.name)}
+		</div>
+	</RecordHero>
+
+	<div class="mx-auto max-w-6xl px-5 sm:px-6">
 		{#if outsideRegistry}
-			<section class="mt-6 rounded-md border border-border bg-muted/50 p-4 sm:p-5" aria-label={registry.reason}>
-				<p class="font-semibold">{registry[record.incident.registry_status]}</p>
-				<p class="mt-1 text-sm font-medium">{registry.outside}</p>
-				<p class="mt-3 text-sm">{registryReasonLabel(record.incident.registry_reason_code, lang)}</p>
-				{#if record.incident.registry_reason}<p class="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground">{record.incident.registry_reason}</p>{/if}
+			<section class="mt-8 rounded-[14px] border border-dashed border-foreground/25 bg-muted/40 p-5 sm:p-6" aria-label={registry.reason}>
+				<p class="text-lg font-bold tracking-[-0.02em]">{registry[record.incident.registry_status]}</p>
+				<p class="mt-1 text-sm font-medium text-muted-foreground">{registry.outside}</p>
+				<p class="mt-4 font-semibold">{registryReasonLabel(record.incident.registry_reason_code, lang)}</p>
+				{#if record.incident.registry_reason}<p class="mt-1 max-w-prose text-[15px] leading-relaxed text-muted-foreground">{record.incident.registry_reason}</p>{/if}
 			</section>
 		{/if}
-		<header class="mt-5 sm:mt-6">
-			<div class="flex flex-wrap items-center gap-2">
-				<span
-					class="inline-flex items-center gap-1.5 rounded-md bg-primary px-2.5 py-1 text-xs font-semibold tracking-wide text-primary-foreground uppercase"
-				>
-					<ShieldAlert class="size-3.5" />
-					{typeLabel(record.incident.incident_type, lang)}
-				</span>
-				<EvidenceBadge level={record.incident.evidence_level} {lang} size="md" />
-				<span
-					class="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase"
-				>
-					<Clock class="size-3.5" />
-					<span>{incidentDateBasis}:</span>
-					<time class="tnum" datetime={incidentDate ?? undefined}>{incidentDateLabel}</time>
-				</span>
-				{#if record.timeline.best_estimated_incident_date_confidence}
-					<span class="text-xs text-muted-foreground">
-						{lang === 'es' ? 'Confianza de la fecha' : 'Date confidence'}:
-						{confidenceLabel(record.timeline.best_estimated_incident_date_confidence, lang)}
-					</span>
-				{/if}
+
+		<!-- When, how sure, and on what: the three questions a reader arrives with. -->
+		<dl class="facts">
+			<div>
+				<dt>{incidentDateBasis}</dt>
+				<dd>
+					<time class="value tnum" datetime={incidentDate ?? undefined}>{incidentDateLabel}</time>
+					{#if record.timeline.best_estimated_incident_date_confidence}
+						<span class="note">{L('Confianza de la fecha', 'Date confidence')}: {confidenceLabel(record.timeline.best_estimated_incident_date_confidence, lang).toLowerCase()}</span>
+					{/if}
+				</dd>
 			</div>
+			<div class="wide">
+				<dt>{t.directory.facets.evidence}</dt>
+				<dd>
+					<span class="value">{evidenceLevelLetter(record.incident.evidence_level)} · {evidenceLevelLabel(record.incident.evidence_level, lang)}</span>
+					{#if record.incident.evidence_level_reason}<span class="note">{record.incident.evidence_level_reason}</span>{/if}
+				</dd>
+			</div>
+			<div>
+				<dt>{shareLabels.sources}</dt>
+				<dd>
+					<a href="#fuentes" class="group block rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
+						<span class="value tnum group-hover:text-brand">{t.recent.sourceCount(record.sources.length)}</span>
+						<span class="mt-2.5 flex flex-wrap gap-1" aria-hidden="true">
+							{#each record.sources as source (source.id)}<i class="dot" data-origin={source.evidence_origin}></i>{/each}
+						</span>
+					</a>
+				</dd>
+			</div>
+		</dl>
 
-			<h1 class="mt-3 text-balance text-[1.6rem] leading-[1.15] font-bold tracking-tight text-foreground sm:mt-4 sm:text-4xl sm:leading-[1.08] md:text-5xl">
-				{record.incident.title ?? 'Untitled incident'}
-			</h1>
-
-			<ExpandableText
-				text={record.incident.short_description ?? t.incident.noShortDescription}
-				lines={6}
-				moreLabel={t.incident.showMore}
-				lessLabel={t.incident.showLess}
-				class="mt-3 text-base leading-relaxed text-muted-foreground sm:mt-5 sm:text-lg"
-			/>
-			{#if record.incident.evidence_level_reason}
-				<p class="mt-4 max-w-prose text-sm leading-relaxed text-muted-foreground">
-					<span class="font-semibold text-foreground">{analysisLabels.evidence}:</span>
-					{record.incident.evidence_level_reason}
-				</p>
-			{/if}
-		</header>
-
-		<div class="mt-10 grid grid-cols-1 items-start gap-10 sm:mt-14 lg:grid-cols-[1fr_320px] lg:gap-16">
-			<div class="space-y-12 sm:space-y-14">
-				{#if hasOverview}
-					<section>
-						<h2 class="mb-5 text-xl font-bold text-foreground sm:text-2xl">{t.incident.overview}</h2>
-
-						{#if detailedDescription}
-							<ExpandableText
-								text={detailedDescription}
-								lines={8}
-								moreLabel={t.incident.showMore}
-								lessLabel={t.incident.showLess}
-								class="max-w-prose text-base leading-relaxed text-foreground/85 sm:text-lg"
-							/>
-						{/if}
-
-						{#if hasVerificationNote}
-							<!-- Verification note: a bordered inset on a faint fill (no side-stripe).
-							     A written recommendation reads as prose; when only missing-evidence
-							     items exist they surface as chips, never as a raw enum token. -->
-							<div class="flex gap-4 rounded-xl border border-border bg-muted/50 p-5 {detailedDescription ? 'mt-6' : ''}">
-								<Info class="mt-0.5 size-5 shrink-0 text-brand" />
-								<div class="min-w-0">
-									{#if record.verification.review_recommendation}
-										<h3 class="mb-1 text-sm font-bold tracking-wide text-brand uppercase">
-											{t.incident.verificationNote}
-										</h3>
-										<p class="text-base leading-relaxed text-foreground/80">
-											{record.verification.review_recommendation}
-										</p>
-									{:else}
-										<h3 class="mb-2 text-sm font-bold tracking-wide text-brand uppercase">
-											{t.incident.missingEvidence}
-										</h3>
-										<div class="flex flex-wrap gap-2">
-											{#each missingEvidence as item (item)}
-												<span class="rounded-md border border-border bg-background/60 px-2.5 py-1 text-sm font-medium text-foreground/80 capitalize">{item}</span>
-											{/each}
-										</div>
-									{/if}
-								</div>
-							</div>
-						{/if}
-					</section>
-				{/if}
+		<div class="mt-12 grid grid-cols-1 items-start gap-14 sm:mt-16 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+			<div class="min-w-0 space-y-16 sm:space-y-20">
+				<RecordSection title={t.incident.overview}>
+					<ExpandableText
+						text={record.incident.short_description ?? t.incident.noShortDescription}
+						lines={8}
+						moreLabel={t.incident.showMore}
+						lessLabel={t.incident.showLess}
+						class="max-w-[68ch] text-[1.0625rem] leading-[1.65] text-pretty text-foreground/90 sm:text-lg sm:leading-[1.65]"
+					/>
+					{#if detailedDescription}
+						<ExpandableText
+							text={detailedDescription}
+							lines={8}
+							moreLabel={t.incident.showMore}
+							lessLabel={t.incident.showLess}
+							class="mt-5 max-w-[68ch] text-base leading-relaxed text-pretty text-muted-foreground"
+						/>
+					{/if}
+					{#if record.verification.review_recommendation || missingEvidence.length > 0}
+						<div class="mt-8 rounded-[14px] bg-muted/60 p-5 sm:p-6">
+							{#if record.verification.review_recommendation}
+								<h3 class="font-semibold text-foreground">{t.incident.verificationNote}</h3>
+								<p class="mt-1.5 max-w-[68ch] text-[15px] leading-relaxed text-muted-foreground">{record.verification.review_recommendation}</p>
+							{:else}
+								<h3 class="font-semibold text-foreground">{t.incident.missingEvidence}</h3>
+								<ul class="mt-3 space-y-2.5">
+									{#each missingEvidence as item (item)}
+										<li class="flex gap-3 text-[15px] leading-snug text-foreground/90"><i class="gap-dot" aria-hidden="true"></i><span class="first-letter:uppercase">{item}</span></li>
+									{/each}
+								</ul>
+							{/if}
+						</div>
+					{/if}
+				</RecordSection>
 
 				{#if hasImpact}
-					<section>
-						<h2 class="mb-5 text-xl font-bold text-foreground sm:text-2xl">{t.incident.impactDetails}</h2>
-
+					<RecordSection title={t.incident.impactDetails}>
 						{#if record.impact.leaked_record_count != null || record.impact.affected_people_count != null}
-							<!-- Headline figures as inline editorial facts: the number leads, the
-							     label trails as quiet running text. No boxed hero metric. -->
-							<div class="mb-6 flex flex-wrap items-baseline gap-x-10 gap-y-3">
-								{#if record.impact.leaked_record_count != null}
-									<p class="flex items-baseline gap-2.5">
-										<span class="tnum text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-											{fmtNum(record.impact.leaked_record_count)}
-										</span>
-										<span class="text-sm text-muted-foreground">{lang === 'es' ? 'Registros cuya exposición fue reportada' : 'Reported exposed records'}</span>
-									</p>
-								{/if}
-								{#if record.impact.affected_people_count != null}
-									<p class="flex items-baseline gap-2.5">
-										<span class="tnum text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-											{fmtNum(record.impact.affected_people_count)}
-										</span>
-										<span class="text-sm text-muted-foreground">{lang === 'es' ? 'Personas afectadas según el reporte' : 'Reported affected people'}</span>
-									</p>
-								{/if}
-							</div>
+							<dl class="mb-6 flex flex-wrap gap-x-14 gap-y-6">
+								{#each [{ n: record.impact.leaked_record_count, label: shareLabels.recordsExposed }, { n: record.impact.affected_people_count, label: shareLabels.peopleAffected }] as figure (figure.label)}
+									{#if figure.n != null}
+										<div class="flex flex-col-reverse">
+											<dt class="mt-2 text-sm text-muted-foreground">{figure.label}</dt>
+											<dd class="figure-num text-[clamp(2.25rem,6vw,3.25rem)] font-bold text-foreground">{fmtNum(figure.n)}</dd>
+										</div>
+									{/if}
+								{/each}
+							</dl>
 						{/if}
-
 						{#if record.impact.impact_summary}
 							<ExpandableText
 								text={record.impact.impact_summary}
 								lines={6}
 								moreLabel={t.incident.showMore}
 								lessLabel={t.incident.showLess}
-								class="mb-5 max-w-prose text-base leading-relaxed text-foreground/80 sm:text-lg"
+								class="max-w-[68ch] text-base leading-relaxed text-pretty text-foreground/90"
 							/>
+						{/if}
+						{#if hasImpactPanel}
+							<div class={[(record.impact.impact_summary || record.impact.leaked_record_count != null) && 'mt-7']}>
+								{#if compromisedProps.length > 0}
+									<ul class="triad" aria-label={L('Propiedades afectadas', 'Affected properties')}>
+										{#each [{ label: analysisLabels.confidentiality, on: record.impact.confidentiality_impacted }, { label: analysisLabels.integrity, on: record.impact.integrity_impacted }, { label: analysisLabels.availability, on: record.impact.availability_impacted }] as prop (prop.label)}
+											<li class:hit={prop.on}>
+												<span class="mark" aria-hidden="true">{#if prop.on}<Check class="size-3.5" strokeWidth={3} />{/if}</span>
+												<span class="min-w-0">
+													<span class="block font-semibold">{prop.label}</span>
+													<span class="block text-[13px] text-muted-foreground">{prop.on ? L('Afectada', 'Affected') : prop.on === false ? L('Sin afectación registrada', 'No impact recorded') : L('Sin dato', 'No data')}</span>
+												</span>
+											</li>
+										{/each}
+									</ul>
+								{/if}
+								{#if exfiltrationState || record.impact.service_disrupted === true || severityRows.length > 0 || record.impact.cve_ids.length > 0}
+									<dl class="pairs mt-4">
+										{#if exfiltrationState}<div><dt>{analysisLabels.exfiltration}</dt><dd>{exfiltrationState}</dd></div>{/if}
+										{#if record.impact.service_disrupted === true}
+											<div><dt>{analysisLabels.serviceDisrupted}</dt><dd>{yesNo(true)}{#if record.impact.estimated_downtime_hours != null}<span class="tnum">, {fmtNum(record.impact.estimated_downtime_hours)} {analysisLabels.hours}</span>{/if}</dd></div>
+										{/if}
+										{#each severityRows as row (row.label)}<div><dt>{row.label}</dt><dd>{row.text}</dd></div>{/each}
+										{#if record.impact.cve_ids.length > 0}<div><dt>CVE</dt><dd class="tnum">{record.impact.cve_ids.join(', ')}</dd></div>{/if}
+									</dl>
+								{/if}
+							</div>
 						{/if}
 						{#if impactDetails.length > 0}
-							<ChipList
-								items={impactDetails.map((detail) => technicalDescriptorLabel(detail, lang))}
-								max={6}
-								round="md"
-								chipClass="rounded-md border border-border bg-muted/50 px-3 py-1.5 text-sm font-medium text-muted-foreground capitalize"
-								moreLabel={t.incident.showMore}
-								lessLabel={t.incident.showLess}
-							/>
+							<div class="mt-6">
+								<ChipList
+									items={impactDetails.map((detail) => technicalDescriptorLabel(detail, lang))}
+									max={6}
+									chipClass="inline-block rounded-full bg-muted px-3 py-1.5 text-sm font-medium text-foreground/85 first-letter:uppercase"
+									moreLabel={t.incident.showMore}
+									lessLabel={t.incident.showLess}
+								/>
+							</div>
 						{/if}
-					</section>
+					</RecordSection>
 				{/if}
 
-				{#if hasAnalysis}
-					<section>
-						<h2 class="mb-5 text-xl font-bold text-foreground sm:text-2xl">{analysisLabels.classification}</h2>
+				<RecordSection title={t.incident.timeline}>
+					{#if record.timeline.events.length > 0}
+						<ol class="events">
+							{#each record.timeline.events as event, i (i)}
+								<li>
+									<i class="node" class:first={i === 0} aria-hidden="true"></i>
+									<time class="tnum" datetime={event.date?.slice(0, 10)}>{formatDate(event.date, lang) ?? event.date ?? t.recent.undated}</time>
+									<div class="min-w-0">
+										{#if event.type}<p class="text-[13px] font-semibold text-brand">{eventTypeLabel(event.type, lang)}</p>{/if}
+										<ExpandableText
+											text={event.description ?? t.incident.noDescription}
+											lines={4}
+											moreLabel={t.incident.showMore}
+											lessLabel={t.incident.showLess}
+											class="mt-0.5 text-base leading-relaxed text-pretty text-foreground/90"
+										/>
+									</div>
+								</li>
+							{/each}
+						</ol>
+					{:else}
+						<p class="text-muted-foreground">{t.incident.noTimeline}</p>
+					{/if}
+				</RecordSection>
 
-						<!-- Classification: the taxonomy verdict (category → subtype) with its
-						     confidence, then the analyst rationale when recorded. -->
+				{#if hasAnalysis}
+					<RecordSection title={analysisLabels.classification}>
 						{#if hasClassification}
-							<dl class="flex flex-wrap gap-x-10 gap-y-4">
-								{#if record.incident.incident_category}
-									<div class="min-w-0">
-										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{analysisLabels.category}</dt>
-										<dd class="mt-1 text-base font-bold text-foreground">{incidentCategoryLabel(record.incident.incident_category, lang)}</dd>
-									</div>
-								{/if}
-								{#if record.incident.rsit_type}
-									<div class="min-w-0">
-										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{analysisLabels.subtype}</dt>
-										<dd class="mt-1 text-base font-bold text-foreground">{rsitTypeLabel(record.incident.rsit_type, lang)}</dd>
-									</div>
-								{/if}
-								{#if record.incident.classification_confidence && record.incident.classification_confidence !== 'unknown'}
-									<div class="min-w-0">
-										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{analysisLabels.confidence}</dt>
-										<dd class="mt-1 text-base font-bold text-foreground">{confidenceLabel(record.incident.classification_confidence, lang)}</dd>
-									</div>
-								{/if}
+							<dl class="pairs">
+								{#if record.incident.incident_category}<div><dt>{analysisLabels.category}</dt><dd>{incidentCategoryLabel(record.incident.incident_category, lang)}</dd></div>{/if}
+								{#if record.incident.rsit_type}<div><dt>{analysisLabels.subtype}</dt><dd>{rsitTypeLabel(record.incident.rsit_type, lang)}</dd></div>{/if}
+								{#if record.incident.classification_confidence && record.incident.classification_confidence !== 'unknown'}<div><dt>{analysisLabels.confidence}</dt><dd>{confidenceLabel(record.incident.classification_confidence, lang)}</dd></div>{/if}
 								{#if secondaryClassifications.length > 0}
-									<!-- Further RSIT effects documented for the same incident, beside
-									     the primary verdict rather than replacing it. -->
-									<div class="min-w-0">
-										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t.incident.secondaryEffects}</dt>
+									<div>
+										<dt>{t.incident.secondaryEffects}</dt>
 										{#each secondaryClassifications as effect (effect.id)}
-											<dd class="mt-1 text-base font-semibold text-foreground">
-												{rsitTypeLabel(effect.rsit_type, lang)}
-												{#if effect.category}<span class="text-sm font-normal text-muted-foreground">· {incidentCategoryLabel(effect.category, lang)}</span>{/if}
-											</dd>
+											<dd>{rsitTypeLabel(effect.rsit_type, lang)}{#if effect.category}<span class="block text-[13px] font-normal text-muted-foreground">{incidentCategoryLabel(effect.category, lang)}</span>{/if}</dd>
 										{/each}
 									</div>
 								{/if}
@@ -730,56 +763,39 @@
 									lines={5}
 									moreLabel={t.incident.showMore}
 									lessLabel={t.incident.showLess}
-									class="mt-4 max-w-prose text-base leading-relaxed text-foreground/75"
+									class="mt-4 max-w-[68ch] text-[15px] leading-relaxed text-muted-foreground"
 								/>
 							{/if}
 						{/if}
 
 						{#if hasAssetsOrCampaigns}
-							<!-- What the sources say was hit (primary first) and the named
-							     campaign(s) the incident belongs to. -->
-							<dl class="flex flex-wrap gap-x-10 gap-y-4 {hasClassification ? 'mt-8' : ''}">
+							<div class={['grid gap-8', assets.length > 0 && record.campaigns.length > 0 && 'sm:grid-cols-2', hasClassification && 'mt-9']}>
 								{#if assets.length > 0}
-									<div class="min-w-0">
-										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t.incident.affectedAssets}</dt>
-										<dd class="mt-2 flex flex-wrap gap-2">
+									<div>
+										<h3 class="font-semibold">{t.incident.affectedAssets}</h3>
+										<ul class="mt-3 flex flex-wrap gap-2">
 											{#each assets as asset (asset.asset_type)}
-												<span
-													class="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium {asset.is_primary ? 'border-foreground/25 text-foreground' : 'border-border bg-muted/50 text-foreground/80'}"
-												>
-													{assetTypeLabel(asset.asset_type, lang)}
-													{#if asset.is_primary}<span class="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">· {t.incident.primaryAsset}</span>{/if}
-												</span>
+												<li class={['rounded-full px-3 py-1.5 text-sm font-medium', asset.is_primary ? 'bg-brand/12 text-foreground' : 'bg-muted text-foreground/85']}>
+													{assetTypeLabel(asset.asset_type, lang)}{#if asset.is_primary}<span class="text-muted-foreground">{` · ${t.incident.primaryAsset.toLowerCase()}`}</span>{/if}
+												</li>
 											{/each}
-										</dd>
+										</ul>
 										{#if assetsWithEvidence.length > 0}
-											<details class="mt-2.5 text-xs text-muted-foreground">
-												<summary class="cursor-pointer font-medium text-muted-foreground transition-colors hover:text-foreground">
-													{t.incident.assetEvidenceToggle}
-												</summary>
-												<ul class="mt-2 space-y-2 border-l-2 border-border pl-3">
+											<details class="mt-3 text-sm text-muted-foreground">
+												<summary class="tap inline-flex min-h-8 cursor-pointer items-center rounded-md text-[13px] font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">{t.incident.assetEvidenceToggle}</summary>
+												<ul class="mt-2 space-y-3">
 													{#each assetsWithEvidence as asset (asset.asset_type)}
 														{@const srcLabel = sourceLabel(asset.source_id)}
 														<li>
 															<span class="font-semibold text-foreground">{assetTypeLabel(asset.asset_type, lang)}</span>
 															{#if srcLabel && asset.source_id}
-																<span aria-hidden="true">·</span>
-																<a
-																	href={`#source-${asset.source_id}`}
-																	class="text-brand underline decoration-border underline-offset-2 hover:decoration-brand"
-																>
-																	{t.incident.evidenceSourceLabel} {srcLabel}
-																</a>
+																· <a href={`#source-${asset.source_id}`} class="cite">{t.incident.evidenceSourceLabel} {srcLabel}</a>
 															{:else if asset.evidence_location === 'impact'}
-																<span aria-hidden="true">·</span>
-																<span>{t.incident.evidenceFromImpact}</span>
+																· {t.incident.evidenceFromImpact}
 															{:else if asset.evidence_location === 'description'}
-																<span aria-hidden="true">·</span>
-																<span>{t.incident.evidenceFromDescription}</span>
+																· {t.incident.evidenceFromDescription}
 															{/if}
-															{#if asset.evidence_quote}
-																<p class="mt-0.5 italic">“{asset.evidence_quote}”</p>
-															{/if}
+															{#if asset.evidence_quote}<p class="mt-0.5 leading-relaxed">“{asset.evidence_quote}”</p>{/if}
 														</li>
 													{/each}
 												</ul>
@@ -788,388 +804,103 @@
 									</div>
 								{/if}
 								{#if record.campaigns.length > 0}
-									<div class="min-w-0">
-										<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{t.incident.campaigns(record.campaigns.length)}</dt>
-										<dd class="mt-2 flex flex-wrap gap-2">
+									<div>
+										<h3 class="font-semibold">{t.incident.campaigns(record.campaigns.length)}</h3>
+										<ul class="mt-3 space-y-2">
 											{#each record.campaigns as campaign (campaign.id)}
 												{@const campSrc = sourceLabel(campaign.source_id)}
-												<span class="inline-flex flex-wrap items-center gap-1.5">
-													<a
-														href={localizedPath(`/campanas/${encodeURIComponent(campaign.id)}`, lang)}
-														class="inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-sm font-semibold text-brand transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring"
-													>
-														<Flag class="size-3.5 shrink-0" />
-														{campaign.name}
-													</a>
-													{#if campSrc && campaign.source_id}
-														<a
-															href={`#source-${campaign.source_id}`}
-															class="text-xs text-muted-foreground underline decoration-border underline-offset-2 hover:text-brand hover:decoration-brand"
-														>
-															{t.incident.evidenceSourceLabel} {campSrc}
-														</a>
-													{/if}
-												</span>
+												<li class="flex flex-wrap items-center gap-x-3 gap-y-1">
+													<a href={localizedPath(`/campanas/${encodeURIComponent(campaign.id)}`, lang)} class="rounded-full bg-primary px-3.5 py-1.5 text-sm font-semibold text-primary-foreground outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">{campaign.name}</a>
+													{#if campSrc && campaign.source_id}<a href={`#source-${campaign.source_id}`} class="cite text-[13px]">{t.incident.evidenceSourceLabel} {campSrc}</a>{/if}
+												</li>
 											{/each}
-										</dd>
+										</ul>
 									</div>
 								{/if}
-							</dl>
+							</div>
 						{/if}
 
 						{#if techniques.length > 0}
-							<!-- ATT&CK techniques a source describes, in matrix order, each with
-							     the tactic it served, the coder's confidence, the source link,
-							     and the recorded excerpt. -->
-							<div class="{hasClassification || hasAssetsOrCampaigns ? 'mt-8' : ''} rounded-xl border border-border bg-card p-4 sm:p-5">
+							<div class={[(hasClassification || hasAssetsOrCampaigns) && 'mt-10']}>
 								<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-									<h3 class="text-sm font-bold tracking-wide text-foreground uppercase">{t.incident.attackTechniques}</h3>
-									{#if attackVersion}
-										<span class="text-xs text-muted-foreground">{t.incident.attackVersionNote(attackVersion)}</span>
-									{/if}
+									<h3 class="font-semibold">{t.incident.attackTechniques}</h3>
+									{#if attackVersion}<span class="text-[13px] text-muted-foreground">{t.incident.attackVersionNote(attackVersion)}</span>{/if}
 								</div>
-								<ul class="mt-3 divide-y divide-border">
+								<ul class="mt-3 border-t border-border">
 									{#each techniques as technique (technique.id)}
 										{@const techSource = sourceLabel(technique.source_id)}
-										<li class="py-3 last:pb-0">
-											<div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-												<a
-													href={attackTechniqueUrl(technique.attack_id)}
-													target="_blank"
-													rel="noopener noreferrer"
-													class="group inline-flex min-w-0 items-baseline gap-2 outline-none focus-visible:underline"
-												>
-													<span class="tnum font-mono text-sm font-semibold text-brand">{technique.attack_id}</span>
-													<span class="text-sm font-semibold text-foreground group-hover:text-brand">{technique.attack_name}</span>
-													<ExternalLink class="size-3 shrink-0 self-center text-muted-foreground" />
-												</a>
+										<li class="technique">
+											<span class="tnum text-sm font-bold text-brand">{technique.attack_id}</span>
+											<div class="min-w-0">
+												<a href={attackTechniqueUrl(technique.attack_id)} target="_blank" rel="noopener noreferrer" class="font-semibold text-foreground outline-none hover:text-brand focus-visible:underline">{technique.attack_name}<ArrowUpRight class="ml-1 inline size-3.5 text-brand" aria-hidden="true" /></a>
+												<p class="mt-0.5 text-[13px] text-muted-foreground">{t.incident.tactic}: {attackTacticLabel(technique.tactic, lang)} · {analysisLabels.confidence}: {confidenceLabel(technique.confidence_level, lang).toLowerCase()}</p>
+												<blockquote class="mt-2 line-clamp-3 text-[15px] leading-relaxed text-foreground/85" title={technique.evidence_quote}><span class="sr-only">{t.incident.recordedExcerpt}:</span>“{technique.evidence_quote}”</blockquote>
+												{#if techSource && technique.source_id}<a href={`#source-${technique.source_id}`} class="cite mt-1.5 inline-block text-[13px]">{t.incident.evidenceSourceLabel} {techSource}</a>{/if}
 											</div>
-											<p class="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted-foreground">
-												<span>{t.incident.tactic}: <span class="font-medium text-foreground/80">{attackTacticLabel(technique.tactic, lang)}</span></span>
-												<span aria-hidden="true">·</span>
-												<span>{analysisLabels.confidence}: <span class="font-medium text-foreground/80">{confidenceLabel(technique.confidence_level, lang)}</span></span>
-												{#if techSource && technique.source_id}
-													<span aria-hidden="true">·</span>
-													<a
-														href={`#source-${technique.source_id}`}
-														class="font-medium text-brand underline decoration-border underline-offset-2 hover:decoration-brand"
-													>
-														{t.incident.evidenceSourceLabel} {techSource}
-													</a>
-												{/if}
-											</p>
-											<blockquote class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground italic" title={technique.evidence_quote}>
-												<span class="sr-only">{t.incident.recordedExcerpt}:</span>“{technique.evidence_quote}”
-											</blockquote>
 										</li>
 									{/each}
 								</ul>
-								<p class="mt-4 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">{t.incident.attackTechniquesNote}</p>
+								<p class="mt-3 text-[13px] leading-relaxed text-muted-foreground">{t.incident.attackTechniquesNote}</p>
 							</div>
 						{/if}
-
-						<!-- Observable impact: dimensions public sources can support, shown only
-						     where an analyst recorded a value beyond "unknown". -->
-						{#if hasSeverityDetail}
-							<div class="{hasClassification || hasAssetsOrCampaigns || techniques.length > 0 ? 'mt-8' : ''} rounded-xl border border-border bg-card p-4 sm:p-5">
-								<h3 class="text-sm font-bold tracking-wide text-foreground uppercase">{analysisLabels.observedImpact}</h3>
-								<dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
-									{#each severityRows as row (row.label)}
-										<div class="min-w-0">
-											<dt class="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">{row.label}</dt>
-											<dd class="mt-1 text-sm font-semibold text-foreground">{row.text}</dd>
-										</div>
-									{/each}
-								</dl>
-							</div>
-						{/if}
-
-						<!-- Impact evidence flags: exfiltration state, service disruption, the
-						     CIA properties compromised, and any linked CVEs. -->
-						{#if !!exfiltrationState || record.impact.service_disrupted === true || compromisedProps.length > 0 || record.impact.cve_ids.length > 0}
-							<div class="mt-6 flex flex-wrap gap-2">
-								{#if exfiltrationState}
-									<span class="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/50 px-3 py-1.5 text-sm font-medium text-foreground/80">
-										{analysisLabels.exfiltration}<span class="text-muted-foreground">· {exfiltrationState}</span>
-									</span>
-								{/if}
-								{#if record.impact.service_disrupted === true}
-									<span class="rounded-md border border-border bg-muted/50 px-3 py-1.5 text-sm font-medium text-foreground/80">
-										{analysisLabels.serviceDisrupted}{#if record.impact.estimated_downtime_hours != null}<span class="text-muted-foreground"> · {fmtNum(record.impact.estimated_downtime_hours)}{analysisLabels.hours}</span>{/if}
-									</span>
-								{/if}
-								{#each compromisedProps as prop (prop.label)}
-									<span class="rounded-md border border-border bg-muted/50 px-3 py-1.5 text-sm font-medium text-foreground/80">{prop.label}</span>
-								{/each}
-								{#each record.impact.cve_ids as cve (cve)}
-									<span class="tnum rounded-md border border-border px-3 py-1.5 text-sm font-medium text-brand">{cve}</span>
-								{/each}
-							</div>
-						{/if}
-					</section>
+					</RecordSection>
 				{/if}
-
-				<section>
-					<h2 class="mb-7 text-xl font-bold text-foreground sm:text-2xl">{t.incident.timeline}</h2>
-
-					{#if record.timeline.events.length > 0}
-						<div class="relative space-y-6 pl-8">
-							<span class="absolute top-3 bottom-3 left-[15px] w-px bg-border" aria-hidden="true"></span>
-
-							{#each record.timeline.events as event, i (event.description ?? `${event.date}-${i}`)}
-								<div class="group relative">
-									<span
-										class="absolute top-6 -left-[24px] z-10 size-3.5 rounded-full ring-4 ring-background {i === 0
-											? 'bg-brand'
-											: 'bg-border'}"
-										aria-hidden="true"
-									></span>
-
-									<div class="rounded-xl border border-border bg-card p-4 transition hover:border-brand/40 sm:p-5">
-										<div class="mb-3 flex flex-wrap items-center gap-3">
-											<time class="tnum text-base font-bold text-foreground">
-												{formatDate(event.date, lang) ?? event.date ?? t.recent.undated}
-											</time>
-											{#if event.type}
-												<span class="rounded-md border border-border bg-muted px-2.5 py-1 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
-													{eventTypeLabel(event.type, lang)}
-												</span>
-											{/if}
-										</div>
-										<ExpandableText
-											text={event.description ?? t.incident.noDescription}
-											lines={4}
-											moreLabel={t.incident.showMore}
-											lessLabel={t.incident.showLess}
-											class="text-base leading-relaxed text-foreground/80"
-										/>
-									</div>
-								</div>
-							{/each}
-						</div>
-					{:else}
-						<p class="text-muted-foreground">{t.incident.noTimeline}</p>
-					{/if}
-				</section>
-
-				<section>
-					<div class="mb-7 flex items-center justify-between gap-4">
-						<h2 class="text-xl font-bold text-foreground sm:text-2xl">{t.incident.evidence}</h2>
-						<span class="tnum shrink-0 text-sm font-semibold text-muted-foreground">
-							{t.recent.sourceCount(record.sources.length)}
-						</span>
-					</div>
-
-					{#if record.sources.length > 0}
-						<div class="space-y-4">
-							{#each record.sources as source (source.id)}
-								{@const href = sourceHref(source.url)}
-								{@const archivedHref = sourceHref(source.archived_url)}
-								<article
-									id={`source-${source.id}`}
-									class="min-w-0 scroll-mt-24 rounded-xl border border-border bg-card p-4 wrap-anywhere sm:p-5"
-								>
-									<div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-									<div class="min-w-0 flex-1">
-										<h3 class="mb-2 text-base leading-snug font-bold text-foreground">
-											{#if href}
-												<a href={href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 outline-none hover:text-brand focus-visible:underline">
-													{source.title ?? href}
-													<ExternalLink class="size-4 shrink-0" />
-												</a>
-											{:else}
-												{source.title ?? (lang === 'es' ? 'Fuente sin título' : 'Untitled source')}
-											{/if}
-										</h3>
-
-										<div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-											<span class="inline-flex items-center gap-1.5">
-												<Globe class="size-3.5 opacity-70" />
-												<span class="font-medium">{source.publisher_site ?? t.incident.unknown}</span>
-											</span>
-											{#if source.published_at || source.published_at_raw}
-												<span class="tnum inline-flex items-center gap-1.5">
-													<CalendarDays class="size-3.5 opacity-70" />
-													{formatDate(source.published_at, lang) ?? source.published_at ?? source.published_at_raw}
-												</span>
-											{/if}
-											{#if archivedHref}
-												<a href={archivedHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 underline underline-offset-4 outline-none hover:text-brand focus-visible:text-brand">
-													{lang === 'es' ? 'Copia archivada' : 'Archived copy'}
-													<ExternalLink class="size-3.5 shrink-0 opacity-70" />
-												</a>
-											{/if}
-										</div>
-									</div>
-
-									<div class="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end">
-										{#if source.evidence_origin}
-											<span class="rounded-md border border-foreground/20 px-2.5 py-1 text-[10px] font-bold tracking-wider text-foreground uppercase">
-												{evidenceOriginLabel(source.evidence_origin, lang)}
-											</span>
-										{/if}
-										<span class="rounded-md bg-muted px-2.5 py-1 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
-											{evidenceRoleLabel(source.evidence_role, lang)}
-										</span>
-										<span class="rounded-md border border-border px-2.5 py-1 text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
-											{sourceTypeLabel(source.source_type, lang)}
-										</span>
-										<span class="text-xs text-muted-foreground">
-											{lang === 'es' ? 'Confianza de la fuente' : 'Source confidence'}:
-											{confidenceLabel(source.certainty, lang)}
-										</span>
-									</div>
-									</div>
-									<div class="mt-4 space-y-3 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
-										<div>
-											<p class="font-semibold text-foreground">{lang === 'es' ? 'Qué respalda esta fuente' : 'What this source supports'}</p>
-											{#if source.supported_claims.length > 0}
-												<ul class="mt-1 list-disc space-y-1 pl-5">
-													{#each source.supported_claims as claim, claimIndex (`${source.id}-${claimIndex}`)}
-														<li>{claim}</li>
-													{/each}
-												</ul>
-											{:else}
-												<p class="mt-1">{lang === 'es' ? 'No hay afirmaciones respaldadas registradas para esta fuente.' : 'No supported claims are recorded for this source.'}</p>
-											{/if}
-										</div>
-										{#if source.uncertainty_explanation}
-											<div>
-												<p class="font-semibold text-foreground">{lang === 'es' ? 'Límites de la evidencia' : 'Evidence limits'}</p>
-												<p class="mt-1 whitespace-pre-line">{source.uncertainty_explanation}</p>
-											</div>
-										{/if}
-										{#if source.relevance_explanation}
-											<div>
-												<p class="font-semibold text-foreground">{lang === 'es' ? 'Relación con el caso' : 'Relevance to this case'}</p>
-												<p class="mt-1 whitespace-pre-line">{source.relevance_explanation}</p>
-											</div>
-										{/if}
-									</div>
-								</article>
-							{/each}
-						</div>
-					{:else}
-						<p class="text-muted-foreground">{t.incident.noSources}</p>
-					{/if}
-				</section>
 			</div>
 
-			<aside class="space-y-10 lg:sticky lg:top-24">
-				<section>
-					<div class="mb-4 flex items-center gap-2 text-muted-foreground">
-						<Globe class="size-4 shrink-0" />
-						<h3 class="text-xs font-bold tracking-widest uppercase">{t.incident.targetProfile}</h3>
-					</div>
-
-					<div class="flex min-w-0 items-start gap-3">
+			<aside class="grid min-w-0 gap-5 sm:max-lg:grid-cols-2 lg:gap-6">
+				<section class="profile">
+					<h2>{t.incident.targetProfile}</h2>
+					<div class="flex min-w-0 items-center gap-3">
 						<EntityMark name={record.victim.name} src={record.victim.logo_path} size="lg" />
-						<div class="min-w-0 flex-1">
+						<div class="min-w-0">
 							{#if victimHref}
-								<a href={victimHref} class="mb-1 block text-xl font-bold text-foreground outline-none transition-colors hover:text-brand focus-visible:underline">
-									{record.victim.name ?? t.recent.unknownTarget}
-								</a>
+								<a href={victimHref} class="name">{record.victim.name ?? t.recent.unknownTarget}</a>
 							{:else}
-								<p class="mb-1 text-xl font-bold text-foreground">{record.victim.name ?? t.recent.unknownTarget}</p>
+								<p class="name">{record.victim.name ?? t.recent.unknownTarget}</p>
 							{/if}
-							<p class="truncate font-mono text-sm text-muted-foreground">{record.victim.domain ?? t.incident.noDomain}</p>
+							<p class="truncate text-[13px] text-muted-foreground">{record.victim.domain ?? t.incident.noDomain}</p>
 						</div>
 					</div>
-
-					{#if victimWebsiteHref || victimSocialLinks.length > 0}
-						<!-- The target's web presence: an icon-only website link beside the
-						     organization's social accounts, when recorded. -->
-						<div class="mt-4 flex flex-wrap gap-2">
-							{#if victimWebsiteHref}
-								<a
-									href={victimWebsiteHref}
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label={t.incident.website}
-									title={t.incident.website}
-									class="inline-flex size-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors outline-none hover:border-brand/40 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-								>
-									<Globe class="size-4" />
-								</a>
-							{/if}
-							{#each victimSocialLinks as link (link.href)}
-								<a
-									href={link.href}
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label={link.handle ?? link.platform}
-									title={link.handle ?? link.platform}
-									class="inline-flex size-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors outline-none hover:border-brand/40 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-								>
-									<SocialIcon platform={link.platform} class="size-4" />
-								</a>
-							{/each}
-						</div>
-					{/if}
-
 					<ProfileList
-						class="mt-6"
+						class="mt-3"
 						max={3}
 						moreLabel={t.incident.showMore}
 						lessLabel={t.incident.showLess}
 						rows={[
 							{ label: t.incident.sector, value: sectorLabel(record.victim.sector, lang) },
+							{ label: t.incident.orgType, value: orgTypeLabel(record.victim.organization_type, lang) },
+							{ label: detailLabels.criticality, value: criticalityLabel(record.victim.criticality, lang) },
 							...(record.victim.industry
 								? [{ label: t.incident.industry, value: humanize(record.victim.industry), capitalize: true }]
 								: []),
-							{ label: t.incident.orgType, value: orgTypeLabel(record.victim.organization_type, lang) },
 							{ label: detailLabels.targetKind, value: victimKindLabel(record.victim.victim_kind, lang) },
-							{ label: detailLabels.criticality, value: criticalityLabel(record.victim.criticality, lang) },
-							{ label: detailLabels.publicService, value: record.victim.public_service ? (lang === 'es' ? 'Si' : 'Yes') : 'No' }
+							{ label: detailLabels.publicService, value: yesNo(record.victim.public_service) }
 						]}
 					/>
-
-					{#if additionalVictims.length > 0}
-						<!-- Other organizations affected by this same incident, so a
-						     multi-victim case never hides the rest behind the primary. -->
-						<div class="mt-6">
-							<span class="mb-3 block text-xs font-bold tracking-widest text-muted-foreground uppercase">{analysisLabels.alsoAffected}</span>
-							<div class="space-y-2">
-								{#each additionalVictims as extra (extra.id ?? extra.name)}
-									{#if extra.id}
-										<a href={localizedPath(`/victimas/${encodeURIComponent(extra.id)}`, lang)} class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5 transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring">
-											<EntityMark name={extra.name} src={extra.logo_path} size="sm" />
-											<span class="min-w-0 flex-1">
-												<span class="block truncate text-sm font-semibold text-foreground">{extra.name ?? t.recent.unknownTarget}</span>
-												<span class="block truncate text-xs text-muted-foreground">{sectorLabel(extra.sector, lang)}</span>
-											</span>
-										</a>
-									{:else}
-										<div class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5">
-											<EntityMark name={extra.name} src={extra.logo_path} size="sm" />
-											<span class="min-w-0 flex-1">
-												<span class="block truncate text-sm font-semibold text-foreground">{extra.name ?? t.recent.unknownTarget}</span>
-												<span class="block truncate text-xs text-muted-foreground">{sectorLabel(extra.sector, lang)}</span>
-											</span>
-										</div>
-									{/if}
-								{/each}
-							</div>
+					{#if victimWebsiteHref || victimSocialLinks.length > 0}
+						<div class="mt-2 -ml-2.5 flex flex-wrap">
+							{#if victimWebsiteHref}
+								<a href={victimWebsiteHref} target="_blank" rel="noopener noreferrer" aria-label={t.incident.website} title={t.incident.website} class="social"><Globe class="size-[18px]" /></a>
+							{/if}
+							{#each victimSocialLinks as link (link.href)}
+								<a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.handle ?? link.platform} title={link.handle ?? link.platform} class="social"><SocialIcon platform={link.platform} class="size-4" /></a>
+							{/each}
 						</div>
 					{/if}
+					{@render others(analysisLabels.alsoAffected, additionalVictims.map((v) => ({ id: v.id, name: v.name ?? t.recent.unknownTarget, note: sectorLabel(v.sector, lang), logo: v.logo_path })), '/victimas', false)}
 				</section>
 
-				<section>
-					<div class="mb-4 flex items-center gap-2 text-muted-foreground">
-						<User class="size-4 shrink-0" />
-						<h3 class="text-xs font-bold tracking-widest uppercase">{t.incident.attackerProfile}</h3>
-					</div>
-
-					<div class="mb-3 flex min-w-0 items-start gap-3">
+				<section class="profile">
+					<h2>{t.incident.attackerProfile}</h2>
+					<div class="flex min-w-0 items-center gap-3">
 						<EntityMark name={record.attacker.name} src={record.attacker.logo_path} size="lg" tone="brand" />
-						<div class="min-w-0 flex-1">
+						<div class="min-w-0">
 							{#if attackerHref}
-								<a href={attackerHref} class="block text-xl font-bold text-brand outline-none transition-opacity hover:opacity-80 focus-visible:underline">
-									{record.attacker.name ?? t.recent.unknownActor}
-								</a>
+								<a href={attackerHref} class="name">{record.attacker.name ?? t.recent.unknownActor}</a>
 							{:else}
-								<p class="text-xl font-bold text-brand">{record.attacker.name ?? t.recent.unknownActor}</p>
+								<p class="name">{record.attacker.name ?? t.recent.unknownActor}</p>
 							{/if}
+							{#if record.attacker.aliases.length > 0}<p class="text-[13px] text-pretty text-muted-foreground">{L('También', 'Also')} {record.attacker.aliases.join(', ')}</p>{/if}
 						</div>
 					</div>
 					{#if record.attacker.summary ?? (!record.attacker.id ? record.incident.attribution_note : null)}
@@ -1178,16 +909,21 @@
 							lines={5}
 							moreLabel={t.incident.showMore}
 							lessLabel={t.incident.showLess}
-							class="mb-6 text-base leading-relaxed text-muted-foreground"
+							class="mt-4 text-sm leading-relaxed text-muted-foreground"
 						/>
 					{/if}
-
 					<ProfileList
-						class="mb-6"
+						class="mt-3"
 						max={3}
 						moreLabel={t.incident.showMore}
 						lessLabel={t.incident.showLess}
 						rows={[
+							...(record.attacker.attribution_basis
+								? [{ label: detailLabels.attributionBasis, value: attributionBasisLabel(record.attacker.attribution_basis, lang) }]
+								: []),
+							...(record.attacker.attribution_confidence && record.attacker.attribution_confidence !== 'unknown'
+								? [{ label: detailLabels.attributionConfidence, value: confidenceLabel(record.attacker.attribution_confidence, lang) }]
+								: []),
 							...(record.attacker.incident_role && record.attacker.incident_role !== 'unknown'
 								? [{ label: detailLabels.incidentRole, value: incidentRoleLabel(record.attacker.incident_role, lang) }]
 								: []),
@@ -1197,74 +933,428 @@
 							...(record.attacker.motivation
 								? [{ label: detailLabels.motivation, value: motivationLabel(record.attacker.motivation, lang) }]
 								: []),
-							...(record.attacker.attribution_basis
-								? [{ label: detailLabels.attributionBasis, value: attributionBasisLabel(record.attacker.attribution_basis, lang) }]
-								: []),
-							...(record.attacker.attribution_confidence && record.attacker.attribution_confidence !== 'unknown'
-								? [{ label: detailLabels.attributionConfidence, value: confidenceLabel(record.attacker.attribution_confidence, lang) }]
-								: []),
 							...(record.attacker.malware_family
 								? [{ label: t.incident.malwareFamily, value: humanize(record.attacker.malware_family), capitalize: true }]
 								: [])
 						]}
 					/>
+					{@render others(analysisLabels.alsoLinked, additionalAttackers.map((a) => ({ id: a.id, name: a.name ?? t.recent.unknownActor, note: a.incident_role && a.incident_role !== 'unknown' ? incidentRoleLabel(a.incident_role, lang) : '', logo: a.logo_path })), '/atacantes', true)}
+				</section>
+			</aside>
+		</div>
 
-					{#if record.attacker.aliases.length > 0}
-						<div>
-							<span class="mb-3 block text-xs font-bold tracking-widest text-muted-foreground uppercase">
-								{t.incident.aliases}
-							</span>
-							<ChipList
-								items={record.attacker.aliases}
-								max={5}
-								chipClass="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-foreground/80"
-								moreLabel={t.incident.showMore}
-								lessLabel={t.incident.showLess}
+		<!-- Sources take the full width: they are what the record stands on. -->
+		<div class="mt-16 border-t border-border pt-12 sm:mt-20 sm:pt-16">
+			<RecordSection id="fuentes" title={t.incident.evidence}>
+				{#if record.sources.length > 0}
+					<ul class="origins" aria-label={L('Fuentes por origen de la evidencia', 'Sources by origin of the evidence')}>
+						{#each origins as origin (origin.key)}
+							<li>
+								<span class="text-sm font-medium text-foreground">{evidenceOriginLabel(origin.key, lang)}</span>
+								<span class="flex flex-wrap gap-1">
+									{#each origin.sources as s (s.id)}
+										<a href={`#source-${s.id}`} class="exhibit tnum" data-origin={origin.key} aria-label="{t.incident.evidenceSourceLabel} {s.n}">{s.n}</a>
+									{/each}
+								</span>
+							</li>
+						{/each}
+					</ul>
+					<div class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+						<div class="min-w-0 space-y-4">
+							{#each shownSources as source, i (source.id)}
+								<SourceCard {source} index={i + 1} cited={cited === source.id} />
+							{/each}
+							{#if shownSources.length < record.sources.length}
+								<Button variant="outline" class="tap h-10 w-full rounded-[12px]" onclick={() => (allSources = true)}>
+									{L(`Ver las ${record.sources.length} fuentes`, `See all ${record.sources.length} sources`)}
+								</Button>
+							{/if}
+						</div>
+						<div class="space-y-5 max-lg:mt-8 lg:sticky lg:top-24">
+							<CiteRecord title={shareTitle} url={shareUrl} />
+							<RecordCorrectionDialog
+								recordType="incident"
+								recordId={record.incident.id}
+								recordTitle={record.incident.title}
+								class="w-full justify-center"
 							/>
 						</div>
-					{/if}
-
-					{#if additionalAttackers.length > 0}
-						<!-- Additional actors linked to the same incident (co-claimants,
-						     facilitators) so multi-actor cases surface every party. -->
-						<div class="mt-6">
-							<span class="mb-3 block text-xs font-bold tracking-widest text-muted-foreground uppercase">{analysisLabels.alsoLinked}</span>
-							<div class="space-y-2">
-								{#each additionalAttackers as extra (extra.id ?? extra.name)}
-									{#if extra.id}
-										<a href={localizedPath(`/atacantes/${encodeURIComponent(extra.id)}`, lang)} class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5 transition-colors outline-none hover:border-brand/40 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring">
-											<EntityMark name={extra.name} src={extra.logo_path} size="sm" tone="brand" />
-											<span class="min-w-0 flex-1">
-												<span class="block truncate text-sm font-semibold text-brand">{extra.name ?? t.recent.unknownActor}</span>
-												{#if extra.incident_role && extra.incident_role !== 'unknown'}
-													<span class="block truncate text-xs text-muted-foreground">{incidentRoleLabel(extra.incident_role, lang)}</span>
-												{/if}
-											</span>
-										</a>
-									{:else}
-										<div class="flex min-w-0 items-center gap-2.5 rounded-lg border border-border p-2.5">
-											<EntityMark name={extra.name} src={extra.logo_path} size="sm" tone="brand" />
-											<span class="min-w-0 flex-1">
-												<span class="block truncate text-sm font-semibold text-brand">{extra.name ?? t.recent.unknownActor}</span>
-												{#if extra.incident_role && extra.incident_role !== 'unknown'}
-													<span class="block truncate text-xs text-muted-foreground">{incidentRoleLabel(extra.incident_role, lang)}</span>
-												{/if}
-											</span>
-										</div>
-									{/if}
-								{/each}
-							</div>
-						</div>
-					{/if}
-				</section>
-
-				<RecordCorrectionDialog
-					recordType="incident"
-					recordId={record.incident.id}
-					recordTitle={record.incident.title}
-					class="w-full justify-center"
-				/>
-			</aside>
+					</div>
+				{:else}
+					<p class="text-muted-foreground">{t.incident.noSources}</p>
+				{/if}
+			</RecordSection>
 		</div>
 	</div>
 </main>
+
+{#snippet others(title: string, items: { id: string | null; name: string; note: string; logo: string | null }[], base: string, brand: boolean)}
+	{#if items.length > 0}
+		<h3 class="mt-5 text-[13px] font-semibold text-foreground">{title}</h3>
+		<ul class="mt-1.5 -mx-2">
+			{#each items as item (item.id ?? item.name)}
+				<li>
+					<svelte:element
+						this={item.id ? 'a' : 'div'}
+						href={item.id ? localizedPath(`${base}/${encodeURIComponent(item.id)}`, lang) : undefined}
+						class={['flex min-h-12 min-w-0 items-center gap-2.5 rounded-lg px-2 py-1.5 outline-none', item.id && 'transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring']}
+					>
+						<EntityMark name={item.name} src={item.logo} size="sm" tone={brand ? 'brand' : 'neutral'} />
+						<span class="min-w-0 flex-1">
+							<span class="block truncate text-sm font-semibold text-foreground">{item.name}</span>
+							{#if item.note}<span class="block truncate text-xs text-muted-foreground">{item.note}</span>{/if}
+						</span>
+					</svelte:element>
+				</li>
+			{/each}
+		</ul>
+	{/if}
+{/snippet}
+
+<style>
+	.headline {
+		margin-top: 1rem;
+		max-width: 24ch;
+		font-size: clamp(1.55rem, 0.75rem + 4.4vw, 3.35rem);
+		font-weight: 700;
+		line-height: 1.06;
+		letter-spacing: -0.04em;
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+	}
+	.parties {
+		display: grid;
+		gap: 0.35rem;
+		margin-top: 1.6rem;
+	}
+	.party {
+		display: flex;
+		min-width: 0;
+		align-items: center;
+		gap: 0.8rem;
+		border-radius: 10px;
+		margin-inline: -0.5rem;
+		padding: 0.4rem 0.5rem;
+		outline: none;
+		transition: background-color 150ms ease;
+	}
+	.party-name {
+		display: block;
+		font-weight: 600;
+		line-height: 1.3;
+		text-wrap: pretty;
+	}
+	.linked:focus-visible {
+		box-shadow: 0 0 0 2px var(--ring);
+	}
+	.thread {
+		display: none;
+	}
+	.facts {
+		display: grid;
+		gap: 1.4rem 2.5rem;
+		padding-block: 1.75rem;
+		border-bottom: 1px solid var(--border);
+	}
+	.facts dt {
+		font-size: 13px;
+		color: var(--muted-foreground);
+	}
+	.facts .value {
+		display: block;
+		margin-top: 0.2rem;
+		font-size: 1.125rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: var(--foreground);
+	}
+	.facts .note {
+		display: block;
+		margin-top: 0.3rem;
+		max-width: 62ch;
+		font-size: 14px;
+		line-height: 1.5;
+		text-wrap: pretty;
+		color: var(--muted-foreground);
+	}
+	.dot {
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		box-shadow: inset 0 0 0 1.25px var(--brand);
+	}
+	.dot[data-origin='victim_or_authority'],
+	.dot[data-origin='independent'] {
+		background: var(--brand);
+	}
+	.gap-dot {
+		width: 9px;
+		height: 9px;
+		flex-shrink: 0;
+		margin-top: 0.36em;
+		border: 1.25px dashed var(--brand);
+		border-radius: 50%;
+	}
+	.triad {
+		display: grid;
+		gap: 0.5rem;
+	}
+	.triad li {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		border-radius: 12px;
+		padding: 0.85rem 1rem;
+		background: var(--muted);
+		color: var(--muted-foreground);
+	}
+	.triad .hit {
+		background: color-mix(in oklch, var(--brand) 11%, transparent);
+		color: var(--foreground);
+	}
+	.mark {
+		display: flex;
+		width: 1.5rem;
+		height: 1.5rem;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		border: 1.5px solid color-mix(in oklch, var(--muted-foreground) 50%, transparent);
+		border-radius: 50%;
+	}
+	.hit .mark {
+		border-color: transparent;
+		background: var(--primary);
+		color: var(--primary-foreground);
+	}
+	.pairs {
+		display: grid;
+		font-size: 15px;
+	}
+	.pairs > div {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		gap: 0 1.25rem;
+		border-bottom: 1px solid var(--border);
+		padding-block: 0.7rem;
+	}
+	.pairs dt {
+		color: var(--muted-foreground);
+	}
+	.pairs dd {
+		grid-column: 2;
+		font-weight: 600;
+		text-wrap: pretty;
+	}
+	.events li {
+		position: relative;
+		display: grid;
+		gap: 0.15rem;
+		padding: 0 0 2rem 1.75rem;
+	}
+	.events li:last-child {
+		padding-bottom: 0;
+	}
+	.events li:not(:last-child)::before {
+		content: '';
+		position: absolute;
+		top: 0.8rem;
+		bottom: -0.6rem;
+		left: 5.5px;
+		width: 1px;
+		background: color-mix(in oklch, var(--brand) 32%, var(--border));
+	}
+	.events time {
+		font-size: 14px;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+	.node {
+		position: absolute;
+		top: 0.3rem;
+		left: 0;
+		width: 12px;
+		height: 12px;
+		border: 2px solid var(--brand);
+		border-radius: 50%;
+		background: var(--background);
+	}
+	.node.first {
+		background: var(--brand);
+	}
+	.technique {
+		display: grid;
+		gap: 0.15rem 1.25rem;
+		border-bottom: 1px solid var(--border);
+		padding-block: 1rem;
+	}
+	.cite {
+		font-weight: 500;
+		color: var(--brand);
+		text-decoration: underline;
+		text-decoration-color: color-mix(in oklch, var(--brand) 35%, transparent);
+		text-underline-offset: 3px;
+	}
+	.cite:hover {
+		text-decoration-color: var(--brand);
+	}
+	.profile {
+		min-width: 0;
+		align-self: start;
+		border: 1px solid var(--border);
+		border-radius: 14px;
+		padding: 1.15rem 1.2rem 1rem;
+		background: var(--card);
+	}
+	.profile > h2 {
+		margin-bottom: 0.9rem;
+		font-size: 13px;
+		font-weight: 500;
+		color: var(--muted-foreground);
+	}
+	.profile .name {
+		display: block;
+		font-size: 1.0625rem;
+		font-weight: 700;
+		line-height: 1.25;
+		letter-spacing: -0.02em;
+		overflow-wrap: anywhere;
+		outline: none;
+		transition: color 150ms ease;
+	}
+	a.name:hover,
+	a.name:focus-visible {
+		color: var(--brand);
+	}
+	.social {
+		display: inline-flex;
+		width: 2.75rem;
+		height: 2.75rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: 8px;
+		color: var(--muted-foreground);
+		outline: none;
+		transition:
+			color 150ms ease,
+			background-color 150ms ease;
+	}
+	.social:hover {
+		background: var(--muted);
+		color: var(--foreground);
+	}
+	.social:focus-visible {
+		box-shadow: inset 0 0 0 2px var(--ring);
+	}
+	.origins {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.9rem 2.5rem;
+		margin-bottom: 1.75rem;
+	}
+	.origins li {
+		display: grid;
+		gap: 0.5rem;
+	}
+	.exhibit {
+		display: flex;
+		width: 2rem;
+		height: 2rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: 8px;
+		font-size: 13px;
+		font-weight: 700;
+		color: var(--brand);
+		box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--brand) 45%, transparent);
+		outline: none;
+		transition: background-color 150ms ease;
+	}
+	.exhibit[data-origin='victim_or_authority'],
+	.exhibit[data-origin='independent'] {
+		background: var(--primary);
+		color: var(--primary-foreground);
+		box-shadow: none;
+	}
+	.exhibit:focus-visible {
+		box-shadow:
+			0 0 0 2px var(--background),
+			0 0 0 4px var(--ring);
+	}
+	@media (pointer: coarse) {
+		.exhibit {
+			width: 2.5rem;
+			height: 2.5rem;
+		}
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.linked:hover {
+			background: var(--muted);
+		}
+		.exhibit:not([data-origin='victim_or_authority'], [data-origin='independent']):hover {
+			background: color-mix(in oklch, var(--brand) 14%, transparent);
+		}
+	}
+	@media (min-width: 640px) {
+		.facts {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) auto;
+		}
+		.triad {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.events li {
+			grid-template-columns: 7.5rem minmax(0, 1fr);
+			gap: 1.25rem;
+		}
+		.technique {
+			grid-template-columns: 5.5rem minmax(0, 1fr);
+		}
+	}
+	@media (min-width: 768px) {
+		.parties {
+			display: flex;
+			align-items: center;
+			gap: 1.1rem;
+			margin-top: 2.25rem;
+		}
+		.party {
+			margin: 0;
+		}
+		.party:first-child {
+			margin-left: -0.5rem;
+			flex-shrink: 0;
+			max-width: 42%;
+		}
+		.thread {
+			position: relative;
+			display: block;
+			height: 1px;
+			min-width: 2rem;
+			max-width: 6rem;
+			flex: 1 1 4rem;
+			background: var(--brand);
+		}
+		.thread::before,
+		.thread::after {
+			content: '';
+			position: absolute;
+			top: -4px;
+			width: 9px;
+			height: 9px;
+			border-radius: 50%;
+			background: var(--brand);
+		}
+		.thread::before {
+			left: 0;
+		}
+		.thread::after {
+			right: 0;
+		}
+		.thread.open {
+			background: repeating-linear-gradient(to right, var(--muted-foreground) 0 3px, transparent 3px 7px);
+		}
+		.thread.open::before {
+			display: none;
+		}
+	}
+</style>
