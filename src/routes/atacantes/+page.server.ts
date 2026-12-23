@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 
 import { createDb, dbSql as sql } from '$lib/server/db';
+import { loadEntityLinks } from '$lib/server/entity-links';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
 import type { PageServerLoad } from './$types';
@@ -112,7 +113,9 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 			platform
 		);
 
-		return { attackers, summary };
+		const linksOf = await loadEntityLinks(connection.db, 'attacker', 'victim');
+
+		return { attackers: attackers.map((row) => ({ ...row, ...linksOf(row.id) })), summary };
 	} catch (cause) {
 		console.error(cause);
 		error(500, 'Unable to load attackers from the database.');
