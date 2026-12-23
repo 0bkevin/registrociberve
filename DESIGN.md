@@ -39,6 +39,7 @@ Neutrals are faintly tinted toward the vinotinto hue (chroma ~0.006), never pure
 - **Elevation**: borders-first (1px tinted borders). Shadows only for true overlays (menus, sheets, sticky-on-scroll). No decorative card/timeline shadows.
 - **Feedback messages**: icon + label, color-independent and scoped to the action.
 - **Buttons**: vinotinto primary (filled, white text); neutral secondary (outline); ghost. Same vocabulary everywhere. Compact: 36px for actions and filters, 32px for sharing and secondary actions, 28px for chips and the footer switches. On touch screens the `tap` utility extends only the touch area to 44px; never enlarge the button itself.
+- **Interactions keep the layout still**: pressing, pointing or filtering never resizes or moves what surrounds the control. Mark the active state with color, not weight. Reserve room for counts, chips and readings. A filtered figure keeps its frame, and a ranking keeps its other rows at zero. Menus, search and dialogs keep one size while their content changes.
 - **Ink follows evidence**: confirmed is solid wine, corroborated tinted, unverified light or outlined, disputed hatched. Always with its letter or name, never by color alone. Claims outside the registry stay off the registry's ink.
 - **Type motifs**: each of the eight incident types has a 9×9 dot motif (`TypeGlyph`). It identifies the type; do not use it as decoration.
 - **Dots count**: in lists, directories and activity, one dot is one incident. Bars in rankings use the same dots at scale.
