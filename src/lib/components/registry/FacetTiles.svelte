@@ -168,4 +168,10 @@
 			margin: 0;
 		}
 	}
+	/* A narrower name wraps, and the longest bar stays clear of its count. */
+	@media (max-width: 359px) {
+		.many .tile {
+			grid-template-columns: 9rem minmax(0, 1fr) auto;
+		}
+	}
 </style>
