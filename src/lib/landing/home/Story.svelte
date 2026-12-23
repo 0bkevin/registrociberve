@@ -36,6 +36,7 @@
 		const m = data.byMonth.slice(-12)[0];
 		return m ? m.year * 12 + m.month - 1 : Infinity;
 	});
+	const firstYear = $derived(Math.min(...items.flatMap((it) => ymd(it.date)?.[0] ?? [])));
 	const isRecent = $derived(items.map((it) => (monthIndex(it.date) ?? -1) >= recentFrom));
 
 	const categories = $derived.by(() => {
@@ -832,7 +833,15 @@
 	const labelsOpacity = $derived(clamp01((t - 0.82) / 0.18));
 </script>
 
-<Hero dotted={wordReady} pointing={hover?.where === 'word'} bind:wordEl />
+<Hero
+	dotted={wordReady}
+	pointing={hover?.where === 'word'}
+	total={N}
+	since={firstYear}
+	recent={isRecent.filter(Boolean).length}
+	confirmed={items.filter((it) => it.evidence_level === 'confirmed').length}
+	bind:wordEl
+/>
 
 <Rail>
 	<section bind:this={storyEl} class="story mx-auto max-w-6xl px-5 sm:px-6">

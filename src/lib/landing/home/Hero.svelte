@@ -16,11 +16,21 @@
 	let {
 		dotted = false,
 		pointing = false,
+		total,
+		since,
+		recent,
+		confirmed,
 		wordEl = $bindable(null)
 	}: {
 		dotted?: boolean;
 		/** The pointer is on a dot, which opens its incident. */
 		pointing?: boolean;
+		total: number;
+		/** Year of the earliest dated incident; not finite when there is none. */
+		since: number;
+		/** The last twelve months: the dots in the accent ink. */
+		recent: number;
+		confirmed: number;
 		wordEl?: HTMLElement | null;
 	} = $props();
 	const l = useLocale();
@@ -37,6 +47,11 @@
 		const i = h.lastIndexOf(' ');
 		return i > 0 ? { lead: h.slice(0, i), word: h.slice(i + 1) } : { lead: '', word: h };
 	});
+	const facts = $derived([
+		{ n: total, label: Number.isFinite(since) ? l.L(`incidentes desde ${since}`, `incidents since ${since}`) : l.L('incidentes', 'incidents') },
+		{ n: recent, label: l.L('en los últimos 12 meses', 'in the last 12 months'), accent: true },
+		{ n: confirmed, label: l.L('confirmados', 'confirmed') }
+	]);
 </script>
 
 <section data-wine class="hero relative isolate h-svh overflow-hidden bg-hero text-hero-foreground">
@@ -49,7 +64,15 @@
 		</h1>
 		<div bind:this={fieldEl} class="field" class:pointing data-field aria-hidden="true"></div>
 
-		<div class="rise flex items-center justify-end" style="--d: 260ms">
+		<div class="base rise" style="--d: 260ms">
+			<dl class="facts">
+				{#each facts as fact (fact.label)}
+					<div class="flex flex-col-reverse justify-end">
+						<dt class="mt-1 text-[12px] leading-tight text-balance text-hero-foreground/75 lg:text-[13px] lg:whitespace-nowrap">{fact.label}</dt>
+						<dd class={['figure-num tnum text-[1.625rem] font-bold lg:text-[2rem]', fact.accent && 'text-hero-accent']}>{l.fmt(fact.n)}</dd>
+					</div>
+				{/each}
+			</dl>
 			<div class="actions flex w-full flex-col gap-1.5 md:w-auto md:flex-row-reverse md:items-center md:gap-7">
 				<a href={localizedPath('/incidentes', l.lang)} class="{ctaOnWine} whitespace-nowrap">
 					{l.t.hero.ctaPrimary}
@@ -118,6 +141,16 @@
 	.field {
 		display: none;
 	}
+	.base {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 2.5rem;
+	}
+	.facts {
+		display: flex;
+		gap: 1.25rem;
+	}
 	@media (max-width: 767px) and (orientation: portrait) {
 		.frame {
 			--top: clamp(4.25rem, 12.5svh, 5.5rem);
@@ -152,7 +185,22 @@
 			display: block;
 			flex: 1;
 			min-height: 0;
-			margin-block: clamp(1.125rem, 4svh, 2.25rem);
+			margin-block: clamp(1.125rem, 4svh, 2.25rem) clamp(0.875rem, 2.5svh, 1.5rem);
+		}
+		.base {
+			flex-direction: column;
+			align-items: stretch;
+			gap: clamp(1rem, 3svh, 1.75rem);
+		}
+		.facts {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 0.75rem;
+		}
+	}
+	@media (min-width: 1024px) {
+		.facts {
+			gap: 2.5rem;
 		}
 	}
 	@media (min-width: 768px) {
@@ -173,6 +221,12 @@
 		}
 		.lead {
 			font-size: min(8.5svh, 2.5rem);
+		}
+	}
+	/* Phones on their side have no room for the figures; the summary below gives them. */
+	@media (max-width: 767px) and (orientation: landscape) {
+		.facts {
+			display: none;
 		}
 	}
 	@media (min-width: 440px) and (max-width: 767px) and (orientation: landscape) {
