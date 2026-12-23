@@ -25,7 +25,6 @@
 
 	const lanes = $derived.by<Lane[]>(() =>
 		data.actors
-			.filter((a) => a.actor_type && a.actor_type !== 'unknown')
 			.map((a) => {
 				const items = a.incident_ids
 					.flatMap((id) => byId.get(id) ?? [])
