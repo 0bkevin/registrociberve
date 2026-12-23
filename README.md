@@ -1,4 +1,6 @@
-# Registro CiberVE
+<img src="static/brand/favicon.svg" width="64" height="64" alt="" />
+
+# RegistroCiberVE
 
 Registro público de incidentes de ciberseguridad relacionados con Venezuela. La
 aplicación usa SvelteKit, TypeScript, Tailwind CSS, PostgreSQL para desarrollo y
