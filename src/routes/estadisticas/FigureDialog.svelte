@@ -56,6 +56,7 @@
 	let filtering = $state(false);
 	let body = $state<HTMLElement>();
 	let sheet = $state<HTMLElement | null>(null);
+	let room = $state(0);
 	let request: AbortController | undefined;
 	let pressed: Element | null = null;
 
@@ -121,7 +122,7 @@
 </script>
 
 {#snippet content(Title: typeof Dialog.Title | typeof Drawer.Title)}
-	<div class="expanded">
+	<div class="expanded @container/sheet" bind:clientHeight={room}>
 		<header class="flex items-start justify-between gap-3">
 			<Title class="min-w-0 pt-0.5 text-left text-lg leading-snug font-bold tracking-[-0.025em] text-balance text-foreground sm:text-xl">{title}</Title>
 			<div class="-mr-1.5 flex shrink-0 items-center gap-0.5">
@@ -133,7 +134,7 @@
 		<div class="mt-3 flex items-center gap-2">
 			<DateRangeFilter from={selection.from} to={selection.to} lang={l.lang} onchange={(from, to) => select({ ...selection, from, to })} class="min-w-0" />
 			{#each quick as facet (facet.param)}
-				<span class="hidden lg:contents"><FilterMenu label={facet.label} options={facet.options} selected={listOf(selection, facet.param)} onchange={(values) => select(withList(selection, facet.param, values))} /></span>
+				<span class={['hidden', facet.param === 'level' ? '@[62rem]/sheet:contents' : '@[50rem]/sheet:contents']}><FilterMenu label={facet.label} options={facet.options} selected={listOf(selection, facet.param)} onchange={(values) => select(withList(selection, facet.param, values))} /></span>
 			{/each}
 			<button
 				type="button"
@@ -145,7 +146,7 @@
 				onclick={() => (filtering = !filtering)}
 			>
 				<SlidersHorizontal class="size-4" aria-hidden="true" />
-				<span class="lg:hidden">{l.L('Filtros', 'Filters')}</span><span class="hidden lg:inline">{l.L('Más filtros', 'More filters')}</span>
+				<span class="@[50rem]/sheet:hidden">{l.L('Filtros', 'Filters')}</span><span class="hidden @[50rem]/sheet:inline">{l.L('Más filtros', 'More filters')}</span>
 				<span class={['tnum -mr-1 flex size-5 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground', !active && 'invisible']}>{active}</span>
 			</button>
 			<p class={['tnum ml-auto hidden shrink-0 text-sm text-muted-foreground sm:block', status !== 'ready' && 'opacity-50']} aria-live="polite">
@@ -175,7 +176,7 @@
 					{:else}
 						<!-- The theft figure prints its finding itself. -->
 						{#if name !== 'theft' && (page.drawn.figures[name].finding || figure.finding)}<p class="finding" data-frame>{figure.finding}</p>{/if}
-						<FigureView {name} {drawn} selection={shown.selection} bind:view onselect={select} />
+						<FigureView {name} {drawn} selection={shown.selection} {room} bind:view onselect={select} />
 						{#each [figure.note, figure.caveat] as text, i (i)}{#if text}<p class="note">{text}</p>{/if}{/each}
 					{/if}
 				{:else}
@@ -188,7 +189,7 @@
 
 {#if isDesktop.current}
 	<Dialog.Root bind:open>
-		<Dialog.Content bind:ref={sheet} class="block h-[94svh] max-w-[min(90rem,calc(100vw-2rem))]! p-0" showCloseButton={false} onOpenAutoFocus={focusSheet} onEscapeKeydown={escape}>
+		<Dialog.Content bind:ref={sheet} class="block h-[min(94svh,max(76svh,36rem),56rem)] max-w-[min(calc(100vw-2rem),max(64vw,54rem),80rem)]! p-0" showCloseButton={false} onOpenAutoFocus={focusSheet} onEscapeKeydown={escape}>
 			{@render content(Dialog.Title)}
 		</Dialog.Content>
 	</Dialog.Root>
@@ -262,7 +263,8 @@
 			padding-inline: 1.75rem;
 		}
 		.finding {
-			min-height: 3.4rem;
+			min-height: 2.9rem;
+			padding-top: 0;
 		}
 	}
 	/* On its side a phone has no room for a fixed header: all of it scrolls. */

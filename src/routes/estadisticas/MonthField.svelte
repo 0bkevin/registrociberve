@@ -329,7 +329,7 @@
 		flex-direction: column;
 	}
 	.columns.expanded {
-		min-height: 18rem;
+		min-height: 15rem;
 		flex: 1 1 0;
 		grid-template-rows: minmax(0, 1fr);
 	}

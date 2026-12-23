@@ -11,7 +11,6 @@
 	 * is what a shared picture shows.
 	 */
 	import { Maximize2 } from '@lucide/svelte';
-	import { innerHeight } from 'svelte/reactivity/window';
 
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import EvidenceBars from './EvidenceBars.svelte';
@@ -43,6 +42,7 @@
 		view = $bindable(''),
 		onselect,
 		onexpand,
+		room = 0,
 		use = onexpand ? 'page' : 'expanded'
 	}: {
 		name: FigureName;
@@ -54,6 +54,8 @@
 		view?: string;
 		onselect: (selection: Selection) => void;
 		onexpand?: (view: string) => void;
+		/** The height of the window it is expanded in. */
+		room?: number;
 		use?: 'page' | 'expanded' | 'print';
 	} = $props();
 	const l = useLocale();
@@ -70,7 +72,7 @@
 	const pickRange = (from: string, to: string) => pick({ range: { from, to } });
 
 	/** Fills the window it is expanded in, less what goes around the drawing, without being stretched or squeezed. */
-	const tall = (height: number, around: number, printed: number) => (print ? printed : expanded ? Math.min(height * 2.4, Math.max(height * 0.8, (innerHeight.current ?? 0) * 0.94 - 290 - around)) : height);
+	const tall = (height: number, around: number, printed: number) => (print ? printed : expanded ? Math.min(height * 2.4, Math.max(height * 0.6, room - 290 - around)) : height);
 	const limit = (rows: number) => (expanded ? Infinity : print ? PRINTED : rows);
 </script>
 

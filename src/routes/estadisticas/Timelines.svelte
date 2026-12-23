@@ -243,6 +243,12 @@
 			visibility: hidden;
 		}
 	}
+	/* In its own window, narrower than the page. */
+	@container sheet (max-width: 64rem) {
+		.axis > :nth-last-child(even) {
+			visibility: hidden;
+		}
+	}
 	@media (hover: hover) and (pointer: fine) {
 		.row:hover .name,
 		.open:hover {

@@ -300,6 +300,15 @@
 			display: none;
 		}
 	}
+	/* In its own window, narrower than the page. */
+	@container sheet (max-width: 64rem) {
+		.axis > :nth-last-child(even) {
+			visibility: hidden;
+		}
+		.tight {
+			display: none;
+		}
+	}
 	@media (hover: hover) and (pointer: fine) {
 		.name:hover .label {
 			color: var(--brand);

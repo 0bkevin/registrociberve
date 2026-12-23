@@ -299,6 +299,16 @@
 			font-size: 12px;
 		}
 	}
+	/* So is its own window. */
+	@container sheet (max-width: 64rem) {
+		.wide .node {
+			font-size: 12px;
+		}
+		.wide .node.middle {
+			max-width: 11.75rem;
+			white-space: normal;
+		}
+	}
 	@media (hover: hover) and (pointer: fine) {
 		.node:not([aria-pressed='true']):hover {
 			background: var(--muted);
