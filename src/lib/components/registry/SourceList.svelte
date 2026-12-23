@@ -97,7 +97,7 @@
 						</p>
 					</div>
 					<details open={cited === source.id}>
-						<summary class="tap" aria-label="{l.L('Qué respalda la fuente', 'What source')} {n}{l.L('', ' supports')}">
+						<summary class="tap" aria-label="{l.L('Qué respalda la fuente', 'What it supports: source')} {n}">
 							<span class="max-sm:hidden">{l.L('Qué respalda', 'What it supports')}</span><ChevronDown class="size-4" aria-hidden="true" />
 						</summary>
 						<div class="notes">

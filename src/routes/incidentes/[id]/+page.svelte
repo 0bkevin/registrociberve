@@ -636,14 +636,12 @@
 			<!-- How sure, when, and on what: the three questions a reader arrives with. -->
 			<dl class="facts">
 				<div class="proof">
-					<EvidenceSwatch level={record.incident.evidence_level ?? 'claimed'} class="size-11 text-lg" />
-					<div class="min-w-0">
-						<dt>{t.directory.facets.evidence}</dt>
-						<dd>
-							<span class="value">{evidenceLevelLabel(record.incident.evidence_level, lang)}</span>
-							{#if record.incident.evidence_level_reason}<span class="note">{record.incident.evidence_level_reason}</span>{/if}
-						</dd>
-					</div>
+					<dt>{t.directory.facets.evidence}</dt>
+					<dd>
+						<EvidenceSwatch level={record.incident.evidence_level ?? 'claimed'} class="absolute top-0 left-0 size-11 text-lg" />
+						<span class="value">{evidenceLevelLabel(record.incident.evidence_level, lang)}</span>
+						{#if record.incident.evidence_level_reason}<span class="note">{record.incident.evidence_level_reason}</span>{/if}
+					</dd>
 				</div>
 				<div>
 					<dt>{incidentDateBasis}</dt>
@@ -1005,9 +1003,9 @@
 		gap: 1.25rem 1.5rem;
 	}
 	.proof {
-		display: flex;
+		position: relative;
 		grid-column: 1 / -1;
-		gap: 0.9rem;
+		padding-left: 3.65rem;
 	}
 	.facts dt {
 		font-size: 13px;
