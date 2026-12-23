@@ -52,6 +52,7 @@ Neutrals are faintly tinted toward the vinotinto hue (chroma ~0.006), never pure
 
 ## Motion
 - 150–250ms, ease-out (quart/expo), state changes and feedback only. No bounce, no orchestrated page-load sequences. Respect `prefers-reduced-motion`.
+- One exception, at the foot of the page: a light trails the mouse over the footer wordmark and its dots turn cream. It settles without a bounce, moves nothing, does not exist on touch, and becomes a plain brightening under reduced motion. Keep it the only effect that follows the pointer.
 
 ## Anti-Patterns (Bans)
 - Playful/whimsical SaaS, neon/Web3 "hacker" looks, generic stock dashboards.

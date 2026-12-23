@@ -5,6 +5,7 @@
 	 * the site's sections. The wordmark at the foot is set in the hero's dots.
 	 */
 	import { getContext } from 'svelte';
+	import { Spring } from 'svelte/motion';
 	import { ArrowUpRight, Search } from '@lucide/svelte';
 
 	import { copy, typeLabel } from '$lib/i18n';
@@ -20,6 +21,15 @@
 	const t = $derived(copy(ui.lang));
 	const L = (es: string, en: string) => (ui.lang === 'es' ? es : en);
 	const year = new Date().getFullYear();
+
+	// The light over the wordmark trails the pointer. The defaults settle without a bounce.
+	const light = new Spring({ x: 0, y: 0 });
+
+	/** While the light is out it starts under the pointer; if it is still fading, it travels there. */
+	function enterWordmark(event: PointerEvent & { currentTarget: HTMLElement }) {
+		const out = getComputedStyle(event.currentTarget, '::after').opacity === '0';
+		light.set({ x: event.offsetX, y: event.offsetY }, { instant: out });
+	}
 
 	const groups = $derived([
 		{
@@ -101,7 +111,17 @@
 			<Preferences />
 		</div>
 
-		<p class="wordmark" aria-hidden="true">RegistroCiberVE</p>
+		<p
+			class="wordmark"
+			aria-hidden="true"
+			data-name="RegistroCiberVE"
+			style:--x="{light.current.x}px"
+			style:--y="{light.current.y}px"
+			onpointerenter={enterWordmark}
+			onpointermove={(event) => (light.target = { x: event.offsetX, y: event.offsetY })}
+		>
+			RegistroCiberVE
+		</p>
 	</div>
 </footer>
 
@@ -134,6 +154,7 @@
 	}
 	/* The name in the hero's dots, sinking below the edge of the page. */
 	.wordmark {
+		position: relative;
 		height: 0.72em;
 		margin-top: 2.25rem;
 		overflow: visible;
@@ -149,10 +170,40 @@
 		user-select: none;
 		--d: clamp(3.5px, 0.5vw, 6px);
 	}
+	/* The same dots, lit and a little larger, seen only around the pointer. */
+	.wordmark::after {
+		content: attr(data-name);
+		position: absolute;
+		inset: 0;
+		display: none;
+		background: radial-gradient(circle closest-side, var(--hero-foreground) 92%, transparent) 0 0 / var(--d) var(--d);
+		background-clip: text;
+		-webkit-background-clip: text;
+		mask-image: radial-gradient(circle 1.5em at var(--x) var(--y), #000 10%, transparent);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 200ms ease;
+	}
 	@media (hover: hover) and (pointer: fine) {
 		.type:hover {
 			background: var(--muted);
 			color: var(--foreground);
+		}
+		.wordmark::after {
+			display: block;
+		}
+		.wordmark:hover::after {
+			opacity: 1;
+			transition-duration: 250ms;
+		}
+	}
+	/* Nothing follows the pointer: the whole name brightens in place. */
+	@media (prefers-reduced-motion: reduce) {
+		.wordmark::after {
+			mask-image: none;
+		}
+		.wordmark:hover::after {
+			opacity: 0.5;
 		}
 	}
 	@media (min-width: 768px) {
