@@ -11,12 +11,14 @@
 	import FilterChips, { type FilterChip } from '$lib/components/registry/FilterChips.svelte';
 	import FilterMenu from '$lib/components/registry/FilterMenu.svelte';
 	import IncidentCard from '$lib/components/registry/IncidentCard.svelte';
-	import IncidentFacets from '$lib/components/registry/IncidentFacets.svelte';
-	import PageHeader from '$lib/components/registry/PageHeader.svelte';
+	import DirectoryHero from '$lib/components/registry/DirectoryHero.svelte';
+	import EvidenceTabs from '$lib/components/registry/EvidenceTabs.svelte';
 	import Pager from '$lib/components/registry/Pager.svelte';
 	import SearchField from '$lib/components/registry/SearchField.svelte';
 	import SelectMenu from '$lib/components/registry/SelectMenu.svelte';
 	import { rememberList } from '$lib/components/registry/trail';
+	import TypeTiles from '$lib/components/registry/TypeTiles.svelte';
+	import YearDots from '$lib/components/registry/YearDots.svelte';
 	import type { IncidentCardData } from '$lib/components/registry/types';
 	import { copy, evidenceLevelLabel, evidenceLevelLetter, formatNumber, sectorLabel, typeLabel } from '$lib/i18n';
 	import { textLink, ymd } from '$lib/landing/helpers';
@@ -269,7 +271,6 @@
 	const toCard = (i: Incident): IncidentCardData => ({
 		id: i.id,
 		title: i.title,
-		description: i.short_description,
 		type: i.incident_type,
 		evidence: i.evidence_level,
 		date: i.best_estimated_incident_date ?? i.actor_claim_date ?? i.first_public_report_date,
@@ -304,13 +305,13 @@
 />
 
 <main class="bg-background pb-24 text-foreground">
-	<PageHeader title={td.title}>
+	<DirectoryHero title={td.title}>
 		{#snippet aside()}
 			<NewIncidentReportDialog />
 		{/snippet}
-		<div class="mt-8 flex flex-col gap-2 lg:flex-row lg:items-center">
-			<SearchField bind:value={filters.search} label={td.searchPlaceholder} class="lg:flex-1" />
+		{#snippet search()}
 			<div class="flex flex-wrap items-center gap-2">
+				<SearchField bind:value={filters.search} label={td.searchPlaceholder} class="basis-full" />
 				<FilterMenu
 					label={td.facets.sector}
 					options={data.sectorOptions.map((v) => ({ value: v, label: labelOf.sector(v) }))}
@@ -330,14 +331,18 @@
 					onclick={() => (filters.sources = !filters.sources)}>{td.facets.sources}</button
 				>
 			</div>
-		</div>
-	</PageHeader>
+		{/snippet}
+		<!-- The whole registry: every incident is one of these dots. -->
+		<YearDots totals={data.yearTotals} counts={facetCounts.year} selected={filters.year} unit={[L('incidente', 'incident'), L('incidentes', 'incidents')]} ontoggle={(y) => toggle('year', y)} />
+	</DirectoryHero>
 
-	<div class="mx-auto max-w-6xl px-5 pt-10 sm:px-6 sm:pt-12">
-		<IncidentFacets totals={data.yearTotals} counts={facetCounts} types={data.typeOptions} selected={filters} ontoggle={toggle} />
+	<div class="mx-auto max-w-6xl space-y-2.5 px-5 pt-5 sm:px-6 sm:pt-7">
+		<!-- Every type in the registry, so a tile never disappears while filtering. -->
+		<TypeTiles options={data.typeOptions.map((value) => ({ value, count: facetCounts.type.find((row) => row.value === value)?.count ?? 0 }))} selected={filters.type} ontoggle={(v) => toggle('type', v)} />
+		<EvidenceTabs counts={facetCounts.evidence} selected={filters.evidence} ontoggle={(v) => toggle('evidence', v)} />
 	</div>
 
-	<section bind:this={results} class="mx-auto max-w-6xl scroll-mt-20 px-5 pt-12 sm:px-6 sm:pt-16" aria-busy={isLoading}>
+	<section bind:this={results} class="mx-auto max-w-6xl scroll-mt-16 px-5 pt-6 sm:px-6 sm:pt-7" aria-busy={isLoading}>
 		<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-b border-border pb-3 sm:gap-x-6">
 			<!-- On a phone the chips go below the controls, which stay put. -->
 			<div class="flex min-h-9 min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2 max-sm:contents">

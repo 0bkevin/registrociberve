@@ -19,7 +19,7 @@
 		bind:this={input}
 		bind:value
 		type="search"
-		class="h-9 w-full rounded-lg border border-input bg-card pr-10 pl-9 text-base text-foreground outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-muted-foreground/40 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+		class="h-9 w-full rounded-lg border border-input bg-card pr-10 pl-9 text-base text-ellipsis text-foreground outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-muted-foreground/40 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
 		placeholder={label}
 		aria-label={label}
 		enterkeyhint="search"

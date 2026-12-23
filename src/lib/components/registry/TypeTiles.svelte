@@ -47,7 +47,6 @@
 		box-shadow: inset 0 0 0 1px transparent;
 		outline: none;
 		transition:
-			opacity 160ms ease,
 			background-color 160ms ease,
 			box-shadow 160ms ease;
 	}
@@ -67,8 +66,13 @@
 		line-height: 1.25;
 		color: var(--foreground);
 	}
-	.off {
-		opacity: 0.62;
+	/* What is left out goes quiet without losing its contrast. */
+	.off .n,
+	.off .label {
+		color: var(--muted-foreground);
+	}
+	.off .top > :global(svg) {
+		opacity: 0.55;
 	}
 	button[aria-pressed='true'] {
 		background: color-mix(in oklch, var(--brand) 14%, transparent);
@@ -79,7 +83,6 @@
 	}
 	@media (hover: hover) and (pointer: fine) {
 		button:hover {
-			opacity: 1;
 			background: color-mix(in oklch, var(--brand) 11%, transparent);
 		}
 	}

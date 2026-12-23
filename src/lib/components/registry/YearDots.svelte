@@ -48,11 +48,10 @@
 				class="col"
 				class:off={selected.length > 0 && !on}
 				aria-pressed={on}
-				aria-label="{y}: {l.fmt(n)} {n === 1 ? unit[0] : unit[1]}"
 				disabled={n === 0 && !on}
 				onclick={() => ontoggle(y)}
 			>
-				<span class="count tnum">{l.fmt(n)}</span>
+				<span class="count tnum">{l.fmt(n)}<span class="sr-only"> {n === 1 ? unit[0] : unit[1]}, {y}</span></span>
 				<span class="pile" aria-hidden="true">
 					{#if n < all}<span class="all">{@render dots(all)}</span>{/if}
 					<span class={{ now: n < all }}>{@render dots(n)}</span>
@@ -65,7 +64,7 @@
 
 <style>
 	.years {
-		--dot: clamp(3.4px, calc((100vw - 2.5rem) / var(--n) / 5 - 0.65px), 7px);
+		--dot: clamp(3px, calc((100vw - 2.5rem) / var(--n) / 5 - 0.65px), 5.75px);
 		display: grid;
 		grid-template-columns: repeat(var(--n), minmax(0, 1fr));
 		align-items: end;
@@ -80,7 +79,6 @@
 		justify-content: flex-end;
 		border-radius: 8px;
 		outline: none;
-		transition: opacity 160ms ease;
 	}
 	.count {
 		margin-bottom: 6px;
@@ -91,6 +89,7 @@
 	.pile {
 		position: relative;
 		width: calc(var(--dot) * 5);
+		transition: opacity 160ms ease;
 	}
 	.all {
 		display: block;
@@ -117,7 +116,8 @@
 		color: var(--muted-foreground);
 		transition: color 150ms ease;
 	}
-	.off {
+	/* Only the drawing fades: the words keep their contrast. */
+	.off .pile {
 		opacity: 0.32;
 	}
 	.col[aria-pressed='true'] .year,
@@ -134,7 +134,7 @@
 		cursor: default;
 	}
 	@media (hover: hover) and (pointer: fine) {
-		.col:not(:disabled):hover {
+		.col:not(:disabled):hover .pile {
 			opacity: 1;
 		}
 		.col:not(:disabled):hover .year,

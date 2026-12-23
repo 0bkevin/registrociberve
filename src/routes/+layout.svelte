@@ -28,7 +28,7 @@
 	// landing. An incident's field is wine only when the incident is confirmed.
 	const opensOnWine = $derived(
 		!page.error &&
-			(['/atacantes/[id]', '/victimas/[id]', '/campanas/[id]'].includes(page.route.id ?? '') ||
+			(['/incidentes', '/atacantes', '/victimas', '/atacantes/[id]', '/victimas/[id]', '/campanas/[id]'].includes(page.route.id ?? '') ||
 				(page.route.id === '/incidentes/[id]' && page.data.record?.incident.evidence_level === 'confirmed'))
 	);
 
