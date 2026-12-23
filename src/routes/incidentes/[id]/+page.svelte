@@ -614,9 +614,9 @@
 			<TypeGlyph type={record.incident.incident_type} outline={tone === 'claimed' || tone === 'disputed'} />
 		{/snippet}
 
-		<p class="flex min-h-[3.4rem] pr-20 text-sm font-semibold text-brand md:min-h-0 md:pr-0">
+		<p class="flex min-h-11 items-center pr-14 text-sm font-semibold text-brand md:min-h-0 md:pr-0">
 			{#if record.incident.incident_type && !outsideRegistry}
-				<a href={localizedPath(`/incidentes?type=${record.incident.incident_type}`, lang)} class="tap self-start rounded-sm outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">{typeLabel(record.incident.incident_type, lang)}</a>
+				<a href={localizedPath(`/incidentes?type=${record.incident.incident_type}`, lang)} class="tap rounded-sm outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">{typeLabel(record.incident.incident_type, lang)}</a>
 			{:else}
 				{typeLabel(record.incident.incident_type, lang)}
 			{/if}
@@ -647,7 +647,7 @@
 					<dd>
 						<EvidenceSwatch level={record.incident.evidence_level ?? 'claimed'} class="absolute top-0 left-0 size-11 text-lg" />
 						<span class="value">{evidenceLevelLabel(record.incident.evidence_level, lang)}</span>
-						{#if record.incident.evidence_level_reason}<span class="note">{record.incident.evidence_level_reason}</span>{/if}
+						{#if record.incident.evidence_level_reason}<ExpandableText text={record.incident.evidence_level_reason} lines={3} moreLabel={t.incident.showMore} lessLabel={t.incident.showLess} class="mt-1 max-w-[62ch] text-sm leading-normal text-pretty text-muted-foreground" />{/if}
 					</dd>
 				</div>
 				<div>
@@ -664,7 +664,7 @@
 					<dd>
 						<a href="#fuentes" class="block w-fit rounded-md outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-ring">
 							<span class="value tnum text-inherit">{t.recent.sourceCount(record.sources.length)}</span>
-							<span class="mt-2 flex max-w-36 flex-wrap gap-1" aria-hidden="true">
+							<span class="mt-2 flex max-w-36 flex-wrap gap-1 max-sm:hidden" aria-hidden="true">
 								{#each sources as source (source.id)}<i class="dot" data-origin={source.evidence_origin}></i>{/each}
 							</span>
 						</a>
@@ -687,12 +687,12 @@
 
 		<div class="mt-9 grid grid-cols-1 items-start gap-12 sm:mt-12 lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:gap-16">
 			<div class="min-w-0 space-y-12 sm:space-y-16">
-				<RecordSection id="resumen" title={t.incident.overview}>
-					{#if summary.lead}<p class="mb-4 max-w-[58ch] text-[1.1875rem] leading-[1.45] font-medium tracking-[-0.015em] text-pretty sm:text-[1.4375rem] sm:leading-[1.4]">{summary.lead}</p>{/if}
+				<RecordSection id="resumen" title={t.incident.overview} quiet>
+					{#if summary.lead}<p class="mb-4 max-w-[58ch] text-[1.0625rem] leading-[1.5] font-medium tracking-[-0.01em] text-pretty sm:text-[1.4375rem] sm:leading-[1.4]">{summary.lead}</p>{/if}
 					{#if summary.rest}
 						<ExpandableText
 							text={summary.rest}
-							lines={6}
+							lines={5}
 							moreLabel={t.incident.showMore}
 							lessLabel={t.incident.showLess}
 							class="max-w-[68ch] text-base leading-relaxed text-pretty text-foreground/85"
@@ -714,7 +714,7 @@
 				{#if hasImpact}
 					<RecordSection id="impacto" title={L('Impacto', 'Impact')}>
 						{#if amounts.length}
-							<dl class="mb-7 grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-x-6 gap-y-6">
+							<dl class="mb-7 grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-x-6 gap-y-5">
 								{#each amounts as figure (figure.label)}
 									<div class="flex flex-col-reverse justify-end">
 										<dt class="mt-2 text-sm text-muted-foreground">
@@ -722,7 +722,7 @@
 											{#if figure.source}<span class="block text-[13px]">{figure.source}</span>{/if}
 											{#if figure.doubtful}<span class="block max-w-[34ch] text-[13px]">{L('No entra en los totales: incluye otros países o no está claro qué cuenta.', 'Left out of the totals: it includes other countries or it is unclear what it counts.')}</span>{/if}
 										</dt>
-										<dd class="figure-num text-[2.25rem] font-bold text-foreground lg:text-[2.5rem]">{fmtNum(figure.n)}</dd>
+										<dd class="figure-num text-[1.875rem] font-bold sm:text-[2.25rem] text-foreground lg:text-[2.5rem]">{fmtNum(figure.n)}</dd>
 									</div>
 								{/each}
 							</dl>
@@ -732,9 +732,9 @@
 								{#each [{ label: analysisLabels.confidentiality, on: record.impact.confidentiality_impacted }, { label: analysisLabels.integrity, on: record.impact.integrity_impacted }, { label: analysisLabels.availability, on: record.impact.availability_impacted }] as prop (prop.label)}
 									<li class:hit={prop.on}>
 										<span class="mark" aria-hidden="true">{#if prop.on}<Check class="size-3" strokeWidth={3.5} />{/if}</span>
-										<span class="min-w-0">
+										<span class="pair">
 											<span class="block font-semibold">{prop.label}</span>
-											<span class="block text-[13px] text-muted-foreground">{prop.on ? L('Afectada', 'Affected') : prop.on === false ? L('Sin afectación registrada', 'No impact recorded') : L('Sin dato', 'No data')}</span>
+											<span class="state block text-[13px] text-muted-foreground">{prop.on ? L('Afectada', 'Affected') : prop.on === false ? L('Sin afectación registrada', 'No impact recorded') : L('Sin dato', 'No data')}</span>
 										</span>
 									</li>
 								{/each}
@@ -1218,6 +1218,60 @@
 	@media (hover: hover) and (pointer: fine) {
 		.linked:hover {
 			background: var(--muted);
+		}
+	}
+	/* On a phone every label starts at the edge and every answer on one line. */
+	@media (max-width: 639px) {
+		.headline {
+			margin-top: 0.35rem;
+			font-size: clamp(1.55rem, 0.75rem + 4vw, 2rem);
+			line-height: 1.12;
+			letter-spacing: -0.035em;
+		}
+		.parties {
+			gap: 0.1rem;
+			margin-top: 1.1rem;
+		}
+		.triad {
+			gap: 0.7rem;
+			margin-bottom: 0.9rem;
+		}
+		.triad .pair {
+			display: contents;
+		}
+		.triad li,
+		.facets > div {
+			display: grid;
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			align-items: baseline;
+			gap: 0 1rem;
+			font-size: 14px;
+		}
+		.triad .mark {
+			display: none;
+		}
+		.triad .pair > :first-child {
+			font-weight: 400;
+			color: var(--muted-foreground);
+		}
+		.triad .state {
+			font-size: 14px;
+		}
+		.triad .hit .state {
+			font-weight: 600;
+			color: var(--brand);
+		}
+		.facets {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.7rem;
+		}
+		.facets dt,
+		.facets dd {
+			margin: 0;
+			font-size: 14px;
+		}
+		.facets dd {
+			grid-column: 2;
 		}
 	}
 	@media (min-width: 640px) {
