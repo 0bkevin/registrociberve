@@ -47,7 +47,9 @@ Neutrals are faintly tinted toward the vinotinto hue (chroma ~0.006), never pure
 - **Error page**: the plain large status, message, path and three links. Keep it bare.
 - **Lists on phones**: below 640px, directory cards become compact rows, about 80 to 150px tall: date or mark on the left, essentials on the right, 8px apart. Leave the summary to the record, but always keep the evidence level in words on incidents.
 - **Records**: a wine header with who, whom, when and evidence level, then content with a sticky rail.
-- **Charts (statistics)**: a wine-family categorical ramp, `--chart-1..6` (vinotinto, rose, brick, plum, amber, mauve), stepped per theme and CVD-validated (adjacent-pair ΔE and ≥3:1 surface contrast). Single-series marks stay plain vinotinto (`--brand`); the ramp exists only for multi-category charts. Still no rainbow grab-bag, and no colors outside the tokens.
+- **Statistics are a guided path**: a one-sentence summary, then one chapter per plain question (when, what, to whom, by whom, how sure, did they answer, how we know), with technical detail last. Each chapter opens with its answer, computed from the incidents on screen (`findings.ts`); a clause that a filter leaves without meaning is dropped. A figure earns its place by answering a question a newcomer would ask: no decorative chart types, no period-over-period deltas, no KPI row.
+- **Statistics figures**: one idea and one scale each, readable without a tooltip, drawn in HTML with `--brand` and the evidence inks; ECharts only draws the shared image. Rates print their base (`32 de 40`), and groups under 10 incidents get no rate while larger ones exist. Pressing a mark filters the page and never moves what was pressed.
+- **Categorical ramp**: `--chart-1..6` (vinotinto, rose, brick, plum, amber, mauve), stepped per theme and CVD-validated (adjacent-pair ΔE and ≥3:1 surface contrast), only for multi-category charts on the home page. No rainbow grab-bag, and no colors outside the tokens.
 - **Mobile-first**: every layout designed small-screen-first, then scaled.
 
 ## Motion
