@@ -23,9 +23,11 @@ the CSV in a spreadsheet, import every column as text: some ids start with `-`.
 - The registry only uses public sources and is not a complete list of incidents.
 - Evidence level C means that only the actor's claim, or reports repeating it,
   are available. It does not mean that the incident happened.
-- Assets, techniques, campaigns and secondary effects were coded and
-  adjudicated by artificial intelligence models, with automatic validation of
-  every verbatim quote. Agreement between human coders has not been measured.
+- Types, evidence levels, source origins, attribution, assets, techniques,
+  campaigns, secondary effects and amounts of data were assigned or reviewed,
+  and adjudicated, by artificial intelligence models. The quotes behind assets,
+  techniques, secondary effects and amounts are checked automatically.
+  Agreement between human coders has not been measured.
 - Most incidents have no ATT&CK technique because the sources do not describe
   the method. That does not mean none was used.
 
