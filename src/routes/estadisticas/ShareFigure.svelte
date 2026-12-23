@@ -1,19 +1,17 @@
 <script lang="ts">
-	/** Shares one figure as it is seen: a link to it with its filters, its image or its data. */
+	/** Shares one figure as it is seen: a link to it with its filters, its picture or its data. */
+	import { flushSync, getAllContexts, mount, unmount } from 'svelte';
 	import { page } from '$app/state';
 
 	import { useLocale } from '$lib/landing/locale.svelte';
-	import { drawFigure, readTokens } from './drawFigure';
-	import { facetGroups } from './facets';
 	import { csvOf, type Drawn } from './figures';
 	import type { FigureName } from './names';
-	import { chipsOf, paramsOf, periodOf, type Selection } from './selection';
-	import { composeShareImage } from './shareImage';
+	import { paramsOf, type Selection } from './selection';
 	import ShareMenu from './ShareMenu.svelte';
 
 	let { name, drawn, selection, view }: { name: FigureName; drawn: Drawn; selection: Selection; view: string } = $props();
 	const l = useLocale();
-	const figure = $derived(drawn.figures[name]);
+	const context = getAllContexts();
 
 	function link() {
 		const params = paramsOf(selection, l.lang);
@@ -21,23 +19,31 @@
 		if (view) params.set('view', view);
 		return `${page.url.origin}/estadisticas?${params}`;
 	}
-	async function copyImage() {
-		const { title, imageTitle = title, finding, option } = figure;
-		const tokens = readTokens();
-		const blob = await composeShareImage({
-			chartDataUrl: await drawFigure(option(tokens, view), l.lang),
-			title: imageTitle,
-			rangeLabel: periodOf(selection, l.lang),
-			filters: chipsOf({ ...selection, from: '', to: '' }, facetGroups(drawn.data.filterOptions, l.lang), l.lang).map((chip) => chip.label),
-			footnote: `${finding ? `${finding} ` : ''}${l.L('Incidentes de ciberseguridad en Venezuela.', 'Cybersecurity incidents in Venezuela.')}`,
-			url: link(),
-			tokens: { ...tokens, background: getComputedStyle(document.documentElement).getPropertyValue('--background').trim() }
-		});
-		// Clipboard first; if the browser refuses image writes, download instead.
+
+	/** Every picture is 2400 by 1350, the landscape a feed shows whole. */
+	const [WIDTH, HEIGHT, SCALE] = [1280, 720, 1.875];
+	async function picture() {
+		// Only whoever shares a picture downloads what draws it.
+		const [{ default: ShareCard }, { rasterize }] = await Promise.all([import('./ShareCard.svelte'), import('./rasterize')]);
+		const target = document.createElement('div');
+		const card = mount(ShareCard, { target, context, props: { name, drawn, selection, view, link: link(), site: page.url.host } });
 		try {
-			await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+			flushSync();
+			const element = target.querySelector('article');
+			if (!element) throw new Error('nothing to draw');
+			return await rasterize(element, WIDTH, HEIGHT, SCALE);
+		} finally {
+			unmount(card);
+		}
+	}
+	async function copyImage() {
+		const image = picture();
+		// Clipboard first; if the browser refuses image writes, download instead. It
+		// takes the promise itself: Safari only lets it write within the press.
+		try {
+			await navigator.clipboard.write([new ClipboardItem({ 'image/png': image })]);
 		} catch {
-			save(blob, `registrociberve-${name}.png`);
+			save(await image, `registrociberve-${name}.png`);
 		}
 	}
 	function save(blob: Blob, file: string) {
@@ -48,7 +54,7 @@
 		URL.revokeObjectURL(a.href);
 	}
 	// The mark at the start tells spreadsheets that the accents are UTF-8.
-	const saveData = () => save(new Blob(['\ufeff', csvOf(figure.table(view))], { type: 'text/csv;charset=utf-8' }), `registrociberve-${name}.csv`);
+	const saveData = () => save(new Blob(['\ufeff', csvOf(drawn.figures[name].table(view))], { type: 'text/csv;charset=utf-8' }), `registrociberve-${name}.csv`);
 </script>
 
 <ShareMenu lang={l.lang} onCopyLink={() => navigator.clipboard.writeText(link())} onCopyImage={copyImage} onDownload={saveData} />

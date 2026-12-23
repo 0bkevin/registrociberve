@@ -16,15 +16,15 @@
 	let {
 		incidents,
 		view = $bindable(''),
-		expanded = false,
+		use = 'page',
 		actions,
 		onpick
 	}: {
 		incidents: Incident[];
 		/** The unit chosen, "month" or "year"; empty until one is. */
 		view?: string;
-		/** On its own, under a title that already names it. */
-		expanded?: boolean;
+		/** Outside the page it goes under a title that already names it. */
+		use?: 'page' | 'expanded' | 'print';
 		actions?: Snippet;
 		onpick: (from: string, to: string) => void;
 	} = $props();
@@ -73,6 +73,11 @@
 	});
 	const shown = $derived(columns.reduce((n, c) => n + c.items.length, 0));
 	const peak = $derived(columns.reduce<Column | null>((best, c) => (c.items.length > (best?.items.length ?? 0) ? c : best), null));
+	/** In a picture the dots grow until the tallest column fills it, or the columns touch. */
+	const printed = $derived.by(() => {
+		const row = unit === 'year' ? 4 : 1;
+		return { row, dot: Math.max(4, Math.min(24, 780 / columns.length / row - 3, 460 / Math.ceil((peak?.items.length ?? 1) / row) - 2)) };
+	});
 	const levels = $derived(EVIDENCE_LEVELS.filter((level) => incidents.some((i) => i.level === level)));
 
 	const monthLong = $derived(new Intl.DateTimeFormat(l.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }));
@@ -91,11 +96,11 @@
 	};
 </script>
 
-<section class="wine-field relative overflow-hidden rounded-[18px] px-4 pt-5 pb-4 sm:px-8 sm:pt-7 sm:pb-6">
-	<span class="hero-grain pointer-events-none absolute inset-0" aria-hidden="true"></span>
-	<header class="relative flex items-center justify-between gap-x-4">
+<section class={['relative', use !== 'print' && 'wine-field overflow-hidden rounded-[18px] px-4 pt-5 pb-4 sm:px-8 sm:pt-7 sm:pb-6']}>
+	<span class="hero-grain pointer-events-none absolute inset-0" data-screen aria-hidden="true"></span>
+	<header data-screen class="relative flex items-center justify-between gap-x-4">
 		<div class="min-w-0">
-			{#if !expanded}
+			{#if use === 'page'}
 				<h3 class="text-[17px] leading-snug font-bold tracking-[-0.02em]">
 					{unit === 'month' ? l.L('Incidentes por mes', 'Incidents by month') : l.L('Incidentes por año', 'Incidents by year')}
 				</h3>
@@ -111,7 +116,7 @@
 		</div>
 	</header>
 	<!-- On its own line, so a longer reading never pushes the controls. -->
-	<p class="relative mt-1.5 min-h-[3.6rem] text-sm leading-snug text-muted-foreground sm:min-h-10 lg:min-h-5">
+	<p data-screen class="relative mt-1.5 min-h-[3.6rem] text-sm leading-snug text-muted-foreground sm:min-h-10 lg:min-h-5">
 		{#if at?.items.length}
 			{#if !focus && unit === 'month'}{l.L('Mes con más incidentes: ', 'Busiest month: ')}{/if}<span class="font-semibold text-foreground">{focus ? upper(name(at)) : name(at)}</span>,
 			<span class="tnum">{l.fmt(at.items.length)}</span>
@@ -121,7 +126,7 @@
 		{/if}
 	</p>
 
-	<div class="columns" class:expanded data-frame data-unit={unit} style="--n: {columns.length}" role="group" aria-label={l.L('Incidentes por periodo', 'Incidents by period')}>
+	<div class="columns" class:expanded={use !== 'page'} data-frame data-unit={unit} style="--n: {columns.length}; --print-dot: {printed.dot}px; --print-row: {printed.row}" role="group" aria-label={l.L('Incidentes por periodo', 'Incidents by period')}>
 		{#each columns as c, i (c.key)}
 			<button
 				type="button"
@@ -143,14 +148,14 @@
 		{/each}
 	</div>
 	{#if unit === 'month'}
-		<div class="years" class:expanded style="--n: {columns.length}" aria-hidden="true">
+		<div class="years" class:expanded={use !== 'page'} style="--n: {columns.length}" aria-hidden="true">
 			{#each columns as c, i (c.key)}{#if c.first}<span class="tnum" style="grid-column-start: {i + 1}">{c.year}</span>{/if}{/each}
 		</div>
 	{/if}
 
 	<ul class="relative mt-4 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-border pt-4 text-[13px] text-muted-foreground">
 		{#each levels as level (level)}<li class="flex items-center gap-1.5"><i data-evidence={level} aria-hidden="true"></i>{evidenceLevelLabel(level, l.lang)}</li>{/each}
-		<li class="tnum sm:ml-auto">{l.L(`${l.fmt(shown)} de ${l.fmt(incidents.length)} en esta vista.`, `${l.fmt(shown)} of ${l.fmt(incidents.length)} in this view.`)}</li>
+		{#if shown < incidents.length}<li class="tnum sm:ml-auto">{l.L(`${l.fmt(shown)} de ${l.fmt(incidents.length)} en esta vista.`, `${l.fmt(shown)} of ${l.fmt(incidents.length)} in this view.`)}</li>{/if}
 	</ul>
 </section>
 
@@ -299,6 +304,15 @@
 		}
 		.expanded .column {
 			min-height: 18rem;
+		}
+		/* A picture is as tall as its longest column, not as the most it could hold. */
+		:global([data-print]) .column {
+			min-height: 9rem;
+		}
+		:global([data-print]) .columns[data-unit],
+		:global([data-print]) .columns[data-unit] .dots {
+			--dot: var(--print-dot);
+			--row: var(--print-row);
 		}
 	}
 </style>

@@ -18,18 +18,23 @@ export type FlowPath = Record<Dim, string> & { count: number };
 export type FlowNode = { dim: Dim; key: string; count: number };
 export type Flow = { nodes: Record<Dim, FlowNode[]>; paths: FlowPath[] };
 
-const ACTORS = 8;
-const SECTORS = 7;
+/** The most names a column holds before the rest go together. */
+const MOST = { actors: 8, sectors: 7, types: Infinity };
+export const FEWER: typeof MOST = { actors: 5, sectors: 5, types: 5 };
 
-export function flowOf(data: Statistics, view: ActorView): Flow {
+export function flowOf(data: Statistics, view: ActorView, most = MOST): Flow {
 	const top = new Map<string, number>();
 	for (const { sector, count } of data.bySectorType) if (sector !== 'unknown') top.set(sector, (top.get(sector) ?? 0) + count);
-	const kept = new Set([...top].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, SECTORS).map(([key]) => key));
+	const kept = new Set([...top].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, most.sectors).map(([key]) => key));
+
+	const byType = new Map<string, number>();
+	for (const { type } of data.incidents) byType.set(type, (byType.get(type) ?? 0) + 1);
+	const types = new Set([...byType].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, most.types).map(([key]) => key));
 
 	const actorsOf = (i: Statistics['incidents'][number]) => {
 		if (!i.actor_types.length) return [NONE];
 		if (view === 'kind') return i.actor_types;
-		const named = i.actors.filter((place) => place < ACTORS).map((place) => data.byAttacker[place].label);
+		const named = i.actors.filter((place) => place < most.actors).map((place) => data.byAttacker[place].label);
 		return named.length ? named : [REST];
 	};
 	const sectorsOf = (i: Statistics['incidents'][number]) => [...new Set(i.sectors.length ? i.sectors.map((s) => (kept.has(s) ? s : REST)) : [REST])];
@@ -41,13 +46,14 @@ export function flowOf(data: Statistics, view: ActorView): Flow {
 		const [actors, sectors] = [actorsOf(incident), sectorsOf(incident)];
 		for (const actor of actors) add('actor', actor);
 		for (const sector of sectors) add('sector', sector);
-		add('type', incident.type);
+		const type = types.has(incident.type) ? incident.type : REST;
+		add('type', type);
 		for (const actor of actors)
 			for (const sector of sectors) {
-				const key = `${actor}|${sector}|${incident.type}`;
+				const key = `${actor}|${sector}|${type}`;
 				const path = paths.get(key);
 				if (path) path.count++;
-				else paths.set(key, { actor, sector, type: incident.type, count: 1 });
+				else paths.set(key, { actor, sector, type, count: 1 });
 			}
 	}
 

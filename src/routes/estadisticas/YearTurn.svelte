@@ -1,6 +1,6 @@
 <script lang="ts">
 	/** Criminals above the line and hacktivists below it, year by year, on one scale. */
-	import type { ChartFilterMeta } from '$lib/components/charts/statsOptions';
+	import type { ChartFilterMeta } from './rows';
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import type { Statistics } from '$lib/server/statistics';
 	import { turnOf } from './findings';

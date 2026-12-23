@@ -19,7 +19,11 @@
 	const max = $derived(Math.max(1, ...months.map((m) => m.count)));
 	// Told in the order they happened.
 	const peaks = $derived(peaksOf(data).sort((a, b) => a.at - b.at));
-	const years = $derived(months.flatMap((m, i) => (i === 0 || m.month.endsWith('-01') ? { year: m.month.slice(0, 4), at: i } : [])));
+	const years = $derived.by(() => {
+		const starts = months.flatMap((m, i) => (i === 0 || m.month.endsWith('-01') ? { year: m.month.slice(0, 4), at: i } : []));
+		// A first year of a few months has no room for its name before the next one's.
+		return starts.length > 1 && starts[1].at / months.length < 0.045 ? starts.slice(1) : starts;
+	});
 
 	const long = $derived(new Intl.DateTimeFormat(l.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }));
 	const name = (month: string) => {
@@ -32,7 +36,7 @@
 	const at = $derived(months.find((m) => m.month === focus));
 </script>
 
-<p class="reading">
+<p class="reading" data-screen>
 	{#if at}<span class="font-semibold text-foreground">{name(at.month)}:</span> {incidents(at.count)}{/if}
 </p>
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
@@ -54,9 +58,9 @@
 			<span class="number" aria-hidden="true">{i + 1}</span>
 			<div>
 				<button type="button" onclick={() => pick(peak.month)} onpointerenter={() => (focus = peak.month)} onpointerleave={() => (focus = null)}>{name(peak.month)}</button>
-				<p class="tnum">{incidents(peak.count)}{#if peak.actor}{l.L('; ', '; ')}{l.L(`${peak.actor.name} aparece en ${l.fmt(peak.actor.count)}`, `${peak.actor.name} appears in ${l.fmt(peak.actor.count)}`)}{/if}. {l.L('Sobre todo', 'Mostly')} {typeLabel(peak.type, l.lang).toLocaleLowerCase(l.locale)}.</p>
+				<p class="tnum">{incidents(peak.count)}{#if peak.actor}{l.L('; ', '; ')}{l.L(`${peak.actor.name} aparece en ${l.fmt(peak.actor.count)}`, `${peak.actor.name} appears in ${l.fmt(peak.actor.count)}`)}{/if}.<span data-screen>{' '}{l.L('Sobre todo', 'Mostly')} {typeLabel(peak.type, l.lang).toLocaleLowerCase(l.locale)}.</span></p>
 				{#if peak.campaign}
-					<a href={localizedPath(`/campanas/${peak.campaign.id}`, l.lang)}>{l.L('Campaña', 'Campaign')}: {peak.campaign.name} <ArrowRight class="inline size-3.5" aria-hidden="true" /></a>
+					<a data-screen href={localizedPath(`/campanas/${peak.campaign.id}`, l.lang)}>{l.L('Campaña', 'Campaign')}: {peak.campaign.name} <ArrowRight class="inline size-3.5" aria-hidden="true" /></a>
 				{/if}
 			</div>
 		</li>

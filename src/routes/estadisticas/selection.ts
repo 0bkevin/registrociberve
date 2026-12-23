@@ -2,7 +2,7 @@
  * What a set of figures is filtered by. The page keeps one in the URL and an
  * expanded figure keeps its own, so every rule about filters lives here.
  */
-import type { ChartFilterMeta, Row } from '$lib/components/charts/statsOptions';
+import type { ChartFilterMeta, Row } from './rows';
 import type { StatsFilters } from '$lib/server/statistics';
 import type { Lang } from '$lib/ui';
 import { FILTER_KEYS, facetParams, isFacetParam, looseLabel, type FacetParam, type FacetGroup } from './facets';

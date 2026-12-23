@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { ChartFilterMeta } from '$lib/components/charts/statsOptions';
+	import type { ChartFilterMeta } from './rows';
 
 	export type YearRow = {
 		key: string;
@@ -22,13 +22,14 @@
 	import TypeGlyph from '$lib/components/registry/TypeGlyph.svelte';
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import { percent } from './findings';
-	import { steadyRows } from './steady';
+	import { firstRows, steadyRows } from './steady';
 
 	let {
 		rows,
 		param,
 		total,
 		active,
+		limit = Infinity,
 		onpick
 	}: {
 		rows: YearRow[];
@@ -37,6 +38,7 @@
 		total: number;
 		/** The values the page is filtered by. */
 		active: string[];
+		limit?: number;
 		onpick: (filter: ChartFilterMeta) => void;
 	} = $props();
 	const l = useLocale();
@@ -56,7 +58,7 @@
 	const incidents = (n: number) => `${l.fmt(n)} ${n === 1 ? l.L('incidente', 'incident') : l.L('incidentes', 'incidents')}`;
 </script>
 
-<p class="reading">
+<p class="reading" data-screen>
 	{#if focus}
 		<span class="font-semibold text-foreground">{focus.label}, {focus.year}:</span> {incidents(focus.n)}
 	{/if}
@@ -65,7 +67,7 @@
 	<div class="axis" aria-hidden="true">
 		{#each years as year, i (year)}<span class={{ sparse: (years.length - 1 - i) % 3 !== 0 }}><span class="short">{year.slice(2)}</span><span class="full">{year}</span></span>{/each}
 	</div>
-	{#each list.rows as row (row.key)}
+	{#each firstRows(list.rows, limit, isOn) as row (row.key)}
 		{@const on = isOn(row)}
 		<div class="row" class:on class:zero={!row.count} class:plain={!row.glyph} data-frame>
 			<button type="button" class="name" aria-pressed={on} onclick={() => onpick({ filters: [{ param, values: on ? [] : [row.key] }] })}>
@@ -89,7 +91,7 @@
 								onpointerenter={() => (focus = { label: row.label, year, n })}
 								onpointerleave={() => (focus = null)}
 							>
-								<i></i>{#if n / max > 0.2}<b>{l.fmt(n)}</b>{/if}
+								<i></i>{#if n / max > 0.2}<b class={{ tight: n / max < 0.5 }}>{l.fmt(n)}</b>{/if}
 							</button>
 						{/if}
 					</span>
@@ -193,7 +195,10 @@
 	}
 	i {
 		grid-area: 1 / 1;
-		width: max(4px, calc(var(--d) * min(100%, 2.75rem)));
+		/* Apart instead of in one min(), which Safari gets wrong in a zoomed picture. */
+		width: calc(var(--d) * 100%);
+		min-width: 4px;
+		max-width: calc(var(--d) * 2.75rem);
 		aspect-ratio: 1;
 		border-radius: 50%;
 		background: var(--brand);
@@ -237,7 +242,7 @@
 			height: 2.25rem;
 		}
 		.plain i {
-			width: max(4px, calc(var(--d) * min(100%, 2.375rem)));
+			max-width: calc(var(--d) * 2.375rem);
 		}
 		b {
 			display: block;
@@ -255,6 +260,32 @@
 		}
 		.axis {
 			margin-inline: 20.5rem 7rem;
+		}
+		/* Narrower columns: smaller circles hold no number, and every other year is named. */
+		:global([data-print]) .row {
+			grid-template-columns: 16rem minmax(0, 1fr) 5.5rem;
+			gap: 1rem;
+		}
+		:global([data-print]) .axis {
+			margin-inline: 17rem 6.5rem;
+		}
+		/* Names speak for themselves; what they mean stays on the page. */
+		:global([data-print]) .meaning {
+			display: none;
+		}
+		:global([data-print]) b {
+			font-size: 10px;
+		}
+		:global([data-print]) .tight {
+			display: none;
+		}
+		:global([data-print]) .axis > :nth-last-child(even) {
+			visibility: hidden;
+		}
+	}
+	@media (min-width: 1024px) and (max-width: 1199px) {
+		.tight {
+			display: none;
 		}
 	}
 	@media (hover: hover) and (pointer: fine) {

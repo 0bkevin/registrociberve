@@ -3,7 +3,7 @@
 	 * Two sides back to back on one scale, type by type, ordered from what leans
 	 * most to the left to what leans most to the right.
 	 */
-	import type { ChartFilterMeta, Row } from '$lib/components/charts/statsOptions';
+	import type { ChartFilterMeta, Row } from './rows';
 	import { typeLabel } from '$lib/i18n';
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import type { Split } from './findings';

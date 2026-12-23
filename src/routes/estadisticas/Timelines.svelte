@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { Row } from '$lib/components/charts/statsOptions';
+	import type { Row } from './rows';
 
 	export type TimelineRow = Row & {
 		logo?: string | null;
@@ -87,14 +87,17 @@
 					<span class="sr-only">{own ? (own.from === own.to ? name(own.from) : `${name(own.from)} – ${name(own.to)}`) : ''}</span>
 				</button>
 				{#if row.href}
-					<a href={row.href} class="open" aria-label="{l.L('Abrir el registro de', 'Open the record of')} {row.label}"><ArrowUpRight class="size-4" aria-hidden="true" /></a>
+					<a data-screen href={row.href} class="open" aria-label="{l.L('Abrir el registro de', 'Open the record of')} {row.label}"><ArrowUpRight class="size-4" aria-hidden="true" /></a>
+				{:else}
+					<!-- Its room, so that every track lines up with the years. -->
+					<span data-screen class="open"></span>
 				{/if}
 			</li>
 		{/each}
 	</ul>
 </div>
 {#if !open && list.rows.length > visible.length}
-	<button type="button" class="mt-3 tap min-h-8 rounded-md text-[13px] font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring" onclick={() => (open = true)}>
+	<button data-screen type="button" class="mt-3 tap min-h-8 rounded-md text-[13px] font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring" onclick={() => (open = true)}>
 		{l.L(`Ver los ${list.rows.length}`, `See all ${list.rows.length}`)}
 	</button>
 {/if}
@@ -213,6 +216,16 @@
 			grid-column: 4;
 			grid-row: 1;
 			text-align: right;
+		}
+		/* Without the links, and with room for every other year. */
+		:global([data-print]) .axis {
+			margin: 0 2.75rem 0 17.5rem;
+		}
+		:global([data-print]) .row {
+			grid-template-columns: auto 14rem minmax(0, 1fr) 2rem;
+		}
+		:global([data-print]) .axis > :nth-last-child(even) {
+			visibility: hidden;
 		}
 	}
 	@media (hover: hover) and (pointer: fine) {

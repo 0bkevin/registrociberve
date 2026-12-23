@@ -1,5 +1,5 @@
 <script lang="ts" module>
-	import type { Row } from '$lib/components/charts/statsOptions';
+	import type { Row } from './rows';
 
 	export type RankRow = Row & {
 		/** Incident type whose dot motif opens the row. */
@@ -52,7 +52,7 @@
 </script>
 
 {#if rows.length}
-	<ul class="-mx-2.5">
+	<ul class="rows">
 		{#each visible as row (row.label)}
 			<li class="flex items-center" data-frame>
 				<button type="button" class="row" disabled={!row.filter} aria-pressed={row.filter ? isOn(row) : undefined} onclick={() => onpick(row)}>
@@ -71,13 +71,13 @@
 					</span>
 				</button>
 				{#if row.href}
-					<a href={row.href} class="open" aria-label="{l.L('Abrir el registro de', 'Open the record of')} {row.label}"><ArrowUpRight class="size-4" aria-hidden="true" /></a>
+					<a data-screen href={row.href} class="open" aria-label="{l.L('Abrir el registro de', 'Open the record of')} {row.label}"><ArrowUpRight class="size-4" aria-hidden="true" /></a>
 				{/if}
 			</li>
 		{/each}
 	</ul>
 	{#if !open && list.rows.length > visible.length}
-		<button type="button" class="mt-2 tap min-h-8 rounded-md text-[13px] font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring" onclick={() => (open = true)}>
+		<button data-screen type="button" class="mt-2 tap min-h-8 rounded-md text-[13px] font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring" onclick={() => (open = true)}>
 			{l.L(`Ver los ${list.rows.length}`, `See all ${list.rows.length}`)}
 		</button>
 	{/if}
@@ -86,6 +86,13 @@
 {/if}
 
 <style>
+	/* The rows' own room stands out of the column, so that their text lines up with it. */
+	.rows {
+		margin-inline: -0.625rem;
+	}
+	:global([data-print]) .rows {
+		margin-inline: 0;
+	}
 	.row {
 		display: flex;
 		min-width: 0;
@@ -148,6 +155,9 @@
 	.row:focus-visible,
 	.open:focus-visible {
 		box-shadow: 0 0 0 2px var(--ring);
+	}
+	:global([data-print]) .row {
+		padding-inline: 0;
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.row:not(:disabled):hover {

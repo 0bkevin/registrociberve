@@ -6,18 +6,18 @@
 	 */
 	import { MediaQuery } from 'svelte/reactivity';
 
-	import type { ChartFilterMeta } from '$lib/components/charts/statsOptions';
+	import type { ChartFilterMeta } from './rows';
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import type { Statistics } from '$lib/server/statistics';
 	import { actorKind } from './figures';
-	import { DIMS, NONE, REST, flowOf, layoutFlow, type ActorView, type Dim, type FlowPath } from './flow';
+	import { DIMS, FEWER, NONE, REST, flowOf, layoutFlow, type ActorView, type Dim, type FlowPath } from './flow';
 
 	let {
 		data,
 		label,
 		view: chosen = $bindable(''),
 		height,
-		expanded = false,
+		use = 'page',
 		onpick
 	}: {
 		data: Statistics;
@@ -25,18 +25,19 @@
 		view?: string;
 		/** Of the three columns together. */
 		height: number;
-		/** On its own, with its own filters. */
-		expanded?: boolean;
+		use?: 'page' | 'expanded' | 'print';
 		label: (dim: Dim, key: string, view: ActorView) => string;
 		onpick: (filter: ChartFilterMeta) => void;
 	} = $props();
 	const l = useLocale();
 
 	const view = $derived<ActorView>(chosen === 'name' ? 'name' : 'kind');
-	const flow = $derived(flowOf(data, view));
-	const wide = new MediaQuery('(min-width: 900px)', true);
+	const flow = $derived(flowOf(data, view, use === 'print' ? FEWER : undefined));
+	const roomy = new MediaQuery('(min-width: 900px)', true);
+	// A picture is always wide, whatever the screen it is made on.
+	const wide = $derived(use === 'print' || roomy.current);
 	const panels = $derived(
-		wide.current
+		wide
 			? [{ dims: [...DIMS], height, ...layoutFlow(flow, [...DIMS], { height, gap: 6, slot: 24, node: 9 }) }]
 			: ([['actor', 'sector'], ['sector', 'type']] satisfies Dim[][]).map((dims) => ({ dims, height: 520, ...layoutFlow(flow, dims, { height: 520, gap: 4, slot: 36, node: 22 }) }))
 	);
@@ -79,7 +80,7 @@
 	const incidents = (n: number) => `${l.fmt(n)} ${n === 1 ? l.L('incidente', 'incident') : l.L('incidentes', 'incidents')}`;
 </script>
 
-<div class="bar">
+<div class="bar" data-screen>
 	<div class="views" role="group" aria-label={l.L('Primera columna', 'First column')}>
 		{#each ['kind', 'name'] as const as v (v)}
 			<button type="button" class="view" aria-pressed={view === v} onclick={() => ((chosen = v), (pinned = null))}>{v === 'kind' ? l.L('Tipo de actor', 'Kind of actor') : l.L('Actores más activos', 'Most active actors')}</button>
@@ -88,7 +89,7 @@
 	<p class="reading" aria-live="polite">
 		{#if reading}
 			<strong>{reading.name}</strong>: {incidents(reading.count)}{#if reading.top.length}. {l.L('Sobre todo', 'Mostly')} {reading.top.join(l.L(/^h?i/i.test(reading.top[1] ?? '') ? ' e ' : ' y ', ' and '))}{/if}.
-			{#if pinnedFilter && picked === pinned}<button type="button" class="filter" onclick={() => onpick(pinnedFilter)}>{expanded ? l.L('Filtrar el gráfico', 'Filter the chart') : l.L('Filtrar la página', 'Filter the page')}</button>{/if}
+			{#if pinnedFilter && picked === pinned}<button type="button" class="filter" onclick={() => onpick(pinnedFilter)}>{use === 'expanded' ? l.L('Filtrar el gráfico', 'Filter the chart') : l.L('Filtrar la página', 'Filter the page')}</button>{/if}
 		{:else if largest}
 			{l.L('El grupo más grande', 'The largest group')}: {inline('actor', largest.actor)} {l.L('contra', 'against')} {inline('sector', largest.sector)}, {inline('type', largest.type)} ({incidents(largest.count)}).
 		{/if}
@@ -105,7 +106,7 @@
 				{/each}
 				{#each panel.dims as dim (dim)}
 					{#each panel.boxes[dim] as box (box.key)}
-						<rect x={box.x} y={box.y} width={wide.current ? 9 : 22} height={Math.max(1.5, box.h)} data-tone={dim === 'actor' ? toneOf(box.key) : 'node'} class={{ off: !reached.has(`${dim}|${box.key}`) }} />
+						<rect x={box.x} y={box.y} width={wide ? 9 : 22} height={Math.max(1.5, box.h)} data-tone={dim === 'actor' ? toneOf(box.key) : 'node'} class={{ off: !reached.has(`${dim}|${box.key}`) }} />
 					{/each}
 				{/each}
 			</svg>
@@ -294,6 +295,14 @@
 		}
 		.node.middle {
 			left: calc(50% + 0.6rem);
+		}
+		/* A picture is narrower than the page: the longest name takes two lines. */
+		:global([data-print]) .node.middle {
+			max-width: 11.75rem;
+			white-space: normal;
+		}
+		:global([data-print]) .node {
+			font-size: 12px;
 		}
 	}
 	@media (hover: hover) and (pointer: fine) {

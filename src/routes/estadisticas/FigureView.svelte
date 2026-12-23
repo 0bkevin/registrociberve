@@ -1,8 +1,14 @@
+<script lang="ts" module>
+	/** The rows a picture has room for. */
+	export const PRINTED = 6;
+</script>
+
 <script lang="ts">
 	/**
 	 * One of the page's figures, by name: what it says, what it draws and its
 	 * actions. The page shows all of them and the expanded view one on its own,
-	 * larger and with every row, each with whatever it is filtered by.
+	 * larger and with every row, each with whatever it is filtered by. Printed, it
+	 * is what a shared picture shows.
 	 */
 	import { Maximize2 } from '@lucide/svelte';
 	import { innerHeight } from 'svelte/reactivity/window';
@@ -18,6 +24,7 @@
 	import MonthPeaks from './MonthPeaks.svelte';
 	import type { FigureName } from './names';
 	import RankBars from './RankBars.svelte';
+	import type { ChartFilterMeta, Row } from './rows';
 	import { isOn as isRowOn, listOf, withFilter, withRow, type Selection } from './selection';
 	import ShareFigure from './ShareFigure.svelte';
 	import SourceLines from './SourceLines.svelte';
@@ -25,7 +32,6 @@
 	import TechniqueList from './TechniqueList.svelte';
 	import TheftClaims from './TheftClaims.svelte';
 	import Timelines from './Timelines.svelte';
-	import type { ChartFilterMeta, Row } from '$lib/components/charts/statsOptions';
 	import YearGrid from './YearGrid.svelte';
 	import YearTurn from './YearTurn.svelte';
 
@@ -36,7 +42,8 @@
 		finding,
 		view = $bindable(''),
 		onselect,
-		onexpand
+		onexpand,
+		use = onexpand ? 'page' : 'expanded'
 	}: {
 		name: FigureName;
 		drawn: Drawn;
@@ -46,12 +53,13 @@
 		/** The view chosen in the figure itself, when it has several. */
 		view?: string;
 		onselect: (selection: Selection) => void;
-		/** Without it, the figure is the expanded one. */
 		onexpand?: (view: string) => void;
+		use?: 'page' | 'expanded' | 'print';
 	} = $props();
 	const l = useLocale();
 
-	const expanded = $derived(!onexpand);
+	const expanded = $derived(use === 'expanded');
+	const print = $derived(use === 'print');
 	const figure = $derived(drawn.figures[name]);
 	const { data, findings, rows, split, sides, trend } = $derived(drawn);
 	const total = $derived(data.summary.total_incidents);
@@ -62,8 +70,8 @@
 	const pickRange = (from: string, to: string) => pick({ range: { from, to } });
 
 	/** Fills the window it is expanded in, less what goes around the drawing, without being stretched or squeezed. */
-	const tall = (height: number, around: number) => (expanded ? Math.min(height * 1.7, Math.max(height * 0.8, (innerHeight.current ?? 0) * 0.94 - 290 - around)) : height);
-	const limit = (rows: number) => (expanded ? Infinity : rows);
+	const tall = (height: number, around: number, printed: number) => (print ? printed : expanded ? Math.min(height * 1.7, Math.max(height * 0.8, (innerHeight.current ?? 0) * 0.94 - 290 - around)) : height);
+	const limit = (rows: number) => (expanded ? Infinity : print ? PRINTED : rows);
 </script>
 
 {#snippet actions()}
@@ -84,21 +92,21 @@
 	{/if}
 {/snippet}
 
-<figure id={expanded ? undefined : `figura-${name}`} class={{ beside: name === 'sides' && !expanded }} data-frame>
+<figure id={use === 'page' ? `figura-${name}` : undefined} class={{ beside: name === 'sides' && use === 'page' }} data-frame>
 	{#if name === 'activity'}
-		<MonthField incidents={data.incidents} {expanded} {actions} bind:view onpick={pickRange} />
+		<MonthField incidents={data.incidents} {use} {actions} bind:view onpick={pickRange} />
 	{:else if name === 'theft'}
-		<TheftClaims {...findings.theft()} {expanded} {actions} />
+		<TheftClaims {...findings.theft()} {use} {actions} />
 	{:else}
-		{#if !expanded}
+		{#if use === 'page'}
 			<div class="mb-5"><FigureHead title={figure.title} finding={finding ?? figure.finding} note={figure.note} {actions} /></div>
 		{/if}
 		{#if name === 'peaks'}
-			<MonthPeaks {data} height={expanded ? tall(256, 200) : undefined} onpick={pickRange} />
+			<MonthPeaks {data} height={use === 'page' ? undefined : tall(256, 200, 330)} onpick={pickRange} />
 		{:else if name === 'types'}
 			<YearGrid rows={rows.types} param="type" {total} active={listOf(selection, 'type')} onpick={pick} />
 		{:else if name === 'sectors'}
-			<YearGrid rows={rows.sectors} param="sector" {total} active={listOf(selection, 'sector')} onpick={pick} />
+			<YearGrid rows={rows.sectors} param="sector" {total} limit={print ? PRINTED : Infinity} active={listOf(selection, 'sector')} onpick={pick} />
 		{:else if name === 'sides'}
 			<SplitBars
 				split={sides}
@@ -112,9 +120,9 @@
 		{:else if name === 'victims' || name === 'actors'}
 			<Timelines rows={rows[name]} limit={limit(8)} {isOn} onpick={pickRow} />
 		{:else if name === 'sankey'}
-			<FlowBands {data} {expanded} height={tall(560, 80)} label={(dim, key, by) => flowLabel(dim, key, by, l.lang)} bind:view onpick={pick} />
+			<FlowBands {data} {use} height={tall(560, 80, 540)} label={(dim, key, by) => flowLabel(dim, key, by, l.lang)} bind:view onpick={pick} />
 		{:else if name === 'turn'}
-			<YearTurn {data} height={tall(300, 90)} onpick={pick} />
+			<YearTurn {data} height={tall(300, 90, 470)} onpick={pick} />
 		{:else if name === 'actorTypes'}
 			<SplitBars
 				{split}
@@ -128,7 +136,7 @@
 		{:else if name === 'evidenceLevels'}
 			<EvidenceBars {data} {isOn} onpick={pick} />
 		{:else if name === 'levelYears'}
-			<LevelYears {data} height={tall(240, 120)} onpick={pickRange} />
+			<LevelYears {data} height={tall(240, 120, 440)} onpick={pickRange} />
 		{:else if name === 'responseTypes'}
 			<RankBars rows={rows.officialByType} {isOn} onpick={pickRow} />
 		{:else if name === 'response'}
@@ -136,7 +144,7 @@
 		{:else if name === 'sourceMix'}
 			<RankBars rows={rows.sources} total={data.summary.total_sources} {isOn} onpick={pickRow} />
 		{:else if name === 'sourceYears'}
-			<SourceLines {trend} height={tall(288, 90)} />
+			<SourceLines {trend} height={tall(288, 90, 440)} />
 		{:else if name === 'assets'}
 			<RankBars rows={rows.assets} {total} limit={limit(6)} {isOn} onpick={pickRow} />
 		{:else if name === 'techniques'}

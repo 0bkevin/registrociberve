@@ -2,7 +2,7 @@
 	/** Techniques, each with its page at MITRE. A name filters. */
 	import { ExternalLink } from '@lucide/svelte';
 
-	import type { Row } from '$lib/components/charts/statsOptions';
+	import type { Row } from './rows';
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import type { Statistics } from '$lib/server/statistics';
 	import { attackTechniqueUrl } from '$lib/taxonomy/crosswalks';
@@ -39,7 +39,7 @@
 				rel="noopener noreferrer"
 				class="tnum inline-flex min-h-11 w-28 shrink-0 items-center justify-end gap-1.5 rounded-md text-[13px] font-medium text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
 			>
-				{row.attack_id}<ExternalLink class="size-3.5 opacity-70" aria-hidden="true" /><span class="sr-only">({l.L('abre attack.mitre.org', 'opens attack.mitre.org')})</span>
+				{row.attack_id}<ExternalLink data-screen class="size-3.5 opacity-70" aria-hidden="true" /><span class="sr-only">({l.L('abre attack.mitre.org', 'opens attack.mitre.org')})</span>
 			</a>
 		</li>
 	{/each}

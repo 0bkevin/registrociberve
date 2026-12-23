@@ -5,7 +5,7 @@
 	 * what is compared is the proportion.
 	 */
 	import EvidenceSwatch from '$lib/components/registry/EvidenceSwatch.svelte';
-	import type { ChartFilterMeta, Row } from '$lib/components/charts/statsOptions';
+	import type { ChartFilterMeta, Row } from './rows';
 	import { EVIDENCE_LEVELS, evidenceLevelDescription, evidenceLevelLabel, typeLabel } from '$lib/i18n';
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import type { Statistics } from '$lib/server/statistics';
@@ -150,6 +150,10 @@
 		border: 1px dashed color-mix(in oklch, var(--brand) 55%, transparent);
 		background: color-mix(in oklch, var(--brand) 9%, var(--card));
 	}
+	/* On black the same tint would read as nothing at all. */
+	:global(.dark) .part[data-level='claimed'] {
+		background: color-mix(in oklch, var(--brand) 22%, var(--card));
+	}
 	.part[data-level='disputed'] {
 		border: 1px solid var(--border);
 		background: repeating-linear-gradient(135deg, color-mix(in oklch, var(--foreground) 20%, var(--card)) 0 3px, var(--card) 3px 6px);
@@ -200,6 +204,18 @@
 		.levels {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
+	}
+	/* In a picture the levels are the legend of the bars. */
+	:global([data-print]) .meaning {
+		display: none;
+	}
+	:global([data-print]) .levels {
+		grid-template-columns: repeat(4, auto);
+		justify-content: space-between;
+	}
+	:global([data-print]) .levels button {
+		align-items: center;
+		white-space: nowrap;
 	}
 	@media (hover: hover) and (pointer: fine) {
 		button:not(:disabled):hover .label {

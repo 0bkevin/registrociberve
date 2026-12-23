@@ -21,7 +21,7 @@
 	const at = $derived(years.find((y) => y.year === focus));
 </script>
 
-<p class="reading">
+<p class="reading" data-screen>
 	{#if at?.count}<span class="font-semibold text-foreground">{at.year}:</span> {levelsText(at.levels, EVIDENCE_LEVELS, l.lang)}{/if}
 </p>
 <div class="years" data-frame style="--n: {years.length}; --height: {height}px">
@@ -74,7 +74,9 @@
 	}
 	.years {
 		display: grid;
-		grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+		/* A few years make columns, not walls. */
+		grid-template-columns: repeat(var(--n), minmax(0, 7rem));
+		justify-content: center;
 	}
 	button {
 		padding-inline: clamp(1px, 0.35vw, 5px);
@@ -103,6 +105,10 @@
 	[data-level='claimed'] {
 		border: 1px dashed color-mix(in oklch, var(--brand) 55%, transparent);
 		background: color-mix(in oklch, var(--brand) 9%, var(--card));
+	}
+	/* On black the same tint would read as nothing at all. */
+	:global(.dark) [data-level='claimed'] {
+		background: color-mix(in oklch, var(--brand) 22%, var(--card));
 	}
 	[data-level='disputed'] {
 		border: 1px solid var(--border);
