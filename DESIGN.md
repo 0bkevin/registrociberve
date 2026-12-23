@@ -34,7 +34,7 @@ Neutrals are faintly tinted toward the vinotinto hue (chroma ~0.006), never pure
 - Prose capped at 65–75ch; tables and dense data may run denser.
 
 ## Components & Layout
-- **One app shell**: a single sticky top nav + footer, mounted in the layout; mobile collapses to a sheet. Persisted, SSR-safe theme toggle (no flash) on every surface, statistics included. On phones held upright the whole footer fits one screen; its links are small and quiet under a bold heading, and brighten on hover without an underline.
+- **One app shell**: a single sticky top nav + footer, mounted in the layout; mobile collapses to a sheet. Persisted, SSR-safe theme toggle (no flash) on every surface, statistics included. On phones held upright the footer is exactly one screen tall, with the spare room between its parts; its links are small and quiet under a bold heading, and brighten on hover without an underline.
 - **Radius**: controls 6–10px, cards and sheets 14–18px, pills full.
 - **Elevation**: borders-first (1px tinted borders). Shadows only for true overlays (menus, sheets, sticky-on-scroll). No decorative card/timeline shadows.
 - **Separator lines**: only where the eye needs one: between rows read across (tables, timelines, lists with something at the far end), as the axis of a chart, under a bar that stays while the page scrolls, and inside menus and dialogs. Never above the first row or below the last. Where a heading, a card, a change of background or space already separates, there is no line.

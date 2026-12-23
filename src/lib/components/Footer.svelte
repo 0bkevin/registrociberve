@@ -46,8 +46,8 @@
 <footer class="wine-field relative overflow-hidden" data-wine>
 	<span class="hero-grain absolute inset-0" aria-hidden="true"></span>
 	<div class="body relative mx-auto max-w-6xl px-5 pt-7 sm:px-6 sm:pt-20">
-		<div class="flex flex-col gap-5 sm:gap-12 lg:flex-row lg:justify-between lg:gap-16">
-			<!-- On phones the whole footer fits one screen, so the search sits beside the name. -->
+		<div class="contents sm:flex sm:flex-col sm:gap-12 lg:flex-row lg:justify-between lg:gap-16">
+			<!-- On phones the footer is one screen tall, so the search sits beside the name. -->
 			<div class="flex flex-wrap items-center justify-between gap-x-4 sm:block sm:max-w-md">
 				<a href={localizedPath('/', ui.lang)} class="tap inline-flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="RegistroCiberVE">
 					<Brandmark class="size-6" />
@@ -66,14 +66,14 @@
 				</button>
 			</div>
 
-			<div class="grid grid-cols-2 gap-x-3 sm:gap-x-16 sm:grid-cols-[auto_auto] sm:justify-start">
+			<div class="mt-5 grid grid-cols-2 gap-x-3 sm:mt-0 sm:gap-x-16 sm:grid-cols-[auto_auto] sm:justify-start">
 				{#each groups as group (group.heading)}
 					<nav aria-label={group.heading}>
 						<p class="text-[15px] font-semibold">{group.heading}</p>
 						<ul class="mt-1.5 sm:mt-2">
 							{#each group.items as item (item.href)}
 								<li>
-									<a href={localizedPath(item.href, ui.lang)} class="inline-flex min-h-7 items-center rounded-sm text-sm text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring sm:min-h-8">{item.label}</a>
+									<a href={localizedPath(item.href, ui.lang)} class="link inline-flex min-h-7 items-center rounded-sm text-sm text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring sm:min-h-8">{item.label}</a>
 								</li>
 							{/each}
 						</ul>
@@ -154,9 +154,27 @@
 		}
 	}
 	/* The shortest phones keep the links and leave out what only decorates. */
+	/* One screen tall on phones: the room left over opens up between the parts. */
 	@media (max-width: 639px) {
+		.body {
+			display: flex;
+			min-height: 100svh;
+			flex-direction: column;
+			justify-content: space-between;
+		}
 		.sign {
 			margin-top: -0.75rem;
+		}
+	}
+	@media (max-width: 639px) and (min-height: 720px) {
+		.body {
+			padding-top: 2.5rem;
+		}
+		.link {
+			min-height: 2rem;
+		}
+		.type {
+			min-height: 2.875rem;
 		}
 	}
 	@media (max-width: 639px) and (max-height: 659px) {
