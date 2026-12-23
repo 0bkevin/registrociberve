@@ -1,3 +1,4 @@
+import { MARK_DOTS, MARK_DOT_RADIUS, MARK_PAGE } from '$lib/components/brandmark';
 import { sanitizeEntityLogoPath } from '$lib/share/entityLogoPath';
 import { formatNumber } from '$lib/i18n';
 import type { Lang } from '$lib/ui';
@@ -203,6 +204,20 @@ function loadLogo(src: string): Promise<HTMLImageElement | null> {
 		img.onerror = () => resolve(null);
 		img.src = src;
 	});
+}
+
+function drawBrandmark(ctx: CanvasRenderingContext2D, x: number, y: number, size: number, color: string) {
+	const mark = new Path2D(MARK_PAGE);
+	for (const [cx, cy] of MARK_DOTS) {
+		mark.moveTo(cx + MARK_DOT_RADIUS, cy);
+		mark.arc(cx, cy, MARK_DOT_RADIUS, 0, Math.PI * 2);
+	}
+	ctx.save();
+	ctx.translate(x, y);
+	ctx.scale(size / 24, size / 24);
+	ctx.fillStyle = color;
+	ctx.fill(mark);
+	ctx.restore();
 }
 
 // Seats a logo as an app-icon: a rounded tile filled with the constant light
@@ -669,15 +684,17 @@ export async function composeRecordShareImage(input: RecordShareImageInput): Pro
 	ctx.strokeStyle = T.border;
 	ctx.strokeRect(0.5, 0.5, W - 1, H - 1);
 
-	// Header: wordmark left, record-kind chip right, on one baseline.
+	// Header: mark and wordmark left, record-kind chip right, on one baseline.
 	const headerMid = 62;
+	drawBrandmark(ctx, PAD - 2, headerMid - 16.5, 32, T.brand);
+	const nameX = PAD + 40;
 	ctx.textBaseline = 'middle';
 	ctx.font = font(770, 22);
 	ctx.fillStyle = T.foreground;
-	ctx.fillText('RegistroCiber', PAD, headerMid);
+	ctx.fillText('RegistroCiber', nameX, headerMid);
 	const brandW = ctx.measureText('RegistroCiber').width;
 	ctx.fillStyle = T.brand;
-	ctx.fillText('VE', PAD + brandW, headerMid);
+	ctx.fillText('VE', nameX + brandW, headerMid);
 
 	const kind = cleanText(input.kind).toUpperCase();
 	if (kind) {

@@ -1,47 +1,40 @@
 <script lang="ts">
+	import { MARK_DOTS, MARK_DOT_RADIUS, MARK_PAGE } from './brandmark';
+
 	/**
-	 * RegistroCiberVE mark: a sealed record. A rounded register cover holding a
-	 * ledger of entries, the last one short, so the glyph reads as a public record
-	 * still being written. Strokes use currentColor, so `text-brand` drives it and
-	 * it adapts to both themes. Size via a `class` like `size-5`.
+	 * RegistroCiberVE mark: an open register. One page is solid, what is on record;
+	 * the other is made of the site's dots, one per incident. The cut between them
+	 * opens as the V of Venezuela. It fills with currentColor, so `text-brand`
+	 * drives it on both themes. Size via a `class` like `size-5`. The same shapes
+	 * are in `static/brand` for the icons and the social image.
 	 *
-	 * When the mark sits inside a hovered `.group` (the nav/footer logo), the faint
-	 * lines brighten and the short last entry extends to full, as if the record's
-	 * current line were being written. A quiet reward for hovering the logo;
-	 * untouched anywhere there's no `.group` ancestor, and still under motion.
+	 * Inside a hovered `.group` (the name in the bar) the dots are written again,
+	 * one after another.
 	 */
 	let { class: className = '' }: { class?: string } = $props();
 </script>
 
-<svg
-	class={className}
-	viewBox="0 0 24 24"
-	fill="none"
-	xmlns="http://www.w3.org/2000/svg"
-	aria-hidden="true"
->
-	<rect
-		x="3.25"
-		y="2.75"
-		width="17.5"
-		height="18.5"
-		rx="4.25"
-		stroke="currentColor"
-		stroke-width="1.75"
-	/>
-	<path d="M7 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-	<path
-		d="M7 12h10"
-		stroke="currentColor"
-		stroke-width="1.6"
-		stroke-linecap="round"
-		class="opacity-60 transition-opacity duration-300 ease-out group-hover:opacity-100"
-	/>
-	<path
-		d="M7 16h6"
-		stroke="currentColor"
-		stroke-width="1.6"
-		stroke-linecap="round"
-		class="origin-left opacity-60 transition-[opacity,transform] duration-300 ease-out [transform-box:fill-box] group-hover:opacity-100 motion-safe:group-hover:scale-x-[1.62]"
-	/>
+<svg class={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+	<path d={MARK_PAGE} />
+	{#each MARK_DOTS as [x, y], i (i)}
+		<circle cx={x} cy={y} r={MARK_DOT_RADIUS} style="--i: {i}" />
+	{/each}
 </svg>
+
+<style>
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		:global(.group:hover) circle {
+			animation: written 260ms var(--ease-out) calc(var(--i) * 45ms) backwards;
+		}
+	}
+	circle {
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+	@keyframes written {
+		from {
+			opacity: 0.25;
+			transform: scale(0.4);
+		}
+	}
+</style>

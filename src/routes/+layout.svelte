@@ -61,6 +61,7 @@
 </script>
 
 <svelte:head>
+	<link rel="icon" href="/favicon.ico" sizes="48x48" />
 	<link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
 	<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
 	<meta name="application-name" content="RegistroCiberVE" />
