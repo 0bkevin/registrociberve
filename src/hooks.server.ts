@@ -1,5 +1,7 @@
 import type { Handle } from '@sveltejs/kit';
 
+import { usesEmbeddedDatabase } from '$lib/server/db/runtime';
+import { keepPage } from '$lib/server/kept-pages';
 import { isLang, isTheme, type Lang, type Theme } from '$lib/ui';
 
 const DEFAULT_THEME: Theme = 'light';
@@ -71,6 +73,17 @@ function defaultLangForCountry(country: string): Lang {
 	return SPANISH_SPEAKING_COUNTRY_CODES.has(country) ? 'es' : 'en';
 }
 
+/** Whole pages that only change with a release: the home and the unfiltered statistics. */
+function isKept({ request, url, isDataRequest }: Parameters<Handle>[0]['event']) {
+	return (
+		usesEmbeddedDatabase() &&
+		request.method === 'GET' &&
+		!isDataRequest &&
+		['/', '/estadisticas'].includes(url.pathname) &&
+		['', '?lang=es', '?lang=en'].includes(url.search)
+	);
+}
+
 export const handle: Handle = async ({ event, resolve }) => {
 	const cookieTheme = event.cookies.get('theme');
 	const cookieLang = event.cookies.get('lang');
@@ -86,10 +99,12 @@ export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.theme = theme;
 	event.locals.lang = lang;
 
-	let response = await resolve(event, {
-		transformPageChunk: ({ html }) =>
-			html.replace('%ciber.lang%', lang).replace('%ciber.theme%', theme === 'dark' ? 'dark' : '')
-	});
+	const render = () =>
+		resolve(event, {
+			transformPageChunk: ({ html }) =>
+				html.replace('%ciber.lang%', lang).replace('%ciber.theme%', theme === 'dark' ? 'dark' : '')
+		});
+	let response = isKept(event) ? await keepPage(`${event.url.href} ${lang} ${theme}`, render) : await render();
 
 	// SvelteKit's static fallback bypasses transformPageChunk. It also works on
 	// the client, where its CSS follows the document's existing language.
