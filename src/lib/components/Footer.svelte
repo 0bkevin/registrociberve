@@ -119,24 +119,35 @@
 		align-items: center;
 		gap: 0.8rem;
 		border-radius: 10px;
-		margin-inline: -0.5rem;
-		padding: 0.5rem;
+		margin-inline: -0.35rem;
+		padding: 0.5rem 0.35rem;
 		font-size: 13.5px;
 		font-weight: 500;
 		line-height: 1.3;
 		color: var(--muted-foreground);
 		outline: none;
-		transition:
-			color 150ms ease,
-			background-color 150ms ease;
+		transition: color 160ms ease;
+	}
+	/* The dots swell where they are: no box, so the neighbours keep their room. */
+	.type :global(path) {
+		stroke: currentColor;
+		stroke-width: 0;
+		transition: stroke-width 220ms var(--ease-out);
 	}
 	.type:focus-visible {
 		box-shadow: 0 0 0 2px var(--ring);
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.type:hover {
-			background: var(--muted);
 			color: var(--foreground);
+		}
+		.type:hover :global(path) {
+			stroke-width: 1.7;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.type :global(path) {
+			transition: none;
 		}
 	}
 	@media (min-width: 768px) {
