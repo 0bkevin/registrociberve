@@ -59,7 +59,7 @@ export function stackedBars(
 	series: Series[],
 	t: ChartTokens,
 	fmt: (n: number) => string,
-	{ horizontal = false, grouped = false }: { horizontal?: boolean; grouped?: boolean } = {}
+	{ horizontal = false, grouped = false, max }: { horizontal?: boolean; grouped?: boolean; max?: number } = {}
 ): EChartsOption {
 	const names = {
 		type: 'category' as const,
@@ -69,7 +69,7 @@ export function stackedBars(
 		axisTick: { show: false },
 		axisLabel: { ...label(t, horizontal ? 15 : 13, horizontal ? t.foreground : t.muted), ...(horizontal ? { width: 380, overflow: 'break' as const, interval: 0 } : {}) }
 	};
-	const values = { type: 'value' as const, splitLine: { lineStyle: { color: t.border } }, axisLabel: { ...label(t, 12, t.muted), formatter: fmt } };
+	const values = { type: 'value' as const, max, splitLine: { lineStyle: { color: t.border } }, axisLabel: { ...label(t, 12, t.muted), formatter: fmt } };
 	return {
 		grid: { left: 2, right: 12, top: 40, bottom: 2, containLabel: true },
 		legend: { top: 0, left: 0, icon: 'circle', itemWidth: 10, itemHeight: 10, itemGap: 22, textStyle: label(t, 14), data: series.map((s) => s.name) },
@@ -83,6 +83,59 @@ export function stackedBars(
 			barMaxWidth: grouped ? 14 : 36,
 			itemStyle: { color: s.color, borderColor: t.card, borderWidth: grouped ? 0 : 1 }
 		}))
+	};
+}
+
+/** Shares through the years, one line per series, named at its end. */
+export function shareLines(years: number[], series: Series[], t: ChartTokens): EChartsOption {
+	return {
+		grid: { left: 2, right: 240, top: 12, bottom: 2, containLabel: true },
+		xAxis: {
+			type: 'value',
+			min: years[0],
+			max: years[years.length - 1],
+			interval: 1,
+			splitLine: { show: false },
+			axisLine: { lineStyle: { color: t.border } },
+			axisLabel: { ...label(t, 13, t.muted), formatter: (year: number) => String(year) }
+		},
+		yAxis: { type: 'value', min: 0, max: 100, interval: 50, splitLine: { lineStyle: { color: t.border } }, axisLabel: { ...label(t, 12, t.muted), formatter: '{value}%' } },
+		series: series.map((s) => ({
+			type: 'line',
+			data: s.values.map((value, i) => [years[i], value]),
+			symbol: 'circle',
+			symbolSize: 7,
+			lineStyle: { color: s.color, width: 3 },
+			itemStyle: { color: s.color },
+			endLabel: { show: true, distance: 10, ...label(t, 14, s.color), formatter: `${s.name} ${s.values[s.values.length - 1]}%` },
+			labelLayout: { moveOverlap: 'shiftY' }
+		}))
+	};
+}
+
+/** Bands between columns of nodes; each node arrives with its name and color. */
+export function bandsBetween(
+	nodes: { name: string; label: string; color: string }[],
+	links: { source: string; target: string; value: number; color: string }[],
+	t: ChartTokens
+): EChartsOption {
+	return {
+		series: [
+			{
+				type: 'sankey',
+				data: nodes.map((n) => ({ name: n.name, itemStyle: { color: n.color, borderWidth: 0 } })),
+				links: links.map(({ color, ...link }) => ({ ...link, lineStyle: { color, opacity: 0.32, curveness: 0.5 } })),
+				top: 4,
+				bottom: 4,
+				left: 0,
+				right: 230,
+				nodeWidth: 9,
+				nodeGap: 9,
+				// Keeps the order and the colors the page gives them.
+				layoutIterations: 0,
+				label: { ...label(t, 13), textBorderColor: t.card, textBorderWidth: 3, formatter: ({ name }) => nodes.find((n) => n.name === name)?.label ?? String(name) }
+			}
+		]
 	};
 }
 

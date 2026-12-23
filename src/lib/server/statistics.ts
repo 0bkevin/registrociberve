@@ -213,8 +213,7 @@ type CountRow = { label: string; count: number };
 type TechniqueRow = { attack_id: string; attack_name: string; count: number };
 type AttackCoverageRow = { with_technique: number };
 type SummaryRow = { total_incidents: number; total_victims: number; total_sources: number };
-type StatsIncident = {
-	id: string;
+type IncidentRow = {
 	date: string | null;
 	type: string;
 	level: string;
@@ -222,9 +221,20 @@ type StatsIncident = {
 	official: boolean | null;
 	theft_claimed: boolean;
 	theft_confirmed: boolean;
+	sectors: string[];
+	orgs: string[];
+	victims: string[];
+	actor_types: string[];
+	actors: string[];
+	/** Source categories, not single sources. */
+	sources: string[];
+	campaigns: string[];
 };
 type SectorTypeRow = { sector: string; type: string; count: number; official: number };
 type EntityRow = { label: string; id: string | null; logo: string | null; count: number };
+type ActorRow = EntityRow & { actor_type: string | null };
+type RepeatsRow = { targets: number; incidents: number; actors: number; actors_once: number };
+type CampaignRow = { id: string; name: string };
 type ActorTypeRow = { actor_type: string; type: string; count: number };
 type AttributionRow = { with_actor: number; self_claimed: number };
 type SourcesPerIncidentRow = { avg: number; one: number };
@@ -798,6 +808,8 @@ export async function loadStatistics(
 			[attackCoverage],
 			byVictim,
 			byAttacker,
+			[repeats],
+			campaigns,
 			byActorType,
 			[attribution],
 			bySourceCategory,
@@ -812,17 +824,25 @@ export async function loadStatistics(
 					(SELECT count(DISTINCT v.victim_id)::int FROM registry_incident_victims v WHERE true ${scope('v.incident_id')}) AS total_victims,
 					(SELECT count(*)::int FROM registry_incident_evidence_sources s WHERE true ${scope('s.incident_id')}) AS total_sources
 			`,
-			// One slim row per incident: the dots by period, the types by year, the
-			// evidence by type, and the data-theft claims are all counted from it.
-			query<StatsIncident[]>`
+			// One slim row per incident. What happens over time and every crossing
+			// (actor by sector by type, source by year) are counted from it.
+			query<IncidentRow[]>`
 				SELECT
-					i.id::text AS id,
 					COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)::text AS date,
 					i.incident_type::text AS type,
 					i.evidence_level::text AS level,
 					ver.has_official_statement AS official,
 					COALESCE(im.exfiltration_claimed, false) AS theft_claimed,
-					COALESCE(im.exfiltration_confirmed, false) AS theft_confirmed
+					COALESCE(im.exfiltration_confirmed, false) AS theft_confirmed,
+					(SELECT COALESCE(json_agg(DISTINCT v.sector::text) FILTER (WHERE v.sector IS NOT NULL), '[]') FROM registry_incident_victims v WHERE v.incident_id = i.id) AS sectors,
+					(SELECT COALESCE(json_agg(DISTINCT v.organization_type::text) FILTER (WHERE v.organization_type IS NOT NULL), '[]') FROM registry_incident_victims v WHERE v.incident_id = i.id) AS orgs,
+					(SELECT COALESCE(json_agg(DISTINCT v.name), '[]') FROM registry_incident_victims v WHERE v.incident_id = i.id) AS victims,
+					(SELECT COALESCE(json_agg(DISTINCT COALESCE(entity.actor_type::text, 'unknown')), '[]')
+						FROM registry_incident_attackers a LEFT JOIN attackers entity ON entity.id = a.attacker_id
+						WHERE a.incident_id = i.id) AS actor_types,
+					(SELECT COALESCE(json_agg(DISTINCT a.name), '[]') FROM registry_incident_attackers a WHERE a.incident_id = i.id) AS actors,
+					(SELECT COALESCE(json_agg(DISTINCT s.source_category::text) FILTER (WHERE s.source_category IS NOT NULL), '[]') FROM registry_incident_evidence_sources s WHERE s.incident_id = i.id) AS sources,
+					(SELECT COALESCE(json_agg(DISTINCT c.campaign_id), '[]') FROM registry_incident_campaigns c WHERE c.incident_id = i.id) AS campaigns
 				FROM main_registry_incidents i
 				LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
 				LEFT JOIN registry_incident_verifications ver ON ver.incident_id = i.id
@@ -893,8 +913,13 @@ export async function loadStatistics(
 				ORDER BY count DESC, v.name ASC
 				LIMIT 12
 			`,
-			query<EntityRow[]>`
-				SELECT a.name AS label, min(a.attacker_id::text) AS id, min(entity.logo_path) AS logo, count(DISTINCT a.incident_id)::int AS count
+			query<ActorRow[]>`
+				SELECT
+					a.name AS label,
+					min(a.attacker_id::text) AS id,
+					min(entity.logo_path) AS logo,
+					min(entity.actor_type::text) AS actor_type,
+					count(DISTINCT a.incident_id)::int AS count
 				FROM registry_incident_attackers a
 				LEFT JOIN attackers entity ON entity.id = a.attacker_id
 				WHERE a.name IS NOT NULL
@@ -904,6 +929,31 @@ export async function loadStatistics(
 				GROUP BY a.name
 				ORDER BY count DESC, a.name ASC
 				LIMIT 12
+			`,
+			// Who comes back: targets hit more than once, actors seen only once.
+			query<RepeatsRow[]>`
+				WITH targets AS (
+					SELECT v.victim_id, v.incident_id, count(*) OVER (PARTITION BY v.victim_id) AS times
+					FROM registry_incident_victims v
+					WHERE true ${scope('v.incident_id')}
+				),
+				actors AS (
+					SELECT a.attacker_id, count(DISTINCT a.incident_id) AS times
+					FROM registry_incident_attackers a
+					WHERE lower(COALESCE(a.name, '')) NOT IN ('', 'unknown', 'unknown threat actor') ${scope('a.incident_id')}
+					GROUP BY a.attacker_id
+				)
+				SELECT
+					(SELECT count(DISTINCT victim_id)::int FROM targets WHERE times > 1) AS targets,
+					(SELECT count(DISTINCT incident_id)::int FROM targets WHERE times > 1) AS incidents,
+					(SELECT count(*)::int FROM actors) AS actors,
+					(SELECT count(*)::int FROM actors WHERE times = 1) AS actors_once
+			`,
+			query<CampaignRow[]>`
+				SELECT c.id, c.name
+				FROM campaigns c
+				WHERE EXISTS (SELECT 1 FROM registry_incident_campaigns ic WHERE ic.campaign_id = c.id ${scope('ic.incident_id')})
+				ORDER BY c.id
 			`,
 			query<ActorTypeRow[]>`
 				SELECT
@@ -948,9 +998,17 @@ export async function loadStatistics(
 			loadStatsFilterOptions(query)
 		]);
 
+		// The rows name targets and actors by their place in the lists above.
+		const placesOf = (list: { label: string }[]) => {
+			const places = new Map(list.map(({ label }, i) => [label, i]));
+			return (names: string[]) => names.flatMap((name) => places.get(name) ?? []);
+		};
+		const victimPlaces = placesOf(byVictim);
+		const actorPlaces = placesOf(byAttacker);
+
 		return {
 			summary,
-			incidents,
+			incidents: incidents.map(({ victims, actors, ...row }) => ({ ...row, victims: victimPlaces(victims), actors: actorPlaces(actors) })),
 			bySectorType,
 			byAttackType,
 			byEvidenceLevel,
@@ -959,6 +1017,8 @@ export async function loadStatistics(
 			attackCoverage,
 			byVictim,
 			byAttacker,
+			repeats,
+			campaigns,
 			byActorType,
 			attribution,
 			bySourceCategory,
