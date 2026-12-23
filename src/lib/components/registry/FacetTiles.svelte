@@ -120,6 +120,11 @@
 			background: color-mix(in oklch, var(--brand) 7%, transparent);
 		}
 	}
+	@media (min-width: 1024px) and (max-width: 1199px) {
+		.field {
+			--dot: 5.6px;
+		}
+	}
 	@media (max-width: 639px) {
 		.tiles {
 			display: grid;
