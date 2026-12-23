@@ -68,7 +68,7 @@
 		border-radius: 8px;
 		padding-inline: 0.75rem;
 		font-size: 14px;
-		font-weight: 500;
+		font-weight: 600;
 		white-space: nowrap;
 		color: var(--muted-foreground);
 		outline: none;
@@ -78,7 +78,6 @@
 		margin-right: 1.5rem;
 	}
 	a[aria-current] {
-		font-weight: 700;
 		color: var(--brand);
 	}
 	a:focus-visible {

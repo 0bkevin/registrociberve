@@ -44,7 +44,7 @@
 			<span class="head text-muted-foreground">{l.L('Total', 'Total')}</span>
 
 			{#each rows as r, i (r.key)}
-				<span class="line-clamp-2 pr-2 text-xs leading-tight sm:truncate sm:pr-3 sm:text-[13px] {hover?.r === i ? 'font-semibold text-foreground' : 'text-foreground/85'}">{flowNameOf('sector', r.key, l.lang)}</span>
+				<span class="line-clamp-2 pr-2 text-xs leading-tight sm:truncate sm:pr-3 sm:text-[13px] {hover?.r === i ? 'text-brand' : 'text-foreground/85'}">{flowNameOf('sector', r.key, l.lang)}</span>
 				{#each cols as c, j (c.key)}
 					{@const n = grid[i][j]}
 					{@const on = !hover || hover.r === i || hover.c === j}

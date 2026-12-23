@@ -94,7 +94,6 @@
 		color: var(--foreground);
 	}
 	.lit {
-		font-weight: 700;
 		color: var(--brand);
 	}
 	.cell {

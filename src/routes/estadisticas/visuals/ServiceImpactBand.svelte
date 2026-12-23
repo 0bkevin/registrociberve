@@ -107,14 +107,14 @@
 				</svg>
 			{/if}
 
-			<div class="mt-4 flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
+			<div class="mt-4 flex flex-wrap items-start justify-between gap-x-8 gap-y-4 sm:flex-nowrap">
 				<ul class="flex flex-wrap gap-x-4 gap-y-1.5">
 					{#each rows as r (r.key)}
 						<li>
 							<button
 								type="button"
 								aria-pressed={pinned === r.key}
-								class="flex tap min-h-8 items-center gap-2 rounded-md px-1.5 text-left text-[13px] outline-none transition-[transform,opacity,background-color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring sm:text-sm {pinned === r.key ? 'bg-muted/80' : ''} {active && active !== r.key ? 'opacity-40' : ''}"
+								class="flex tap min-h-8 items-center gap-2 rounded-md px-1.5 text-left text-[13px] outline-none transition-[opacity,background-color] duration-150 ease-[var(--ease-out)] focus-visible:ring-2 focus-visible:ring-ring sm:text-sm {pinned === r.key ? 'bg-muted/80' : ''} {active && active !== r.key ? 'opacity-40' : ''}"
 								onclick={() => togglePin(r.key)}
 								onmouseenter={() => (hovered = r.key)}
 								onmouseleave={() => (hovered = null)}
@@ -128,7 +128,7 @@
 						</li>
 					{/each}
 				</ul>
-				<p class="text-left sm:text-right" aria-live="polite">
+				<p class="min-h-[4.6rem] text-left sm:min-h-0 sm:w-72 sm:shrink-0 sm:text-right" aria-live="polite">
 					<span class="figure-num tnum block text-[2rem] leading-none font-bold text-foreground">{pct((shown?.n ?? impacted) / total)}</span>
 					<span class="mt-1 block text-[13px] text-muted-foreground">
 						{shown ? criticalServiceImpactLabel(shown.key, l.lang) : l.L('Degradación, interrupción o pérdida de control', 'Degradation, disruption or loss of control')}

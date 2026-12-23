@@ -91,7 +91,7 @@
 				{#each COMPLETENESS_FIELDS as f, r (f.key)}
 					<!-- svelte-ignore a11y_no_static_element_interactions -->
 					<div
-						class="flex h-6 items-center truncate text-xs transition-opacity sm:h-7 sm:text-[13px] {row === f.key ? 'font-semibold' : ''}"
+						class="flex h-6 items-center truncate text-xs font-medium transition-opacity sm:h-7 sm:text-[13px]"
 						style="grid-column: 1; grid-row: {r + 1}; opacity: {row && row !== f.key ? 0.45 : 1}"
 						onmouseenter={() => (row = f.key)}
 						onmouseleave={() => (row = null)}
@@ -124,7 +124,7 @@
 					onkeydown={onKey}
 					onblur={() => (col = null)}
 				>
-					<svg viewBox="0 0 {N} {COMPLETENESS_FIELDS.length * RH}" preserveAspectRatio="none" class="block h-full w-full" aria-hidden="true">
+					<svg viewBox="0 0 {N} {COMPLETENESS_FIELDS.length * RH}" preserveAspectRatio="none" class="absolute inset-0 h-full w-full" aria-hidden="true">
 						{#each COMPLETENESS_FIELDS as f, r (f.key)}
 							<rect x="0" y={r * RH + 1.5} width={N} height={RH - 3} class="gap-cell" />
 							<path d={paths[r]} class="known {row === f.key ? 'lit' : ''}" opacity={row && row !== f.key ? 0.25 : 1} />
@@ -143,13 +143,13 @@
 			</div>
 		</div>
 
-		<div class="mt-3 min-h-11 text-sm" aria-live="polite">
+		<div class="mt-3 min-h-[6.75rem] text-sm sm:min-h-[4.25rem]" aria-live="polite">
 			{#if current}
 				<p class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
 					<span class="tnum text-xs text-muted-foreground">{formatDate(current.date, l.lang) ?? l.t.recent.undated}</span>
 					<a href={localizedPath(`/incidentes/${current.id}`, l.lang)} class="min-w-0 truncate font-semibold text-foreground hover:text-brand">{current.title}</a>
 				</p>
-				<p class="mt-0.5 text-[13px] text-muted-foreground">
+				<p class="mt-0.5 line-clamp-3 text-[13px] text-muted-foreground sm:line-clamp-2">
 					{#if missing.length}
 						{l.L('Falta', 'Missing')}: {missing.map((f) => l.L(f.es, f.en).toLowerCase()).join(', ')}
 					{:else}

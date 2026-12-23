@@ -104,7 +104,7 @@
 						<button
 							type="button"
 							aria-pressed={picked === b.key}
-							class="grid w-full gap-x-6 gap-y-2 py-3 text-left outline-none transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.99] focus-visible:bg-muted/60 sm:grid-cols-[11.5rem_minmax(0,1fr)] sm:py-3.5"
+							class="grid w-full gap-x-6 gap-y-2 py-3 text-left outline-none focus-visible:bg-muted/60 sm:grid-cols-[11.5rem_minmax(0,1fr)] sm:py-3.5"
 							onclick={() => (picked = picked === b.key ? null : b.key)}
 							onfocus={() => (hovered = b.key)}
 							onblur={() => (hovered = null)}
@@ -135,11 +135,9 @@
 					</li>
 				{/each}
 			</ol>
-			{#if picked}
-				<button type="button" class="mt-2 tap min-h-8 text-[13px] font-semibold text-brand hover:underline" onclick={() => (picked = null)}>
-					{l.L('Mostrar todas las fuentes', 'Show all source kinds')}
-				</button>
-			{/if}
+			<button type="button" class={['mt-2 tap min-h-8 text-[13px] font-semibold text-brand hover:underline', !picked && 'invisible']} onclick={() => (picked = null)}>
+				{l.L('Mostrar todas las fuentes', 'Show all source kinds')}
+			</button>
 		</div>
 
 		{#if topPublishers.length > 0}

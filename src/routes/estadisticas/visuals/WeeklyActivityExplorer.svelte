@@ -196,22 +196,23 @@
 			note={l.L('Un año por fila, un cuadro por semana. Elegir un tipo o un sector más abajo filtra este calendario.', 'One year per row, one cell per week. Picking a type or a sector below filters this calendar.')}
 		/>
 
-		<div class="mt-3 flex min-h-8 flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-muted-foreground">
-			<span>
+		<div class="mt-3 flex min-h-8 items-center gap-x-4 text-[13px] text-muted-foreground">
+			<span class="shrink-0">
 				<span class="tnum font-semibold text-foreground">{l.fmt(shown)}</span> {l.L('incidentes', 'incidents')} · {visible.at(-1)}–{visible[0]}
 			</span>
 			{#if filter}
 				<button
 					type="button"
 					onclick={() => (filter = null)}
-					class="inline-flex h-8 items-center gap-1.5 rounded-full bg-brand/10 px-3 text-[13px] font-medium text-foreground outline-none transition-colors hover:bg-brand/16 focus-visible:ring-2 focus-visible:ring-ring"
+					class="inline-flex h-8 min-w-0 items-center gap-1.5 rounded-full bg-brand/10 px-3 text-[13px] font-medium text-foreground outline-none transition-colors hover:bg-brand/16 focus-visible:ring-2 focus-visible:ring-ring"
 					aria-label={l.L(`Quitar filtro: ${filterName}`, `Clear filter: ${filterName}`)}
 				>
-					{filterName}
-					<X class="size-3.5 text-brand" aria-hidden="true" />
+					<span class="truncate">{filterName}</span>
+					<X class="size-3.5 shrink-0 text-brand" aria-hidden="true" />
 				</button>
 			{/if}
-			<span class="flex items-center gap-1.5 text-xs sm:ml-auto" aria-hidden="true">
+			<!-- On a phone the active filter takes the place of the scale. -->
+			<span class={['ml-auto flex shrink-0 items-center gap-1.5 text-xs', filter && 'max-sm:hidden']} aria-hidden="true">
 				{l.L('Menos', 'Less')}
 				{#each [0, 0.35, 0.55, 0.78, 1] as a (a)}
 					<span class="size-3 rounded-[3px]" style="background: {a ? `color-mix(in oklch, var(--brand) ${a * 100}%, var(--cal-empty))` : 'var(--cal-empty)'}"></span>
@@ -334,7 +335,7 @@
 									type="button"
 									onclick={() => pick(it.kind, it.value)}
 									aria-pressed={on}
-									class="card relative flex min-w-0 flex-col rounded-xl text-left outline-none transition-[transform,border-color,background-color,opacity] duration-150 ease-[var(--ease-out)] active:scale-[0.985] focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring {on ? 'on' : filter ? 'dim' : ''}"
+									class="card relative flex min-w-0 flex-col rounded-xl text-left outline-none transition-[border-color,background-color,opacity] duration-150 ease-[var(--ease-out)] focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring {on ? 'on' : filter ? 'dim' : ''}"
 									style="padding: {pad}px"
 								>
 									<span class="flex min-h-[2.6em] items-start gap-2.5 text-[13.5px] leading-tight font-semibold text-foreground">
@@ -426,6 +427,9 @@
 		transition:
 			background-color 220ms ease-out,
 			transform 150ms ease-out;
+	}
+	.cal-row-m .cell {
+		display: flex;
 	}
 	.cell.future {
 		background: transparent;

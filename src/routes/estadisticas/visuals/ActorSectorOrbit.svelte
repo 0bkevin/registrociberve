@@ -82,9 +82,9 @@
 		const cy = H / 2;
 		const rxIn = Math.min(W * 0.2, 240);
 		const ryIn = H * 0.27;
-		// Leave the widest name its own width beside the ring.
+		// Leave the widest name its own width beside the ring, down to a ring that still surrounds the sectors.
 		const label = Math.max(120, ...actors.map((a) => (a.name.length + 3) * aSize(a.count) * 0.56));
-		const rxOut = Math.min(W / 2 - label - 14, rxIn + 250);
+		const rxOut = Math.max(rxIn + 40, Math.min(W / 2 - label - 14, rxIn + 250));
 		const ryOut = H / 2 - 50;
 		return { cx, cy, rxIn, ryIn, rxOut, ryOut };
 	});
@@ -225,8 +225,8 @@
 								<span class="star pointer-events-none absolute rounded-full bg-brand" style="left: {p.x}px; top: {p.y}px; --s: {5 + Math.sqrt(a.count / aMax) * 6}px; opacity: {actorOn(i) ? 1 : 0.3}"></span>
 								<a
 									href={localizedPath(`/atacantes/${a.id}`, l.lang)}
-									class="{compact ? 'sector-chip' : ''} pointer-events-auto absolute inline-flex items-baseline rounded font-semibold tracking-[-0.02em] whitespace-nowrap outline-none transition-[opacity,color] duration-200 focus-visible:ring-2 focus-visible:ring-ring {focus?.kind === 'a' && focus.i === i ? 'text-brand' : 'text-foreground'}"
-									style="left: {p.lx}px; top: {p.y}px; transform: {LABEL_SHIFT[p.mode]}; font-size: {aSize(a.count)}px; opacity: {actorOn(i) ? 1 : 0.28}"
+									class="{compact ? 'sector-chip' : ''} pointer-events-auto absolute inline-flex items-baseline rounded font-semibold tracking-[-0.02em] outline-none {p.mode === 'r' || p.mode === 'l' ? 'w-max leading-tight' : 'whitespace-nowrap'} transition-[opacity,color] duration-200 focus-visible:ring-2 focus-visible:ring-ring {focus?.kind === 'a' && focus.i === i ? 'text-brand' : 'text-foreground'}"
+									style="left: {p.lx}px; top: {p.y}px; transform: {LABEL_SHIFT[p.mode]}; font-size: {aSize(a.count)}px; opacity: {actorOn(i) ? 1 : 0.28}{p.mode === 'r' || p.mode === 'l' ? `; max-width: ${box.W / 2 - geo.rxOut - 10}px` : ''}"
 									onmouseenter={() => (focus = { kind: 'a', i })}
 									onmouseleave={() => (focus = null)}
 									onfocus={() => (focus = { kind: 'a', i })}

@@ -113,13 +113,13 @@
 					<button
 						type="button"
 						aria-pressed={pinnedLevel === r.k && !pinnedBasis}
-						class="col-span-3 grid min-h-[44px] grid-cols-subgrid items-center py-2.5 text-left outline-none transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-ring"
+						class="col-span-3 grid min-h-[44px] grid-cols-subgrid items-center py-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
 						onclick={() => toggleLevel(r.k)}
 						onmouseenter={() => ((hoverLevel = r.k), (hoverBasis = null))}
 						onfocus={() => ((hoverLevel = r.k), (hoverBasis = null))}
 						onblur={clearHover}
 					>
-						<span class="truncate pr-3 text-[14px] transition-colors {on ? 'font-semibold text-brand' : focusLevel ? 'text-muted-foreground' : 'text-foreground'}">{levelName(r.k)}</span>
+						<span class="truncate pr-3 text-[14px] transition-colors {on ? 'text-brand' : focusLevel ? 'text-muted-foreground' : 'text-foreground'}">{levelName(r.k)}</span>
 						<span class="relative block h-3.5 overflow-hidden rounded-[3px] bg-muted/70">
 							<span
 								class="absolute inset-y-0 left-0 block transition-opacity duration-200 {r.k === 'none' ? 'border border-dashed border-muted-foreground/50' : ''}"
@@ -137,12 +137,16 @@
 		<!-- Basis × confidence -->
 		<div>
 			<FigureHead title={l.L('Base de la atribución', 'Attribution basis')} actions={basisActions}>
-				<p class="mt-1.5 min-h-5 text-[13px] text-muted-foreground" aria-live="polite">{readout ?? basisNote}</p>
+				<!-- The note keeps its room under the reading, which is shorter. -->
+				<p class="relative mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
+					<span class={[readout && 'invisible']}>{basisNote}</span>
+					<span class="absolute inset-0" aria-live="polite">{readout}</span>
+				</p>
 			</FigureHead>
 			<ul class="mt-4 border-t border-border" onmouseleave={clearHover}>
 				{#each bases as b (b.key)}
 					<li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1.5 border-b border-border py-2.5 sm:grid-cols-[13rem_minmax(0,1fr)_2.75rem]">
-						<span class="col-start-1 row-start-1 min-w-0 leading-snug text-[14px] transition-colors {focusBasis === b.key ? 'font-semibold text-brand' : 'text-foreground'}">{attributionBasisLabel(b.key, l.lang)}</span>
+						<span class="col-start-1 row-start-1 min-w-0 leading-snug text-[14px] transition-colors {focusBasis === b.key ? 'text-brand' : 'text-foreground'}">{attributionBasisLabel(b.key, l.lang)}</span>
 						<span class="tnum col-start-2 row-start-1 text-right text-xs font-semibold text-foreground sm:col-start-3 sm:text-sm">{l.fmt(b.count)}</span>
 						<span class="col-span-2 row-start-2 flex h-6 gap-[2px] sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:h-3.5" style="width: {Math.max(2, (b.count / basisMax) * 100)}%">
 							{#each LEVELS as k (k)}
