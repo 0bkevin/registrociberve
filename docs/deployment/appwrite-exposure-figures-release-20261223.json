@@ -1,0 +1,54 @@
+{
+	"site": "registrociberve",
+	"deployment": "6b2c05676584a982ba56",
+	"source": "prod branch",
+	"commit": "e375cb0",
+	"change": "Inner pages redesign (#16) and exposure figures (#17), with migration 0016",
+	"runtime": {
+		"file": "runtime-exposure-figures-20261223",
+		"sha256": "0034a595dd097458732670a60d40f219f0b0cbe342e7f294b59376f097357b0f",
+		"bytes": 7795557,
+		"preparedFrom": "runtime-intt-confirmation-20261223"
+	},
+	"archive": {
+		"table": "registry_exposure_figures_20261223",
+		"rows": 12979,
+		"canonicalSha256": "d4775b858324a2638e8940d06681f54b5dce5b950289e84a7c5903230336b111"
+	},
+	"publicScope": {
+		"incidents": 536,
+		"sources": 1918,
+		"events": 907,
+		"victims": 365,
+		"attackers": 123
+	},
+	"liveCheck": {
+		"theftClaimed": 231,
+		"exposureConfirmed": 5,
+		"amounts": {
+			"claimed": {
+				"incidents": 107,
+				"total": 597696192
+			},
+			"counted": {
+				"incidents": 4,
+				"total": 26591696
+			},
+			"confirmed": {
+				"incidents": 1,
+				"total": 30000
+			}
+		},
+		"stixObjects": 2399,
+		"sitemapIncidents": 536,
+		"incidentPagesSampled": 60,
+		"incidentPagesFailed": 0,
+		"siteLogsSampled": 100,
+		"siteLogs5xx": 0
+	},
+	"rollback": {
+		"table": "registry_intt_confirmation_20261223",
+		"runtime": "runtime-intt-confirmation-20261223",
+		"deployment": "6b2bcde976334086a12f"
+	}
+}
