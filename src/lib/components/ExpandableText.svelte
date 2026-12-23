@@ -59,7 +59,7 @@
 		type="button"
 		onclick={() => (expanded = !expanded)}
 		aria-expanded={expanded}
-		class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand outline-none transition-colors hover:text-brand/80 focus-visible:underline sm:hidden"
+		class="mt-1 inline-flex tap min-h-8 items-center gap-1 text-sm font-semibold text-brand outline-none transition-colors hover:text-brand/80 focus-visible:underline sm:hidden"
 	>
 		{expanded ? lessLabel : moreLabel}
 		<ChevronDown class="size-4 transition-transform duration-200 {expanded ? 'rotate-180' : ''}" />

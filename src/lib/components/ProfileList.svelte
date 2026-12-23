@@ -39,20 +39,14 @@
 
 {#if rows.length > 0}
 	<div class={className}>
-		<dl class="space-y-4 text-sm">
+		<dl class="text-sm">
 			{#each shown as row (row.label)}
-				<div class="flex flex-col gap-1 border-b border-border pb-3">
-					<dt class="font-medium text-muted-foreground">{row.label}</dt>
-					<dd
-						class="text-base font-bold text-foreground {row.mono ? 'font-mono' : ''} {row.capitalize
-							? 'capitalize'
-							: ''} {row.num ? 'tnum' : ''}"
-					>
+				<div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-4 border-b border-border py-2.5 last:border-b-0">
+					<dt class="text-muted-foreground">{row.label}</dt>
+					<dd class={['font-semibold text-pretty text-foreground', row.mono && 'font-mono', row.capitalize && 'first-letter:uppercase', row.num && 'tnum']}>
 						{row.value}
+						{#if row.detail}<span class="mt-0.5 block font-normal text-muted-foreground">{row.detail}</span>{/if}
 					</dd>
-					{#if row.detail}
-						<dd class="text-sm text-muted-foreground">{row.detail}</dd>
-					{/if}
 				</div>
 			{/each}
 		</dl>
@@ -62,7 +56,7 @@
 				type="button"
 				onclick={() => (expanded = !expanded)}
 				aria-expanded={expanded}
-				class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand outline-none transition-colors hover:text-brand/80 focus-visible:underline"
+				class="mt-1.5 inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-brand outline-none transition-colors hover:text-brand/80 focus-visible:underline"
 			>
 				{expanded ? lessLabel : moreLabel}
 				<ChevronDown class="size-4 transition-transform duration-200 {expanded ? 'rotate-180' : ''}" />
