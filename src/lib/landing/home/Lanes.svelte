@@ -7,6 +7,7 @@
 		logo: string | null;
 		meta: string;
 		tone?: 'brand';
+		count?: number;
 		items: RegistryIncident[];
 	};
 </script>
@@ -22,7 +23,7 @@
 	import { dayNumber, enter, fromDayNumber } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
 
-	let { lanes, from, to, hint, months = false }: { lanes: Lane[]; from: number; to: number; hint?: { point: string; tap: string }; months?: boolean } = $props();
+	let { lanes, from, to, months = false }: { lanes: Lane[]; from: number; to: number; months?: boolean } = $props();
 	const l = useLocale();
 
 	let W = $state(0);
@@ -46,7 +47,7 @@
 	const size = (n: number) => (n <= 1 ? 11 : Math.min(38, Math.round(18 + Math.sqrt(n - 1) * 2.2)));
 
 	const ticks = $derived.by(() => {
-		const f = new Intl.DateTimeFormat(l.locale, months ? { month: 'short', year: '2-digit' } : { year: 'numeric' });
+		const f = new Intl.DateTimeFormat(l.locale, months ? { month: 'short', year: '2-digit', timeZone: 'UTC' } : { year: 'numeric', timeZone: 'UTC' });
 		return [0, 0.25, 0.5, 0.75, 1].map((x) => ({ x, label: f.format(fromDayNumber(Math.round(from + x * (to - from)))).replace('.', '') }));
 	});
 
@@ -63,9 +64,6 @@
 			<span class="tnum">· {formatDate(a.date, l.lang)}{n > 1 && a.date !== z.date ? ` – ${formatDate(z.date, l.lang)}` : ''}</span>
 			· {hot.name}
 		</span>
-	{:else if hint}
-		<span class="hidden md:inline">{hint.point}</span>
-		<span class="md:hidden">{hint.tap}</span>
 	{/if}
 </p>
 
@@ -79,11 +77,11 @@
 				<span class="min-w-0 flex-1">
 					<span class="flex items-baseline justify-between gap-3 text-sm font-semibold text-foreground">
 						<span class="truncate transition-colors duration-150 group-hover:text-brand">{a.name}</span>
-						<span class="tnum shrink-0 md:hidden">{a.items.length}</span>
+						<span class="tnum shrink-0 md:hidden">{a.count ?? a.items.length}</span>
 					</span>
 					<span class="block truncate text-xs text-muted-foreground">{a.meta}</span>
 				</span>
-				<span class="tnum hidden shrink-0 text-xl font-bold tracking-[-0.03em] text-foreground md:block">{a.items.length}</span>
+				<span class="tnum hidden shrink-0 text-xl font-bold tracking-[-0.03em] text-foreground md:block">{a.count ?? a.items.length}</span>
 			</a>
 			<div class="track">
 				<span class="axis" aria-hidden="true"></span>

@@ -8,13 +8,17 @@
 	 * bilingual. A modal is justified here: a focused, transient search context
 	 * that should float over any surface without disturbing the page beneath.
 	 */
-	import { getContext, tick } from 'svelte';
+	import { getContext, tick, type Snippet } from 'svelte';
 	import { fade, scale } from 'svelte/transition';
 	import { expoOut } from 'svelte/easing';
 	import { goto } from '$app/navigation';
-	import { Search, ShieldAlert, Crosshair, Building2, CornerDownLeft, X } from '@lucide/svelte';
+	import { Search, CornerDownLeft, X } from '@lucide/svelte';
 
+	import { trapFocus } from '$lib/focus';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
+	import EntityMark from './EntityMark.svelte';
+	import InkGlyph from './registry/InkGlyph.svelte';
+	import TypeGlyph from './registry/TypeGlyph.svelte';
 	import { actorTypeLabel, copy, formatDate, sectorLabel } from '$lib/i18n';
 	import { searchModal, closeSearch } from '$lib/search.svelte';
 	import { localizedPath } from '$lib/seo';
@@ -170,14 +174,15 @@
 	></div>
 
 	<div
-		class="fixed inset-x-0 top-[12vh] z-[101] mx-auto w-[92vw] max-w-xl"
+		class="fixed inset-x-0 top-[max(env(safe-area-inset-top),min(12vh,7rem))] z-[101] mx-auto w-[calc(100vw-1.5rem)] max-w-[40rem]"
 		transition:scale={{ duration: 200, start: 0.97, opacity: 0, easing: expoOut }}
 		role="dialog"
 		aria-modal="true"
 		aria-label={t.search.trigger}
+		{@attach trapFocus}
 	>
 		<div
-			class="overflow-hidden rounded-xl border border-border bg-popover shadow-2xl"
+			class="overflow-hidden rounded-2xl border border-border bg-popover shadow-2xl"
 		>
 			<!-- Query field -->
 			<div class="flex items-center gap-3 border-b border-border px-4">
@@ -187,11 +192,12 @@
 					bind:value={query}
 					onkeydown={onListKeydown}
 					type="text"
+					enterkeyhint="search"
 					autocomplete="off"
 					spellcheck="false"
-					placeholder={t.search.placeholder}
+					placeholder={t.search.trigger}
 					aria-label={t.search.trigger}
-					class="h-13 w-full bg-transparent text-[15px] text-foreground outline-none placeholder:text-muted-foreground/70"
+					class="h-14 w-full bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
 				/>
 				{#if loading}
 					<span class="sr-only" role="status">{t.search.searching}</span>
@@ -203,30 +209,32 @@
 				<button
 					type="button"
 					onclick={closeSearch}
-					class="hidden shrink-0 rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex"
+					class="tap -mr-1.5 inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
 					aria-label={t.search.hintClose}
 				>
 					<X class="size-4" />
 				</button>
 			</div>
 
-			<!-- Results -->
-			<div bind:this={listEl} class="max-h-[min(60vh,28rem)] overflow-y-auto overscroll-contain">
-				{#if !trimmed}
-					<div class="px-6 py-10 text-center">
-						<p class="text-[13px] text-muted-foreground">{t.search.promptHint}</p>
+			<!-- Results. One height in every state, so typing never resizes the palette. -->
+			<div bind:this={listEl} class="h-[min(60svh,29rem)] overflow-y-auto overscroll-contain">
+				{#if !trimmed || (loading && !hasResults)}
+					<div class="flex min-h-full flex-col items-center justify-center px-6 py-6 text-center">
+						<span class="flex gap-3 text-brand/70" aria-hidden="true">
+							{#each ['data_leak', 'service_disruption', 'account_takeover'] as type (type)}<TypeGlyph {type} class="w-10" />{/each}
+						</span>
+						<p class="mt-5 text-sm text-muted-foreground">{t.search.promptHint}</p>
 					</div>
 				{:else if searchError && !loading}
-					<div class="px-6 py-10 text-center">
+					<div class="flex min-h-full flex-col items-center justify-center px-6 py-6 text-center">
 						<p class="text-sm text-muted-foreground" role="alert">{t.search.loadError}</p>
 						<button type="button" onclick={() => runSearch(query, ui.lang)} class="mt-3 rounded-md border border-border px-3 py-1.5 text-xs font-semibold hover:bg-muted">
 							{t.error.retry}
 						</button>
 					</div>
 				{:else if !hasResults && !loading}
-					<div class="flex flex-col items-center gap-1.5 px-6 py-12 text-center">
+					<div class="flex min-h-full flex-col items-center justify-center gap-1.5 px-6 py-6 text-center">
 						<p class="text-sm font-medium text-foreground">{t.search.noResults(trimmed)}</p>
-						<p class="text-xs text-muted-foreground">{t.search.noResultsHint}</p>
 						<button
 							type="button"
 							onclick={() => go(`/incidentes?search=${encodeURIComponent(trimmed)}`)}
@@ -236,114 +244,69 @@
 						</button>
 					</div>
 				{:else}
-					<!-- Incidents -->
-					{#if results.incidents.length}
-						<section class="px-2 pt-2.5">
-							<header class="flex items-center gap-1.5 px-2 pb-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
-								<ShieldAlert class="size-3.5 text-brand" />
-								{t.search.groupIncidents}
-							</header>
-							{#each results.incidents as item, i (item.id)}
-								{@const idx = i}
-								<button
-									type="button"
-									data-active={activeIndex === idx}
-									onmousemove={() => (activeIndex = idx)}
-									onclick={() => go(`/incidentes/${item.id}`)}
-									class={[
-										'flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors',
-										activeIndex === idx ? 'bg-muted' : 'hover:bg-muted/60'
-									]}
-								>
-									<span class="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand">
-										<ShieldAlert class="size-4" />
-									</span>
-									<span class="min-w-0 flex-1">
-										<span class="line-clamp-1 text-[13px] font-semibold text-foreground">{item.title}</span>
-										<span class="line-clamp-1 text-[11px] text-muted-foreground">
-											{item.victim_name || t.recent.unknownTarget}
-											{#if item.date}<span class="tnum"> · {formatDate(item.date, ui.lang)}</span>{/if}
-										</span>
-									</span>
-									{#if activeIndex === idx}
-										<CornerDownLeft class="size-3.5 shrink-0 text-muted-foreground" />
-									{/if}
-								</button>
-							{/each}
-						</section>
-					{/if}
+					{#snippet row(idx: number, href: string, title: string | null, meta: string, mark: Snippet)}
+						<a
+							{href}
+							tabindex="-1"
+							data-active={activeIndex === idx}
+							onmousemove={() => (activeIndex = idx)}
+							onclick={(event) => {
+								if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+								event.preventDefault();
+								go(flat[idx].href);
+							}}
+							class={['flex min-h-14 w-full items-center gap-3.5 rounded-[10px] px-2.5 py-2 text-left', activeIndex === idx && 'bg-muted']}
+						>
+							{@render mark()}
+							<span class="min-w-0 flex-1">
+								<span class="line-clamp-2 text-[14.5px] leading-snug font-semibold text-foreground sm:line-clamp-1">{title}</span>
+								<span class="line-clamp-1 text-[13px] text-muted-foreground">{meta}</span>
+							</span>
+							<CornerDownLeft class={['size-4 shrink-0 text-muted-foreground max-sm:hidden', activeIndex !== idx && 'invisible']} aria-hidden="true" />
+						</a>
+					{/snippet}
+					{#snippet group(title: string)}
+						<h2 class="px-2.5 pb-1.5 text-[13px] font-medium text-muted-foreground">{title}</h2>
+					{/snippet}
 
-					<!-- Threat actors -->
-					{#if results.actors.length}
-						<section class="px-2 pt-2.5">
-							<header class="flex items-center gap-1.5 px-2 pb-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
-								<Crosshair class="size-3.5 text-brand" />
-								{t.search.groupActors}
-							</header>
-							{#each results.actors as item, i (item.id)}
-								{@const idx = actorBase + i}
-								<button
-									type="button"
-									data-active={activeIndex === idx}
-									onmousemove={() => (activeIndex = idx)}
-									onclick={() => go(`/atacantes/${item.id}`)}
-									class={[
-										'flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors',
-										activeIndex === idx ? 'bg-muted' : 'hover:bg-muted/60'
-									]}
-								>
-									<span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground">
-										<Crosshair class="size-4" />
-									</span>
-									<span class="min-w-0 flex-1">
-										<span class="line-clamp-1 text-[13px] font-semibold text-foreground">{item.name}</span>
-										<span class="line-clamp-1 text-[11px] text-muted-foreground">
-											{#if item.actor_type}{actorTypeLabel(item.actor_type, ui.lang)} · {/if}{t.search.linkedCount(item.incident_count)}
-										</span>
-									</span>
-									{#if activeIndex === idx}
-										<CornerDownLeft class="size-3.5 shrink-0 text-muted-foreground" />
-									{/if}
-								</button>
-							{/each}
-						</section>
-					{/if}
-
-					<!-- Objectives -->
-					{#if results.objectives.length}
-						<section class="px-2 pt-2.5 pb-2">
-							<header class="flex items-center gap-1.5 px-2 pb-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
-								<Building2 class="size-3.5 text-brand" />
-								{t.search.groupObjectives}
-							</header>
-							{#each results.objectives as item, i (item.id)}
-								{@const idx = objectiveBase + i}
-								<button
-									type="button"
-									data-active={activeIndex === idx}
-									onmousemove={() => (activeIndex = idx)}
-									onclick={() => go(`/victimas/${item.id}`)}
-									class={[
-										'flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors',
-										activeIndex === idx ? 'bg-muted' : 'hover:bg-muted/60'
-									]}
-								>
-									<span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground">
-										<Building2 class="size-4" />
-									</span>
-									<span class="min-w-0 flex-1">
-										<span class="line-clamp-1 text-[13px] font-semibold text-foreground">{item.name}</span>
-										<span class="line-clamp-1 text-[11px] text-muted-foreground">
-											{#if item.sector}{sectorLabel(item.sector, ui.lang)} · {/if}{t.search.linkedCount(item.incident_count)}
-										</span>
-									</span>
-									{#if activeIndex === idx}
-										<CornerDownLeft class="size-3.5 shrink-0 text-muted-foreground" />
-									{/if}
-								</button>
-							{/each}
-						</section>
-					{/if}
+					<div class="space-y-4 p-2 pt-3.5">
+						{#if results.incidents.length}
+							<section>
+								{@render group(t.search.groupIncidents)}
+								{#each results.incidents as item, i (item.id)}
+									{#snippet mark()}<InkGlyph type={item.incident_type} evidence={item.evidence_level} class="size-9" />{/snippet}
+									{@render row(i, localizedPath(`/incidentes/${item.id}`, ui.lang), item.title, [item.victim_name || t.recent.unknownTarget, item.date && formatDate(item.date, ui.lang)].filter(Boolean).join(' · '), mark)}
+								{/each}
+							</section>
+						{/if}
+						{#if results.actors.length}
+							<section>
+								{@render group(t.search.groupActors)}
+								{#each results.actors as item, i (item.id)}
+									{#snippet mark()}<EntityMark name={item.name} src={item.logo_path} size="sm" tone="brand" class="size-9" />{/snippet}
+									{@render row(actorBase + i, localizedPath(`/atacantes/${item.id}`, ui.lang), item.name, [item.actor_type && actorTypeLabel(item.actor_type, ui.lang), t.search.linkedCount(item.incident_count)].filter(Boolean).join(' · '), mark)}
+								{/each}
+							</section>
+						{/if}
+						{#if results.objectives.length}
+							<section>
+								{@render group(t.search.groupObjectives)}
+								{#each results.objectives as item, i (item.id)}
+									{#snippet mark()}<EntityMark name={item.name} src={item.logo_path} size="sm" class="size-9" />{/snippet}
+									{@render row(objectiveBase + i, localizedPath(`/victimas/${item.id}`, ui.lang), item.name, [item.sector && sectorLabel(item.sector, ui.lang), t.search.linkedCount(item.incident_count)].filter(Boolean).join(' · '), mark)}
+								{/each}
+							</section>
+						{/if}
+						{#if hasResults}
+							<a
+								href={localizedPath(`/incidentes?search=${encodeURIComponent(trimmed)}`, ui.lang)}
+								class="flex min-h-9 items-center rounded-[10px] px-2.5 text-sm font-semibold text-brand outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+								onclick={closeSearch}
+							>
+								{ui.lang === 'es' ? `Ver los incidentes que mencionan «${trimmed}»` : `See incidents that mention “${trimmed}”`}
+							</a>
+						{/if}
+					</div>
 				{/if}
 			</div>
 

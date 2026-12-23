@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 
 import { createDb, dbSql as sql } from '$lib/server/db';
+import { exposedOfIncident } from '$lib/server/exposure';
 import type {
 	CountRow,
 	LandingData,
@@ -14,7 +15,7 @@ import type {
 	RepeatVictimStats,
 	SummaryRow
 } from '$lib/landing/types';
-import { fieldRef, hashSource, translateRefs } from '$lib/server/translation';
+import { fieldRef, translateRefs } from '$lib/server/translation';
 import type { Lang } from '$lib/ui';
 
 type MonthRow = { year: number | null; month: number | null; count: number };
@@ -39,7 +40,6 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 			actors,
 			targets,
 			[repeatStats],
-			exposedDataTypes,
 			evidence,
 			publishers
 		] = await Promise.all([
@@ -76,12 +76,13 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 				ORDER BY count DESC, label ASC
 			`),
 			connection.db.execute<CountRow>(sql`
-				SELECT a.name AS label, count(DISTINCT i.id)::int AS count
+				SELECT COALESCE(ae.name, a.name) AS label, count(DISTINCT i.id)::int AS count
 				FROM main_registry_incidents i
 				JOIN registry_incident_attackers a ON a.incident_id = i.id
-				WHERE a.name IS NOT NULL AND a.name <> '' AND a.name <> 'unknown'
-				GROUP BY a.name
-				ORDER BY count DESC, a.name ASC
+				LEFT JOIN attackers ae ON ae.id = a.attacker_id
+				WHERE COALESCE(ae.name, a.name) IS NOT NULL AND COALESCE(ae.name, a.name) <> '' AND lower(COALESCE(ae.name, a.name)) NOT IN ('unknown', 'unknown threat actor')
+				GROUP BY 1
+				ORDER BY count DESC, label ASC
 				LIMIT 8
 			`),
 			connection.db.execute<CountRow>(sql`
@@ -146,8 +147,9 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					sa.critical_service_impact::text AS critical_service_impact,
 					sa.affected_scope::text AS affected_scope,
 					v.org_type,
-					v.criticality,
-					v.public_service,
+					COALESCE(v_agg.org_types, '[]'::json) AS org_types,
+					COALESCE(v_agg.criticality, v.criticality) AS criticality,
+					COALESCE(v_agg.public_service, v.public_service) AS public_service,
 					aa.actor_type::text AS actor_type,
 					aa.motivation::text AS motivation,
 					a.attribution_confidence,
@@ -165,8 +167,7 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					im.exfiltration_claimed AS exfil_claimed,
 					im.exfiltration_confirmed AS exfil_confirmed,
 					im.service_disrupted,
-					im.exposed_record_count AS records,
-					im.affected_person_count AS people
+					${exposedOfIncident} AS exposed
 				FROM main_registry_incidents i
 				LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
 				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
@@ -177,10 +178,27 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					WHERE iv.incident_id = i.id ORDER BY iv.name ASC NULLS LAST LIMIT 1
 				) v ON true
 				LEFT JOIN LATERAL (
-					SELECT ia.attacker_id::text, ia.name,
+					SELECT
+						bool_or(iv.public_service IS TRUE) AS public_service,
+						CASE
+							WHEN bool_or(iv.criticality = 'critical') THEN 'critical'
+							WHEN bool_or(iv.criticality = 'essential') THEN 'essential'
+							WHEN bool_or(iv.criticality = 'important') THEN 'important'
+							WHEN bool_or(iv.criticality = 'ordinary') THEN 'ordinary'
+							ELSE min(iv.criticality::text)
+						END AS criticality,
+						COALESCE(json_agg(DISTINCT iv.organization_type::text) FILTER (WHERE iv.organization_type IS NOT NULL), '[]') AS org_types
+					FROM registry_incident_victims iv
+					WHERE iv.incident_id = i.id
+				) v_agg ON true
+				LEFT JOIN LATERAL (
+					SELECT ia.attacker_id::text, COALESCE(ae.name, ia.name) AS name,
 						ia.attribution_confidence::text AS attribution_confidence, ia.attribution_basis::text AS attribution_basis
 					FROM registry_incident_attackers ia
-					WHERE ia.incident_id = i.id ORDER BY ia.name ASC NULLS LAST LIMIT 1
+					LEFT JOIN attackers ae ON ae.id = ia.attacker_id
+					WHERE ia.incident_id = i.id
+					ORDER BY (ae.actor_type IS NULL OR ae.actor_type = 'unknown') ASC, COALESCE(ae.name, ia.name) ASC NULLS LAST
+					LIMIT 1
 				) a ON true
 				LEFT JOIN LATERAL (
 					SELECT count(*)::int AS n FROM registry_incident_evidence_sources es WHERE es.incident_id = i.id
@@ -200,14 +218,14 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					a.actor_type::text AS actor_type,
 					count(DISTINCT ia.incident_id)::int AS count,
 					min(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text AS first,
-					max(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text AS last
+					max(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text AS last,
+					jsonb_agg(DISTINCT ia.incident_id::text) AS incident_ids
 				FROM attackers a
 				JOIN registry_incident_attackers ia ON ia.attacker_id = a.id
 				LEFT JOIN registry_incident_date_summaries t ON t.incident_id = ia.incident_id
-				WHERE a.name IS NOT NULL AND a.name <> '' AND a.name <> 'unknown'
+				WHERE a.name IS NOT NULL AND a.name <> '' AND lower(a.name) NOT IN ('unknown', 'unknown threat actor')
 				GROUP BY a.id
 				ORDER BY count DESC, a.name ASC
-				LIMIT 12
 			`),
 			connection.db.execute<RegistryTarget>(sql`
 				SELECT
@@ -242,13 +260,6 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					) AS incidents_on_repeat_victims
 				FROM counts
 			`),
-			connection.db.execute<CountRow>(sql`
-				SELECT elem AS label, count(DISTINCT incident_id)::int AS count
-				FROM registry_incident_impacts, jsonb_array_elements_text(exposed_data_types) AS elem
-				GROUP BY 1
-				ORDER BY count DESC, label ASC
-				LIMIT 8
-			`),
 			connection.db.execute<RegistryEvidence>(sql`
 				SELECT source_category::text AS category, confidence_level::text AS confidence, count(*)::int AS count
 				FROM registry_incident_evidence_sources
@@ -281,7 +292,7 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 		}
 		const byMonth = filled.slice(-MONTHS_WINDOW);
 		let peakMonth: MonthPoint = { year: 0, month: 0, count: 0 };
-		for (const m of byMonth) if (m.count > peakMonth.count) peakMonth = { ...m };
+		for (const m of filled) if (m.count > peakMonth.count) peakMonth = { ...m };
 
 		await translateRefs(
 			lang,
@@ -292,14 +303,6 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 						recordType: 'incident',
 						recordId: incident.id,
 						fieldName: 'title'
-					})
-				),
-				...exposedDataTypes.map((row) =>
-					fieldRef(row, 'label', {
-						context: 'Exposed data type statistics label',
-						recordType: 'term',
-						recordId: 'exposed_data_types',
-						fieldName: hashSource(row.label)
 					})
 				)
 			],
@@ -324,7 +327,6 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 				victims_3_plus: 0,
 				incidents_on_repeat_victims: 0
 			},
-			exposedDataTypes,
 			evidence,
 			publishers
 		};

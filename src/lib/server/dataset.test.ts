@@ -188,6 +188,13 @@ function sampleRows(): RegistryExportRows {
 				updated_at: '2026-12-19T05:00:00.000Z'
 			}
 		],
+		impacts: [{ incident_id: 'inc-csv', theft_claimed: true, exposure_confirmed: null, updated_at: '2026-11-02T00:00:00.000Z' }],
+		exposure: [
+			{
+				incident_id: 'inc-csv', basis: 'claimed', unit: 'records', amount: 30_000_000, in_total: true, overlap_group: 'identity',
+				source_id: null, evidence_location: 'description', evidence_quote: '30 millones de registros', note: null, updated_at: '2026-11-02T00:00:00.000Z'
+			}
+		],
 		techniques: [
 			{
 				id: 't-1',
@@ -235,6 +242,7 @@ describe('dataset export', () => {
 		expect(inc.victims[0].nis2_sector).toBeNull();
 		expect(inc.victims[1].nis2_sector).toEqual({ annex: 'I', sector: 'Public administration' });
 		expect(inc.attack_techniques[0].url).toBe('https://attack.mitre.org/techniques/T1190/');
+		expect(inc.exposure).toMatchObject({ theft_claimed: true, confirmed: null, figures: [{ basis: 'claimed', unit: 'records', amount: 30_000_000, overlap_group: 'identity' }] });
 	});
 
 	test('buildDatasetCsv encodes multi-value cells as lossless JSON arrays with positional correspondence', () => {
@@ -259,5 +267,7 @@ describe('dataset export', () => {
 		expect(JSON.parse(byCol.victim_sectors)).toEqual(['finance', 'government']);
 		expect(JSON.parse(byCol.victim_nis2_sectors)).toEqual(['Annex I: Public administration']);
 		expect(JSON.parse(byCol.attack_techniques)).toEqual(['T1190']);
+		expect([byCol.theft_claimed, byCol.exposure_confirmed]).toEqual(['true', '']);
+		expect(JSON.parse(byCol.exposure_figures)).toEqual([{ basis: 'claimed', unit: 'records', amount: 30_000_000, in_total: true, overlap_group: 'identity' }]);
 	});
 });

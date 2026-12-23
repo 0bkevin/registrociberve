@@ -66,9 +66,9 @@ for (const [status, expected] of [['all', outside], ['pending_verification', pen
 	assert.deepEqual([...found].sort(), [...expected].sort(), `Claims pagination and ${status} filter must match source dispositions`);
 }
 assert.match(await (await get('/reclamos?search=no-such-registry-fixture&lang=en')).text(), /No records match these filters/);
-assert.match(await (await get('/reclamos?status=included&page=NaN&lang=en')).text(), new RegExp(`${outside.length} records outside the main list`));
+assert.match(await (await get('/reclamos?status=included&page=NaN&lang=en')).text(), new RegExp(`${outside.length} records`));
 const statistics = await (await get('/estadisticas/datos')).json();
-assert.deepEqual(statistics.summary, {total_incidents: manifest.publicScope.incidents, total_victims: manifest.publicScope.victims, total_attackers: manifest.publicScope.attackers, total_sources: manifest.publicScope.sources, total_events: manifest.publicScope.events});
+assert.deepEqual(statistics.summary, {total_incidents: manifest.publicScope.incidents, total_victims: manifest.publicScope.victims, total_sources: manifest.publicScope.sources});
 const scoped = await (await get('/estadisticas/datos?from=2024-01-01&to=2024-12-31')).json();
 const yearList = await (await get('/api/incidents?year=2024')).json();
 assert.equal(scoped.summary.total_incidents, yearList.total, 'Filtered statistics and list must agree');

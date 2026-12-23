@@ -4,29 +4,32 @@
 	 * single shell, no page invents its own chrome). A dual-tone bar that floats
 	 * over the wine hero on the landing and reads on the neutral body everywhere
 	 * else. It auto-hides on a downward scroll and slides back the instant the user
-	 * scrolls up, solidifies once past the fold, and marks the active section with a
-	 * quiet pill. The search reads as a field but opens the global command palette
+	 * scrolls up, solidifies once past the fold, and marks the active section by
+	 * its stronger text color alone. The search reads as a field but opens the global command palette
 	 * (CommandSearch); the ⌘K / Ctrl+K / "/" shortcuts are bound there. Token-only
 	 * and bilingual.
 	 *
 	 * `overHero` is the landing's mode: position fixed, floating over the wine with
-	 * hero-tone text, and it takes those tones again over any `data-wine` band. Off (the default), the bar is sticky and reads
-	 * in solid tones from the first pixel, since inner pages have no hero behind it.
+	 * hero-tone text. Off (the default), the bar is sticky. `wine` says that the
+	 * page opens on a wine field, so the first paint already has the hero's tones.
+	 * In both modes the bar takes those tones over any `data-wine` band.
 	 */
 	import { getContext } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
 	import { expoOut } from 'svelte/easing';
 	import { navigating, page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
-	import { Menu, Search, X, FileStack, ChartColumn, Users, Building2, Info } from '@lucide/svelte';
+	import { Menu, Search, X, FileStack, ChartColumn, Users, Building2, Info, Flag, FileQuestionMark } from '@lucide/svelte';
 
 	import Brandmark from './Brandmark.svelte';
+	import Preferences from './Preferences.svelte';
+	import { trapFocus } from '$lib/focus';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy } from '$lib/i18n';
 	import { localizedPath } from '$lib/seo';
 	import { openSearch } from '$lib/search.svelte';
 
-	let { overHero = false }: { overHero?: boolean } = $props();
+	let { overHero = false, wine = overHero }: { overHero?: boolean; wine?: boolean } = $props();
 
 	const ui = getContext<UIState>(UI_CONTEXT);
 	const t = $derived(copy(ui.lang));
@@ -35,21 +38,22 @@
 		{ href: '/incidentes', label: t.nav.directory, icon: FileStack },
 		{ href: '/estadisticas', label: t.nav.statistics, icon: ChartColumn },
 		{ href: '/atacantes', label: t.nav.actors, icon: Users },
+		{ href: '/campanas', label: t.nav.campaigns, icon: Flag },
 		{ href: '/victimas', label: t.nav.targets, icon: Building2 },
+		{ href: '/reclamos', label: t.nav.claims, icon: FileQuestionMark },
 		{ href: '/acerca', label: t.nav.about, icon: Info }
 	]);
 
 	// `/incidentes` should stay lit on `/incidentes/<id>`, hence the prefix match.
-	const isActive = (href: string) =>
-		page.url.pathname === href || page.url.pathname.startsWith(href + '/');
+	const isActive = (href: string) => page.url.pathname === href || page.url.pathname.startsWith(href + '/');
 	const isPending = (href: string) =>
 		navigating.to?.url.pathname === href || navigating.to?.url.pathname.startsWith(href + '/');
 
 	let scrolled = $state(false);
 	let hidden = $state(false);
 	let menuOpen = $state(false);
-	// svelte-ignore state_referenced_locally
-	let onWine = $state(overHero);
+	// Follows the page until the scroll position says otherwise.
+	let onWine = $derived(wine);
 	let isMac = $state(true);
 
 	const shortcut = $derived(isMac ? '⌘K' : 'Ctrl K');
@@ -61,6 +65,13 @@
 	// auto-hides on a downward scroll and slides back the instant the user scrolls
 	// up, so it never sits over the record while reading but is always one flick
 	// away. Always shown near the top and while the mobile sheet is open.
+	const readWine = () => {
+		onWine = [...document.querySelectorAll('[data-wine]')].some((el) => {
+			const r = el.getBoundingClientRect();
+			return r.top <= 32 && r.bottom > 32;
+		});
+	};
+
 	$effect(() => {
 		isMac = /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent);
 		let lastY = window.scrollY;
@@ -73,14 +84,10 @@
 			else if (delta > 6) hidden = true;
 			else if (delta < -6) hidden = false;
 			lastY = y;
-			if (overHero) {
-				onWine = [...document.querySelectorAll('[data-wine]')].some((el) => {
-					const r = el.getBoundingClientRect();
-					return r.top <= 32 && r.bottom > 32;
-				});
-				// Lets pinned charts on small screens make room for the bar.
-				document.documentElement.dataset.nav = hidden || y < 80 ? 'hidden' : 'shown';
-			}
+			readWine();
+			// What sticks to the top follows the bar (`--nav`), and the pinned charts
+			// of the landing make room for it.
+			document.documentElement.dataset.nav = hidden || (overHero && y < 80) ? 'hidden' : 'shown';
 			ticking = false;
 		};
 		const onScroll = () => {
@@ -98,7 +105,10 @@
 	});
 
 	// The sheet is a transient overlay: close it the moment navigation lands.
-	afterNavigate(() => (menuOpen = false));
+	afterNavigate(() => {
+		menuOpen = false;
+		readWine();
+	});
 </script>
 
 <svelte:window onkeydown={(e) => e.key === 'Escape' && (menuOpen = false)} />
@@ -119,7 +129,7 @@
 		<a
 			href={localizedPath('/', ui.lang)}
 			class={[
-				'group inline-flex shrink-0 items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+				'group inline-flex tap shrink-0 items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
 				solid
 					? 'text-foreground focus-visible:ring-ring focus-visible:ring-offset-background'
 					: 'text-hero-foreground focus-visible:ring-hero-foreground focus-visible:ring-offset-[var(--hero)]'
@@ -134,7 +144,7 @@
 			</span>
 		</a>
 
-		<nav class="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label={t.nav.menu}>
+		<nav class="hidden items-center gap-1 lg:flex" aria-label={t.nav.menu}>
 			{#each links as l (l.href)}
 				{@const active = isActive(l.href)}
 				{@const pending = isPending(l.href)}
@@ -143,14 +153,14 @@
 					aria-current={active ? 'page' : undefined}
 					aria-busy={pending ? 'true' : undefined}
 					class={[
-						'rounded-md px-2.5 py-2 text-[13px] tracking-tight whitespace-nowrap transition-colors outline-none focus-visible:ring-2 lg:px-3',
+						'rounded-md px-3 py-2 text-[13px] font-semibold tracking-tight whitespace-nowrap transition-colors outline-none focus-visible:ring-2',
 						solid
 							? active || pending
-								? 'font-bold text-foreground focus-visible:ring-ring'
-								: 'font-semibold text-muted-foreground hover:text-foreground focus-visible:ring-ring'
+								? 'text-foreground focus-visible:ring-ring'
+								: 'text-muted-foreground hover:text-foreground focus-visible:ring-ring'
 							: active || pending
-								? 'font-bold text-hero-foreground focus-visible:ring-hero-foreground'
-								: 'font-semibold text-hero-muted hover:text-hero-foreground focus-visible:ring-hero-foreground'
+								? 'text-hero-foreground focus-visible:ring-hero-foreground'
+								: 'text-hero-muted hover:text-hero-foreground focus-visible:ring-hero-foreground'
 					]}
 				>
 					{l.label}
@@ -158,15 +168,15 @@
 			{/each}
 		</nav>
 
-		<div class="flex flex-1 items-center justify-end gap-1.5 md:flex-none">
-			<!-- Search trigger: full field pill at lg+ (1024px+), compact button below
-			     so 768px tablets never overflow or wrap Spanish nav labels. -->
+		<div class="flex flex-1 items-center justify-end gap-1.5 lg:flex-none">
+			<!-- The field gives way to a button where the seven sections need the
+			     width, and on phones. -->
 			<button
 				type="button"
 				onclick={openSearch}
 				aria-label={t.search.open}
 				class={[
-					'hidden h-9 min-w-0 max-w-xs flex-1 items-center gap-2 rounded-md border pr-1.5 pl-2.5 text-left transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.98] focus-visible:ring-2 sm:flex md:hidden lg:flex lg:max-w-56 lg:flex-none',
+					'hidden h-9 min-w-0 max-w-xs flex-1 items-center gap-2 rounded-md border pr-1.5 pl-2.5 text-left transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.98] focus-visible:ring-2 sm:flex lg:hidden xl:flex xl:max-w-56 xl:flex-none',
 					solid
 						? 'border-border bg-muted/40 text-muted-foreground hover:bg-muted/70 focus-visible:ring-ring'
 						: 'border-hero-line bg-hero-panel text-hero-muted hover:border-hero-foreground/40 focus-visible:ring-hero-foreground'
@@ -189,7 +199,7 @@
 				onclick={openSearch}
 				aria-label={t.search.open}
 				class={[
-					'inline-flex size-10 items-center justify-center rounded-md transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.96] focus-visible:ring-2 sm:hidden md:inline-flex lg:hidden',
+					'tap inline-flex size-10 items-center justify-center rounded-md transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.96] focus-visible:ring-2 sm:hidden lg:inline-flex xl:hidden',
 					solid
 						? 'text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring'
 						: 'text-hero-foreground hover:bg-hero-panel focus-visible:ring-hero-foreground'
@@ -204,7 +214,7 @@
 				aria-label={t.nav.menu}
 				aria-expanded={menuOpen}
 				class={[
-					'inline-flex size-10 items-center justify-center rounded-md transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.96] focus-visible:ring-2 md:hidden',
+					'tap inline-flex size-10 items-center justify-center rounded-md transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.96] focus-visible:ring-2 lg:hidden',
 					solid
 						? 'text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring'
 						: 'text-hero-foreground hover:bg-hero-panel focus-visible:ring-hero-foreground'
@@ -219,16 +229,17 @@
 <!-- Mobile sheet -->
 {#if menuOpen}
 	<div
-		class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs md:hidden"
+		class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs lg:hidden"
 		onclick={() => (menuOpen = false)}
-		onkeydown={(e) => e.key === 'Escape' && (menuOpen = false)}
-		role="button"
-		tabindex="0"
-		aria-label={t.nav.closeMenu}
+		role="presentation"
 		transition:fade={{ duration: 180 }}
 	></div>
 	<div
-		class="fixed top-0 right-0 z-50 flex h-dvh w-80 max-w-[86vw] flex-col overflow-y-auto overscroll-contain border-l border-border bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-2xl md:hidden"
+		class="fixed top-0 right-0 z-50 flex h-dvh w-80 max-w-[86vw] flex-col overflow-y-auto overscroll-contain border-l border-border bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-2xl lg:hidden"
+		role="dialog"
+		aria-modal="true"
+		aria-label={t.nav.menu}
+		{@attach trapFocus}
 		transition:fly={{ x: 320, duration: 280, easing: expoOut }}
 	>
 		<div class="flex h-14 shrink-0 items-center justify-between pr-2 pl-6">
@@ -241,7 +252,7 @@
 			<button
 				type="button"
 				onclick={() => (menuOpen = false)}
-				class="-mr-1 inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-muted hover:text-foreground active:scale-[0.95]"
+				class="tap -mr-1 inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-muted hover:text-foreground active:scale-[0.95]"
 				aria-label={t.nav.closeMenu}
 			>
 				<X class="size-[18px]" />
@@ -260,16 +271,17 @@
 					onclick={() => (menuOpen = false)}
 					in:fly|global={{ y: 8, duration: 220, delay: 40 + i * 35, easing: expoOut }}
 					class={[
-						'flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2.5 text-sm tracking-tight transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] active:scale-[0.98]',
+						'flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-base tracking-[-0.015em] transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] active:scale-[0.98]',
 						active || pending
 							? 'bg-brand/10 font-semibold text-brand'
 							: 'font-medium text-muted-foreground hover:bg-muted hover:text-foreground'
 					]}
 				>
-					<Icon class="size-4 shrink-0" />
+					<Icon class="size-[18px] shrink-0" />
 					{l.label}
 				</a>
 			{/each}
 		</nav>
+		<div class="border-t border-border p-4"><Preferences /></div>
 	</div>
 {/if}

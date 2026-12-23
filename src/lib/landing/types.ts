@@ -5,6 +5,7 @@
  * components can import these types without pulling server-only code into the
  * browser bundle.
  */
+import type { Exposed } from '$lib/exposure';
 
 export type RecentIncident = {
 	id: string;
@@ -49,6 +50,7 @@ export type RegistryIncident = {
 	critical_service_impact: string | null;
 	affected_scope: string | null;
 	org_type: string | null;
+	org_types: string[];
 	criticality: string | null;
 	public_service: boolean | null;
 	actor_type: string | null;
@@ -69,9 +71,8 @@ export type RegistryIncident = {
 	exfil_claimed: boolean | null;
 	exfil_confirmed: boolean | null;
 	service_disrupted: boolean | null;
-	/** As claimed or reported in the sources, not independently verified. */
-	records: number | null;
-	people: number | null;
+	/** How much data, by who gives the amount. */
+	exposed: Exposed[];
 };
 
 export type RegistryEvidence = { category: string; confidence: string; count: number };
@@ -85,6 +86,7 @@ export type RegistryActor = {
 	count: number;
 	first: string | null;
 	last: string | null;
+	incident_ids: string[];
 };
 
 export type RegistryTarget = {
@@ -105,13 +107,6 @@ export type RepeatVictimStats = {
 	incidents_on_repeat_victims: number;
 };
 
-export type VisualDataset = {
-	incidents: RegistryIncident[];
-	actors: RegistryActor[];
-	evidence: RegistryEvidence[];
-	publishers: RegistryPublisher[];
-};
-
 export type LandingData = {
 	summary: SummaryRow;
 	byMonth: MonthPoint[];
@@ -125,7 +120,6 @@ export type LandingData = {
 	actors: RegistryActor[];
 	targets: RegistryTarget[];
 	repeatStats: RepeatVictimStats;
-	exposedDataTypes: CountRow[];
 	evidence: RegistryEvidence[];
 	publishers: RegistryPublisher[];
 };

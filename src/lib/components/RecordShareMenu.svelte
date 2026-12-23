@@ -73,8 +73,8 @@
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
 	const itemClass =
-		'flex w-full cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[13px] outline-none transition-colors data-highlighted:bg-accent data-highlighted:text-accent-foreground';
-	const sectionClass = 'px-2.5 pt-2 pb-1 text-[10px] font-bold tracking-widest text-muted-foreground uppercase';
+		'flex w-full cursor-pointer items-center min-h-9 gap-2.5 rounded-lg px-2.5 text-left text-[14px] pointer-coarse:min-h-10 outline-none transition-colors data-highlighted:bg-accent data-highlighted:text-accent-foreground';
+	const sectionClass = 'px-2.5 pt-2 pb-1 text-[13px] text-muted-foreground';
 
 	function slugify(value: string) {
 		const slug = value
@@ -311,7 +311,7 @@
 
 <DropdownMenu.Root>
 	<DropdownMenu.Trigger
-		class={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'gap-1.5', className)}
+		class={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'tap gap-1.5', className)}
 		aria-label={c.trigger}
 		title={c.trigger}
 	>
@@ -320,9 +320,10 @@
 		{:else if status === 'done'}
 			<Check class="size-3.5 text-brand" />
 		{:else}
-			<Share2 class="size-3.5" />
+			<Share2 class="size-4 text-muted-foreground" />
 		{/if}
-		<span>{status === 'downloaded' ? c.downloaded : status === 'done' ? c.ready : status === 'error' ? c.failed : c.trigger}</span>
+		<!-- On the narrowest phones the way back needs this width. -->
+		<span class={status === 'error' ? undefined : 'max-[22.4375rem]:hidden'}>{status === 'downloaded' ? c.downloaded : status === 'done' ? c.ready : status === 'error' ? c.failed : c.trigger}</span>
 		<span class="sr-only" aria-live="polite">
 			{status === 'error' ? c.failed : status === 'downloaded' ? c.downloaded : status === 'done' ? c.copied : ''}
 		</span>
@@ -330,38 +331,39 @@
 
 	<DropdownMenu.Portal>
 		<DropdownMenu.Content
+			preventScroll={false}
 			sideOffset={8}
 			{align}
-			class="z-[70] w-60 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg"
+			class="menu-pop z-[70] max-h-(--bits-dropdown-menu-content-available-height) w-64 overflow-y-auto overscroll-contain rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-xl outline-none"
 		>
 			<DropdownMenu.Item class={itemClass} onSelect={() => run(copyLink)}>
-				<Link class="size-3.5" />
+				<Link class="size-4 text-muted-foreground" />
 				{c.copyLink}
 			</DropdownMenu.Item>
 			<DropdownMenu.Item class={itemClass} onSelect={() => run(copyShareText)}>
-				<Copy class="size-3.5" />
+				<Copy class="size-4 text-muted-foreground" />
 				{c.copyText}
 			</DropdownMenu.Item>
 
-			<div class="my-1 h-px bg-border" role="separator"></div>
+			<div class="my-1.5 h-px bg-border" role="separator"></div>
 			<div class={sectionClass}>{c.image}</div>
 			<DropdownMenu.Item class={itemClass} onSelect={() => run(copyImage)}>
-				<Copy class="size-3.5" />
+				<Copy class="size-4 text-muted-foreground" />
 				{c.copyImage}
 			</DropdownMenu.Item>
 			<DropdownMenu.Item class={itemClass} onSelect={() => run(downloadImage)}>
-				<Download class="size-3.5" />
+				<Download class="size-4 text-muted-foreground" />
 				{c.downloadImage}
 			</DropdownMenu.Item>
 
-			<div class="my-1 h-px bg-border" role="separator"></div>
+			<div class="my-1.5 h-px bg-border" role="separator"></div>
 			<div class={sectionClass}>{c.social}</div>
 			{#each socialTargets as target (target.id)}
 				<DropdownMenu.Item class={itemClass} onSelect={() => openShareTarget(target)}>
 					{#if target.platform}
-						<SocialIcon platform={target.platform} class="size-3.5" />
+						<SocialIcon platform={target.platform} class="size-4 text-muted-foreground" />
 					{:else}
-						<Mail class="size-3.5" />
+						<Mail class="size-4 text-muted-foreground" />
 					{/if}
 					{target.label}
 				</DropdownMenu.Item>

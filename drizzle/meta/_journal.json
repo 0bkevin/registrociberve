@@ -120,6 +120,13 @@
       "when": 1797638400000,
       "tag": "0015_taxonomy_alignment",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1798027200000,
+      "tag": "0016_exposure_figures",
+      "breakpoints": true
     }
   ]
 }

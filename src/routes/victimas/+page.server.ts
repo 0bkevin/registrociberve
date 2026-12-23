@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 
 import { createDb, dbSql as sql } from '$lib/server/db';
+import { loadEntityLinks } from '$lib/server/entity-links';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
 import type { PageServerLoad } from './$types';
@@ -84,7 +85,7 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 				count(*)::int AS total,
 				count(DISTINCT entity_sector)::int AS sectors,
 				0::int AS countries,
-				(SELECT count(*)::int FROM registry_incident_victims WHERE victim_id IS NOT NULL) AS linked_incidents
+				(SELECT count(DISTINCT incident_id)::int FROM registry_incident_victims WHERE victim_id IS NOT NULL) AS linked_incidents
 			FROM victims v
 			WHERE EXISTS (SELECT 1 FROM registry_incident_victims iv WHERE iv.victim_id = v.id)
 		`);
@@ -108,7 +109,9 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 			platform
 		);
 
-		return { victims, summary };
+		const linksOf = await loadEntityLinks(connection.db, 'victim', 'attacker');
+
+		return { victims: victims.map((row) => ({ ...row, ...linksOf(row.id) })), summary };
 	} catch (cause) {
 		console.error(cause);
 		error(500, 'Unable to load victims from the database.');

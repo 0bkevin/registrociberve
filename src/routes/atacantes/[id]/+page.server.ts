@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 
 import { createDb, dbSql as sql } from '$lib/server/db';
+import { loadEntityLinks } from '$lib/server/entity-links';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
 import type { PageServerLoad } from './$types';
@@ -44,6 +45,10 @@ type AttackerRecord = {
 		victim_name: string | null;
 		victim_sector: string | null;
 		victim_country: string | null;
+		evidence_level: string | null;
+		victim_logo_path: string | null;
+		victim_count: number;
+		source_count: number;
 	}[];
 };
 
@@ -96,7 +101,10 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						'incident_date', COALESCE(t_list.primary_timeline_date, t_list.attacker_claimed_at, t_list.publicly_reported_at)::text,
 						'victim_name', iv.name,
 						'victim_sector', iv.sector,
-						'victim_country', NULL::text
+						'victim_country', NULL::text,
+						'victim_logo_path', iv.logo_path,
+						'victim_count', (SELECT count(DISTINCT n.victim_id)::int FROM registry_incident_victims n WHERE n.incident_id = i_list.id),
+						'source_count', (SELECT count(*)::int FROM registry_incident_evidence_sources e WHERE e.incident_id = i_list.id)
 					)
 					ORDER BY COALESCE(t_list.primary_timeline_date, t_list.attacker_claimed_at, t_list.publicly_reported_at) DESC NULLS LAST, i_list.title ASC
 				) AS items
@@ -104,8 +112,9 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				JOIN main_registry_incidents i_list ON i_list.id = ia_list.incident_id
 				LEFT JOIN registry_incident_date_summaries t_list ON t_list.incident_id = i_list.id
 				LEFT JOIN LATERAL (
-					SELECT iv_item.name, iv_item.sector
+					SELECT iv_item.name, iv_item.sector, v_item.logo_path
 					FROM registry_incident_victims iv_item
+					LEFT JOIN victims v_item ON v_item.id = iv_item.victim_id
 					WHERE iv_item.incident_id = i_list.id
 					ORDER BY
 						CASE iv_item.incident_victim_role WHEN 'direct_victim' THEN 0 ELSE 1 END,
@@ -184,7 +193,9 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			platform
 		);
 
-		return { record: translatedRecord };
+		const linksOf = await loadEntityLinks(connection.db, 'attacker', 'victim', params.id);
+
+		return { record: translatedRecord, targets: linksOf(params.id).counterparts };
 	} catch (cause) {
 		if (cause && typeof cause === 'object' && 'status' in cause) {
 			throw cause;

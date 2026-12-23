@@ -1,4 +1,5 @@
 import { browser } from '$app/environment';
+import { goto } from '$app/navigation';
 
 export type Theme = 'light' | 'dark';
 export type Lang = 'es' | 'en';
@@ -31,13 +32,10 @@ export function setTheme(ui: UIState, theme: Theme) {
 	persist('theme', theme);
 }
 
-export function setLang(ui: UIState, lang: Lang) {
-	ui.lang = lang;
+/** The layout takes the language from the new address, so text and data change together. */
+export function setLang(lang: Lang) {
 	persist('lang', lang);
-	if (browser) {
-		document.documentElement.lang = lang;
-		const url = new URL(window.location.href);
-		url.searchParams.set('lang', lang);
-		window.location.assign(url.toString());
-	}
+	const url = new URL(window.location.href);
+	url.searchParams.set('lang', lang);
+	return goto(url, { noScroll: true, keepFocus: true, invalidateAll: true });
 }

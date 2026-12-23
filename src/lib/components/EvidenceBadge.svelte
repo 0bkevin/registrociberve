@@ -34,7 +34,7 @@
 		)}
 		title={description || undefined}
 	>
-		<span class="font-mono font-semibold" aria-hidden="true">{evidenceLevelLetter(level)}</span>
+		<span class="font-bold" aria-hidden="true">{evidenceLevelLetter(level)}</span>
 		<span>{evidenceLevelLabel(level, lang)}</span>
 		{#if description}<span class="sr-only">: {description}</span>{/if}
 	</span>

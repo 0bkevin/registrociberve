@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 
+import type { ExposureBasis, ExposureUnit } from '$lib/exposure';
 import { createDb, dbSql as sql } from '$lib/server/db';
 import { arrayRefs, fieldRef, translateRefs } from '$lib/server/translation';
 import type { RegistryStatus } from '$lib/registry';
@@ -124,7 +125,7 @@ type IncidentRecord = {
 		compromised_information: string[];
 		data_formats: string[];
 		cve_ids: string[];
-		leaked_record_count: number | null;
+		exposure: { basis: ExposureBasis; unit: ExposureUnit; amount: number; in_total: boolean; source_id: string | null }[];
 		affected_people_count: number | null;
 		exfiltration_claimed: boolean | null;
 		exfiltration_confirmed: boolean | null;
@@ -173,6 +174,63 @@ type IncidentRecord = {
 const tacticOrder = new Map<string, number>(ATTACK_TACTICS.map((tactic, index) => [tactic.shortname, index]));
 
 const stringArray = (value: unknown) => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []);
+
+type RelatedIncident = {
+	id: string;
+	title: string | null;
+	type: string | null;
+	evidence: string | null;
+	date: string | null;
+	sources: number;
+	victim: string | null;
+	victim_logo: string | null;
+	victims: number;
+	actor: string | null;
+	actor_logo: string | null;
+	actors: number;
+};
+
+/** The incidents of the registry that share this one's target or actor, nearest in time first. */
+const loadRelated = (
+	db: ReturnType<typeof createDb>['db'],
+	party: 'victim' | 'attacker',
+	partyId: string,
+	incidentId: string,
+	date: string | null
+) => {
+	const links = party === 'victim' ? sql.raw('registry_incident_victims') : sql.raw('registry_incident_attackers');
+	const column = party === 'victim' ? sql.raw('victim_id') : sql.raw('attacker_id');
+	return db.execute<RelatedIncident>(sql`
+		SELECT
+			i.id::text AS id, i.title, i.incident_type::text AS type, i.evidence_level::text AS evidence, d.date::text AS date,
+			(SELECT count(*)::int FROM registry_incident_evidence_sources e WHERE e.incident_id = i.id) AS sources,
+			target.name AS victim, target.logo_path AS victim_logo,
+			(SELECT count(DISTINCT n.victim_id)::int FROM registry_incident_victims n WHERE n.incident_id = i.id) AS victims,
+			actor.name AS actor, actor.logo_path AS actor_logo,
+			(SELECT count(DISTINCT n.attacker_id)::int FROM registry_incident_attackers n WHERE n.incident_id = i.id) AS actors
+		FROM main_registry_incidents i
+		LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
+		CROSS JOIN LATERAL (SELECT COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)::date AS date) d
+		LEFT JOIN LATERAL (
+			SELECT iv.name, v.logo_path
+			FROM registry_incident_victims iv LEFT JOIN victims v ON v.id = iv.victim_id
+			WHERE iv.incident_id = i.id
+			ORDER BY CASE iv.incident_victim_role WHEN 'direct_victim' THEN 0 ELSE 1 END, iv.name ASC NULLS LAST, iv.victim_id ASC
+			LIMIT 1
+		) target ON true
+		LEFT JOIN LATERAL (
+			SELECT ia.name, a.logo_path
+			FROM registry_incident_attackers ia LEFT JOIN attackers a ON a.id = ia.attacker_id
+			WHERE ia.incident_id = i.id
+			ORDER BY ia.name ASC NULLS LAST, ia.attacker_id ASC
+			LIMIT 1
+		) actor ON true
+		WHERE i.id::text <> ${incidentId}
+			AND EXISTS (SELECT 1 FROM ${links} link WHERE link.incident_id = i.id AND link.${column}::text = ${partyId})
+		ORDER BY abs(d.date - ${date?.slice(0, 10) ?? null}::date) ASC NULLS LAST, d.date DESC NULLS LAST, i.id ASC
+		LIMIT 6
+	`);
+};
 
 export const load: PageServerLoad = async ({ locals, params, platform }) => {
 	const connection = createDb(platform);
@@ -252,7 +310,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					'compromised_information', COALESCE(imp.exposed_data_types, '[]'::jsonb),
 					'data_formats', COALESCE(imp.exposed_file_types, '[]'::jsonb),
 					'cve_ids', COALESCE(imp.cve_ids, '[]'::jsonb),
-					'leaked_record_count', imp.exposed_record_count,
+					'exposure', COALESCE(exposure.items, '[]'::jsonb),
 					'affected_people_count', imp.affected_person_count,
 					'exfiltration_claimed', imp.exfiltration_claimed,
 					'exfiltration_confirmed', imp.exfiltration_confirmed,
@@ -413,6 +471,20 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 					JOIN campaigns campaign ON campaign.id = link.campaign_id
 					WHERE link.incident_id = i.id
 				) campaign_links ON true
+				LEFT JOIN LATERAL (
+					SELECT jsonb_agg(
+						jsonb_build_object(
+							'basis', figure.basis,
+							'unit', figure.unit,
+							'amount', figure.amount,
+							'in_total', figure.in_total,
+							'source_id', figure.source_id::text
+						)
+						ORDER BY array_position(ARRAY['confirmed', 'counted', 'claimed'], figure.basis), figure.amount DESC, figure.unit DESC
+					) AS items
+					FROM registry_incident_exposure_figures figure
+					WHERE figure.incident_id = i.id
+				) exposure ON true
 			LEFT JOIN incident_severity_assessments severity ON severity.incident_id = i.id
 			LEFT JOIN incident_date_summaries t ON t.incident_id = i.id
 			LEFT JOIN incident_impacts imp ON imp.incident_id = i.id
@@ -562,9 +634,29 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			}
 		};
 
+		const { victim, attacker, timeline } = translatedRecord;
+		const date = timeline.best_estimated_incident_date ?? timeline.actor_claim_date ?? timeline.first_public_report_date;
+		const [sameTarget, sameActor] = await Promise.all([
+			victim.id ? loadRelated(connection.db, 'victim', victim.id, params.id, date) : [],
+			attacker.id ? loadRelated(connection.db, 'attacker', attacker.id, params.id, date) : []
+		]);
+		// An incident that shares both appears once, with the target.
+		const related = {
+			target: sameTarget.slice(0, 3),
+			actor: sameActor.filter((incident) => !sameTarget.slice(0, 3).some(({ id }) => id === incident.id)).slice(0, 3)
+		};
+
 		await translateRefs(
 			locals.lang,
 			[
+				...[...related.target, ...related.actor].map((incident) =>
+					fieldRef(incident, 'title', {
+						context: 'Linked incident title',
+						recordType: 'incident',
+						recordId: incident.id,
+						fieldName: 'title'
+					})
+				),
 				fieldRef(translatedRecord.incident, 'registry_reason', {
 					context: 'Registry inclusion decision explanation',
 					recordType: 'incident',
@@ -703,7 +795,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			platform
 		);
 
-		return { record: translatedRecord };
+		return { record: translatedRecord, related };
 	} catch (cause) {
 		if (cause && typeof cause === 'object' && 'status' in cause) {
 			throw cause;

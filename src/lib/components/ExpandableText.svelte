@@ -4,35 +4,46 @@
 	 * lines below the `sm` breakpoint and reveals the rest behind a "show more"
 	 * toggle. From `sm` up the clamp is lifted entirely (CSS), so desktop reading
 	 * is untouched and the toggle never appears. The clamp itself is pure CSS, so
-	 * the server already renders the shortened view with no layout shift; only the
-	 * toggle button hydrates in once we measure that the text actually overflows.
+	 * the server already renders the shortened view with no layout shift. Until we
+	 * can measure whether the text overflows, its length says if the toggle is
+	 * likely needed, so that hydration does not push the page down.
+	 * `always` keeps the clamp on every width, for text that supports another.
 	 */
 	import { ChevronDown } from '@lucide/svelte';
 
 	let {
 		text,
 		lines = 6,
+		always = false,
+		perLine = 80,
 		moreLabel,
 		lessLabel,
 		class: className = ''
 	}: {
 		text: string;
 		lines?: number;
+		always?: boolean;
+		/** Characters that fit in a line from `sm` up, for the first guess. */
+		perLine?: number;
 		moreLabel: string;
 		lessLabel: string;
 		class?: string;
 	} = $props();
 
 	let expanded = $state(false);
-	let overflowing = $state(false);
+	let overflowing = $state<boolean>();
 	let el = $state<HTMLParagraphElement>();
+
+	const PER_LINE_ON_PHONES = 45;
+	const likelyOnPhones = $derived(overflowing ?? text.length > lines * PER_LINE_ON_PHONES);
+	const likelyFromSm = $derived(always && (overflowing ?? text.length > lines * perLine));
 
 	// Only worth a toggle when the clamped view actually hides something, and only
 	// on phones (the clamp is lifted at `sm`). Measured while collapsed; once we
 	// know it overflows we keep the control so the reader can collapse it again.
 	function measure() {
 		if (!el || expanded) return;
-		const clamped = window.matchMedia('(max-width: 639px)').matches;
+		const clamped = always || window.matchMedia('(max-width: 639px)').matches;
 		overflowing = clamped && el.scrollHeight - el.clientHeight > 2;
 	}
 
@@ -50,16 +61,16 @@
 	});
 </script>
 
-<p bind:this={el} class="clamp {className}" class:is-expanded={expanded} style="--clamp: {lines}">
+<p bind:this={el} class="clamp {className}" class:is-expanded={expanded} class:always style="--clamp: {lines}">
 	{text}
 </p>
 
-{#if overflowing}
+{#if likelyOnPhones || likelyFromSm}
 	<button
 		type="button"
 		onclick={() => (expanded = !expanded)}
 		aria-expanded={expanded}
-		class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand outline-none transition-colors hover:text-brand/80 focus-visible:underline sm:hidden"
+		class={['mt-1 inline-flex tap min-h-8 items-center gap-1 text-sm font-semibold text-brand outline-none transition-colors hover:text-brand/80 focus-visible:underline', !likelyOnPhones && 'max-sm:hidden', !likelyFromSm && 'sm:hidden']}
 	>
 		{expanded ? lessLabel : moreLabel}
 		<ChevronDown class="size-4 transition-transform duration-200 {expanded ? 'rotate-180' : ''}" />
@@ -82,7 +93,7 @@
 	}
 	/* From the small breakpoint up, never clamp: desktop reading is unchanged. */
 	@media (min-width: 640px) {
-		.clamp {
+		.clamp:not(.always) {
 			-webkit-line-clamp: unset;
 			line-clamp: unset;
 			display: block;

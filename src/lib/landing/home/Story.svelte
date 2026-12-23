@@ -239,7 +239,7 @@
 		},
 		{
 			fig: pct(impacted / total),
-			text: l.L('con impacto en servicios críticos.', 'affected critical services.'),
+			text: l.L('de los incidentes.', 'of incidents.'),
 			sub: l.L('Incluye degradación, interrupción o pérdida de control del servicio.', 'Includes service degradation, disruption or loss of control.'),
 			facts: [
 				{ label: l.L('Con impacto', 'With impact'), value: `${l.fmt(impacted)} ${l.L('de', 'of')} ${l.fmt(N)}` },
@@ -853,7 +853,6 @@
 					</nav>
 					<div class="cap flex h-5 items-baseline justify-between gap-3 text-xs lg:mt-3" style="opacity: {labelsOpacity}">
 						<p class="tnum font-semibold text-foreground">{l.fmt(N)} {l.L('incidentes', 'incidents')}</p>
-						<p class="text-muted-foreground">{l.L('1 punto = 1 incidente', '1 dot = 1 incident')}</p>
 					</div>
 					<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_no_noninteractive_element_interactions -->
 					<div

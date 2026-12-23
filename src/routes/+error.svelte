@@ -27,12 +27,12 @@
 	const is404 = $derived(status === 404);
 	const pathname = $derived(page.url.pathname);
 	// Prod error messages are deliberately generic ("Internal Error"); only surface
-	// the real thing in dev where it helps debugging.
-	const detail = $derived(dev ? (page.error?.message ?? '') : '');
+	// the real thing in dev where it helps debugging. A 404 already says it on top.
+	const detail = $derived(dev && !is404 ? (page.error?.message ?? '') : '');
 
 	const title = $derived(is404 ? t.error.notFoundTitle : t.error.genericTitle);
 	const body = $derived(is404 ? t.error.notFoundBody : t.error.genericBody);
-	const label = $derived(is404 ? t.error.stampLabel : 'Error');
+	const label = $derived(is404 ? t.error.notFoundLabel : 'Error');
 
 	function retry() {
 		if (browser) location.reload();
@@ -45,11 +45,11 @@
 </svelte:head>
 
 <main class="bg-background text-foreground">
-	<section class="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6 py-24">
+	<section class="mx-auto flex min-h-svh max-w-2xl flex-col justify-center px-6 py-24">
 		<p class="text-xs font-semibold tracking-[0.22em] text-brand uppercase">{label}</p>
 
 		<p
-			class="mt-2 text-[clamp(6rem,24vw,14rem)] leading-[0.85] font-bold tracking-tighter text-foreground tabular-nums"
+			class="mt-2 -ml-[0.04em] text-[clamp(6rem,24vw,14rem)] leading-[0.85] font-bold tracking-tighter text-foreground tabular-nums"
 		>
 			{status}
 		</p>
@@ -59,13 +59,13 @@
 		<p class="mt-4 max-w-[54ch] text-lg leading-relaxed text-muted-foreground">{body}</p>
 
 		{#if is404}
-			<p class="mt-6 truncate font-mono text-sm text-muted-foreground/70">{pathname}</p>
+			<p class="mt-6 font-mono text-sm break-all text-muted-foreground">{pathname}</p>
 		{/if}
 
-		<div class="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium">
+		<div class="mt-7 flex flex-wrap items-center gap-x-5 text-sm font-medium">
 			<a
 				href={localizedPath('/', lang)}
-				class="group inline-flex items-center gap-1.5 font-semibold text-brand transition-colors outline-none hover:text-brand/80 focus-visible:underline"
+				class="group tap inline-flex min-h-8 items-center gap-1.5 font-semibold text-brand transition-colors outline-none hover:text-brand/80 focus-visible:underline"
 			>
 				{t.error.home}
 				<ArrowRight
@@ -74,13 +74,13 @@
 				/>
 			</a>
 
-			<span class="text-border" aria-hidden="true">·</span>
+			<span class="hidden text-border sm:inline" aria-hidden="true">·</span>
 
 			{#if is404}
 				<button
 					type="button"
 					onclick={openSearch}
-					class="text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground focus-visible:underline"
+					class="tap inline-flex min-h-8 items-center text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground focus-visible:underline"
 				>
 					{t.error.search}
 				</button>
@@ -88,24 +88,24 @@
 				<button
 					type="button"
 					onclick={retry}
-					class="text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground focus-visible:underline"
+					class="tap inline-flex min-h-8 items-center text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground focus-visible:underline"
 				>
 					{t.error.retry}
 				</button>
 			{/if}
 
-			<span class="text-border" aria-hidden="true">·</span>
+			<span class="hidden text-border sm:inline" aria-hidden="true">·</span>
 
 			<a
 				href={localizedPath('/incidentes', lang)}
-				class="text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground focus-visible:underline"
+				class="tap inline-flex min-h-8 items-center text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground focus-visible:underline"
 			>
 				{t.error.directory}
 			</a>
 		</div>
 
 		{#if detail}
-			<p class="mt-12 font-mono text-xs leading-relaxed text-muted-foreground/60">{detail}</p>
+			<p class="mt-12 font-mono text-xs leading-relaxed text-muted-foreground">{detail}</p>
 		{/if}
 	</section>
 </main>

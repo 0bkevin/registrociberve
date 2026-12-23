@@ -1,6 +1,11 @@
 import { json } from '@sveltejs/kit';
 
-import { INCIDENT_ALL_CHUNK, INCIDENT_PAGE_SIZE, loadIncidentPage } from '$lib/server/incidents';
+import {
+	INCIDENT_ALL_CHUNK,
+	INCIDENT_PAGE_SIZE,
+	loadIncidentFacetCounts,
+	loadIncidentPage
+} from '$lib/server/incidents';
 import { checkRateLimit } from '$lib/server/request-protection';
 
 import type { RequestHandler } from './$types';
@@ -26,18 +31,28 @@ export const GET: RequestHandler = async (event) => {
 	});
 	if (!rateLimit.ok) return rateLimit.response;
 
-	const page = await loadIncidentPage({
+	const filters = {
 		search: url.searchParams.get('search'),
 		type: url.searchParams.get('type'),
 		sector: url.searchParams.get('sector'),
 		evidence: url.searchParams.get('evidence'),
 		actor: url.searchParams.get('actor'),
 		year: url.searchParams.get('year'),
-		hasSources: url.searchParams.get('sources') === '1',
-		sort: url.searchParams.get('sort'),
-		page: parsePage(url.searchParams.get('page')),
-		pageSize: parsePageSize(url.searchParams.get('show'))
-	}, locals.lang, platform);
+		hasSources: url.searchParams.get('sources') === '1'
+	};
+	const [page, facetCounts] = await Promise.all([
+		loadIncidentPage(
+			{
+				...filters,
+				sort: url.searchParams.get('sort'),
+				page: parsePage(url.searchParams.get('page')),
+				pageSize: parsePageSize(url.searchParams.get('show'))
+			},
+			locals.lang,
+			platform
+		),
+		url.searchParams.get('facets') === '1' ? loadIncidentFacetCounts(filters, platform) : undefined
+	]);
 
-	return json(page);
+	return json({ ...page, facetCounts });
 };

@@ -152,6 +152,13 @@ function fixtureRows(): RegistryExportRows {
 			{ incident_id: 'inc-1', asset_type: 'website', is_primary: true },
 			{ incident_id: 'inc-2', asset_type: 'unknown', is_primary: true }
 		],
+		impacts: [{ incident_id: 'inc-1', theft_claimed: true, exposure_confirmed: null, updated_at: '2026-11-02T00:00:00.000Z' }],
+		exposure: [
+			{
+				incident_id: 'inc-1', basis: 'claimed', unit: 'records', amount: 30_000_000, in_total: true, overlap_group: 'identity',
+				source_id: null, evidence_location: 'description', evidence_quote: '30 millones de registros', note: null, updated_at: '2026-11-02T00:00:00.000Z'
+			}
+		],
 		techniques: [
 			{
 				id: 'tech-1',

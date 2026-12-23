@@ -1,0 +1,3353 @@
+[
+	{
+		"id": "3v6KbObMmFodn3p-T9gK8",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "5Ep37g35MsaL7DZvaKYZr",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "8_1kCyIXV34fmssOe8chK",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "DyWzqbdc8diOkObs8RI_z",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 30000000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "audit-row274-0zone-daily",
+				"quote": "a quantity of 30000000",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "G1GVPdn0UIpFp3QyHuWVw",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 65000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "audit-src-bancrecer-vecert-x-20260705",
+				"quote": "the post alleges 65,000 records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "GJsVEnOBA9CbIpL6nTfIK",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "H7-w_sd3CWLwpIxDYXrnv",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 7000,
+				"unit": "files",
+				"evidence_location": "source",
+				"source_id": "DwIEw6fNElNtQAIr_ALWB",
+				"quote": "Asilo Digital estimated approximately 7,000 files",
+				"in_total": true,
+				"note": "Third-party estimate of the files published by LockBit; the dossier does not say that Asilo Digital had the set or counted it, so it is not coded as counted."
+			}
+		]
+	},
+	{
+		"id": "Hfe-CbghBy43rhmmfR1mw",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 90000,
+				"unit": "accounts",
+				"evidence_location": "source",
+				"source_id": "audit-row116-sistemfail-x-1654269939790782464",
+				"quote": "exposed more than 90,000 accounts",
+				"in_total": true,
+				"note": "One outlet says \"users\" for the same 90,000; coded once, as accounts."
+			}
+		]
+	},
+	{
+		"id": "IrP50tiPyqlt8YMmHyZoh",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 13800000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "audit-src-seniat-vecert-20260904",
+				"quote": "the alleged 13.8 million total, 12.3/1.5 million breakdown",
+				"in_total": true,
+				"note": "12.3 million natural persons plus 1.5 million legal entities, listed by the actor as parts of one set."
+			}
+		]
+	},
+	{
+		"id": "IxmdRxD8qwJv7I4PAbB34",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "R3HWcvv3MTLJ9jJkTagiF",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "Rv_JPQ7HZUVFUjgnpmGZZ",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "TZLSHWHEQ5tCsjaPsO5yv",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "UacgPE1qSXFFVjeMZhRG0",
+		"theft_claimed": true,
+		"theft_confirmed": true,
+		"theft_quote": "aclaró públicamente que sí se filtraron nombres y fotos de perfil de unos 30.000 conductores",
+		"figures": [
+			{
+				"basis": "confirmed",
+				"amount": 30000,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "QHYYQkTBVKvE_YS6SOjcZ",
+				"quote": "names/photos of approximately 30,000 drivers were leaked",
+				"in_total": true,
+				"note": null
+			},
+			{
+				"basis": "claimed",
+				"amount": 30000,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "audit-src-yummy-vecert-x-20260831",
+				"quote": "approximately 30,000 driver images/names",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "W-il9FSVwlPWd8kJoAUUm",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 44548,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "S0VDVOUFHmOmG-ik1T7Cz",
+				"quote": "the author claims 44,548 rows",
+				"in_total": true,
+				"note": "April forum thread; it is not known whether it is the same set as the February post."
+			},
+			{
+				"basis": "claimed",
+				"amount": 16000,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "ZqWrougcEtY3TBujL1DIw",
+				"quote": "the post claims more than 16,000 users",
+				"in_total": true,
+				"note": "February post on X. An image shows the number 16297, but the dossier does not say what it counts."
+			}
+		]
+	},
+	{
+		"id": "YAgw_eo4-h0swB4zTV7no",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 18888,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "nkXNiLzRguPwWOuG4RvD8",
+				"quote": "database dump of 18,888 lines",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "Yb_FnBUQT8m13YftC7m1L",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 195104,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "audit-src-ipsfa-vecert-20260904",
+				"quote": "195,104 master-data lines",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "bGTC2o7fJirGLxWk_LbO4",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 163500,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "X0TcZiOWWLHg387AuCYCF",
+				"quote": "163,500 militia members",
+				"in_total": true,
+				"note": "The 160,000 records of the September claim belong to another listing and are not used."
+			}
+		]
+	},
+	{
+		"id": "bcv-employee-medical-records-2025-06-10",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "c-pMalXMyanDpySaZtJXj",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 26588178,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "KbjukYY2l3QMYakI-4mcl",
+				"quote": "26,588,178 total records",
+				"in_total": true,
+				"note": "Equals the 25,715,841 raffle records plus 872,337 payment records given by Darkwiser."
+			}
+		]
+	},
+	{
+		"id": "cl0oyIFIaFHFDvRUDZ3Hr",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "comanditos-phishing-2024",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "conviasa-sensitive-data-disclosure-claim-2024-08-05",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "ddw-kaleamarket-20000-2026-03-31",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 20000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-79d87132d60452ed485e1242",
+				"quote": "unos 20.000 registros de usuario",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "ddw-miticket-11k-2025-11-14",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 11000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-48c395e66a38fe2fc09972c9",
+				"quote": "un CSV de unas 11.000 filas",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "eK5BJtAAjsb4kUVuZREJP",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 27000,
+				"unit": "files",
+				"evidence_location": "source",
+				"source_id": "cRrDNC2fk49h6SDvYzOPt",
+				"quote": "27k images",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "ej9E2UltcECjRGdlqq_mW",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "followup-vnet-subscriber-data-claim-2026-10-29",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "fona-taxpayer-registration-data-leak-claim-2022-06-15",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 23706,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-90336b74773501d1963392fe",
+				"quote": "23.706 empresas venezolanas",
+				"in_total": true,
+				"note": "The figure counts companies, not persons; coded as company records."
+			}
+		]
+	},
+	{
+		"id": "gA28R8GIKXbbXHuY5xZIl",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "hmCHt9azYwsS4glqtZiNw",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 2000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "h3U3sUqylHXLU1wMZSW0w",
+				"quote": "2,000 foreign and national company records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "iiwunlOOwoRd-OiN89pXM",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "jAN7GShavOfRnOERLhoe4",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "jnoyQLY6hhp1iaMNxdgby",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "kapustkiy-funvisis-estudiosydesastres-2017-01-14",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "kqvO4WH3hsXzWVg3Pf32L",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 1100000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "ySkmbPF35pSb33R9l_CaX",
+				"quote": "the post claims 1,100,000 rows",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "laboratorio-vargas-2026-05",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 5000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "coverage-source-23746b995d4afdc69d925c87",
+				"quote": "una cifra no validada de 5.000 resultados de laboratorio",
+				"in_total": false,
+				"note": "The dossier says that the meaning of the \"5k positive results\" is not established: it may be a subset or something else than the size of the set."
+			}
+		]
+	},
+	{
+		"id": "mining-ministry-l4tamfuck3r-2026-06-21",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 10000,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "source-mining-dailydarkweb-20260621",
+				"quote": "10,000 contracted employees",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "myZNaYd_6UdR73jF7T73K",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "nx4NOkggZBo1YjurOQKWj",
+		"theft_claimed": true,
+		"theft_confirmed": true,
+		"theft_quote": "La empresa confirmó exposición de nombres, cédulas, teléfonos, órdenes y datos operativos de comercios",
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 79006942,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "xKJ0GBtri9LMHOi73soWU",
+				"quote": "79,006,942 transaction-history records",
+				"in_total": true,
+				"note": "Cashea confirmed the exfiltration but not this amount."
+			}
+		]
+	},
+	{
+		"id": "pcsfoOIJN7m2d4mOfQzfZ",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 11381,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "Ln2-z5vZlHF_OtDkHZR6p",
+				"quote": "the post claims 11381 lines",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "ransomware-genica-lockbit5-claim-2026-11-21",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "ransomware-ponce-benzo-lockbit5-claim-2026-06-18",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "ransomware-punta-larga-medusalocker-claim-2026-12-18",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 16,
+				"unit": "accounts",
+				"evidence_location": "impact",
+				"source_id": null,
+				"quote": "la extracción de 16 correos electrónicos",
+				"in_total": false,
+				"note": "The dossier says that the listing does not make clear whether these are messages or e-mail addresses."
+			}
+		]
+	},
+	{
+		"id": "ransomware-sisalud-rhysida-claim-2026-11-28",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "ransomware-venelectronics-lockbit5-claim-2026-06-18",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "saime-documents-sale-2025-05-01",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "saime-foreign-ids-2026-08",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 935791,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "deep-source-fbca22dd29b2dca7bebd3708",
+				"quote": "935,791 E- JSON records",
+				"in_total": true,
+				"note": "The 10,000 records mentioned by VECERT are a sample."
+			}
+		]
+	},
+	{
+		"id": "sgf5Vxt1KYeSkhSxSgcue",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "tbguardians-movilnet-web-2017-08-07",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "u7ljGln6-R5Ofk7VVcVJG",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vT6v3obnUnH4c1alcyngv",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vecert-aviacion-militar-blackhex-claim-2026-12-05",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vecert-bcv-10k-db-claim-2026-12-06",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 10400,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "kalir-bcv-10k-20261206",
+				"quote": "~10.400 registros",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "vecert-credicard-pos-blackhex-claim-2026-12-04",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vecert-digitel-svlazvr33-claim-2026-12-11",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vecert-inac-sigesa-blackhex-claim-2026-12-11",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vecert-mppe-planificacion-soulhem-claim-2026-12-17",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 468000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "vecert-planificacion-x-20261217",
+				"quote": "~468.000 filas",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "vecert-patria-terroahover-claim-2026-09-30",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vecert-ucv-forum-listings-2026-12-06",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 11,
+				"unit": "files",
+				"evidence_location": "description",
+				"source_id": null,
+				"quote": "un anuncio atribuido a f0xteo de 11 archivos",
+				"in_total": true,
+				"note": "Only the f0xteo listing gives an amount; the other listings of the incident give none."
+			}
+		]
+	},
+	{
+		"id": "venezuelan-citizens-36m-2026-01-27",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 36000000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-4c177b98bc6480941989541c",
+				"quote": "un reclamo de 36 millones de registros",
+				"in_total": true,
+				"note": "Largest of two claims; VECERT gives more than 32 million and the dossier does not establish that it is the same set."
+			}
+		]
+	},
+	{
+		"id": "vesinfiltro-constructores-api-exposure-2026-11-21",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "x6g47Hnsww7c61Fvzux1L",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 50000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "NI9FIaJbsqJwOiwIiGEKX",
+				"quote": "50,000 records",
+				"in_total": true,
+				"note": "The forum capture says more than 50,000 e-mails and phones; coded once, as records."
+			}
+		]
+	},
+	{
+		"id": "yC9mE1ejGFUg0IC43kjrQ",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "1FsLg8H5Atweongg5j7wV",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "3JnpV19wMCxKSjcw4DnaP",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "4DQGugr_eqxpE6RfHOe7o",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "560eMcWQgGkFvLRncyAXL",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 30000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "be3d5Tpw5VzGu0bPwPJnc",
+				"quote": "30k Venezuelan military records",
+				"in_total": true,
+				"note": "The post also offers 3k records with images; it is not clear whether they are part of the 30k, so they are not added."
+			}
+		]
+	},
+	{
+		"id": "5xd-GbXZCXHIOY7XjyAU0",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "counted",
+				"amount": 15,
+				"unit": "files",
+				"evidence_location": "description",
+				"source_id": null,
+				"quote": "14 de septiembre de 2021, que enlazaban el material. Dos publicaciones exactas de Tamara Suju amplificaron el material; los siete estados exactos de la cuenta del actor incorporados por una de esas publicaciones ya no están disponibles. Los quince archivos enlazados",
+				"in_total": true,
+				"note": "Fifteen linked files, opened and described (seven DOCX and one PPT from one outlet, seven PDFs from another). The figure is spelled out as 'quince'; the quote starts earlier only because the validator asks for a digit."
+			}
+		]
+	},
+	{
+		"id": "AB3sc5BlpziNZ5XiZm5mT",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "FotKs7RhWfrYbMcY_xkMG",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "FxsgaGcmW9GkdNHNtYNLa",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "GmGA6k4ecCgd-iqERNEr6",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "I6lWDrc43DlisHCs75Nvd",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 270000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "yGOKx7WYUa6PWvSwSL_vK",
+				"quote": "approximately 270,000 Venezuelan records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "KaUxFIx9PHUTIAWyM6l7T",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "L86NoJj8HVnZyXKLl0E7O",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "N7IDaXgWTh6i_gqZASVYK",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "NhPBnh7eLqkha_YNxgh1j",
+		"theft_claimed": true,
+		"theft_confirmed": true,
+		"theft_quote": "Los accesos no autorizados a una tabla el 28 de diciembre de 2025 y el 3 de enero de 2026 expusieron correos e identificadores del proveedor de autenticación, según Kontigo.",
+		"figures": []
+	},
+	{
+		"id": "Rcx-WXjotD5VOXd0y6Lxz",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "RtWkIdDOBivtUrZ-bt8g9",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "Sn0Bjgf3qBb0yHMdJUQSi",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 546743,
+				"unit": "files",
+				"evidence_location": "source",
+				"source_id": "Obxoxd0DqwSOieyPGMjU9",
+				"quote": "546,743 PDF records",
+				"in_total": true,
+				"note": "Only the PDFs are counted; the post gives the JPGs in gigabytes."
+			}
+		]
+	},
+	{
+		"id": "W1NaT2JPiU9DW5LfA4FpZ",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 102000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "zadvZYEfCqhwwSK_FjFSz",
+				"quote": "102,000 information lines",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "Wsjt1BbW2PvA7Ck3Ue65K",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 393815,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "uRxZwAQKcIJpkZTnsgFKM",
+				"quote": "393,815 active user records",
+				"in_total": true,
+				"note": "Exact figure; other passages round it to 394,000 users or user records."
+			}
+		]
+	},
+	{
+		"id": "Y30st5avYxNuYezJU1Xs-",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 423000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "BneUJcZ4qRoJgwtsRANy-",
+				"quote": "423,000 CSV lines",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "YG6r6aiURg85ffqxLrVbe",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 186500,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "M-4atVesR3YWxBzeKxDIz",
+				"quote": "186,500 records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "YkOLVXE64yOarrtO_HMfE",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "armada-database-forum-claim-2024-08-01",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "bcv-15gb-forum-title-2026-08-09",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "culture-photos-claim-2026-09-07",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 26360,
+				"unit": "files",
+				"evidence_location": "source",
+				"source_id": "discovery-source-2cb798d7066bc0f2817e9e51",
+				"quote": "26.360 fotos JPG",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "ddw-milicia-35k-sale-claim-2026-10-18",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 35500,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "dailydarkweb-mnb-35k-20261018",
+				"quote": "35.500 registros",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "fHn-CfDb6wWFj3ftxdkNJ",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 3000000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "pPnCspywCjGovO1_9mJAu",
+				"quote": "three million citizen records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "followup-armada-revelations-database-offer-2026-10-11",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 6924,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "followup-armada-vecert-x-20261011",
+				"quote": "6.924 registros",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "go4OXc2UOWw2XMqkFSBAZ",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "goal-empresas-data-offer-2023-04-26",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 1300000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-9f588ef765e6d0c186948f15",
+				"quote": "1.300.000 filas",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "hogares-patria-claim-2026-05-12",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "inces-j1nx5-data-sale-2026-06-24",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 2000000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "inces-j1nx5-data-sale-2026-06-24-source-2",
+				"quote": "2 million-plus records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "intech-gordonfreeman-claim-2026-10-17",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "intt-40m-records-claim-2023-08-25",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 40000000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-dce5a6d86dfc91bd1fc24e50",
+				"quote": "40 millones de registros personales",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "intt-blackhex-vehicle-registry-claim-2026-12-22",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 10000000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "intt-blackhex-vehicle-registry-claim-2026-12-22-actor-x",
+				"quote": "10 millones de datos personales",
+				"in_total": true,
+				"note": "The INTT denies any access to its database. The vehicle registry and the licences are claimed without an amount."
+			}
+		]
+	},
+	{
+		"id": "jfLw0wzIKIkOI8K-75zz4",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "kalir-corpoelec-banfanb-claim-2026-10-06",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "kapustkiy-gdc-data-breach-2017-01-14",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "mBbxRG7QfiiMi5_7OY6UD",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "mSbWQM0bLBm_nDhFKDGFT",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 788000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "E2XGocX1qzvs_AHCxZLkJ",
+				"quote": "788,000 driver-license/transit records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "mppsp-l4tamfuck3r-2026-06-22",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 22900,
+				"unit": "files",
+				"evidence_location": "source",
+				"source_id": "source-mppsp-00sec-20260623",
+				"quote": "22,900 employee images",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "ndyqDVosKyKbue15tMLH5",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 6000000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "NN9cLeAwFDONG4LC9kJvJ",
+				"quote": "6 million CANTV data",
+				"in_total": true,
+				"note": "The image shows a truncated 89 KB file next to the claim."
+			}
+		]
+	},
+	{
+		"id": "ok0hkugef_sg0tJv6QCs0",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "pnb-cutzinger-2026-09-04",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "prensa-unearte-ransomware-2017-10-02",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "rPyrjUP4sQsDUrxICc576",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 280000,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "j7qLKLkNwhGpv_UgIFgdT",
+				"quote": "280K identity-card holders",
+				"in_total": true,
+				"note": null
+			},
+			{
+				"basis": "claimed",
+				"amount": 32251561,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "j7qLKLkNwhGpv_UgIFgdT",
+				"quote": "32,251.561 lines",
+				"in_total": false,
+				"note": "The dossier calls the string '32,251.561 LINES' ambiguous; read here as 32,251,561."
+			}
+		]
+	},
+	{
+		"id": "ransomware-dragasur-aoqin-claim-2026-12-22",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "ransomware-thermo-group-medusalocker-claim-2026-11-11",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "rtCGQ9FrPXuD-ZK0-OJkF",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "sHT52nWrOjrrm_Y6wGYHT",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 5000000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "audit-src-mdghost-vecert-20260704",
+				"quote": "above five million records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "sebin-cicpc-rosters-2026-04-19",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 25200,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-7daee73231ffed7cb1ed16e0",
+				"quote": "3.200 registros SEBIN + 22.000 CICPC (suma 25.200)",
+				"in_total": true,
+				"note": "Sum of the two parts listed by the same source; other passages round it to 25,000."
+			}
+		]
+	},
+	{
+		"id": "seguros-la-occidental-gunra-claim-2026-09-04",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vecert-inter-terroahover-data-claim-2026-10-20",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vecert-ipasme-x293-claim-2026-11-23",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 1100000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "kalir-ipasme-20261123",
+				"quote": "1,1 millones de presuntos registros",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "vecert-mppeu-becas-exiliados-claim-2026-12-13",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vecert-sipred-x293-claim-2026-12-09",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 2200000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "vecert-sipred-x-20261209",
+				"quote": "2,2 millones de presuntos registros",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "vecert-ucv-terroahover-claim-2026-11-23",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 1383,
+				"unit": "accounts",
+				"evidence_location": "source",
+				"source_id": "vecert-ucv-terroahover-x2-20261124",
+				"quote": "1.383 presuntas cuentas ucv.ve",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "vk4PihG4SEcsLET7wuBhN",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "wcAQHylD5wbWVfmaup-69",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "xhQeffEyhlDdt_LmLdurp",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "y3gqgb0mfajM5DddGQAF4",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 48692000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "9fnj-KIQA3q_OOVNYkIh6",
+				"quote": "35.2M/13.4M/92K figures",
+				"in_total": true,
+				"note": "Sum of the parts listed by the same source: SAIME 35.2M, SAREN 13.4M and Carnet Fronterizo 92K. Another source lists the same parts but states a total of 48,492,000; a recap gives 35M/12.5M/92K. The largest is taken."
+			}
+		]
+	},
+	{
+		"id": "ytYUi4iVfC_IynX2CYZoq",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "zunfxYaPfhkTDjMHTM_3f",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "2eCgRljE7emYUP6n_Jzim",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 450,
+				"unit": "files",
+				"evidence_location": "source",
+				"source_id": "H2hx0b0ZSZ59ycmnKmUBT",
+				"quote": "más de 450 PDF",
+				"in_total": true,
+				"note": "The \"more than a thousand pages\" of conversations are not a unit of the codebook."
+			}
+		]
+	},
+	{
+		"id": "38mBgBtIPdLiMlBsVbFBR",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "3sqsQ-94sXGTy_n3wg0Vh",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 22618000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "fTySTey_c7niZ8rHtLU9J",
+				"quote": "22,618,000 records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "4nlch1dTjv2LHI_Pb_srO",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "5A9TrA9Q92xro0IHpIgrH",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 10000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "CW24xoUHtuSyifrdevi79",
+				"quote": "approximately 10,000 records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "7kusJF8Bj2OB79vQzvp0C",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 349031,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "EPi-vZOyNrl1tbk3VT2Ap",
+				"quote": "349031 alleged customer records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "8rjZaXN-JdXtSEG_Kd5jp",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "EPrs1TEjQlRHlshc5LlRw",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "FCX7Qi7Qkl7nFghFkr96v",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "Gl-XwlbP22xVEbQyv4m8i",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 320000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "3ksWMVOIuQa4WJbOam3CA",
+				"quote": "320,000 records",
+				"in_total": true,
+				"note": "Largest of two claims: 320,000 (GordonFreeman, 20 February) and 315,000 (malconguerra2, 24 February). The dossier cannot tell whether they describe the same data set; they are not added."
+			}
+		]
+	},
+	{
+		"id": "L5V1o_pVhQ9HJAgiZQbJp",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "LgLyuj0rXfmED2tutNLiZ",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "Tuq7B_DKqCAhKiVneMBFd",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "U6WPMk6VEh1tRm8iDLgiE",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "UtEfx9noKIrz-w9RUZGW9",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 5000,
+				"unit": "files",
+				"evidence_location": "source",
+				"source_id": "Cll0-MkbTUiDp0z7bIOKC",
+				"quote": "more than 5,000 files",
+				"in_total": true,
+				"note": "The 500 files are only the first delivery."
+			}
+		]
+	},
+	{
+		"id": "VlEwvjCBWzWWVaXuVCKP2",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "WCT-x5R_FL84_8GuGwqF_",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "XkeMKxe-WacUJAUTbJGry",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "YvNY4Ytg7xzP5-S27OeHl",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 407149,
+				"unit": "records",
+				"evidence_location": "description",
+				"source_id": null,
+				"quote": "407.149 líneas",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "aNllpBe1_T6ztaV7wCyzg",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 1067291,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "audit-row269-csn",
+				"quote": "1,067,291 rows",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "bolipuertos-saime-28-30m-2026-08",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 30000000,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "discovery-source-ccfa671ba37c1edc7e90e625",
+				"quote": "28–30 Million Citizens",
+				"in_total": true,
+				"note": "Upper end of the claimed range of 28 to 30 million."
+			}
+		]
+	},
+	{
+		"id": "bpA4xfL2qhFtWkbVUD4Wh",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "credix-sale-claim-2026-07-29",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 40000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-8cdfc10cb4b6dc7160c6534b",
+				"quote": "40,000-record claim",
+				"in_total": true,
+				"note": "The 16,000 users and 44,548 rows belong to earlier offers whose relation to this one is not established."
+			}
+		]
+	},
+	{
+		"id": "crespo-claim-2026-10-03",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 248495,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-395e25e27e6f07b1fa31a5d0",
+				"quote": "248.495 JSON",
+				"in_total": true,
+				"note": "JSON objects, not persons."
+			},
+			{
+				"basis": "claimed",
+				"amount": 52753,
+				"unit": "files",
+				"evidence_location": "source",
+				"source_id": "discovery-source-395e25e27e6f07b1fa31a5d0",
+				"quote": "52.753 PDF",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "datalink-records-sale-2025-03-14",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 32934,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-421152cb868696ac8668326c",
+				"quote": "32,934 records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "followup-government-govve-offer-2026-10-22",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 1053,
+				"unit": "accounts",
+				"evidence_location": "source",
+				"source_id": "followup-govve-vecert-x-20261022",
+				"quote": "1.053 direcciones .gov.ve",
+				"in_total": true,
+				"note": "Addresses with password as advertised; the dossier does not take them as unique or valid accounts."
+			}
+		]
+	},
+	{
+		"id": "followup-inter-n0n-data-listing-2026-09-18",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 15300000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "followup-inter-dexpose-20260918",
+				"quote": "más de 15,3 millones de entradas",
+				"in_total": true,
+				"note": "Connection entries, not persons."
+			},
+			{
+				"basis": "counted",
+				"amount": 19642762,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "followup-inter-hibr-20261018",
+				"quote": "19.642.762 registros indexados",
+				"in_total": true,
+				"note": "Indexed by HaveIBeenRansom; not persons. 583 of these records carry an e-mail: a subset, not coded apart."
+			}
+		]
+	},
+	{
+		"id": "gianbo-fireworks-2026-06",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 768000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-ae5a96361f0314a07c126d08",
+				"quote": "aproximadamente 768.000 registros",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "hAsK2KN8_jZWSVyXbT7bv",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "inea-database-sale-2026-07-13",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 127750,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-8b89cbf143507c3ed4cd9692",
+				"quote": "114.265 registros de gente de mar y 13.485 empresas",
+				"in_total": true,
+				"note": "Sum of the two parts the source lists: 114,265 seafarers and 13,485 companies. Its title says 127K+."
+			},
+			{
+				"basis": "claimed",
+				"amount": 114265,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "discovery-source-2c728b5d50e5782c202f0682",
+				"quote": "114.265 marinos",
+				"in_total": true,
+				"note": "The seafarers, already included in the records row."
+			}
+		]
+	},
+	{
+		"id": "intt-claim-2025-11-29",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 8500000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-8918a688be604daf10ffa7aa",
+				"quote": "8,5 millones de registros",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "iyhuKwhkyYDNo5Zo7Yz1j",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "k8NVJo5ewtmkOzNO8yEh-",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "kalir-intt-registry-offer-2026-10-02",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 788000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "kalir-intt-788k-20261002",
+				"quote": "788.000 registros",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "kapustkiy-sunaval-data-breach-2017-01-14",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "kfc-malconguerra2-claim-2026-10-13",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 1542021,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "kfc-malconguerra2-claim-2026-10-13-source-original",
+				"quote": "1,542,021 JSON records",
+				"in_total": true,
+				"note": "Exact figure; another source rounds it to 1.55M."
+			}
+		]
+	},
+	{
+		"id": "kfc-vleakz-claim-2026-07-20",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 80000,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "discovery-source-5330297df1df2fd841968d23",
+				"quote": "más de 80.000 usuarios/clientes",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "netuno-claim-2026-09-14",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "pedidosya-credentials-2026-08-01",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 9250000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-33571ad497f1f899aeeb014c",
+				"quote": "más de 9,25 millones de registros",
+				"in_total": false,
+				"note": "Covers eight countries; the Venezuelan part is not given."
+			}
+		]
+	},
+	{
+		"id": "pnb-officers-db-claim-2025-04-10",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "ransomware-granja-la-ponderosa-emperador-claim-2026-10-01",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "ransomware-grupo-principal-bashe-claim-2026-04-27",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "ransomware-pages-asociados-gentlemen-claim-2026-11-02",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "ransomware-piramide-seguros-gunra-claim-2026-06-30",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "royale-betting-data-2026-10",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "saime-claim-2026-08-21",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 34978334,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-0b04771a0584b60910302b3b",
+				"quote": "32.647.087 registros venezolanos y 2.331.247 de residentes extranjeros",
+				"in_total": true,
+				"note": "Sum of the V- and E- parts the source lists; titles round it to 35 million."
+			}
+		]
+	},
+	{
+		"id": "siverc-malconguerra2-2026-06-22",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 85000,
+				"unit": "files",
+				"evidence_location": "description",
+				"source_id": null,
+				"quote": "más de 85 mil documentos",
+				"in_total": true,
+				"note": "Brinztech repeats this figure as \"~85,000 records\"; the thread counts documents."
+			},
+			{
+				"basis": "claimed",
+				"amount": 22860,
+				"unit": "records",
+				"evidence_location": "description",
+				"source_id": null,
+				"quote": "22.860 registros históricos de productos",
+				"in_total": true,
+				"note": "Product histories, not persons."
+			}
+		]
+	},
+	{
+		"id": "tax-stamp-malconguerra2-2026-07-03",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 1500000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "source-taxstamp-darkforums-20260703",
+				"quote": "~1.5M record",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "teamhdp-bancamiga-account-data-claim-2024-08-04",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 8000,
+				"unit": "accounts",
+				"evidence_location": "source",
+				"source_id": "audit-src-teamhdp-bancamiga-account-data-claim-2024-08-04-1",
+				"quote": "at least 8,000 accounts",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "thundernet-claim-2026-10-25",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "tu67M26YKuaan8PUYVc5t",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 424252,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "audit-src-tu67M26YKuaan8PUYVc5t-2",
+				"quote": "424,252 counts",
+				"in_total": true,
+				"note": "Total given by the source for Education (392,286), Defence (22,507) and Health (9,459)."
+			}
+		]
+	},
+	{
+		"id": "ucab-credentials-2026-09-20",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vecert-ciea-xvst-claim-2026-11-20",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 1188,
+				"unit": "records",
+				"evidence_location": "description",
+				"source_id": null,
+				"quote": "registros de 1.188 empresas",
+				"in_total": true,
+				"note": "Records of companies, not persons."
+			}
+		]
+	},
+	{
+		"id": "vecert-military-unc6783-data-claim-2026-11-09",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 63000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "vecert-unc6783-military-alert-20261109",
+				"quote": "más de 63.000 registros",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "vecert-mincyt-x00x01x00-claim-2026-11-28",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 15000,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "vesinfiltro-domingo-negro-mincyt-20261129",
+				"quote": "unas 15.000 personas",
+				"in_total": true,
+				"note": "VE sin Filtro found the samples apparently genuine, but the dossier does not say that it counted the people and leaves the exact figure unconfirmed."
+			}
+		]
+	},
+	{
+		"id": "vecert-tsj-mailbox-release-threat-2026-11-04",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "counted",
+				"amount": 5294,
+				"unit": "accounts",
+				"evidence_location": "source",
+				"source_id": "vesinfiltro-tsj-5294-emails-20261106",
+				"quote": "las 5.294 direcciones de correo divulgadas",
+				"in_total": true,
+				"note": "VE sin Filtro matched the addresses with real accounts in a preliminary analysis; the messages are not authenticated."
+			}
+		]
+	},
+	{
+		"id": "venezuela-creditcard-270k-claim-2026-09-17",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 270000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-25ff7e65e405498741371d92",
+				"quote": "270K VENEZUELA CREDITCARD PERSONAL INFORMATION DATA",
+				"in_total": true,
+				"note": "The title gives no unit; read as records. The five million of another claim are background."
+			}
+		]
+	},
+	{
+		"id": "xI-WLDZtAkOK6KaI8NQG7",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 11929,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "Tm9vzfb-rZNEdVVLeV12I",
+				"quote": "11,929 records",
+				"in_total": true,
+				"note": null
+			},
+			{
+				"basis": "claimed",
+				"amount": 11929,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "Tm9vzfb-rZNEdVVLeV12I",
+				"quote": "11.929 conductores",
+				"in_total": true,
+				"note": "The same amount as the records row, given as drivers; another source rounds it to 12 thousand."
+			}
+		]
+	},
+	{
+		"id": "xhCPSqAGEU7BS7q4GTMxp",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 650000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "kW_aTB_0VYsycWcQ5GGlL",
+				"quote": "more than 650,000 records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "yDe8rVkO47Pc8XPtqUHk5",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "zFDq1lOrlksdsQv29iOEt",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 171703,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "8qht4qQUE6IeidgyAXSfs",
+				"quote": "171.703 data entries",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "zQ-WNupgcJNafnEQ5mj8X",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "counted",
+				"amount": 4000000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "audit-row249-vesinfiltro-report",
+				"quote": "more than four million records",
+				"in_total": true,
+				"note": null
+			},
+			{
+				"basis": "counted",
+				"amount": 3250000,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "audit-row249-vesinfiltro-report",
+				"quote": "at least 3,250,000 people",
+				"in_total": true,
+				"note": null
+			},
+			{
+				"basis": "claimed",
+				"amount": 10000000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "audit-row249-darkwebinformer-x",
+				"quote": "5–10 million records",
+				"in_total": true,
+				"note": "Upper end of the advertised estimate; the same post says that about 5 million were extracted."
+			}
+		]
+	},
+	{
+		"id": "zkrb6VuxAWwoUb9IMsUYg",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 95700,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "dxrxR86CdunWZT2gk0nee",
+				"quote": "36,614 travel histories, 913 agencies, 1,294 agents and 56,879 customers",
+				"in_total": true,
+				"note": "Sum of the four parts the source lists; the thread title says 90K."
+			},
+			{
+				"basis": "claimed",
+				"amount": 56879,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "dxrxR86CdunWZT2gk0nee",
+				"quote": "56,879 customers",
+				"in_total": true,
+				"note": "Customers only, already included in the records row; the 1,294 agents are not added."
+			}
+		]
+	},
+	{
+		"id": "-9k73TT5P0vWbzEre0PY-",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "0C95VXPGeZUF9-KR3umCV",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 58153,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "my0nGqhrTf3_WJlatoq6J",
+				"quote": "58,153 JSON records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "0c_9p24sq6-JtiM-Rxjqz",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "0kku5JSXz6cQz0XuoRoAD",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 1000000,
+				"unit": "records",
+				"evidence_location": "impact",
+				"source_id": null,
+				"quote": "más de un millón de registros",
+				"in_total": true,
+				"note": "HackerDose says it acquired a copy, but gives no count method, so the amount stays as the actor's claim."
+			}
+		]
+	},
+	{
+		"id": "0tlBPLgtSrY4b5oMNZAqK",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "28LbMQE3yABdXPc7r5qma",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "46IsQOWu3K4CIxB9dTSwC",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "5mbobIucocoJPCmJpQyus",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "6OU7kNt2-w73Di7TIs9li",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "6T_CEZzPTyxVobEqPg5kS",
+		"theft_claimed": true,
+		"theft_confirmed": true,
+		"theft_quote": "una cuenta con acceso de lectura permitió ver datos de clientes, servicios, velocidades y direcciones en una solución de terceros",
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 390000,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "If7_2wM8glPSuN7AXtW1N",
+				"quote": "Más de 390 mil usuarios quedaron expuestos",
+				"in_total": true,
+				"note": "Fibex confirmed the read-only access to customer data, not this scope."
+			}
+		]
+	},
+	{
+		"id": "7yMwfsCCQqnhIiKY5JvdB",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "8c78HnmxiRUBx5-hUevvP",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 181000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "samath-bhb-x-2066171553574785415",
+				"quote": "52K vehicle records and 129K tax-payment records",
+				"in_total": true,
+				"note": "Sum of two parts listed by the actor: 52,000 vehicle and 129,000 tax-payment records. The 68,500 users are coded as people."
+			},
+			{
+				"basis": "claimed",
+				"amount": 68500,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "samath-bhb-x-2066171553574785415",
+				"quote": "68.5K users",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "91NlaY9zG5I1e1Hnjleqm",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "9ASyjgkTVnfbc4jpnSn2f",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "DOJMpHJAaWTYPLruuY-jg",
+		"theft_claimed": true,
+		"theft_confirmed": true,
+		"theft_quote": "The reproduced Krece statement confirms unauthorized access to part of its systems and exposure of certain company and user data",
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 6000000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "G5Ejuu0EXuVhmQcHGjTjm",
+				"quote": "six million Krece records",
+				"in_total": true,
+				"note": "Krece confirmed the exposure but not this amount. DailyDarkWeb says more than six million."
+			},
+			{
+				"basis": "claimed",
+				"amount": 6000000,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "ZBjaoC7rjmXnEKM9H0uX6",
+				"quote": "6 millones de usuarios",
+				"in_total": true,
+				"note": "Same figure as the records claim, stated as users in one headline."
+			}
+		]
+	},
+	{
+		"id": "Dj2983SV_VggJW0pMwmnR",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 5000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "audit-src-rapikom-vecert-x-20260831",
+				"quote": "5,000-company-record",
+				"in_total": true,
+				"note": "Records of companies, not of individuals."
+			}
+		]
+	},
+	{
+		"id": "GMfAVkM-T9cyrjGY_Sf4T",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 55050,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "audit-row277-ransomlook",
+				"quote": "55,050 records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "IV20FXUkmhOG8ktTpCCmv",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "counted",
+				"amount": 6930,
+				"unit": "records",
+				"evidence_location": "description",
+				"source_id": null,
+				"quote": "6.930 tuplas detectadas",
+				"in_total": true,
+				"note": "Tuples detected in the public PDF; the dossier does not name who counted them and says they are not verified authentic records."
+			},
+			{
+				"basis": "claimed",
+				"amount": 11000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "PG7LluRlOKcjAcj1VhhtV",
+				"quote": "más de 11.000 datos clasificados del CNE, SEBIN y DGCIM",
+				"in_total": false,
+				"note": "Covers CNE, SEBIN and DGCIM together; the DGCIM part is not given."
+			}
+		]
+	},
+	{
+		"id": "MI2toi6FSKEMLPkCb8NE7",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 200000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "fRseAcET7Eon-IelmKGt6",
+				"quote": "200,000 phone numbers",
+				"in_total": true,
+				"note": "The linked file of 10,000 phone numbers is only a part."
+			},
+			{
+				"basis": "claimed",
+				"amount": 200000,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "U-IdPSVqTrAe7MQSlP_pK",
+				"quote": "más de 200.000 usuarios",
+				"in_total": true,
+				"note": "Same figure as the phone numbers, stated as users by DiarioBitcoin."
+			}
+		]
+	},
+	{
+		"id": "Ux61fXwe7BKhOyV819E4g",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "VXbVQQ0ZLMSuH-O4VfyAl",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 7698044,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "BvX-4Tf_9xzkL6iQ49eDh",
+				"quote": "7,697,654 shipping-history records, 390 agency records",
+				"in_total": true,
+				"note": "Sum of two parts listed by the actor: 7,697,654 shipping histories and 390 agencies."
+			}
+		]
+	},
+	{
+		"id": "W4lrlzhOG90zuhbxGMPr5",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 4150000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "t2is03oGgzO_pRWolBb7g",
+				"quote": "4.15 million records",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "X6OzPo3gmSFVO9vjcVjrQ",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 153500,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "TCeOAO0nV_QqcO1iJgID1",
+				"quote": "153.5K JSON information",
+				"in_total": false,
+				"note": "The dossier says that the actor's 153.5K of 'JSON information' has no validated counting unit."
+			}
+		]
+	},
+	{
+		"id": "Z0HiCp8XQUAwE2ppKVhLQ",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 43661,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "C9ZRWXa56rO65cGME6Xuk",
+				"quote": "16,547 travel histories, 1,656 agencies, 2,096 agents and 23,362 customers",
+				"in_total": true,
+				"note": "Sum of the four parts listed by the actor, who labels the whole as 43K."
+			},
+			{
+				"basis": "claimed",
+				"amount": 23362,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "C9ZRWXa56rO65cGME6Xuk",
+				"quote": "23,362 customers",
+				"in_total": true,
+				"note": "Customers only; also counted within the records. The 2,096 agents are not added."
+			}
+		]
+	},
+	{
+		"id": "ZIJpwH6ybmc9xcCj7aE3s",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "bM7j28catjesPY-EESLxi",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "banavih-dataset-sale-2026-06-23",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 54000,
+				"unit": "files",
+				"evidence_location": "source",
+				"source_id": "banavih-dataset-sale-2026-06-23-source-1",
+				"quote": "approximately 54K folders",
+				"in_total": false,
+				"note": "The figure counts folders, not files; the number of files is not given."
+			}
+		]
+	},
+	{
+		"id": "cn6r31fd9pAfncxYnCb30",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 24000000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "KU2altDDbKLtlg0GyEal4",
+				"quote": "~24 million unique JSON record dataset",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "ddw-zinli-100k-2025-06-27",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 100000,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "discovery-source-0305ddc1d158bc68d9ebd4f8",
+				"quote": "más de 100.000 usuarios",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "education-400k-claim-2026-07-20",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 400000,
+				"unit": "records",
+				"evidence_location": "description",
+				"source_id": null,
+				"quote": "400.000 líneas de empleados",
+				"in_total": true,
+				"note": "Lines; unique persons not established."
+			}
+		]
+	},
+	{
+		"id": "guaicaipuro-claim-2026-09-14",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 184249,
+				"unit": "files",
+				"evidence_location": "source",
+				"source_id": "discovery-source-74643159f33a7c318df9eb7d",
+				"quote": "42.809 JSON y 141.440 PDF",
+				"in_total": true,
+				"note": "Sum of the two parts listed by the source. A header with 142K differs; the largest is used."
+			},
+			{
+				"basis": "claimed",
+				"amount": 184249,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-74643159f33a7c318df9eb7d",
+				"quote": "184K+ records",
+				"in_total": true,
+				"note": "Same set as the files, called records in the headline; exact count 184,249 from the description. A header with 142K differs."
+			}
+		]
+	},
+	{
+		"id": "h-as78_M4ksA25eSk-9pk",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "iG5c-PpJ63AE7o-JqR5e1",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "inpsasel-ctf-database-claim-2024-07-30",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 1356,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "inpsasel-ctf-database-claim-2024-07-30-threatmon",
+				"quote": "1.356 líneas",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "insopesca-64gb-documents-claim-2026-07-21",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "kalir-ejercito-darkforums-claim-2026-10-21",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "mnCvSu9BwIRwg9pLNi2io",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "multi-country-telecom-tv-zamora-2026-09",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "p5tNkLSwcRYS-w5hhzwqy",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 11500,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "emIywg36pRanPEZyFfwNh",
+				"quote": "7.5K Personal Data 4K Data OLT GPON",
+				"in_total": true,
+				"note": "Sum of two parts: 7,500 subscriber and 4,000 OLT/GPON device entries."
+			},
+			{
+				"basis": "claimed",
+				"amount": 7500,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "9qvIvTu-i35LL4jXyBZCz",
+				"quote": "7,500 users",
+				"in_total": true,
+				"note": "The same subscribers are counted within the records."
+			}
+		]
+	},
+	{
+		"id": "patria-claim-2026-09-02",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 30045854,
+				"unit": "records",
+				"evidence_location": "description",
+				"source_id": null,
+				"quote": "30.045.854 registros",
+				"in_total": true,
+				"note": "The 2.3 million records of foreigners are not added: overlap unknown."
+			},
+			{
+				"basis": "claimed",
+				"amount": 30045854,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "discovery-source-cdbe1c9b8e4a7199e2de32a4",
+				"quote": "30 Million Citizens",
+				"in_total": true,
+				"note": "Same figure as the records, stated as citizens in one headline; exact amount from the description. Unique persons not established."
+			}
+		]
+	},
+	{
+		"id": "pnb-new-listing-2026-09-29",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "primero-justicia-2024-followup",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "qTsNEjBgSvQruOcZPuepR",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 7000000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "P3qgA69IQ8IiDkoOzNSZy",
+				"quote": "about seven million 2025 Digitel records",
+				"in_total": true,
+				"note": "SOCRadar lists 3M for the same claim; the largest is used."
+			},
+			{
+				"basis": "counted",
+				"amount": 2943640,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "audit-src-digitel-heroic-20260706",
+				"quote": "2,943,640 unique records in its own index",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "ransomware-minppal-vexy-claim-2026-11-12",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "s-PhzpICS_APwyswtsr5w",
+		"theft_claimed": false,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "tourism-ministry-2026-06",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 542000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-b11bff305518f79c7758fd25",
+				"quote": "aproximadamente 542.000 registros",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "tuyeros-sale-claim-2026-01-09",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 8000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "discovery-source-00017d03a2059cc972987534",
+				"quote": "~8.000 registros",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "upel-el-farado-2025-05-28",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vecert-alcaldia-paez-soulhem-claim-2026-12-18",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vecert-intt-alexg4cvv2-claim-2026-11-23",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 30000000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "kalir-intt-30m-20261123",
+				"quote": "30 millones de líneas",
+				"in_total": true,
+				"note": "A later offer by malconguerra2 claims 10 million records; the largest is used."
+			},
+			{
+				"basis": "claimed",
+				"amount": 4000000,
+				"unit": "people",
+				"evidence_location": "source",
+				"source_id": "vesinfiltro-intt-20261125",
+				"quote": "+4 millones de usuarios y funcionarios",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "vecert-milicia-dbhunter-x293-claim-2026-12-09",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 500000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "dailydarkweb-milicia-500k-20261123",
+				"quote": "500.000 presuntos registros",
+				"in_total": true,
+				"note": "Kalir Pulse gives 163,500 records for the same claim; the largest is used."
+			}
+		]
+	},
+	{
+		"id": "vecert-mppe-gordonfreeman-offer-2026-11-14",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 392288,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "dailydarkweb-mppe-392288-20261114",
+				"quote": "392.288 registros",
+				"in_total": true,
+				"note": null
+			},
+			{
+				"basis": "claimed",
+				"amount": 392288,
+				"unit": "people",
+				"evidence_location": "description",
+				"source_id": null,
+				"quote": "392,288 Employees",
+				"in_total": true,
+				"note": "Same figure as the records, stated as employees in the seller's title."
+			}
+		]
+	},
+	{
+		"id": "vecert-mppre-malconguerra2-claim-2026-12-21",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 16519619,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "vecert-mppre-15657-20261221",
+				"quote": "16.519.619 registros JSON",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "vecert-profitbi-captainzap-claim-2026-12-12",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vecert-psuv-cne-saime-consolidation-2026-12-01",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 30319742,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "dailydarkweb-psuv-30m-20261201",
+				"quote": "30.319.742 registros",
+				"in_total": true,
+				"note": "Compilation of SAIME, CNE and PSUV data that may reuse earlier leaks."
+			}
+		]
+	},
+	{
+		"id": "vecert-saime-biometric-ransomware-2026-11-29",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 2000000,
+				"unit": "records",
+				"evidence_location": "description",
+				"source_id": null,
+				"quote": "~2 millones de pasaportes alegados",
+				"in_total": true,
+				"note": "Passports only; the size of the biometric database is not given."
+			}
+		]
+	},
+	{
+		"id": "vecert-saren-pdfs-blackhex-claim-2026-12-07",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 985000,
+				"unit": "files",
+				"evidence_location": "source",
+				"source_id": "vecert-saren-x-20261207",
+				"quote": "985.000 PDFs",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "vecert-sugima-x293-claim-2026-11-22",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 100000,
+				"unit": "records",
+				"evidence_location": "description",
+				"source_id": null,
+				"quote": "aproximadamente 100.000 presuntos registros",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "vecert-tachira-blackhex-claim-2026-12-16",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vecert-uba-livv-claim-2026-12-03",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "vecert-unerg-malconguerra2-claim-2026-11-19",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": [
+			{
+				"basis": "claimed",
+				"amount": 40000,
+				"unit": "records",
+				"evidence_location": "source",
+				"source_id": "kalir-unerg-20261119",
+				"quote": "40.000 presuntos registros",
+				"in_total": true,
+				"note": null
+			}
+		]
+	},
+	{
+		"id": "venezuela-data-claim-2024-10-02",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "wxNW_F-CnDGVwIoTMux9c",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	},
+	{
+		"id": "xOkfzaH2hlJhkrEkMEFh0",
+		"theft_claimed": true,
+		"theft_confirmed": false,
+		"theft_quote": null,
+		"figures": []
+	}
+]

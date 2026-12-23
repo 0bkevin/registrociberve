@@ -1,6 +1,6 @@
 /** Integration checks against a disposable PostgreSQL database, never production.
  * REGISTRY_TEST_DATABASE_URL=... bun run scripts/check-registry.ts
- * Empty database: tests fresh migration through migration 0015 and all constraints/views.
+ * Empty database: tests fresh migration through migration 0016 and all constraints/views.
  * Restored classified database (migration 0014+): tests migration idempotency, view
  * isolation, cross-incident source integrity, and reversible inclusion/exclusion.
  */
@@ -132,6 +132,14 @@ try {
 	await sql`INSERT INTO campaigns (id, name, description) VALUES ('registry-campaign-fixture', 'Fixture Campaign', 'Fixture description')`;
 	await sql`INSERT INTO incident_campaigns (incident_id, campaign_id, source_id, evidence_quote)
 		VALUES ('registry-scope-fixture', 'registry-campaign-fixture', 'registry-source-fixture', 'Fixture evidence')`;
+	// Migration 0016: an amount needs its quote, and follows public scope.
+	await sql`SAVEPOINT unquoted_figure`;
+	await assert.rejects(sql`INSERT INTO incident_exposure_figures (incident_id, basis, unit, amount, evidence_location, evidence_quote)
+		VALUES ('registry-scope-fixture', 'claimed', 'records', 1000, 'description', ' ')`, /incident_exposure_figures_quote_check/);
+	await sql`ROLLBACK TO SAVEPOINT unquoted_figure`;
+	await sql`INSERT INTO incident_exposure_figures (incident_id, basis, unit, amount, source_id, evidence_location, evidence_quote)
+		VALUES ('registry-scope-fixture', 'claimed', 'records', 1000, 'registry-source-fixture', 'source', '1,000 records')`;
+	assert.equal((await sql`SELECT count(*)::int AS n FROM registry_incident_exposure_figures WHERE incident_id = 'registry-scope-fixture'`)[0].n, 1);
 	assert.equal((await sql`SELECT count(*)::int AS n FROM main_registry_incidents WHERE id = 'registry-scope-fixture'`)[0].n, 1);
 	assert.equal((await sql`SELECT count(*)::int AS n FROM registry_incident_evidence_sources WHERE id = 'registry-source-fixture'`)[0].n, 1);
 	assert.equal((await sql`SELECT count(*)::int AS n FROM registry_incident_assets WHERE incident_id = 'registry-scope-fixture'`)[0].n, 1);
@@ -142,6 +150,7 @@ try {
 	assert.equal((await sql`SELECT count(*)::int AS n FROM registry_incident_assets WHERE incident_id = 'registry-scope-fixture'`)[0].n, 0);
 	assert.equal((await sql`SELECT count(*)::int AS n FROM registry_incident_attack_techniques WHERE id = 'registry-technique-fixture'`)[0].n, 0);
 	assert.equal((await sql`SELECT count(*)::int AS n FROM registry_incident_campaigns WHERE incident_id = 'registry-scope-fixture'`)[0].n, 0);
+	assert.equal((await sql`SELECT count(*)::int AS n FROM registry_incident_exposure_figures WHERE incident_id = 'registry-scope-fixture'`)[0].n, 0);
 	assert.equal((await sql`SELECT count(*)::int AS n FROM incident_evidence_sources WHERE id = 'registry-source-fixture'`)[0].n, 1);
 	await sql`ROLLBACK`;
 	console.log(`PASS: all ${RELATED_REGISTRY_VIEWS.length} related scopes, pending-by-default, decision/classification/taxonomy constraints, reversible inclusion and evidence preservation.`);

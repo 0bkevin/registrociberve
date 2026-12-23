@@ -1,11 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { getContext } from 'svelte';
-	import { ChevronRight } from '@lucide/svelte';
 
+	import EntityMark from '$lib/components/EntityMark.svelte';
+	import InkGlyph from '$lib/components/registry/InkGlyph.svelte';
+	import PageHeader from '$lib/components/registry/PageHeader.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, formatDate } from '$lib/i18n';
+	import { otherNames } from '$lib/utils';
 	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor, localizedPath } from '$lib/seo';
 
 	import type { PageData } from './$types';
@@ -16,7 +19,6 @@
 	const lang = $derived(ui.lang);
 	const t = $derived(copy(lang));
 	const c = $derived(t.campaigns);
-	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 
 	const campaigns = $derived(data.campaigns);
 
@@ -55,66 +57,39 @@
 	{structuredData}
 />
 
-<main class="bg-background text-foreground">
-	<section class="mx-auto max-w-5xl px-5 pt-12 pb-6 sm:px-6 sm:pt-20">
-		<div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-			<h1 class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">{c.title}</h1>
-			<span
-				class="tnum inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground"
-			>
-				<span class="size-1.5 rounded-full bg-brand" aria-hidden="true"></span>
-				{c.count(campaigns.length)}
-			</span>
-		</div>
-		<p class="mt-4 max-w-prose text-base leading-relaxed text-muted-foreground">{c.lede}</p>
+<main class="bg-background pb-24 text-foreground">
+	<PageHeader title={c.title} lead={c.lede} />
 
-		<dl class="mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2.5">
-			<div class="flex items-baseline gap-1.5">
-				<dt class="order-2 text-sm text-muted-foreground">{c.statCampaigns}</dt>
-				<dd class="tnum order-1 text-lg font-semibold text-foreground">{nf.format(campaigns.length)}</dd>
-			</div>
-			<div class="flex items-baseline gap-1.5">
-				<dt class="order-2 text-sm text-muted-foreground">{c.statIncidents}</dt>
-				<dd class="tnum order-1 text-lg font-semibold text-foreground">{nf.format(data.linkedIncidents)}</dd>
-			</div>
-		</dl>
-	</section>
-
-	<section class="mx-auto max-w-5xl px-5 py-4 sm:px-6 sm:py-6">
+	<section class="mx-auto max-w-6xl px-5 pt-10 sm:px-6 sm:pt-14">
 		{#if campaigns.length > 0}
-			<ul class="space-y-3">
+			<p class="tnum flex flex-wrap items-baseline gap-x-2 text-lg font-bold tracking-[-0.02em]">
+				{c.count(campaigns.length)}
+				<span class="text-sm font-medium tracking-normal text-muted-foreground">{t.entity.incidents(data.linkedIncidents)}</span>
+			</p>
+			<ul>
 				{#each campaigns as campaign (campaign.id)}
+					{@const aliases = otherNames(campaign.name, campaign.aliases)}
 					<li>
-						<a
-							href={campaignHref(campaign.id)}
-							class="group relative flex items-center gap-4 rounded-xl border border-border bg-card px-5 py-4 outline-none transition duration-200 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:border-brand/40 hover:shadow-[0_10px_28px_-12px] hover:shadow-brand/35 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand"
-						>
-							<div class="min-w-0 flex-1">
-								<span class="tnum block truncate text-[11px] font-bold tracking-wider text-brand uppercase">
-									{dateRange(campaign.first_incident_date, campaign.last_incident_date)}
+						<a href={campaignHref(campaign.id)} class="campaign">
+							<span class="min-w-0">
+								<span class="tnum block text-sm font-medium text-muted-foreground">{dateRange(campaign.first_incident_date, campaign.last_incident_date)}</span>
+								<h2 class="name">{campaign.name}</h2>
+								{#if aliases.length > 0}<span class="mt-1.5 hidden text-sm text-muted-foreground [overflow-wrap:anywhere] sm:block">{aliases.join(' · ')}</span>{/if}
+								<span class="description">{campaign.description}</span>
+							</span>
+							<span class="record">
+								<!-- One tile per incident: its type, inked by evidence. -->
+								<span class="tiles">
+									{#each campaign.marks as mark, i (i)}<InkGlyph type={mark.type} evidence={mark.evidence} class="size-7 rounded-[7px] p-1! sm:size-12 sm:p-[5px]!" />{/each}
 								</span>
-								<h2
-									class="mt-1.5 line-clamp-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand sm:text-lg"
-								>
-									{campaign.name}
-								</h2>
-								{#if campaign.aliases.length > 0}
-									<p class="mt-1 truncate text-sm text-muted-foreground">{campaign.aliases.join(' · ')}</p>
-								{/if}
-								<p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground max-sm:hidden">
-									{campaign.description}
-								</p>
-							</div>
-
-							<div class="flex shrink-0 items-center gap-3.5 self-stretch pl-1">
-								<div class="flex flex-col items-end justify-center">
-									<span class="tnum text-lg leading-none font-semibold text-foreground">{nf.format(campaign.incident_count)}</span>
-									<span class="mt-1 text-[10px] font-medium tracking-wide text-muted-foreground uppercase">{t.stats.incidents}</span>
-								</div>
-								<ChevronRight
-									class="hidden size-4 shrink-0 text-muted-foreground/35 transition-all duration-200 ease-out group-hover:translate-x-0.5 group-hover:text-brand sm:block"
-								/>
-							</div>
+								<span class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] sm:mt-3.5 sm:gap-x-4 sm:gap-y-2 sm:text-sm">
+									<span class="tnum font-semibold">{t.entity.incidents(campaign.incident_count)}</span>
+									{#each campaign.counterparts.slice(0, 2) as actor (actor.id)}
+										<span class="flex min-w-0 items-center gap-2 text-muted-foreground"><EntityMark name={actor.name} src={actor.logo} size="xs" tone="brand" /><span class="truncate">{actor.name}</span></span>
+									{/each}
+									{#if campaign.counterpartTotal > 2}<span class="tnum text-muted-foreground">+{campaign.counterpartTotal - 2}</span>{/if}
+								</span>
+							</span>
 						</a>
 					</li>
 				{/each}
@@ -124,3 +99,86 @@
 		{/if}
 	</section>
 </main>
+
+<style>
+	li + li {
+		border-top: 1px solid var(--border);
+	}
+	.campaign {
+		display: grid;
+		gap: 0.85rem;
+		border-radius: 14px;
+		padding-block: 1.15rem;
+		outline: none;
+	}
+	.name {
+		margin-top: 0.4rem;
+		font-size: clamp(1.125rem, 0.75rem + 1.7vw, 2.1rem);
+		font-weight: 700;
+		line-height: 1.18;
+		letter-spacing: -0.038em;
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+		transition: color 150ms ease;
+	}
+	.description {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		margin-top: 0.4rem;
+		max-width: 62ch;
+		font-size: 14px;
+		line-height: 1.5;
+		text-wrap: pretty;
+		color: var(--muted-foreground);
+	}
+	.record {
+		display: flex;
+		min-width: 0;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem 0.85rem;
+	}
+	.tiles {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 5px;
+	}
+	.campaign:focus-visible {
+		box-shadow: 0 0 0 2px var(--ring);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.campaign:hover .name {
+			color: var(--brand);
+		}
+	}
+	@media (min-width: 640px) {
+		.campaign {
+			gap: 1.5rem;
+			padding-block: 2rem;
+		}
+		.record {
+			display: block;
+		}
+		.name {
+			font-size: clamp(1.4rem, 1rem + 1.7vw, 2.1rem);
+			line-height: 1.12;
+		}
+		.description {
+			-webkit-line-clamp: 3;
+			line-clamp: 3;
+			margin-top: 0.9rem;
+			font-size: 15px;
+			line-height: 1.6;
+		}
+	}
+	@media (min-width: 900px) {
+		.campaign {
+			grid-template-columns: minmax(0, 1fr) 23rem;
+			gap: 4rem;
+			padding-block: 2.75rem;
+		}
+	}
+</style>

@@ -96,8 +96,8 @@
 	wine
 	title={l.L('Comunicados oficiales', 'Official statements')}
 	lead={l.L(
-		'Cada marca representa un incidente con fecha. Las líneas altas indican que la organización afectada publicó un comunicado.',
-		'Each mark represents a dated incident. Tall lines indicate that the affected organization issued a statement.'
+		'Las líneas altas indican que la organización afectada publicó un comunicado.',
+		'Tall lines indicate that the affected organization issued a statement.'
 	)}
 	link={{ href: localizedPath('/acerca', l.lang), text: l.L('Cómo se verifica', 'How we verify') }}
 >

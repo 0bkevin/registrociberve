@@ -38,6 +38,9 @@
 	--input: oklch(0.9 0.006 20);
 	--ring: oklch(0.4 0.13 16);
 
+	/* The room the site's bar takes at the top right now: none while it hides. */
+	--nav: 3.5rem;
+
 	/* Motion curves: Emil Kowalski strong ease-out, on-screen morph, and drawer */
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -203,6 +206,15 @@
 	--radius-4xl: calc(var(--radius) * 2.6);
 }
 
+@media (min-width: 768px) {
+	:root {
+		--nav: 4rem;
+	}
+}
+:root[data-nav='hidden'] {
+	--nav: 0rem;
+}
+
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
@@ -288,6 +300,29 @@
 }
 
 /*
+ * A band of the wine material on any page. It restates the neutral tokens, so
+ * whatever is placed on it keeps its own markup and still reads on wine.
+ */
+.wine-field {
+	--background: var(--hero);
+	--foreground: var(--hero-foreground);
+	--muted-foreground: var(--hero-muted);
+	--card: oklch(1 0 0 / 0.07);
+	--brand: var(--hero-accent);
+	--primary: var(--hero-foreground);
+	--primary-foreground: var(--hero);
+	--border: var(--hero-line);
+	--input: var(--hero-bar);
+	--muted: oklch(1 0 0 / 0.1);
+	--ring: var(--hero-foreground);
+	--success: oklch(0.88 0.08 150);
+	color: var(--foreground);
+	background:
+		radial-gradient(60rem 34rem at 88% -10%, var(--hero-glow), transparent 70%),
+		linear-gradient(to bottom, var(--hero), var(--hero-deep));
+}
+
+/*
  * Living field. The two wine glows drift on slow, mismatched loops so the field
  * never quite repeats: the surface reads as a record being kept, not a static
  * fill. Only transform/opacity animate (cheap, no layout). Inert under
@@ -327,5 +362,42 @@
 @media (prefers-reduced-motion: no-preference) {
 	html {
 		scroll-behavior: smooth;
+	}
+}
+
+/*
+ * Compact controls keep their size on phones and only their touch area grows to
+ * 44px. For static or relative elements whose own overflow is visible.
+ */
+@utility tap {
+	position: relative;
+	@media (pointer: coarse) {
+		&::after {
+			content: '';
+			position: absolute;
+			inset: min(0px, calc((100% - 44px) / 2)) 0;
+		}
+	}
+}
+
+/*
+ * Menus and popovers fade in place. Scaling them moves their text and makes the
+ * positioning measure a size that is still changing. Bits UI keeps the element
+ * mounted while the closing state runs.
+ */
+.menu-pop[data-state='open'] {
+	animation: menu-in 120ms var(--ease-out);
+}
+.menu-pop[data-state='closed'] {
+	animation: menu-out 90ms ease-in forwards;
+}
+@keyframes menu-in {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes menu-out {
+	to {
+		opacity: 0;
 	}
 }

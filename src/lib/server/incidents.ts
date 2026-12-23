@@ -10,11 +10,16 @@ export type IncidentRow = {
 	evidence_level: string | null;
 	victim_id: string | null;
 	victim_name: string | null;
+	victim_logo_path: string | null;
+	victim_count: number;
 	sector: string | null;
 	industry: string | null;
 	organization_type: string | null;
 	country: string | null;
+	attacker_id: string | null;
 	attacker_name: string | null;
+	attacker_logo_path: string | null;
+	attacker_count: number;
 	best_estimated_incident_date: string | null;
 	actor_claim_date: string | null;
 	first_public_report_date: string | null;
@@ -47,6 +52,15 @@ export type IncidentListFilters = {
 export type IncidentSummary = {
 	total: number;
 	evidence_count: number;
+};
+
+export type FacetCount = { value: string; count: number };
+
+/** Incidents per value of each facet, given every *other* active filter. */
+export type IncidentFacetCounts = {
+	type: FacetCount[];
+	evidence: FacetCount[];
+	year: FacetCount[];
 };
 
 export type IncidentListResult = {
@@ -239,9 +253,16 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 			}
 			${
 				sectors.length
-					? sql`AND EXISTS (
-						SELECT 1 FROM registry_incident_victims fv
-						WHERE fv.incident_id = i.id AND fv.sector::text IN (${valueList(sectors)})
+					? sql`AND (
+						EXISTS (
+							SELECT 1 FROM registry_incident_victims fv
+							WHERE fv.incident_id = i.id AND COALESCE(fv.sector::text, 'unknown') IN (${valueList(sectors)})
+						)
+						${
+							sectors.includes('unknown')
+								? sql`OR NOT EXISTS (SELECT 1 FROM registry_incident_victims fv_none WHERE fv_none.incident_id = i.id)`
+								: sql``
+						}
 					)`
 					: sql``
 			}
@@ -249,7 +270,9 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 				actors.length
 					? sql`AND EXISTS (
 						SELECT 1 FROM registry_incident_attackers fa
-						WHERE fa.incident_id = i.id AND fa.name IN (${valueList(actors)})
+						LEFT JOIN attackers fa_entity ON fa_entity.id = fa.attacker_id
+						WHERE fa.incident_id = i.id
+							AND (COALESCE(fa_entity.name, fa.name) IN (${valueList(actors)}) OR fa.name IN (${valueList(actors)}))
 					)`
 					: sql``
 			}
@@ -299,11 +322,12 @@ export async function loadIncidentOptions(platform?: App.Platform | null) {
 			// Actors ranked by how many incidents they appear in: the menu surfaces
 			// the most active first, capped so a long tail never floods the list.
 			connection.db.execute<{ value: string }>(sql`
-				SELECT name AS value
-				FROM registry_incident_attackers
-				WHERE name IS NOT NULL AND name <> ''
-				GROUP BY name
-				ORDER BY count(DISTINCT incident_id) DESC, name ASC
+				SELECT COALESCE(entity.name, ia.name) AS value
+				FROM registry_incident_attackers ia
+				LEFT JOIN attackers entity ON entity.id = ia.attacker_id
+				WHERE COALESCE(entity.name, ia.name) IS NOT NULL AND COALESCE(entity.name, ia.name) <> ''
+				GROUP BY 1
+				ORDER BY count(DISTINCT ia.incident_id) DESC, value ASC
 				LIMIT 80
 			`),
 			connection.db.execute<{ value: number }>(sql`
@@ -340,6 +364,52 @@ export async function loadIncidentSummary(platform?: App.Platform | null) {
 		`);
 
 		return summary;
+	} finally {
+		await connection.sql.end({ timeout: 1 });
+	}
+}
+
+/**
+ * Facet counts for the visual filters. Each facet ignores its own selection, so
+ * the values that are not selected still show what choosing them would return.
+ */
+export async function loadIncidentFacetCounts(
+	filters: IncidentListFilters = {},
+	platform?: App.Platform | null
+): Promise<IncidentFacetCounts> {
+	const connection = createDb(platform);
+
+	try {
+		const [type, evidence, year] = await Promise.all([
+			connection.db.execute<FacetCount>(sql`
+				SELECT i.incident_type::text AS value, count(*)::int AS count
+				FROM main_registry_incidents i
+				WHERE ${incidentWhere({ ...filters, type: null })}
+				GROUP BY i.incident_type
+				ORDER BY i.incident_type
+			`),
+			connection.db.execute<FacetCount>(sql`
+				SELECT i.evidence_level::text AS value, count(*)::int AS count
+				FROM main_registry_incidents i
+				WHERE ${incidentWhere({ ...filters, evidence: null })}
+				GROUP BY i.evidence_level
+				ORDER BY i.evidence_level
+			`),
+			connection.db.execute<FacetCount>(sql`
+				SELECT
+					EXTRACT(YEAR FROM COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int::text AS value,
+					count(*)::int AS count
+				FROM main_registry_incidents i
+				JOIN registry_incident_date_summaries t ON t.incident_id = i.id
+				WHERE
+					COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) IS NOT NULL
+					AND ${incidentWhere({ ...filters, year: null })}
+				GROUP BY 1
+				ORDER BY 1
+			`)
+		]);
+
+		return { type, evidence, year };
 	} finally {
 		await connection.sql.end({ timeout: 1 });
 	}
@@ -394,11 +464,16 @@ export async function loadIncidentPage(
 				i.evidence_level::text AS evidence_level,
 				v.victim_id,
 				v.name AS victim_name,
+				v.logo_path AS victim_logo_path,
+				COALESCE(v.victim_count, 0) AS victim_count,
 				v.sector,
 				v.industry,
 				v.organization_type,
 				NULL::text AS country,
+				a.attacker_id,
 				a.name AS attacker_name,
+				a.logo_path AS attacker_logo_path,
+				COALESCE(a.attacker_count, 0) AS attacker_count,
 				t.primary_timeline_date::text AS best_estimated_incident_date,
 				t.attacker_claimed_at::text AS actor_claim_date,
 				t.publicly_reported_at::text AS first_public_report_date,
@@ -416,15 +491,23 @@ export async function loadIncidentPage(
 					v_item.sector,
 					v_item.industry,
 					v_item.organization_type,
-					v_item.criticality
+					v_item.criticality,
+					vv.logo_path,
+					(count(*) OVER ())::int AS victim_count
 				FROM registry_incident_victims v_item
+				LEFT JOIN victims vv ON vv.id = v_item.victim_id
 				WHERE v_item.incident_id = i.id
 				ORDER BY v_item.name ASC NULLS LAST, v_item.victim_id ASC
 				LIMIT 1
 			) v ON true
 			LEFT JOIN LATERAL (
-				SELECT a_item.name
+				SELECT
+					a_item.name,
+					a_item.attacker_id::text,
+					aa.logo_path,
+					(count(*) OVER ())::int AS attacker_count
 				FROM registry_incident_attackers a_item
+				LEFT JOIN attackers aa ON aa.id = a_item.attacker_id
 				WHERE a_item.incident_id = i.id
 				ORDER BY a_item.name ASC NULLS LAST, a_item.attacker_id ASC
 				LIMIT 1

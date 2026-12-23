@@ -7,6 +7,7 @@
 	 */
 	import { onMount } from 'svelte';
 
+	import { amountText, exposureTotals, roundAmount } from '$lib/exposure';
 	import type { LandingData, RegistryIncident } from '$lib/landing/types';
 	import { enter, pct, reveal } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
@@ -24,14 +25,14 @@
 	const lines = $derived.by(() => {
 		const publicService = count((i) => i.public_service === true);
 		const isCritical: Line['test'] = (i) => i.criticality === 'critical' || i.criticality === 'essential';
-		const isState: Line['test'] = (i) => i.org_type === 'government' || i.org_type === 'state_owned' || i.org_type === 'public';
+		const isState: Line['test'] = (i) => i.org_types.some((o) => o === 'government' || o === 'state_owned' || o === 'public');
 		const critical = count((i) => i.criticality === 'critical');
-		const privateOrg = count((i) => i.org_type === 'private');
+		const privateOrg = count((i) => i.org_types.includes('private'));
 		const defs: Line[] = [
 			{
 				key: 'public',
 				label: l.L('Servicios públicos', 'Public services'),
-				note: l.L(`${l.fmt(publicService)} de ${l.fmt(items.length)} incidentes afectaron a proveedores de servicios públicos.`, `${l.fmt(publicService)} of ${l.fmt(items.length)} incidents affected public service providers.`),
+				note: l.L(`${l.fmt(publicService)} de ${l.fmt(items.length)} incidentes.`, `${l.fmt(publicService)} of ${l.fmt(items.length)} incidents.`),
 				test: (i) => i.public_service
 			},
 			{
@@ -81,14 +82,15 @@
 		return () => io.disconnect();
 	});
 
-	// ── Claimed exposure ─────────────────────────────────────────────────────
-	const recordsCases = $derived(items.filter((i) => (i.records ?? 0) > 0));
-	const recordsSum = $derived(recordsCases.reduce((s, i) => s + (i.records ?? 0), 0));
-	const peopleCases = $derived(items.filter((i) => (i.people ?? 0) > 0));
-	const peopleSum = $derived(peopleCases.reduce((s, i) => s + (i.people ?? 0), 0));
-	const compact = (n: number) =>
-		n >= 1e6 ? `${(n / 1e6).toFixed(1).replace('.', l.lang === 'es' ? ',' : '.')} M` : l.fmt(n);
-	const exposed = $derived(data.exposedDataTypes.slice(0, 6));
+	// ── How much data, by who gives the amount ───────────────────────────────
+	const volume = $derived(exposureTotals(items));
+	const cases = (n: number) => `${l.fmt(n)} ${n === 1 ? l.L('incidente', 'incident') : l.L('incidentes', 'incidents')}`;
+	const compact = (n: number) => (n >= 1e6 ? `${l.fmt(Math.round(n / 1e6))} M` : l.fmt(n));
+	const bases = $derived([
+		{ label: l.L('Reclamados, con posibles repeticiones', 'Claimed, with possible repeats'), of: volume.claimed },
+		{ label: l.L('Contados por un tercero que tuvo los datos', 'Counted by a third party that had the data'), of: volume.counted },
+		{ label: l.L('Confirmados por el afectado o una autoridad', 'Confirmed by the affected party or an authority'), of: volume.confirmed }
+	]);
 </script>
 
 <Section title={l.L('Impacto de los incidentes', 'Incident impact')}>
@@ -133,51 +135,40 @@
 		</div>
 	</div>
 
-	{#if recordsSum > 0}
+	{#if volume.claimed.incidents}
 		<div class="mt-20 grid grid-cols-1 gap-x-16 gap-y-12 border-t border-border pt-12 sm:mt-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
 			<div {@attach reveal()}>
-				<p class="text-sm font-semibold text-brand">{l.L('Exposición de datos no verificada', 'Unverified data exposure')}</p>
-				<p class="claimed mt-7 text-foreground">{compact(recordsSum)}</p>
+				<p class="text-sm font-semibold text-brand">{l.L('Cuántos datos se dicen robados', 'How much data is said to be stolen')}</p>
+				<p class="claimed mt-7 text-foreground">{compact(volume.claimed.distinct)}</p>
 				<p class="mt-9 max-w-[30rem] text-lg leading-snug font-semibold text-foreground">
 					{l.L(
-						`registros presuntamente expuestos en ${l.fmt(recordsCases.length)} incidentes.`,
-						`records reportedly exposed across ${l.fmt(recordsCases.length)} incidents.`
+						`registros reclamados en ${cases(volume.claimed.incidents)}, sin confirmar.`,
+						`records claimed in ${cases(volume.claimed.incidents)}, unconfirmed.`
 					)}
 				</p>
-				{#if peopleSum > 0}
-					<p class="mt-3 max-w-[30rem] text-[15px] leading-relaxed text-foreground">
-						<span class="tnum font-bold">{compact(peopleSum)}</span>
-						{l.L(
-							` personas potencialmente afectadas en ${l.fmt(peopleCases.length)} casos.`,
-							` people potentially affected across ${l.fmt(peopleCases.length)} cases.`
-						)}
-					</p>
-				{/if}
 				<p class="mt-3 max-w-[30rem] text-sm leading-relaxed text-muted-foreground">
-					{l.L(
-						'Cifras declaradas por actores o fuentes públicas; no han sido auditadas ni verificadas de forma independiente.',
-						'Figures claimed by actors or public sources; not independently audited or verified.'
-					)}
+					{l.L('Un registro es una fila de datos, no una persona.', 'A record is a row of data, not a person.')}
+					{#if volume.claimed.distinct < volume.claimed.total}{l.L('Los reclamos que podrían repetir los mismos datos cuentan una sola vez.', 'Claims that may repeat the same data count only once.')}{/if}
+					{#if volume.claimed.incidents > 1}{l.L(
+							`Sin el mayor reclamo, de ${roundAmount(volume.claimed.largest, l.lang)}, quedan ${roundAmount(volume.claimed.withoutLargest, l.lang)}.`,
+							`Without the largest claim, of ${roundAmount(volume.claimed.largest, l.lang)}, ${roundAmount(volume.claimed.withoutLargest, l.lang)} remain.`
+						)}{/if}
 				</p>
 			</div>
-			{#if exposed.length}
-				<div {@attach reveal(70)}>
-					<h3 class="text-sm font-semibold text-muted-foreground">{l.L('Datos más frecuentes en filtraciones', 'Most common data types in leaks')}</h3>
-					<ul class="mt-4 space-y-3.5">
-						{#each exposed as e (e.label)}
-							<li>
-								<p class="flex items-baseline justify-between gap-3 text-sm">
-									<span class="min-w-0 wrap-anywhere font-medium text-foreground">{e.label}</span>
-									<span class="tnum shrink-0 text-muted-foreground">{l.fmt(e.count)}</span>
-								</p>
-								<span class="mt-1.5 flex gap-[3px]" aria-hidden="true">
-									{#each { length: e.count } as _, k (k)}<span class="size-[7px] rounded-full bg-brand"></span>{/each}
-								</span>
-							</li>
-						{/each}
-					</ul>
-				</div>
-			{/if}
+			<div {@attach reveal(70)}>
+				<h3 class="text-sm font-semibold text-muted-foreground">{l.L('Todas las cifras, según quién las da', 'Every amount, by who gives it')}</h3>
+				<dl class="mt-3">
+					{#each bases as { label, of } (label)}
+						<div class="flex items-baseline justify-between gap-6 border-b border-border py-4 last:border-b-0">
+							<dt class="min-w-0 text-[15px] leading-snug text-foreground">{label}</dt>
+							<dd class="tnum shrink-0 text-right">
+								<span class="block text-xl font-bold tracking-[-0.03em] text-foreground">{of.unit === 'records' ? roundAmount(of.total, l.lang) : amountText(of.total, of.unit, l.lang)}</span>
+								<span class="block text-[13px] text-muted-foreground">{cases(of.incidents)}</span>
+							</dd>
+						</div>
+					{/each}
+				</dl>
+			</div>
 		</div>
 	{/if}
 </Section>

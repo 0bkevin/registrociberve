@@ -5,7 +5,7 @@
 	 */
 	import { actorTypeLabel } from '$lib/i18n';
 	import { localizedPath } from '$lib/seo';
-	import type { LandingData, RegistryIncident } from '$lib/landing/types';
+	import type { LandingData } from '$lib/landing/types';
 	import { buildFlow, dayNumber } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import FlowDiagram from './FlowDiagram.svelte';
@@ -18,31 +18,35 @@
 	const flow = $derived(buildFlow(data.incidents));
 
 	let span = $state<'all' | '24m'>('all');
+	const byId = $derived(new Map(data.incidents.map((i) => [i.id, i])));
 	const days = $derived(data.incidents.map((it) => dayNumber(it.date)).filter((d) => d != null));
 	const to = $derived(Math.max(...days, 1));
 	const from = $derived(span === 'all' ? Math.min(...days, to - 1) : to - 730);
 
-	const logos = $derived(new Map(data.actors.map((a) => [a.id, a.logo_path])));
-	const lanes = $derived.by<Lane[]>(() => {
-		const by = new Map<string, RegistryIncident[]>();
-		for (const it of data.incidents) {
-			const d = dayNumber(it.date);
-			if (!it.actor_id || it.actor_type === 'unknown' || d == null || d < from) continue;
-			by.set(it.actor_id, [...(by.get(it.actor_id) ?? []), it]);
-		}
-		return [...by.entries()]
-			.sort((a, b) => b[1].length - a[1].length)
+	const lanes = $derived.by<Lane[]>(() =>
+		data.actors
+			.map((a) => {
+				const items = a.incident_ids
+					.flatMap((id) => byId.get(id) ?? [])
+					.filter((it) => {
+						const d = dayNumber(it.date);
+						return d != null && d >= from;
+					});
+				return {
+					id: a.id,
+					items,
+					count: span === 'all' ? a.count : items.length,
+					href: `/atacantes/${a.id}`,
+					name: a.name,
+					logo: a.logo_path,
+					meta: actorTypeLabel(a.actor_type, l.lang),
+					tone: 'brand' as const
+				};
+			})
+			.filter((a) => a.items.length > 0)
+			.sort((a, b) => (b.count ?? b.items.length) - (a.count ?? a.items.length) || a.name.localeCompare(b.name))
 			.slice(0, 6)
-			.map(([id, items]) => ({
-				id,
-				items,
-				href: `/atacantes/${id}`,
-				name: items[0].actor ?? '—',
-				logo: logos.get(id) ?? null,
-				meta: actorTypeLabel(items[0].actor_type, l.lang),
-				tone: 'brand'
-			}));
-	});
+	);
 </script>
 
 <Section
@@ -77,9 +81,5 @@
 		{from}
 		{to}
 		months={span === '24m'}
-		hint={{
-			point: l.L('Haz clic en un punto para abrir el caso más reciente del grupo.', 'Click a dot to open the latest case in the group.'),
-			tap: l.L('Toca un punto para abrir el caso más reciente del grupo.', 'Tap a dot to open the latest case in the group.')
-		}}
 	/>
 </Section>

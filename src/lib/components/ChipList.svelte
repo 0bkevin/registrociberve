@@ -41,7 +41,7 @@
 			type="button"
 			onclick={() => (expanded = !expanded)}
 			aria-expanded={expanded}
-			aria-label={expanded ? lessLabel : moreLabel}
+			aria-label={expanded ? lessLabel : `${moreLabel}: +${hiddenCount}`}
 			class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-brand outline-none transition-colors hover:text-brand/80 focus-visible:ring-2 focus-visible:ring-ring/30 {toggleRadius} border border-border hover:border-brand/40"
 		>
 			{expanded ? lessLabel : `+${hiddenCount}`}
