@@ -24,7 +24,6 @@
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import type { ExposureBasis, ExposureUnit } from '$lib/exposure';
-	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
 	import { textLink } from '$lib/landing/helpers';
 	import { safeExternalUrl } from '$lib/security/url';
 	import { attackTechniqueUrl } from '$lib/taxonomy/crosswalks';
@@ -483,12 +482,6 @@
 				? `Compilado desde ${t.recent.sourceCount(sourceCount)}. Registro de ${fmtNum(record.share_stats.registry_total)} incidentes documentados.`
 				: `Compiled from ${t.recent.sourceCount(sourceCount)}. Registry of ${fmtNum(record.share_stats.registry_total)} documented incidents.`
 	}));
-	const socialImagePath = $derived(buildRecordSocialImagePath(shareImage));
-	const socialImageAlt = $derived(
-		lang === 'es'
-			? `Imagen social del incidente: ${shareTitle}`
-			: `Social image for incident: ${shareTitle}`
-	);
 	const incidentStructuredData = $derived.by<JsonLd[]>(() => {
 		const about: JsonLd[] = [
 			{ '@type': 'Thing', name: typeLabel(record.incident.incident_type, lang) }
@@ -588,8 +581,6 @@
 	description={seoDescription}
 	canonicalPath={canonicalPath}
 	type="article"
-	image={socialImagePath}
-	imageAlt={socialImageAlt}
 	locale={localeFor(lang)}
 	structuredData={incidentStructuredData}
 	robots={outsideRegistry ? 'noindex, follow' : undefined}

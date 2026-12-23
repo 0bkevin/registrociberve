@@ -10,8 +10,6 @@ type Dict = {
 	common: {
 		close: string;
 		pagination: string;
-		shareFootnote: string;
-		invalidShareImage: string;
 	};
 	nav: {
 		directory: string;
@@ -357,9 +355,7 @@ type Dict = {
 
 const es: Dict = {
 	common: {
-		close: 'Cerrar', pagination: 'Paginación',
-		shareFootnote: 'Registro público de incidentes de ciberseguridad en Venezuela.',
-		invalidShareImage: 'No se pudo generar la imagen con los datos proporcionados.'
+		close: 'Cerrar', pagination: 'Paginación'
 	},
 	nav: {
 		directory: 'Incidentes',
@@ -974,9 +970,7 @@ const es: Dict = {
 
 const en: Dict = {
 	common: {
-		close: 'Close', pagination: 'Pagination',
-		shareFootnote: 'Public registry of cybersecurity incidents in Venezuela.',
-		invalidShareImage: 'Unable to generate the image from the supplied data.'
+		close: 'Close', pagination: 'Pagination'
 	},
 	nav: {
 		directory: 'Incidents',

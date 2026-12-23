@@ -16,7 +16,6 @@
 	import RecordHero from '$lib/components/registry/RecordHero.svelte';
 	import type { IncidentCardData } from '$lib/components/registry/types';
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
-	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
 	import { safeExternalUrl } from '$lib/security/url';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, criticalityLabel, orgTypeLabel, sectorLabel, victimKindLabel } from '$lib/i18n';
@@ -240,12 +239,6 @@
 				? `Actividad registrada: ${activeRange}. Abre la ficha para ver contexto y casos vinculados.`
 				: `Recorded activity: ${activeRange}. Open the record for context and linked cases.`
 	}));
-	const socialImagePath = $derived(buildRecordSocialImagePath(shareImage));
-	const socialImageAlt = $derived(
-		lang === 'es'
-			? `Imagen social del objetivo: ${shareTitle}`
-			: `Social image for target: ${shareTitle}`
-	);
 	const victimStructuredData = $derived.by<JsonLd[]>(() => {
 		const items: JsonLd[] = [
 			createBreadcrumbJsonLd(page.url.origin, [
@@ -276,8 +269,6 @@
 	description={seoDescription}
 	canonicalPath={canonicalPath}
 	type="profile"
-	image={socialImagePath}
-	imageAlt={socialImageAlt}
 	locale={localeFor(lang)}
 	structuredData={victimStructuredData}
 />

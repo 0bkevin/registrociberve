@@ -106,9 +106,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		}
 	}
 
-	if (!event.url.pathname.startsWith('/imagen-compartir/')) {
-		response.headers.append('Vary', 'CF-IPCountry, Cookie');
-	}
+	response.headers.append('Vary', 'CF-IPCountry, Cookie');
 
 	for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
 		response.headers.set(name, value);

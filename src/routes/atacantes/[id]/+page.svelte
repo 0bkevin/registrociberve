@@ -16,7 +16,6 @@
 	import { LINKED_FACETS, LINKED_SORTS } from '$lib/components/registry/LinkedIncidents.svelte';
 	import RecordHero from '$lib/components/registry/RecordHero.svelte';
 	import type { IncidentCardData } from '$lib/components/registry/types';
-	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { actorFormLabel, actorTypeLabel, copy, motivationLabel, technicalDescriptorLabel } from '$lib/i18n';
 	import {
@@ -254,12 +253,6 @@
 				? `Perfil compilado desde ${fmtNum(summary.incident_count)} incidentes documentados y fuentes públicas.`
 				: `Profile compiled from ${fmtNum(summary.incident_count)} documented incidents and public sources.`
 	}));
-	const socialImagePath = $derived(buildRecordSocialImagePath(shareImage));
-	const socialImageAlt = $derived(
-		lang === 'es'
-			? `Imagen social del actor de amenaza: ${shareTitle}`
-			: `Social image for threat actor: ${shareTitle}`
-	);
 	const attackerStructuredData = $derived.by<JsonLd[]>(() => [
 		createBreadcrumbJsonLd(page.url.origin, [
 			{ name: 'RegistroCiberVE', path: '/' },
@@ -283,8 +276,6 @@
 	description={seoDescription}
 	canonicalPath={canonicalPath}
 	type="profile"
-	image={socialImagePath}
-	imageAlt={socialImageAlt}
 	locale={localeFor(lang)}
 	structuredData={attackerStructuredData}
 />
