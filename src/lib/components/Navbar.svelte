@@ -4,8 +4,8 @@
 	 * single shell, no page invents its own chrome). A dual-tone bar that floats
 	 * over the wine hero on the landing and reads on the neutral body everywhere
 	 * else. It auto-hides on a downward scroll and slides back the instant the user
-	 * scrolls up, solidifies once past the fold, and marks the active section with a
-	 * quiet pill. The search reads as a field but opens the global command palette
+	 * scrolls up, solidifies once past the fold, and marks the active section by
+	 * its stronger text color alone. The search reads as a field but opens the global command palette
 	 * (CommandSearch); the ⌘K / Ctrl+K / "/" shortcuts are bound there. Token-only
 	 * and bilingual.
 	 *
@@ -160,25 +160,17 @@
 					aria-current={under(l.href) ? 'page' : undefined}
 					aria-busy={pending ? 'true' : undefined}
 					class={[
-						'relative rounded-md px-2.5 py-2 text-[13px] tracking-tight whitespace-nowrap transition-colors outline-none focus-visible:ring-2 lg:px-3',
+						'rounded-md px-2.5 py-2 text-[13px] font-semibold tracking-tight whitespace-nowrap transition-colors outline-none focus-visible:ring-2 lg:px-3',
 						solid
 							? active || pending
-								? 'font-semibold text-foreground focus-visible:ring-ring'
-								: 'font-semibold text-muted-foreground hover:text-foreground focus-visible:ring-ring'
+								? 'text-foreground focus-visible:ring-ring'
+								: 'text-muted-foreground hover:text-foreground focus-visible:ring-ring'
 							: active || pending
-								? 'font-semibold text-hero-foreground focus-visible:ring-hero-foreground'
-								: 'font-semibold text-hero-muted hover:text-hero-foreground focus-visible:ring-hero-foreground'
+								? 'text-hero-foreground focus-visible:ring-hero-foreground'
+								: 'text-hero-muted hover:text-hero-foreground focus-visible:ring-hero-foreground'
 					]}
 				>
 					{l.label}
-					<span
-						class={[
-							'absolute bottom-0 left-1/2 size-[5px] -translate-x-1/2 rounded-full transition-[scale] duration-200 ease-[var(--ease-out)]',
-							solid ? 'bg-brand' : 'bg-hero-accent',
-							active || pending ? 'scale-100' : 'scale-0'
-						]}
-						aria-hidden="true"
-					></span>
 				</a>
 			{/each}
 		</nav>
