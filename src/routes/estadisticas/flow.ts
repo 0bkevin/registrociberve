@@ -16,7 +16,7 @@ export const NONE = ':none';
 
 export type FlowPath = Record<Dim, string> & { count: number };
 export type FlowNode = { dim: Dim; key: string; count: number };
-export type Flow = { nodes: Record<Dim, FlowNode[]>; paths: FlowPath[] };
+export type Flow = { nodes: Record<Dim, FlowNode[]>; paths: FlowPath[]; pairs: Map<string, number> };
 
 /** The most names a column holds before the rest go together. */
 const MOST = { actors: 8, sectors: 7, types: Infinity };
@@ -40,21 +40,30 @@ export function flowOf(data: Statistics, view: ActorView, most = MOST): Flow {
 	const sectorsOf = (i: Statistics['incidents'][number]) => [...new Set(i.sectors.length ? i.sectors.map((s) => (kept.has(s) ? s : REST)) : [REST])];
 
 	const paths = new Map<string, FlowPath>();
+	const pairs = new Map<string, number>();
 	const counts: Record<Dim, Map<string, number>> = { actor: new Map(), sector: new Map(), type: new Map() };
 	const add = (dim: Dim, key: string) => counts[dim].set(key, (counts[dim].get(key) ?? 0) + 1);
+	const addPair = (a: Dim, ak: string, b: Dim, bk: string) => {
+		const k = `${a}|${ak}|${b}|${bk}`;
+		pairs.set(k, (pairs.get(k) ?? 0) + 1);
+	};
 	for (const incident of data.incidents) {
 		const [actors, sectors] = [actorsOf(incident), sectorsOf(incident)];
 		for (const actor of actors) add('actor', actor);
 		for (const sector of sectors) add('sector', sector);
 		const type = types.has(incident.type) ? incident.type : REST;
 		add('type', type);
-		for (const actor of actors)
+		for (const actor of actors) {
+			addPair('actor', actor, 'type', type);
 			for (const sector of sectors) {
+				addPair('actor', actor, 'sector', sector);
 				const key = `${actor}|${sector}|${type}`;
 				const path = paths.get(key);
 				if (path) path.count++;
 				else paths.set(key, { actor, sector, type, count: 1 });
 			}
+		}
+		for (const sector of sectors) addPair('sector', sector, 'type', type);
 	}
 
 	// The largest first; what groups others, or says nothing, closes the column.
@@ -63,7 +72,25 @@ export function flowOf(data: Statistics, view: ActorView, most = MOST): Flow {
 		[...counts[dim]]
 			.map(([key, count]) => ({ dim, key, count }))
 			.sort((a, b) => last.indexOf(a.key) - last.indexOf(b.key) || b.count - a.count || a.key.localeCompare(b.key));
-	return { nodes: { actor: nodesOf('actor'), sector: nodesOf('sector'), type: nodesOf('type') }, paths: [...paths.values()] };
+	return { nodes: { actor: nodesOf('actor'), sector: nodesOf('sector'), type: nodesOf('type') }, paths: [...paths.values()], pairs };
+}
+
+/** Distinct incident count shared by one node and another in a different column. */
+export function flowPairCount(flow: Flow, a: Dim, ak: string, b: Dim, bk: string) {
+	const [first, second] = DIMS.indexOf(a) < DIMS.indexOf(b) ? [`${a}|${ak}`, `${b}|${bk}`] : [`${b}|${bk}`, `${a}|${ak}`];
+	return flow.pairs.get(`${first}|${second}`) ?? 0;
+}
+
+/** Leading named node in each other column for a followed node, counting each incident once. */
+export function flowTopOf(flow: Flow, own: Dim, key: string) {
+	return DIMS.filter((dim) => dim !== own).flatMap((dim) => {
+		const first = flow.nodes[dim]
+			.filter((n) => n.key !== REST && n.key !== NONE)
+			.map((n) => ({ dim, key: n.key, count: flowPairCount(flow, own, key, dim, n.key) }))
+			.filter((n) => n.count > 0)
+			.sort((a, b) => b.count - a.count || a.key.localeCompare(b.key))[0];
+		return first ? [first] : [];
+	});
 }
 
 export type Box = FlowNode & { x: number; y: number; h: number; center: number };

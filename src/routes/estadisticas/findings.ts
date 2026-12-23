@@ -278,7 +278,7 @@ export function findingsOf(data: Statistics, lang: Lang) {
 
 	function evidence() {
 		const out: string[] = [];
-		if (claimed) out.push(L(`${outOf(claimed)} ${claimed === 1 ? 'sigue' : 'siguen'} sin verificar.`, `${outOf(claimed)} remain unverified.`));
+		if (claimed) out.push(L(`${outOf(claimed)} ${claimed === 1 ? 'sigue' : 'siguen'} sin verificar.`, `${outOf(claimed)} ${claimed === 1 ? 'remains' : 'remain'} unverified.`));
 		const rates = levelsByType(data)
 			.filter((row) => row.count >= ENOUGH * 2 && row.type !== 'undetermined')
 			.map((row) => ({ ...row, confirmed: row.levels.get('confirmed') ?? 0 }))
