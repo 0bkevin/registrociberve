@@ -832,7 +832,7 @@
 	const labelsOpacity = $derived(clamp01((t - 0.82) / 0.18));
 </script>
 
-<Hero dotted={wordReady} bind:wordEl />
+<Hero dotted={wordReady} pointing={hover?.where === 'word'} bind:wordEl />
 
 <Rail>
 	<section bind:this={storyEl} class="story mx-auto max-w-6xl px-5 sm:px-6">

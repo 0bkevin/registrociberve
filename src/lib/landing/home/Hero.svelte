@@ -15,9 +15,12 @@
 
 	let {
 		dotted = false,
+		pointing = false,
 		wordEl = $bindable(null)
 	}: {
 		dotted?: boolean;
+		/** The pointer is on a dot, which opens its incident. */
+		pointing?: boolean;
 		wordEl?: HTMLElement | null;
 	} = $props();
 	const l = useLocale();
@@ -42,9 +45,9 @@
 	<div class="frame relative mx-auto flex h-full w-full max-w-6xl flex-col px-5 sm:px-6">
 		<h1 class="my-auto">
 			<span class="lead rise" style="--d: 60ms">{head.lead}</span>
-			<span bind:this={inlineEl} class="word"><span class="ink" class:dotted>{head.word}</span></span>
+			<span bind:this={inlineEl} class="word" class:pointing><span class="ink" class:dotted>{head.word}</span></span>
 		</h1>
-		<div bind:this={fieldEl} class="field" data-field aria-hidden="true"></div>
+		<div bind:this={fieldEl} class="field" class:pointing data-field aria-hidden="true"></div>
 
 		<div class="rise flex items-center justify-end" style="--d: 260ms">
 			<div class="actions flex w-full flex-col gap-1.5 md:w-auto md:flex-row-reverse md:items-center md:gap-7">
@@ -103,6 +106,14 @@
 	}
 	.ink.dotted {
 		clip-path: inset(-20% -4% -20% 104%);
+	}
+	.word,
+	.field {
+		cursor: default;
+	}
+	.word.pointing,
+	.field.pointing {
+		cursor: pointer;
 	}
 	.field {
 		display: none;
