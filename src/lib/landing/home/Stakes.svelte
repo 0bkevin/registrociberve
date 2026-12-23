@@ -7,7 +7,7 @@
 	 */
 	import { onMount } from 'svelte';
 
-	import { exposureTotals, roundAmount } from '$lib/exposure';
+	import { amountText, exposureTotals, roundAmount } from '$lib/exposure';
 	import type { LandingData, RegistryIncident } from '$lib/landing/types';
 	import { enter, pct, reveal } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
@@ -149,6 +149,10 @@
 				<p class="mt-3 max-w-[30rem] text-sm leading-relaxed text-muted-foreground">
 					{l.L('Un registro es una fila de datos, no una persona.', 'A record is a row of data, not a person.')}
 					{#if volume.claimed.distinct < volume.claimed.total}{l.L('Los reclamos que podrían repetir los mismos datos cuentan una sola vez.', 'Claims that may repeat the same data count only once.')}{/if}
+					{#if volume.claimed.incidents > 1}{l.L(
+							`Sin el mayor reclamo, de ${roundAmount(volume.claimed.largest, l.lang)}, quedan ${roundAmount(volume.claimed.withoutLargest, l.lang)}.`,
+							`Without the largest claim, of ${roundAmount(volume.claimed.largest, l.lang)}, ${roundAmount(volume.claimed.withoutLargest, l.lang)} remain.`
+						)}{/if}
 				</p>
 			</div>
 			<div {@attach reveal(70)}>
@@ -158,7 +162,7 @@
 						<div class="flex items-baseline justify-between gap-6 border-b border-border py-4 last:border-b-0">
 							<dt class="min-w-0 text-[15px] leading-snug text-foreground">{label}</dt>
 							<dd class="tnum shrink-0 text-right">
-								<span class="block text-xl font-bold tracking-[-0.03em] text-foreground">{roundAmount(of.total, l.lang)}</span>
+								<span class="block text-xl font-bold tracking-[-0.03em] text-foreground">{of.unit === 'records' ? roundAmount(of.total, l.lang) : amountText(of.total, of.unit, l.lang)}</span>
 								<span class="block text-[13px] text-muted-foreground">{cases(of.incidents)}</span>
 							</dd>
 						</div>

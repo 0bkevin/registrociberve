@@ -14,6 +14,7 @@ export type ExposureUnit = 'records' | 'people' | 'accounts' | 'files';
 export type Exposed = {
 	basis: ExposureBasis;
 	amount: number;
+	unit: ExposureUnit;
 	/** Incidents of the same group may hold the same data. */
 	group: string | null;
 };
@@ -22,21 +23,39 @@ export type ExposureTotal = {
 	total: number;
 	/** With only the largest incident of each group. */
 	distinct: number;
+	/** The largest amount, and `distinct` without that incident. */
+	largest: number;
+	withoutLargest: number;
 	median: number;
+	/** What is counted: only one incident can keep its unit, since people of several may be the same. */
+	unit: ExposureUnit;
 };
+
+/** The sum with only the largest amount of each group. */
+function withoutRepeats(rows: Exposed[]) {
+	const largest = new Map<string, number>();
+	let total = 0;
+	for (const { group, amount } of rows) {
+		if (group) largest.set(group, Math.max(largest.get(group) ?? 0, amount));
+		else total += amount;
+	}
+	return [...largest.values()].reduce((n, a) => n + a, total);
+}
 
 export function exposureTotals(incidents: { exposed: Exposed[] }[]): Record<ExposureBasis, ExposureTotal> {
 	const totalOf = (basis: ExposureBasis): ExposureTotal => {
 		const rows = incidents.flatMap((i) => i.exposed.filter((e) => e.basis === basis));
-		const amounts = rows.map((r) => r.amount).sort((a, b) => a - b);
-		const largest = new Map<string, number>();
-		for (const { group, amount } of rows) if (group) largest.set(group, Math.max(largest.get(group) ?? 0, amount));
+		rows.sort((a, b) => a.amount - b.amount);
+		const amounts = rows.map((r) => r.amount);
 		const middle = Math.floor(amounts.length / 2);
 		return {
 			incidents: rows.length,
 			total: amounts.reduce((n, a) => n + a, 0),
-			distinct: rows.reduce((n, r) => n + (r.group ? 0 : r.amount), 0) + [...largest.values()].reduce((n, a) => n + a, 0),
-			median: amounts.length % 2 ? amounts[middle] : amounts.length ? Math.round((amounts[middle - 1] + amounts[middle]) / 2) : 0
+			distinct: withoutRepeats(rows),
+			largest: amounts.at(-1) ?? 0,
+			withoutLargest: withoutRepeats(rows.slice(0, -1)),
+			median: amounts.length % 2 ? amounts[middle] : amounts.length ? Math.round((amounts[middle - 1] + amounts[middle]) / 2) : 0,
+			unit: rows.length === 1 ? rows[0].unit : 'records'
 		};
 	};
 	return { claimed: totalOf('claimed'), counted: totalOf('counted'), confirmed: totalOf('confirmed') };
@@ -48,8 +67,14 @@ export function roundAmount(n: number, lang: Lang) {
 	return new Intl.NumberFormat(locale, n < 1e6 ? {} : { notation: 'compact', compactDisplay: 'long', maximumSignificantDigits: 3 }).format(n);
 }
 
+const UNIT_NAMES: Record<ExposureUnit, Record<Lang, [one: string, many: string]>> = {
+	records: { es: ['registro', 'registros'], en: ['record', 'records'] },
+	people: { es: ['persona', 'personas'], en: ['person', 'people'] },
+	accounts: { es: ['cuenta', 'cuentas'], en: ['account', 'accounts'] },
+	files: { es: ['archivo', 'archivos'], en: ['file', 'files'] }
+};
+
 /** The same with its unit: Spanish says "598 millones de registros" but "30.000 registros". */
-export function recordsText(n: number, lang: Lang) {
-	if (lang === 'en') return `${roundAmount(n, lang)} ${n === 1 ? 'record' : 'records'}`;
-	return `${roundAmount(n, lang)}${n < 1e6 ? '' : ' de'} ${n === 1 ? 'registro' : 'registros'}`;
+export function amountText(n: number, unit: ExposureUnit, lang: Lang) {
+	return `${roundAmount(n, lang)}${lang === 'es' && n >= 1e6 ? ' de' : ''} ${UNIT_NAMES[unit][lang][n === 1 ? 0 : 1]}`;
 }

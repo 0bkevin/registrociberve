@@ -4,7 +4,7 @@
  * sentence must hold for any filter: a clause that no longer says anything
  * (one type left, no actors, too few cases) is dropped.
  */
-import { exposureTotals, recordsText, roundAmount } from '$lib/exposure';
+import { amountText, exposureTotals, roundAmount } from '$lib/exposure';
 import { evidenceLevelLabel, formatNumber, sectorLabel, typeLabel } from '$lib/i18n';
 import type { Statistics } from '$lib/server/statistics';
 import type { Lang } from '$lib/ui';
@@ -316,13 +316,20 @@ export function findingsOf(data: Statistics, lang: Lang) {
 		if (claimed.incidents)
 			out.push(
 				L(
-					`En ${incidents(claimed.incidents)} se reclama una cantidad: ${claimed.incidents === 1 ? '' : 'suman '}${recordsText(claimed.total, lang)}${claimed.distinct < claimed.total ? `, o ${roundAmount(claimed.distinct, lang)} si solo se cuenta una vez lo que podría repetirse` : ''}.`,
-					`${incidents(claimed.incidents)} ${claimed.incidents === 1 ? 'claims' : 'claim'} an amount: ${recordsText(claimed.total, lang)}${claimed.incidents === 1 ? '' : ' in all'}${claimed.distinct < claimed.total ? `, or ${roundAmount(claimed.distinct, lang)} if what may be repeated is counted once` : ''}.`
+					`En ${incidents(claimed.incidents)} se reclama una cantidad: ${claimed.incidents === 1 ? '' : 'suman '}${amountText(claimed.total, claimed.unit, lang)}${claimed.distinct < claimed.total ? `, o ${roundAmount(claimed.distinct, lang)} si solo se cuenta una vez lo que podría repetirse` : ''}.`,
+					`${incidents(claimed.incidents)} ${claimed.incidents === 1 ? 'claims' : 'claim'} an amount: ${amountText(claimed.total, claimed.unit, lang)}${claimed.incidents === 1 ? '' : ' in all'}${claimed.distinct < claimed.total ? `, or ${roundAmount(claimed.distinct, lang)} if what may be repeated is counted once` : ''}.`
+				)
+			);
+		if (claimed.incidents > 1)
+			out.push(
+				L(
+					`El mayor reclamo es de ${roundAmount(claimed.largest, lang)}; sin él quedan ${roundAmount(claimed.withoutLargest, lang)}.`,
+					`The largest claim is ${roundAmount(claimed.largest, lang)}; without it, ${roundAmount(claimed.withoutLargest, lang)} remain.`
 				)
 			);
 		out.push(
 			confirmed.incidents
-				? L(`Lo confirmado son ${recordsText(confirmed.total, lang)}, en ${incidents(confirmed.incidents)}.`, `What is confirmed is ${recordsText(confirmed.total, lang)}, in ${incidents(confirmed.incidents)}.`)
+				? L(`Lo confirmado son ${amountText(confirmed.total, confirmed.unit, lang)}, en ${incidents(confirmed.incidents)}.`, `What is confirmed is ${amountText(confirmed.total, confirmed.unit, lang)}, in ${incidents(confirmed.incidents)}.`)
 				: L('Ninguna cantidad está confirmada.', 'No amount is confirmed.')
 		);
 		return { ...totals, text: out.join(' ') };

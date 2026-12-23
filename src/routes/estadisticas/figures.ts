@@ -3,7 +3,7 @@
  * title, the sentence that goes with it and its data as a
  * table. All of it follows the filters.
  */
-import { EXPOSURE_BASES, roundAmount } from '$lib/exposure';
+import { amountText, EXPOSURE_BASES, roundAmount, type ExposureTotal } from '$lib/exposure';
 import { actorTypeLabel, assetTypeLabel, EVIDENCE_LEVELS, evidenceLevelLabel, formatNumber, sectorLabel, typeLabel } from '$lib/i18n';
 import { localizedPath } from '$lib/seo';
 import type { Statistics } from '$lib/server/statistics';
@@ -195,12 +195,13 @@ export function figuresOf(data: Statistics, lang: Lang) {
 		counted: L('Contado por un tercero que tuvo los datos', 'Counted by a third party that had the data'),
 		confirmed: L('Confirmado por el afectado', 'Confirmed by the affected party')
 	};
-	const withIncidents = (amount: number, n: number) => (n ? `${roundAmount(amount, lang)} · ${incCount(n)}` : '0');
+	const withIncidents = ({ total, incidents, unit }: ExposureTotal) =>
+		incidents ? `${unit === 'records' ? roundAmount(total, lang) : amountText(total, unit, lang)} · ${incCount(incidents)}` : '0';
 	const volumeRows: RankRow[] = [
-		{ label: basisNames.claimed, value: volume.claimed.total, shown: withIncidents(volume.claimed.total, volume.claimed.incidents) },
+		{ label: basisNames.claimed, value: volume.claimed.total, shown: withIncidents(volume.claimed) },
 		{ label: L('Reclamado, contando una vez lo que podría repetirse', 'Claimed, counting once what may be repeated'), value: volume.claimed.distinct, shown: roundAmount(volume.claimed.distinct, lang) },
-		{ label: basisNames.counted, value: volume.counted.total, shown: withIncidents(volume.counted.total, volume.counted.incidents) },
-		{ label: basisNames.confirmed, value: volume.confirmed.total, shown: withIncidents(volume.confirmed.total, volume.confirmed.incidents) }
+		{ label: basisNames.counted, value: volume.counted.total, shown: withIncidents(volume.counted) },
+		{ label: basisNames.confirmed, value: volume.confirmed.total, shown: withIncidents(volume.confirmed) }
 	];
 	const statements = L('Que no conste un comunicado no prueba que no exista.', 'No statement on record does not prove there was none.');
 
@@ -288,8 +289,8 @@ export function figuresOf(data: Statistics, lang: Lang) {
 			),
 			empty: !EXPOSURE_BASES.some((basis) => volume[basis].incidents),
 			table: () => [
-				[L('Según', 'According to'), count, L('Registros', 'Records'), L('Sin posibles repeticiones', 'Without possible repeats'), L('Mediana', 'Median')],
-				...EXPOSURE_BASES.map((basis) => [basisNames[basis], volume[basis].incidents, volume[basis].total, volume[basis].distinct, volume[basis].median])
+				[L('Según', 'According to'), count, L('Registros', 'Records'), L('Sin posibles repeticiones', 'Without possible repeats'), L('Sin posibles repeticiones ni la cifra mayor', 'Without possible repeats or the largest amount'), L('Mediana', 'Median')],
+				...EXPOSURE_BASES.map((basis) => [basisNames[basis], volume[basis].incidents, volume[basis].total, volume[basis].distinct, volume[basis].withoutLargest, volume[basis].median])
 			]
 		},
 		responseTypes: { empty: !rows.officialByType.length, note: rows.officialByType.length < allOfficialTypes ? L(`Solo tipos con ${ENOUGH} incidentes o más.`, `Only types with ${ENOUGH} incidents or more.`) : undefined, caveat: statements, title: L('Comunicados oficiales por tipo de incidente', 'Official statements by incident type'), finding: findings.response(), table: rated(type, rows.officialByType) },
