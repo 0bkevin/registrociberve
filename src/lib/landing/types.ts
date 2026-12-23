@@ -5,6 +5,7 @@
  * components can import these types without pulling server-only code into the
  * browser bundle.
  */
+import type { Exposed } from '$lib/exposure';
 
 export type RecentIncident = {
 	id: string;
@@ -70,9 +71,8 @@ export type RegistryIncident = {
 	exfil_claimed: boolean | null;
 	exfil_confirmed: boolean | null;
 	service_disrupted: boolean | null;
-	/** As claimed or reported in the sources, not independently verified. */
-	records: number | null;
-	people: number | null;
+	/** How much data, by who gives the amount. */
+	exposed: Exposed[];
 };
 
 export type RegistryEvidence = { category: string; confidence: string; count: number };
@@ -120,7 +120,6 @@ export type LandingData = {
 	actors: RegistryActor[];
 	targets: RegistryTarget[];
 	repeatStats: RepeatVictimStats;
-	exposedDataTypes: CountRow[];
 	evidence: RegistryEvidence[];
 	publishers: RegistryPublisher[];
 };

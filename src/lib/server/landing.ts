@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 
 import { createDb, dbSql as sql } from '$lib/server/db';
+import { exposedOfIncident } from '$lib/server/exposure';
 import type {
 	CountRow,
 	LandingData,
@@ -14,7 +15,7 @@ import type {
 	RepeatVictimStats,
 	SummaryRow
 } from '$lib/landing/types';
-import { fieldRef, hashSource, translateRefs } from '$lib/server/translation';
+import { fieldRef, translateRefs } from '$lib/server/translation';
 import type { Lang } from '$lib/ui';
 
 type MonthRow = { year: number | null; month: number | null; count: number };
@@ -39,7 +40,6 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 			actors,
 			targets,
 			[repeatStats],
-			exposedDataTypes,
 			evidence,
 			publishers
 		] = await Promise.all([
@@ -167,8 +167,7 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					im.exfiltration_claimed AS exfil_claimed,
 					im.exfiltration_confirmed AS exfil_confirmed,
 					im.service_disrupted,
-					im.exposed_record_count AS records,
-					im.affected_person_count AS people
+					${exposedOfIncident} AS exposed
 				FROM main_registry_incidents i
 				LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
 				LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
@@ -261,13 +260,6 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 					) AS incidents_on_repeat_victims
 				FROM counts
 			`),
-			connection.db.execute<CountRow>(sql`
-				SELECT elem AS label, count(DISTINCT incident_id)::int AS count
-				FROM registry_incident_impacts, jsonb_array_elements_text(exposed_data_types) AS elem
-				GROUP BY 1
-				ORDER BY count DESC, label ASC
-				LIMIT 8
-			`),
 			connection.db.execute<RegistryEvidence>(sql`
 				SELECT source_category::text AS category, confidence_level::text AS confidence, count(*)::int AS count
 				FROM registry_incident_evidence_sources
@@ -312,14 +304,6 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 						recordId: incident.id,
 						fieldName: 'title'
 					})
-				),
-				...exposedDataTypes.map((row) =>
-					fieldRef(row, 'label', {
-						context: 'Exposed data type statistics label',
-						recordType: 'term',
-						recordId: 'exposed_data_types',
-						fieldName: hashSource(row.label)
-					})
 				)
 			],
 			platform
@@ -343,7 +327,6 @@ export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform
 				victims_3_plus: 0,
 				incidents_on_repeat_victims: 0
 			},
-			exposedDataTypes,
 			evidence,
 			publishers
 		};
