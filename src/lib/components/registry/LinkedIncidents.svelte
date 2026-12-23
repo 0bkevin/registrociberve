@@ -182,7 +182,8 @@
 		}
 		.year {
 			position: sticky;
-			top: 5rem;
+			top: calc(var(--nav) + 1rem);
+			transition: top 300ms var(--ease-out);
 			align-self: start;
 			padding-block: 1.35rem 0;
 		}

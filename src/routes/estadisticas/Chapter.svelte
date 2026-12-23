@@ -83,7 +83,8 @@
 		}
 		.chapter:not(.wide) header {
 			position: sticky;
-			top: 9rem;
+			top: calc(var(--nav) + 5rem);
+			transition: top 300ms var(--ease-out);
 			align-self: start;
 		}
 		.wide {

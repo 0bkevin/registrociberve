@@ -451,7 +451,8 @@
 		}
 		.month {
 			position: sticky;
-			top: 5.5rem;
+			top: calc(var(--nav) + 1.5rem);
+			transition: top 300ms var(--ease-out);
 			align-self: start;
 			flex-direction: column;
 			gap: 0;
