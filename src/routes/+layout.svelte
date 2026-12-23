@@ -24,6 +24,14 @@
 	// brand-forward shell. Every other surface uses the shared Navbar + Footer below.
 	const bareShell = $derived(page.url.pathname === '/');
 
+	// Pages that open on a wine field, where the bar floats as it does on the
+	// landing. An incident's field is wine only when the incident is confirmed.
+	const opensOnWine = $derived(
+		!page.error &&
+			(['/atacantes/[id]', '/victimas/[id]', '/campanas/[id]'].includes(page.route.id ?? '') ||
+				(page.route.id === '/incidentes/[id]' && page.data.record?.incident.evidence_level === 'confirmed'))
+	);
+
 	// When no theme cookie is set, app.html resolves the theme from the OS
 	// preference before paint, so the applied <html> class can differ from the
 	// server-seeded value. Reconcile the reactive state to what's actually on the
@@ -67,7 +75,7 @@
 	{@render children()}
 {:else}
 	<div class="flex min-h-screen flex-col">
-		<Navbar />
+		<Navbar wine={opensOnWine} />
 		<div class="flex-1">
 			{@render children()}
 		</div>
