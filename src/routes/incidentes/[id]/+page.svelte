@@ -16,7 +16,7 @@
 	import IncidentTimeline from '$lib/components/registry/IncidentTimeline.svelte';
 	import OtherParties from '$lib/components/registry/OtherParties.svelte';
 	import RecordHero from '$lib/components/registry/RecordHero.svelte';
-	import RecordNav from '$lib/components/registry/RecordNav.svelte';
+	import SectionNav from '$lib/components/registry/SectionNav.svelte';
 	import RecordSection from '$lib/components/registry/RecordSection.svelte';
 	import SourceList, { byOrigin, type RecordSource } from '$lib/components/registry/SourceList.svelte';
 	import type { IncidentCardData } from '$lib/components/registry/types';
@@ -666,7 +666,7 @@
 			</dl>
 		{/snippet}
 	</RecordHero>
-	<RecordNav {sections} />
+	<SectionNav {sections} label={L('Partes de la ficha', 'Parts of the record')} />
 
 	<div class="mx-auto max-w-6xl px-5 sm:px-6">
 		{#if outsideRegistry}

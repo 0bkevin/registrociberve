@@ -73,7 +73,7 @@
 			<ActorSkyline actors={data.attackers} {shown} />
 		{/snippet}
 		{#snippet head()}
-			<div class="sticky top-16 z-10 hidden h-9 grid-cols-[2.75rem_13rem_minmax(0,1fr)_9.5rem_7.25rem] items-center gap-x-4 border-b border-border bg-background lg:grid">
+			<div class="sticky top-(--nav) z-10 transition-[top] duration-300 ease-[var(--ease-out)] motion-reduce:transition-none hidden h-9 grid-cols-[2.75rem_13rem_minmax(0,1fr)_9.5rem_7.25rem] items-center gap-x-4 border-b border-border bg-background lg:grid">
 				<span class="col-span-2"></span>
 				<YearAxis {years} />
 			</div>

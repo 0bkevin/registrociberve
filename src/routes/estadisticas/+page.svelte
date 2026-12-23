@@ -12,6 +12,7 @@
 	import EmptyState from '$lib/components/registry/EmptyState.svelte';
 	import FilterChips from '$lib/components/registry/FilterChips.svelte';
 	import PageHeader from '$lib/components/registry/PageHeader.svelte';
+	import SectionNav from '$lib/components/registry/SectionNav.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { createBreadcrumbJsonLd, localeFor, localizedPath } from '$lib/seo';
 	import Chapter from './Chapter.svelte';
@@ -23,7 +24,6 @@
 	import FilterPanel from './FilterPanel.svelte';
 	import { monthsOf, peaksOf } from './findings';
 	import type { FigureName } from './names';
-	import SectionBar from './SectionBar.svelte';
 	import { chipsOf, countOf, EVERYTHING, paramsOf, periodOf, selectionOf, type Selection } from './selection';
 	import { holdFrames, releaseFrames } from './steady';
 
@@ -143,25 +143,25 @@
 		{/if}
 	</PageHeader>
 
-	<div class="mt-8 sm:mt-10">
-		<SectionBar sections={chapters}>
-			<div class="hidden lg:block"><DateRangeFilter from={selection.from} to={selection.to} {lang} onchange={setPageRange} /></div>
-			<button
-				type="button"
-				class={[
-					'tap inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm font-medium outline-none transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring',
-					activeFilterCount ? 'border-brand/50 bg-brand/8' : 'border-input'
-				]}
-				aria-haspopup="dialog"
-				onclick={() => (filtersOpen = true)}
-			>
-				<SlidersHorizontal class="size-4" aria-hidden="true" />
-				{t.filters}
-				<!-- The slot is always there, so the count never pushes the date range. -->
-				<span class={['tnum -mr-1 flex size-5 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground', !activeFilterCount && 'invisible']}>{activeFilterCount}</span>
-			</button>
-		</SectionBar>
-	</div>
+	<!-- Straight in the page: inside a wrapper it would have nothing to stick along. -->
+	<div class="h-8 sm:h-10"></div>
+	<SectionNav sections={chapters} label={L('Secciones de la página', 'Page sections')}>
+		<div class="hidden lg:block"><DateRangeFilter from={selection.from} to={selection.to} {lang} onchange={setPageRange} /></div>
+		<button
+			type="button"
+			class={[
+				'tap inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm font-medium outline-none transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring',
+				activeFilterCount ? 'border-brand/50 bg-brand/8' : 'border-input'
+			]}
+			aria-haspopup="dialog"
+			onclick={() => (filtersOpen = true)}
+		>
+			<SlidersHorizontal class="size-4" aria-hidden="true" />
+			{t.filters}
+			<!-- The slot is always there, so the count never pushes the date range. -->
+			<span class={['tnum -mr-1 flex size-5 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground', !activeFilterCount && 'invisible']}>{activeFilterCount}</span>
+		</button>
+	</SectionNav>
 
 	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 	<div bind:this={figures} onclickcapture={notePressed} {@attach releaseFrames} class={['mx-auto max-w-6xl px-5 transition-opacity duration-200 sm:px-6', refreshing && 'opacity-50']} aria-busy={refreshing}>

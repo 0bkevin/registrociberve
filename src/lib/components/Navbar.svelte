@@ -91,10 +91,9 @@
 			else if (delta < -6) hidden = false;
 			lastY = y;
 			readWine();
-			if (overHero) {
-				// Lets pinned charts on small screens make room for the bar.
-				document.documentElement.dataset.nav = hidden || y < 80 ? 'hidden' : 'shown';
-			}
+			// What sticks to the top follows the bar (`--nav`), and the pinned charts
+			// of the landing make room for it.
+			document.documentElement.dataset.nav = hidden || (overHero && y < 80) ? 'hidden' : 'shown';
 			ticking = false;
 		};
 		const onScroll = () => {
