@@ -1,4 +1,6 @@
 <script lang="ts">
+	import type { Attachment } from 'svelte/attachments';
+
 	import { cn } from '$lib/utils';
 	import { sanitizeEntityLogoPath } from '$lib/share/entityLogoPath';
 
@@ -24,6 +26,20 @@
 	}: Props = $props();
 
 	let failed = $state(false);
+
+	// Bound after mount instead of with `onerror`, which the server would print as
+	// an inline handler that the CSP blocks. Covers images that failed before it.
+	const watchFailure: Attachment<HTMLImageElement> = (img) => {
+		const fail = () => (failed = true);
+		img.addEventListener('error', fail);
+		if (img.complete && img.naturalWidth === 0) {
+			// Either it failed already or it is lazy and pending: ask again.
+			const probe = new Image();
+			probe.onerror = fail;
+			probe.src = img.src;
+		}
+		return () => img.removeEventListener('error', fail);
+	};
 
 	const imageSrc = $derived(src && !failed ? sanitizeEntityLogoPath(src) : null);
 	const initials = $derived.by(() => {
@@ -84,7 +100,7 @@
 			decoding="async"
 			draggable="false"
 			class="size-full object-contain"
-			onerror={() => (failed = true)}
+			{@attach watchFailure}
 		/>
 	{:else}
 		<span class={cn('max-w-full truncate', size === 'xs' ? 'tracking-normal' : 'px-1')}>{initials}</span>
