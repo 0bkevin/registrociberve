@@ -24,7 +24,7 @@ type MonthRow = { year: number | null; month: number | null; count: number };
  * Loads the complete homepage payload in a single parallel batch over the
  * scoped public registry views (`main_registry_incidents` and friends).
  */
-export async function loadLandingData(lang: Lang = 'es', platform?: App.Platform | null): Promise<LandingData> {
+export async function loadLandingData(lang: Lang, platform?: App.Platform | null): Promise<LandingData> {
 	const connection = createDb(platform);
 
 	try {
