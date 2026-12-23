@@ -343,7 +343,7 @@
 								{#if group.year}<span class="tnum font-medium text-muted-foreground">{group.year}</span>{/if}
 							</h2>
 						{/if}
-						<ul class="space-y-3.5">
+						<ul class="space-y-2 sm:space-y-3.5">
 							{#each group.items as card (card.id)}
 								<li><IncidentCard incident={card} heading={group.month ? 'h3' : 'h2'} /></li>
 							{/each}
@@ -352,9 +352,9 @@
 				{/each}
 			</div>
 		{:else if isLoading}
-			<ul class="mt-8 space-y-3.5" aria-label={td.loadingMore}>
+			<ul class="mt-8 space-y-2 sm:space-y-3.5" aria-label={td.loadingMore}>
 				{#each { length: 5 }, i (i)}
-					<li class="h-[13.5rem] rounded-[14px] border border-border bg-muted/40 motion-safe:animate-pulse"></li>
+					<li class="h-32 rounded-[14px] sm:h-[13.5rem] border border-border bg-muted/40 motion-safe:animate-pulse"></li>
 				{/each}
 			</ul>
 		{:else if !loadError}
@@ -396,16 +396,24 @@
 
 <style>
 	.group-row {
-		padding-top: 2rem;
+		padding-top: 1.5rem;
 	}
 	.month {
 		display: flex;
 		align-items: baseline;
 		gap: 0.45rem;
-		margin-bottom: 1rem;
+		margin-bottom: 0.7rem;
 		font-size: 1.25rem;
 		font-weight: 700;
 		letter-spacing: -0.03em;
+	}
+	@media (min-width: 640px) {
+		.group-row {
+			padding-top: 2rem;
+		}
+		.month {
+			margin-bottom: 1rem;
+		}
 	}
 	@media (min-width: 1080px) {
 		.dated {

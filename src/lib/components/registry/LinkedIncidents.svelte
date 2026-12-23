@@ -110,7 +110,7 @@
 		{/if}
 
 		{#if visible.length}
-			<ul class="space-y-3.5">
+			<ul class="space-y-2 sm:space-y-3.5">
 				{#each visible as incident (incident.id)}<li><IncidentCard {incident} {omit} heading="h3" /></li>{/each}
 			</ul>
 			<div class="mt-10">

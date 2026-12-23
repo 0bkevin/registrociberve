@@ -7,6 +7,9 @@
 	 * Ink follows evidence: confirmed covers are solid wine, corroborated ones
 	 * tinted, claims only outlined, disputed ones hatched. The badge always says
 	 * it in words. `omit` drops the side the page is already about.
+	 *
+	 * On a phone it is a compact row: the cover narrows to a band, and the target
+	 * is left to the title, which nearly always names it.
 	 */
 
 	import EntityMark from '$lib/components/EntityMark.svelte';
@@ -54,9 +57,9 @@
 	</span>
 
 	<span class="body">
-		<span class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-			<span class="text-[13px] font-semibold text-brand">{typeLabel(incident.type, l.lang)}</span>
-			<EvidenceBadge level={incident.evidence} lang={l.lang} />
+		<span class="head">
+			<span class="type">{typeLabel(incident.type, l.lang)}</span>
+			<span class="level"><EvidenceBadge level={incident.evidence} lang={l.lang} /></span>
 		</span>
 		<svelte:element this={heading} class="title" lang={incident.untranslated?.title ? 'es' : undefined}>{incident.title ?? l.L('Incidente sin título', 'Untitled incident')}</svelte:element>
 		{#if incident.description}
@@ -65,7 +68,7 @@
 
 		<span class="foot">
 			{#if omit !== 'actor'}
-				<span class="party">
+				<span class="party" class:unknown={!incident.actor?.name}>
 					{#if incident.actor?.name}
 						<EntityMark name={incident.actor.name} src={incident.actor.logo} size="sm" tone="brand" />
 					{:else}
@@ -79,7 +82,7 @@
 			{/if}
 			{#if !omit}<span class="thread" class:open={!incident.actor?.name} aria-hidden="true"></span>{/if}
 			{#if omit !== 'victim'}
-				<span class="party">
+				<span class="party" class:second={!omit}>
 					<EntityMark name={incident.victim?.name} src={incident.victim?.logo} size="sm" />
 					<span class="min-w-0">
 						<span class="role">{incident.victim?.sector ? sectorLabel(incident.victim.sector, l.lang) : l.t.recent.target}</span>
@@ -106,8 +109,9 @@
 		position: relative;
 		display: grid;
 		overflow: hidden;
+		grid-template-columns: 4.25rem minmax(0, 1fr);
 		border: 1px solid var(--border);
-		border-radius: 14px;
+		border-radius: 12px;
 		background: var(--card);
 		outline: none;
 		transition:
@@ -137,28 +141,30 @@
 	.cover {
 		position: relative;
 		display: flex;
+		flex-direction: column;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1rem;
+		gap: 0.5rem;
 		overflow: hidden;
-		padding: 0.8rem 1.1rem;
+		padding: 0.7rem 0.4rem 0.75rem;
 		background: var(--paper);
 		color: var(--ink);
 	}
 	.date {
 		position: relative;
-		display: flex;
-		align-items: baseline;
-		gap: 0.45rem;
+		text-align: center;
 		color: var(--foreground);
 	}
 	.day {
-		font-size: 2rem;
+		display: block;
+		font-size: 1.5rem;
 		font-weight: 750;
 		letter-spacing: -0.05em;
 	}
 	.month {
-		font-size: 13px;
+		display: block;
+		margin-top: 0.15rem;
+		font-size: 11px;
 		font-weight: 600;
 		white-space: nowrap;
 		color: color-mix(in oklch, var(--foreground) 45%, var(--muted-foreground));
@@ -170,23 +176,50 @@
 		color: var(--hero-muted);
 	}
 	.cover :global(.motif) {
-		width: 3.25rem;
+		width: 2.1rem;
 		flex-shrink: 0;
 		transition: transform 420ms var(--ease-out);
 	}
 
 	.body {
-		display: flex;
+		display: grid;
 		min-width: 0;
-		flex-direction: column;
-		padding: 1rem 1.1rem 1.05rem;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		grid-template-rows: auto 1fr auto;
+		align-items: center;
+		column-gap: 0.55rem;
+		padding: 0.65rem 0.75rem 0.7rem;
+	}
+	.head,
+	.foot {
+		display: contents;
+	}
+	.type {
+		grid-column: 1 / span 2;
+		grid-row: 1;
+		font-size: 12.5px;
+		font-weight: 600;
+		line-height: 1.3;
+		color: var(--brand);
+	}
+	.level {
+		display: flex;
+		grid-column: 1;
+		grid-row: 3;
 	}
 	.title {
-		margin-top: 0.55rem;
-		font-size: 1.125rem;
+		display: -webkit-box;
+		grid-column: 1 / -1;
+		align-self: start;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		margin-block: 0.25rem 0.5rem;
+		font-size: 15px;
 		font-weight: 650;
-		line-height: 1.28;
-		letter-spacing: -0.022em;
+		line-height: 1.3;
+		letter-spacing: -0.015em;
 		text-wrap: pretty;
 		color: var(--foreground);
 		transition: color 150ms ease;
@@ -199,16 +232,11 @@
 		line-height: 1.55;
 		color: var(--muted-foreground);
 	}
-	.foot {
-		display: grid;
-		gap: 0.7rem;
-		margin-top: 1rem;
-	}
 	.party {
 		display: flex;
 		min-width: 0;
 		align-items: center;
-		gap: 0.65rem;
+		gap: 0.4rem;
 	}
 	.role,
 	.name {
@@ -223,7 +251,7 @@
 		color: var(--muted-foreground);
 	}
 	.name {
-		font-size: 13.5px;
+		font-size: 12.5px;
 		font-weight: 600;
 		line-height: 1.35;
 		color: var(--foreground);
@@ -243,7 +271,9 @@
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
-		font-size: 12.5px;
+		grid-column: 3;
+		grid-row: 1;
+		font-size: 12px;
 		font-weight: 500;
 		white-space: nowrap;
 		color: var(--muted-foreground);
@@ -266,6 +296,39 @@
 		transform: scale(0.995);
 	}
 
+	@media (max-width: 767px) {
+		.dots {
+			display: none;
+		}
+	}
+	@media (max-width: 639px) {
+		.second,
+		.unknown {
+			display: none;
+		}
+		.party {
+			grid-column: 2 / -1;
+			grid-row: 3;
+		}
+		.party > :global(:first-child) {
+			width: 1.25rem;
+			height: 1.25rem;
+			border-radius: 5px;
+			padding: 0;
+			font-size: 8px;
+			letter-spacing: 0;
+		}
+		.party > :global(:first-child > span) {
+			overflow: visible;
+			padding: 0;
+		}
+		.role {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			clip-path: inset(50%);
+		}
+	}
 	@media (min-width: 640px) {
 		.summary {
 			display: -webkit-box;
@@ -275,34 +338,47 @@
 			line-clamp: 2;
 		}
 	}
-	@media (min-width: 768px) {
+	@media (min-width: 640px) {
 		.card {
-			grid-template-columns: 9.5rem minmax(0, 1fr);
+			grid-template-columns: clamp(7.75rem, 20vw, 9.5rem) minmax(0, 1fr);
+			border-radius: 14px;
 		}
 		.cover {
-			flex-direction: column;
 			align-items: flex-start;
+			gap: 1rem;
 			padding: 1.15rem 1.15rem 1.2rem;
 		}
 		.date {
-			display: block;
+			text-align: left;
 		}
 		.day {
-			display: block;
 			font-size: 2.9rem;
 		}
 		.month {
-			display: block;
 			margin-top: 0.5rem;
+			font-size: 13px;
 		}
 		.cover :global(.motif) {
 			width: 5.6rem;
 		}
 		.body {
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
 			padding: 1.15rem 1.4rem 1.2rem;
 		}
+		.head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0.75rem;
+		}
+		.type {
+			font-size: 13px;
+		}
 		.title {
-			margin-top: 0.5rem;
+			display: block;
+			margin-block: 0.5rem 0;
 			max-width: 46ch;
 			font-size: 1.4rem;
 			line-height: 1.22;
@@ -317,10 +393,14 @@
 		}
 		.party {
 			flex: 0 1 auto;
+			gap: 0.65rem;
 		}
 		.party:first-child:not(:last-child) {
 			max-width: 40%;
 			flex-shrink: 0;
+		}
+		.name {
+			font-size: 13.5px;
 		}
 		.thread {
 			position: relative;
@@ -359,6 +439,7 @@
 		.sources {
 			margin-left: auto;
 			padding-left: 0.75rem;
+			font-size: 12.5px;
 		}
 	}
 	@media (hover: hover) and (pointer: fine) {
