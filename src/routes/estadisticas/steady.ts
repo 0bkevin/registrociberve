@@ -25,11 +25,11 @@ export function firstRows<T>(rows: T[], limit: number, isOn: (row: T) => boolean
 const FRAMES = '[data-frame]';
 
 /**
- * Called right before new data is drawn: every figure keeps at least the
- * height it had. The returned function runs once it is drawn and leaves
+ * Called right before new data is drawn: every figure, and every row whose
+ * text can change, keeps at least the height it had. The returned function runs once it is drawn and leaves
  * what was `pressed`, or the figure being read, where it was on screen.
  */
-export function holdFrames(root: HTMLElement, pressed: Element | null) {
+export function holdFrames(root: HTMLElement, pressed: Element | null, scroller: Element | Window = window) {
 	const frames = [...root.querySelectorAll<HTMLElement>(FRAMES)];
 	const boxes = new Map(frames.map((frame) => [frame, frame.getBoundingClientRect()]));
 	for (const [frame, { height }] of boxes) if (height) frame.style.minHeight = `${height}px`;
@@ -52,7 +52,7 @@ export function holdFrames(root: HTMLElement, pressed: Element | null) {
 		const anchor = anchors.find(({ node }) => node.isConnected);
 		if (!anchor) return;
 		const moved = anchor.node.getBoundingClientRect().top - anchor.top;
-		if (Math.abs(moved) > 0.5) scrollBy({ top: moved, behavior: 'instant' });
+		if (Math.abs(moved) > 0.5) scroller.scrollBy({ top: moved, behavior: 'instant' });
 	};
 }
 

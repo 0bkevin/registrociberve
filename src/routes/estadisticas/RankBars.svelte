@@ -54,7 +54,7 @@
 {#if rows.length}
 	<ul class="-mx-2.5">
 		{#each visible as row (row.label)}
-			<li class="flex items-center">
+			<li class="flex items-center" data-frame>
 				<button type="button" class="row" disabled={!row.filter} aria-pressed={row.filter ? isOn(row) : undefined} onclick={() => onpick(row)}>
 					{#if row.glyph}<TypeGlyph type={row.glyph} class="w-7 shrink-0 text-brand" />{/if}
 					{#if row.mark}<EntityMark name={row.mark.name} src={row.mark.logo} size="sm" />{/if}

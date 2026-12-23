@@ -67,7 +67,7 @@
 	</div>
 	{#each list.rows as row (row.key)}
 		{@const on = isOn(row)}
-		<div class="row" class:on class:zero={!row.count} class:plain={!row.glyph}>
+		<div class="row" class:on class:zero={!row.count} class:plain={!row.glyph} data-frame>
 			<button type="button" class="name" aria-pressed={on} onclick={() => onpick({ filters: [{ param, values: on ? [] : [row.key] }] })}>
 				{#if row.glyph}<TypeGlyph type={row.glyph} class="w-8 shrink-0 text-brand" />{/if}
 				<span class="min-w-0">
