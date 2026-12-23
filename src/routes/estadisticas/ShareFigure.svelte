@@ -1,6 +1,6 @@
 <script lang="ts">
 	/** Shares one figure as it is seen: a link to it with its filters, its picture or its data. */
-	import { flushSync, getAllContexts, mount, unmount } from 'svelte';
+	import { getAllContexts } from 'svelte';
 	import { page } from '$app/state';
 
 	import { useLocale } from '$lib/landing/locale.svelte';
@@ -20,21 +20,10 @@
 		return `${page.url.origin}/estadisticas?${params}`;
 	}
 
-	/** Every picture is 2400 by 1350, the landscape a feed shows whole. */
-	const [WIDTH, HEIGHT, SCALE] = [1280, 720, 1.875];
 	async function picture() {
 		// Only whoever shares a picture downloads what draws it.
-		const [{ default: ShareCard }, { rasterize }] = await Promise.all([import('./ShareCard.svelte'), import('./rasterize')]);
-		const target = document.createElement('div');
-		const card = mount(ShareCard, { target, context, props: { name, drawn, selection, view, link: link(), site: page.url.host } });
-		try {
-			flushSync();
-			const element = target.querySelector('article');
-			if (!element) throw new Error('nothing to draw');
-			return await rasterize(element, WIDTH, HEIGHT, SCALE);
-		} finally {
-			unmount(card);
-		}
+		const [{ default: ShareCard }, { pictureOf }] = await Promise.all([import('./ShareCard.svelte'), import('$lib/share/picture')]);
+		return pictureOf(ShareCard, { name, drawn, selection, view, link: link() }, context);
 	}
 	async function copyImage() {
 		const image = picture();

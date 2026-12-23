@@ -5,6 +5,10 @@
  * picture as a desktop. It cannot load anything either: fonts and images go in
  * as data.
  */
+import { flushSync, mount, unmount, type Component } from 'svelte';
+
+/** Every picture is 2400 by 1350, the landscape a feed shows whole. */
+const [WIDTH, HEIGHT, SCALE] = [1280, 720, 1.875];
 
 const asData = async (url: string) => {
 	const response = await fetch(url);
@@ -82,8 +86,21 @@ function fit(part: HTMLElement) {
 	}
 }
 
-/** The element as a PNG of `width` by `height`, drawn `scale` times as large. */
-export async function rasterize(element: HTMLElement, width: number, height: number, scale: number): Promise<Blob> {
+/** A component built on `ShareFrame`, as a PNG. */
+export async function pictureOf<Props extends Record<string, unknown>>(component: Component<Props>, props: Props, context: Map<unknown, unknown>) {
+	const target = document.createElement('div');
+	const card = mount(component, { target, context, props });
+	try {
+		flushSync();
+		const element = target.querySelector('article');
+		if (!element) throw new Error('nothing to draw');
+		return await rasterize(element);
+	} finally {
+		unmount(card);
+	}
+}
+
+async function rasterize(element: HTMLElement): Promise<Blob> {
 	styles ??= readStyles();
 	const { linked, embedded } = await styles.catch((error) => {
 		styles = undefined;
@@ -92,7 +109,7 @@ export async function rasterize(element: HTMLElement, width: number, height: num
 
 	// Zoomed instead of stretched afterwards, so that edges and dots fall on whole
 	// pixels of the picture. Laid out first in a document of its size.
-	const [w, h] = [Math.round(width * scale), Math.round(height * scale)];
+	const [w, h] = [WIDTH * SCALE, HEIGHT * SCALE];
 	const frame = document.createElement('iframe');
 	frame.setAttribute('aria-hidden', 'true');
 	frame.tabIndex = -1;
@@ -109,12 +126,17 @@ export async function rasterize(element: HTMLElement, width: number, height: num
 		await Promise.all(
 			[...card.querySelectorAll('img')].map(async (image) => {
 				image.loading = 'eager';
-				image.src = image.src.startsWith('data:') ? image.src : await asData(new URL(image.getAttribute('src') ?? '', document.baseURI).href);
+				if (image.src.startsWith('data:')) return;
+				try {
+					image.src = await asData(new URL(image.getAttribute('src') ?? '', document.baseURI).href);
+				} catch {
+					image.remove(); // A logo that does not arrive should not cost the picture.
+				}
 			})
 		);
 		doc.body.style.margin = '0';
 		const zoomed = doc.createElement('div');
-		zoomed.style.cssText = `width:${width}px;height:${height}px;zoom:${scale}`;
+		zoomed.style.cssText = `width:${WIDTH}px;height:${HEIGHT}px;zoom:${SCALE}`;
 		zoomed.append(card);
 		doc.body.append(zoomed);
 		await doc.fonts.load('400 16px "Inter Variable"', 'Año');
