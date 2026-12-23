@@ -28,7 +28,7 @@ import {
 	attackTechniqueUrl
 } from '$lib/taxonomy/crosswalks';
 
-export const DATASET_SCHEMA_VERSION = '2026-12-22';
+export const DATASET_SCHEMA_VERSION = '2026-12-23';
 
 function groupBy<T>(items: T[], key: (item: T) => string) {
 	const groups = new Map<string, T[]>();
@@ -52,6 +52,9 @@ export function buildDatasetJson(rows: RegistryExportRows, siteUrl = REGISTRY_SI
 	const attackersByIncident = groupBy(rows.incidentAttackers, (r) => r.incident_id);
 	const campaignsByIncident = groupBy(rows.incidentCampaigns, (r) => r.incident_id);
 	const incidentsByCampaign = groupBy(rows.incidentCampaigns, (r) => r.campaign_id);
+
+	const impactByIncident = new Map(rows.impacts.map((r) => [r.incident_id, r]));
+	const exposureByIncident = groupBy(rows.exposure, (r) => r.incident_id);
 
 	const attackerById = new Map(rows.attackers.map((a) => [a.id, a]));
 	const campaignById = new Map(rows.campaigns.map((c) => [c.id, c]));
@@ -108,6 +111,21 @@ export function buildDatasetJson(rows: RegistryExportRows, siteUrl = REGISTRY_SI
 				source_id: tech.source_id,
 				url: attackTechniqueUrl(tech.attack_id)
 			})),
+			exposure: {
+				theft_claimed: impactByIncident.get(incident.id)?.theft_claimed ?? null,
+				confirmed: impactByIncident.get(incident.id)?.exposure_confirmed ?? null,
+				figures: (exposureByIncident.get(incident.id) ?? []).map((f) => ({
+					basis: f.basis,
+					unit: f.unit,
+					amount: f.amount,
+					in_total: f.in_total,
+					overlap_group: f.overlap_group,
+					evidence_location: f.evidence_location,
+					evidence_quote: f.evidence_quote,
+					source_id: f.source_id,
+					note: f.note
+				}))
+			},
 			victims: victims.map((v) => ({
 				id: v.victim_id,
 				url: `${siteUrl}/victimas/${v.victim_id}`,
@@ -233,6 +251,9 @@ export const CSV_COLUMNS = [
 	'all_assets',
 	'attack_tactics',
 	'attack_techniques',
+	'theft_claimed',
+	'exposure_confirmed',
+	'exposure_figures',
 	'victims',
 	'victim_sectors',
 	'victim_stix_sectors',
@@ -253,6 +274,7 @@ export function csvCell(value: string | number | null | undefined): string {
 	return str;
 }
 
+const flagCell = (value: boolean | null | undefined) => (value == null ? null : String(value));
 const jsonListCell = (values: readonly (string | null)[]) => JSON.stringify(values);
 
 export function buildDatasetCsv(rows: RegistryExportRows, siteUrl = REGISTRY_SITE_URL): string {
@@ -264,6 +286,8 @@ export function buildDatasetCsv(rows: RegistryExportRows, siteUrl = REGISTRY_SIT
 	const attackersByIncident = groupBy(rows.incidentAttackers, (r) => r.incident_id);
 	const campaignsByIncident = groupBy(rows.incidentCampaigns, (r) => r.incident_id);
 	const campaignById = new Map(rows.campaigns.map((c) => [c.id, c]));
+	const impactByIncident = new Map(rows.impacts.map((r) => [r.incident_id, r]));
+	const exposureByIncident = groupBy(rows.exposure, (r) => r.incident_id);
 
 	const lines = [CSV_COLUMNS.join(',')];
 
@@ -314,6 +338,11 @@ export function buildDatasetCsv(rows: RegistryExportRows, siteUrl = REGISTRY_SIT
 			all_assets: jsonListCell(assets.map((a) => a.asset_type)),
 			attack_tactics: jsonListCell(unique(techniques.map((t) => t.tactic))),
 			attack_techniques: jsonListCell(unique(techniques.map((t) => t.attack_id))),
+			theft_claimed: flagCell(impactByIncident.get(inc.id)?.theft_claimed),
+			exposure_confirmed: flagCell(impactByIncident.get(inc.id)?.exposure_confirmed),
+			exposure_figures: JSON.stringify(
+				(exposureByIncident.get(inc.id) ?? []).map(({ basis, unit, amount, in_total, overlap_group }) => ({ basis, unit, amount, in_total, overlap_group }))
+			),
 			victims: jsonListCell(victims.map((v) => v.name ?? v.victim_id)),
 			victim_sectors: jsonListCell(victims.map((v) => v.sector)),
 			victim_stix_sectors: jsonListCell(victimStix),

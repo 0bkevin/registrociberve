@@ -15,6 +15,8 @@ import {
 	type ExportAttacker,
 	type ExportCampaign,
 	type ExportClassification,
+	type ExportExposureFigure,
+	type ExportImpact,
 	type ExportIncident,
 	type ExportIncidentAttacker,
 	type ExportIncidentCampaign,
@@ -35,6 +37,8 @@ export {
 	type ExportAttacker,
 	type ExportCampaign,
 	type ExportClassification,
+	type ExportExposureFigure,
+	type ExportImpact,
 	type ExportIncident,
 	type ExportIncidentAttacker,
 	type ExportIncidentCampaign,
@@ -67,6 +71,8 @@ async function queryRows(platform?: App.Platform | null): Promise<RegistryExport
 			incidentAttackers,
 			assets,
 			techniques,
+			impacts,
+			exposure,
 			campaigns,
 			incidentCampaigns
 		] = await Promise.all([
@@ -205,6 +211,23 @@ async function queryRows(platform?: App.Platform | null): Promise<RegistryExport
 				FROM registry_incident_attack_techniques
 				ORDER BY incident_id, attack_id, tactic
 			`),
+			db.execute<ExportImpact>(sql`
+				SELECT
+					incident_id::text AS incident_id,
+					exfiltration_claimed AS theft_claimed,
+					exfiltration_confirmed AS exposure_confirmed,
+					${ts(sql`updated_at`)} AS updated_at
+				FROM registry_incident_impacts
+				ORDER BY incident_id
+			`),
+			db.execute<ExportExposureFigure>(sql`
+				SELECT
+					incident_id::text AS incident_id, basis, unit, amount::float8 AS amount, in_total, overlap_group,
+					source_id::text AS source_id, evidence_location, evidence_quote, note,
+					${ts(sql`updated_at`)} AS updated_at
+				FROM registry_incident_exposure_figures
+				ORDER BY incident_id, basis, unit
+			`),
 			db.execute<ExportCampaign>(sql`
 				SELECT
 					c.id::text AS id,
@@ -239,6 +262,8 @@ async function queryRows(platform?: App.Platform | null): Promise<RegistryExport
 			incidentAttackers,
 			assets,
 			techniques,
+			impacts,
+			exposure,
 			campaigns: campaigns.map((row) => ({ ...row, aliases: stringArray(row.aliases) })),
 			incidentCampaigns
 		};
