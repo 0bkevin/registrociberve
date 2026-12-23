@@ -1,0 +1,321 @@
+{
+	"figures": [
+		{
+			"incident_id": "vecert-profitbi-captainzap-claim-2026-12-12",
+			"reason": "The listing gives 1,666 companies. FONA (23,706) and CIEA (1,188) code companies as records, so this one does too.",
+			"figures": [
+				{
+					"basis": "claimed",
+					"amount": 1666,
+					"unit": "records",
+					"evidence_location": "description",
+					"source_id": null,
+					"quote": "1,666 COMPANIES",
+					"in_total": true,
+					"note": "Records of companies, not persons."
+				}
+			]
+		},
+		{
+			"incident_id": "guaicaipuro-claim-2026-09-14",
+			"reason": "JSON objects are records and PDFs are files, as in the Crespo claim by the same actor. Adding both as records counted documents as records.",
+			"figures": [
+				{
+					"basis": "claimed",
+					"amount": 42809,
+					"unit": "records",
+					"evidence_location": "description",
+					"source_id": null,
+					"quote": "42.809 JSON y 141.440 PDF",
+					"in_total": true,
+					"note": "JSON objects, not persons."
+				},
+				{
+					"basis": "claimed",
+					"amount": 141440,
+					"unit": "files",
+					"evidence_location": "description",
+					"source_id": null,
+					"quote": "42.809 JSON y 141.440 PDF",
+					"in_total": true,
+					"note": null
+				}
+			]
+		},
+		{
+			"incident_id": "IV20FXUkmhOG8ktTpCCmv",
+			"reason": "The 6,930 tuples were detected while preparing the record; no source names who counted them, so there is no third-party count.",
+			"figures": [
+				{
+					"basis": "claimed",
+					"amount": 11000,
+					"unit": "records",
+					"evidence_location": "source",
+					"source_id": "PG7LluRlOKcjAcj1VhhtV",
+					"quote": "más de 11.000 datos clasificados del CNE, SEBIN y DGCIM",
+					"in_total": false,
+					"note": "Covers CNE, SEBIN and DGCIM together; the DGCIM part is not given."
+				}
+			]
+		},
+		{
+			"incident_id": "5xd-GbXZCXHIOY7XjyAU0",
+			"reason": "The fifteen linked files were opened while preparing the record; no source states that amount, and the quote that carried it does not contain the figure.",
+			"figures": []
+		},
+		{
+			"incident_id": "zQ-WNupgcJNafnEQ5mj8X",
+			"reason": "The seller separates the size of the source (5 to 10 million) from what was taken (about 5 million). The figure is what was taken.",
+			"figures": [
+				{
+					"basis": "counted",
+					"amount": 4000000,
+					"unit": "records",
+					"evidence_location": "source",
+					"source_id": "audit-row249-vesinfiltro-report",
+					"quote": "more than four million records",
+					"in_total": true,
+					"note": null
+				},
+				{
+					"basis": "counted",
+					"amount": 3250000,
+					"unit": "people",
+					"evidence_location": "source",
+					"source_id": "audit-row249-vesinfiltro-report",
+					"quote": "at least 3,250,000 people",
+					"in_total": true,
+					"note": null
+				},
+				{
+					"basis": "claimed",
+					"amount": 5000000,
+					"unit": "records",
+					"evidence_location": "source",
+					"source_id": "audit-row249-darkwebinformer-x",
+					"quote": "about 5 million extracted",
+					"in_total": true,
+					"note": "The seller estimates 5 to 10 million in total and says that about five million were extracted."
+				}
+			]
+		}
+	],
+	"theft": [
+		{
+			"incident_id": "iG5c-PpJ63AE7o-JqR5e1",
+			"claimed": null,
+			"confirmed": null,
+			"reason": "A listing on an extortion site does not by itself say that data were taken: no tracker reports data, a sample, a size or a text about them."
+		},
+		{
+			"incident_id": "LgLyuj0rXfmED2tutNLiZ",
+			"claimed": null,
+			"confirmed": null,
+			"reason": "A listing on an extortion site does not by itself say that data were taken: no tracker reports data, a sample, a size or a text about them."
+		},
+		{
+			"incident_id": "1FsLg8H5Atweongg5j7wV",
+			"claimed": null,
+			"confirmed": null,
+			"reason": "The listing says \"Not yet published\" and 0 %; no source says which data, or that any were taken."
+		},
+		{
+			"incident_id": "GmGA6k4ecCgd-iqERNEr6",
+			"claimed": null,
+			"confirmed": null,
+			"reason": "A listing on an extortion site does not by itself say that data were taken: no tracker reports data, a sample, a size or a text about them."
+		},
+		{
+			"incident_id": "ok0hkugef_sg0tJv6QCs0",
+			"claimed": null,
+			"confirmed": null,
+			"reason": "A listing on an extortion site does not by itself say that data were taken: no tracker reports data, a sample, a size or a text about them."
+		},
+		{
+			"incident_id": "8rjZaXN-JdXtSEG_Kd5jp",
+			"claimed": null,
+			"confirmed": null,
+			"reason": "A listing on an extortion site does not by itself say that data were taken: no tracker reports data, a sample, a size or a text about them."
+		},
+		{
+			"incident_id": "91NlaY9zG5I1e1Hnjleqm",
+			"claimed": null,
+			"confirmed": null,
+			"reason": "A listing on an extortion site does not by itself say that data were taken: no tracker reports data, a sample, a size or a text about them."
+		},
+		{
+			"incident_id": "u7ljGln6-R5Ofk7VVcVJG",
+			"claimed": null,
+			"confirmed": null,
+			"reason": "The clone asked for personal data, but no source says that anybody submitted it or that data were collected."
+		}
+	],
+	"overlap_groups": [
+		{
+			"id": "identity",
+			"label": {
+				"es": "Identidad nacional: SAIME, CNE y Patria",
+				"en": "National identity: SAIME, CNE and Patria"
+			},
+			"reason": "All of them describe the same people: citizens and foreigners in the identity, electoral or Patria registers. Several of the largest claims would each cover the whole population.",
+			"incident_ids": [
+				"saime-claim-2026-08-21",
+				"saime-foreign-ids-2026-08",
+				"vecert-saime-biometric-ransomware-2026-11-29",
+				"bolipuertos-saime-28-30m-2026-08",
+				"y3gqgb0mfajM5DddGQAF4",
+				"venezuelan-citizens-36m-2026-01-27",
+				"vecert-psuv-cne-saime-consolidation-2026-12-01",
+				"patria-claim-2026-09-02",
+				"DyWzqbdc8diOkObs8RI_z",
+				"Hfe-CbghBy43rhmmfR1mw"
+			]
+		},
+		{
+			"id": "intt",
+			"label": {
+				"es": "Conductores y vehículos (INTT)",
+				"en": "Drivers and vehicles (INTT)"
+			},
+			"reason": "Licences, vehicles and users of the same institute. Two offers give the same 788,000, and the records say that their relation to one another is unknown.",
+			"incident_ids": [
+				"intt-40m-records-claim-2023-08-25",
+				"vecert-intt-alexg4cvv2-claim-2026-11-23",
+				"intt-blackhex-vehicle-registry-claim-2026-12-22",
+				"intt-claim-2025-11-29",
+				"mSbWQM0bLBm_nDhFKDGFT",
+				"kalir-intt-registry-offer-2026-10-02"
+			]
+		},
+		{
+			"id": "seniat",
+			"label": {
+				"es": "Contribuyentes (SENIAT)",
+				"en": "Taxpayers (SENIAT)"
+			},
+			"reason": "Two claims about the same taxpayer register.",
+			"incident_ids": [
+				"cn6r31fd9pAfncxYnCb30",
+				"IrP50tiPyqlt8YMmHyZoh"
+			]
+		},
+		{
+			"id": "military",
+			"label": {
+				"es": "Personal militar",
+				"en": "Military personnel"
+			},
+			"reason": "Staff lists of the same armed forces, offered by several actors; two records describe redistribution of one set.",
+			"incident_ids": [
+				"rPyrjUP4sQsDUrxICc576",
+				"bGTC2o7fJirGLxWk_LbO4",
+				"vecert-milicia-dbhunter-x293-claim-2026-12-09",
+				"ddw-milicia-35k-sale-claim-2026-10-18",
+				"vecert-military-unc6783-data-claim-2026-11-09",
+				"0kku5JSXz6cQz0XuoRoAD",
+				"560eMcWQgGkFvLRncyAXL",
+				"Yb_FnBUQT8m13YftC7m1L",
+				"followup-armada-revelations-database-offer-2026-10-11"
+			]
+		},
+		{
+			"id": "education",
+			"label": {
+				"es": "Nómina de Educación (MPPE)",
+				"en": "Education payroll (MPPE)"
+			},
+			"reason": "The same payroll: 392,286 records in June and 392,288 in November.",
+			"incident_ids": [
+				"tu67M26YKuaan8PUYVc5t",
+				"education-400k-claim-2026-07-20",
+				"vecert-mppe-gordonfreeman-offer-2026-11-14"
+			]
+		},
+		{
+			"id": "credicard",
+			"label": {
+				"es": "Tarjetas de crédito (Credicard)",
+				"en": "Credit cards (Credicard)"
+			},
+			"reason": "Two offers with the same 270,000 and similar sellers, and an earlier one with the same kind of data.",
+			"incident_ids": [
+				"sHT52nWrOjrrm_Y6wGYHT",
+				"venezuela-creditcard-270k-claim-2026-09-17",
+				"I6lWDrc43DlisHCs75Nvd"
+			]
+		},
+		{
+			"id": "kfc",
+			"label": {
+				"es": "Clientes de KFC",
+				"en": "KFC customers"
+			},
+			"reason": "Three offers of customers and orders of the same company.",
+			"incident_ids": [
+				"aNllpBe1_T6ztaV7wCyzg",
+				"kfc-malconguerra2-claim-2026-10-13",
+				"kfc-vleakz-claim-2026-07-20"
+			]
+		},
+		{
+			"id": "credix",
+			"label": {
+				"es": "Clientes de Credix",
+				"en": "Credix customers"
+			},
+			"reason": "The records say that the relation between the offers is unknown.",
+			"incident_ids": [
+				"W-il9FSVwlPWd8kJoAUUm",
+				"credix-sale-claim-2026-07-29"
+			]
+		},
+		{
+			"id": "digitel",
+			"label": {
+				"es": "Clientes de Digitel",
+				"en": "Digitel customers"
+			},
+			"reason": "Two claims about subscribers of the same operator.",
+			"incident_ids": [
+				"qTsNEjBgSvQruOcZPuepR",
+				"Wsjt1BbW2PvA7Ck3Ue65K"
+			]
+		},
+		{
+			"id": "movistar",
+			"label": {
+				"es": "Clientes de Movistar",
+				"en": "Movistar customers"
+			},
+			"reason": "Two claims about subscribers of the same operator; a monitor compared them without proving that they are one set.",
+			"incident_ids": [
+				"zQ-WNupgcJNafnEQ5mj8X",
+				"W4lrlzhOG90zuhbxGMPr5"
+			]
+		},
+		{
+			"id": "sunacoop",
+			"label": {
+				"es": "Cooperativas (SUNACOOP)",
+				"en": "Cooperatives (SUNACOOP)"
+			},
+			"reason": "SINCOOP is a system of SUNACOOP; the two claims give 55,050 and 58,153 records.",
+			"incident_ids": [
+				"GMfAVkM-T9cyrjGY_Sf4T",
+				"0C95VXPGeZUF9-KR3umCV"
+			]
+		},
+		{
+			"id": "inces",
+			"label": {
+				"es": "INCES",
+				"en": "INCES"
+			},
+			"reason": "Two claims about the same institute.",
+			"incident_ids": [
+				"inces-j1nx5-data-sale-2026-06-24",
+				"YAgw_eo4-h0swB4zTV7no"
+			]
+		}
+	]
+}
