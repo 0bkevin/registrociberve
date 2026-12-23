@@ -333,5 +333,5 @@ site calls it "exposición confirmada por el afectado o una autoridad", not thef
 This is stricter than `data_disclosure = Yes` in VERIS, which only needs some
 indication that an outsider accessed the data, whoever reports it.
 
-The three bases and the overlap groups are the registry's own: no standard says
-how to add up data that are only claimed to be stolen.
+The three bases and the overlap groups are the registry's own: no standard was
+found for adding up data that are only claimed to be stolen.

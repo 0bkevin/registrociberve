@@ -60,8 +60,8 @@ not that they were extracted.
    it; no person has coded or reviewed these figures, and the agreement above is
    not a measure of reliability between human coders.
 
-No standard says how to add up data that are only claimed to be stolen. The three
-bases and the overlap groups are the registry's own. What they take from others:
+No standard was found for adding up data that are only claimed to be stolen. The
+three bases and the overlap groups are the registry's own. What they take from others:
 
 - Privacy Rights Clearinghouse counts, for each event, the largest amount
   reported, warns that its figures are exposures and not unique people, and
