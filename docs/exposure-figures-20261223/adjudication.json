@@ -316,6 +316,42 @@
 				"inces-j1nx5-data-sale-2026-06-24",
 				"YAgw_eo4-h0swB4zTV7no"
 			]
+		},
+		{
+			"id": "cantv",
+			"label": {
+				"es": "Clientes de CANTV",
+				"en": "CANTV customers"
+			},
+			"reason": "Two claims about subscribers of the same operator, as in Digitel and Movistar.",
+			"incident_ids": [
+				"ndyqDVosKyKbue15tMLH5",
+				"p5tNkLSwcRYS-w5hhzwqy"
+			]
+		},
+		{
+			"id": "bcv",
+			"label": {
+				"es": "Banco Central de Venezuela",
+				"en": "Central Bank of Venezuela"
+			},
+			"reason": "Two claims about the same institution. The later one does not say which system its records come from.",
+			"incident_ids": [
+				"YG6r6aiURg85ffqxLrVbe",
+				"vecert-bcv-10k-db-claim-2026-12-06"
+			]
+		},
+		{
+			"id": "cpnb",
+			"label": {
+				"es": "Policía Nacional Bolivariana (CPNB)",
+				"en": "National Police (CPNB)"
+			},
+			"reason": "The same actor claims staff data of the same force twice. The second amount stays out of the totals in any case.",
+			"incident_ids": [
+				"W1NaT2JPiU9DW5LfA4FpZ",
+				"X6OzPo3gmSFVO9vjcVjrQ"
+			]
 		}
 	]
 }

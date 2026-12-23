@@ -382,7 +382,7 @@
 			"quote": "102,000 information lines",
 			"in_total": true,
 			"note": null,
-			"overlap_group": null
+			"overlap_group": "cpnb"
 		},
 		{
 			"incident_id": "W4lrlzhOG90zuhbxGMPr5",
@@ -418,7 +418,7 @@
 			"quote": "153.5K JSON information",
 			"in_total": false,
 			"note": "The dossier says that the actor's 153.5K of 'JSON information' has no validated counting unit.",
-			"overlap_group": null
+			"overlap_group": "cpnb"
 		},
 		{
 			"incident_id": "Y30st5avYxNuYezJU1Xs-",
@@ -454,7 +454,7 @@
 			"quote": "186,500 records",
 			"in_total": true,
 			"note": null,
-			"overlap_group": null
+			"overlap_group": "bcv"
 		},
 		{
 			"incident_id": "Yb_FnBUQT8m13YftC7m1L",
@@ -1030,7 +1030,7 @@
 			"quote": "6 million CANTV data",
 			"in_total": true,
 			"note": "The image shows a truncated 89 KB file next to the claim.",
-			"overlap_group": null
+			"overlap_group": "cantv"
 		},
 		{
 			"incident_id": "nx4NOkggZBo1YjurOQKWj",
@@ -1054,7 +1054,7 @@
 			"quote": "7,500 users",
 			"in_total": true,
 			"note": "The same subscribers are counted within the records.",
-			"overlap_group": null
+			"overlap_group": "cantv"
 		},
 		{
 			"incident_id": "p5tNkLSwcRYS-w5hhzwqy",
@@ -1066,7 +1066,7 @@
 			"quote": "7.5K Personal Data 4K Data OLT GPON",
 			"in_total": true,
 			"note": "Sum of two parts: 7,500 subscriber and 4,000 OLT/GPON device entries.",
-			"overlap_group": null
+			"overlap_group": "cantv"
 		},
 		{
 			"incident_id": "patria-claim-2026-09-02",
@@ -1318,7 +1318,7 @@
 			"quote": "~10.400 registros",
 			"in_total": true,
 			"note": null,
-			"overlap_group": null
+			"overlap_group": "bcv"
 		},
 		{
 			"incident_id": "vecert-ciea-xvst-claim-2026-11-20",

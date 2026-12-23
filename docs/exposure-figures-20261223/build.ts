@@ -26,8 +26,8 @@ const decided = (await Bun.file(`${dir}/adjudication.json`).json()) as Adjudicat
 
 const db = await PGlite.create({ loadDataDir: new Blob([await Bun.file(snapshot).arrayBuffer()]) });
 const rows = async <T>(sql: string) => (await db.query<T>(sql)).rows;
-const incidents = await rows<Omit<Dossier, 'sources'> & { claimed: boolean | null; confirmed: boolean | null }>(`
-	SELECT i.id, i.description, m.impact_description AS impact, m.exfiltration_claimed AS claimed, m.exfiltration_confirmed AS confirmed
+const incidents = await rows<Omit<Dossier, 'sources'> & { level: string; claimed: boolean | null; confirmed: boolean | null }>(`
+	SELECT i.id, i.evidence_level AS level, i.description, m.impact_description AS impact, m.exfiltration_claimed AS claimed, m.exfiltration_confirmed AS confirmed
 	FROM main_registry_incidents i LEFT JOIN incident_impacts m ON m.incident_id = i.id`);
 const sources = await rows<{ incident_id: string; source_id: string; title: string | null; claims: unknown[] | null; relevance: string | null }>(`
 	SELECT incident_id, id AS source_id, title, supported_claims AS claims, relevance_explanation AS relevance FROM registry_incident_evidence_sources`);
@@ -77,7 +77,7 @@ await Bun.write(`${dir}/figures.json`, JSON.stringify(result, null, '\t') + '\n'
 /** The figure that stands for an incident: its largest one that is not a number of files. */
 const standing = (basis: string) => {
 	const amounts = new Map<string, number>();
-	for (const f of result.figures) if (f.basis === basis && f.unit !== 'files' && f.in_total) amounts.set(f.incident_id, Math.max(amounts.get(f.incident_id) ?? 0, f.amount));
+	for (const f of result.figures) if (f.basis === basis && f.unit !== 'files' && f.in_total && byId.get(f.incident_id)?.level !== 'disputed') amounts.set(f.incident_id, Math.max(amounts.get(f.incident_id) ?? 0, f.amount));
 	const values = [...amounts.values()].sort((a, b) => a - b);
 	const largest = new Map<string, number>();
 	for (const [id, amount] of amounts) largest.set(groups.get(id) ?? id, Math.max(largest.get(groups.get(id) ?? id) ?? 0, amount));
