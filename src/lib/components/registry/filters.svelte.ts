@@ -2,6 +2,7 @@ import { untrack } from 'svelte';
 import { browser } from '$app/environment';
 import { afterNavigate, replaceState } from '$app/navigation';
 import { page as pageState } from '$app/state';
+import { rememberList } from './trail';
 
 /**
  * Search, multi-select facets, order and page of a list filtered in the
@@ -21,6 +22,7 @@ export class ListFilters<F extends string, S extends string> {
 		this.#sort = $state(sorts[0]);
 		this.#read();
 		afterNavigate(() => this.#read());
+		rememberList();
 		$effect(() => {
 			const query = this.#query();
 			const timer = setTimeout(() => {

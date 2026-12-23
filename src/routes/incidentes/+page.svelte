@@ -16,6 +16,7 @@
 	import Pager from '$lib/components/registry/Pager.svelte';
 	import SearchField from '$lib/components/registry/SearchField.svelte';
 	import SelectMenu from '$lib/components/registry/SelectMenu.svelte';
+	import { rememberList } from '$lib/components/registry/trail';
 	import type { IncidentCardData } from '$lib/components/registry/types';
 	import { copy, evidenceLevelLabel, evidenceLevelLetter, formatNumber, sectorLabel, typeLabel } from '$lib/i18n';
 	import { textLink, ymd } from '$lib/landing/helpers';
@@ -23,7 +24,7 @@
 	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor, localizedPath } from '$lib/seo';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 
-	import type { PageData } from './$types';
+	import type { PageData, Snapshot } from './$types';
 
 	type Incident = PageData['incidents'][number];
 	type Facet = 'type' | 'evidence' | 'sector' | 'actor' | 'year';
@@ -106,6 +107,24 @@
 			loadError = '';
 		});
 	});
+
+	rememberList();
+	// Going back, SvelteKit loads the address the list was first opened with, not
+	// the one `replaceState` left. The view the reader had is kept instead.
+	export const snapshot: Snapshot<{ query: string; view: Pick<PageData, 'incidents' | 'facetCounts' | 'total' | 'page' | 'hasMore'> & { filters: typeof filters }; top: number }> = {
+		capture: () => ({
+			query: location.search,
+			view: { filters: $state.snapshot(filters), incidents, facetCounts, total, page, hasMore },
+			top: scrollY
+		}),
+		restore: ({ query, view, top }) => {
+			if (query !== location.search || (query === pageState.url.search && view.incidents.length <= incidents.length)) return;
+			({ incidents, facetCounts, total, page, hasMore } = view);
+			filters = view.filters;
+			lastSignature = JSON.stringify(view.filters);
+			tick().then(() => scrollTo({ top, behavior: 'instant' }));
+		}
+	};
 
 	const toggle = (facet: Facet, value: string) => {
 		const now = filters[facet];

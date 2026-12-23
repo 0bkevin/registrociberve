@@ -7,6 +7,9 @@
 	import type { Snippet } from 'svelte';
 	import { ArrowLeft } from '@lucide/svelte';
 
+	import { useLocale } from '$lib/landing/locale.svelte';
+	import { filtersLeftIn, useWayBack } from './trail';
+
 	let {
 		tone = 'claimed',
 		back,
@@ -21,15 +24,24 @@
 		art?: Snippet;
 		children: Snippet;
 	} = $props();
+	const l = useLocale();
+
+	const path = $derived(back.href.split('?')[0]);
+	const filters = $derived(filtersLeftIn(path));
+	const goBack = useWayBack();
+	function followBack(event: MouseEvent) {
+		if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+		if (goBack(path)) event.preventDefault();
+	}
 </script>
 
 <div class={['hero', tone === 'confirmed' && 'wine-field']} data-tone={tone} data-wine={tone === 'confirmed' ? '' : undefined}>
 	{#if tone === 'confirmed'}<span class="hero-grain absolute inset-0" aria-hidden="true"></span>{/if}
 	<div class="relative mx-auto max-w-6xl px-5 pt-4 pb-9 sm:px-6 sm:pt-6 sm:pb-14">
 		<div class="flex items-center justify-between gap-4">
-			<a href={back.href} class="group -ml-2 tap inline-flex min-h-8 min-w-0 items-center gap-2 rounded-lg px-2 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+			<a href={filters ? path + filters : back.href} onclick={followBack} class="group -ml-2 tap inline-flex min-h-8 min-w-0 items-center gap-2 rounded-lg px-2 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
 				<ArrowLeft class="size-4 shrink-0 transition-transform duration-150 group-hover:-translate-x-0.5" aria-hidden="true" />
-				<span class="truncate">{back.label}</span>
+				<span class="truncate">{filters ? l.L('Volver a los resultados', 'Back to results') : back.label}</span>
 			</a>
 			{@render actions?.()}
 		</div>
