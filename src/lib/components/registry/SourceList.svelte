@@ -27,10 +27,11 @@
 
 <script lang="ts">
 	/**
-	 * The sources of a record under the origin of their evidence. The number is the
-	 * one the rest of the record cites, inked like the evidence it brings: solid
-	 * when the victim, an authority or an independent check speaks, hatched when it
-	 * is the actor, outlined when it only repeats. Each opens on what it supports.
+	 * The sources of a record under the origin of their evidence, marked like in
+	 * the header: solid when the victim, an authority or an independent check
+	 * speaks, outlined otherwise. The number is the one the rest of the record
+	 * cites. Each row opens on what the source supports and how far it goes; the
+	 * arrow beside it leaves for the source itself.
 	 */
 	import { onMount, tick } from 'svelte';
 	import { ArrowUpRight, ChevronDown } from '@lucide/svelte';
@@ -71,52 +72,64 @@
 
 <svelte:window onhashchange={follow} />
 
+{#snippet lines(text: string)}<p class="whitespace-pre-line">{text}</p>{/snippet}
+
 {#each groups as group (group.origin)}
 	<section class="group" data-origin={group.origin}>
-		<h3>{evidenceOriginLabel(group.origin, l.lang)}<span class="tnum">{l.fmt(group.total)}</span></h3>
+		<h3><i class="mark" aria-hidden="true"></i>{evidenceOriginLabel(group.origin, l.lang)}<span class="tnum">{l.fmt(group.total)}</span></h3>
 		<ol>
 			{#each group.items as { source, n } (source.id)}
 				{@const href = safeExternalUrl(source.url, { allowHttp: true })}
 				{@const archived = safeExternalUrl(source.archived_url, { allowHttp: true })}
 				{@const date = formatDate(source.published_at, l.lang) ?? source.published_at ?? source.published_at_raw}
 				<li id="source-{source.id}" class:cited={cited === source.id}>
-					<span class="n tnum">{n}</span>
-					<div class="what">
-						<h4>
-							{#if href}
-								<a {href} target="_blank" rel="noopener noreferrer">{source.title ?? href}<ArrowUpRight class="ml-0.5 inline size-[0.95em] align-[-0.1em] text-brand" aria-hidden="true" /></a>
-							{:else}
-								{source.title ?? l.L('Fuente sin título', 'Untitled source')}
-							{/if}
-						</h4>
-						<p class="meta">
-							<span class="font-semibold text-foreground">{source.publisher_site ?? hostOf(href) ?? l.t.incident.unknown}</span>
-							<span>{sourceTypeLabel(source.source_type, l.lang)}</span>
-							{#if date}<span class="tnum">{date}</span>{/if}
-							{#if archived}<a href={archived} target="_blank" rel="noopener noreferrer" class="tap">{l.L('Copia archivada', 'Archived copy')}</a>{/if}
-						</p>
-					</div>
 					<details open={cited === source.id}>
-						<summary class="tap" aria-label="{l.L('Qué respalda la fuente', 'What it supports: source')} {n}">
-							<span class="max-sm:hidden">{l.L('Qué respalda', 'What it supports')}</span><ChevronDown class="size-4" aria-hidden="true" />
+						<summary>
+							<span class="n tnum">{n}</span>
+							<span class="what">
+								<span class="title">{source.title ?? href ?? l.L('Fuente sin título', 'Untitled source')}</span>
+								<span class="meta">
+									<span class="font-medium text-foreground">{source.publisher_site ?? hostOf(href) ?? l.t.incident.unknown}</span>
+									<span>{sourceTypeLabel(source.source_type, l.lang)}</span>
+									{#if date}<span class="tnum">{date}</span>{/if}
+								</span>
+							</span>
+							<ChevronDown class="chevron size-4" aria-hidden="true" />
 						</summary>
-						<div class="notes">
+						<dl class="notes">
 							{#if source.supported_claims.length > 0}
-								<ul>
-									{#each source.supported_claims as claim, i (i)}<li>{claim}</li>{/each}
-								</ul>
+								<div>
+									<dt>{l.L('Qué respalda', 'What it supports')}</dt>
+									<dd class="claims">
+										{#if source.supported_claims.length === 1}
+											{@render lines(source.supported_claims[0])}
+										{:else}
+											<ul>{#each source.supported_claims as claim, i (i)}<li>{claim}</li>{/each}</ul>
+										{/if}
+									</dd>
+								</div>
 							{/if}
 							{#if source.uncertainty_explanation}
-								<h5>{l.L('Límites de la evidencia', 'Evidence limits')}</h5>
-								<p>{source.uncertainty_explanation}</p>
+								<div><dt>{l.L('Límites', 'Limits')}</dt><dd>{@render lines(source.uncertainty_explanation)}</dd></div>
 							{/if}
 							{#if source.relevance_explanation}
-								<h5>{l.L('Relación con el caso', 'Relevance to this case')}</h5>
-								<p>{source.relevance_explanation}</p>
+								<div><dt>{l.L('Relación con el caso', 'Relevance to the case')}</dt><dd>{@render lines(source.relevance_explanation)}</dd></div>
 							{/if}
-							<p class="grade">{evidenceRoleLabel(source.evidence_role, l.lang)} · {l.L('Confianza de la fuente', 'Source confidence')}: {confidenceLabel(source.certainty, l.lang).toLowerCase()}</p>
-						</div>
+							<div>
+								<dt>{l.L('Valoración', 'Assessment')}</dt>
+								<dd>{evidenceRoleLabel(source.evidence_role, l.lang)} · {l.L('Confianza', 'Confidence')} {confidenceLabel(source.certainty, l.lang).toLowerCase()}</dd>
+							</div>
+							{#if archived}
+								<div>
+									<dt>{l.L('Copia archivada', 'Archived copy')}</dt>
+									<dd><a href={archived} target="_blank" rel="noopener noreferrer" class="tap archive">{hostOf(archived)}</a></dd>
+								</div>
+							{/if}
+						</dl>
 					</details>
+					{#if href}
+						<a {href} target="_blank" rel="noopener noreferrer" class="tap leave" aria-label="{l.L('Abrir la fuente', 'Open source')} {n}: {source.title ?? hostOf(href)}" title={l.L('Abrir la fuente', 'Open the source')}><ArrowUpRight class="size-4" aria-hidden="true" /></a>
+					{/if}
 				</li>
 			{/each}
 		</ol>
@@ -128,13 +141,13 @@
 
 <style>
 	.group + .group {
-		margin-top: 1.75rem;
+		margin-top: 2.25rem;
 	}
 	h3 {
 		display: flex;
-		align-items: baseline;
-		gap: 0.45rem;
-		padding-bottom: 0.15rem;
+		align-items: center;
+		gap: 0.55rem;
+		padding-bottom: 0.35rem;
 		font-size: 14px;
 		font-weight: 600;
 	}
@@ -142,171 +155,182 @@
 		font-weight: 500;
 		color: var(--muted-foreground);
 	}
+	.mark {
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		box-shadow: inset 0 0 0 1.25px var(--brand);
+	}
+	[data-origin='victim_or_authority'] .mark,
+	[data-origin='independent'] .mark {
+		background: var(--brand);
+	}
 	ol > li {
 		position: relative;
-		display: grid;
-		grid-template-columns: 2rem minmax(0, 1fr);
-		gap: 0 0.9rem;
 		scroll-margin-top: 6rem;
-		padding-block: 0.85rem;
 		overflow-wrap: anywhere;
 	}
 	ol > li + li {
 		border-top: 1px solid var(--border);
 	}
+	/* The whole row opens it; the arrow has its own room before the chevron. */
+	summary {
+		display: grid;
+		grid-template-columns: 1.5rem minmax(0, 1fr) 1rem;
+		column-gap: 0.75rem;
+		border-radius: 8px;
+		padding-block: 1rem;
+		cursor: pointer;
+		list-style: none;
+		outline: none;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary:focus-visible,
+	.leave:focus-visible,
+	.archive:focus-visible {
+		box-shadow: 0 0 0 2px var(--ring);
+	}
 	.n {
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 1.45;
+		color: var(--muted-foreground);
+	}
+	.what {
+		padding-right: 2.5rem;
+	}
+	.title {
+		display: block;
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 1.35;
+		letter-spacing: -0.012em;
+		text-wrap: pretty;
+		transition: color 150ms ease;
+	}
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.8rem;
+		margin-top: 0.25rem;
+		font-size: 13px;
+		line-height: 1.5;
+		color: var(--muted-foreground);
+	}
+	summary > :global(.chevron) {
+		margin-top: 0.15rem;
+		color: var(--muted-foreground);
+		transition: transform 200ms var(--ease-out);
+	}
+	details[open] > summary > :global(.chevron) {
+		transform: rotate(180deg);
+	}
+	.leave {
+		position: absolute;
+		top: 0.65rem;
+		right: 1.75rem;
 		display: flex;
 		width: 2rem;
 		height: 2rem;
 		align-items: center;
 		justify-content: center;
 		border-radius: 8px;
-		font-size: 13px;
-		font-weight: 700;
 		color: var(--brand);
-		box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--brand) 45%, transparent);
-	}
-	[data-origin='victim_or_authority'] .n,
-	[data-origin='independent'] .n {
-		background: linear-gradient(150deg, var(--hero-glow), var(--hero-deep));
-		color: var(--hero-foreground);
-		box-shadow: none;
-	}
-	[data-origin='actor'] .n {
-		background: repeating-linear-gradient(135deg, color-mix(in oklch, var(--brand) 17%, var(--card)) 0 3px, color-mix(in oklch, var(--brand) 5%, var(--card)) 3px 6px);
-		color: var(--foreground);
-	}
-	[data-origin='context'] .n,
-	[data-origin='unknown'] .n {
-		background: var(--muted);
-		color: var(--muted-foreground);
-		box-shadow: none;
+		outline: none;
+		transition: background-color 150ms ease;
 	}
 	/* Reached from a citation elsewhere in the record. */
 	li:target .n,
 	.cited .n {
-		box-shadow:
-			0 0 0 2px var(--background),
-			0 0 0 4px var(--ring);
+		font-weight: 700;
+		color: var(--brand);
 	}
-	.what {
-		padding-right: 2.5rem;
+	/* What each line is at the left, what it says at the right. */
+	.notes {
+		display: grid;
+		gap: 1rem;
+		padding: 0.25rem 2.5rem 1.75rem 2.25rem;
+		font-size: 14px;
+		line-height: 1.6;
 	}
-	h4 {
-		font-size: 15px;
-		font-weight: 600;
-		line-height: 1.35;
-		letter-spacing: -0.012em;
-		text-wrap: pretty;
+	.notes > div {
+		display: grid;
+		gap: 0.1rem 1.5rem;
 	}
-	h4 a {
-		border-radius: 3px;
-		outline: none;
-		transition: color 150ms ease;
-	}
-	.meta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0 0.7rem;
-		margin-top: 0.2rem;
+	dt {
 		font-size: 13px;
-		line-height: 1.5;
+		line-height: 1.7;
 		color: var(--muted-foreground);
 	}
-	.meta a {
+	dd {
+		max-width: 62ch;
+		color: color-mix(in oklch, var(--foreground) 82%, var(--background));
+		text-wrap: pretty;
+	}
+	.claims {
+		color: var(--foreground);
+	}
+	.claims ul {
+		display: grid;
+		gap: 0.5rem;
+	}
+	.claims li {
+		position: relative;
+		padding-left: 1rem;
+	}
+	.claims li::before {
+		content: '';
+		position: absolute;
+		top: 0.66em;
+		left: 0;
+		width: 4px;
+		height: 4px;
+		border-radius: 50%;
+		background: var(--muted-foreground);
+	}
+	.archive {
 		border-radius: 3px;
-		color: var(--brand);
 		text-decoration: underline;
-		text-decoration-color: color-mix(in oklch, var(--brand) 35%, transparent);
+		text-decoration-color: color-mix(in oklch, var(--brand) 55%, transparent);
 		text-underline-offset: 3px;
 		outline: none;
 	}
-	h4 a:focus-visible,
-	.meta a:focus-visible {
-		box-shadow: 0 0 0 2px var(--ring);
-	}
-	details {
-		grid-column: 2;
-	}
-	/* Beside the title, so a closed source is only its title and its origin. */
-	summary {
-		position: absolute;
-		top: 0.7rem;
-		right: -0.5rem;
-		display: flex;
-		height: 2rem;
-		align-items: center;
-		gap: 0.3rem;
-		border-radius: 8px;
-		padding-inline: 0.5rem;
-		font-size: 13px;
-		font-weight: 600;
-		color: var(--brand);
-		cursor: pointer;
-		list-style: none;
-		outline: none;
-		transition: background-color 150ms ease;
-	}
-	summary::-webkit-details-marker {
-		display: none;
-	}
-	summary :global(svg) {
-		transition: transform 160ms var(--ease-out);
-	}
-	details[open] summary :global(svg) {
-		transform: rotate(180deg);
-	}
-	summary:focus-visible {
-		box-shadow: 0 0 0 2px var(--ring);
-	}
-	.notes {
-		max-width: 68ch;
-		padding-block: 0.75rem 0.35rem;
-		font-size: 14px;
-		line-height: 1.6;
-		white-space: pre-line;
-		color: var(--muted-foreground);
-	}
-	.notes ul {
-		display: grid;
-		gap: 0.35rem;
-		white-space: normal;
-	}
-	.notes li {
-		position: relative;
-		padding-left: 1rem;
-		color: var(--foreground);
-	}
-	.notes li::before {
-		content: '';
-		position: absolute;
-		top: 0.6em;
-		left: 0;
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background: var(--brand);
-	}
-	h5 {
-		margin-top: 0.85rem;
-		font-size: 13px;
-		font-weight: 600;
-		color: var(--foreground);
-	}
-	.grade {
-		margin-top: 0.85rem;
-		font-size: 13px;
-	}
 	@media (min-width: 640px) {
-		.what {
-			padding-right: 9rem;
+		.notes > div {
+			grid-template-columns: 8.75rem minmax(0, 1fr);
+		}
+	}
+	@media (max-width: 639px) {
+		.notes {
+			padding-right: 0;
+		}
+	}
+	/* Opens and closes in place where the browser can measure it; elsewhere, at once. */
+	@media (prefers-reduced-motion: no-preference) {
+		details {
+			interpolate-size: allow-keywords;
+		}
+		details::details-content {
+			height: 0;
+			overflow: clip;
+			opacity: 0;
+			transition:
+				height 220ms var(--ease-out),
+				opacity 160ms ease,
+				content-visibility 220ms allow-discrete;
+		}
+		details[open]::details-content {
+			height: auto;
+			opacity: 1;
 		}
 	}
 	@media (hover: hover) and (pointer: fine) {
-		h4 a:hover {
+		summary:hover .title {
 			color: var(--brand);
 		}
-		summary:hover {
+		.leave:hover {
 			background: color-mix(in oklch, var(--brand) 9%, transparent);
 		}
 	}
