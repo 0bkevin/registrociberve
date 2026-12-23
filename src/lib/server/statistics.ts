@@ -1044,7 +1044,13 @@ export async function loadStatistics(
 
 		return {
 			summary,
-			incidents: incidents.map(({ victims, actors, ...row }) => ({ ...row, victims: victimPlaces(victims), actors: actorPlaces(actors) })),
+			incidents: incidents.map(({ victims, actors, ...row }) => ({
+				...row,
+				victims: victimPlaces(victims),
+				actors: actorPlaces(actors),
+				// Also when it shares the incident with a listed one.
+				unlisted_actor: actorPlaces(actors).length < actors.length
+			})),
 			bySectorType,
 			byAttackType,
 			byEvidenceLevel,

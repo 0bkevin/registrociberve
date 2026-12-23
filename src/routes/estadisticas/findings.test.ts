@@ -3,12 +3,12 @@ import { describe, expect, test } from 'bun:test';
 import type { Statistics } from '$lib/server/statistics';
 import { csvOf, figuresOf } from './figures';
 import { findingsOf, peaksOf, percent, sidesOf, splitOf } from './findings';
-import { DIMS, flowOf, flowTopOf, layoutFlow, NONE } from './flow';
+import { DIMS, flowOf, flowTopOf, layoutFlow, NONE, REST } from './flow';
 
 type Incident = Statistics['incidents'][number];
 const incident = (type: string, year: number, level = 'claimed', more: Partial<Incident> = {}): Incident => ({
 	date: `${year}-05-01`, type, level, official: false, theft_claimed: false, theft_confirmed: false,
-	sectors: ['government'], orgs: ['government'], victims: [], actor_types: [], actors: [], sources: [], campaigns: [], ...more
+	sectors: ['government'], orgs: ['government'], victims: [], actor_types: [], actors: [], unlisted_actor: false, sources: [], campaigns: [], ...more
 });
 const times = (n: number, make: () => Incident) => Array.from({ length: n }, make);
 
@@ -134,6 +134,12 @@ describe('statistics findings', () => {
 			{ dim: 'actor', key: 'criminal', count: 2 },
 			{ dim: 'sector', key: 'government', count: 2 }
 		]);
+	});
+	test('counts under the other actors the incidents they share with a listed one', () => {
+		const shared = incident('data_leak', 2026, 'claimed', { actor_types: ['criminal'], actors: [0], unlisted_actor: true });
+		const alone = incident('data_leak', 2026, 'claimed', { actor_types: ['criminal'], actors: [], unlisted_actor: true });
+		const flow = flowOf(statistics([shared, alone], { byAttacker: [{ label: 'LockBit', id: null, logo: null, actor_type: 'criminal', count: 1 }] }), 'name');
+		expect(flow.nodes.actor.map(({ key, count }) => [key, count])).toEqual([['LockBit', 1], [REST, 2]]);
 	});
 	test('matches notes and singular grammar to small filtered subsets', () => {
 		const small = statistics(

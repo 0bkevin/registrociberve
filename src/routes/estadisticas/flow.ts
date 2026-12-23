@@ -35,7 +35,7 @@ export function flowOf(data: Statistics, view: ActorView, most = MOST): Flow {
 		if (!i.actor_types.length) return [NONE];
 		if (view === 'kind') return i.actor_types;
 		const named = i.actors.filter((place) => place < most.actors).map((place) => data.byAttacker[place].label);
-		return named.length ? named : [REST];
+		return i.unlisted_actor || named.length < i.actors.length ? [...named, REST] : named;
 	};
 	const sectorsOf = (i: Statistics['incidents'][number]) => [...new Set(i.sectors.length ? i.sectors.map((s) => (kept.has(s) ? s : REST)) : [REST])];
 
