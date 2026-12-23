@@ -159,7 +159,7 @@
 		</div>
 	{/if}
 
-	<ul class="relative mt-4 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-border pt-4 text-[13px] text-muted-foreground">
+	<ul class="relative mt-5 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-muted-foreground">
 		{#each levels as level (level)}<li class="flex items-center gap-1.5"><i data-evidence={level} aria-hidden="true"></i>{evidenceLevelLabel(level, l.lang)}</li>{/each}
 		{#if shown < incidents.length}<li class="tnum sm:ml-auto">{l.L(`${l.fmt(shown)} de ${l.fmt(incidents.length)} en esta vista.`, `${l.fmt(shown)} of ${l.fmt(incidents.length)} in this view.`)}</li>{/if}
 	</ul>

@@ -46,7 +46,7 @@
 		position: sticky;
 		top: 3.5rem;
 		z-index: 30;
-		border-block: 1px solid var(--border);
+		border-bottom: 1px solid var(--border);
 		background: var(--background);
 	}
 	.strip {

@@ -39,12 +39,10 @@
 	.chapter {
 		display: grid;
 		gap: 2rem;
-		border-top: 1px solid var(--border);
-		padding-block: 3rem 3.5rem;
+		padding-block: 2.5rem 3rem;
 		scroll-margin-top: 6rem;
 	}
 	.chapter:first-child {
-		border-top: 0;
 		padding-top: 1.5rem;
 	}
 	h2 {
@@ -78,7 +76,7 @@
 		.chapter {
 			grid-template-columns: 19rem minmax(0, 1fr);
 			gap: 2.5rem 5rem;
-			padding-block: 4.5rem 5rem;
+			padding-block: 3.5rem 4rem;
 		}
 		.chapter:first-child {
 			padding-top: 2rem;

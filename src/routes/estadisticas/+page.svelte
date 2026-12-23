@@ -308,8 +308,7 @@
 		box-shadow: 0 0 0 2px var(--ring);
 	}
 	.research {
-		border-top: 1px solid var(--border);
-		padding-block: 3rem 2rem;
+		padding-block: 2.5rem 2rem;
 	}
 	.research h2 {
 		font-size: 1.375rem;

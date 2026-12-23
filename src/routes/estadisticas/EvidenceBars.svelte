@@ -175,7 +175,6 @@
 		grid-template-columns: minmax(0, 1fr) 7rem;
 		align-items: center;
 		gap: 0.45rem 1rem;
-		border-top: 1px solid var(--border);
 		padding-block: 0.8rem;
 	}
 	.type .bar {

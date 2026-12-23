@@ -89,7 +89,6 @@
 	}
 	.name {
 		grid-column: 1 / -1;
-		border-top: 1px solid var(--border);
 		padding-top: 0.6rem;
 		text-align: center;
 		font-size: 0.875rem;
