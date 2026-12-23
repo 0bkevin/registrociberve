@@ -31,7 +31,6 @@
 		facet,
 		count,
 		emptyTitle,
-		aside,
 		figure,
 		head,
 		card
@@ -44,7 +43,6 @@
 		facet: { key: string; title: string; of: (item: T) => string | null; label: (value: string) => string; /** For the tiles, where the full name does not fit. */ short?: (value: string) => string };
 		count: (n: number) => string;
 		emptyTitle: string;
-		aside?: Snippet;
 		/** What the hero draws. Without it, the hero draws the facet. */
 		figure?: Snippet<[T[]]>;
 		/** Column headings, which make the list a table on wide screens. */
@@ -129,7 +127,7 @@
 	<FacetTiles title={facet.title} options={groups} selected={filters.list(facet.key)} ontoggle={(v) => filters.toggle(facet.key, v)} />
 {/snippet}
 
-<DirectoryHero {title} {aside}>
+<DirectoryHero {title}>
 	{#snippet search()}
 		<div class="flex flex-wrap items-center gap-2">
 			<SearchField bind:value={filters.search} label={searchLabel} class="basis-full" />

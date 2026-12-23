@@ -17,7 +17,9 @@ type Dict = {
 		directory: string;
 		statistics: string;
 		actors: string;
+		campaigns: string;
 		targets: string;
+		claims: string;
 		about: string;
 		menu: string;
 		closeMenu: string;
@@ -362,7 +364,9 @@ const es: Dict = {
 		directory: 'Incidentes',
 		statistics: 'Estadísticas',
 		actors: 'Actores',
+		campaigns: 'Campañas',
 		targets: 'Objetivos',
+		claims: 'Reclamos',
 		about: 'Acerca de',
 		menu: 'Menú',
 		closeMenu: 'Cerrar menú',
@@ -973,7 +977,9 @@ const en: Dict = {
 		directory: 'Incidents',
 		statistics: 'Statistics',
 		actors: 'Threat actors',
+		campaigns: 'Campaigns',
 		targets: 'Targets',
+		claims: 'Claims',
 		about: 'About',
 		menu: 'Menu',
 		closeMenu: 'Close menu',

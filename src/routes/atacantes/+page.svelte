@@ -2,13 +2,10 @@
 	import { page as pageState } from '$app/state';
 	import { getContext } from 'svelte';
 
-	import { ArrowRight } from '@lucide/svelte';
-
 	import ActorCard from '$lib/components/registry/ActorCard.svelte';
 	import ActorSkyline from '$lib/components/registry/ActorSkyline.svelte';
 	import EntityDirectory from '$lib/components/registry/EntityDirectory.svelte';
 	import YearAxis from '$lib/components/registry/YearAxis.svelte';
-	import { textLink } from '$lib/landing/helpers';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { actorTypeLabel, copy } from '$lib/i18n';
@@ -63,12 +60,6 @@
 		count={e.actorsCount}
 		emptyTitle={e.emptyActors}
 	>
-		{#snippet aside()}
-			<a href={localizedPath('/campanas', lang)} class={textLink}>
-				{t.campaigns.title}
-				<ArrowRight class="size-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
-			</a>
-		{/snippet}
 		{#snippet figure(shown)}
 			<ActorSkyline actors={data.attackers} {shown} />
 		{/snippet}

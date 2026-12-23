@@ -19,7 +19,7 @@
 	import { expoOut } from 'svelte/easing';
 	import { navigating, page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
-	import { Menu, Search, X, FileStack, ChartColumn, Users, Building2, Info, Flag } from '@lucide/svelte';
+	import { Menu, Search, X, FileStack, ChartColumn, Users, Building2, Info, Flag, FileQuestionMark } from '@lucide/svelte';
 
 	import Brandmark from './Brandmark.svelte';
 	import Preferences from './Preferences.svelte';
@@ -38,20 +38,14 @@
 		{ href: '/incidentes', label: t.nav.directory, icon: FileStack },
 		{ href: '/estadisticas', label: t.nav.statistics, icon: ChartColumn },
 		{ href: '/atacantes', label: t.nav.actors, icon: Users },
+		{ href: '/campanas', label: t.nav.campaigns, icon: Flag },
 		{ href: '/victimas', label: t.nav.targets, icon: Building2 },
+		{ href: '/reclamos', label: t.nav.claims, icon: FileQuestionMark },
 		{ href: '/acerca', label: t.nav.about, icon: Info }
-	]);
-	// The sheet has room for campaigns; on the bar they hang from the actors.
-	const sheetLinks = $derived([
-		...links.slice(0, 3),
-		{ href: '/campanas', label: t.campaigns.title, icon: Flag },
-		...links.slice(3)
 	]);
 
 	// `/incidentes` should stay lit on `/incidentes/<id>`, hence the prefix match.
-	const under = (href: string) => page.url.pathname === href || page.url.pathname.startsWith(href + '/');
-	const isActive = (href: string) => under(href);
-	const isBarActive = (href: string) => under(href) || (href === '/atacantes' && under('/campanas'));
+	const isActive = (href: string) => page.url.pathname === href || page.url.pathname.startsWith(href + '/');
 	const isPending = (href: string) =>
 		navigating.to?.url.pathname === href || navigating.to?.url.pathname.startsWith(href + '/');
 
@@ -150,16 +144,16 @@
 			</span>
 		</a>
 
-		<nav class="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label={t.nav.menu}>
+		<nav class="hidden items-center gap-1 lg:flex" aria-label={t.nav.menu}>
 			{#each links as l (l.href)}
-				{@const active = isBarActive(l.href)}
+				{@const active = isActive(l.href)}
 				{@const pending = isPending(l.href)}
 				<a
 					href={localizedPath(l.href, ui.lang)}
-					aria-current={under(l.href) ? 'page' : undefined}
+					aria-current={active ? 'page' : undefined}
 					aria-busy={pending ? 'true' : undefined}
 					class={[
-						'rounded-md px-2.5 py-2 text-[13px] font-semibold tracking-tight whitespace-nowrap transition-colors outline-none focus-visible:ring-2 lg:px-3',
+						'rounded-md px-3 py-2 text-[13px] font-semibold tracking-tight whitespace-nowrap transition-colors outline-none focus-visible:ring-2',
 						solid
 							? active || pending
 								? 'text-foreground focus-visible:ring-ring'
@@ -174,15 +168,15 @@
 			{/each}
 		</nav>
 
-		<div class="flex flex-1 items-center justify-end gap-1.5 md:flex-none">
-			<!-- Search trigger: full field pill at lg+ (1024px+), compact button below
-			     so 768px tablets never overflow or wrap Spanish nav labels. -->
+		<div class="flex flex-1 items-center justify-end gap-1.5 lg:flex-none">
+			<!-- The field gives way to a button where the seven sections need the
+			     width, and on phones. -->
 			<button
 				type="button"
 				onclick={openSearch}
 				aria-label={t.search.open}
 				class={[
-					'hidden h-9 min-w-0 max-w-xs flex-1 items-center gap-2 rounded-md border pr-1.5 pl-2.5 text-left transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.98] focus-visible:ring-2 sm:flex md:hidden lg:flex lg:max-w-56 lg:flex-none',
+					'hidden h-9 min-w-0 max-w-xs flex-1 items-center gap-2 rounded-md border pr-1.5 pl-2.5 text-left transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.98] focus-visible:ring-2 sm:flex lg:hidden xl:flex xl:max-w-56 xl:flex-none',
 					solid
 						? 'border-border bg-muted/40 text-muted-foreground hover:bg-muted/70 focus-visible:ring-ring'
 						: 'border-hero-line bg-hero-panel text-hero-muted hover:border-hero-foreground/40 focus-visible:ring-hero-foreground'
@@ -205,7 +199,7 @@
 				onclick={openSearch}
 				aria-label={t.search.open}
 				class={[
-					'tap inline-flex size-10 items-center justify-center rounded-md transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.96] focus-visible:ring-2 sm:hidden md:inline-flex lg:hidden',
+					'tap inline-flex size-10 items-center justify-center rounded-md transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.96] focus-visible:ring-2 sm:hidden lg:inline-flex xl:hidden',
 					solid
 						? 'text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring'
 						: 'text-hero-foreground hover:bg-hero-panel focus-visible:ring-hero-foreground'
@@ -220,7 +214,7 @@
 				aria-label={t.nav.menu}
 				aria-expanded={menuOpen}
 				class={[
-					'tap inline-flex size-10 items-center justify-center rounded-md transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.96] focus-visible:ring-2 md:hidden',
+					'tap inline-flex size-10 items-center justify-center rounded-md transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.96] focus-visible:ring-2 lg:hidden',
 					solid
 						? 'text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring'
 						: 'text-hero-foreground hover:bg-hero-panel focus-visible:ring-hero-foreground'
@@ -235,13 +229,13 @@
 <!-- Mobile sheet -->
 {#if menuOpen}
 	<div
-		class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs md:hidden"
+		class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs lg:hidden"
 		onclick={() => (menuOpen = false)}
 		role="presentation"
 		transition:fade={{ duration: 180 }}
 	></div>
 	<div
-		class="fixed top-0 right-0 z-50 flex h-dvh w-80 max-w-[86vw] flex-col overflow-y-auto overscroll-contain border-l border-border bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-2xl md:hidden"
+		class="fixed top-0 right-0 z-50 flex h-dvh w-80 max-w-[86vw] flex-col overflow-y-auto overscroll-contain border-l border-border bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-2xl lg:hidden"
 		role="dialog"
 		aria-modal="true"
 		aria-label={t.nav.menu}
@@ -266,7 +260,7 @@
 		</div>
 
 		<nav class="flex flex-1 flex-col gap-0.5 px-3 pt-1" aria-label={t.nav.menu}>
-			{#each sheetLinks as l, i (l.href)}
+			{#each links as l, i (l.href)}
 				{@const Icon = l.icon}
 				{@const active = isActive(l.href)}
 				{@const pending = isPending(l.href)}
