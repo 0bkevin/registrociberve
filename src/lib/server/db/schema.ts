@@ -1,6 +1,7 @@
 import { relations, sql } from 'drizzle-orm';
 import { nanoid } from 'nanoid';
 import {
+	bigint,
 	boolean,
 	check,
 	date,
@@ -704,6 +705,27 @@ export const incidentAssets = pgTable(
 		uniqueIndex('incident_assets_one_primary_idx').on(table.incidentId).where(sql`${table.isPrimary}`),
 		index('incident_assets_type_idx').on(table.assetType)
 	]
+);
+
+// How much data was exposed and who says so (migration 0016).
+export const incidentExposureFigures = pgTable(
+	'incident_exposure_figures',
+	{
+		incidentId: text('incident_id')
+			.notNull()
+			.references(() => incidents.id, { onDelete: 'cascade' }),
+		basis: text('basis', { enum: ['confirmed', 'counted', 'claimed'] }).notNull(),
+		unit: text('unit', { enum: ['records', 'people', 'accounts', 'files'] }).notNull(),
+		amount: bigint('amount', { mode: 'number' }).notNull(),
+		inTotal: boolean('in_total').notNull().default(true),
+		overlapGroup: text('overlap_group'),
+		sourceId: text('source_id').references(() => incidentEvidenceSources.id, { onDelete: 'set null' }),
+		evidenceLocation: text('evidence_location').notNull(),
+		evidenceQuote: text('evidence_quote').notNull(),
+		note: text('note'),
+		...timestamps
+	},
+	(table) => [primaryKey({ columns: [table.incidentId, table.basis, table.unit] })]
 );
 
 // MITRE ATT&CK Enterprise technique stated by a source (migration 0015).

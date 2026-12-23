@@ -22,6 +22,7 @@ const tables = [
 	{ name: 'incident_classifications', keys: ['id'] },
 	{ name: 'incident_date_summaries', keys: ['incident_id'] },
 	{ name: 'incident_evidence_sources', keys: ['id'] },
+	{ name: 'incident_exposure_figures', keys: ['incident_id', 'basis', 'unit'] },
 	{ name: 'incident_impacts', keys: ['incident_id'] },
 	{ name: 'incident_severity_assessments', keys: ['incident_id'] },
 	{ name: 'incident_submissions', keys: ['id'] },

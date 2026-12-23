@@ -7,6 +7,7 @@ export const RELATED_REGISTRY_VIEWS = [
 	'registry_incident_classifications',
 	'registry_incident_date_summaries',
 	'registry_incident_evidence_sources',
+	'registry_incident_exposure_figures',
 	'registry_incident_impacts',
 	'registry_incident_primary_classifications',
 	'registry_incident_primary_vectors',

@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 
+import type { ExposureBasis, ExposureUnit } from '$lib/exposure';
+
 /** Canonical public origin, so exported record URLs are stable across hosts. */
 export const REGISTRY_SITE_URL = 'https://registrociberve.com';
 
@@ -107,6 +109,25 @@ export type ExportTechnique = {
 	updated_at: string;
 };
 
+export type ExportImpact = {
+	incident_id: string;
+	theft_claimed: boolean | null;
+	exposure_confirmed: boolean | null;
+	updated_at: string;
+};
+export type ExportExposureFigure = {
+	incident_id: string;
+	basis: ExposureBasis;
+	unit: ExposureUnit;
+	amount: number;
+	in_total: boolean;
+	overlap_group: string | null;
+	source_id: string | null;
+	evidence_location: string;
+	evidence_quote: string;
+	note: string | null;
+	updated_at: string;
+};
 export type ExportCampaign = {
 	id: string;
 	name: string;
@@ -135,6 +156,8 @@ export type RegistryExportRows = {
 	incidentAttackers: ExportIncidentAttacker[];
 	assets: ExportAsset[];
 	techniques: ExportTechnique[];
+	impacts: ExportImpact[];
+	exposure: ExportExposureFigure[];
 	campaigns: ExportCampaign[];
 	incidentCampaigns: ExportIncidentCampaign[];
 };
@@ -158,6 +181,8 @@ export function computeDataModifiedAt(rows: RegistryExportRows): string | null {
 		rows.incidentAttackers,
 		rows.assets,
 		rows.techniques,
+		rows.impacts,
+		rows.exposure,
 		rows.campaigns,
 		rows.incidentCampaigns
 	]) {

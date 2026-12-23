@@ -11,6 +11,8 @@
 import { error } from '@sveltejs/kit';
 
 import { createDb, dbSql as sql } from '$lib/server/db';
+import { exposedOfIncident } from '$lib/server/exposure';
+import type { Exposed } from '$lib/exposure';
 import { ATTACK_TACTICS } from '$lib/taxonomy/crosswalks';
 
 export type StatsRange = { from: string; to: string };
@@ -220,7 +222,9 @@ type IncidentRow = {
 	/** Whether an official statement of the affected organization is on record. */
 	official: boolean | null;
 	theft_claimed: boolean;
+	/** The victim or an authority said that outsiders got or saw data. */
 	theft_confirmed: boolean;
+	exposed: Exposed[];
 	sectors: string[];
 	orgs: string[];
 	victims: string[];
@@ -709,13 +713,13 @@ export async function loadStatistics(
 				filters.exposed.length
 					? sql`AND EXISTS (
 						SELECT 1
-						FROM registry_incident_impacts fexp
-						WHERE fexp.incident_id = ${id}
-							AND fexp.exposed_record_count IS NOT NULL
-							AND CASE
-								WHEN fexp.exposed_record_count < 100000 THEN 'under_100k'
-								WHEN fexp.exposed_record_count < 1000000 THEN '100k_1m'
-								WHEN fexp.exposed_record_count < 10000000 THEN '1m_10m'
+						FROM registry_incident_exposure_figures fexp
+						WHERE fexp.incident_id = ${id} AND fexp.in_total AND fexp.unit <> 'files'
+						HAVING CASE
+								WHEN max(fexp.amount) IS NULL THEN NULL
+								WHEN max(fexp.amount) < 100000 THEN 'under_100k'
+								WHEN max(fexp.amount) < 1000000 THEN '100k_1m'
+								WHEN max(fexp.amount) < 10000000 THEN '1m_10m'
 								ELSE '10m_plus'
 							END = ANY(${textArray(filters.exposed)})
 					)`
@@ -819,8 +823,8 @@ export async function loadStatistics(
 			${
 				filters.must.includes('exposed_records')
 					? sql`AND EXISTS (
-						SELECT 1 FROM registry_incident_impacts fim
-						WHERE fim.incident_id = ${id} AND fim.exposed_record_count IS NOT NULL
+						SELECT 1 FROM registry_incident_exposure_figures fef
+						WHERE fef.incident_id = ${id} AND fef.in_total AND fef.unit <> 'files'
 					)`
 					: sql``
 			}
@@ -866,6 +870,7 @@ export async function loadStatistics(
 					ver.has_official_statement AS official,
 					COALESCE(im.exfiltration_claimed, false) AS theft_claimed,
 					COALESCE(im.exfiltration_confirmed, false) AS theft_confirmed,
+					${exposedOfIncident} AS exposed,
 					(SELECT COALESCE(json_agg(DISTINCT v.sector::text) FILTER (WHERE v.sector IS NOT NULL), '[]') FROM registry_incident_victims v WHERE v.incident_id = i.id) AS sectors,
 					(SELECT COALESCE(json_agg(DISTINCT v.organization_type::text) FILTER (WHERE v.organization_type IS NOT NULL), '[]') FROM registry_incident_victims v WHERE v.incident_id = i.id) AS orgs,
 					(SELECT COALESCE(json_agg(DISTINCT COALESCE(entity.name, v.name)), '[]')

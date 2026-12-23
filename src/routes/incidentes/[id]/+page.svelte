@@ -23,6 +23,7 @@
 	import TypeGlyph from '$lib/components/registry/TypeGlyph.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
+	import type { ExposureBasis, ExposureUnit } from '$lib/exposure';
 	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
 	import { textLink } from '$lib/landing/helpers';
 	import { safeExternalUrl } from '$lib/security/url';
@@ -175,7 +176,7 @@
 				compromised_information: string[];
 				data_formats: string[];
 				cve_ids: string[];
-				leaked_record_count: number | null;
+				exposure: { basis: ExposureBasis; unit: ExposureUnit; amount: number; in_total: boolean; source_id: string | null }[];
 				affected_people_count: number | null;
 				exfiltration_claimed: boolean | null;
 				exfiltration_confirmed: boolean | null;
@@ -307,9 +308,9 @@
 		criticalService: lang === 'es' ? 'Servicio crítico' : 'Critical service',
 		alsoAffected: lang === 'es' ? 'También afectados' : 'Also affected',
 		alsoLinked: lang === 'es' ? 'Otros actores vinculados' : 'Other linked actors',
-		exfiltration: lang === 'es' ? 'Exfiltración de datos' : 'Data exfiltration',
-		exfilConfirmed: lang === 'es' ? 'Confirmada' : 'Confirmed',
-		exfilClaimed: lang === 'es' ? 'Reclamada' : 'Claimed',
+		exfiltration: lang === 'es' ? 'Exposición de datos' : 'Data exposure',
+		exfilConfirmed: lang === 'es' ? 'Confirmada por el afectado o una autoridad' : 'Confirmed by the affected party or an authority',
+		exfilClaimed: lang === 'es' ? 'Sin confirmar por el afectado ni una autoridad' : 'Not confirmed by the affected party or an authority',
 		serviceDisrupted: lang === 'es' ? 'Interrupción reportada' : 'Reported disruption',
 		confidentiality: lang === 'es' ? 'Confidencialidad' : 'Confidentiality',
 		integrity: lang === 'es' ? 'Integridad' : 'Integrity',
@@ -364,7 +365,7 @@
 		hasImpactPanel ||
 			impactDetails.length > 0 ||
 			!!record.impact.impact_summary ||
-			record.impact.leaked_record_count != null ||
+			record.impact.exposure.length > 0 ||
 			record.impact.affected_people_count != null
 	);
 	const hasClassification = $derived(
@@ -416,7 +417,6 @@
 		actor: t.incident.threatActor,
 		type: lang === 'es' ? 'Tipo' : 'Type',
 		sources: lang === 'es' ? 'Fuentes' : 'Sources',
-		recordsExposed: lang === 'es' ? 'Registros reportados como expuestos' : 'Reported exposed records',
 		peopleAffected: lang === 'es' ? 'Personas afectadas según el reporte' : 'Reported affected people',
 		documentedImpact: lang === 'es' ? 'Impacto documentado' : 'Documented impact'
 	});
@@ -430,8 +430,19 @@
 		attributionConfidence: lang === 'es' ? 'Confianza de atribución' : 'Attribution confidence',
 		incidentRole: lang === 'es' ? 'Rol en el incidente' : 'Incident role'
 	});
-	// The single documented figure that defines this incident: leaked records, then
-	// affected people, then the claim itself. Not registry-wide stats, this record.
+	const unitNames = $derived<Record<ExposureUnit, string>>({ records: L('Registros', 'Records'), people: L('Personas', 'People'), accounts: L('Cuentas', 'Accounts'), files: L('Archivos', 'Files') });
+	const basisNames = $derived<Record<ExposureBasis, string>>({
+		claimed: L('según el reclamo', 'per the claim'),
+		counted: L('según el recuento de un tercero', 'per a third-party count'),
+		confirmed: L('según el afectado o una autoridad', 'per the affected party or an authority')
+	});
+	const amounts = $derived([
+		...record.impact.exposure.map((e) => ({ n: e.amount, label: `${unitNames[e.unit]}, ${basisNames[e.basis]}`, source: sourceLabel(e.source_id), doubtful: !e.in_total })),
+		...(record.impact.affected_people_count == null ? [] : [{ n: record.impact.affected_people_count, label: shareLabels.peopleAffected, source: null, doubtful: false }])
+	]);
+
+	// The single documented figure that defines this incident: exposed data by its
+	// strongest basis, then affected people, then the claim itself. Not registry-wide stats, this record.
 	const shareHighlight = $derived.by(() => {
 		if (outsideRegistry) return { variant: 'statement' as const, label: registry[record.incident.registry_status], note: registryReasonLabel(record.incident.registry_reason_code, lang), context: registry.outside };
 		const type = typeLabel(record.incident.incident_type, lang);
@@ -445,12 +456,8 @@
 		const descriptors = impactDetails.map((item) => technicalDescriptorLabel(item, lang)).filter(Boolean).slice(0, 4).join(' · ') || null;
 		const figureNote = record.impact.impact_summary ?? descriptors;
 
-		if (record.impact.leaked_record_count != null) {
-			return { variant: 'figure' as const, label: shareLabels.recordsExposed, value: fmtNum(record.impact.leaked_record_count), note: figureNote, context };
-		}
-		if (record.impact.affected_people_count != null) {
-			return { variant: 'figure' as const, label: shareLabels.peopleAffected, value: fmtNum(record.impact.affected_people_count), note: figureNote, context };
-		}
+		const amount = amounts.find((a) => !a.doubtful);
+		if (amount) return { variant: 'figure' as const, label: amount.label, value: fmtNum(amount.n), note: figureNote, context };
 		// No documented figure: set the impact statement instead of repeating the type.
 		const statement = record.impact.impact_summary ?? descriptors;
 		if (statement) {
@@ -706,15 +713,17 @@
 
 				{#if hasImpact}
 					<RecordSection id="impacto" title={L('Impacto', 'Impact')}>
-						{#if record.impact.leaked_record_count != null || record.impact.affected_people_count != null}
+						{#if amounts.length}
 							<dl class="mb-7 flex flex-wrap gap-x-14 gap-y-6">
-								{#each [{ n: record.impact.leaked_record_count, label: shareLabels.recordsExposed }, { n: record.impact.affected_people_count, label: shareLabels.peopleAffected }] as figure (figure.label)}
-									{#if figure.n != null}
-										<div class="flex flex-col-reverse">
-											<dt class="mt-2 text-sm text-muted-foreground">{figure.label}</dt>
-											<dd class="figure-num text-[clamp(2.25rem,6vw,3.25rem)] font-bold text-foreground">{fmtNum(figure.n)}</dd>
-										</div>
-									{/if}
+								{#each amounts as figure (figure.label)}
+									<div class="flex max-w-full flex-col-reverse justify-end">
+										<dt class="mt-2 text-sm text-muted-foreground">
+											{figure.label}
+											{#if figure.source}<span class="block text-[13px]">{figure.source}</span>{/if}
+											{#if figure.doubtful}<span class="block max-w-[34ch] text-[13px]">{L('No entra en los totales: incluye otros países o no está claro qué cuenta.', 'Left out of the totals: it includes other countries or it is unclear what it counts.')}</span>{/if}
+										</dt>
+										<dd class="figure-num text-[clamp(2.25rem,6vw,3.25rem)] font-bold text-foreground">{fmtNum(figure.n)}</dd>
+									</div>
 								{/each}
 							</dl>
 						{/if}

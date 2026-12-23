@@ -114,9 +114,9 @@ const MUST: Names = {
 	high_confidence_source: ['Fuente de alta confianza', 'High-confidence source'],
 	two_plus_sources: ['2+ fuentes', '2+ sources'],
 	service_disrupted: ['Interrupción de servicio', 'Service disruption'],
-	exfiltration_claimed: ['Exfiltración reclamada', 'Exfiltration claimed'],
-	exfiltration_confirmed: ['Exfiltración confirmada', 'Exfiltration confirmed'],
-	exposed_records: ['Registros expuestos', 'Exposed records']
+	exfiltration_claimed: ['Robo de datos reclamado', 'Data theft claimed'],
+	exfiltration_confirmed: ['Exposición de datos confirmada', 'Data exposure confirmed'],
+	exposed_records: ['Cantidad de datos', 'Amount of data']
 };
 
 const humanize = (value: string, lang: Lang) => (value === 'unknown' ? (lang === 'es' ? 'Desconocido' : 'Unknown') : value.replaceAll('_', ' '));

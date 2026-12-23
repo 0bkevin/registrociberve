@@ -1,0 +1,2812 @@
+{
+	"figures": [
+		{
+			"incident_id": "0C95VXPGeZUF9-KR3umCV",
+			"basis": "claimed",
+			"amount": 58153,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "my0nGqhrTf3_WJlatoq6J",
+			"quote": "58,153 JSON records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "sunacoop"
+		},
+		{
+			"incident_id": "0kku5JSXz6cQz0XuoRoAD",
+			"basis": "claimed",
+			"amount": 1000000,
+			"unit": "records",
+			"evidence_location": "impact",
+			"source_id": null,
+			"quote": "más de un millón de registros",
+			"in_total": true,
+			"note": "HackerDose says it acquired a copy, but gives no count method, so the amount stays as the actor's claim.",
+			"overlap_group": "military"
+		},
+		{
+			"incident_id": "2eCgRljE7emYUP6n_Jzim",
+			"basis": "claimed",
+			"amount": 450,
+			"unit": "files",
+			"evidence_location": "source",
+			"source_id": "H2hx0b0ZSZ59ycmnKmUBT",
+			"quote": "más de 450 PDF",
+			"in_total": true,
+			"note": "The \"more than a thousand pages\" of conversations are not a unit of the codebook.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "3sqsQ-94sXGTy_n3wg0Vh",
+			"basis": "claimed",
+			"amount": 22618000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "fTySTey_c7niZ8rHtLU9J",
+			"quote": "22,618,000 records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "560eMcWQgGkFvLRncyAXL",
+			"basis": "claimed",
+			"amount": 30000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "be3d5Tpw5VzGu0bPwPJnc",
+			"quote": "30k Venezuelan military records",
+			"in_total": true,
+			"note": "The post also offers 3k records with images; it is not clear whether they are part of the 30k, so they are not added.",
+			"overlap_group": "military"
+		},
+		{
+			"incident_id": "5A9TrA9Q92xro0IHpIgrH",
+			"basis": "claimed",
+			"amount": 10000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "CW24xoUHtuSyifrdevi79",
+			"quote": "approximately 10,000 records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "6T_CEZzPTyxVobEqPg5kS",
+			"basis": "claimed",
+			"amount": 390000,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "If7_2wM8glPSuN7AXtW1N",
+			"quote": "Más de 390 mil usuarios quedaron expuestos",
+			"in_total": true,
+			"note": "Fibex confirmed the read-only access to customer data, not this scope.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "7kusJF8Bj2OB79vQzvp0C",
+			"basis": "claimed",
+			"amount": 349031,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "EPi-vZOyNrl1tbk3VT2Ap",
+			"quote": "349031 alleged customer records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "8c78HnmxiRUBx5-hUevvP",
+			"basis": "claimed",
+			"amount": 68500,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "samath-bhb-x-2066171553574785415",
+			"quote": "68.5K users",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "8c78HnmxiRUBx5-hUevvP",
+			"basis": "claimed",
+			"amount": 181000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "samath-bhb-x-2066171553574785415",
+			"quote": "52K vehicle records and 129K tax-payment records",
+			"in_total": true,
+			"note": "Sum of two parts listed by the actor: 52,000 vehicle and 129,000 tax-payment records. The 68,500 users are coded as people.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "DOJMpHJAaWTYPLruuY-jg",
+			"basis": "claimed",
+			"amount": 6000000,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "ZBjaoC7rjmXnEKM9H0uX6",
+			"quote": "6 millones de usuarios",
+			"in_total": true,
+			"note": "Same figure as the records claim, stated as users in one headline.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "DOJMpHJAaWTYPLruuY-jg",
+			"basis": "claimed",
+			"amount": 6000000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "G5Ejuu0EXuVhmQcHGjTjm",
+			"quote": "six million Krece records",
+			"in_total": true,
+			"note": "Krece confirmed the exposure but not this amount. DailyDarkWeb says more than six million.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "Dj2983SV_VggJW0pMwmnR",
+			"basis": "claimed",
+			"amount": 5000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "audit-src-rapikom-vecert-x-20260831",
+			"quote": "5,000-company-record",
+			"in_total": true,
+			"note": "Records of companies, not of individuals.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "DyWzqbdc8diOkObs8RI_z",
+			"basis": "claimed",
+			"amount": 30000000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "audit-row274-0zone-daily",
+			"quote": "a quantity of 30000000",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "identity"
+		},
+		{
+			"incident_id": "G1GVPdn0UIpFp3QyHuWVw",
+			"basis": "claimed",
+			"amount": 65000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "audit-src-bancrecer-vecert-x-20260705",
+			"quote": "the post alleges 65,000 records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "GMfAVkM-T9cyrjGY_Sf4T",
+			"basis": "claimed",
+			"amount": 55050,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "audit-row277-ransomlook",
+			"quote": "55,050 records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "sunacoop"
+		},
+		{
+			"incident_id": "Gl-XwlbP22xVEbQyv4m8i",
+			"basis": "claimed",
+			"amount": 320000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "3ksWMVOIuQa4WJbOam3CA",
+			"quote": "320,000 records",
+			"in_total": true,
+			"note": "Largest of two claims: 320,000 (GordonFreeman, 20 February) and 315,000 (malconguerra2, 24 February). The dossier cannot tell whether they describe the same data set; they are not added.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "H7-w_sd3CWLwpIxDYXrnv",
+			"basis": "claimed",
+			"amount": 7000,
+			"unit": "files",
+			"evidence_location": "source",
+			"source_id": "DwIEw6fNElNtQAIr_ALWB",
+			"quote": "Asilo Digital estimated approximately 7,000 files",
+			"in_total": true,
+			"note": "Third-party estimate of the files published by LockBit; the dossier does not say that Asilo Digital had the set or counted it, so it is not coded as counted.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "Hfe-CbghBy43rhmmfR1mw",
+			"basis": "claimed",
+			"amount": 90000,
+			"unit": "accounts",
+			"evidence_location": "source",
+			"source_id": "audit-row116-sistemfail-x-1654269939790782464",
+			"quote": "exposed more than 90,000 accounts",
+			"in_total": true,
+			"note": "One outlet says \"users\" for the same 90,000; coded once, as accounts.",
+			"overlap_group": "identity"
+		},
+		{
+			"incident_id": "I6lWDrc43DlisHCs75Nvd",
+			"basis": "claimed",
+			"amount": 270000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "yGOKx7WYUa6PWvSwSL_vK",
+			"quote": "approximately 270,000 Venezuelan records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "credicard"
+		},
+		{
+			"incident_id": "IV20FXUkmhOG8ktTpCCmv",
+			"basis": "claimed",
+			"amount": 11000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "PG7LluRlOKcjAcj1VhhtV",
+			"quote": "más de 11.000 datos clasificados del CNE, SEBIN y DGCIM",
+			"in_total": false,
+			"note": "Covers CNE, SEBIN and DGCIM together; the DGCIM part is not given.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "IrP50tiPyqlt8YMmHyZoh",
+			"basis": "claimed",
+			"amount": 13800000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "audit-src-seniat-vecert-20260904",
+			"quote": "the alleged 13.8 million total, 12.3/1.5 million breakdown",
+			"in_total": true,
+			"note": "12.3 million natural persons plus 1.5 million legal entities, listed by the actor as parts of one set.",
+			"overlap_group": "seniat"
+		},
+		{
+			"incident_id": "MI2toi6FSKEMLPkCb8NE7",
+			"basis": "claimed",
+			"amount": 200000,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "U-IdPSVqTrAe7MQSlP_pK",
+			"quote": "más de 200.000 usuarios",
+			"in_total": true,
+			"note": "Same figure as the phone numbers, stated as users by DiarioBitcoin.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "MI2toi6FSKEMLPkCb8NE7",
+			"basis": "claimed",
+			"amount": 200000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "fRseAcET7Eon-IelmKGt6",
+			"quote": "200,000 phone numbers",
+			"in_total": true,
+			"note": "The linked file of 10,000 phone numbers is only a part.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "Sn0Bjgf3qBb0yHMdJUQSi",
+			"basis": "claimed",
+			"amount": 546743,
+			"unit": "files",
+			"evidence_location": "source",
+			"source_id": "Obxoxd0DqwSOieyPGMjU9",
+			"quote": "546,743 PDF records",
+			"in_total": true,
+			"note": "Only the PDFs are counted; the post gives the JPGs in gigabytes.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "UacgPE1qSXFFVjeMZhRG0",
+			"basis": "claimed",
+			"amount": 30000,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "audit-src-yummy-vecert-x-20260831",
+			"quote": "approximately 30,000 driver images/names",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "UacgPE1qSXFFVjeMZhRG0",
+			"basis": "confirmed",
+			"amount": 30000,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "QHYYQkTBVKvE_YS6SOjcZ",
+			"quote": "names/photos of approximately 30,000 drivers were leaked",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "UtEfx9noKIrz-w9RUZGW9",
+			"basis": "claimed",
+			"amount": 5000,
+			"unit": "files",
+			"evidence_location": "source",
+			"source_id": "Cll0-MkbTUiDp0z7bIOKC",
+			"quote": "more than 5,000 files",
+			"in_total": true,
+			"note": "The 500 files are only the first delivery.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "VXbVQQ0ZLMSuH-O4VfyAl",
+			"basis": "claimed",
+			"amount": 7698044,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "BvX-4Tf_9xzkL6iQ49eDh",
+			"quote": "7,697,654 shipping-history records, 390 agency records",
+			"in_total": true,
+			"note": "Sum of two parts listed by the actor: 7,697,654 shipping histories and 390 agencies.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "W-il9FSVwlPWd8kJoAUUm",
+			"basis": "claimed",
+			"amount": 16000,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "ZqWrougcEtY3TBujL1DIw",
+			"quote": "the post claims more than 16,000 users",
+			"in_total": true,
+			"note": "February post on X. An image shows the number 16297, but the dossier does not say what it counts.",
+			"overlap_group": "credix"
+		},
+		{
+			"incident_id": "W-il9FSVwlPWd8kJoAUUm",
+			"basis": "claimed",
+			"amount": 44548,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "S0VDVOUFHmOmG-ik1T7Cz",
+			"quote": "the author claims 44,548 rows",
+			"in_total": true,
+			"note": "April forum thread; it is not known whether it is the same set as the February post.",
+			"overlap_group": "credix"
+		},
+		{
+			"incident_id": "W1NaT2JPiU9DW5LfA4FpZ",
+			"basis": "claimed",
+			"amount": 102000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "zadvZYEfCqhwwSK_FjFSz",
+			"quote": "102,000 information lines",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "cpnb"
+		},
+		{
+			"incident_id": "W4lrlzhOG90zuhbxGMPr5",
+			"basis": "claimed",
+			"amount": 4150000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "t2is03oGgzO_pRWolBb7g",
+			"quote": "4.15 million records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "movistar"
+		},
+		{
+			"incident_id": "Wsjt1BbW2PvA7Ck3Ue65K",
+			"basis": "claimed",
+			"amount": 393815,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "uRxZwAQKcIJpkZTnsgFKM",
+			"quote": "393,815 active user records",
+			"in_total": true,
+			"note": "Exact figure; other passages round it to 394,000 users or user records.",
+			"overlap_group": "digitel"
+		},
+		{
+			"incident_id": "X6OzPo3gmSFVO9vjcVjrQ",
+			"basis": "claimed",
+			"amount": 153500,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "TCeOAO0nV_QqcO1iJgID1",
+			"quote": "153.5K JSON information",
+			"in_total": false,
+			"note": "The dossier says that the actor's 153.5K of 'JSON information' has no validated counting unit.",
+			"overlap_group": "cpnb"
+		},
+		{
+			"incident_id": "Y30st5avYxNuYezJU1Xs-",
+			"basis": "claimed",
+			"amount": 423000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "BneUJcZ4qRoJgwtsRANy-",
+			"quote": "423,000 CSV lines",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "YAgw_eo4-h0swB4zTV7no",
+			"basis": "claimed",
+			"amount": 18888,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "nkXNiLzRguPwWOuG4RvD8",
+			"quote": "database dump of 18,888 lines",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "inces"
+		},
+		{
+			"incident_id": "YG6r6aiURg85ffqxLrVbe",
+			"basis": "claimed",
+			"amount": 186500,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "M-4atVesR3YWxBzeKxDIz",
+			"quote": "186,500 records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "bcv"
+		},
+		{
+			"incident_id": "Yb_FnBUQT8m13YftC7m1L",
+			"basis": "claimed",
+			"amount": 195104,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "audit-src-ipsfa-vecert-20260904",
+			"quote": "195,104 master-data lines",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "military"
+		},
+		{
+			"incident_id": "YvNY4Ytg7xzP5-S27OeHl",
+			"basis": "claimed",
+			"amount": 407149,
+			"unit": "records",
+			"evidence_location": "description",
+			"source_id": null,
+			"quote": "407.149 líneas",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "Z0HiCp8XQUAwE2ppKVhLQ",
+			"basis": "claimed",
+			"amount": 23362,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "C9ZRWXa56rO65cGME6Xuk",
+			"quote": "23,362 customers",
+			"in_total": true,
+			"note": "Customers only; also counted within the records. The 2,096 agents are not added.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "Z0HiCp8XQUAwE2ppKVhLQ",
+			"basis": "claimed",
+			"amount": 43661,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "C9ZRWXa56rO65cGME6Xuk",
+			"quote": "16,547 travel histories, 1,656 agencies, 2,096 agents and 23,362 customers",
+			"in_total": true,
+			"note": "Sum of the four parts listed by the actor, who labels the whole as 43K.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "aNllpBe1_T6ztaV7wCyzg",
+			"basis": "claimed",
+			"amount": 1067291,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "audit-row269-csn",
+			"quote": "1,067,291 rows",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "kfc"
+		},
+		{
+			"incident_id": "bGTC2o7fJirGLxWk_LbO4",
+			"basis": "claimed",
+			"amount": 163500,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "X0TcZiOWWLHg387AuCYCF",
+			"quote": "163,500 militia members",
+			"in_total": true,
+			"note": "The 160,000 records of the September claim belong to another listing and are not used.",
+			"overlap_group": "military"
+		},
+		{
+			"incident_id": "banavih-dataset-sale-2026-06-23",
+			"basis": "claimed",
+			"amount": 54000,
+			"unit": "files",
+			"evidence_location": "source",
+			"source_id": "banavih-dataset-sale-2026-06-23-source-1",
+			"quote": "approximately 54K folders",
+			"in_total": false,
+			"note": "The figure counts folders, not files; the number of files is not given.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "bolipuertos-saime-28-30m-2026-08",
+			"basis": "claimed",
+			"amount": 30000000,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "discovery-source-ccfa671ba37c1edc7e90e625",
+			"quote": "28–30 Million Citizens",
+			"in_total": true,
+			"note": "Upper end of the claimed range of 28 to 30 million.",
+			"overlap_group": "identity"
+		},
+		{
+			"incident_id": "c-pMalXMyanDpySaZtJXj",
+			"basis": "claimed",
+			"amount": 26588178,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "KbjukYY2l3QMYakI-4mcl",
+			"quote": "26,588,178 total records",
+			"in_total": true,
+			"note": "Equals the 25,715,841 raffle records plus 872,337 payment records given by Darkwiser.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "cn6r31fd9pAfncxYnCb30",
+			"basis": "claimed",
+			"amount": 24000000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "KU2altDDbKLtlg0GyEal4",
+			"quote": "~24 million unique JSON record dataset",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "seniat"
+		},
+		{
+			"incident_id": "credix-sale-claim-2026-07-29",
+			"basis": "claimed",
+			"amount": 40000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-8cdfc10cb4b6dc7160c6534b",
+			"quote": "40,000-record claim",
+			"in_total": true,
+			"note": "The 16,000 users and 44,548 rows belong to earlier offers whose relation to this one is not established.",
+			"overlap_group": "credix"
+		},
+		{
+			"incident_id": "crespo-claim-2026-10-03",
+			"basis": "claimed",
+			"amount": 52753,
+			"unit": "files",
+			"evidence_location": "source",
+			"source_id": "discovery-source-395e25e27e6f07b1fa31a5d0",
+			"quote": "52.753 PDF",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "crespo-claim-2026-10-03",
+			"basis": "claimed",
+			"amount": 248495,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-395e25e27e6f07b1fa31a5d0",
+			"quote": "248.495 JSON",
+			"in_total": true,
+			"note": "JSON objects, not persons.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "culture-photos-claim-2026-09-07",
+			"basis": "claimed",
+			"amount": 26360,
+			"unit": "files",
+			"evidence_location": "source",
+			"source_id": "discovery-source-2cb798d7066bc0f2817e9e51",
+			"quote": "26.360 fotos JPG",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "datalink-records-sale-2025-03-14",
+			"basis": "claimed",
+			"amount": 32934,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-421152cb868696ac8668326c",
+			"quote": "32,934 records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "ddw-kaleamarket-20000-2026-03-31",
+			"basis": "claimed",
+			"amount": 20000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-79d87132d60452ed485e1242",
+			"quote": "unos 20.000 registros de usuario",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "ddw-milicia-35k-sale-claim-2026-10-18",
+			"basis": "claimed",
+			"amount": 35500,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "dailydarkweb-mnb-35k-20261018",
+			"quote": "35.500 registros",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "military"
+		},
+		{
+			"incident_id": "ddw-miticket-11k-2025-11-14",
+			"basis": "claimed",
+			"amount": 11000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-48c395e66a38fe2fc09972c9",
+			"quote": "un CSV de unas 11.000 filas",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "ddw-zinli-100k-2025-06-27",
+			"basis": "claimed",
+			"amount": 100000,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "discovery-source-0305ddc1d158bc68d9ebd4f8",
+			"quote": "más de 100.000 usuarios",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "eK5BJtAAjsb4kUVuZREJP",
+			"basis": "claimed",
+			"amount": 27000,
+			"unit": "files",
+			"evidence_location": "source",
+			"source_id": "cRrDNC2fk49h6SDvYzOPt",
+			"quote": "27k images",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "education-400k-claim-2026-07-20",
+			"basis": "claimed",
+			"amount": 400000,
+			"unit": "records",
+			"evidence_location": "description",
+			"source_id": null,
+			"quote": "400.000 líneas de empleados",
+			"in_total": true,
+			"note": "Lines; unique persons not established.",
+			"overlap_group": "education"
+		},
+		{
+			"incident_id": "fHn-CfDb6wWFj3ftxdkNJ",
+			"basis": "claimed",
+			"amount": 3000000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "pPnCspywCjGovO1_9mJAu",
+			"quote": "three million citizen records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "followup-armada-revelations-database-offer-2026-10-11",
+			"basis": "claimed",
+			"amount": 6924,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "followup-armada-vecert-x-20261011",
+			"quote": "6.924 registros",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "military"
+		},
+		{
+			"incident_id": "followup-government-govve-offer-2026-10-22",
+			"basis": "claimed",
+			"amount": 1053,
+			"unit": "accounts",
+			"evidence_location": "source",
+			"source_id": "followup-govve-vecert-x-20261022",
+			"quote": "1.053 direcciones .gov.ve",
+			"in_total": true,
+			"note": "Addresses with password as advertised; the dossier does not take them as unique or valid accounts.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "followup-inter-n0n-data-listing-2026-09-18",
+			"basis": "claimed",
+			"amount": 15300000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "followup-inter-dexpose-20260918",
+			"quote": "más de 15,3 millones de entradas",
+			"in_total": true,
+			"note": "Connection entries, not persons.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "followup-inter-n0n-data-listing-2026-09-18",
+			"basis": "counted",
+			"amount": 19642762,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "followup-inter-hibr-20261018",
+			"quote": "19.642.762 registros indexados",
+			"in_total": true,
+			"note": "Indexed by HaveIBeenRansom; not persons. 583 of these records carry an e-mail: a subset, not coded apart.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "fona-taxpayer-registration-data-leak-claim-2022-06-15",
+			"basis": "claimed",
+			"amount": 23706,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-90336b74773501d1963392fe",
+			"quote": "23.706 empresas venezolanas",
+			"in_total": true,
+			"note": "The figure counts companies, not persons; coded as company records.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "gianbo-fireworks-2026-06",
+			"basis": "claimed",
+			"amount": 768000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-ae5a96361f0314a07c126d08",
+			"quote": "aproximadamente 768.000 registros",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "goal-empresas-data-offer-2023-04-26",
+			"basis": "claimed",
+			"amount": 1300000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-9f588ef765e6d0c186948f15",
+			"quote": "1.300.000 filas",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "guaicaipuro-claim-2026-09-14",
+			"basis": "claimed",
+			"amount": 141440,
+			"unit": "files",
+			"evidence_location": "description",
+			"source_id": null,
+			"quote": "42.809 JSON y 141.440 PDF",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "guaicaipuro-claim-2026-09-14",
+			"basis": "claimed",
+			"amount": 42809,
+			"unit": "records",
+			"evidence_location": "description",
+			"source_id": null,
+			"quote": "42.809 JSON y 141.440 PDF",
+			"in_total": true,
+			"note": "JSON objects, not persons.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "hmCHt9azYwsS4glqtZiNw",
+			"basis": "claimed",
+			"amount": 2000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "h3U3sUqylHXLU1wMZSW0w",
+			"quote": "2,000 foreign and national company records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "inces-j1nx5-data-sale-2026-06-24",
+			"basis": "claimed",
+			"amount": 2000000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "inces-j1nx5-data-sale-2026-06-24-source-2",
+			"quote": "2 million-plus records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "inces"
+		},
+		{
+			"incident_id": "inea-database-sale-2026-07-13",
+			"basis": "claimed",
+			"amount": 114265,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "discovery-source-2c728b5d50e5782c202f0682",
+			"quote": "114.265 marinos",
+			"in_total": true,
+			"note": "The seafarers, already included in the records row.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "inea-database-sale-2026-07-13",
+			"basis": "claimed",
+			"amount": 127750,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-8b89cbf143507c3ed4cd9692",
+			"quote": "114.265 registros de gente de mar y 13.485 empresas",
+			"in_total": true,
+			"note": "Sum of the two parts the source lists: 114,265 seafarers and 13,485 companies. Its title says 127K+.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "inpsasel-ctf-database-claim-2024-07-30",
+			"basis": "claimed",
+			"amount": 1356,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "inpsasel-ctf-database-claim-2024-07-30-threatmon",
+			"quote": "1.356 líneas",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "intt-40m-records-claim-2023-08-25",
+			"basis": "claimed",
+			"amount": 40000000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-dce5a6d86dfc91bd1fc24e50",
+			"quote": "40 millones de registros personales",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "intt"
+		},
+		{
+			"incident_id": "intt-blackhex-vehicle-registry-claim-2026-12-22",
+			"basis": "claimed",
+			"amount": 10000000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "intt-blackhex-vehicle-registry-claim-2026-12-22-actor-x",
+			"quote": "10 millones de datos personales",
+			"in_total": true,
+			"note": "The INTT denies any access to its database. The vehicle registry and the licences are claimed without an amount.",
+			"overlap_group": "intt"
+		},
+		{
+			"incident_id": "intt-claim-2025-11-29",
+			"basis": "claimed",
+			"amount": 8500000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-8918a688be604daf10ffa7aa",
+			"quote": "8,5 millones de registros",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "intt"
+		},
+		{
+			"incident_id": "kalir-intt-registry-offer-2026-10-02",
+			"basis": "claimed",
+			"amount": 788000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "kalir-intt-788k-20261002",
+			"quote": "788.000 registros",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "intt"
+		},
+		{
+			"incident_id": "kfc-malconguerra2-claim-2026-10-13",
+			"basis": "claimed",
+			"amount": 1542021,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "kfc-malconguerra2-claim-2026-10-13-source-original",
+			"quote": "1,542,021 JSON records",
+			"in_total": true,
+			"note": "Exact figure; another source rounds it to 1.55M.",
+			"overlap_group": "kfc"
+		},
+		{
+			"incident_id": "kfc-vleakz-claim-2026-07-20",
+			"basis": "claimed",
+			"amount": 80000,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "discovery-source-5330297df1df2fd841968d23",
+			"quote": "más de 80.000 usuarios/clientes",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "kfc"
+		},
+		{
+			"incident_id": "kqvO4WH3hsXzWVg3Pf32L",
+			"basis": "claimed",
+			"amount": 1100000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "ySkmbPF35pSb33R9l_CaX",
+			"quote": "the post claims 1,100,000 rows",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "laboratorio-vargas-2026-05",
+			"basis": "claimed",
+			"amount": 5000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "coverage-source-23746b995d4afdc69d925c87",
+			"quote": "una cifra no validada de 5.000 resultados de laboratorio",
+			"in_total": false,
+			"note": "The dossier says that the meaning of the \"5k positive results\" is not established: it may be a subset or something else than the size of the set.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "mSbWQM0bLBm_nDhFKDGFT",
+			"basis": "claimed",
+			"amount": 788000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "E2XGocX1qzvs_AHCxZLkJ",
+			"quote": "788,000 driver-license/transit records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "intt"
+		},
+		{
+			"incident_id": "mining-ministry-l4tamfuck3r-2026-06-21",
+			"basis": "claimed",
+			"amount": 10000,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "source-mining-dailydarkweb-20260621",
+			"quote": "10,000 contracted employees",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "mppsp-l4tamfuck3r-2026-06-22",
+			"basis": "claimed",
+			"amount": 22900,
+			"unit": "files",
+			"evidence_location": "source",
+			"source_id": "source-mppsp-00sec-20260623",
+			"quote": "22,900 employee images",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "ndyqDVosKyKbue15tMLH5",
+			"basis": "claimed",
+			"amount": 6000000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "NN9cLeAwFDONG4LC9kJvJ",
+			"quote": "6 million CANTV data",
+			"in_total": true,
+			"note": "The image shows a truncated 89 KB file next to the claim.",
+			"overlap_group": "cantv"
+		},
+		{
+			"incident_id": "nx4NOkggZBo1YjurOQKWj",
+			"basis": "claimed",
+			"amount": 79006942,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "xKJ0GBtri9LMHOi73soWU",
+			"quote": "79,006,942 transaction-history records",
+			"in_total": true,
+			"note": "Cashea confirmed the exfiltration but not this amount.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "p5tNkLSwcRYS-w5hhzwqy",
+			"basis": "claimed",
+			"amount": 7500,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "9qvIvTu-i35LL4jXyBZCz",
+			"quote": "7,500 users",
+			"in_total": true,
+			"note": "The same subscribers are counted within the records.",
+			"overlap_group": "cantv"
+		},
+		{
+			"incident_id": "p5tNkLSwcRYS-w5hhzwqy",
+			"basis": "claimed",
+			"amount": 11500,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "emIywg36pRanPEZyFfwNh",
+			"quote": "7.5K Personal Data 4K Data OLT GPON",
+			"in_total": true,
+			"note": "Sum of two parts: 7,500 subscriber and 4,000 OLT/GPON device entries.",
+			"overlap_group": "cantv"
+		},
+		{
+			"incident_id": "patria-claim-2026-09-02",
+			"basis": "claimed",
+			"amount": 30045854,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "discovery-source-cdbe1c9b8e4a7199e2de32a4",
+			"quote": "30 Million Citizens",
+			"in_total": true,
+			"note": "Same figure as the records, stated as citizens in one headline; exact amount from the description. Unique persons not established.",
+			"overlap_group": "identity"
+		},
+		{
+			"incident_id": "patria-claim-2026-09-02",
+			"basis": "claimed",
+			"amount": 30045854,
+			"unit": "records",
+			"evidence_location": "description",
+			"source_id": null,
+			"quote": "30.045.854 registros",
+			"in_total": true,
+			"note": "The 2.3 million records of foreigners are not added: overlap unknown.",
+			"overlap_group": "identity"
+		},
+		{
+			"incident_id": "pcsfoOIJN7m2d4mOfQzfZ",
+			"basis": "claimed",
+			"amount": 11381,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "Ln2-z5vZlHF_OtDkHZR6p",
+			"quote": "the post claims 11381 lines",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "pedidosya-credentials-2026-08-01",
+			"basis": "claimed",
+			"amount": 9250000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-33571ad497f1f899aeeb014c",
+			"quote": "más de 9,25 millones de registros",
+			"in_total": false,
+			"note": "Covers eight countries; the Venezuelan part is not given.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "qTsNEjBgSvQruOcZPuepR",
+			"basis": "claimed",
+			"amount": 7000000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "P3qgA69IQ8IiDkoOzNSZy",
+			"quote": "about seven million 2025 Digitel records",
+			"in_total": true,
+			"note": "SOCRadar lists 3M for the same claim; the largest is used.",
+			"overlap_group": "digitel"
+		},
+		{
+			"incident_id": "qTsNEjBgSvQruOcZPuepR",
+			"basis": "counted",
+			"amount": 2943640,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "audit-src-digitel-heroic-20260706",
+			"quote": "2,943,640 unique records in its own index",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "digitel"
+		},
+		{
+			"incident_id": "rPyrjUP4sQsDUrxICc576",
+			"basis": "claimed",
+			"amount": 280000,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "j7qLKLkNwhGpv_UgIFgdT",
+			"quote": "280K identity-card holders",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "military"
+		},
+		{
+			"incident_id": "rPyrjUP4sQsDUrxICc576",
+			"basis": "claimed",
+			"amount": 32251561,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "j7qLKLkNwhGpv_UgIFgdT",
+			"quote": "32,251.561 lines",
+			"in_total": false,
+			"note": "The dossier calls the string '32,251.561 LINES' ambiguous; read here as 32,251,561.",
+			"overlap_group": "military"
+		},
+		{
+			"incident_id": "ransomware-punta-larga-medusalocker-claim-2026-12-18",
+			"basis": "claimed",
+			"amount": 16,
+			"unit": "accounts",
+			"evidence_location": "impact",
+			"source_id": null,
+			"quote": "la extracción de 16 correos electrónicos",
+			"in_total": false,
+			"note": "The dossier says that the listing does not make clear whether these are messages or e-mail addresses.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "sHT52nWrOjrrm_Y6wGYHT",
+			"basis": "claimed",
+			"amount": 5000000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "audit-src-mdghost-vecert-20260704",
+			"quote": "above five million records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "credicard"
+		},
+		{
+			"incident_id": "saime-claim-2026-08-21",
+			"basis": "claimed",
+			"amount": 34978334,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-0b04771a0584b60910302b3b",
+			"quote": "32.647.087 registros venezolanos y 2.331.247 de residentes extranjeros",
+			"in_total": true,
+			"note": "Sum of the V- and E- parts the source lists; titles round it to 35 million.",
+			"overlap_group": "identity"
+		},
+		{
+			"incident_id": "saime-foreign-ids-2026-08",
+			"basis": "claimed",
+			"amount": 935791,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "deep-source-fbca22dd29b2dca7bebd3708",
+			"quote": "935,791 E- JSON records",
+			"in_total": true,
+			"note": "The 10,000 records mentioned by VECERT are a sample.",
+			"overlap_group": "identity"
+		},
+		{
+			"incident_id": "sebin-cicpc-rosters-2026-04-19",
+			"basis": "claimed",
+			"amount": 25200,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-7daee73231ffed7cb1ed16e0",
+			"quote": "3.200 registros SEBIN + 22.000 CICPC (suma 25.200)",
+			"in_total": true,
+			"note": "Sum of the two parts listed by the same source; other passages round it to 25,000.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "siverc-malconguerra2-2026-06-22",
+			"basis": "claimed",
+			"amount": 85000,
+			"unit": "files",
+			"evidence_location": "description",
+			"source_id": null,
+			"quote": "más de 85 mil documentos",
+			"in_total": true,
+			"note": "Brinztech repeats this figure as \"~85,000 records\"; the thread counts documents.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "siverc-malconguerra2-2026-06-22",
+			"basis": "claimed",
+			"amount": 22860,
+			"unit": "records",
+			"evidence_location": "description",
+			"source_id": null,
+			"quote": "22.860 registros históricos de productos",
+			"in_total": true,
+			"note": "Product histories, not persons.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "tax-stamp-malconguerra2-2026-07-03",
+			"basis": "claimed",
+			"amount": 1500000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "source-taxstamp-darkforums-20260703",
+			"quote": "~1.5M record",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "teamhdp-bancamiga-account-data-claim-2024-08-04",
+			"basis": "claimed",
+			"amount": 8000,
+			"unit": "accounts",
+			"evidence_location": "source",
+			"source_id": "audit-src-teamhdp-bancamiga-account-data-claim-2024-08-04-1",
+			"quote": "at least 8,000 accounts",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "tourism-ministry-2026-06",
+			"basis": "claimed",
+			"amount": 542000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-b11bff305518f79c7758fd25",
+			"quote": "aproximadamente 542.000 registros",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "tu67M26YKuaan8PUYVc5t",
+			"basis": "claimed",
+			"amount": 424252,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "audit-src-tu67M26YKuaan8PUYVc5t-2",
+			"quote": "424,252 counts",
+			"in_total": true,
+			"note": "Total given by the source for Education (392,286), Defence (22,507) and Health (9,459).",
+			"overlap_group": "education"
+		},
+		{
+			"incident_id": "tuyeros-sale-claim-2026-01-09",
+			"basis": "claimed",
+			"amount": 8000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-00017d03a2059cc972987534",
+			"quote": "~8.000 registros",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "vecert-bcv-10k-db-claim-2026-12-06",
+			"basis": "claimed",
+			"amount": 10400,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "kalir-bcv-10k-20261206",
+			"quote": "~10.400 registros",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "bcv"
+		},
+		{
+			"incident_id": "vecert-ciea-xvst-claim-2026-11-20",
+			"basis": "claimed",
+			"amount": 1188,
+			"unit": "records",
+			"evidence_location": "description",
+			"source_id": null,
+			"quote": "registros de 1.188 empresas",
+			"in_total": true,
+			"note": "Records of companies, not persons.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "vecert-intt-alexg4cvv2-claim-2026-11-23",
+			"basis": "claimed",
+			"amount": 4000000,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "vesinfiltro-intt-20261125",
+			"quote": "+4 millones de usuarios y funcionarios",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "intt"
+		},
+		{
+			"incident_id": "vecert-intt-alexg4cvv2-claim-2026-11-23",
+			"basis": "claimed",
+			"amount": 30000000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "kalir-intt-30m-20261123",
+			"quote": "30 millones de líneas",
+			"in_total": true,
+			"note": "A later offer by malconguerra2 claims 10 million records; the largest is used.",
+			"overlap_group": "intt"
+		},
+		{
+			"incident_id": "vecert-ipasme-x293-claim-2026-11-23",
+			"basis": "claimed",
+			"amount": 1100000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "kalir-ipasme-20261123",
+			"quote": "1,1 millones de presuntos registros",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "vecert-milicia-dbhunter-x293-claim-2026-12-09",
+			"basis": "claimed",
+			"amount": 500000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "dailydarkweb-milicia-500k-20261123",
+			"quote": "500.000 presuntos registros",
+			"in_total": true,
+			"note": "Kalir Pulse gives 163,500 records for the same claim; the largest is used.",
+			"overlap_group": "military"
+		},
+		{
+			"incident_id": "vecert-military-unc6783-data-claim-2026-11-09",
+			"basis": "claimed",
+			"amount": 63000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "vecert-unc6783-military-alert-20261109",
+			"quote": "más de 63.000 registros",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "military"
+		},
+		{
+			"incident_id": "vecert-mincyt-x00x01x00-claim-2026-11-28",
+			"basis": "claimed",
+			"amount": 15000,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "vesinfiltro-domingo-negro-mincyt-20261129",
+			"quote": "unas 15.000 personas",
+			"in_total": true,
+			"note": "VE sin Filtro found the samples apparently genuine, but the dossier does not say that it counted the people and leaves the exact figure unconfirmed.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "vecert-mppe-gordonfreeman-offer-2026-11-14",
+			"basis": "claimed",
+			"amount": 392288,
+			"unit": "people",
+			"evidence_location": "description",
+			"source_id": null,
+			"quote": "392,288 Employees",
+			"in_total": true,
+			"note": "Same figure as the records, stated as employees in the seller's title.",
+			"overlap_group": "education"
+		},
+		{
+			"incident_id": "vecert-mppe-gordonfreeman-offer-2026-11-14",
+			"basis": "claimed",
+			"amount": 392288,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "dailydarkweb-mppe-392288-20261114",
+			"quote": "392.288 registros",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "education"
+		},
+		{
+			"incident_id": "vecert-mppe-planificacion-soulhem-claim-2026-12-17",
+			"basis": "claimed",
+			"amount": 468000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "vecert-planificacion-x-20261217",
+			"quote": "~468.000 filas",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "vecert-mppre-malconguerra2-claim-2026-12-21",
+			"basis": "claimed",
+			"amount": 16519619,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "vecert-mppre-15657-20261221",
+			"quote": "16.519.619 registros JSON",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "vecert-profitbi-captainzap-claim-2026-12-12",
+			"basis": "claimed",
+			"amount": 1666,
+			"unit": "records",
+			"evidence_location": "description",
+			"source_id": null,
+			"quote": "1,666 COMPANIES",
+			"in_total": true,
+			"note": "Records of companies, not persons.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "vecert-psuv-cne-saime-consolidation-2026-12-01",
+			"basis": "claimed",
+			"amount": 30319742,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "dailydarkweb-psuv-30m-20261201",
+			"quote": "30.319.742 registros",
+			"in_total": true,
+			"note": "Compilation of SAIME, CNE and PSUV data that may reuse earlier leaks.",
+			"overlap_group": "identity"
+		},
+		{
+			"incident_id": "vecert-saime-biometric-ransomware-2026-11-29",
+			"basis": "claimed",
+			"amount": 2000000,
+			"unit": "records",
+			"evidence_location": "description",
+			"source_id": null,
+			"quote": "~2 millones de pasaportes alegados",
+			"in_total": true,
+			"note": "Passports only; the size of the biometric database is not given.",
+			"overlap_group": "identity"
+		},
+		{
+			"incident_id": "vecert-saren-pdfs-blackhex-claim-2026-12-07",
+			"basis": "claimed",
+			"amount": 985000,
+			"unit": "files",
+			"evidence_location": "source",
+			"source_id": "vecert-saren-x-20261207",
+			"quote": "985.000 PDFs",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "vecert-sipred-x293-claim-2026-12-09",
+			"basis": "claimed",
+			"amount": 2200000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "vecert-sipred-x-20261209",
+			"quote": "2,2 millones de presuntos registros",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "vecert-sugima-x293-claim-2026-11-22",
+			"basis": "claimed",
+			"amount": 100000,
+			"unit": "records",
+			"evidence_location": "description",
+			"source_id": null,
+			"quote": "aproximadamente 100.000 presuntos registros",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "vecert-tsj-mailbox-release-threat-2026-11-04",
+			"basis": "counted",
+			"amount": 5294,
+			"unit": "accounts",
+			"evidence_location": "source",
+			"source_id": "vesinfiltro-tsj-5294-emails-20261106",
+			"quote": "las 5.294 direcciones de correo divulgadas",
+			"in_total": true,
+			"note": "VE sin Filtro matched the addresses with real accounts in a preliminary analysis; the messages are not authenticated.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "vecert-ucv-forum-listings-2026-12-06",
+			"basis": "claimed",
+			"amount": 11,
+			"unit": "files",
+			"evidence_location": "description",
+			"source_id": null,
+			"quote": "un anuncio atribuido a f0xteo de 11 archivos",
+			"in_total": true,
+			"note": "Only the f0xteo listing gives an amount; the other listings of the incident give none.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "vecert-ucv-terroahover-claim-2026-11-23",
+			"basis": "claimed",
+			"amount": 1383,
+			"unit": "accounts",
+			"evidence_location": "source",
+			"source_id": "vecert-ucv-terroahover-x2-20261124",
+			"quote": "1.383 presuntas cuentas ucv.ve",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "vecert-unerg-malconguerra2-claim-2026-11-19",
+			"basis": "claimed",
+			"amount": 40000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "kalir-unerg-20261119",
+			"quote": "40.000 presuntos registros",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "venezuela-creditcard-270k-claim-2026-09-17",
+			"basis": "claimed",
+			"amount": 270000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-25ff7e65e405498741371d92",
+			"quote": "270K VENEZUELA CREDITCARD PERSONAL INFORMATION DATA",
+			"in_total": true,
+			"note": "The title gives no unit; read as records. The five million of another claim are background.",
+			"overlap_group": "credicard"
+		},
+		{
+			"incident_id": "venezuelan-citizens-36m-2026-01-27",
+			"basis": "claimed",
+			"amount": 36000000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "discovery-source-4c177b98bc6480941989541c",
+			"quote": "un reclamo de 36 millones de registros",
+			"in_total": true,
+			"note": "Largest of two claims; VECERT gives more than 32 million and the dossier does not establish that it is the same set.",
+			"overlap_group": "identity"
+		},
+		{
+			"incident_id": "x6g47Hnsww7c61Fvzux1L",
+			"basis": "claimed",
+			"amount": 50000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "NI9FIaJbsqJwOiwIiGEKX",
+			"quote": "50,000 records",
+			"in_total": true,
+			"note": "The forum capture says more than 50,000 e-mails and phones; coded once, as records.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "xI-WLDZtAkOK6KaI8NQG7",
+			"basis": "claimed",
+			"amount": 11929,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "Tm9vzfb-rZNEdVVLeV12I",
+			"quote": "11.929 conductores",
+			"in_total": true,
+			"note": "The same amount as the records row, given as drivers; another source rounds it to 12 thousand.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "xI-WLDZtAkOK6KaI8NQG7",
+			"basis": "claimed",
+			"amount": 11929,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "Tm9vzfb-rZNEdVVLeV12I",
+			"quote": "11,929 records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "xhCPSqAGEU7BS7q4GTMxp",
+			"basis": "claimed",
+			"amount": 650000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "kW_aTB_0VYsycWcQ5GGlL",
+			"quote": "more than 650,000 records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "y3gqgb0mfajM5DddGQAF4",
+			"basis": "claimed",
+			"amount": 48692000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "9fnj-KIQA3q_OOVNYkIh6",
+			"quote": "35.2M/13.4M/92K figures",
+			"in_total": true,
+			"note": "Sum of the parts listed by the same source: SAIME 35.2M, SAREN 13.4M and Carnet Fronterizo 92K. Another source lists the same parts but states a total of 48,492,000; a recap gives 35M/12.5M/92K. The largest is taken.",
+			"overlap_group": "identity"
+		},
+		{
+			"incident_id": "zFDq1lOrlksdsQv29iOEt",
+			"basis": "claimed",
+			"amount": 171703,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "8qht4qQUE6IeidgyAXSfs",
+			"quote": "171.703 data entries",
+			"in_total": true,
+			"note": null,
+			"overlap_group": null
+		},
+		{
+			"incident_id": "zQ-WNupgcJNafnEQ5mj8X",
+			"basis": "claimed",
+			"amount": 5000000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "audit-row249-darkwebinformer-x",
+			"quote": "about 5 million extracted",
+			"in_total": true,
+			"note": "The seller estimates 5 to 10 million in total and says that about five million were extracted.",
+			"overlap_group": "movistar"
+		},
+		{
+			"incident_id": "zQ-WNupgcJNafnEQ5mj8X",
+			"basis": "counted",
+			"amount": 3250000,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "audit-row249-vesinfiltro-report",
+			"quote": "at least 3,250,000 people",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "movistar"
+		},
+		{
+			"incident_id": "zQ-WNupgcJNafnEQ5mj8X",
+			"basis": "counted",
+			"amount": 4000000,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "audit-row249-vesinfiltro-report",
+			"quote": "more than four million records",
+			"in_total": true,
+			"note": null,
+			"overlap_group": "movistar"
+		},
+		{
+			"incident_id": "zkrb6VuxAWwoUb9IMsUYg",
+			"basis": "claimed",
+			"amount": 56879,
+			"unit": "people",
+			"evidence_location": "source",
+			"source_id": "dxrxR86CdunWZT2gk0nee",
+			"quote": "56,879 customers",
+			"in_total": true,
+			"note": "Customers only, already included in the records row; the 1,294 agents are not added.",
+			"overlap_group": null
+		},
+		{
+			"incident_id": "zkrb6VuxAWwoUb9IMsUYg",
+			"basis": "claimed",
+			"amount": 95700,
+			"unit": "records",
+			"evidence_location": "source",
+			"source_id": "dxrxR86CdunWZT2gk0nee",
+			"quote": "36,614 travel histories, 913 agencies, 1,294 agents and 56,879 customers",
+			"in_total": true,
+			"note": "Sum of the four parts the source lists; the thread title says 90K.",
+			"overlap_group": null
+		}
+	],
+	"theft": [
+		{
+			"incident_id": "5Ep37g35MsaL7DZvaKYZr",
+			"from": {
+				"claimed": false,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "6T_CEZzPTyxVobEqPg5kS",
+			"from": {
+				"claimed": false,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": true
+			}
+		},
+		{
+			"incident_id": "8rjZaXN-JdXtSEG_Kd5jp",
+			"from": {
+				"claimed": true,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": null,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "91NlaY9zG5I1e1Hnjleqm",
+			"from": {
+				"claimed": true,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": null,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "DOJMpHJAaWTYPLruuY-jg",
+			"from": {
+				"claimed": true,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": true
+			}
+		},
+		{
+			"incident_id": "GmGA6k4ecCgd-iqERNEr6",
+			"from": {
+				"claimed": true,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": null,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "NhPBnh7eLqkha_YNxgh1j",
+			"from": {
+				"claimed": true,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": true
+			}
+		},
+		{
+			"incident_id": "UacgPE1qSXFFVjeMZhRG0",
+			"from": {
+				"claimed": true,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": true
+			}
+		},
+		{
+			"incident_id": "armada-database-forum-claim-2024-08-01",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "bcv-15gb-forum-title-2026-08-09",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "bcv-employee-medical-records-2025-06-10",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "bolipuertos-saime-28-30m-2026-08",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "bpA4xfL2qhFtWkbVUD4Wh",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "comanditos-phishing-2024",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "conviasa-sensitive-data-disclosure-claim-2024-08-05",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "credix-sale-claim-2026-07-29",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "crespo-claim-2026-10-03",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "culture-photos-claim-2026-09-07",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "datalink-records-sale-2025-03-14",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "ddw-kaleamarket-20000-2026-03-31",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "ddw-milicia-35k-sale-claim-2026-10-18",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "ddw-miticket-11k-2025-11-14",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "ddw-zinli-100k-2025-06-27",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "education-400k-claim-2026-07-20",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "followup-armada-revelations-database-offer-2026-10-11",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "followup-government-govve-offer-2026-10-22",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "followup-inter-n0n-data-listing-2026-09-18",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "followup-vnet-subscriber-data-claim-2026-10-29",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "fona-taxpayer-registration-data-leak-claim-2022-06-15",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "gianbo-fireworks-2026-06",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "goal-empresas-data-offer-2023-04-26",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "guaicaipuro-claim-2026-09-14",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "hogares-patria-claim-2026-05-12",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "inea-database-sale-2026-07-13",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "insopesca-64gb-documents-claim-2026-07-21",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "intt-40m-records-claim-2023-08-25",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "intt-claim-2025-11-29",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "kalir-corpoelec-banfanb-claim-2026-10-06",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "kalir-ejercito-darkforums-claim-2026-10-21",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "kalir-intt-registry-offer-2026-10-02",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "kfc-malconguerra2-claim-2026-10-13",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "kfc-vleakz-claim-2026-07-20",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "laboratorio-vargas-2026-05",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "multi-country-telecom-tv-zamora-2026-09",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "netuno-claim-2026-09-14",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "ok0hkugef_sg0tJv6QCs0",
+			"from": {
+				"claimed": true,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": null,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "patria-claim-2026-09-02",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "pedidosya-credentials-2026-08-01",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "pnb-cutzinger-2026-09-04",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "pnb-new-listing-2026-09-29",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "pnb-officers-db-claim-2025-04-10",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "primero-justicia-2024-followup",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "ransomware-minppal-vexy-claim-2026-11-12",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "ransomware-sisalud-rhysida-claim-2026-11-28",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "ransomware-thermo-group-medusalocker-claim-2026-11-11",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "royale-betting-data-2026-10",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "saime-claim-2026-08-21",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "saime-documents-sale-2025-05-01",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "saime-foreign-ids-2026-08",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "sebin-cicpc-rosters-2026-04-19",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "thundernet-claim-2026-10-25",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "tourism-ministry-2026-06",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "tuyeros-sale-claim-2026-01-09",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "u7ljGln6-R5Ofk7VVcVJG",
+			"from": {
+				"claimed": true,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": null,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "ucab-credentials-2026-09-20",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "upel-el-farado-2025-05-28",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-alcaldia-paez-soulhem-claim-2026-12-18",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-aviacion-militar-blackhex-claim-2026-12-05",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-bcv-10k-db-claim-2026-12-06",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-ciea-xvst-claim-2026-11-20",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-credicard-pos-blackhex-claim-2026-12-04",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-digitel-svlazvr33-claim-2026-12-11",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-inac-sigesa-blackhex-claim-2026-12-11",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-inter-terroahover-data-claim-2026-10-20",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-intt-alexg4cvv2-claim-2026-11-23",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-ipasme-x293-claim-2026-11-23",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-milicia-dbhunter-x293-claim-2026-12-09",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-military-unc6783-data-claim-2026-11-09",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-mincyt-x00x01x00-claim-2026-11-28",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-mppe-gordonfreeman-offer-2026-11-14",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-mppe-planificacion-soulhem-claim-2026-12-17",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-mppeu-becas-exiliados-claim-2026-12-13",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-patria-terroahover-claim-2026-09-30",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-profitbi-captainzap-claim-2026-12-12",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-psuv-cne-saime-consolidation-2026-12-01",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-saime-biometric-ransomware-2026-11-29",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-saren-pdfs-blackhex-claim-2026-12-07",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-sipred-x293-claim-2026-12-09",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-sugima-x293-claim-2026-11-22",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-tsj-mailbox-release-threat-2026-11-04",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-uba-livv-claim-2026-12-03",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-ucv-forum-listings-2026-12-06",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-ucv-terroahover-claim-2026-11-23",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vecert-unerg-malconguerra2-claim-2026-11-19",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "venezuela-creditcard-270k-claim-2026-09-17",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "venezuela-data-claim-2024-10-02",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "venezuelan-citizens-36m-2026-01-27",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		},
+		{
+			"incident_id": "vesinfiltro-constructores-api-exposure-2026-11-21",
+			"from": {
+				"claimed": null,
+				"confirmed": null
+			},
+			"to": {
+				"claimed": true,
+				"confirmed": null
+			}
+		}
+	]
+}

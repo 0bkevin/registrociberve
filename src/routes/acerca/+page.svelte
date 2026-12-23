@@ -60,13 +60,24 @@
 		},
 		{
 			id: 'cyberpeace-methodology',
-			text: 'CyberPeace Institute. (n.d.). Data and methodology. Cyber Attacks in Times of Conflict Platform.',
-			url: 'https://cyberconflicts.protect.ngo/faq/data-and-methodology'
+			text: 'CyberPeace Institute [now Protect.ngo foundation]. (n.d.). Data & methodology.',
+			url: 'https://cyberconflicts.protect.ngo/faq/data-and-methodology',
+			retrieved: true
+		},
+		{
+			id: 'edwards-2016',
+			text: 'Edwards, B., Hofmeyr, S., & Forrest, S. (2016). Hype and heavy tails: A closer look at data breaches. Journal of Cybersecurity, 2(1), 3–14.',
+			url: 'https://doi.org/10.1093/cybsec/tyw003'
 		},
 		{
 			id: 'eu-nis2',
 			text: 'European Parliament & Council of the European Union. (2022). Directive (EU) 2022/2555 on measures for a high common level of cybersecurity across the Union (NIS 2 Directive). Official Journal of the European Union, L 333.',
 			url: 'https://eur-lex.europa.eu/eli/dir/2022/2555/oj'
+		},
+		{
+			id: 'eurepoc-codebook',
+			text: 'European Repository of Cyber Incidents. (2023). Codebook (Version 1.2).',
+			url: 'https://eurepoc.eu/wp-content/uploads/2023/07/EuRepoC_Codebook_1_2.pdf'
 		},
 		{
 			id: 'enisa-rsit',
@@ -81,19 +92,9 @@
 			retrieved: true
 		},
 		{
-			id: 'iso-27035',
-			text: 'International Organization for Standardization & International Electrotechnical Commission. (2023). ISO/IEC 27035-1:2023 Information technology, Information security incident management, Part 1: Principles and process.',
-			url: 'https://www.iso.org/standard/78973.html'
-		},
-		{
 			id: 'mitre-attack',
 			text: 'MITRE Corporation. (2026). MITRE ATT&CK Enterprise (Version 20.1).',
 			url: 'https://attack.mitre.org/'
-		},
-		{
-			id: 'nist-csf',
-			text: 'Pascoe, C., Quinn, S., & Scarfone, K. (2024). The NIST Cybersecurity Framework (CSF) 2.0. National Institute of Standards and Technology.',
-			url: 'https://doi.org/10.6028/NIST.CSWP.29'
 		},
 		{
 			id: 'nist-800-61',
@@ -116,6 +117,11 @@
 			id: 'oasis-stix',
 			text: 'OASIS. (2021). STIX Version 2.1 (OASIS Standard).',
 			url: 'https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html'
+		},
+		{
+			id: 'prc-midyear',
+			text: 'Privacy Rights Clearinghouse. (2026). 2026 Midyear Data Breach Report.',
+			url: 'https://privacyrights.org/sites/default/files/pdfs/2026-Midyear-Data-Breach-Report.pdf'
 		},
 		{
 			id: 'veris',

@@ -206,6 +206,7 @@
 					{@render figure('evidenceLevels', '')}
 					{@render figure('levelYears')}
 					{@render figure('theft')}
+					{@render figure('volume')}
 				</Chapter>
 
 				<Chapter id="respuesta" question={L('¿Respondieron los afectados?', 'Did those affected respond?')} answer={findings.response()} note={shared.response.caveat}>

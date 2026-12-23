@@ -63,7 +63,7 @@
 	const expanded = $derived(use === 'expanded');
 	const print = $derived(use === 'print');
 	const figure = $derived(drawn.figures[name]);
-	const { data, findings, rows, split, sides, trend } = $derived(drawn);
+	const { data, findings, rows, volumeRows, split, sides, trend } = $derived(drawn);
 	const total = $derived(data.summary.total_incidents);
 
 	const isOn = (row: Row) => isRowOn(selection, row);
@@ -139,6 +139,8 @@
 			<EvidenceBars {data} {isOn} onpick={pick} />
 		{:else if name === 'levelYears'}
 			<LevelYears {data} height={tall(240, 120, 440)} onpick={pickRange} />
+		{:else if name === 'volume'}
+			<RankBars rows={volumeRows} {isOn} onpick={pickRow} />
 		{:else if name === 'responseTypes'}
 			<RankBars rows={rows.officialByType} {isOn} onpick={pickRow} />
 		{:else if name === 'response'}

@@ -201,6 +201,8 @@ export function rowsForIncident(
 		incidentAttackers,
 		assets: ofIncident(rows.assets),
 		techniques: ofIncident(rows.techniques),
+		impacts: ofIncident(rows.impacts),
+		exposure: ofIncident(rows.exposure),
 		campaigns: rows.campaigns.filter((row) => campaignIds.has(row.id)),
 		incidentCampaigns
 	};

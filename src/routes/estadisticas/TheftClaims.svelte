@@ -1,5 +1,5 @@
 <script lang="ts">
-	/** Every claim of stolen data is a ring; only a confirmed theft fills it. */
+	/** Every claim of stolen data is a ring; only a confirmed exposure fills it. */
 	import type { Snippet } from 'svelte';
 
 	import { useLocale } from '$lib/landing/locale.svelte';
@@ -26,7 +26,7 @@
 		<div class={{ field: expanded }}>
 			<div class={['dots', use, { spread: claims > rings.across }]} style:--across={expanded ? rings.across : undefined} style:--pitch={expanded ? `${rings.pitch}px` : undefined} bind:clientWidth={width} bind:clientHeight={height} aria-hidden="true">{#each { length: claims }, i (i)}<i class:proven={i < proven}></i>{/each}</div>
 			<ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-muted-foreground">
-				<li class="flex items-center gap-1.5"><i class="proven" aria-hidden="true"></i>{l.L('Robo confirmado', 'Confirmed theft')}</li>
+				<li class="flex items-center gap-1.5"><i class="proven" aria-hidden="true"></i>{l.L('Confirmado por el afectado o una autoridad', 'Confirmed by the affected party or an authority')}</li>
 				<li class="flex items-center gap-1.5"><i aria-hidden="true"></i>{l.L('Solo reclamado', 'Only claimed')}</li>
 			</ul>
 		</div>

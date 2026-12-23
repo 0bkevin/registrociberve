@@ -661,7 +661,7 @@ const es: Dict = {
 		lede:
 			'El criterio central es separar hechos verificables, inferencias y reclamos de terceros.',
 		updatedLabel: 'Actualizado',
-		updatedDate: '19 de diciembre de 2026',
+		updatedDate: '23 de diciembre de 2026',
 		tocTitle: 'Contenido',
 		summaryTitle: 'Resumen',
 		summaryParagraphs: [
@@ -698,9 +698,10 @@ const es: Dict = {
 				id: 'taxonomia',
 				title: 'Tipo de incidente y nivel de evidencia',
 				paragraphs: [
-					'Cada incidente tiene uno de ocho tipos públicos: filtración o venta de datos, interrupción de servicio, ransomware o extorsión, desfiguración o alteración, toma de cuentas, intrusión o acceso no autorizado, fraude o suplantación, y sin determinar. El tipo describe lo que el actor afirmó o las fuentes reportaron como objetivo o efecto, aunque no esté verificado. Una lista corta y fija sigue la práctica de los registros públicos de incidentes y evita que la incertidumbre se mezcle con el tipo (CyberPeace Institute, n.d.).',
+					'Cada incidente tiene uno de ocho tipos públicos: filtración o venta de datos, interrupción de servicio, ransomware o extorsión, desfiguración o alteración, toma de cuentas, intrusión o acceso no autorizado, fraude o suplantación, y sin determinar. El tipo describe lo que el actor afirmó o las fuentes reportaron como objetivo o efecto, aunque no esté verificado. La lista es propia del registro. Como la del European Repository of Cyber Incidents (EuRepoC), es corta y fija, y la incertidumbre se registra aparte (European Repository of Cyber Incidents, 2023).',
 					'Detrás del tipo público se conserva una clasificación detallada con los pares oficiales de clase y tipo de la Reference Security Incident Taxonomy (RSIT) de la European Union Agency for Cybersecurity (ENISA) y la comunidad Task Force Computer Security Incident Response Teams (TF-CSIRT), con la terminología en español de la Guía Nacional de Notificación y Gestión de Ciberincidentes. La base de datos rechaza subcategorías fuera de esa lista (European Union Agency for Cybersecurity, n.d.; Consejo Nacional de Ciberseguridad, 2020).',
-					'El nivel de evidencia es una dimensión separada del tipo y de la atribución. A · Confirmado: la víctima o una autoridad reconoció el incidente. B · Corroborado: una fuente independiente del actor observó o verificó el efecto. C · No verificado: sólo consta la afirmación del actor o reportes que la repiten. D · Disputado: la víctima, una autoridad o un análisis independiente contradice la afirmación. Cada nivel se justifica con una razón breve (CyberPeace Institute, n.d.).',
+					'El nivel de evidencia es una dimensión separada del tipo y de la atribución. A · Confirmado: la víctima o una autoridad reconoció el incidente. B · Corroborado: una fuente independiente del actor observó o verificó el efecto. C · No verificado: sólo consta la afirmación del actor o reportes que la repiten. D · Disputado: la víctima, una autoridad o un análisis independiente contradice la afirmación. Cada nivel se justifica con una razón breve.',
+					'Esta escala es propia. Adapta los niveles de certeza del CyberPeace Institute (confirmado, probable y posible) con tres diferencias. Aquí una cita textual de la víctima en un medio basta para confirmar; allí el caso sería probable. Aquí se publican como no verificados los reclamos sin pruebas, que esa base deja fuera. Y el nivel disputado no existe allí. Por eso un caso de nivel C es un reclamo documentado, no un ataque comprobado (CyberPeace Institute, n.d.).',
 					'Cada fuente se marca según su origen: víctima o autoridad, verificación independiente, repetición del reclamo, publicación del actor o contexto. Un medio o un rastreador que sólo repite un reclamo no lo corrobora. El registro ya no publica el vector de entrada de cada incidente: seguía la lista de la revisión 2 de NIST SP 800-61, retirada en 2025, y la revisión 3 no incluye esa lista (Nelson et al., 2025).'
 				]
 			},
@@ -717,7 +718,10 @@ const es: Dict = {
 				id: 'impacto',
 				title: 'Impacto',
 				paragraphs: [
-					'El impacto se registra por dimensión. El esquema distingue confidencialidad, integridad, disponibilidad, datos, personas, sistemas, dinero y disponibilidad del servicio. También conserva conteos, tipos de datos expuestos, tipos de archivos, sistemas afectados, identificadores Common Vulnerabilities and Exposures (CVE) y una descripción de impacto cuando la fuente lo permite. Esta separación evita que una etiqueta general oculte el efecto real del incidente (Agrafiotis et al., 2018).',
+					'El impacto se registra por dimensión. El esquema distingue confidencialidad, integridad, disponibilidad, datos, personas, sistemas, dinero y disponibilidad del servicio. También conserva conteos, tipos de datos expuestos, tipos de archivos, sistemas afectados, identificadores Common Vulnerabilities and Exposures (CVE) y una descripción de impacto cuando la fuente lo permite. El daño puede ser físico o digital, económico, psicológico, reputacional o social (Agrafiotis et al., 2018). El registro no mide todos esos daños: recoge los efectos que constan en fuentes públicas.',
+					'La cantidad de datos expuestos se guarda con quién la da: el afectado o una autoridad la confirma, un tercero que tuvo los datos la cuenta, o alguien la reclama. Las tres nunca se suman entre sí. Esta división es propia del registro: no se encontró un estándar para sumar datos que sólo se reclaman. Cada cifra lleva la cita que la sostiene, tomada de una fuente o, en unos pocos casos, del resumen del propio registro. Un reclamo que el afectado niega sigue contando como reclamado; los incidentes disputados quedan fuera de los totales.',
+					'De cada incidente cuenta su cifra más alta, y el total es de registros, no de personas únicas, como en los informes de Privacy Rights Clearinghouse. Algunos reclamos cuentan personas o cuentas, y se suman como registros; los archivos y los gigabytes no se suman. Varios reclamos pueden repetir los mismos datos: por eso el total se da también contando una sola vez los que describen la misma base o población, y sin el reclamo más grande. El valor típico es la mediana, porque unos pocos reclamos enormes mueven cualquier promedio (Edwards et al., 2016; Privacy Rights Clearinghouse, 2026).',
+					'La exposición se da por confirmada sólo cuando el afectado o una autoridad reconoce que alguien ajeno obtuvo o vio los datos. Es más estricto que VERIS, donde basta un indicio de ese acceso, venga de quien venga (VERIS Community, 2025).',
 					'El registro no publica un nivel compuesto de severidad. El National Cyber Incident Scoring System (NCISS) de la Cybersecurity and Infrastructure Security Agency (CISA) requiere información interna de la víctima, como el impacto funcional, el impacto sobre la información o la recuperabilidad, que las fuentes públicas rara vez aportan. Por eso sólo se muestra el impacto observable: el alcance afectado y si se afectó un servicio crítico (Cybersecurity and Infrastructure Security Agency, n.d.).'
 				]
 			},
@@ -726,8 +730,7 @@ const es: Dict = {
 				title: 'Víctimas y actores',
 				paragraphs: [
 					'La víctima se clasifica por sector, tipo de víctima, criticidad, servicio público y rol dentro del incidente. El sector usa una lista propia pensada para un registro con fuerte presencia de instituciones públicas: gobierno, defensa y seguridad, banca, telecomunicaciones, medios, energía, salud, educación, comercio e industria, transporte, tecnología, sociedad civil y personas. Esto permite distinguir una organización afectada directamente, un grupo de personas cuyos datos fueron expuestos, una plataforma usada como infraestructura o usuarios impactados de forma indirecta.',
-					'El Cybersecurity Framework (CSF) 2.0 de NIST se usa como lenguaje de apoyo para conectar la clasificación con resultados de gestión de riesgo, recuperación, comunicación e impacto en servicios. En este registro, ayuda a separar impacto operativo, alcance y confianza pública; la definición de la víctima queda en los campos del modelo (Pascoe et al., 2024).',
-					'El actor se trata como una hipótesis documentada. Su rol distingue al autor señalado del facilitador, como un intermediario o quien republica una filtración. La base de atribución indica quién lo señala: el propio actor, la víctima, una autoridad, investigadores, la prensa o fuentes en disputa. La confianza es baja, media o alta, y una reivindicación del propio actor siempre tiene confianza baja. Si ninguna fuente identifica al actor, el incidente queda como no atribuido, sin un actor genérico.'
+					'El actor se trata como una hipótesis documentada. Su rol distingue al autor señalado del facilitador, como un intermediario o quien republica una filtración. La base de atribución indica quién lo señala: el propio actor, la víctima, una autoridad, investigadores, la prensa o fuentes en disputa, categorías cercanas a las de EuRepoC (European Repository of Cyber Incidents, 2023). La confianza es baja, media o alta, y una reivindicación del propio actor siempre tiene confianza baja. Si ninguna fuente identifica al actor, el incidente queda como no atribuido, sin un actor genérico.'
 				]
 			},
 			{
@@ -735,7 +738,7 @@ const es: Dict = {
 				title: 'Evidencia y trazabilidad',
 				paragraphs: [
 					'Cada fuente conserva categoría, propósito, nivel de confianza y afirmaciones respaldadas. Una fuente puede ser primaria, corroborante, contextual, de atribución, de impacto, de cronología o de contradicción. Esta distinción evita usar una fuente contextual como prueba principal y permite registrar incertidumbre, relevancia y conflictos de evidencia.',
-					'El Forum of Incident Response and Security Teams (FIRST) y la International Organization for Standardization/International Electrotechnical Commission (ISO/IEC) 27035 se usan como guías de proceso. FIRST ayuda a ordenar recepción, triaje, coordinación y servicios relacionados. ISO/IEC 27035 aporta el ciclo de preparar, detectar, reportar, evaluar, responder y aprender de los incidentes (Forum of Incident Response and Security Teams, n.d.; International Organization for Standardization & International Electrotechnical Commission, 2023).'
+					'Los reportes se reciben, revisan y clasifican siguiendo la idea de triaje del Forum of Incident Response and Security Teams (FIRST). El registro no presta los demás servicios de un equipo de respuesta (Forum of Incident Response and Security Teams, n.d.).'
 				]
 			},
 			{
@@ -760,19 +763,19 @@ const es: Dict = {
 				dimension: 'Identificación',
 				criterion:
 					'El título y la descripción identifican qué ocurrió. El tipo, la clasificación RSIT, el nivel de evidencia, el impacto y la atribución se documentan en dimensiones separadas para no mezclar hechos observables con evaluación analítica.',
-				references: 'NIST SP 800-61r3'
+				references: 'NIST, glosario'
 			},
 			{
 				dimension: 'Fechas y cronología',
 				criterion:
 					'La fecha pública, la fecha reclamada por el actor, la fecha primaria de cronología y los eventos ordenados separan descubrimiento, compromiso, exfiltración, publicación, reclamo, divulgación, remediación y actualizaciones.',
-				references: 'ISO/IEC 27035; NIST SP 800-61r3'
+				references: 'VERIS 1.4'
 			},
 			{
 				dimension: 'Clasificación',
 				criterion:
 					'Un tipo público entre ocho y un par oficial de clase y tipo RSIT, con taxonomía, versión, fuente y justificación. La base de datos sólo admite pares oficiales y una clasificación primaria por incidente; los efectos secundarios se registran como pares adicionales.',
-				references: 'ENISA/TF-CSIRT RSIT; Guía Nacional de Notificación'
+				references: 'ENISA/TF-CSIRT RSIT; Guía Nacional de Notificación; EuRepoC'
 			},
 			{
 				dimension: 'Activo y técnica',
@@ -790,37 +793,37 @@ const es: Dict = {
 				dimension: 'Nivel de evidencia',
 				criterion:
 					'Confirmado, corroborado, no verificado o disputado, con una razón breve. Cada fuente registra su origen: víctima o autoridad, verificación independiente, repetición del reclamo, publicación del actor o contexto.',
-				references: 'CyberPeace Institute; ISO/IEC 27035'
+				references: 'Escala propia, adaptada de CyberPeace Institute'
 			},
 			{
 				dimension: 'Impacto',
 				criterion:
 					'Impactos por dimensión, datos expuestos, sistemas afectados, identificadores CVE, alcance afectado e impacto en servicios críticos se registran como campos separados. No se publica un nivel compuesto de severidad.',
-				references: 'Agrafiotis et al.; CISA NCISS'
+				references: 'VERIS 1.4; Agrafiotis et al.; Privacy Rights Clearinghouse'
 			},
 			{
 				dimension: 'Víctima',
 				criterion:
 					'Sector, tipo de víctima, criticidad, servicio público y rol se registran por separado para distinguir sujeto afectado, infraestructura y grupo de titulares de datos. El sector tiene equivalencias con STIX 2.1 y la Directiva NIS2.',
-				references: 'NIST CSF 2.0; STIX 2.1; Directiva NIS2'
+				references: 'STIX 2.1; Directiva NIS2'
 			},
 			{
 				dimension: 'Actor',
 				criterion:
 					'Tipo de actor, forma (grupo, individuo, marca o movimiento), motivación, rol, base de atribución, confianza y fuente del reclamo se registran como campos distintos. El tipo y la motivación tienen equivalencias con STIX 2.1.',
-				references: 'STIX 2.1; NIST SP 800-61r3'
+				references: 'STIX 2.1; EuRepoC'
 			},
 			{
 				dimension: 'Evidencia',
 				criterion:
 					'Cada fuente conserva propósito, categoría, nivel de confianza y afirmaciones que respalda.',
-				references: 'ISO/IEC 27035; FIRST CSIRT Services Framework'
+				references: 'FIRST CSIRT Services Framework'
 			},
 			{
 				dimension: 'Verificación',
 				criterion:
 					'Las notas de verificación registran si existe declaración oficial, la fuente más fuerte, evidencia faltante, evidencia contradictoria y notas del analista.',
-				references: 'ISO/IEC 27035; FIRST CSIRT Services Framework'
+				references: 'FIRST CSIRT Services Framework'
 			}
 		],
 		categoryGuideTitle: 'Tipos de incidente',
@@ -895,7 +898,7 @@ const es: Dict = {
 			'El registro usa fuentes públicas. Cuando la evidencia es insuficiente, el campo queda como desconocido o con baja confianza.',
 			'El nivel de evidencia describe las fuentes públicas disponibles, no la verdad técnica del incidente. Un reconocimiento oficial confirma que la víctima o la autoridad admite el hecho, no su causa ni su autoría.',
 			'Las técnicas ATT&CK sólo se registran cuando una fuente describe el método. Su ausencia no significa que no se haya usado.',
-			'Los activos, las técnicas, las campañas y los efectos secundarios se codificaron con modelos de inteligencia artificial, con validación automática de cada cita textual y una adjudicación documentada que también hizo una inteligencia artificial. La fiabilidad entre codificadores humanos todavía no se ha medido.',
+			'El tipo, el nivel de evidencia, el origen de las fuentes, la atribución, los activos, las técnicas, las campañas, los efectos secundarios y las cantidades de datos se asignaron o revisaron con modelos de inteligencia artificial, que también decidieron los casos dudosos. Las citas de los activos, las técnicas, los efectos secundarios y las cantidades se comprueban de forma automática contra el texto guardado. No se ha medido la fiabilidad entre codificadores humanos.',
 			'La atribución se mantiene separada del incidente. Un reclamo del actor, una declaración de la víctima y una evaluación técnica conservan pesos probatorios distintos.'
 		],
 		exportsTitle: 'Datos abiertos y exportación',
@@ -931,7 +934,7 @@ const es: Dict = {
 		exportsLicenseScope:
 			'La licencia no cubre los fragmentos citados ni los documentos enlazados, que pertenecen a sus titulares, ni el contenido de MITRE ATT&CK:',
 		referencesTitle: 'Referencias',
-		retrievedPrefix: 'Recuperado el 8 de julio de 2026',
+		retrievedPrefix: 'Recuperado el 23 de diciembre de 2026',
 		retrievedFrom: 'de',
 		authorTitle: 'Autoría',
 		authorCredit: 'Elaborado por',
@@ -1275,7 +1278,7 @@ const en: Dict = {
 		lede:
 			'The central criterion is to keep verifiable facts, inferences, and third-party claims separate.',
 		updatedLabel: 'Updated',
-		updatedDate: 'December 19, 2026',
+		updatedDate: 'December 23, 2026',
 		tocTitle: 'Contents',
 		summaryTitle: 'Summary',
 		summaryParagraphs: [
@@ -1312,9 +1315,10 @@ const en: Dict = {
 				id: 'taxonomy',
 				title: 'Incident type and evidence level',
 				paragraphs: [
-					'Each incident has one of eight public types: data leak or sale, service disruption, ransomware or extortion, defacement or tampering, account takeover, intrusion or unauthorised access, fraud or impersonation, and undetermined. The type describes what the actor claimed or the sources reported as the objective or effect, even when it is unverified. A short, fixed list follows the practice of public incident registries and keeps uncertainty out of the type (CyberPeace Institute, n.d.).',
+					'Each incident has one of eight public types: data leak or sale, service disruption, ransomware or extortion, defacement or tampering, account takeover, intrusion or unauthorised access, fraud or impersonation, and undetermined. The type describes what the actor claimed or the sources reported as the objective or effect, even when it is unverified. The list is the registry\'s own. Like that of the European Repository of Cyber Incidents (EuRepoC), it is short and fixed, and uncertainty is recorded separately (European Repository of Cyber Incidents, 2023).',
 					'Behind the public type, the registry keeps a detailed classification using the official class/type pairs of the Reference Security Incident Taxonomy (RSIT) from the European Union Agency for Cybersecurity (ENISA) and the Task Force Computer Security Incident Response Teams (TF-CSIRT) community, with Spanish terminology from Spain\'s national incident notification guide. The database rejects subcategories outside that list (European Union Agency for Cybersecurity, n.d.; Consejo Nacional de Ciberseguridad, 2020).',
-					'The evidence level is separate from type and attribution. A · Confirmed: the victim or an authority acknowledged the incident. B · Corroborated: a source independent of the actor observed or verified the effect. C · Unverified: only the actor\'s claim or reports repeating it exist. D · Disputed: the victim, an authority, or an independent analysis contradicts the claim. Each level is justified with a short reason (CyberPeace Institute, n.d.).',
+					'The evidence level is separate from type and attribution. A · Confirmed: the victim or an authority acknowledged the incident. B · Corroborated: a source independent of the actor observed or verified the effect. C · Unverified: only the actor\'s claim or reports repeating it exist. D · Disputed: the victim, an authority, or an independent analysis contradicts the claim. Each level is justified with a short reason.',
+					'This scale is the registry\'s own. It adapts the certainty levels of the CyberPeace Institute (confirmed, probable, and possible) with three differences. Here, a verbatim quote from the victim in a media outlet is enough to confirm; there, the case would be probable. Here, claims without proof are published as unverified; that database leaves them out. And the disputed level does not exist there. A level C case is therefore a documented claim, not a proven attack (CyberPeace Institute, n.d.).',
 					'Each source is marked by origin: victim or authority, independent verification, relay of the claim, the actor\'s own post, or context. A media outlet or tracker that only repeats a claim does not corroborate it. The registry no longer publishes the entry vector of each incident: it followed the list in NIST SP 800-61 Revision 2, withdrawn in 2025, and Revision 3 has no such list (Nelson et al., 2025).'
 				]
 			},
@@ -1331,7 +1335,10 @@ const en: Dict = {
 				id: 'impact',
 				title: 'Impact',
 				paragraphs: [
-					'Impact is recorded by dimension. The schema distinguishes confidentiality, integrity, availability, data, people, systems, money, and service availability. It also keeps counts, exposed data types, file types, affected systems, Common Vulnerabilities and Exposures (CVE) identifiers, and an impact description when the source supports one. This separation prevents a general label from hiding the actual effect of the incident (Agrafiotis et al., 2018).',
+					'Impact is recorded by dimension. The schema distinguishes confidentiality, integrity, availability, data, people, systems, money, and service availability. It also keeps counts, exposed data types, file types, affected systems, Common Vulnerabilities and Exposures (CVE) identifiers, and an impact description when the source supports one. Harm can be physical or digital, economic, psychological, reputational, or social (Agrafiotis et al., 2018). The registry does not measure all of it: it records the effects found in public sources.',
+					'The amount of exposed data is stored with who gives it: the affected party or an authority confirms it, a third party that had the data counts it, or someone claims it. The three are never added together. This division is the registry\'s own: no standard was found for adding up data that are only claimed. Each figure carries the quote that supports it, taken from a source or, in a few cases, from the registry\'s own summary. A claim that the affected party denies still counts as claimed; disputed incidents stay out of the totals.',
+					'Each incident counts with its largest amount, and the total is of records, not unique people, as in the reports of Privacy Rights Clearinghouse. Some claims count people or accounts, and are added as records; files and gigabytes are not added. Several claims may repeat the same data: the total is therefore also given counting only once those that describe the same database or population, and without the largest claim. The typical value is the median, because a few huge claims move any average (Edwards et al., 2016; Privacy Rights Clearinghouse, 2026).',
+					'An exposure is confirmed only when the affected party or an authority acknowledges that an outsider obtained or saw the data. This is stricter than VERIS, where some indication of that access is enough, whoever it comes from (VERIS Community, 2025).',
 					'The registry does not publish a composite severity level. The Cybersecurity and Infrastructure Security Agency (CISA) National Cyber Incident Scoring System (NCISS) requires information internal to the victim, such as functional impact, information impact, or recoverability, that public sources rarely provide. Only observable impact is shown: the affected scope and whether a critical service was affected (Cybersecurity and Infrastructure Security Agency, n.d.).'
 				]
 			},
@@ -1340,8 +1347,7 @@ const en: Dict = {
 				title: 'Victims and actors',
 				paragraphs: [
 					'The victim is classified by sector, kind, criticality, public service status, and role in the incident. Sectors use the registry\'s own list, designed for a registry with many public institutions: government, defense and security, finance, telecommunications, media, energy, health, education, commerce and industry, transport, technology, civil society, and individuals. This makes it possible to distinguish a directly affected organization, a data subject group, a platform used as infrastructure, or users affected indirectly.',
-					'NIST Cybersecurity Framework (CSF) 2.0 is used as supporting language to connect classification with risk management, recovery, communication, and service-impact outcomes. In this registry, it helps separate operational impact, scope, and public confidence; the victim definition remains in the model fields (Pascoe et al., 2024).',
-					'The actor is treated as a documented hypothesis. Its role distinguishes the alleged perpetrator from a facilitator, such as a broker or someone republishing a leak. The attribution basis records who names the actor: the actor itself, the victim, an authority, researchers, the media, or disputed sources. Confidence is low, medium, or high, and an actor\'s own claim is always low confidence. When no source identifies an actor, the incident is shown as unattributed, without a generic actor.'
+					'The actor is treated as a documented hypothesis. Its role distinguishes the alleged perpetrator from a facilitator, such as a broker or someone republishing a leak. The attribution basis records who names the actor: the actor itself, the victim, an authority, researchers, the media, or disputed sources, categories close to those of EuRepoC (European Repository of Cyber Incidents, 2023). Confidence is low, medium, or high, and an actor\'s own claim is always low confidence. When no source identifies an actor, the incident is shown as unattributed, without a generic actor.'
 				]
 			},
 			{
@@ -1349,7 +1355,7 @@ const en: Dict = {
 				title: 'Evidence and traceability',
 				paragraphs: [
 					'Each source keeps its category, purpose, confidence level, and supported claims. A source may be primary, corroborating, contextual, attribution-related, impact-related, timeline-related, or contradictory. This prevents contextual material from being treated as primary proof and allows uncertainty, relevance, and conflicting evidence to be recorded.',
-					'The Forum of Incident Response and Security Teams (FIRST) and International Organization for Standardization/International Electrotechnical Commission (ISO/IEC) 27035 are used as process guides. FIRST helps structure intake, triage, coordination, and related services. ISO/IEC 27035 contributes the cycle of preparing, detecting, reporting, assessing, responding, and learning from incidents (Forum of Incident Response and Security Teams, n.d.; International Organization for Standardization & International Electrotechnical Commission, 2023).'
+					'Reports are received, reviewed, and classified following the idea of triage of the Forum of Incident Response and Security Teams (FIRST). The registry does not provide the other services of a response team (Forum of Incident Response and Security Teams, n.d.).'
 				]
 			},
 			{
@@ -1374,19 +1380,19 @@ const en: Dict = {
 				dimension: 'Identification',
 				criterion:
 					'Title and description identify what happened. Type, RSIT classification, evidence level, impact, and attribution are documented as separate dimensions so observable facts are not mixed with analytical assessment.',
-				references: 'NIST SP 800-61r3'
+				references: 'NIST glossary'
 			},
 			{
 				dimension: 'Dates and chronology',
 				criterion:
 					'Public report date, actor claim date, primary chronology date, and ordered events separate discovery, compromise, exfiltration, publication, claim, disclosure, remediation, and updates.',
-				references: 'ISO/IEC 27035; NIST SP 800-61r3'
+				references: 'VERIS 1.4'
 			},
 			{
 				dimension: 'Classification',
 				criterion:
 					'One of eight public types plus an official RSIT class/type pair, with taxonomy, version, source, and rationale. The database only accepts official pairs and one primary classification per incident; secondary effects are stored as additional pairs.',
-				references: 'ENISA/TF-CSIRT RSIT; Spanish national notification guide'
+				references: 'ENISA/TF-CSIRT RSIT; Spanish national notification guide; EuRepoC'
 			},
 			{
 				dimension: 'Asset and technique',
@@ -1404,37 +1410,37 @@ const en: Dict = {
 				dimension: 'Evidence level',
 				criterion:
 					'Confirmed, corroborated, unverified, or disputed, with a short reason. Each source records its origin: victim or authority, independent verification, relay of the claim, the actor\'s own post, or context.',
-				references: 'CyberPeace Institute; ISO/IEC 27035'
+				references: 'Own scale, adapted from CyberPeace Institute'
 			},
 			{
 				dimension: 'Impact',
 				criterion:
 					'Impact dimensions, exposed data, affected systems, CVE identifiers, affected scope, and critical service impact are recorded as separate fields. No composite severity level is published.',
-				references: 'Agrafiotis et al.; CISA NCISS'
+				references: 'VERIS 1.4; Agrafiotis et al.; Privacy Rights Clearinghouse'
 			},
 			{
 				dimension: 'Victim',
 				criterion:
 					'Sector, victim kind, criticality, public service status, and role are stored separately to distinguish the affected subject, infrastructure, and data subject group. Sectors have equivalents in STIX 2.1 and the NIS2 Directive.',
-				references: 'NIST CSF 2.0; STIX 2.1; NIS2 Directive'
+				references: 'STIX 2.1; NIS2 Directive'
 			},
 			{
 				dimension: 'Actor',
 				criterion:
 					'Actor type, form (group, individual, brand or umbrella), motivation, role, attribution basis, confidence, and claim source are stored as distinct fields. Type and motivation have equivalents in STIX 2.1.',
-				references: 'STIX 2.1; NIST SP 800-61r3'
+				references: 'STIX 2.1; EuRepoC'
 			},
 			{
 				dimension: 'Evidence',
 				criterion:
 					'Each source keeps purpose, category, confidence level, and the claims it supports.',
-				references: 'ISO/IEC 27035; FIRST CSIRT Services Framework'
+				references: 'FIRST CSIRT Services Framework'
 			},
 			{
 				dimension: 'Verification',
 				criterion:
 					'Verification notes record whether an official statement exists, the strongest source, missing evidence, conflicting evidence, and analyst notes.',
-				references: 'ISO/IEC 27035; FIRST CSIRT Services Framework'
+				references: 'FIRST CSIRT Services Framework'
 			}
 		],
 		categoryGuideTitle: 'Incident types',
@@ -1509,7 +1515,7 @@ const en: Dict = {
 			'The registry uses public sources. When evidence is insufficient, the field remains unknown or low confidence.',
 			'The evidence level describes the public sources available, not the technical truth of the incident. An official acknowledgement confirms that the victim or authority admits the event, not its cause or attribution.',
 			'ATT&CK techniques are recorded only when a source describes the method. Their absence does not mean none was used.',
-			'Assets, techniques, campaigns, and secondary effects were coded with artificial intelligence models, with automatic validation of every verbatim quote and a documented adjudication, also made by artificial intelligence. Reliability between human coders has not yet been measured.',
+			'Type, evidence level, source origin, attribution, assets, techniques, campaigns, secondary effects, and amounts of data were assigned or reviewed with artificial intelligence models, which also decided the doubtful cases. The quotes behind assets, techniques, secondary effects, and amounts are checked automatically against the stored text. Reliability between human coders has not been measured.',
 			'Attribution remains separate from the incident. An actor claim, a victim statement, and a technical assessment carry different evidentiary weight.'
 		],
 		exportsTitle: 'Open data and exports',
@@ -1545,7 +1551,7 @@ const en: Dict = {
 		exportsLicenseScope:
 			'The licence does not cover quoted passages or linked documents, which belong to their owners, or MITRE ATT&CK content:',
 		referencesTitle: 'References',
-		retrievedPrefix: 'Retrieved July 8, 2026',
+		retrievedPrefix: 'Retrieved December 23, 2026',
 		retrievedFrom: 'from',
 		authorTitle: 'Authorship',
 		authorCredit: 'Prepared by',

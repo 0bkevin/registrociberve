@@ -40,7 +40,7 @@ try {
 	for (const view of REQUIRED_REGISTRY_VIEWS) {
 		const { rows } = await database.query<{ present: boolean }>('SELECT to_regclass($1) IS NOT NULL AS present', [`public.${view}`]);
 		if (!rows[0]?.present) {
-			throw new Error(`Appwrite snapshot is missing required registry view (${view}). Upload the migration-0015 archive and set APPWRITE_SNAPSHOT_FILE_ID before building this release.`);
+			throw new Error(`Appwrite snapshot is missing required registry view (${view}). Upload the migration-0016 archive and set APPWRITE_SNAPSHOT_FILE_ID before building this release.`);
 		}
 	}
 	for (const [table, count] of Object.entries(expected.tables)) {

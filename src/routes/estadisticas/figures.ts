@@ -3,6 +3,7 @@
  * title, the sentence that goes with it and its data as a
  * table. All of it follows the filters.
  */
+import { amountText, EXPOSURE_BASES, roundAmount, type ExposureTotal } from '$lib/exposure';
 import { actorTypeLabel, assetTypeLabel, EVIDENCE_LEVELS, evidenceLevelLabel, formatNumber, sectorLabel, typeLabel } from '$lib/i18n';
 import { localizedPath } from '$lib/seo';
 import type { Statistics } from '$lib/server/statistics';
@@ -186,7 +187,21 @@ export function figuresOf(data: Statistics, lang: Lang) {
 	const theft = findings.theft();
 	const theftRows = [
 		{ label: L('Robo reclamado', 'Claimed theft'), value: theft.claims },
-		{ label: L('De ellos, confirmado', 'Of them, confirmed'), value: theft.proven }
+		{ label: L('Exposición confirmada por el afectado o una autoridad', 'Exposure confirmed by the affected party or an authority'), value: theft.proven }
+	];
+	const volume = findings.volume();
+	const basisNames = {
+		claimed: L('Reclamado', 'Claimed'),
+		counted: L('Contado por un tercero que tuvo los datos', 'Counted by a third party that had the data'),
+		confirmed: L('Confirmado por el afectado o una autoridad', 'Confirmed by the affected party or an authority')
+	};
+	const withIncidents = ({ total, incidents, unit }: ExposureTotal) =>
+		incidents ? `${unit === 'records' ? roundAmount(total, lang) : amountText(total, unit, lang)} · ${incCount(incidents)}` : '0';
+	const volumeRows: RankRow[] = [
+		{ label: basisNames.claimed, value: volume.claimed.total, shown: withIncidents(volume.claimed) },
+		{ label: L('Reclamado, contando una vez lo que podría repetirse', 'Claimed, counting once what may be repeated'), value: volume.claimed.distinct, shown: roundAmount(volume.claimed.distinct, lang) },
+		{ label: basisNames.counted, value: volume.counted.total, shown: withIncidents(volume.counted) },
+		{ label: basisNames.confirmed, value: volume.confirmed.total, shown: withIncidents(volume.confirmed) }
 	];
 	const statements = L('Que no conste un comunicado no prueba que no exista.', 'No statement on record does not prove there was none.');
 
@@ -260,10 +275,23 @@ export function figuresOf(data: Statistics, lang: Lang) {
 			table: () => [[year, ...levelNames.map((name) => `${name} (%)`), count], ...years.map((y, i) => [y, ...EVIDENCE_LEVELS.map((level) => Math.round(((levelsOfYear[i].get(level) ?? 0) / Math.max(1, inYear(data, y).length)) * 1000) / 10), inYear(data, y).length])]
 		},
 		theft: {
-			title: L('Robo de datos: reclamado y confirmado', 'Data theft: claimed and confirmed'),
+			title: L('Robo de datos reclamado y exposición confirmada', 'Claimed data theft and confirmed exposure'),
 			finding: theft.text,
 			empty: !theft.claims,
 			table: listed(L('Robo de datos', 'Data theft'), theftRows)
+		},
+		volume: {
+			title: L('Cuántos datos, según quién lo dice', 'How much data, by who says it'),
+			finding: volume.text,
+			note: L(
+				'Un registro es una fila de datos, no una persona. De cada incidente cuenta su cifra más alta de registros, personas o cuentas. No se suman archivos ni gigabytes.',
+				'A record is a row of data, not a person. Each incident counts with its largest amount of records, people or accounts. Files and gigabytes are not added.'
+			),
+			empty: !EXPOSURE_BASES.some((basis) => volume[basis].incidents),
+			table: () => [
+				[L('Según', 'According to'), count, L('Registros', 'Records'), L('Sin posibles repeticiones', 'Without possible repeats'), L('Sin posibles repeticiones ni la cifra mayor', 'Without possible repeats or the largest amount'), L('Mediana', 'Median')],
+				...EXPOSURE_BASES.map((basis) => [basisNames[basis], volume[basis].incidents, volume[basis].total, volume[basis].distinct, volume[basis].withoutLargest, volume[basis].median])
+			]
 		},
 		responseTypes: { empty: !rows.officialByType.length, note: rows.officialByType.length < allOfficialTypes ? L(`Solo tipos con ${ENOUGH} incidentes o más.`, `Only types with ${ENOUGH} incidents or more.`) : undefined, caveat: statements, title: L('Comunicados oficiales por tipo de incidente', 'Official statements by incident type'), finding: findings.response(), table: rated(type, rows.officialByType) },
 		response: { empty: !rows.officialBySector.length, note: rows.officialBySector.length < knownSectorCount ? L(`Solo sectores con ${ENOUGH} incidentes o más.`, `Only sectors with ${ENOUGH} incidents or more.`) : undefined, caveat: statements, title: L('Comunicados oficiales por sector', 'Official statements by sector'), table: rated(sector, rows.officialBySector) },
@@ -288,7 +316,7 @@ export function figuresOf(data: Statistics, lang: Lang) {
 		}
 	};
 
-	return { data, figures, findings, rows, split, sides, trend };
+	return { data, figures, findings, rows, volumeRows, split, sides, trend };
 }
 
 /** A table as CSV, readable by a spreadsheet: quoted where needed, and never taken for a formula. */
