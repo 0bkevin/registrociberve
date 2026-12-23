@@ -70,7 +70,7 @@
 	const pickRange = (from: string, to: string) => pick({ range: { from, to } });
 
 	/** Fills the window it is expanded in, less what goes around the drawing, without being stretched or squeezed. */
-	const tall = (height: number, around: number, printed: number) => (print ? printed : expanded ? Math.min(height * 1.7, Math.max(height * 0.8, (innerHeight.current ?? 0) * 0.94 - 290 - around)) : height);
+	const tall = (height: number, around: number, printed: number) => (print ? printed : expanded ? Math.min(height * 2.4, Math.max(height * 0.8, (innerHeight.current ?? 0) * 0.94 - 290 - around)) : height);
 	const limit = (rows: number) => (expanded ? Infinity : print ? PRINTED : rows);
 </script>
 
@@ -92,7 +92,7 @@
 	{/if}
 {/snippet}
 
-<figure id={use === 'page' ? `figura-${name}` : undefined} class={{ beside: name === 'sides' && use === 'page' }} data-frame>
+<figure id={use === 'page' ? `figura-${name}` : undefined} class={{ beside: name === 'sides' && use === 'page' }} data-fill={expanded || undefined} data-frame>
 	{#if name === 'activity'}
 		<MonthField incidents={data.incidents} {use} {actions} bind:view onpick={pickRange} />
 	{:else if name === 'theft'}
@@ -157,6 +157,12 @@
 	figure {
 		min-width: 0;
 		scroll-margin-top: 5rem;
+	}
+	/* Expanded, it takes the height its window has; each figure shares it out among its marks. */
+	figure[data-fill] {
+		display: flex;
+		flex: 1 0 auto;
+		flex-direction: column;
 	}
 	/* The words on the left and the figure on the right, when there is room. */
 	@media (min-width: 1024px) {

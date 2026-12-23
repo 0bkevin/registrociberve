@@ -52,9 +52,9 @@
 	{/each}
 </ul>
 
-<div class="mt-8">
+<div class="bars mt-8">
 	{@render bar(all, total, true)}
-	<ul class="mt-6">
+	<ul class="types mt-6">
 		{#each rows as row (row.type)}
 			{@const confirmed = row.levels.get('confirmed') ?? 0}
 			<li>
@@ -70,6 +70,17 @@
 </div>
 
 <style>
+	:global([data-fill]) > .bars,
+	:global([data-fill]) > .bars > .types {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+	}
+	:global([data-fill]) > .bars > .types > li {
+		display: flex;
+		max-height: 6rem;
+		flex: 1 0 auto;
+	}
 	button {
 		text-align: left;
 		outline: none;

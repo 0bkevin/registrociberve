@@ -120,6 +120,15 @@
 			visibility: hidden;
 		}
 	}
+	:global([data-fill]) > .grid-years {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+	}
+	:global([data-fill]) > .grid-years > .row {
+		max-height: 8rem;
+		flex: 1 0 auto;
+	}
 	.axis,
 	.years {
 		display: grid;
@@ -284,6 +293,9 @@
 		}
 	}
 	@media (min-width: 1024px) and (max-width: 1199px) {
+		.axis > :nth-last-child(even) {
+			visibility: hidden;
+		}
 		.tight {
 			display: none;
 		}

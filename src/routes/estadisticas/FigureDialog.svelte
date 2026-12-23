@@ -218,7 +218,9 @@
 		scrollbar-width: none;
 	}
 	.body {
+		display: flex;
 		min-height: 0;
+		flex-direction: column;
 		flex: 1;
 		overflow: hidden auto;
 		overscroll-behavior: contain;
@@ -226,8 +228,13 @@
 		padding: 0.25rem 1rem 1.5rem;
 	}
 	/* Room for its usual reading; a longer one keeps its own while the figure is filtered. */
+	.finding,
+	.note {
+		flex-shrink: 0;
+	}
 	.finding {
-		min-height: 4.2rem;
+		min-height: 4.7rem;
+		padding-top: 0.5rem;
 		margin-bottom: 1.25rem;
 		max-width: 96ch;
 		font-size: 0.9375rem;
@@ -255,7 +262,7 @@
 			padding-inline: 1.75rem;
 		}
 		.finding {
-			min-height: 2.9rem;
+			min-height: 3.4rem;
 		}
 	}
 	/* On its side a phone has no room for a fixed header: all of it scrolls. */

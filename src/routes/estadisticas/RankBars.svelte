@@ -93,6 +93,21 @@
 	:global([data-print]) .rows {
 		margin-inline: 0;
 	}
+	/* Expanded, the rows share out the height and their dots are larger. */
+	:global([data-fill]) > .rows {
+		--dot: 10px;
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+	}
+	:global([data-fill]) > .rows > li {
+		min-height: 2.75rem;
+		max-height: 5.5rem;
+		flex: 1 0 auto;
+	}
+	:global([data-fill]) .label {
+		font-size: 15px;
+	}
 	.row {
 		display: flex;
 		min-width: 0;
@@ -117,16 +132,16 @@
 	.track {
 		position: relative;
 		display: block;
-		height: 7px;
+		height: var(--dot, 7px);
 		margin-top: 0.35rem;
-		background: radial-gradient(circle closest-side, color-mix(in oklch, var(--foreground) 9%, transparent) 60%, transparent 74%) 0 0 / 7px 7px;
+		background: radial-gradient(circle closest-side, color-mix(in oklch, var(--foreground) 9%, transparent) 60%, transparent 74%) 0 0 / var(--dot, 7px) var(--dot, 7px);
 	}
 	/* A row of dots cut to length, never fewer than one. */
 	.bar {
 		display: block;
-		width: max(7px, round(down, calc(var(--share) * 100%), 7px));
-		height: 7px;
-		background: radial-gradient(circle closest-side, var(--brand) 76%, transparent 88%) 0 0 / 7px 7px;
+		width: max(var(--dot, 7px), round(down, calc(var(--share) * 100%), var(--dot, 7px)));
+		height: var(--dot, 7px);
+		background: radial-gradient(circle closest-side, var(--brand) 76%, transparent 88%) 0 0 / var(--dot, 7px) var(--dot, 7px);
 	}
 	.bar.none {
 		width: 0;

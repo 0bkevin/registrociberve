@@ -10,6 +10,7 @@
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import type { Statistics } from '$lib/server/statistics';
 	import { levelsText, tally, unitOf } from './findings';
+	import { packed } from './packed';
 
 	type Incident = Statistics['incidents'][number];
 
@@ -78,6 +79,10 @@
 		const row = unit === 'year' ? 4 : 1;
 		return { row, dot: Math.max(4, Math.min(24, 780 / columns.length / row - 3, 460 / Math.ceil((peak?.items.length ?? 1) / row) - 2)) };
 	});
+	// Expanded, the tallest column fills the window: what is left of it after the year or the month under it.
+	const TICK = 32;
+	let [width, height] = $state([0, 0]);
+	const filled = $derived(packed(peak?.items.length ?? 0, width / Math.max(1, columns.length) - 8, height - TICK, 24));
 	const levels = $derived(EVIDENCE_LEVELS.filter((level) => incidents.some((i) => i.level === level)));
 
 	const monthLong = $derived(new Intl.DateTimeFormat(l.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }));
@@ -96,7 +101,7 @@
 	};
 </script>
 
-<section class={['relative', use !== 'print' && 'wine-field overflow-hidden rounded-[18px] px-4 pt-5 pb-4 sm:px-8 sm:pt-7 sm:pb-6']}>
+<section class={['relative', use === 'page' && 'field', use === 'expanded' && 'fills', use !== 'print' && 'wine-field overflow-hidden rounded-[18px] px-4 pt-5 pb-4 sm:px-8 sm:pt-7 sm:pb-6']}>
 	<span class="hero-grain pointer-events-none absolute inset-0" data-screen aria-hidden="true"></span>
 	<header data-screen class="relative flex items-center justify-between gap-x-4">
 		<div class="min-w-0">
@@ -126,7 +131,7 @@
 		{/if}
 	</p>
 
-	<div class="columns" class:expanded={use !== 'page'} data-frame data-unit={unit} style="--n: {columns.length}; --print-dot: {printed.dot}px; --print-row: {printed.row}" role="group" aria-label={l.L('Incidentes por periodo', 'Incidents by period')}>
+	<div class={['columns', use]} class:wide={use !== 'page'} bind:clientWidth={width} bind:clientHeight={height} data-frame data-unit={unit} style="--n: {columns.length}; --peak: {Math.max(1, peak?.items.length ?? 0)}; --own-dot: {use === 'print' ? printed.dot : Math.max(2, filled.pitch - 2)}px; --own-row: {use === 'print' ? printed.row : filled.across}" role="group" aria-label={l.L('Incidentes por periodo', 'Incidents by period')}>
 		{#each columns as c, i (c.key)}
 			<button
 				type="button"
@@ -148,7 +153,7 @@
 		{/each}
 	</div>
 	{#if unit === 'month'}
-		<div class="years" class:expanded={use !== 'page'} style="--n: {columns.length}" aria-hidden="true">
+		<div class="years" class:wide={use !== 'page'} style="--n: {columns.length}" aria-hidden="true">
 			{#each columns as c, i (c.key)}{#if c.first}<span class="tnum" style="grid-column-start: {i + 1}">{c.year}</span>{/if}{/each}
 		</div>
 	{/if}
@@ -178,7 +183,7 @@
 		box-shadow: 0 0 0 2px var(--ring);
 	}
 	.columns {
-		--dot: 9px;
+		--base: 9px;
 		--row: 2;
 		position: relative;
 		display: grid;
@@ -187,7 +192,7 @@
 		margin-top: 1.25rem;
 	}
 	.columns[data-unit='year'] {
-		--dot: 4px;
+		--base: 4px;
 		--row: 3;
 	}
 	.column {
@@ -213,6 +218,7 @@
 		content: '';
 	}
 	.dots {
+		--dot: var(--base);
 		display: flex;
 		max-width: calc(var(--row) * (var(--dot) + 2px));
 		flex-wrap: wrap-reverse;
@@ -222,6 +228,13 @@
 	}
 	.columns[data-unit='month'] .dots {
 		--row: 1;
+	}
+	/* With few incidents the dots grow, as far as their column and its height allow. */
+	.field {
+		container-type: inline-size;
+	}
+	.page .dots {
+		--dot: max(var(--base), min(18px, 100cqw / var(--n) / var(--row) - 4px, 10rem / (var(--peak) / var(--row) + 1) - 2px));
 	}
 	i {
 		display: block;
@@ -275,10 +288,10 @@
 	}
 	@media (min-width: 640px) {
 		.columns[data-unit='month'] {
-			--dot: 11px;
+			--base: 11px;
 		}
 		.columns[data-unit='year'] {
-			--dot: 4px;
+			--base: 4px;
 			--row: 5;
 		}
 		.columns[data-unit='month'] .dots {
@@ -287,32 +300,39 @@
 	}
 	@media (min-width: 1024px) {
 		.columns[data-unit='month'] {
-			--dot: 14px;
+			--base: 14px;
 		}
 		.columns[data-unit='year'] {
-			--dot: 6px;
+			--base: 6px;
 			--row: 6;
 		}
 		.column {
 			min-height: 14.5rem;
 		}
-		.expanded {
-			grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-		}
-		.expanded[data-unit='year'] {
-			--dot: 8px;
-		}
-		.expanded .column {
-			min-height: 18rem;
-		}
-		/* A picture is as tall as its longest column, not as the most it could hold. */
-		:global([data-print]) .column {
-			min-height: 9rem;
-		}
-		:global([data-print]) .columns[data-unit],
-		:global([data-print]) .columns[data-unit] .dots {
-			--dot: var(--print-dot);
-			--row: var(--print-row);
-		}
+	}
+	.wide {
+		grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+	}
+	.columns.print .dots,
+	.columns.expanded .dots {
+		--dot: var(--own-dot);
+		--row: var(--own-row);
+	}
+	/* A picture is as tall as its longest column, not as the most it could hold. */
+	.print .column {
+		min-height: 9rem;
+	}
+	.fills {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+	}
+	.columns.expanded {
+		min-height: 18rem;
+		flex: 1 1 0;
+		grid-template-rows: minmax(0, 1fr);
+	}
+	.expanded .column {
+		min-height: 0;
 	}
 </style>

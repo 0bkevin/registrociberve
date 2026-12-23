@@ -30,7 +30,7 @@
 	const incidents = (n: number) => `${l.fmt(n)} ${n === 1 ? l.L('incidente', 'incident') : l.L('incidentes', 'incidents')}`;
 </script>
 
-<div class="split" data-frame>
+<div class="split" data-frame style="--rows: {list.rows.length}">
 	{#each SIDES as side (side)}
 		<div class="head" data-side={side}>
 			<p class="text-[15px] font-semibold">{heads[side].name} <span class="tnum font-normal text-muted-foreground">{l.fmt(split[side])}</span></p>
@@ -63,6 +63,18 @@
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		column-gap: 3px;
+	}
+	/* Expanded, the bars and the space around them share out the height. */
+	:global([data-fill]) > .split {
+		max-height: calc(4rem + var(--rows) * 7rem);
+		flex: 1;
+		grid-template-rows: auto repeat(var(--rows), auto minmax(2.25rem, 1fr));
+	}
+	:global([data-fill]) > .split > .side {
+		height: auto;
+	}
+	:global([data-fill]) > .split .bar {
+		height: clamp(1.125rem, 48%, 2rem);
 	}
 	.head {
 		padding-bottom: 0.75rem;

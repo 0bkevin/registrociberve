@@ -25,7 +25,7 @@
 	const list = $derived(firstRows(steady(rows, active).rows, limit, active));
 </script>
 
-<ul>
+<ul class="list">
 	{#each list as row (row.attack_id)}
 		{@const on = active(row)}
 		<li class="flex items-center gap-1 border-b border-border">
@@ -46,6 +46,15 @@
 </ul>
 
 <style>
+	:global([data-fill]) > .list {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+	}
+	:global([data-fill]) > .list > li {
+		max-height: 4.5rem;
+		flex: 1 0 auto;
+	}
 	.technique {
 		display: flex;
 		min-width: 0;

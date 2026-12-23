@@ -103,6 +103,16 @@
 {/if}
 
 <style>
+	:global([data-fill]) > .times,
+	:global([data-fill]) > .times > ul {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+	}
+	:global([data-fill]) > .times > ul > li {
+		max-height: 6rem;
+		flex: 1 0 auto;
+	}
 	.axis {
 		display: grid;
 		grid-template-columns: repeat(var(--n), minmax(0, 1fr));
@@ -225,6 +235,11 @@
 			grid-template-columns: auto 14rem minmax(0, 1fr) 2rem;
 		}
 		:global([data-print]) .axis > :nth-last-child(even) {
+			visibility: hidden;
+		}
+	}
+	@media (min-width: 1024px) and (max-width: 1199px) {
+		.axis > :nth-last-child(even) {
 			visibility: hidden;
 		}
 	}
