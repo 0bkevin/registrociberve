@@ -79,7 +79,7 @@
 			</div>
 		</div>
 
-		<nav class="mt-14 border-t border-border pt-6 sm:mt-16" aria-label={L('Incidentes por tipo', 'Incidents by type')}>
+		<nav class="mt-14 sm:mt-16" aria-label={L('Incidentes por tipo', 'Incidents by type')}>
 			<ul class="types">
 				{#each TYPE_ORDER as type (type)}
 					<li>
@@ -92,7 +92,7 @@
 			</ul>
 		</nav>
 
-		<div class="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-6 border-t border-border pt-6">
+		<div class="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-6">
 			<div class="text-sm leading-relaxed text-muted-foreground">
 				<p>
 					© {year} RegistroCiberVE. {t.footer.madeBy}
