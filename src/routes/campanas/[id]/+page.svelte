@@ -14,6 +14,7 @@
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy } from '$lib/i18n';
+	import { otherNames } from '$lib/utils';
 	import {
 		buildSeoTitle,
 		compactText,
@@ -35,6 +36,7 @@
 	const c = $derived(t.campaigns);
 
 	const campaign = $derived(data.record.campaign);
+	const aliases = $derived(otherNames(campaign.name, campaign.aliases));
 	const summary = $derived(data.record.summary);
 	const incidents = $derived(data.record.incidents);
 	const hasUntranslatedIncidents = $derived(
@@ -102,10 +104,10 @@
 			lessLabel={t.incident.showLess}
 			class="mt-5 max-w-[68ch] text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg"
 		/>
-		{#if campaign.aliases.length > 0}
+		{#if aliases.length > 0}
 			<div class="mt-6">
 				<p class="mb-2.5 text-sm text-muted-foreground">{t.incident.aliases}</p>
-				<ChipList items={campaign.aliases} max={6} chipClass="max-w-full rounded-full bg-muted px-3 py-1.5 text-[13px] font-medium [overflow-wrap:anywhere]" moreLabel={t.incident.showMore} lessLabel={t.incident.showLess} />
+				<ChipList items={aliases} max={6} chipClass="max-w-full rounded-full bg-muted px-3 py-1.5 text-[13px] font-medium [overflow-wrap:anywhere]" moreLabel={t.incident.showMore} lessLabel={t.incident.showLess} />
 			</div>
 		{/if}
 		<EntityFacts incidents={cards} counterpart={{ label: t.nav.targets, count: data.targets.length }} />

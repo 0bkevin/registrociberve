@@ -8,6 +8,7 @@
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { copy, formatDate } from '$lib/i18n';
+	import { otherNames } from '$lib/utils';
 	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor, localizedPath } from '$lib/seo';
 
 	import type { PageData } from './$types';
@@ -67,12 +68,13 @@
 			</p>
 			<ul>
 				{#each campaigns as campaign (campaign.id)}
+					{@const aliases = otherNames(campaign.name, campaign.aliases)}
 					<li>
 						<a href={campaignHref(campaign.id)} class="campaign">
 							<span class="min-w-0">
 								<span class="tnum block text-sm font-medium text-muted-foreground">{dateRange(campaign.first_incident_date, campaign.last_incident_date)}</span>
 								<h2 class="name">{campaign.name}</h2>
-								{#if campaign.aliases.length > 0}<span class="mt-1.5 hidden text-sm text-muted-foreground [overflow-wrap:anywhere] sm:block">{campaign.aliases.join(' · ')}</span>{/if}
+								{#if aliases.length > 0}<span class="mt-1.5 hidden text-sm text-muted-foreground [overflow-wrap:anywhere] sm:block">{aliases.join(' · ')}</span>{/if}
 								<span class="description">{campaign.description}</span>
 							</span>
 							<span class="record">
