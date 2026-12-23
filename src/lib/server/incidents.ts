@@ -253,9 +253,16 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 			}
 			${
 				sectors.length
-					? sql`AND EXISTS (
-						SELECT 1 FROM registry_incident_victims fv
-						WHERE fv.incident_id = i.id AND fv.sector::text IN (${valueList(sectors)})
+					? sql`AND (
+						EXISTS (
+							SELECT 1 FROM registry_incident_victims fv
+							WHERE fv.incident_id = i.id AND COALESCE(fv.sector::text, 'unknown') IN (${valueList(sectors)})
+						)
+						${
+							sectors.includes('unknown')
+								? sql`OR NOT EXISTS (SELECT 1 FROM registry_incident_victims fv_none WHERE fv_none.incident_id = i.id)`
+								: sql``
+						}
 					)`
 					: sql``
 			}
@@ -263,7 +270,9 @@ const incidentWhere = (filters: IncidentListFilters): DbSql => {
 				actors.length
 					? sql`AND EXISTS (
 						SELECT 1 FROM registry_incident_attackers fa
-						WHERE fa.incident_id = i.id AND fa.name IN (${valueList(actors)})
+						LEFT JOIN attackers fa_entity ON fa_entity.id = fa.attacker_id
+						WHERE fa.incident_id = i.id
+							AND (COALESCE(fa_entity.name, fa.name) IN (${valueList(actors)}) OR fa.name IN (${valueList(actors)}))
 					)`
 					: sql``
 			}
@@ -313,11 +322,12 @@ export async function loadIncidentOptions(platform?: App.Platform | null) {
 			// Actors ranked by how many incidents they appear in: the menu surfaces
 			// the most active first, capped so a long tail never floods the list.
 			connection.db.execute<{ value: string }>(sql`
-				SELECT name AS value
-				FROM registry_incident_attackers
-				WHERE name IS NOT NULL AND name <> ''
-				GROUP BY name
-				ORDER BY count(DISTINCT incident_id) DESC, name ASC
+				SELECT COALESCE(entity.name, ia.name) AS value
+				FROM registry_incident_attackers ia
+				LEFT JOIN attackers entity ON entity.id = ia.attacker_id
+				WHERE COALESCE(entity.name, ia.name) IS NOT NULL AND COALESCE(entity.name, ia.name) <> ''
+				GROUP BY 1
+				ORDER BY count(DISTINCT ia.incident_id) DESC, value ASC
 				LIMIT 80
 			`),
 			connection.db.execute<{ value: number }>(sql`

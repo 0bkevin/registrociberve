@@ -41,7 +41,7 @@ export async function loadEntityLinks(
 		SELECT
 			link.${from.id}::text AS owner, i.id::text AS incident, i.incident_type::text AS type, i.evidence_level::text AS evidence,
 			COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)::text AS date,
-			party.${to.id}::text AS other, party.name AS other_name, entity.logo_path AS other_logo
+			party.${to.id}::text AS other, COALESCE(entity.name, party.name) AS other_name, entity.logo_path AS other_logo
 		FROM ${from.links} link
 		JOIN main_registry_incidents i ON i.id = link.incident_id
 		LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id

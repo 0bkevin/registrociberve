@@ -85,7 +85,7 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 				count(*)::int AS total,
 				count(DISTINCT entity_sector)::int AS sectors,
 				0::int AS countries,
-				(SELECT count(*)::int FROM registry_incident_victims WHERE victim_id IS NOT NULL) AS linked_incidents
+				(SELECT count(DISTINCT incident_id)::int FROM registry_incident_victims WHERE victim_id IS NOT NULL) AS linked_incidents
 			FROM victims v
 			WHERE EXISTS (SELECT 1 FROM registry_incident_victims iv WHERE iv.victim_id = v.id)
 		`);
