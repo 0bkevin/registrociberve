@@ -312,24 +312,25 @@
 	</PageHeader>
 
 	<div class="mx-auto max-w-6xl px-5 pt-10 sm:px-6 sm:pt-12">
-		<IncidentFacets counts={facetCounts} types={data.typeOptions} selected={filters} ontoggle={toggle} />
+		<IncidentFacets totals={data.yearTotals} counts={facetCounts} types={data.typeOptions} selected={filters} ontoggle={toggle} />
 	</div>
 
 	<section bind:this={results} class="mx-auto max-w-6xl scroll-mt-20 px-5 pt-12 sm:px-6 sm:pt-16" aria-busy={isLoading}>
-		<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-border pb-3">
-			<p class="tnum text-lg font-bold tracking-[-0.02em] text-foreground" aria-live="polite">
-				{td.resultCount(total, total)}
-				{#if total !== data.summary.total}
-					<span class="text-sm font-medium tracking-normal text-muted-foreground">{L('de', 'of')} {formatNumber(data.summary.total, lang)}</span>
-				{/if}
-			</p>
+		<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-b border-border pb-3 sm:gap-x-6">
+			<!-- On a phone the chips go below the controls, which stay put. -->
+			<div class="flex min-h-9 min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2 max-sm:contents">
+				<p class="tnum text-lg leading-tight font-bold tracking-[-0.02em] max-sm:min-h-[2.65rem] max-sm:min-w-0 max-sm:flex-1 max-sm:content-center text-foreground" aria-live="polite">
+					{td.resultCount(total, total)}
+					{#if total !== data.summary.total}
+						<span class="max-sm:block text-sm font-medium tracking-normal text-muted-foreground">{L('de', 'of')} {formatNumber(data.summary.total, lang)}</span>
+					{/if}
+				</p>
+				<FilterChips {chips} class="max-sm:order-last max-sm:w-full" onclear={clearFilters} />
+			</div>
 			<div class="-mr-2.5 flex items-center">
 				<SelectMenu label={td.show} options={PER_PAGE.map((key) => ({ key, label: key === 'all' ? td.showAll : key }))} bind:value={filters.show} />
 				<SelectMenu label={td.sort} options={SORTS.map((key) => ({ key, label: td.sortOptions[key] }))} bind:value={filters.sort} />
 			</div>
-			{#if chips.length}
-				<div class="w-full"><FilterChips {chips} onclear={clearFilters} /></div>
-			{/if}
 		</div>
 
 		{#if incidents.length > 0}

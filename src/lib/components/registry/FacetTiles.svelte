@@ -88,7 +88,6 @@
 	}
 	.tile[aria-pressed='true'] .label,
 	.tile[aria-pressed='true'] .count {
-		font-weight: 700;
 		color: var(--foreground);
 	}
 	.tile:focus-visible {

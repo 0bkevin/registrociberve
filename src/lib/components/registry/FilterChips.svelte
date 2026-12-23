@@ -8,12 +8,12 @@
 
 	import { useLocale } from '$lib/landing/locale.svelte';
 
-	let { chips, onclear }: { chips: FilterChip[]; onclear: () => void } = $props();
+	let { chips, onclear, class: className = '' }: { chips: FilterChip[]; onclear: () => void; class?: string } = $props();
 	const l = useLocale();
 </script>
 
 {#if chips.length}
-	<ul class="flex flex-wrap items-center gap-1.5" aria-label={l.L('Filtros activos', 'Active filters')}>
+	<ul class={['flex flex-wrap items-center gap-1.5', className]} aria-label={l.L('Filtros activos', 'Active filters')}>
 		{#each chips as chip (chip.key)}
 			<li class="min-w-0">
 				<button

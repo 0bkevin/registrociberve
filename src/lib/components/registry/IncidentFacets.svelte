@@ -12,11 +12,14 @@
 	import YearDots from './YearDots.svelte';
 
 	let {
+		totals,
 		counts,
 		types,
 		selected,
 		ontoggle
 	}: {
+		/** Records per year before any filter. */
+		totals: IncidentFacetCounts['year'];
 		counts: IncidentFacetCounts;
 		/** Every type in the registry, so a tile never disappears while filtering. */
 		types: string[];
@@ -37,7 +40,7 @@
 			<p class="flex items-center gap-1.5 text-xs text-muted-foreground"><span class="size-[7px] rounded-full bg-brand" aria-hidden="true"></span>{l.L('1 punto = 1 incidente', '1 dot = 1 incident')}</p>
 		</div>
 		<div class="mt-5">
-			<YearDots counts={counts.year} selected={selected.year} unit={[l.L('incidente', 'incident'), l.L('incidentes', 'incidents')]} ontoggle={(y) => ontoggle('year', y)} />
+			<YearDots {totals} counts={counts.year} selected={selected.year} unit={[l.L('incidente', 'incident'), l.L('incidentes', 'incidents')]} ontoggle={(y) => ontoggle('year', y)} />
 		</div>
 	</section>
 

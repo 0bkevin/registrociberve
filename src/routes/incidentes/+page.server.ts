@@ -33,10 +33,12 @@ export const load: PageServerLoad = async ({ locals, platform, url }) => {
 		const pageNumber = show === 'all' ? 1 : requestedPage;
 
 		const filters = { search, type, sector, evidence, actor, year, hasSources };
-		const [summary, options, facetCounts, page] = await Promise.all([
+		const filtered = Object.values(filters).some(Boolean);
+		const [summary, options, facetCounts, allCounts, page] = await Promise.all([
 			loadIncidentSummary(platform),
 			loadIncidentOptions(platform),
 			loadIncidentFacetCounts(filters, platform),
+			filtered ? loadIncidentFacetCounts({}, platform) : undefined,
 			loadIncidentPage({ ...filters, sort, page: pageNumber, pageSize }, locals.lang, platform)
 		]);
 
@@ -44,6 +46,7 @@ export const load: PageServerLoad = async ({ locals, platform, url }) => {
 			...page,
 			summary,
 			facetCounts,
+			yearTotals: (allCounts ?? facetCounts).year,
 			...options,
 			filters: {
 				search: search ?? '',
