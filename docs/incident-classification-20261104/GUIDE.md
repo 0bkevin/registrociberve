@@ -290,3 +290,34 @@ Cyber Incident Scoring System (NCISS) needs victim-internal information
 that open sources rarely provide. In November 2026 CISA also announced a
 revision of it. The public site shows only observable impact: affected scope and
 whether a critical service was affected.
+
+## 15. Amount of exposed data (`incident_exposure_figures`)
+
+One row per incident, basis and unit. The full coding instructions are in
+`docs/exposure-figures-20261223/coding/INSTRUCTIONS.md`.
+
+| Field | Meaning |
+|---|---|
+| `basis` | `confirmed`: the victim or an authority states the amount. `counted`: a third party that had the data counted it. `claimed`: the actor says it, or someone repeats it. |
+| `unit` | `records` (rows, lines, entries), `people`, `accounts` or `files`. |
+| `amount` | Size of the whole data set, never of a sample. When the seller separates the size of the source from what was taken, what was taken. |
+| `in_total` | False when the amount includes other countries or its meaning is unclear. |
+| `overlap_group` | Incidents that describe the same database or population, so they may hold the same data. It states a possibility, not a proven link. |
+
+Rules:
+
+- Gigabytes, prices and the victim's number of customers are not amounts.
+- The three bases are never added together, and a confirmed exposure does not
+  confirm the actor's amount: Cashea confirmed the first, not the second.
+- For a total, each incident counts with its largest amount that is not a
+  number of files. The claimed total is published in two ways: in full, and
+  counting only the largest incident of each overlap group.
+- A total is a number of records, never of people. The typical size is the
+  median, not the mean.
+
+`exfiltration_claimed` is true when someone says that data were taken, published
+or offered. A listing on an extortion site, or a phishing page that asks for
+data, does not say so by itself. `exfiltration_confirmed` is true when the
+victim or an authority says that outsiders obtained **or saw** data, which is
+what VERIS calls a confirmed disclosure; the public site calls it "exposición
+confirmada", not theft.
