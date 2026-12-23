@@ -72,15 +72,15 @@
 							<span class="min-w-0">
 								<span class="tnum block text-sm font-medium text-muted-foreground">{dateRange(campaign.first_incident_date, campaign.last_incident_date)}</span>
 								<h2 class="name">{campaign.name}</h2>
-								{#if campaign.aliases.length > 0}<span class="mt-1.5 block text-sm text-muted-foreground [overflow-wrap:anywhere]">{campaign.aliases.join(' · ')}</span>{/if}
+								{#if campaign.aliases.length > 0}<span class="mt-1.5 hidden text-sm text-muted-foreground [overflow-wrap:anywhere] sm:block">{campaign.aliases.join(' · ')}</span>{/if}
 								<span class="description">{campaign.description}</span>
 							</span>
 							<span class="record">
 								<!-- One tile per incident: its type, inked by evidence. -->
 								<span class="tiles">
-									{#each campaign.marks as mark, i (i)}<InkGlyph type={mark.type} evidence={mark.evidence} class="size-11 sm:size-12" />{/each}
+									{#each campaign.marks as mark, i (i)}<InkGlyph type={mark.type} evidence={mark.evidence} class="size-7 rounded-[7px] p-1! sm:size-12 sm:p-[5px]!" />{/each}
 								</span>
-								<span class="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+								<span class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] sm:mt-3.5 sm:gap-x-4 sm:gap-y-2 sm:text-sm">
 									<span class="tnum font-semibold">{t.entity.incidents(campaign.incident_count)}</span>
 									{#each campaign.counterparts.slice(0, 2) as actor (actor.id)}
 										<span class="flex min-w-0 items-center gap-2 text-muted-foreground"><EntityMark name={actor.name} src={actor.logo} size="xs" tone="brand" /><span class="truncate">{actor.name}</span></span>
@@ -104,16 +104,16 @@
 	}
 	.campaign {
 		display: grid;
-		gap: 1.5rem;
+		gap: 0.85rem;
 		border-radius: 14px;
-		padding-block: 2rem;
+		padding-block: 1.15rem;
 		outline: none;
 	}
 	.name {
 		margin-top: 0.4rem;
-		font-size: clamp(1.4rem, 1rem + 1.7vw, 2.1rem);
+		font-size: clamp(1.125rem, 0.75rem + 1.7vw, 2.1rem);
 		font-weight: 700;
-		line-height: 1.12;
+		line-height: 1.18;
 		letter-spacing: -0.038em;
 		text-wrap: balance;
 		overflow-wrap: anywhere;
@@ -123,17 +123,21 @@
 		display: -webkit-box;
 		overflow: hidden;
 		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 3;
-		line-clamp: 3;
-		margin-top: 0.9rem;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		margin-top: 0.4rem;
 		max-width: 62ch;
-		font-size: 15px;
-		line-height: 1.6;
+		font-size: 14px;
+		line-height: 1.5;
 		text-wrap: pretty;
 		color: var(--muted-foreground);
 	}
 	.record {
+		display: flex;
 		min-width: 0;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem 0.85rem;
 	}
 	.tiles {
 		display: flex;
@@ -146,6 +150,26 @@
 	@media (hover: hover) and (pointer: fine) {
 		.campaign:hover .name {
 			color: var(--brand);
+		}
+	}
+	@media (min-width: 640px) {
+		.campaign {
+			gap: 1.5rem;
+			padding-block: 2rem;
+		}
+		.record {
+			display: block;
+		}
+		.name {
+			font-size: clamp(1.4rem, 1rem + 1.7vw, 2.1rem);
+			line-height: 1.12;
+		}
+		.description {
+			-webkit-line-clamp: 3;
+			line-clamp: 3;
+			margin-top: 0.9rem;
+			font-size: 15px;
+			line-height: 1.6;
 		}
 	}
 	@media (min-width: 900px) {

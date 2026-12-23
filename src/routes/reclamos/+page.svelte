@@ -67,7 +67,7 @@
 	<section class="mx-auto max-w-6xl px-5 pt-10 sm:px-6">
 		<p class="tnum border-b border-border pb-4 text-lg font-bold tracking-[-0.02em]" aria-live="polite">{t.count(data.total)}</p>
 		{#if data.records.length}
-			<ul class="mt-6 grid gap-3.5">
+			<ul class="mt-4 grid gap-2 sm:mt-6 sm:gap-3.5">
 				{#each data.records as record (record.id)}
 					<li>
 						<!-- Never the registry's ink: these records are outside it. -->
@@ -84,12 +84,12 @@
 								{/if}
 							</span>
 							<span class="body">
-								<span class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[13px]">
+								<span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11.5px] sm:gap-x-3 sm:text-[13px]">
 									<span class="font-semibold">{t[record.registry_status]}</span>
 									<span class="tnum text-muted-foreground">{t.sources(record.evidence_count)}</span>
 								</span>
 								<h2 class="title">{record.title}</h2>
-								<span class="mt-3 block text-sm font-semibold">{registryReasonLabel(record.registry_reason_code, ui.lang)}</span>
+								<span class="mt-1.5 block text-[13px] leading-snug font-semibold sm:mt-3 sm:text-sm">{registryReasonLabel(record.registry_reason_code, ui.lang)}</span>
 								{#if record.registry_reason}<span class="reason">{record.registry_reason}</span>{/if}
 							</span>
 						</a>
@@ -116,9 +116,10 @@
 <style>
 	.claim {
 		display: grid;
+		grid-template-columns: 4.25rem minmax(0, 1fr);
 		overflow: hidden;
 		border: 1px solid var(--border);
-		border-radius: 14px;
+		border-radius: 12px;
 		background: var(--card);
 		outline: none;
 		transition: border-color 180ms ease;
@@ -127,33 +128,35 @@
 		border: 1px dashed color-mix(in oklch, var(--muted-foreground) 60%, transparent);
 	}
 	.cover {
-		padding: 0.7rem 1.1rem;
+		padding: 0.7rem 0.4rem;
+		text-align: center;
 		background: color-mix(in oklch, var(--foreground) 4%, var(--card));
 	}
 	[data-status='excluded'] .cover {
 		background: repeating-linear-gradient(135deg, color-mix(in oklch, var(--foreground) 7%, var(--card)) 0 6px, var(--card) 6px 12px);
 	}
-	time {
-		display: flex;
-		align-items: baseline;
-		gap: 0.45rem;
+	.day,
+	.month {
+		display: block;
 	}
 	.day {
-		font-size: 1.75rem;
+		font-size: 1.5rem;
 		font-weight: 750;
 		letter-spacing: -0.05em;
 	}
 	.month {
-		font-size: 13px;
+		margin-top: 0.15rem;
+		font-size: 11px;
 		font-weight: 600;
 		color: var(--muted-foreground);
 	}
 	.body {
 		min-width: 0;
-		padding: 1rem 1.1rem 1.15rem;
+		padding: 0.65rem 0.75rem 0.7rem;
 	}
+	/* On a phone the reason's name is enough; its explanation is in the record. */
 	.reason {
-		display: -webkit-box;
+		display: none;
 		overflow: hidden;
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 4;
@@ -166,9 +169,14 @@
 		color: var(--muted-foreground);
 	}
 	.title {
-		margin-top: 0.6rem;
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		margin-top: 0.3rem;
 		max-width: 52ch;
-		font-size: 1.1875rem;
+		font-size: 15px;
 		font-weight: 650;
 		line-height: 1.28;
 		letter-spacing: -0.024em;
@@ -188,25 +196,29 @@
 			text-underline-offset: 4px;
 		}
 	}
-	@media (min-width: 768px) {
+	@media (min-width: 640px) {
 		.claim {
 			grid-template-columns: 9.5rem minmax(0, 1fr);
+			border-radius: 14px;
 		}
 		.cover {
 			padding: 1.15rem;
+			text-align: left;
 		}
-		time {
+		.title {
 			display: block;
+			margin-top: 0.6rem;
+			font-size: 1.1875rem;
 		}
-		.day,
-		.month {
-			display: block;
+		.reason {
+			display: -webkit-box;
 		}
 		.day {
 			font-size: 2.4rem;
 		}
 		.month {
 			margin-top: 0.4rem;
+			font-size: 13px;
 		}
 		.body {
 			padding: 1.15rem 1.4rem 1.3rem;
