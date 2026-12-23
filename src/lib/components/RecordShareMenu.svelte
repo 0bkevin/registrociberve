@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getAllContexts } from 'svelte';
 	import { DropdownMenu } from 'bits-ui';
 	import { Check, Copy, Download, Link, Mail, Share2 } from '@lucide/svelte';
 
@@ -6,10 +7,9 @@
 	import { buttonVariants } from '$lib/components/ui/button';
 	import { cn } from '$lib/utils';
 	import type { Lang } from '$lib/ui';
-	import type { RecordShareImageInput, ShareImageTokens } from '$lib/share/recordShareImage';
+	import type { RecordCard } from '$lib/share/RecordShareCard.svelte';
 	import { buildRecordShareText, cleanShareText, compactShareText } from '$lib/share/recordShareContent';
 
-	type ShareImageSpec = Omit<RecordShareImageInput, 'url' | 'tokens'>;
 	type ShareTarget = {
 		id: string;
 		label: string;
@@ -23,13 +23,15 @@
 		title: string;
 		text?: string | null;
 		url: string;
-		image: ShareImageSpec;
+		/** The lines between the title and the description when it is shared as text. */
+		facts: (string | null)[];
+		card: RecordCard;
 		align?: 'start' | 'center' | 'end';
 		class?: string;
 	};
-	type ShareImageModule = typeof import('$lib/share/recordShareImage');
 
-	let { lang, title, text = null, url, image, align = 'end', class: className = '' }: Props = $props();
+	let { lang, title, text = null, url, facts, card, align = 'end', class: className = '' }: Props = $props();
+	const context = getAllContexts();
 
 	const labels = {
 		es: {
@@ -65,7 +67,7 @@
 	} as const;
 
 	const c = $derived(labels[lang]);
-	const shareText = $derived.by(() => buildRecordShareText(title, text, image));
+	const shareText = $derived.by(() => buildRecordShareText(title, text, facts));
 	const fileName = $derived(`${slugify(title || 'registrociberve-record')}.png`);
 	const socialTargets = $derived.by<ShareTarget[]>(() => buildShareTargets(c, title, shareText, url));
 
@@ -86,25 +88,6 @@
 			.slice(0, 72);
 
 		return slug || 'registrociberve-record';
-	}
-
-	function token(styles: CSSStyleDeclaration, name: string, fallback: string) {
-		return styles.getPropertyValue(name).trim() || fallback;
-	}
-
-	function readTokens(): ShareImageTokens {
-		const styles = getComputedStyle(document.documentElement);
-		return {
-			background: token(styles, '--background', 'oklch(0.99 0.004 20)'),
-			foreground: token(styles, '--foreground', 'oklch(0.21 0.012 20)'),
-			muted: token(styles, '--muted-foreground', 'oklch(0.5 0.012 20)'),
-			border: token(styles, '--border', 'oklch(0.9 0.006 20)'),
-			brand: token(styles, '--brand', 'oklch(0.4 0.13 16)'),
-			card: token(styles, '--card', 'oklch(0.995 0.004 20)'),
-			primary: token(styles, '--primary', 'oklch(0.4 0.13 16)'),
-			primaryForeground: token(styles, '--primary-foreground', 'oklch(0.99 0.004 20)'),
-			logoSurface: token(styles, '--logo-surface', 'oklch(0.98 0.005 20)')
-		};
 	}
 
 	async function run(action: () => Promise<'done' | 'downloaded' | void> | 'done' | 'downloaded' | void) {
@@ -148,25 +131,10 @@
 		if (!copied) throw new Error('Text copy was blocked by the browser');
 	}
 
-	function imageInput(): RecordShareImageInput {
-		return { ...image, lang, url, tokens: readTokens() };
-	}
-
-	async function loadShareImageModule(): Promise<ShareImageModule> {
-		try {
-			return await import('$lib/share/recordShareImage');
-		} catch (error) {
-			if (import.meta.env.DEV) {
-				return await import(/* @vite-ignore */ `/src/lib/share/recordShareImage.ts?t=${Date.now()}`);
-			}
-
-			throw error;
-		}
-	}
-
 	async function createImageBlob() {
-		const { composeRecordShareImage } = await loadShareImageModule();
-		return await composeRecordShareImage(imageInput());
+		// Only whoever shares a picture downloads what draws it.
+		const [{ default: RecordShareCard }, { pictureOf }] = await Promise.all([import('$lib/share/RecordShareCard.svelte'), import('$lib/share/picture')]);
+		return pictureOf(RecordShareCard, { card, link: url }, context);
 	}
 
 	function asPngBlob(blob: Blob) {

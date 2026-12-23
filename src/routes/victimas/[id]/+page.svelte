@@ -15,6 +15,7 @@
 	import { LINKED_FACETS, LINKED_SORTS } from '$lib/components/registry/LinkedIncidents.svelte';
 	import RecordHero from '$lib/components/registry/RecordHero.svelte';
 	import type { IncidentCardData } from '$lib/components/registry/types';
+	import type { RecordCard } from '$lib/share/RecordShareCard.svelte';
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import { safeExternalUrl } from '$lib/security/url';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
@@ -33,8 +34,6 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
-
-	type Incident = PageData['record']['incidents'][number];
 
 	const ui = getContext<UIState>(UI_CONTEXT);
 	const lang = $derived(ui.lang);
@@ -72,24 +71,6 @@
 
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmtNum = (value: number) => nf.format(value);
-	const yearOf = (date: string | null | undefined) => date?.slice(0, 4) ?? null;
-	function countByLabel<T>(items: T[], getLabel: (item: T) => string | null | undefined, limit = 5) {
-		const counts = new Map<string, { label: string; value: number }>();
-		for (const item of items) {
-			const label = getLabel(item)?.trim();
-			if (!label) continue;
-			const key = label.toLocaleLowerCase();
-			const current = counts.get(key);
-			counts.set(key, { label: current?.label ?? label, value: (current?.value ?? 0) + 1 });
-		}
-		return [...counts.values()].sort((a, b) => b.value - a.value || a.label.localeCompare(b.label)).slice(0, limit);
-	}
-	function yearlyItems(items: Incident[]) {
-		return countByLabel(items, (incident) => yearOf(incident.incident_date), 16).sort(
-			(a, b) => Number(a.label) - Number(b.label)
-		);
-	}
-
 	// A one-line descriptor for the lede: the recorded sector and organization type.
 	// Deduped, since some records map both to the same label (e.g. "Government").
 	const descriptors = $derived(
@@ -108,34 +89,6 @@
 			return `${fmtNum(victim.employee_count_min)}–${fmtNum(victim.employee_count_max)}`;
 		if (victim.employee_count_min) return `${fmtNum(victim.employee_count_min)}+`;
 		return null;
-	});
-	const activeRange = $derived.by(() => {
-		const first = yearOf(summary.first_incident_date);
-		const last = yearOf(summary.last_incident_date);
-		if (first && last && first !== last) return `${first}-${last}`;
-		return first ?? last ?? t.recent.undated;
-	});
-	const rankText = $derived(
-		record.share_stats.rank
-			? `#${fmtNum(record.share_stats.rank)} / ${fmtNum(record.share_stats.victim_total)}`
-			: null
-	);
-	const victimYearItems = $derived(yearlyItems(uniqueIncidents));
-	const topActorItems = $derived(
-		data.actors.slice(0, 5).map((actor) => ({ label: actor.name, value: actor.count }))
-	);
-	// The yearly series of the share image. The year series is continuous and starts at the target's first
-	// active year (its first recorded incident), running through the last, so the
-	// timeline begins when the target first appears; quiet years in between are zero.
-	const yearSeries = $derived.by(() => {
-		if (victimYearItems.length === 0) return [];
-		const counts = new Map(victimYearItems.map((item) => [Number(item.label), item.value]));
-		const years = [...counts.keys()];
-		const min = Math.min(...years);
-		const max = Math.max(...years);
-		const out: { label: string; count: number }[] = [];
-		for (let year = min; year <= max; year++) out.push({ label: String(year), count: counts.get(year) ?? 0 });
-		return out;
 	});
 	const seoIncidentCount = $derived.by(() => {
 		if (lang === 'es') {
@@ -162,15 +115,9 @@
 	const shareUrl = $derived(localizedUrl(canonicalPath, page.url.origin, lang));
 	const shareTitle = $derived(victim.name ?? t.recent.unknownTarget);
 	const shareLabels = $derived({
-		incidents: t.incident.statIncidents,
-		confirmed: t.incident.confirmedCount,
-		rank: lang === 'es' ? 'Rango' : 'Rank',
 		targetKind: lang === 'es' ? 'Tipo de objetivo' : 'Target kind',
 		criticality: lang === 'es' ? 'Criticidad' : 'Criticality',
 		publicService: lang === 'es' ? 'Servicio público' : 'Public service',
-		active: lang === 'es' ? 'Activo' : 'Active',
-		employees: lang === 'es' ? 'Empleados' : 'Employees',
-		yearly: lang === 'es' ? 'Incidentes por año' : 'Incidents by year',
 		actors: lang === 'es' ? 'Actores vinculados' : 'Linked actors'
 	});
 	// Sector and organization type are in the heading, and a field nobody has
@@ -183,62 +130,19 @@
 		...(!victimWebsiteHref && victim.domain ? [{ label: t.incident.domain, value: victim.domain, mono: true }] : []),
 		...(employeeRange ? [{ label: t.incident.employees, value: employeeRange, num: true }] : [])
 	]);
-	// Lollipop timeline points; the peak year is highlighted (latest on a tie). A
-	// single active year still shows, so the feature zone is never half-empty.
-	const shareTimeline = $derived.by(() => {
-		if (yearSeries.length === 0) return null;
-		let peak = -1;
-		let peakVal = -1;
-		yearSeries.forEach((point, index) => {
-			if (point.count >= peakVal) {
-				peakVal = point.count;
-				peak = index;
-			}
-		});
-		return {
-			title: shareLabels.yearly,
-			points: yearSeries.map((point, index) => ({
-				year: point.label,
-				value: point.count,
-				highlight: index === peak && peakVal > 0
-			}))
-		};
-	});
-	const shareImage = $derived.by(() => ({
-		lang,
-		kind: lang === 'es' ? 'Objetivo' : 'Target',
+	const shareCounts = $derived(
+		`${t.incident.statIncidents}: ${fmtNum(summary.incident_count)} / ${fmtNum(record.share_stats.registry_total)} · ${t.incident.confirmedCount}: ${fmtNum(summary.confirmed_count)}`
+	);
+	const shareFacts = $derived([descriptors || null, shareCounts]);
+	const shareCard = $derived<RecordCard>({
+		kind: 'entity',
+		name: shareTitle,
 		logo: victim.logo_path,
-		eyebrow: descriptors || (victim.organization_type ? orgTypeLabel(victim.organization_type, lang) : null),
-		title: shareTitle,
-		description: [victim.domain, victim.country].filter(Boolean).join(' · ') || null,
-		metrics: [
-			{
-				label: shareLabels.incidents,
-				value: `${fmtNum(summary.incident_count)} / ${fmtNum(record.share_stats.registry_total)}`,
-				strong: true
-			},
-			{ label: shareLabels.confirmed, value: fmtNum(summary.confirmed_count) },
-			{ label: shareLabels.rank, value: rankText },
-			{ label: shareLabels.active, value: activeRange },
-			{ label: shareLabels.employees, value: employeeRange }
-		].filter((metric) => metric.value != null && metric.value !== '').slice(0, 4),
-		timeline: shareTimeline,
-		ranked:
-			topActorItems.length > 0
-				? {
-						title: shareLabels.actors,
-						items: topActorItems.map((item, index) => ({
-							label: item.label,
-							value: item.value,
-							highlight: index === 0
-						}))
-					}
-				: null,
-		footnote:
-			lang === 'es'
-				? `Actividad registrada: ${activeRange}. Abre la ficha para ver contexto y casos vinculados.`
-				: `Recorded activity: ${activeRange}. Open the record for context and linked cases.`
-	}));
+		label: [t.incident.target, ...descriptors.split(' · ').filter((d) => d && d !== orgTypeLabel('unknown', lang))].join(' · '),
+		incidents: cards,
+		total: record.share_stats.registry_total,
+		counterparts: { title: t.nav.actors, items: data.actors, brand: true }
+	});
 	const victimStructuredData = $derived.by<JsonLd[]>(() => {
 		const items: JsonLd[] = [
 			createBreadcrumbJsonLd(page.url.origin, [
@@ -276,7 +180,7 @@
 <main class="bg-background pb-24 text-foreground">
 	<RecordHero tone="confirmed" back={{ href: localizedPath('/victimas', lang), label: t.incident.backTargets }}>
 		{#snippet actions()}
-			<RecordShareMenu {lang} title={shareTitle} text={seoDescription} url={shareUrl} image={shareImage} />
+			<RecordShareMenu {lang} title={shareTitle} text={seoDescription} url={shareUrl} facts={shareFacts} card={shareCard} />
 		{/snippet}
 		<div class="flex items-center gap-4 sm:gap-7">
 			<EntityMark name={victim.name} src={victim.logo_path} size="2xl" loading="eager" class="max-sm:size-14 max-sm:self-start max-sm:text-base" />

@@ -1,7 +1,3 @@
-import type { RecordShareImageInput } from '$lib/share/recordShareImage';
-
-export type ShareImageSpec = Omit<RecordShareImageInput, 'url' | 'tokens'>;
-
 export function cleanShareText(value: string | number | null | undefined) {
 	return String(value ?? '').replace(/\s+/g, ' ').trim();
 }
@@ -38,41 +34,10 @@ function uniqueParts(parts: (string | number | null | undefined)[]) {
 	return out;
 }
 
-function metricLine(metrics: ShareImageSpec['metrics']) {
-	const primary = metrics.find((metric) => metric.strong) ?? metrics[0];
-	const secondary = metrics.find((metric) => metric !== primary && cleanShareText(metric.value));
-
-	return [primary, secondary]
-		.map((metric) => {
-			const value = cleanShareText(metric?.value);
-			return value ? `${cleanShareText(metric?.label)}: ${compactShareText(value, 58)}` : null;
-		})
-		.filter(Boolean)
-		.join(' · ');
-}
-
-function highlightLine(highlight: ShareImageSpec['highlight']) {
-	if (!highlight) return null;
-
-	const value = cleanShareText(highlight.value);
-	const note = compactShareText(cleanShareText(highlight.note), 110);
-	const detail = uniqueParts([value, note]).join(' · ');
-
-	return detail ? `${cleanShareText(highlight.label)}: ${detail}` : null;
-}
-
-export function buildRecordShareText(
-	shareTitle: string,
-	plainText: string | null | undefined,
-	shareImage: ShareImageSpec
-) {
-	const keyFact = highlightLine(shareImage.highlight);
-	const metrics = metricLine(shareImage.metrics);
+export function buildRecordShareText(shareTitle: string, plainText: string | null | undefined, facts: (string | null)[]) {
 	const parts = uniqueParts([
 		compactShareText(cleanShareText(shareTitle), 125),
-		shareImage.eyebrow,
-		keyFact,
-		metrics,
+		...facts,
 		compactShareText(cleanShareText(plainText), 150)
 	]);
 

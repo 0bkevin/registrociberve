@@ -161,12 +161,8 @@ type IncidentRecord = {
 		review_recommendation: string | null;
 	};
 	share_stats: {
-		registry_total: number;
-		same_type_count: number;
-		same_year_count: number | null;
 		actor_incident_count: number | null;
 		victim_incident_count: number | null;
-		yearly_counts: { label: string; value: number; highlight: boolean }[];
 	};
 };
 
@@ -526,35 +522,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				WHERE incident_id = i.id
 			) sources ON true
 			LEFT JOIN LATERAL (
-				WITH current_dates AS (
-					SELECT
-						COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at) AS incident_date,
-						date_part('year', COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::int AS incident_year
-				),
-				year_counts AS (
-					SELECT
-						date_part('year', COALESCE(yt.primary_timeline_date, yt.attacker_claimed_at, yt.publicly_reported_at))::int AS year,
-						count(*)::int AS value
-					FROM main_registry_incidents yi
-					LEFT JOIN registry_incident_date_summaries yt ON yt.incident_id = yi.id
-					WHERE COALESCE(yt.primary_timeline_date, yt.attacker_claimed_at, yt.publicly_reported_at) IS NOT NULL
-					GROUP BY year
-				)
 				SELECT jsonb_build_object(
-					'registry_total', (SELECT count(*)::int FROM main_registry_incidents),
-					'same_type_count', (
-						SELECT count(*)::int
-						FROM main_registry_incidents same_type
-						WHERE same_type.incident_type = i.incident_type
-					),
-					'same_year_count', (
-						SELECT count(*)::int
-						FROM main_registry_incidents same_year
-						LEFT JOIN registry_incident_date_summaries same_date ON same_date.incident_id = same_year.id
-						CROSS JOIN current_dates cd
-						WHERE cd.incident_year IS NOT NULL
-							AND date_part('year', COALESCE(same_date.primary_timeline_date, same_date.attacker_claimed_at, same_date.publicly_reported_at))::int = cd.incident_year
-					),
 					'actor_incident_count', CASE
 						WHEN a.attacker_id IS NULL THEN NULL
 						ELSE (
@@ -570,21 +538,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 							FROM registry_incident_victims victim_link
 							WHERE victim_link.victim_id = v.victim_id
 						)
-					END,
-					'yearly_counts', (
-						SELECT COALESCE(
-							jsonb_agg(
-								jsonb_build_object(
-									'label', year::text,
-									'value', value,
-									'highlight', year = (SELECT incident_year FROM current_dates)
-								)
-								ORDER BY year
-							),
-							'[]'::jsonb
-						)
-						FROM year_counts
-					)
+					END
 				) AS stats
 			) share ON true
 			WHERE i.id::text = ${params.id}
