@@ -75,6 +75,13 @@
 		font-weight: 500;
 		color: var(--foreground);
 	}
+	/* Two columns this narrow would cut the longest type. */
+	@media (max-width: 359px) {
+		.label {
+			line-height: 1.25;
+			white-space: normal;
+		}
+	}
 	.count {
 		font-size: 13px;
 		font-weight: 600;
