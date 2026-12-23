@@ -235,7 +235,6 @@
 				{:else if !hasResults && !loading}
 					<div class="flex min-h-full flex-col items-center justify-center gap-1.5 px-6 py-6 text-center">
 						<p class="text-sm font-medium text-foreground">{t.search.noResults(trimmed)}</p>
-						<p class="text-xs text-muted-foreground">{t.search.noResultsHint}</p>
 						<button
 							type="button"
 							onclick={() => go(`/incidentes?search=${encodeURIComponent(trimmed)}`)}

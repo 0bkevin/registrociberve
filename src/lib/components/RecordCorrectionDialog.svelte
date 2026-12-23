@@ -54,7 +54,7 @@
 						attacker: 'Reportar error del atacante',
 						objective: 'Reportar error del objetivo'
 					},
-					description: 'Cuéntanos qué debemos revisar. Una fuente ayuda a confirmar el cambio.',
+					description: 'Una fuente ayuda a confirmar el cambio.',
 					issueLabel: 'Qué debemos revisar',
 					issuePlaceholder: 'Ejemplo: la fecha del incidente parece incorrecta porque...',
 					sourceLabel: 'Fuente opcional',
@@ -74,7 +74,7 @@
 						attacker: 'Report an attacker issue',
 						objective: 'Report an objective issue'
 					},
-					description: 'Tell us what to review. A source helps confirm the change.',
+					description: 'A source helps confirm the change.',
 					issueLabel: 'What should we review',
 					issuePlaceholder: 'Example: the incident date appears incorrect because...',
 					sourceLabel: 'Optional source',

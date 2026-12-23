@@ -124,7 +124,7 @@
 				/>
 			</div>
 		{:else if incidents.length}
-			<EmptyState title={l.t.directory.emptyTitle} body={l.t.directory.emptyBody}>
+			<EmptyState title={l.t.directory.emptyTitle}>
 				<Button variant="outline" class="tap px-3.5" onclick={() => filters.clear()}>{l.t.directory.clearFilters}</Button>
 			</EmptyState>
 		{:else}

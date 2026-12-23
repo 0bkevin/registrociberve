@@ -276,8 +276,7 @@
 			{@render section('exports', t.about.exportsTitle, exports)}
 
 			{#snippet bibliography()}
-				<p>{t.about.referencesLede}</p>
-				<ol class="!mt-7 space-y-4 text-[15px] leading-relaxed">
+				<ol class="space-y-4 text-[15px] leading-relaxed">
 					{#each references as ref (ref.id)}
 						<li id="ref-{ref.id}" class="scroll-mt-24 pl-7 [text-indent:-1.75rem]">
 							{ref.text}{' '}{#if ref.retrieved}{t.about.retrievedPrefix},{' '}{t.about.retrievedFrom}{' '}{/if}<a href={ref.url} target="_blank" rel="noopener noreferrer" class="link font-normal [overflow-wrap:anywhere]">{ref.url}</a>

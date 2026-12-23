@@ -35,10 +35,7 @@
 <div class="facets">
 	<div class="flex min-w-0 flex-col gap-7">
 	<section class="min-w-0" aria-labelledby="facet-year">
-		<div class="flex items-baseline justify-between gap-3">
-			<h2 id="facet-year" class="text-sm font-semibold text-foreground">{l.L('Por año', 'By year')}</h2>
-			<p class="flex items-center gap-1.5 text-xs text-muted-foreground"><span class="size-[7px] rounded-full bg-brand" aria-hidden="true"></span>{l.L('1 punto = 1 incidente', '1 dot = 1 incident')}</p>
-		</div>
+		<h2 id="facet-year" class="text-sm font-semibold text-foreground">{l.L('Por año', 'By year')}</h2>
 		<div class="mt-5">
 			<YearDots {totals} counts={counts.year} selected={selected.year} unit={[l.L('incidente', 'incident'), l.L('incidentes', 'incidents')]} ontoggle={(y) => ontoggle('year', y)} />
 		</div>

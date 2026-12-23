@@ -163,7 +163,7 @@
 		<div class="mt-10"><Pager {page} {pages} onpage={goTo} /></div>
 	{:else}
 		<div class="mt-8">
-			<EmptyState title={emptyTitle} body={l.t.entity.emptyBody}>
+			<EmptyState title={emptyTitle}>
 				<Button variant="outline" class="tap px-3.5" onclick={() => filters.clear()}>{l.t.directory.clearFilters}</Button>
 			</EmptyState>
 		</div>

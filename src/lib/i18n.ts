@@ -38,7 +38,6 @@ type Dict = {
 		prompt: string;
 		promptHint: string;
 		noResults: (q: string) => string;
-		noResultsHint: string;
 		loadError: string;
 		linkedCount: (n: number) => string;
 		viewAll: string;
@@ -241,7 +240,6 @@ type Dict = {
 			evidence_desc: string;
 		};
 		emptyTitle: string;
-		emptyBody: string;
 		clearFilters: string;
 		loadMore: string;
 		loadingMore: string;
@@ -290,7 +288,6 @@ type Dict = {
 		noSector: string;
 		emptyActors: string;
 		emptyVictims: string;
-		emptyBody: string;
 	};
 	about: {
 		metaTitle: string;
@@ -323,7 +320,6 @@ type Dict = {
 		exportsLicenseLink: string;
 		exportsLicenseScope: string;
 		referencesTitle: string;
-		referencesLede: string;
 		retrievedPrefix: string;
 		retrievedFrom: string;
 		authorTitle: string;
@@ -389,7 +385,6 @@ const es: Dict = {
 		prompt: 'Busca en todo el registro',
 		promptHint: 'Incidentes, actores de amenaza y organizaciones afectadas.',
 		noResults: (q) => `Sin resultados para «${q}»`,
-		noResultsHint: 'Revisa la ortografía o prueba con otro término.',
 		loadError: 'No se pudo realizar la búsqueda. Inténtalo de nuevo.',
 		linkedCount: (n) => `${formatNumber(n, 'es')} ${n === 1 ? 'incidente' : 'incidentes'}`,
 		viewAll: 'Ver todos los incidentes',
@@ -604,7 +599,6 @@ const es: Dict = {
 			evidence_desc: 'Más fuentes'
 		},
 		emptyTitle: 'Ningún incidente coincide',
-		emptyBody: 'Prueba a ampliar la búsqueda o quitar algún filtro.',
 		clearFilters: 'Limpiar filtros',
 		loadMore: 'Cargar más incidentes',
 		loadingMore: 'Cargando…',
@@ -655,8 +649,7 @@ const es: Dict = {
 		untyped: 'Sin tipo',
 		noSector: 'Sin sector',
 		emptyActors: 'Ningún actor coincide',
-		emptyVictims: 'Ninguna organización coincide',
-		emptyBody: 'Prueba a ampliar la búsqueda o quitar el filtro.'
+		emptyVictims: 'Ninguna organización coincide'
 	},
 	about: {
 		metaTitle: 'Metodología del registro',
@@ -664,7 +657,7 @@ const es: Dict = {
 			'Consulta los criterios usados para definir, clasificar y documentar incidentes, actores, objetivos, impactos y fuentes.',
 		heading: 'Criterios de clasificación del registro',
 		lede:
-			'Este informe explica cómo RegistroCiberVE define, clasifica y documenta incidentes de ciberseguridad que afectan a Venezuela. El criterio central es separar hechos verificables, inferencias y reclamos de terceros.',
+			'El criterio central es separar hechos verificables, inferencias y reclamos de terceros.',
 		updatedLabel: 'Actualizado',
 		updatedDate: '19 de diciembre de 2026',
 		tocTitle: 'Contenido',
@@ -754,7 +747,7 @@ const es: Dict = {
 		],
 		methodologyTitle: 'Aplicación al modelo de datos',
 		methodologyLede:
-			'La tabla resume cómo se traduce la metodología en campos consultables. El esquema actual complementa el incidente con tablas separadas para clasificaciones, activos, técnicas, campañas, impactos, fuentes, verificación, víctimas y actores. Esta separación permite corregir una dimensión sin alterar las demás.',
+			'El esquema complementa el incidente con tablas separadas para clasificaciones, activos, técnicas, campañas, impactos, fuentes, verificación, víctimas y actores. Esta separación permite corregir una dimensión sin alterar las demás.',
 		methodologyColumns: {
 			dimension: 'Dimensión',
 			criterion: 'Criterio aplicado',
@@ -936,7 +929,6 @@ const es: Dict = {
 		exportsLicenseScope:
 			'La licencia no cubre los fragmentos citados ni los documentos enlazados, que pertenecen a sus titulares, ni el contenido de MITRE ATT&CK:',
 		referencesTitle: 'Referencias',
-		referencesLede: 'Fuentes usadas para la definición y la estructura metodológica (APA, 7.ª edición).',
 		retrievedPrefix: 'Recuperado el 8 de julio de 2026',
 		retrievedFrom: 'de',
 		authorTitle: 'Autoría',
@@ -962,10 +954,10 @@ const es: Dict = {
 		stampLabel: 'Sin registro',
 		notFoundTitle: 'Esta página no está en el registro',
 		notFoundBody:
-			'La dirección que buscas no existe o cambió de lugar. Puedes buscar en el registro o volver al inicio.',
+			'La dirección que buscas no existe o cambió de lugar.',
 		genericTitle: 'Algo falló de nuestro lado',
 		genericBody:
-			'Tuvimos un problema al procesar tu solicitud. No es por algo que hayas hecho. Intenta de nuevo en un momento.',
+			'Intenta de nuevo en un momento.',
 		requestedPath: 'Ruta solicitada',
 		home: 'Volver al inicio',
 		search: 'Buscar en el registro',
@@ -1006,7 +998,6 @@ const en: Dict = {
 		prompt: 'Search the whole record',
 		promptHint: 'Incidents, threat actors, and affected organizations.',
 		noResults: (q) => `No results for “${q}”`,
-		noResultsHint: 'Check the spelling or try another term.',
 		loadError: 'Unable to search. Please try again.',
 		linkedCount: (n) => `${formatNumber(n, 'en')} ${n === 1 ? 'incident' : 'incidents'}`,
 		viewAll: 'View all incidents',
@@ -1221,7 +1212,6 @@ const en: Dict = {
 			evidence_desc: 'Most sources'
 		},
 		emptyTitle: 'No incidents match',
-		emptyBody: 'Try widening your search or removing a filter.',
 		clearFilters: 'Clear filters',
 		loadMore: 'Load more incidents',
 		loadingMore: 'Loading…',
@@ -1272,8 +1262,7 @@ const en: Dict = {
 		untyped: 'Untyped',
 		noSector: 'No sector',
 		emptyActors: 'No actors match',
-		emptyVictims: 'No targets match',
-		emptyBody: 'Try widening your search or clearing the filter.'
+		emptyVictims: 'No targets match'
 	},
 	about: {
 		metaTitle: 'Registry methodology',
@@ -1281,7 +1270,7 @@ const en: Dict = {
 			'Read the criteria used to define, classify, and document incidents, actors, targets, impacts, and sources.',
 		heading: 'Classification criteria for the registry',
 		lede:
-			'This report explains how RegistroCiberVE defines, classifies, and documents cybersecurity incidents affecting Venezuela. The central criterion is to keep verifiable facts, inferences, and third-party claims separate.',
+			'The central criterion is to keep verifiable facts, inferences, and third-party claims separate.',
 		updatedLabel: 'Updated',
 		updatedDate: 'December 19, 2026',
 		tocTitle: 'Contents',
@@ -1371,7 +1360,7 @@ const en: Dict = {
 		],
 		methodologyTitle: 'Application to the data model',
 		methodologyLede:
-			'The table summarizes how the methodology is translated into searchable fields. The current schema complements the incident with separate tables for classifications, assets, techniques, campaigns, impacts, sources, verification, victims, and actors. This separation lets one dimension be corrected without changing the others.',
+			'The schema complements the incident with separate tables for classifications, assets, techniques, campaigns, impacts, sources, verification, victims, and actors. This separation lets one dimension be corrected without changing the others.',
 		methodologyColumns: {
 			dimension: 'Dimension',
 			criterion: 'Applied criterion',
@@ -1553,7 +1542,6 @@ const en: Dict = {
 		exportsLicenseScope:
 			'The licence does not cover quoted passages or linked documents, which belong to their owners, or MITRE ATT&CK content:',
 		referencesTitle: 'References',
-		referencesLede: 'Sources used for the definition and methodological structure (APA, 7th edition).',
 		retrievedPrefix: 'Retrieved July 8, 2026',
 		retrievedFrom: 'from',
 		authorTitle: 'Authorship',
@@ -1578,10 +1566,10 @@ const en: Dict = {
 		stampLabel: 'No record',
 		notFoundTitle: 'This page isn’t in the registry',
 		notFoundBody:
-			'The address you’re looking for doesn’t exist or has moved. You can search the registry or head back home.',
+			'The address you’re looking for doesn’t exist or has moved.',
 		genericTitle: 'Something broke on our side',
 		genericBody:
-			'We hit a problem handling your request. It isn’t anything you did. Please try again in a moment.',
+			'Please try again in a moment.',
 		requestedPath: 'Requested path',
 		home: 'Back to home',
 		search: 'Search the registry',

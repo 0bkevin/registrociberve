@@ -359,7 +359,7 @@
 			</ul>
 		{:else if !loadError}
 			<div class="mt-8">
-				<EmptyState title={td.emptyTitle} body={td.emptyBody}>
+				<EmptyState title={td.emptyTitle}>
 					<Button variant="outline" class="tap px-3.5" onclick={clearFilters}>{td.clearFilters}</Button>
 				</EmptyState>
 			</div>
