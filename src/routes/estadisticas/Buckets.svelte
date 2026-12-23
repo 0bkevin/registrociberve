@@ -2,16 +2,19 @@
 	/** An ordered scale drawn in its own order: one column of dots per step. */
 	import type { Row } from '$lib/components/charts/statsOptions';
 	import { useLocale } from '$lib/landing/locale.svelte';
+	import { steadyRows } from './steady';
 
 	let { rows, isOn, onpick }: { rows: Row[]; isOn: (row: Row) => boolean; onpick: (row: Row) => void } = $props();
 	const l = useLocale();
-	const max = $derived(Math.max(1, ...rows.map((r) => r.value)));
+	const steady = steadyRows<Row>((row) => JSON.stringify(row.filter ?? row.label), (row) => ({ ...row, value: 0 }));
+	const list = $derived(steady(rows, isOn));
+	const max = $derived(Math.max(1, ...list.full.map((r) => r.value), ...list.rows.map((r) => r.value)));
 </script>
 
-<ul class="grid gap-1.5" style="grid-template-columns: repeat({rows.length}, minmax(0, 1fr))">
-	{#each rows as row (row.label)}
+<ul class="grid gap-1.5" style="grid-template-columns: repeat({list.rows.length}, minmax(0, 1fr))">
+	{#each list.rows as row (row.label)}
 		<li class="min-w-0">
-			<button type="button" class="step" disabled={!row.filter || !row.value} aria-pressed={isOn(row)} onclick={() => onpick(row)}>
+			<button type="button" class="step" disabled={!row.filter || (!row.value && !list.rows.some(isOn))} aria-pressed={isOn(row)} onclick={() => onpick(row)}>
 				<span class="well">
 					<span class="tnum text-[15px] font-bold text-foreground">{l.fmt(row.value)}</span>
 					<span class="column" class:none={!row.value} style="--share: {row.value / max}" aria-hidden="true"></span>

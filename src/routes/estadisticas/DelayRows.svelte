@@ -12,6 +12,7 @@
 	import TypeGlyph from '$lib/components/registry/TypeGlyph.svelte';
 	import type { Row } from '$lib/components/charts/statsOptions';
 	import { useLocale } from '$lib/landing/locale.svelte';
+	import { steadyRows } from './steady';
 
 	let { rows, isOn, onpick }: { rows: DelayRow[]; isOn: (row: Row) => boolean; onpick: (row: Row) => void } = $props();
 	const l = useLocale();
@@ -24,6 +25,7 @@
 	];
 	const names = $derived([l.L('Mismo día', 'Same day'), l.L('1–7 días', '1–7 days'), l.L('8–30 días', '8–30 days'), l.L('31+ días', '31+ days')]);
 	const days = (n: number) => (n === 1 ? l.L('1 día', '1 day') : l.L(`${l.fmt(n)} días`, `${l.fmt(n)} days`));
+	const steady = steadyRows<DelayRow>((row) => row.type, (row) => ({ ...row, days: [], median: 0, max: 0 }));
 	const asRow = (row: DelayRow): Row => ({ label: row.label, value: row.days.length, filter: row.filter });
 </script>
 
@@ -31,14 +33,14 @@
 	{#each STEPS as step, i (step.key)}<li class="flex items-center gap-1.5"><span class="size-3 rounded-[3px]" data-step={step.key}></span>{names[i]}</li>{/each}
 </ul>
 <ul class="-mx-2.5">
-	{#each rows as row (row.type)}
+	{#each steady(rows, (row) => isOn(asRow(row))).rows as row (row.type)}
 		{@const counts = STEPS.map((step) => row.days.filter(step.test).length)}
 		<li>
 			<button
 				type="button"
 				class="row"
 				aria-pressed={isOn(asRow(row))}
-				aria-label="{row.label}. {counts.map((n, i) => `${names[i]}: ${n}`).join(', ')}. {l.L('Mediana', 'Median')}: {days(row.median)}. {l.L('Máximo', 'Longest')}: {days(row.max)}"
+				aria-label="{row.label}. {counts.map((n, i) => `${names[i]}: ${n}`).join(', ')}{row.days.length ? `. ${l.L('Mediana', 'Median')}: ${days(row.median)}. ${l.L('Máximo', 'Longest')}: ${days(row.max)}` : ''}"
 				onclick={() => onpick(asRow(row))}
 			>
 				<TypeGlyph type={row.type} class="w-7 shrink-0 text-brand" />
@@ -46,7 +48,7 @@
 				<span class="bar">
 					{#each counts as n, i (i)}{#if n}<span class="tnum" data-step={STEPS[i].key} style="flex: {n} 1 0">{#if n / row.days.length > 0.09}{l.fmt(n)}{/if}</span>{/if}{/each}
 				</span>
-				<span class="tnum longest">{l.L('máx.', 'max')} {days(row.max)}</span>
+				<span class="tnum longest">{#if row.days.length}{l.L('máx.', 'max')} {days(row.max)}{/if}</span>
 			</button>
 		</li>
 	{/each}

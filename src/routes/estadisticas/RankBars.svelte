@@ -21,6 +21,7 @@
 	import EntityMark from '$lib/components/EntityMark.svelte';
 	import TypeGlyph from '$lib/components/registry/TypeGlyph.svelte';
 	import { useLocale } from '$lib/landing/locale.svelte';
+	import { firstRows, steadyRows } from './steady';
 
 	let {
 		rows,
@@ -43,8 +44,10 @@
 	} = $props();
 	const l = useLocale();
 
-	const max = $derived(Math.max(1, ...rows.map((r) => r.value)));
-	const visible = $derived(rows.length <= limit + 2 ? rows : rows.slice(0, limit));
+	const steady = steadyRows<RankRow>((row) => JSON.stringify(row.filter ?? row.label), (row) => ({ ...row, value: 0 }));
+	const list = $derived(steady(rows, isOn));
+	const max = $derived(Math.max(1, ...list.full.map((r) => r.value), ...list.rows.map((r) => r.value)));
+	const visible = $derived(list.rows.length <= limit + 2 ? list.rows : firstRows(list.rows, limit, isOn));
 	const share = (n: number) => {
 		const p = (n / total) * 100;
 		return p > 0 && p < 1 ? '<1%' : `${Math.round(p)}%`;
@@ -60,7 +63,7 @@
 					{#if row.mark}<EntityMark name={row.mark.name} src={row.mark.logo} size="sm" />{/if}
 					<span class="min-w-0 flex-1">
 						<span class="flex items-baseline justify-between gap-3">
-							<span class="label">{row.label}</span>
+							<span class="label" class:zero={!row.value}>{row.label}</span>
 							<span class="tnum shrink-0 text-[13px] font-semibold text-foreground">{l.fmt(row.value)}{#if total}<span class="ml-1.5 inline-block w-9 text-right font-normal text-muted-foreground">{share(row.value)}</span>{/if}</span>
 						</span>
 						<span class="track" aria-hidden="true"><span class="bar" class:none={!row.value} style="--share: {row.value / max}"></span></span>
@@ -72,9 +75,9 @@
 			</li>
 		{/each}
 	</ul>
-	{#if onmore && rows.length > visible.length}
+	{#if onmore && list.rows.length > visible.length}
 		<button type="button" class="mt-2 tap min-h-8 rounded-md text-[13px] font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring" onclick={onmore}>
-			{l.L(`Ver los ${rows.length}`, `See all ${rows.length}`)}
+			{l.L(`Ver los ${list.rows.length}`, `See all ${list.rows.length}`)}
 		</button>
 	{/if}
 {:else}
@@ -119,11 +122,14 @@
 	.bar.none {
 		width: 0;
 	}
+	.label.zero {
+		color: var(--muted-foreground);
+	}
 	.row[aria-pressed='true'] {
 		background: color-mix(in oklch, var(--brand) 11%, transparent);
 	}
 	.row[aria-pressed='true'] .label {
-		font-weight: 700;
+		color: var(--brand);
 	}
 	.open {
 		display: flex;

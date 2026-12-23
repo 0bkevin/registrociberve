@@ -83,22 +83,13 @@
 
 <section class="wine-field relative overflow-hidden rounded-[18px] px-4 pt-5 pb-4 sm:px-8 sm:pt-7 sm:pb-6">
 	<span class="hero-grain pointer-events-none absolute inset-0" aria-hidden="true"></span>
-	<header class="relative flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+	<header class="relative flex items-center justify-between gap-x-4">
 		<div class="min-w-0">
 			<h2 class="text-[1.375rem] leading-tight font-bold tracking-[-0.03em] sm:text-[1.625rem]">
 				{unit === 'month' ? l.L('Incidentes por mes', 'Incidents by month') : l.L('Incidentes por año', 'Incidents by year')}
 			</h2>
-			<p class="mt-1.5 min-h-10 text-sm leading-snug text-muted-foreground sm:min-h-5">
-				{#if at?.items.length}
-					{#if !focus}{unit === 'month' ? l.L('Mes con más incidentes: ', 'Busiest month: ') : l.L('Año con más incidentes: ', 'Busiest year: ')}{/if}<span class="font-semibold text-foreground">{focus ? upper(name(at)) : name(at)}</span>,
-					<span class="tnum">{l.fmt(at.items.length)}</span>
-					({split(at)})
-				{:else if at}
-					<span class="font-semibold text-foreground">{upper(name(at))}</span>, {l.L('sin incidentes registrados', 'no recorded incidents')}
-				{/if}
-			</p>
 		</div>
-		<div class="flex items-center gap-1.5">
+		<div class="flex shrink-0 items-center gap-1.5">
 			{#if !long}
 				<div class="flex rounded-[10px] bg-muted p-[3px] text-[13px] font-semibold" role="group" aria-label={l.L('Agrupar por', 'Group by')}>
 					{#each ['month', 'year'] as const as u (u)}
@@ -109,8 +100,18 @@
 			{@render actions?.()}
 		</div>
 	</header>
+	<!-- On its own line, so a longer reading never pushes the controls. -->
+	<p class="relative mt-1.5 min-h-[3.6rem] text-sm leading-snug text-muted-foreground sm:min-h-10 lg:min-h-5">
+		{#if at?.items.length}
+			{#if !focus}{unit === 'month' ? l.L('Mes con más incidentes: ', 'Busiest month: ') : l.L('Año con más incidentes: ', 'Busiest year: ')}{/if}<span class="font-semibold text-foreground">{focus ? upper(name(at)) : name(at)}</span>,
+			<span class="tnum">{l.fmt(at.items.length)}</span>
+			({split(at)})
+		{:else if at}
+			<span class="font-semibold text-foreground">{upper(name(at))}</span>, {l.L('sin incidentes registrados', 'no recorded incidents')}
+		{/if}
+	</p>
 
-	<div class="columns" data-unit={unit} style="--n: {columns.length}" role="group" aria-label={l.L('Incidentes por periodo', 'Incidents by period')}>
+	<div class="columns" data-frame data-unit={unit} style="--n: {columns.length}" role="group" aria-label={l.L('Incidentes por periodo', 'Incidents by period')}>
 		{#each columns as c, i (c.key)}
 			<button
 				type="button"

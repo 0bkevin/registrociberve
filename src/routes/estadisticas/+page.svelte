@@ -2,7 +2,7 @@
 	import { getContext, onMount, type Snippet } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { browser } from '$app/environment';
-	import { goto, replaceState } from '$app/navigation';
+	import { goto, onNavigate, replaceState } from '$app/navigation';
 	import { navigating, page } from '$app/state';
 	import { ExternalLink, Maximize2, SlidersHorizontal } from '@lucide/svelte';
 	import type { EChartsOption } from 'echarts';
@@ -38,6 +38,7 @@
 	import DateRangeFilter from './DateRangeFilter.svelte';
 	import DelayRows, { type DelayRow } from './DelayRows.svelte';
 	import FigureHead from './FigureHead.svelte';
+	import { firstRows, growOnly, holdFrames, releaseFrames, steadyRows } from './steady';
 	import HeatGrid from './HeatGrid.svelte';
 	import MonthField from './MonthField.svelte';
 	import RankBars, { type RankRow } from './RankBars.svelte';
@@ -609,6 +610,9 @@
 			stats: stats.map((value, i) => ({ value, filter: filterFor('type', kept[i][0]) }))
 		};
 	}
+	type Technique = StatisticsPageData['topAttackTechniques'][number];
+	const steadyTechniques = steadyRows<Technique>((row) => row.attack_id, (row) => ({ ...row, count: 0 }));
+
 	function delayRowsOf(d: StatisticsPageData): DelayRow[] {
 		const byType = new Map<string, number[]>();
 		for (const r of d.reportingDelays) byType.set(r.type, [...(byType.get(r.type) ?? []), r.days]);
@@ -1065,6 +1069,12 @@
 		else params.delete('to');
 		return params;
 	}
+	let sheets = $state<HTMLElement>();
+	onNavigate(({ from, to, type }) => {
+		const refilters = to?.route.id === from?.route.id && to?.url.searchParams.get('lang') === from?.url.searchParams.get('lang');
+		// Going back restores its own scroll position.
+		if (sheets && refilters && type !== 'popstate') return holdFrames(sheets);
+	});
 	function navigateWith(params: URLSearchParams) {
 		const qs = params.toString();
 		return goto(qs ? `?${qs}` : page.url.pathname, { noScroll: true, keepFocus: true });
@@ -1684,21 +1694,22 @@
 {/snippet}
 
 {#snippet techniqueTable(d: StatisticsPageData, from: string, to: string, limit: number)}
-	{@const max = d.topAttackTechniques[0]?.count ?? 1}
-	{#if d.topAttackTechniques.length}
+	{@const techniqueRow = (row: Technique): Row => ({ label: row.attack_name, value: row.count, filter: filterFor('technique', row.attack_id) })}
+	{@const steady = steadyTechniques(d.topAttackTechniques, (row) => isOn(techniqueRow(row)))}
+	{@const max = Math.max(1, ...steady.full.map((row) => row.count), ...steady.rows.map((row) => row.count))}
+	{#if steady.rows.length}
 		<ul class="grid gap-x-10 md:grid-cols-2">
-			{#each d.topAttackTechniques.slice(0, limit) as row (row.attack_id)}
-				{@const filter = filterFor('technique', row.attack_id)}
-				{@const on = isOn({ label: row.attack_name, value: row.count, filter })}
+			{#each firstRows(steady.rows, limit, (row) => isOn(techniqueRow(row))) as row (row.attack_id)}
+				{@const on = isOn(techniqueRow(row))}
 				<li class="flex items-center gap-1 border-b border-border">
 					<button
 						type="button"
-						class={['technique', on && 'font-bold']}
+						class={['technique', on && 'text-brand', !row.count && 'text-muted-foreground']}
 						aria-pressed={on}
-						onclick={() => pickRow({ label: row.attack_name, value: row.count, filter }, from, to)}
+						onclick={() => pickRow(techniqueRow(row), from, to)}
 					>
 						<span class="min-w-0 flex-1 text-[14px] leading-snug">{row.attack_name}</span>
-						<span class="dots hidden w-24 sm:block" aria-hidden="true"><span style="--share: {row.count / max}"></span></span>
+						<span class="dots hidden w-24 sm:block" aria-hidden="true">{#if row.count}<span style="--share: {row.count / max}"></span>{/if}</span>
 						<span class="tnum w-8 text-right text-[13px] font-semibold">{fmt(row.count)}</span>
 					</button>
 					<a
@@ -1712,9 +1723,9 @@
 				</li>
 			{/each}
 		</ul>
-		{#if d.topAttackTechniques.length > limit}
+		{#if steady.rows.length > limit}
 			<button type="button" class="tap mt-3 min-h-8 rounded-md text-[13px] font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring" onclick={() => openExpanded('techniques')}>
-				{t.seeAll(d.topAttackTechniques.length)}
+				{t.seeAll(steady.rows.length)}
 			</button>
 		{/if}
 	{:else}
@@ -1733,7 +1744,7 @@
 			<button
 				type="button"
 				class={[
-					'tap inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm font-medium outline-none transition-[background-color,border-color,transform] duration-150 hover:bg-muted active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring',
+					'tap inline-flex h-9 items-center gap-2 rounded-lg border px-3 text-sm font-medium outline-none transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring',
 					activeFilterCount ? 'border-brand/50 bg-brand/8' : 'border-input'
 				]}
 				aria-haspopup="dialog"
@@ -1741,13 +1752,14 @@
 			>
 				<SlidersHorizontal class="size-4" aria-hidden="true" />
 				{t.filters}
-				{#if activeFilterCount}<span class="tnum flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground">{activeFilterCount}</span>{/if}
+				<!-- The slot is always there, so the count never pushes the date range. -->
+				<span class={['tnum -mr-1 flex size-5 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground', !activeFilterCount && 'invisible']}>{activeFilterCount}</span>
 			</button>
 		</SectionBar>
 	</div>
 
-	<div class={['mx-auto max-w-6xl px-5 transition-opacity duration-200 sm:px-6', refreshing && 'opacity-50']} aria-busy={refreshing}>
-		{#if chips.length}<div class="pt-5"><FilterChips {chips} onclear={clearPageFilters} /></div>{/if}
+	<div bind:this={sheets} {@attach releaseFrames} class={['mx-auto max-w-6xl px-5 transition-opacity duration-200 sm:px-6', refreshing && 'opacity-50']} aria-busy={refreshing}>
+		<div class="min-h-13 pt-4"><FilterChips {chips} onclear={clearPageFilters} /></div>
 
 		{#if data.summary.total_incidents === 0}
 			<div class="mt-10">
@@ -1819,7 +1831,7 @@
 						<div class="full">
 							<figure class="min-w-0">
 								<figcaption class="mb-5">
-									{#snippet crossActions()}{#if cross !== 'category'}{@render actions(cross)}{/if}{/snippet}
+									{#snippet crossActions()}{#if cross !== 'category'}{@render actions(cross)}{:else}<span class="h-9 w-18"></span>{/if}{/snippet}
 									<FigureHead title={t.crossings} actions={crossActions}>
 										<div class="crossings" role="group" aria-label={t.crossings}>
 											{#each crossings as option (option.key)}
@@ -1966,7 +1978,7 @@
 				<button type="button" class="min-h-9 font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring" onclick={() => setModalRange(modalFrom, modalTo)}>{t.retry}</button>
 			</p>
 		{/if}
-		<div class={['mt-5 min-w-0 transition-opacity duration-200', modalLoading && 'opacity-50']} aria-busy={modalLoading}>
+		<div {@attach growOnly} class={['mt-5 min-w-0 transition-opacity duration-200', modalLoading && 'opacity-50']} aria-busy={modalLoading}>
 			{@render body(key, modalSource, modalFrom, modalTo, true)}
 		</div>
 	{/if}
@@ -2019,6 +2031,10 @@
 		background: var(--card);
 		padding: 1.5rem 1.125rem 1.75rem;
 	}
+	/* A figure with nothing to draw leaves no empty panel behind. */
+	.sheet > div:not(:has(*)) {
+		display: none;
+	}
 	.figure-action {
 		display: flex;
 		width: 2.25rem;
@@ -2040,7 +2056,6 @@
 	.kpis {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		margin-top: 2.25rem;
 	}
 	.kpis > div {
 		min-width: 0;
