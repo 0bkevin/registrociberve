@@ -60,7 +60,7 @@ describe('statistics findings', () => {
 	});
 	test('never turns a claim of stolen data into a theft', () => {
 		const claims = statistics([incident('data_leak', 2026, 'claimed', { theft_claimed: true }), incident('data_leak', 2026, 'claimed', { theft_claimed: true })]);
-		expect(findingsOf(claims, 'es').theft()).toEqual({ claims: 2, proven: 0, text: '2 incidentes incluyen un reclamo de robo de datos. La exposición no está confirmada en ninguno.' });
+		expect(findingsOf(claims, 'es').theft()).toEqual({ claims: 2, proven: 0, text: '2 incidentes incluyen un reclamo de robo de datos. El afectado o una autoridad no confirmó la exposición en ninguno.' });
 	});
 	test('keeps the claimed, repeated and confirmed amounts apart', () => {
 		const claim = (amount: number, group: string | null = null) => incident('data_leak', 2026, 'claimed', { exposed: [{ basis: 'claimed', amount, unit: 'records', group }] });

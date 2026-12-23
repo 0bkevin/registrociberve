@@ -187,13 +187,13 @@ export function figuresOf(data: Statistics, lang: Lang) {
 	const theft = findings.theft();
 	const theftRows = [
 		{ label: L('Robo reclamado', 'Claimed theft'), value: theft.claims },
-		{ label: L('Exposición confirmada', 'Confirmed exposure'), value: theft.proven }
+		{ label: L('Exposición confirmada por el afectado o una autoridad', 'Exposure confirmed by the affected party or an authority'), value: theft.proven }
 	];
 	const volume = findings.volume();
 	const basisNames = {
 		claimed: L('Reclamado', 'Claimed'),
 		counted: L('Contado por un tercero que tuvo los datos', 'Counted by a third party that had the data'),
-		confirmed: L('Confirmado por el afectado', 'Confirmed by the affected party')
+		confirmed: L('Confirmado por el afectado o una autoridad', 'Confirmed by the affected party or an authority')
 	};
 	const withIncidents = ({ total, incidents, unit }: ExposureTotal) =>
 		incidents ? `${unit === 'records' ? roundAmount(total, lang) : amountText(total, unit, lang)} · ${incCount(incidents)}` : '0';

@@ -302,8 +302,8 @@ export function findingsOf(data: Statistics, lang: Lang) {
 			claims,
 			proven,
 			text: L(
-				`${incidents(claims)} ${claims === 1 ? 'incluye' : 'incluyen'} un reclamo de robo de datos. La exposición ${proven ? `está confirmada en ${fmt(proven)}` : 'no está confirmada en ninguno'}.`,
-				`${incidents(claims)} ${claims === 1 ? 'includes' : 'include'} a claim of stolen data. The exposure is confirmed in ${proven ? fmt(proven) : 'none'}.`
+				`${incidents(claims)} ${claims === 1 ? 'incluye' : 'incluyen'} un reclamo de robo de datos. El afectado o una autoridad ${proven ? `confirmó la exposición en ${fmt(proven)}` : 'no confirmó la exposición en ninguno'}.`,
+				`${incidents(claims)} ${claims === 1 ? 'includes' : 'include'} a claim of stolen data. The affected party or an authority confirmed the exposure in ${proven ? fmt(proven) : 'none'}.`
 			)
 		};
 	}

@@ -89,7 +89,7 @@
 	const bases = $derived([
 		{ label: l.L('Reclamados, con posibles repeticiones', 'Claimed, with possible repeats'), of: volume.claimed },
 		{ label: l.L('Contados por un tercero que tuvo los datos', 'Counted by a third party that had the data'), of: volume.counted },
-		{ label: l.L('Confirmados por el afectado', 'Confirmed by the affected party'), of: volume.confirmed }
+		{ label: l.L('Confirmados por el afectado o una autoridad', 'Confirmed by the affected party or an authority'), of: volume.confirmed }
 	]);
 </script>
 

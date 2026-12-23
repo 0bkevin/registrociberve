@@ -309,8 +309,8 @@
 		alsoAffected: lang === 'es' ? 'También afectados' : 'Also affected',
 		alsoLinked: lang === 'es' ? 'Otros actores vinculados' : 'Other linked actors',
 		exfiltration: lang === 'es' ? 'Exposición de datos' : 'Data exposure',
-		exfilConfirmed: lang === 'es' ? 'Confirmada por el afectado' : 'Confirmed by the affected party',
-		exfilClaimed: lang === 'es' ? 'Sin confirmar por el afectado' : 'Not confirmed by the affected party',
+		exfilConfirmed: lang === 'es' ? 'Confirmada por el afectado o una autoridad' : 'Confirmed by the affected party or an authority',
+		exfilClaimed: lang === 'es' ? 'Sin confirmar por el afectado ni una autoridad' : 'Not confirmed by the affected party or an authority',
 		serviceDisrupted: lang === 'es' ? 'Interrupción reportada' : 'Reported disruption',
 		confidentiality: lang === 'es' ? 'Confidencialidad' : 'Confidentiality',
 		integrity: lang === 'es' ? 'Integridad' : 'Integrity',
@@ -434,7 +434,7 @@
 	const basisNames = $derived<Record<ExposureBasis, string>>({
 		claimed: L('según el reclamo', 'per the claim'),
 		counted: L('según el recuento de un tercero', 'per a third-party count'),
-		confirmed: L('según el afectado', 'per the affected party')
+		confirmed: L('según el afectado o una autoridad', 'per the affected party or an authority')
 	});
 	const amounts = $derived([
 		...record.impact.exposure.map((e) => ({ n: e.amount, label: `${unitNames[e.unit]}, ${basisNames[e.basis]}`, source: sourceLabel(e.source_id), doubtful: !e.in_total })),
