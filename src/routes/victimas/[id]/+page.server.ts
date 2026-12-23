@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 
 import { createDb, dbSql as sql } from '$lib/server/db';
+import { loadEntityLinks } from '$lib/server/entity-links';
 import { fieldRef, translateRefs } from '$lib/server/translation';
 
 import type { PageServerLoad } from './$types';
@@ -45,6 +46,10 @@ type VictimRecord = {
 		incident_date: string | null;
 		attacker_name: string | null;
 		attacker_type: string | null;
+		evidence_level: string | null;
+		attacker_logo_path: string | null;
+		attacker_count: number;
+		source_count: number;
 	}[];
 };
 
@@ -96,7 +101,10 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 						'evidence_level', i_list.evidence_level,
 						'incident_date', COALESCE(t_list.primary_timeline_date, t_list.attacker_claimed_at, t_list.publicly_reported_at)::text,
 						'attacker_name', ia.name,
-						'attacker_type', ia.incident_role
+						'attacker_type', ia.incident_role,
+						'attacker_logo_path', ia.logo_path,
+						'attacker_count', (SELECT count(DISTINCT n.attacker_id)::int FROM registry_incident_attackers n WHERE n.incident_id = i_list.id),
+						'source_count', (SELECT count(*)::int FROM registry_incident_evidence_sources e WHERE e.incident_id = i_list.id)
 					)
 					ORDER BY COALESCE(t_list.primary_timeline_date, t_list.attacker_claimed_at, t_list.publicly_reported_at) DESC NULLS LAST, i_list.title ASC
 				) AS items
@@ -104,8 +112,9 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				JOIN main_registry_incidents i_list ON i_list.id = iv_list.incident_id
 				LEFT JOIN registry_incident_date_summaries t_list ON t_list.incident_id = i_list.id
 				LEFT JOIN LATERAL (
-					SELECT ia_item.name, ia_item.incident_role
+					SELECT ia_item.name, ia_item.incident_role, a_item.logo_path
 					FROM registry_incident_attackers ia_item
+					LEFT JOIN attackers a_item ON a_item.id = ia_item.attacker_id
 					WHERE ia_item.incident_id = i_list.id
 					ORDER BY
 						CASE ia_item.incident_role WHEN 'perpetrator' THEN 0 ELSE 1 END,
@@ -187,7 +196,9 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			platform
 		);
 
-		return { record: translatedRecord };
+		const linksOf = await loadEntityLinks(connection.db, 'victim', 'attacker', params.id);
+
+		return { record: translatedRecord, actors: linksOf(params.id).counterparts };
 	} catch (cause) {
 		if (cause && typeof cause === 'object' && 'status' in cause) {
 			throw cause;

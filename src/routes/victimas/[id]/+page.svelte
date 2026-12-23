@@ -1,21 +1,26 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { getContext, untrack } from 'svelte';
-	import { ArrowLeft, Check, ChevronDown, ChevronRight, Globe, Search } from '@lucide/svelte';
+	import { getContext } from 'svelte';
+	import { Globe } from '@lucide/svelte';
 
-	import AreaTrend from '$lib/components/charts/AreaTrend.svelte';
-	import BarList from '$lib/components/charts/BarList.svelte';
 	import EntityMark from '$lib/components/EntityMark.svelte';
-	import EvidenceBadge from '$lib/components/EvidenceBadge.svelte';
 	import ProfileList from '$lib/components/ProfileList.svelte';
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
 	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
+	import ActivityMatrix, { worthCharting } from '$lib/components/registry/ActivityMatrix.svelte';
+	import CounterpartList from '$lib/components/registry/CounterpartList.svelte';
+	import EntityFacts from '$lib/components/registry/EntityFacts.svelte';
+	import { ListFilters } from '$lib/components/registry/filters.svelte';
+	import LinkedIncidents, { LINKED_FACETS, LINKED_SORTS } from '$lib/components/registry/LinkedIncidents.svelte';
+	import RecordHero from '$lib/components/registry/RecordHero.svelte';
+	import RecordSection from '$lib/components/registry/RecordSection.svelte';
+	import type { IncidentCardData } from '$lib/components/registry/types';
 	import SocialIcon from '$lib/components/SocialIcon.svelte';
 	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
 	import { safeExternalUrl } from '$lib/security/url';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
-	import { copy, criticalityLabel, formatDate, orgTypeLabel, sectorLabel, evidenceLevelLabel, typeLabel, victimKindLabel } from '$lib/i18n';
+	import { copy, criticalityLabel, orgTypeLabel, sectorLabel, victimKindLabel } from '$lib/i18n';
 	import {
 		buildSeoTitle,
 		compactText,
@@ -27,53 +32,11 @@
 		localizedPath
 	} from '$lib/seo';
 
-	type Incident = {
-		id: string;
-		title: string | null;
-	short_description: string | null;
-	incident_type: string | null;
-	evidence_level: string | null;
-	incident_date: string | null;
-		attacker_name: string | null;
-		attacker_type: string | null;
-	};
+	import type { PageData } from './$types';
 
-	type VictimRecord = {
-		victim: {
-			id: string;
-			name: string | null;
-			website_url: string | null;
-			domain: string | null;
-			sector: string | null;
-			industry: string | null;
-			organization_type: string | null;
-			victim_kind: string | null;
-			criticality: string | null;
-			public_service: boolean | null;
-			country: string | null;
-			country_code: string | null;
-			state: string | null;
-			city: string | null;
-			employee_count_min: number | null;
-			employee_count_max: number | null;
-			social_links: { platform: string; url: string; handle?: string }[];
-			logo_path: string | null;
-		};
-	summary: {
-		incident_count: number;
-		first_incident_date: string | null;
-		last_incident_date: string | null;
-		confirmed_count: number;
-	};
-	share_stats: {
-		registry_total: number;
-		victim_total: number;
-		rank: number | null;
-	};
-	incidents: Incident[];
-};
+	let { data }: { data: PageData } = $props();
 
-	let { data }: { data: { record: VictimRecord } } = $props();
+	type Incident = PageData['record']['incidents'][number];
 
 	const ui = getContext<UIState>(UI_CONTEXT);
 	const lang = $derived(ui.lang);
@@ -92,104 +55,22 @@
 	);
 
 	const humanize = (value: string | null | undefined) => value?.replaceAll('_', ' ') ?? t.incident.unknown;
-	const incidentHref = (incident: Incident) => localizedPath(`/incidentes/${encodeURIComponent(incident.id)}`, lang);
+	const filters = new ListFilters(LINKED_FACETS, LINKED_SORTS);
 
-	// ── Linked-incident search / filter / sort ──────────────────────────────
-	// Mirrors the directory's controls so a heavily-linked target stays browsable.
-	type IncidentSort = 'date_desc' | 'date_asc' | 'title_asc' | 'actor_asc';
-	const INCIDENT_SORTS: IncidentSort[] = ['date_desc', 'date_asc', 'title_asc', 'actor_asc'];
-	// Only surface the controls once a record has enough linked incidents to warrant them.
-	const INCIDENT_CONTROLS_THRESHOLD = 5;
-
-	// Seed the controls from the URL so a filtered/sorted view is shareable and
-	// survives reload; changes are mirrored back with history.replaceState below,
-	// the same shallow-URL convention the incidents directory uses.
-	const initialParams = untrack(() => page.url.searchParams);
-	const initialSort = initialParams.get('sort');
-	// Evidence levels in A–D order, for the evidence facet.
-	const EVIDENCE_ORDER = ['confirmed', 'corroborated', 'claimed', 'disputed'];
-	let incidentSearch = $state(initialParams.get('search') ?? '');
-	let incidentTypeFilter = $state(initialParams.get('type') ?? 'all');
-	let incidentEvidenceFilter = $state(initialParams.get('evidence') ?? 'all');
-	let incidentSort = $state<IncidentSort>(
-		INCIDENT_SORTS.includes(initialSort as IncidentSort) ? (initialSort as IncidentSort) : 'date_desc'
-	);
-
-	const incidentTypeOptions = $derived(
-		[...new Set(incidents.map((i) => i.incident_type).filter((v): v is string => Boolean(v)))].sort()
-	);
-	const incidentEvidenceOptions = $derived(
-		EVIDENCE_ORDER.filter((level) => incidents.some((i) => i.evidence_level === level))
-	);
-
-	const filteredIncidents = $derived.by(() => {
-		const q = incidentSearch.trim().toLowerCase();
-		return incidents
-			.filter((incident) => {
-				const matchesSearch =
-					q.length === 0 ||
-					[incident.title, incident.short_description, incident.attacker_name, typeLabel(incident.incident_type, lang)]
-						.filter(Boolean)
-						.join(' ')
-						.toLowerCase()
-						.includes(q);
-				const matchesType = incidentTypeFilter === 'all' || incident.incident_type === incidentTypeFilter;
-				const matchesEvidence = incidentEvidenceFilter === 'all' || incident.evidence_level === incidentEvidenceFilter;
-				return matchesSearch && matchesType && matchesEvidence;
+	const cards = $derived(
+		uniqueIncidents.map(
+			(i): IncidentCardData => ({
+				id: i.id,
+				title: i.title,
+				description: i.short_description,
+				type: i.incident_type,
+				evidence: i.evidence_level,
+				date: i.incident_date,
+				sources: i.source_count,
+				actor: { name: i.attacker_name, logo: i.attacker_logo_path, more: i.attacker_count - 1 }
 			})
-			.sort((l, r) => {
-				if (incidentSort === 'date_asc') return (l.incident_date ?? '').localeCompare(r.incident_date ?? '');
-				if (incidentSort === 'title_asc') return (l.title ?? l.id).localeCompare(r.title ?? r.id);
-				if (incidentSort === 'actor_asc') return (l.attacker_name ?? '').localeCompare(r.attacker_name ?? '');
-				return (r.incident_date ?? '').localeCompare(l.incident_date ?? '');
-			});
-	});
-
-	const hasIncidentFilters = $derived(
-		incidentSearch.trim() !== '' || incidentTypeFilter !== 'all' || incidentEvidenceFilter !== 'all'
+		)
 	);
-	function resetIncidentFilters() {
-		incidentSearch = '';
-		incidentTypeFilter = 'all';
-		incidentEvidenceFilter = 'all';
-	}
-	const showIncidentControls = $derived(incidents.length > INCIDENT_CONTROLS_THRESHOLD);
-
-	// Reflect the active filters in the URL without a navigation (no load re-run,
-	// no scroll jump), mirroring the directory's history.replaceState approach.
-	$effect(() => {
-		const params = new URLSearchParams({ lang });
-		if (incidentSearch.trim()) params.set('search', incidentSearch.trim());
-		if (incidentTypeFilter !== 'all') params.set('type', incidentTypeFilter);
-		if (incidentEvidenceFilter !== 'all') params.set('evidence', incidentEvidenceFilter);
-		if (incidentSort !== 'date_desc') params.set('sort', incidentSort);
-		const query = params.toString();
-		history.replaceState(history.state, '', query ? `${page.url.pathname}?${query}` : page.url.pathname);
-	});
-
-	const incidentSortKeys: { key: IncidentSort; label: () => string }[] = [
-		{ key: 'date_desc', label: () => t.directory.sortOptions.date_desc },
-		{ key: 'date_asc', label: () => t.directory.sortOptions.date_asc },
-		{ key: 'title_asc', label: () => t.directory.sortOptions.title_asc },
-		{ key: 'actor_asc', label: () => t.incident.sortActorAsc }
-	];
-	const incidentSortLabel = $derived(incidentSortKeys.find((s) => s.key === incidentSort)?.label() ?? '');
-
-	let incidentTypeOpen = $state(false);
-	let incidentEvidenceOpen = $state(false);
-	let incidentSortOpen = $state(false);
-
-	function clickOutside(node: HTMLElement, onOutside: () => void) {
-		const handler = (ev: MouseEvent) => {
-			if (!node.contains(ev.target as Node)) onOutside();
-		};
-		document.addEventListener('mousedown', handler, true);
-		return {
-			destroy() {
-				document.removeEventListener('mousedown', handler, true);
-			}
-		};
-	}
 
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmtNum = (value: number) => nf.format(value);
@@ -245,11 +126,9 @@
 	const topActorItems = $derived(
 		countByLabel(incidents, (incident) => incident.attacker_name ?? t.recent.unknownActor)
 	);
-	// Rows for the on-page activity picture, reusing the same tallies that feed the
-	// share image. The year series is continuous and starts at the target's first
+	// The yearly series of the share image. The year series is continuous and starts at the target's first
 	// active year (its first recorded incident), running through the last, so the
 	// timeline begins when the target first appears; quiet years in between are zero.
-	// A single active year is not a trend, so the chart only shows with two or more.
 	const yearSeries = $derived.by(() => {
 		if (victimYearItems.length === 0) return [];
 		const counts = new Map(victimYearItems.map((item) => [Number(item.label), item.value]));
@@ -260,8 +139,6 @@
 		for (let year = min; year <= max; year++) out.push({ label: String(year), count: counts.get(year) ?? 0 });
 		return out;
 	});
-	const showYearTrend = $derived(yearSeries.length >= 2);
-	const topActorRows = $derived(topActorItems.map((item) => ({ label: item.label, count: item.value })));
 	const seoIncidentCount = $derived.by(() => {
 		if (lang === 'es') {
 			return summary.incident_count === 1
@@ -396,441 +273,81 @@
 	structuredData={victimStructuredData}
 />
 
-<svelte:window
-	onkeydown={(ev) =>
-		ev.key === 'Escape' &&
-		((incidentTypeOpen = false), (incidentEvidenceOpen = false), (incidentSortOpen = false))}
-/>
-
-<main class="bg-background text-foreground">
-	<div class="mx-auto max-w-6xl px-6 py-6 sm:py-10">
-		<div class="flex items-center justify-between gap-4">
-			<a
-				href={localizedPath('/victimas', lang)}
-				class="group inline-flex min-w-0 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-brand focus-visible:underline"
-			>
-				<ArrowLeft class="size-4 shrink-0 transition-transform group-hover:-translate-x-0.5" />
-				<span class="truncate">{t.incident.backTargets}</span>
-			</a>
-			<RecordShareMenu lang={lang} title={shareTitle} text={seoDescription} url={shareUrl} image={shareImage} />
-		</div>
-
-		<header class="mt-5 sm:mt-6">
-			<span
-				class="inline-flex items-center gap-1.5 rounded-md bg-primary px-2.5 py-1 text-xs font-semibold tracking-wide text-primary-foreground uppercase"
-			>
-				{t.incident.target}
-			</span>
-
-			<div class="mt-4 flex items-center gap-3 sm:gap-5">
-				<EntityMark name={victim.name} src={victim.logo_path} size="xl" loading="eager" class="shrink-0" />
-				<h1 class="text-balance text-[1.6rem] leading-[1.15] font-bold tracking-tight text-foreground sm:min-w-0 sm:flex-1 sm:text-4xl sm:leading-[1.08] md:text-5xl">
+<main class="bg-background pb-24 text-foreground">
+	<RecordHero tone="confirmed" back={{ href: localizedPath('/victimas', lang), label: t.incident.backTargets }}>
+		{#snippet actions()}
+			<RecordShareMenu {lang} title={shareTitle} text={seoDescription} url={shareUrl} image={shareImage} />
+		{/snippet}
+		<div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
+			<EntityMark name={victim.name} src={victim.logo_path} size="2xl" loading="eager" />
+			<div class="min-w-0">
+				{#if descriptors}<p class="text-sm font-semibold text-brand">{descriptors}</p>{/if}
+				<h1 class="mt-1.5 max-w-[26ch] text-[clamp(1.65rem,0.9rem+3.5vw,3.25rem)] leading-[1.06] font-bold tracking-[-0.04em] text-balance [overflow-wrap:anywhere]">
 					{victim.name ?? t.recent.unknownTarget}
 				</h1>
 			</div>
-
-			{#if descriptors || victim.domain}
-				<p class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-muted-foreground sm:mt-5 sm:text-lg">
-					{#if descriptors}<span>{descriptors}</span>{/if}
-					{#if descriptors && victim.domain}<span class="text-muted-foreground/40" aria-hidden="true">·</span>{/if}
-					{#if victim.domain}<span class="font-mono text-base">{victim.domain}</span>{/if}
-				</p>
-			{/if}
-		</header>
-
-		<!-- Key figures: the target's recorded activity at a glance, in the registry's
-		     ledger voice (border-first, no decorative elevation). -->
-		<dl class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:mt-8 sm:grid-cols-4">
-			<div class="bg-card p-4 sm:p-5">
-				<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.incident.statIncidents}</dt>
-				<dd class="figure-num mt-2 text-3xl font-semibold text-foreground">{fmtNum(summary.incident_count)}</dd>
-			</div>
-			<div class="bg-card p-4 sm:p-5">
-				<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.incident.confirmedCount}</dt>
-				<dd class="figure-num mt-2 text-3xl font-semibold text-foreground">{fmtNum(summary.confirmed_count)}</dd>
-			</div>
-			<div class="bg-card p-4 sm:p-5">
-				<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.incident.firstSeen}</dt>
-				<dd class="tnum mt-2 text-base font-semibold text-foreground">{formatDate(summary.first_incident_date, lang) ?? t.recent.undated}</dd>
-			</div>
-			<div class="bg-card p-4 sm:p-5">
-				<dt class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{t.incident.latestSeen}</dt>
-				<dd class="tnum mt-2 text-base font-semibold text-foreground">{formatDate(summary.last_incident_date, lang) ?? t.recent.undated}</dd>
-			</div>
-		</dl>
-
-		<!-- Activity picture: a temporal area trend for incidents by year (reads
-		     left-to-right as a timeline, gap-filled) beside a ranked bar list of the
-		     actors most linked to this target. Both are pure-token marks: wine. -->
-		{#if showYearTrend || topActorRows.length > 0}
-			<!-- Activity picture is supplementary context: hidden on phones to cut
-			     clutter, shown from the small breakpoint up. -->
-			<div class="mt-3 hidden gap-3 sm:mt-4 sm:grid sm:grid-cols-2 sm:gap-4">
-				{#if showYearTrend}
-					<div class="rounded-lg border border-border bg-card p-4">
-						<h2 class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{shareLabels.yearly}</h2>
-						<AreaTrend points={yearSeries} format={fmtNum} unit={lang === 'es' ? 'incidentes' : 'incidents'} class="mt-4" />
-					</div>
+		</div>
+		{#if victimWebsiteHref || victimSocialLinks.length > 0}
+			<ul class="mt-5 -ml-2 flex flex-wrap items-center gap-1 text-sm font-medium text-muted-foreground">
+				{#if victimWebsiteHref}
+					<li>
+						<a href={victimWebsiteHref} target="_blank" rel="noopener noreferrer" class="tap inline-flex min-h-9 items-center gap-2 rounded-lg px-2 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+							<Globe class="size-4" aria-hidden="true" />{victim.domain ?? t.incident.website}
+						</a>
+					</li>
 				{/if}
-				{#if topActorRows.length > 0}
-					<div class="rounded-lg border border-border bg-card p-4">
-						<h2 class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{shareLabels.actors}</h2>
-						<BarList rows={topActorRows} format={fmtNum} max={5} class="mt-3" />
-					</div>
-				{/if}
-			</div>
+				{#each victimSocialLinks as link (link.href)}
+					<li>
+						<a href={link.href} target="_blank" rel="noopener noreferrer" aria-label="{link.platform}{link.handle ? `: ${link.handle}` : ''}" title={link.handle ?? link.platform} class="tap inline-flex size-9 items-center justify-center rounded-lg outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+							<SocialIcon platform={link.platform} class="size-4" />
+						</a>
+					</li>
+				{/each}
+			</ul>
 		{/if}
+		<EntityFacts incidents={cards} counterpart={{ label: t.nav.actors, count: data.actors.length }} />
+	</RecordHero>
 
-		<div class="mt-10 grid grid-cols-1 items-start gap-10 sm:mt-14 lg:grid-cols-[1fr_320px] lg:gap-16">
-			<div class="space-y-14">
-				<section>
-					<div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:mb-7">
-						<h2 class="text-xl font-bold text-foreground sm:text-2xl">{t.incident.linkedIncidents}</h2>
-						{#if showIncidentControls}
-							<div class="flex items-baseline gap-3">
-								<span class="tnum text-sm text-muted-foreground">
-									{t.directory.resultCount(filteredIncidents.length, incidents.length)}
-								</span>
-								{#if hasIncidentFilters}
-									<button
-										type="button"
-										onclick={resetIncidentFilters}
-										class="text-sm font-medium text-brand underline-offset-4 transition-colors outline-none hover:underline focus-visible:underline"
-									>
-										{t.directory.clearFilters}
-									</button>
-								{/if}
-							</div>
-						{/if}
-					</div>
-
-					{#if showIncidentControls}
-						<div class="mb-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
-							<!-- Search -->
-							<label class="relative w-full sm:min-w-[13rem] sm:flex-1">
-								<Search
-									class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
-								/>
-								<input
-									bind:value={incidentSearch}
-									type="search"
-									aria-label={t.incident.filterSearchActors}
-									class="h-11 w-full rounded-lg border border-transparent bg-muted/50 pr-3.5 pl-10 text-sm text-foreground transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-ring/30"
-									placeholder={t.incident.filterSearchActors}
-								/>
-							</label>
-
-							<div class="grid grid-cols-2 gap-2 sm:contents">
-								<!-- Type facet -->
-								{#if incidentTypeOptions.length > 1}
-									<div class="relative sm:ml-auto" use:clickOutside={() => (incidentTypeOpen = false)}>
-										<button
-											type="button"
-											onclick={() => {
-												incidentTypeOpen = !incidentTypeOpen;
-												incidentEvidenceOpen = false;
-												incidentSortOpen = false;
-											}}
-											aria-expanded={incidentTypeOpen}
-											aria-haspopup="listbox"
-											class={[
-												'inline-flex h-9 items-center gap-1.5 rounded-lg border bg-transparent px-3 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/30 aria-expanded:bg-muted max-sm:w-full max-sm:justify-center',
-												incidentTypeFilter !== 'all'
-													? 'border-brand/30 text-foreground'
-													: 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
-											]}
-										>
-											<span class="shrink-0 text-muted-foreground">{t.directory.facets.type}:</span>
-											<span class="min-w-0 flex-1 truncate font-medium {incidentTypeFilter !== 'all' ? 'text-brand' : 'text-foreground'}">
-												{incidentTypeFilter === 'all' ? t.directory.anyOption : typeLabel(incidentTypeFilter, lang)}
-											</span>
-											<ChevronDown class="size-3.5 shrink-0 opacity-60" />
-										</button>
-
-										{#if incidentTypeOpen}
-											<div
-												role="listbox"
-												tabindex="-1"
-												class="absolute right-0 z-40 mt-2 max-h-72 w-56 max-w-[calc(100vw-2.5rem)] origin-top-right overflow-y-auto rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg max-sm:right-auto max-sm:left-0"
-											>
-												<button
-													type="button"
-													role="option"
-													aria-selected={incidentTypeFilter === 'all'}
-													onclick={() => {
-														incidentTypeFilter = 'all';
-														incidentTypeOpen = false;
-													}}
-													class={[
-														'flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors outline-none hover:bg-muted focus-visible:bg-muted',
-														incidentTypeFilter === 'all' ? 'text-foreground' : 'text-muted-foreground'
-													]}
-												>
-													<span class="flex-1">{t.directory.anyOption}</span>
-													{#if incidentTypeFilter === 'all'}<Check class="size-4 text-brand" />{/if}
-												</button>
-												{#each incidentTypeOptions as opt (opt)}
-													<button
-														type="button"
-														role="option"
-														aria-selected={incidentTypeFilter === opt}
-														onclick={() => {
-															incidentTypeFilter = opt;
-															incidentTypeOpen = false;
-														}}
-														class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
-													>
-														<span class="flex-1 truncate">{typeLabel(opt, lang)}</span>
-														{#if incidentTypeFilter === opt}<Check class="size-4 text-brand" />{/if}
-													</button>
-												{/each}
-											</div>
-										{/if}
-									</div>
-								{/if}
-
-								<!-- Evidence facet -->
-								{#if incidentEvidenceOptions.length > 1}
-									<div class="relative" use:clickOutside={() => (incidentEvidenceOpen = false)}>
-										<button
-											type="button"
-											onclick={() => {
-												incidentEvidenceOpen = !incidentEvidenceOpen;
-												incidentTypeOpen = false;
-												incidentSortOpen = false;
-											}}
-											aria-expanded={incidentEvidenceOpen}
-											aria-haspopup="listbox"
-											class={[
-												'inline-flex h-9 items-center gap-1.5 rounded-lg border bg-transparent px-3 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/30 aria-expanded:bg-muted max-sm:w-full max-sm:justify-center',
-												incidentEvidenceFilter !== 'all'
-													? 'border-brand/30 text-foreground'
-													: 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
-											]}
-										>
-											<span class="shrink-0 text-muted-foreground">{t.incident.filterEvidence}:</span>
-											<span class="min-w-0 flex-1 truncate font-medium {incidentEvidenceFilter !== 'all' ? 'text-brand' : 'text-foreground'}">
-												{incidentEvidenceFilter === 'all' ? t.directory.anyOption : evidenceLevelLabel(incidentEvidenceFilter, lang)}
-											</span>
-											<ChevronDown class="size-3.5 shrink-0 opacity-60" />
-										</button>
-
-										{#if incidentEvidenceOpen}
-											<div
-												role="listbox"
-												tabindex="-1"
-												class="absolute right-0 z-40 mt-2 max-h-72 w-52 max-w-[calc(100vw-2.5rem)] origin-top-right overflow-y-auto rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg"
-											>
-												<button
-													type="button"
-													role="option"
-													aria-selected={incidentEvidenceFilter === 'all'}
-													onclick={() => {
-														incidentEvidenceFilter = 'all';
-														incidentEvidenceOpen = false;
-													}}
-													class={[
-														'flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors outline-none hover:bg-muted focus-visible:bg-muted',
-														incidentEvidenceFilter === 'all' ? 'text-foreground' : 'text-muted-foreground'
-													]}
-												>
-													<span class="flex-1">{t.directory.anyOption}</span>
-													{#if incidentEvidenceFilter === 'all'}<Check class="size-4 text-brand" />{/if}
-												</button>
-												{#each incidentEvidenceOptions as opt (opt)}
-													<button
-														type="button"
-														role="option"
-														aria-selected={incidentEvidenceFilter === opt}
-														onclick={() => {
-															incidentEvidenceFilter = opt;
-															incidentEvidenceOpen = false;
-														}}
-														class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
-													>
-														<span class="flex-1 truncate">{evidenceLevelLabel(opt, lang)}</span>
-														{#if incidentEvidenceFilter === opt}<Check class="size-4 text-brand" />{/if}
-													</button>
-												{/each}
-											</div>
-										{/if}
-									</div>
-								{/if}
-
-								<!-- Sort -->
-								<div class="relative max-sm:col-span-2" use:clickOutside={() => (incidentSortOpen = false)}>
-									<button
-										type="button"
-										onclick={() => {
-											incidentSortOpen = !incidentSortOpen;
-											incidentTypeOpen = false;
-											incidentEvidenceOpen = false;
-										}}
-										aria-expanded={incidentSortOpen}
-										aria-haspopup="listbox"
-										class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-transparent px-3 text-sm text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 aria-expanded:bg-muted aria-expanded:text-foreground max-sm:w-full max-sm:justify-center"
-									>
-										<span class="text-muted-foreground">{t.directory.sort}:</span>
-										<span class="font-medium text-foreground">{incidentSortLabel}</span>
-										<ChevronDown class="size-3.5 shrink-0 opacity-60" />
-									</button>
-
-									{#if incidentSortOpen}
-										<div
-											role="listbox"
-											tabindex="-1"
-											class="absolute right-0 z-40 mt-2 w-48 origin-top-right rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-lg"
-										>
-											{#each incidentSortKeys as s (s.key)}
-												<button
-													type="button"
-													role="option"
-													aria-selected={incidentSort === s.key}
-													onclick={() => {
-														incidentSort = s.key;
-														incidentSortOpen = false;
-													}}
-													class="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-foreground transition-colors outline-none hover:bg-muted focus-visible:bg-muted"
-												>
-													<span class="flex-1">{s.label()}</span>
-													{#if incidentSort === s.key}<Check class="size-4 text-brand" />{/if}
-												</button>
-											{/each}
-										</div>
-									{/if}
-								</div>
-							</div>
-						</div>
+	<div class="mx-auto max-w-6xl space-y-16 px-5 pt-12 sm:space-y-20 sm:px-6 sm:pt-16">
+		<div class="grid grid-cols-1 items-start gap-14 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+			<div class="min-w-0 space-y-14 sm:space-y-16">
+				{#if cards.length > 1}
+					{#if worthCharting(cards)}<RecordSection title={lang === 'es' ? 'Actividad' : 'Activity'}>
+						<ActivityMatrix incidents={cards} types={filters.list('type')} years={filters.list('year')} ontype={(v) => filters.toggle('type', v)} onyear={(v) => filters.toggle('year', v)} />
+					</RecordSection>{/if}
+					{#if data.actors.length}
+						<RecordSection title={shareLabels.actors}>
+							<CounterpartList items={data.actors} route="/atacantes" />
+						</RecordSection>
 					{/if}
-
-					{#if incidents.length === 0}
-						<p class="text-muted-foreground">{t.incident.noIncidents}</p>
-					{:else if filteredIncidents.length > 0}
-						<div class="space-y-3 sm:space-y-4">
-							{#each filteredIncidents as incident (incident.id)}
-								<a
-									href={incidentHref(incident)}
-									class="group flex items-center gap-4 rounded-xl border border-border bg-card px-4 py-3.5 outline-none transition duration-200 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:border-brand/40 hover:shadow-[0_10px_28px_-12px] hover:shadow-brand/35 focus-visible:border-brand/40 focus-visible:ring-2 focus-visible:ring-brand sm:px-5 sm:py-4"
-								>
-									<div class="min-w-0 flex-1">
-										<!-- kicker: type + date -->
-										<div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-											<span class="flex min-w-0 items-center gap-2">
-												<span class="truncate text-[11px] font-bold tracking-wider text-brand uppercase">
-													{typeLabel(incident.incident_type, lang)}
-												</span>
-												<EvidenceBadge level={incident.evidence_level} {lang} />
-											</span>
-											<time class="tnum shrink-0 text-xs text-muted-foreground">
-												{formatDate(incident.incident_date, lang) ?? t.recent.undated}
-											</time>
-										</div>
-
-										<!-- title: the hero of the card -->
-										<h3
-											class="mt-1.5 line-clamp-2 text-base leading-snug font-bold text-foreground transition-colors group-hover:text-brand sm:text-lg"
-										>
-											{incident.title ?? incident.id}
-										</h3>
-
-										{#if incident.short_description}
-											<p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground max-sm:hidden">
-												{incident.short_description}
-											</p>
-										{/if}
-
-										<!-- cross-reference: actor -->
-										<div class="mt-2 min-w-0 text-sm">
-											<span class="block truncate font-medium text-brand">{incident.attacker_name ?? t.recent.unknownActor}</span>
-										</div>
-									</div>
-
-									<ChevronRight
-										class="hidden size-4 shrink-0 self-center text-muted-foreground/35 transition-all duration-200 ease-out group-hover:translate-x-0.5 group-hover:text-brand sm:block"
-									/>
-								</a>
-							{/each}
-						</div>
-					{:else}
-						<div class="py-20 text-center sm:py-24">
-							<p class="text-base font-semibold text-foreground">{t.incident.filterNoMatches}</p>
-							<p class="mt-2 text-sm text-muted-foreground">{t.entity.emptyBody}</p>
-							{#if hasIncidentFilters}
-								<button
-									type="button"
-									onclick={resetIncidentFilters}
-									class="mt-6 inline-flex h-10 items-center rounded-lg border border-border bg-transparent px-4 text-sm font-semibold text-foreground transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring/30"
-								>
-									{t.directory.clearFilters}
-								</button>
-							{/if}
-						</div>
-					{/if}
-				</section>
+				{:else}
+					<LinkedIncidents incidents={cards} {filters} omit="victim" />
+				{/if}
 			</div>
 
-			<aside class="space-y-10 lg:sticky lg:top-24">
-				<section>
-					<div class="mb-4 flex items-center gap-2 text-muted-foreground">
-						<Globe class="size-4 shrink-0" />
-						<h3 class="text-xs font-bold tracking-widest uppercase">{t.incident.targetProfile}</h3>
-					</div>
-
-					{#if victimWebsiteHref || victimSocialLinks.length > 0}
-						<div class="mb-6 flex flex-wrap gap-2">
-							{#if victimWebsiteHref}
-								<a
-									href={victimWebsiteHref}
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label={t.incident.website}
-									title={t.incident.website}
-									class="inline-flex size-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors outline-none hover:border-brand/40 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-								>
-									<Globe class="size-4" />
-								</a>
-							{/if}
-							{#each victimSocialLinks as link (link.href)}
-								<a
-									href={link.href}
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label={link.handle ?? link.platform}
-									title={link.handle ?? link.platform}
-									class="inline-flex size-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors outline-none hover:border-brand/40 hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-								>
-									<SocialIcon platform={link.platform} class="size-4" />
-								</a>
-							{/each}
-						</div>
-					{/if}
-
+			<aside class="space-y-9">
+				<section class="rounded-[14px] border border-border bg-card p-5">
+					<h2 class="mb-2 text-lg font-bold tracking-[-0.025em]">{t.incident.targetProfile}</h2>
 					<ProfileList
-						max={4}
+						max={6}
 						moreLabel={t.incident.showMore}
 						lessLabel={t.incident.showLess}
 						rows={[
-							{ label: t.incident.domain, value: victim.domain ?? t.incident.noDomain, mono: true },
 							{ label: t.incident.sector, value: sectorLabel(victim.sector, lang) },
-							...(victim.industry
-								? [{ label: t.incident.industry, value: humanize(victim.industry), capitalize: true }]
-								: []),
+							...(victim.industry ? [{ label: t.incident.industry, value: humanize(victim.industry), capitalize: true }] : []),
 							{ label: t.incident.orgType, value: orgTypeLabel(victim.organization_type, lang) },
 							{ label: shareLabels.targetKind, value: victimKindLabel(victim.victim_kind, lang) },
 							{ label: shareLabels.criticality, value: criticalityLabel(victim.criticality, lang) },
-							{ label: shareLabels.publicService, value: victim.public_service ? (lang === 'es' ? 'Si' : 'Yes') : 'No' },
+							{ label: shareLabels.publicService, value: victim.public_service == null ? t.incident.unknown : victim.public_service ? (lang === 'es' ? 'Sí' : 'Yes') : 'No' },
+							...(victimWebsiteHref && victim.domain ? [] : [{ label: t.incident.domain, value: victim.domain ?? t.incident.noDomain, mono: !!victim.domain }]),
 							...(employeeRange ? [{ label: t.incident.employees, value: employeeRange, num: true }] : [])
 						]}
 					/>
 				</section>
-
-				<RecordCorrectionDialog
-					recordType="objective"
-					recordId={victim.id}
-					recordTitle={victim.name}
-					class="w-full justify-center"
-				/>
+				<RecordCorrectionDialog recordType="objective" recordId={victim.id} recordTitle={victim.name} class="w-full justify-center" />
 			</aside>
 		</div>
+
+		{#if cards.length > 1}<LinkedIncidents incidents={cards} {filters} omit="victim" />{/if}
 	</div>
 </main>
