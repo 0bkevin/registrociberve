@@ -1,24 +1,21 @@
 import { describe, expect, test } from 'bun:test';
-import { formatNumber } from '$lib/i18n';
-import { boxplot, type ChartTokens } from './statsOptions';
+
+import { mix, stackedBars, type ChartTokens } from './statsOptions';
 
 const tokens: ChartTokens = {
 	brand: 'rgb(128, 32, 48)', foreground: 'rgb(32, 24, 24)', muted: 'rgb(96, 88, 88)',
-	border: 'rgb(192, 184, 184)', track: 'rgb(240, 232, 232)', card: 'rgb(248, 240, 240)',
-	popover: 'rgb(248, 240, 240)', popoverFg: 'rgb(32, 24, 24)', ramp: [], font: 'sans-serif'
+	border: 'rgb(192, 184, 184)', track: 'rgb(240, 232, 232)', card: 'rgb(248, 240, 240)', font: 'sans-serif'
 };
 
-describe('disclosure-delay chart localization', () => {
-	for (const lang of ['es', 'en'] as const) {
-		test(`uses ${lang} for tooltip text and numeric axes`, () => {
-			const option = boxplot(['DDoS'], [[1000, 1500, 2500, 3500, 4000]], tokens, n => formatNumber(n, lang), lang);
-			const tooltip = option.tooltip as { formatter: (event: unknown) => string };
-			// ECharts prepends the category index to the five-number summary.
-			const text = tooltip.formatter({ seriesType: 'boxplot', name: 'DDoS', value: [0, 1000, 1500, 2500, 3500, 4000] });
-			expect(text).toContain(lang === 'es' ? 'mediana <b>2.500</b>' : 'median <b>2,500</b>');
-			expect(text).toContain(lang === 'es' ? 'mín–máx 1.000–4.000' : 'min–max 1,000–4,000');
-			const axis = option.xAxis as { axisLabel: { formatter: (value: number) => string } };
-			expect(axis.axisLabel.formatter(12345)).toBe(lang === 'es' ? '12.345' : '12,345');
-		});
-	}
+describe('shared chart images', () => {
+	const series = [{ name: 'A', color: tokens.brand, values: [1, 2] }, { name: 'B', color: tokens.muted, values: [3, 4] }];
+
+	test('stacks its series unless they are grouped', () => {
+		const stacks = (grouped: boolean) => [stackedBars(['x', 'y'], series, tokens, String, { grouped }).series].flat().map((s) => (s && 'stack' in s ? s.stack : undefined));
+		expect(stacks(false)).toEqual(['all', 'all']);
+		expect(stacks(true)).toEqual([undefined, undefined]);
+	});
+	test('mixes two resolved colors', () => {
+		expect(mix('rgb(0, 0, 0)', 'rgba(100, 200, 40, 0.5)', 0.5)).toBe('rgb(50, 100, 20)');
+	});
 });

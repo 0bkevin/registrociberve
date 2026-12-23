@@ -8,6 +8,10 @@
 		mark?: { name: string; logo?: string | null };
 		/** The entity's own record. */
 		href?: string;
+		/** Its own whole: the bar is then its share of it instead of a rank. */
+		of?: number;
+		/** The part of the bar drawn in full ink, and what it is. */
+		part?: { value: number; note: string };
 	};
 </script>
 
@@ -21,41 +25,38 @@
 	import EntityMark from '$lib/components/EntityMark.svelte';
 	import TypeGlyph from '$lib/components/registry/TypeGlyph.svelte';
 	import { useLocale } from '$lib/landing/locale.svelte';
+	import { percent } from './findings';
 	import { firstRows, steadyRows } from './steady';
 
 	let {
 		rows,
 		total = 0,
 		limit = Infinity,
-		wide = false,
 		isOn,
-		onpick,
-		onmore
+		onpick
 	}: {
 		rows: RankRow[];
 		/** Base of the percentages; without it only counts are printed. */
 		total?: number;
+		/** Rows shown before asking for the rest. */
 		limit?: number;
-		/** Two columns where there is room. */
-		wide?: boolean;
 		isOn: (row: Row) => boolean;
 		onpick: (row: Row) => void;
-		onmore?: () => void;
 	} = $props();
 	const l = useLocale();
 
-	const steady = steadyRows<RankRow>((row) => JSON.stringify(row.filter ?? row.label), (row) => ({ ...row, value: 0 }));
+	const steady = steadyRows<RankRow>((row) => JSON.stringify(row.filter ?? row.label), (row) => ({ ...row, value: 0, of: row.of && 0, part: undefined }));
+	let open = $state(false);
 	const list = $derived(steady(rows, isOn));
 	const max = $derived(Math.max(1, ...list.full.map((r) => r.value), ...list.rows.map((r) => r.value)));
-	const visible = $derived(list.rows.length <= limit + 2 ? list.rows : firstRows(list.rows, limit, isOn));
-	const share = (n: number) => {
-		const p = (n / total) * 100;
-		return p > 0 && p < 1 ? '<1%' : `${Math.round(p)}%`;
-	};
+	const visible = $derived(open || list.rows.length <= limit + 2 ? list.rows : firstRows(list.rows, limit, isOn));
+	// A row keeps the line of its note when a filter leaves it nothing to say.
+	const noted = $derived(new Set(list.full.filter((row) => row.part).map((row) => row.label)));
+	const share = (row: RankRow) => (row.of === undefined ? row.value / max : row.value / Math.max(1, row.of));
 </script>
 
 {#if rows.length}
-	<ul class={['-mx-2.5', wide && 'lg:grid lg:grid-cols-2 lg:gap-x-10']}>
+	<ul class="-mx-2.5">
 		{#each visible as row (row.label)}
 			<li class="flex items-center">
 				<button type="button" class="row" disabled={!row.filter} aria-pressed={row.filter ? isOn(row) : undefined} onclick={() => onpick(row)}>
@@ -64,9 +65,15 @@
 					<span class="min-w-0 flex-1">
 						<span class="flex items-baseline justify-between gap-3">
 							<span class="label" class:zero={!row.value}>{row.label}</span>
-							<span class="tnum shrink-0 text-[13px] font-semibold text-foreground">{l.fmt(row.value)}{#if total}<span class="ml-1.5 inline-block w-9 text-right font-normal text-muted-foreground">{share(row.value)}</span>{/if}</span>
+							<span class="tnum shrink-0 text-[13px] font-semibold text-foreground">
+								{l.fmt(row.value)}{#if row.of !== undefined}<span class="font-normal text-muted-foreground">{' '}{l.L('de', 'of')} {l.fmt(row.of)}</span>{/if}{#if total || row.of !== undefined}<span class="ml-1.5 inline-block w-9 text-right font-normal text-muted-foreground">{percent(row.value, row.of ?? total)}</span>{/if}
+							</span>
 						</span>
-						<span class="track" aria-hidden="true"><span class="bar" class:none={!row.value} style="--share: {row.value / max}"></span></span>
+						<span class="track" aria-hidden="true">
+							<span class="bar" class:none={!row.value} class:pale={row.part} style="--share: {share(row)}"></span>
+							{#if row.part}<span class="bar part" style="--share: {row.part.value / max}"></span>{/if}
+						</span>
+						{#if row.part || noted.has(row.label)}<span class="note">{row.part?.note ?? '\u00a0'}</span>{/if}
 					</span>
 				</button>
 				{#if row.href}
@@ -75,8 +82,8 @@
 			</li>
 		{/each}
 	</ul>
-	{#if onmore && list.rows.length > visible.length}
-		<button type="button" class="mt-2 tap min-h-8 rounded-md text-[13px] font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring" onclick={onmore}>
+	{#if !open && list.rows.length > visible.length}
+		<button type="button" class="mt-2 tap min-h-8 rounded-md text-[13px] font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring" onclick={() => (open = true)}>
 			{l.L(`Ver los ${list.rows.length}`, `See all ${list.rows.length}`)}
 		</button>
 	{/if}
@@ -107,6 +114,7 @@
 		color: var(--foreground);
 	}
 	.track {
+		position: relative;
 		display: block;
 		height: 7px;
 		margin-top: 0.35rem;
@@ -121,6 +129,20 @@
 	}
 	.bar.none {
 		width: 0;
+	}
+	.bar.pale {
+		opacity: 0.42;
+	}
+	.bar.part {
+		position: absolute;
+		inset: 0 auto auto 0;
+	}
+	.note {
+		display: block;
+		margin-top: 0.3rem;
+		font-size: 13px;
+		line-height: 1.35;
+		color: var(--muted-foreground);
 	}
 	.label.zero {
 		color: var(--muted-foreground);

@@ -22,14 +22,14 @@ export function firstRows<T>(rows: T[], limit: number, isOn: (row: T) => boolean
 	return active && !first.includes(active) ? [...first.slice(0, -1), active] : first;
 }
 
-const FRAMES = '[data-frame], .sheet > div';
+const FRAMES = '[data-frame]';
 
 /**
  * Called right before new data is drawn: every figure keeps at least the
- * height it had. The returned function runs once it is drawn and leaves the
- * figure being read where it was on screen.
+ * height it had. The returned function runs once it is drawn and leaves
+ * what was `pressed`, or the figure being read, where it was on screen.
  */
-export function holdFrames(root: HTMLElement) {
+export function holdFrames(root: HTMLElement, pressed: Element | null) {
 	const frames = [...root.querySelectorAll<HTMLElement>(FRAMES)];
 	const boxes = new Map(frames.map((frame) => [frame, frame.getBoundingClientRect()]));
 	for (const [frame, { height }] of boxes) if (height) frame.style.minHeight = `${height}px`;
@@ -38,18 +38,20 @@ export function holdFrames(root: HTMLElement) {
 		const { top, bottom } = node.getBoundingClientRect();
 		return top < innerHeight && bottom > 0;
 	};
-	const pressed = document.activeElement;
 	const middle = innerHeight / 2;
-	const anchor =
-		(pressed && inView(pressed) && frames.find((frame) => frame.contains(pressed))) ||
-		frames.find((frame) => boxes.get(frame)!.top <= middle && boxes.get(frame)!.bottom >= middle);
+	// What was pressed, then the figure around it, then the one being read.
+	const held = pressed?.isConnected && inView(pressed) ? pressed : null;
+	const anchors = [held, frames.find((frame) => held && frame.contains(held)), frames.find((frame) => boxes.get(frame)!.top <= middle && boxes.get(frame)!.bottom >= middle)]
+		.filter((node) => !!node)
+		.map((node) => ({ node, top: node.getBoundingClientRect().top }));
 
 	// The browser's own anchoring would correct the same distance twice.
 	root.style.overflowAnchor = 'none';
 	return () => {
 		requestAnimationFrame(() => requestAnimationFrame(() => (root.style.overflowAnchor = '')));
-		if (!anchor?.isConnected) return;
-		const moved = anchor.getBoundingClientRect().top - boxes.get(anchor)!.top;
+		const anchor = anchors.find(({ node }) => node.isConnected);
+		if (!anchor) return;
+		const moved = anchor.node.getBoundingClientRect().top - anchor.top;
 		if (Math.abs(moved) > 0.5) scrollBy({ top: moved, behavior: 'instant' });
 	};
 }
@@ -63,19 +65,5 @@ export function releaseFrames(root: HTMLElement) {
 		for (const frame of root.querySelectorAll<HTMLElement>(FRAMES)) frame.style.minHeight = '';
 	});
 	observer.observe(root);
-	return () => observer.disconnect();
-}
-
-/** Lets a dialog's content grow but not shrink, so changing the period does not resize the dialog. */
-export function growOnly(node: HTMLElement) {
-	let width = node.clientWidth;
-	const observer = new ResizeObserver(() => {
-		if (node.clientWidth !== width) {
-			width = node.clientWidth;
-			node.style.minHeight = '';
-		}
-		node.style.minHeight = `${node.offsetHeight}px`;
-	});
-	observer.observe(node);
 	return () => observer.disconnect();
 }

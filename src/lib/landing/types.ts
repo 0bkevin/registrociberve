@@ -105,13 +105,6 @@ export type RepeatVictimStats = {
 	incidents_on_repeat_victims: number;
 };
 
-export type VisualDataset = {
-	incidents: RegistryIncident[];
-	actors: RegistryActor[];
-	evidence: RegistryEvidence[];
-	publishers: RegistryPublisher[];
-};
-
 export type LandingData = {
 	summary: SummaryRow;
 	byMonth: MonthPoint[];

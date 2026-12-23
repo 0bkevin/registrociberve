@@ -1,37 +1,40 @@
 <script lang="ts">
 	/**
-	 * The page's opening figure: every incident is a dot in the month, or the
-	 * year, it happened, inked by how well it is evidenced. A column filters the
+	 * The page's opening figure: every incident is a dot in the year, or the
+	 * month, it happened, inked by how well it is evidenced. A column filters the
 	 * page to its period.
 	 */
 	import type { Snippet } from 'svelte';
 
 	import { EVIDENCE_LEVELS, evidenceLevelLabel } from '$lib/i18n';
-	import type { MonthPoint, RegistryIncident } from '$lib/landing/types';
 	import { useLocale } from '$lib/landing/locale.svelte';
+	import type { Statistics } from '$lib/server/statistics';
+	import { levelsText, tally } from './findings';
+
+	type Incident = Statistics['incidents'][number];
 
 	let {
 		incidents,
-		byMonth,
 		actions,
 		onpick
 	}: {
-		incidents: RegistryIncident[];
-		byMonth: MonthPoint[];
+		incidents: Incident[];
 		actions?: Snippet;
 		onpick: (from: string, to: string) => void;
 	} = $props();
 	const l = useLocale();
 
-	type Column = { key: string; year: number; month: number | null; items: RegistryIncident[]; first: boolean };
+	type Column = { key: string; year: number; month: number | null; items: Incident[]; first: boolean };
 
-	const long = $derived(byMonth.length > 36);
+	/** Months fit two years; beyond that, the view keeps the latest ones. */
+	const MONTHS = 24;
+	const dates = $derived(incidents.flatMap((i) => i.date ?? []).sort());
 	let choice = $state<'month' | 'year' | null>(null);
-	const unit = $derived(long ? 'year' : (choice ?? 'month'));
+	const unit = $derived(choice ?? (dates[0]?.slice(0, 4) === dates.at(-1)?.slice(0, 4) ? 'month' : 'year'));
 
-	const rank = (i: RegistryIncident) => EVIDENCE_LEVELS.findIndex((level) => level === i.evidence_level);
+	const rank = (i: Incident) => EVIDENCE_LEVELS.findIndex((level) => level === i.level);
 	const grouped = $derived.by(() => {
-		const map = new Map<string, RegistryIncident[]>();
+		const map = new Map<string, Incident[]>();
 		for (const incident of incidents) {
 			if (!incident.date) continue;
 			const key = incident.date.slice(0, unit === 'year' ? 4 : 7);
@@ -52,25 +55,27 @@
 				return { key, year: from + i, month: null, items: grouped.get(key) ?? [], first: true };
 			});
 		}
-		return byMonth.map((p, i) => {
-			const key = `${p.year}-${String(p.month).padStart(2, '0')}`;
-			return { key, year: p.year, month: p.month, items: grouped.get(key) ?? [], first: i === 0 || p.month === 1 };
+		if (!dates.length) return [];
+		const index = (date: string) => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) - 1;
+		const last = index(dates[dates.length - 1]);
+		const from = Math.max(index(dates[0]), last - MONTHS + 1);
+		return Array.from({ length: last - from + 1 }, (_, i) => {
+			const year = Math.floor((from + i) / 12);
+			const month = ((from + i) % 12) + 1;
+			const key = `${year}-${String(month).padStart(2, '0')}`;
+			return { key, year, month, items: grouped.get(key) ?? [], first: i === 0 || month === 1 };
 		});
 	});
 	const shown = $derived(columns.reduce((n, c) => n + c.items.length, 0));
 	const peak = $derived(columns.reduce<Column | null>((best, c) => (c.items.length > (best?.items.length ?? 0) ? c : best), null));
-	const levels = $derived(EVIDENCE_LEVELS.filter((level) => incidents.some((i) => i.evidence_level === level)));
+	const levels = $derived(EVIDENCE_LEVELS.filter((level) => incidents.some((i) => i.level === level)));
 
 	const monthLong = $derived(new Intl.DateTimeFormat(l.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }));
 	const monthShort = $derived(new Intl.DateTimeFormat(l.locale, { month: 'short', timeZone: 'UTC' }));
 	const name = (c: Column) => (c.month ? monthLong.format(new Date(Date.UTC(c.year, c.month - 1, 1))) : String(c.year));
 	const short = (month: number) => monthShort.format(new Date(Date.UTC(2026, month - 1, 1))).replace('.', '');
 	const upper = (s: string) => s.charAt(0).toLocaleUpperCase(l.locale) + s.slice(1);
-	const split = (c: Column) =>
-		EVIDENCE_LEVELS.map((level) => ({ level, n: c.items.filter((i) => i.evidence_level === level).length }))
-			.filter((x) => x.n)
-			.map((x) => `${x.n} ${evidenceLevelLabel(x.level, l.lang).toLowerCase()}${l.lang === 'es' && x.n !== 1 ? 's' : ''}`)
-			.join(', ');
+	const split = (c: Column) => levelsText(tally(c.items, (i) => i.level), EVIDENCE_LEVELS, l.lang);
 
 	let focus = $state<string | null>(null);
 	const at = $derived(columns.find((c) => c.key === focus) ?? peak);
@@ -85,18 +90,16 @@
 	<span class="hero-grain pointer-events-none absolute inset-0" aria-hidden="true"></span>
 	<header class="relative flex items-center justify-between gap-x-4">
 		<div class="min-w-0">
-			<h2 class="text-[1.375rem] leading-tight font-bold tracking-[-0.03em] sm:text-[1.625rem]">
+			<h3 class="text-[17px] leading-snug font-bold tracking-[-0.02em]">
 				{unit === 'month' ? l.L('Incidentes por mes', 'Incidents by month') : l.L('Incidentes por año', 'Incidents by year')}
-			</h2>
+			</h3>
 		</div>
 		<div class="flex shrink-0 items-center gap-1.5">
-			{#if !long}
-				<div class="flex rounded-[10px] bg-muted p-[3px] text-[13px] font-semibold" role="group" aria-label={l.L('Agrupar por', 'Group by')}>
-					{#each ['month', 'year'] as const as u (u)}
+			<div class="flex rounded-[10px] bg-muted p-[3px] text-[13px] font-semibold" role="group" aria-label={l.L('Agrupar por', 'Group by')}>
+					{#each ['year', 'month'] as const as u (u)}
 						<button type="button" class="unit" aria-pressed={unit === u} onclick={() => ((choice = u), (focus = null))}>{u === 'month' ? l.L('Mes', 'Month') : l.L('Año', 'Year')}</button>
 					{/each}
-				</div>
-			{/if}
+			</div>
 			{@render actions?.()}
 		</div>
 	</header>
@@ -125,7 +128,7 @@
 				onfocus={() => (focus = c.key)}
 				onblur={() => (focus = null)}
 			>
-				<span class="dots" aria-hidden="true">{#each c.items as incident (incident.id)}<i data-evidence={incident.evidence_level}></i>{/each}</span>
+				<span class="dots" aria-hidden="true">{#each c.items as incident (incident.id)}<i data-evidence={incident.level}></i>{/each}</span>
 				<span class="tick" aria-hidden="true">
 					{#if c.month}<span class="lg:hidden">{short(c.month).charAt(0).toUpperCase()}</span><span class="hidden lg:inline">{short(c.month)}</span>{:else}<span class="sm:hidden">{String(c.year).slice(2)}</span><span class="hidden sm:inline">{c.year}</span>{/if}
 				</span>
