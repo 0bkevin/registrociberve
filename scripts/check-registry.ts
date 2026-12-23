@@ -1,6 +1,6 @@
 /** Integration checks against a disposable PostgreSQL database, never production.
  * REGISTRY_TEST_DATABASE_URL=... bun run scripts/check-registry.ts
- * Empty database: tests fresh migration through migration 0015 and all constraints/views.
+ * Empty database: tests fresh migration through migration 0016 and all constraints/views.
  * Restored classified database (migration 0014+): tests migration idempotency, view
  * isolation, cross-incident source integrity, and reversible inclusion/exclusion.
  */
