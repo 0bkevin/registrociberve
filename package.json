@@ -57,7 +57,6 @@
 	"dependencies": {
 		"@electric-sql/pglite": "^0.5.8",
 		"drizzle-orm": "^0.45.2",
-		"echarts": "6.1.0",
 		"generaltranslation": "^9.0.0",
 		"nanoid": "5.1.16",
 		"node-appwrite": "^29.0.0",
