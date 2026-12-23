@@ -14,12 +14,12 @@
 </script>
 
 <div class={['relative min-w-0', className]}>
-	<Search class="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+	<Search class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
 	<input
 		bind:this={input}
 		bind:value
 		type="search"
-		class="h-11 w-full rounded-xl border border-input bg-card pr-12 pl-11 text-base text-foreground outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-muted-foreground/40 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 sm:text-[15px] [&::-webkit-search-cancel-button]:hidden"
+		class="h-9 w-full rounded-lg border border-input bg-card pr-10 pl-9 text-base text-foreground outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-muted-foreground/40 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
 		placeholder={label}
 		aria-label={label}
 		enterkeyhint="search"
@@ -28,7 +28,7 @@
 	{#if value}
 		<button
 			type="button"
-			class="absolute top-1/2 right-1 flex size-9 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+			class="absolute top-1/2 right-0.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
 			aria-label={l.L('Borrar la búsqueda', 'Clear search')}
 			onclick={() => ((value = ''), input?.focus())}
 		>

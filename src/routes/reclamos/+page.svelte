@@ -39,7 +39,7 @@
 			<input type="hidden" name="lang" value={ui.lang} />
 			<input type="hidden" name="status" value={data.filters.status} />
 			<div class="relative min-w-0 flex-1">
-				<Search class="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+				<Search class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
 				<input
 					name="search"
 					value={data.filters.search}
@@ -48,10 +48,10 @@
 					enterkeyhint="search"
 					placeholder={t.search}
 					aria-label={t.search}
-					class="h-11 w-full rounded-xl border border-input bg-card pr-4 pl-11 text-base outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-muted-foreground/40 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 sm:text-[15px]"
+					class="h-9 w-full rounded-lg border border-input bg-card pr-3 pl-9 text-base outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-muted-foreground/40 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 sm:text-sm"
 				/>
 			</div>
-			<Button type="submit" class="h-11 rounded-xl px-4">{ui.lang === 'es' ? 'Buscar' : 'Search'}</Button>
+			<Button type="submit" class="tap rounded-lg bg-clip-border px-4">{ui.lang === 'es' ? 'Buscar' : 'Search'}</Button>
 		</form>
 		<nav class="mt-3 flex flex-wrap gap-1.5" aria-label={t.filter}>
 			{#each statuses as option (option.key)}
