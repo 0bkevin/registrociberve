@@ -90,7 +90,7 @@
 								<span class="title">{source.title ?? href ?? l.L('Fuente sin título', 'Untitled source')}</span>
 								<span class="meta">
 									<span class="font-medium text-foreground">{source.publisher_site ?? hostOf(href) ?? l.t.incident.unknown}</span>
-									<span>{sourceTypeLabel(source.source_type, l.lang)}</span>
+									<span class="max-sm:hidden">{sourceTypeLabel(source.source_type, l.lang)}</span>
 									{#if date}<span class="tnum">{date}</span>{/if}
 								</span>
 							</span>
@@ -302,9 +302,29 @@
 			grid-template-columns: 8.75rem minmax(0, 1fr);
 		}
 	}
+	/* On a phone the arrow stands over the chevron, so the title keeps its width. */
 	@media (max-width: 639px) {
+		ol > li + li {
+			border: 0;
+		}
 		.notes {
-			padding-right: 0;
+			padding-inline: 1.75rem 0;
+		}
+		summary {
+			grid-template-columns: 1.25rem minmax(0, 1fr) 1.25rem;
+			column-gap: 0.5rem;
+			padding-block: 0.85rem;
+		}
+		.what {
+			padding-right: 0.5rem;
+		}
+		summary > :global(.chevron) {
+			align-self: end;
+			margin: 0 0 0.1rem 0.2rem;
+		}
+		.leave {
+			top: 0.45rem;
+			right: -0.4rem;
 		}
 	}
 	/* Opens and closes in place where the browser can measure it; elsewhere, at once. */

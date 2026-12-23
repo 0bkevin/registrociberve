@@ -52,6 +52,7 @@
 		lang === 'es'
 			? {
 					trigger: 'Reportar incidente',
+					triggerShort: 'Reportar',
 					title: 'Reportar nuevo incidente',
 					description: 'Hace falta al menos una fuente verificable.',
 					titleLabel: 'Título del incidente',
@@ -75,6 +76,7 @@
 				}
 			: {
 					trigger: 'Report incident',
+					triggerShort: 'Report',
 					title: 'Report a new incident',
 					description: 'At least one verifiable source is required.',
 					titleLabel: 'Incident title',
@@ -248,7 +250,7 @@
 
 <Button type="button" {variant} {size} class={className} onclick={openDialog}>
 	<FilePlus2 class="size-4" />
-	{triggerLabel ?? copy.trigger}
+	{#if triggerLabel}{triggerLabel}{:else}<span class="max-sm:hidden">{copy.trigger}</span><span class="sm:hidden">{copy.triggerShort}</span>{/if}
 </Button>
 
 {#if isDesktop.current}

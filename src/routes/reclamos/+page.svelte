@@ -53,12 +53,12 @@
 			</div>
 			<Button type="submit" class="tap rounded-lg bg-clip-border px-4">{ui.lang === 'es' ? 'Buscar' : 'Search'}</Button>
 		</form>
-		<nav class="mt-3 flex flex-wrap gap-1.5" aria-label={t.filter}>
+		<nav class="mt-3 -mx-5 flex gap-1 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:gap-1.5 sm:px-0" aria-label={t.filter}>
 			{#each statuses as option (option.key)}
 				<a
 					href={href({ status: option.key, page: '1' })}
 					aria-current={data.filters.status === option.key ? 'true' : undefined}
-					class={['tap inline-flex h-9 items-center rounded-full px-3.5 text-sm font-semibold outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring', data.filters.status === option.key ? 'bg-foreground text-background' : 'text-muted-foreground hover:bg-muted hover:text-foreground']}
+					class={['tap inline-flex h-9 shrink-0 items-center rounded-full px-3.5 text-sm font-semibold outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-ring', data.filters.status === option.key ? 'bg-foreground text-background' : 'text-muted-foreground hover:bg-muted hover:text-foreground']}
 				>{option.label}</a>
 			{/each}
 		</nav>
@@ -67,7 +67,7 @@
 	<section class="mx-auto max-w-6xl px-5 pt-10 sm:px-6">
 		<p class="tnum text-lg font-bold tracking-[-0.02em]" aria-live="polite">{t.count(data.total)}</p>
 		{#if data.records.length}
-			<ul class="mt-4 grid gap-2 sm:gap-3.5">
+			<ul class="mt-2 grid sm:mt-4 sm:gap-3.5">
 				{#each data.records as record (record.id)}
 					<li>
 						<!-- Never the registry's ink: these records are outside it. -->
@@ -84,12 +84,12 @@
 								{/if}
 							</span>
 							<span class="body">
-								<span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11.5px] sm:gap-x-3 sm:text-[13px]">
-									<span class="font-semibold">{t[record.registry_status]}</span>
-									<span class="tnum text-muted-foreground">{t.sources(record.evidence_count)}</span>
+								<span class="status flex flex-wrap items-center justify-between gap-x-3 text-[13px]">
+									<span class="sm:font-semibold">{t[record.registry_status]}</span>
+									<span class="tnum text-muted-foreground max-sm:hidden">{t.sources(record.evidence_count)}</span>
 								</span>
 								<h2 class="title">{record.title}</h2>
-								<span class="mt-1.5 block text-[13px] leading-snug font-semibold sm:mt-3 sm:text-sm">{registryReasonLabel(record.registry_reason_code, ui.lang)}</span>
+								<span class="mt-1 block text-[13px] leading-snug max-sm:text-muted-foreground sm:mt-3 sm:text-sm sm:font-semibold">{registryReasonLabel(record.registry_reason_code, ui.lang)}</span>
 								{#if record.registry_reason}<span class="reason">{record.registry_reason}</span>{/if}
 							</span>
 						</a>
@@ -182,6 +182,51 @@
 		letter-spacing: -0.024em;
 		text-wrap: pretty;
 		overflow-wrap: anywhere;
+	}
+	/* On a phone, a plain row like the registry's, without its motif. */
+	@media (max-width: 639px) {
+		.claim,
+		.claim[data-status='pending_verification'] {
+			grid-template-columns: minmax(0, 1fr);
+			border: 0;
+			border-radius: 8px;
+			padding-block: 0.8rem;
+			background: none;
+		}
+		.cover,
+		[data-status='excluded'] .cover {
+			grid-area: 1 / 1;
+			justify-self: start;
+			padding: 0;
+			background: none;
+		}
+		time {
+			display: flex;
+			gap: 0.25rem;
+		}
+		.day,
+		.month {
+			margin: 0;
+			font-size: 13px;
+			font-weight: 500;
+			line-height: 1.5;
+			letter-spacing: 0;
+			color: var(--muted-foreground);
+		}
+		.body {
+			grid-area: 1 / 1;
+			padding: 0;
+		}
+		.status {
+			justify-content: flex-end;
+		}
+		.title {
+			display: block;
+			margin-top: 0.15rem;
+			font-size: 1rem;
+			line-height: 1.35;
+			letter-spacing: -0.015em;
+		}
 	}
 	.claim:focus-visible {
 		box-shadow: 0 0 0 2px var(--ring);

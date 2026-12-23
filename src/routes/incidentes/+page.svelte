@@ -10,6 +10,7 @@
 	import EmptyState from '$lib/components/registry/EmptyState.svelte';
 	import FilterChips, { type FilterChip } from '$lib/components/registry/FilterChips.svelte';
 	import FilterMenu from '$lib/components/registry/FilterMenu.svelte';
+	import FilterSheet, { type SheetGroup } from '$lib/components/registry/FilterSheet.svelte';
 	import IncidentCard from '$lib/components/registry/IncidentCard.svelte';
 	import DirectoryHero from '$lib/components/registry/DirectoryHero.svelte';
 	import EvidenceTabs from '$lib/components/registry/EvidenceTabs.svelte';
@@ -20,7 +21,7 @@
 	import TypeTiles from '$lib/components/registry/TypeTiles.svelte';
 	import YearDots from '$lib/components/registry/YearDots.svelte';
 	import type { IncidentCardData } from '$lib/components/registry/types';
-	import { copy, evidenceLevelLabel, evidenceLevelLetter, formatNumber, sectorLabel, typeLabel } from '$lib/i18n';
+	import { copy, EVIDENCE_LEVELS, evidenceLevelLabel, evidenceLevelLetter, formatNumber, sectorLabel, typeLabel } from '$lib/i18n';
 	import { textLink, ymd } from '$lib/landing/helpers';
 	import { registryCopy } from '$lib/registry';
 	import { buildSeoTitle, createBreadcrumbJsonLd, createItemListJsonLd, localeFor, localizedPath } from '$lib/seo';
@@ -157,6 +158,22 @@
 			}))
 		),
 		...(filters.sources ? [{ key: 'sources', label: td.facets.sources, remove: () => (filters.sources = false) }] : [])
+	]);
+
+	/** Every facet but the year, which the chart above the list filters. */
+	const sheetGroups = $derived<SheetGroup[]>([
+		...(['type', 'evidence', 'sector', 'actor'] as const).map((facet) => ({
+			key: facet,
+			label: td.facets[facet],
+			options: { type: data.typeOptions, evidence: EVIDENCE_LEVELS, sector: data.sectorOptions, actor: data.actorOptions }[facet].map((value) => ({
+				value,
+				label: facet === 'evidence' ? evidenceLevelLabel(value, lang) : labelOf[facet](value),
+				count: facet === 'type' || facet === 'evidence' ? (facetCounts[facet].find((row) => row.value === value)?.count ?? 0) : undefined
+			})),
+			selected: filters[facet],
+			onchange: (values: string[]) => (filters[facet] = values)
+		})),
+		{ key: 'sources', label: L('Fuentes', 'Sources'), options: [{ value: '1', label: td.facets.sources }], selected: filters.sources ? ['1'] : [], onchange: (values) => (filters.sources = values.length > 0) }
 	]);
 
 	// ── Loading ─────────────────────────────────────────────────────────────
@@ -311,32 +328,35 @@
 		{/snippet}
 		{#snippet search()}
 			<div class="flex flex-wrap items-center gap-2">
-				<SearchField bind:value={filters.search} label={td.searchPlaceholder} class="basis-full" />
-				<FilterMenu
-					label={td.facets.sector}
-					options={data.sectorOptions.map((v) => ({ value: v, label: labelOf.sector(v) }))}
-					selected={filters.sector}
-					onchange={(v) => (filters.sector = v)}
-				/>
-				<FilterMenu
-					label={td.facets.actor}
-					options={data.actorOptions.map((v) => ({ value: v, label: v }))}
-					selected={filters.actor}
-					onchange={(v) => (filters.actor = v)}
-				/>
-				<button
-					type="button"
-					aria-pressed={filters.sources}
-					class={['tap h-9 rounded-lg border px-3 text-sm font-medium outline-none transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring', filters.sources ? 'border-brand/50 bg-brand/8 text-foreground' : 'border-input text-foreground/85']}
-					onclick={() => (filters.sources = !filters.sources)}>{td.facets.sources}</button
-				>
+				<SearchField bind:value={filters.search} label={td.searchPlaceholder} class="flex-1 sm:basis-full" />
+				<FilterSheet groups={sheetGroups} results={td.resultCount(total, total)} onclear={clearFilters} />
+				<div class="contents max-sm:hidden">
+					<FilterMenu
+						label={td.facets.sector}
+						options={data.sectorOptions.map((v) => ({ value: v, label: labelOf.sector(v) }))}
+						selected={filters.sector}
+						onchange={(v) => (filters.sector = v)}
+					/>
+					<FilterMenu
+						label={td.facets.actor}
+						options={data.actorOptions.map((v) => ({ value: v, label: v }))}
+						selected={filters.actor}
+						onchange={(v) => (filters.actor = v)}
+					/>
+					<button
+						type="button"
+						aria-pressed={filters.sources}
+						class={['tap h-9 rounded-lg border px-3 text-sm font-medium outline-none transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring', filters.sources ? 'border-brand/50 bg-brand/8 text-foreground' : 'border-input text-foreground/85']}
+						onclick={() => (filters.sources = !filters.sources)}>{td.facets.sources}</button
+					>
+				</div>
 			</div>
 		{/snippet}
 		<!-- The whole registry: every incident is one of these dots. -->
 		<YearDots totals={data.yearTotals} counts={facetCounts.year} selected={filters.year} unit={[L('incidente', 'incident'), L('incidentes', 'incidents')]} ontoggle={(y) => toggle('year', y)} />
 	</DirectoryHero>
 
-	<div class="mx-auto max-w-6xl space-y-2.5 px-5 pt-5 sm:px-6 sm:pt-7">
+	<div class="mx-auto max-w-6xl space-y-2.5 px-6 pt-7 max-sm:hidden">
 		<!-- Every type in the registry, so a tile never disappears while filtering. -->
 		<TypeTiles options={data.typeOptions.map((value) => ({ value, count: facetCounts.type.find((row) => row.value === value)?.count ?? 0 }))} selected={filters.type} ontoggle={(v) => toggle('type', v)} />
 		<EvidenceTabs counts={facetCounts.evidence} selected={filters.evidence} ontoggle={(v) => toggle('evidence', v)} />
@@ -355,7 +375,7 @@
 				<FilterChips {chips} class="max-sm:order-last max-sm:w-full" onclear={clearFilters} />
 			</div>
 			<div class="-mr-2.5 flex items-center">
-				<SelectMenu label={td.show} options={PER_PAGE.map((key) => ({ key, label: key === 'all' ? td.showAll : key }))} bind:value={filters.show} />
+				<div class="max-sm:hidden"><SelectMenu label={td.show} options={PER_PAGE.map((key) => ({ key, label: key === 'all' ? td.showAll : key }))} bind:value={filters.show} /></div>
 				<SelectMenu label={td.sort} options={SORTS.map((key) => ({ key, label: td.sortOptions[key] }))} bind:value={filters.sort} />
 			</div>
 		</div>
@@ -370,7 +390,7 @@
 								{#if group.year}<span class="tnum font-medium text-muted-foreground">{group.year}</span>{/if}
 							</h2>
 						{/if}
-						<ul class="space-y-2 sm:space-y-3.5">
+						<ul class="sm:space-y-3.5">
 							{#each group.items as card (card.id)}
 								<li><IncidentCard incident={card} heading={group.month ? 'h3' : 'h2'} /></li>
 							{/each}
@@ -429,10 +449,16 @@
 		display: flex;
 		align-items: baseline;
 		gap: 0.45rem;
-		margin-bottom: 0.7rem;
+		margin-bottom: 0.25rem;
 		font-size: 1.25rem;
 		font-weight: 700;
 		letter-spacing: -0.03em;
+	}
+	@media (max-width: 639px) {
+		/* The heading has said the year. */
+		.dated :global(.y) {
+			display: none;
+		}
 	}
 	@media (min-width: 640px) {
 		.group-row {

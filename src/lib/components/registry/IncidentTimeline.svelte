@@ -25,11 +25,14 @@
 <ol>
 	{#each days as day, i (i)}
 		<li>
-			<time class="tnum" datetime={day.date ?? undefined}>{formatDate(day.date, l.lang) ?? l.t.recent.undated}</time>
+			<p class="when">
+				<time class="tnum" datetime={day.date ?? undefined}>{formatDate(day.date, l.lang) ?? l.t.recent.undated}</time>
+				{#if day.events.length === 1 && day.events[0].type}<span class="font-semibold text-brand sm:hidden">{eventTypeLabel(day.events[0].type, l.lang)}</span>{/if}
+			</p>
 			<div class="min-w-0 space-y-4">
 				{#each day.events as event, j (j)}
 					<div>
-						{#if event.type}<p class="text-[13px] font-semibold text-brand">{eventTypeLabel(event.type, l.lang)}</p>{/if}
+						{#if event.type}<p class={['text-[13px] font-semibold text-brand', day.events.length === 1 && 'max-sm:hidden']}>{eventTypeLabel(event.type, l.lang)}</p>{/if}
 						<ExpandableText
 							text={event.description ?? l.t.incident.noDescription}
 							lines={4}
@@ -76,8 +79,13 @@
 		width: 1px;
 		background: color-mix(in oklch, var(--brand) 32%, var(--border));
 	}
-	time {
+	.when {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.75rem;
 		font-size: 14px;
+	}
+	time {
 		font-weight: 600;
 		white-space: nowrap;
 	}
