@@ -5,15 +5,14 @@
 	import type { Statistics } from '$lib/server/statistics';
 	import { turnOf } from './findings';
 
-	let { data, onpick }: { data: Statistics; onpick: (filter: ChartFilterMeta) => void } = $props();
+	let { data, height, onpick }: { data: Statistics; height: number; onpick: (filter: ChartFilterMeta) => void } = $props();
 	const l = useLocale();
 
 	const SIDES = ['criminal', 'hacktivist'] as const;
 	const years = $derived(turnOf(data));
-	// Pixels per incident, the same above and below the line.
-	const BARS = 300;
 	const tallest = $derived({ criminal: Math.max(1, ...years.map((y) => y.criminal)), hacktivist: Math.max(1, ...years.map((y) => y.hacktivist)) });
-	const unit = $derived(BARS / (tallest.criminal + tallest.hacktivist));
+	// Pixels per incident, the same above and below the line.
+	const unit = $derived(height / (tallest.criminal + tallest.hacktivist));
 	const room = (side: (typeof SIDES)[number]) => `calc(${tallest[side] * unit}px + 1.4rem)`;
 	const names = $derived({ criminal: l.L('Criminales', 'Criminals'), hacktivist: l.L('Hacktivistas', 'Hacktivists') });
 	const incidents = (n: number) => `${l.fmt(n)} ${n === 1 ? l.L('incidente', 'incident') : l.L('incidentes', 'incidents')}`;

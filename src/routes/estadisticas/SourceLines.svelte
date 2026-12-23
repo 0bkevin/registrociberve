@@ -6,16 +6,15 @@
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import type { SourceTrend } from './figures';
 
-	let { trend }: { trend: SourceTrend } = $props();
+	let { trend, height }: { trend: SourceTrend; height: number } = $props();
 	const l = useLocale();
 
-	const HEIGHT = 288;
 	const [first, last] = $derived([trend.years[0], trend.years[trend.years.length - 1]]);
 	const x = (year: number) => ((year - first) / Math.max(1, last - first)) * 100;
 	const y = (share: number) => (1 - share) * 100;
 	// Names sit at the end of their line, pushed apart where lines end close together.
 	const ends = $derived.by(() => {
-		const gap = (38 / HEIGHT) * 100;
+		const gap = (38 / height) * 100;
 		const rows = trend.lines.map((line) => ({ line, at: y(line.shares[line.shares.length - 1]) })).sort((a, b) => a.at - b.at);
 		for (let i = 1; i < rows.length; i++) rows[i].at = Math.max(rows[i].at, rows[i - 1].at + gap);
 		const over = (rows[rows.length - 1]?.at ?? 0) - 100;
@@ -26,7 +25,7 @@
 	let focus = $state<string | null>(null);
 </script>
 
-<div class="chart" data-frame style="--height: {HEIGHT}px">
+<div class="chart" data-frame style="--height: {height}px">
 	<div class="plot">
 		{#each [1, 0.5, 0] as tick (tick)}<span class="grid tnum" style="top: {y(tick)}%"><span>{pct(tick)}</span></span>{/each}
 		<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">

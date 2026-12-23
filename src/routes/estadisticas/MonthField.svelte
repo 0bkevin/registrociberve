@@ -1,24 +1,30 @@
 <script lang="ts">
 	/**
 	 * The page's opening figure: every incident is a dot in the year, or the
-	 * month, it happened, inked by how well it is evidenced. A column filters the
-	 * page to its period.
+	 * month, it happened, inked by how well it is evidenced. A column filters by
+	 * its period.
 	 */
 	import type { Snippet } from 'svelte';
 
 	import { EVIDENCE_LEVELS, evidenceLevelLabel } from '$lib/i18n';
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import type { Statistics } from '$lib/server/statistics';
-	import { levelsText, tally } from './findings';
+	import { levelsText, tally, unitOf } from './findings';
 
 	type Incident = Statistics['incidents'][number];
 
 	let {
 		incidents,
+		view = $bindable(''),
+		expanded = false,
 		actions,
 		onpick
 	}: {
 		incidents: Incident[];
+		/** The unit chosen, "month" or "year"; empty until one is. */
+		view?: string;
+		/** On its own, under a title that already names it. */
+		expanded?: boolean;
 		actions?: Snippet;
 		onpick: (from: string, to: string) => void;
 	} = $props();
@@ -29,8 +35,7 @@
 	/** Months fit two years; beyond that, the view keeps the latest ones. */
 	const MONTHS = 24;
 	const dates = $derived(incidents.flatMap((i) => i.date ?? []).sort());
-	let choice = $state<'month' | 'year' | null>(null);
-	const unit = $derived(choice ?? (dates[0]?.slice(0, 4) === dates.at(-1)?.slice(0, 4) ? 'month' : 'year'));
+	const unit = $derived(view === 'month' || view === 'year' ? view : unitOf(incidents));
 
 	const rank = (i: Incident) => EVIDENCE_LEVELS.findIndex((level) => level === i.level);
 	const grouped = $derived.by(() => {
@@ -90,14 +95,16 @@
 	<span class="hero-grain pointer-events-none absolute inset-0" aria-hidden="true"></span>
 	<header class="relative flex items-center justify-between gap-x-4">
 		<div class="min-w-0">
-			<h3 class="text-[17px] leading-snug font-bold tracking-[-0.02em]">
-				{unit === 'month' ? l.L('Incidentes por mes', 'Incidents by month') : l.L('Incidentes por año', 'Incidents by year')}
-			</h3>
+			{#if !expanded}
+				<h3 class="text-[17px] leading-snug font-bold tracking-[-0.02em]">
+					{unit === 'month' ? l.L('Incidentes por mes', 'Incidents by month') : l.L('Incidentes por año', 'Incidents by year')}
+				</h3>
+			{/if}
 		</div>
 		<div class="flex shrink-0 items-center gap-1.5">
 			<div class="flex rounded-[10px] bg-muted p-[3px] text-[13px] font-semibold" role="group" aria-label={l.L('Agrupar por', 'Group by')}>
 					{#each ['year', 'month'] as const as u (u)}
-						<button type="button" class="unit" aria-pressed={unit === u} onclick={() => ((choice = u), (focus = null))}>{u === 'month' ? l.L('Mes', 'Month') : l.L('Año', 'Year')}</button>
+						<button type="button" class="unit" aria-pressed={unit === u} onclick={() => ((view = u), (focus = null))}>{u === 'month' ? l.L('Mes', 'Month') : l.L('Año', 'Year')}</button>
 					{/each}
 			</div>
 			{@render actions?.()}
@@ -114,7 +121,7 @@
 		{/if}
 	</p>
 
-	<div class="columns" data-frame data-unit={unit} style="--n: {columns.length}" role="group" aria-label={l.L('Incidentes por periodo', 'Incidents by period')}>
+	<div class="columns" class:expanded data-frame data-unit={unit} style="--n: {columns.length}" role="group" aria-label={l.L('Incidentes por periodo', 'Incidents by period')}>
 		{#each columns as c, i (c.key)}
 			<button
 				type="button"
@@ -136,7 +143,7 @@
 		{/each}
 	</div>
 	{#if unit === 'month'}
-		<div class="years" style="--n: {columns.length}" aria-hidden="true">
+		<div class="years" class:expanded style="--n: {columns.length}" aria-hidden="true">
 			{#each columns as c, i (c.key)}{#if c.first}<span class="tnum" style="grid-column-start: {i + 1}">{c.year}</span>{/if}{/each}
 		</div>
 	{/if}
@@ -283,6 +290,15 @@
 		}
 		.column {
 			min-height: 14.5rem;
+		}
+		.expanded {
+			grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+		}
+		.expanded[data-unit='year'] {
+			--dot: 8px;
+		}
+		.expanded .column {
+			min-height: 18rem;
 		}
 	}
 </style>

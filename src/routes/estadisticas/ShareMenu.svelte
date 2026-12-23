@@ -12,8 +12,7 @@
 	type Props = {
 		lang: Lang;
 		onCopyLink: () => Promise<void> | void;
-		/** Omit for figures without an image. */
-		onCopyImage?: () => Promise<void> | void;
+		onCopyImage: () => Promise<void> | void;
 		onDownload: () => void;
 		class?: string;
 	};
@@ -25,8 +24,8 @@
 	let busy = $state(false);
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
-	async function run(fn?: () => Promise<void> | void) {
-		if (!fn || busy) return;
+	async function run(fn: () => Promise<void> | void) {
+		if (busy) return;
 		busy = true;
 		try {
 			await fn();
@@ -70,12 +69,10 @@
 				<Link class="size-3.5" />
 				{es ? 'Copiar enlace' : 'Copy link'}
 			</DropdownMenu.Item>
-			{#if onCopyImage}
-				<DropdownMenu.Item class={itemClass} onSelect={() => run(onCopyImage)}>
-					<ImageDown class="size-3.5" />
-					{es ? 'Copiar imagen' : 'Copy image'}
-				</DropdownMenu.Item>
-			{/if}
+			<DropdownMenu.Item class={itemClass} onSelect={() => run(onCopyImage)}>
+				<ImageDown class="size-3.5" />
+				{es ? 'Copiar imagen' : 'Copy image'}
+			</DropdownMenu.Item>
 			<DropdownMenu.Item class={itemClass} onSelect={() => run(onDownload)}>
 				<Table2 class="size-3.5" />
 				{es ? 'Descargar datos (CSV)' : 'Download data (CSV)'}

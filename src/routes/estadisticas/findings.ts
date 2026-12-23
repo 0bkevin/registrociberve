@@ -373,6 +373,8 @@ export function yearsOf(incidents: { date: string | null }[]) {
 	const first = Math.min(...all);
 	return Array.from({ length: Math.max(...all) - first + 1 }, (_, i) => String(first + i));
 }
+/** The unit the registry's timeline opens with: a single year reads better by month. */
+export const unitOf = (incidents: { date: string | null }[]) => (yearsOf(incidents).length > 1 ? 'year' : 'month');
 export const inYear = (data: Statistics, year: string) => data.incidents.filter((i) => i.date?.startsWith(year));
 
 export const turnOf = (data: Statistics) =>

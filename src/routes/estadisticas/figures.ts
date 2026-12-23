@@ -9,10 +9,12 @@ import { bandsBetween, horizontalBar, mix, shareLines, stackedBars, type ChartFi
 import { actorTypeLabel, assetTypeLabel, EVIDENCE_LEVELS, evidenceLevelLabel, formatNumber, sectorLabel, typeLabel } from '$lib/i18n';
 import { localizedPath } from '$lib/seo';
 import type { Statistics } from '$lib/server/statistics';
+import { ATTACK_VERSION } from '$lib/taxonomy/crosswalks';
 import type { Lang } from '$lib/ui';
 import { sourceCategoryLabel, type FacetParam } from './facets';
-import { ENOUGH, findingsOf, inYear, levelsByType, monthsOf, officialByType, percent, sectorsOf, sidesOf, splitOf, tally, turnOf, yearsOf } from './findings';
+import { ENOUGH, findingsOf, inYear, levelsByType, monthsOf, officialByType, percent, sectorsOf, sidesOf, splitOf, tally, turnOf, unitOf, yearsOf } from './findings';
 import { DIMS, flowOf, NONE, REST, type ActorView, type Dim } from './flow';
+import type { FigureName } from './names';
 import type { RankRow } from './RankBars.svelte';
 import type { TimelineRow } from './Timelines.svelte';
 import type { YearRow } from './YearGrid.svelte';
@@ -23,9 +25,16 @@ export type Figure = {
 	imageTitle?: string;
 	/** What it says, in a sentence; also printed under the shared image. */
 	finding?: string;
-	option?: (tokens: ChartTokens) => EChartsOption;
+	/** What it takes to read it right. */
+	note?: string;
+	/** What to keep in mind about its data; the page says it once for the whole chapter. */
+	caveat?: string;
+	/** With these filters there is nothing to draw. */
+	empty?: boolean;
+	/** The view is the one chosen in the figure itself, when it has several. */
+	option: (tokens: ChartTokens, view: string) => EChartsOption;
 	/** Its data, with a header row. */
-	table: () => (string | number)[][];
+	table: (view: string) => (string | number)[][];
 };
 
 export const by = (param: FacetParam, value: string): ChartFilterMeta => ({ filters: [{ param, values: [value] }] });
@@ -104,6 +113,10 @@ export function rowsOf(data: Statistics, lang: Lang) {
 	};
 }
 
+const actorView = (view: string): ActorView => (view === 'name' ? 'name' : 'kind');
+/** A band keeps the color of who is behind it, also when it stands for a single actor. */
+export const actorKind = (data: Statistics, key: string, view: ActorView) => (view === 'kind' || key === REST ? key : (data.byAttacker.find((a) => a.label === key)?.actor_type ?? key));
+
 /** What a name in the flow reads as. */
 export function flowLabel(dim: Dim, key: string, view: ActorView, lang: Lang) {
 	const L = (es: string, en: string) => (lang === 'es' ? es : en);
@@ -116,6 +129,7 @@ export function flowLabel(dim: Dim, key: string, view: ActorView, lang: Lang) {
 	return kinds[key] ?? actorTypeLabel(key, lang);
 }
 
+export type Drawn = ReturnType<typeof figuresOf>;
 export function figuresOf(data: Statistics, lang: Lang) {
 	const L = (es: string, en: string) => (lang === 'es' ? es : en);
 	const fmt = (n: number) => formatNumber(n, lang);
@@ -171,20 +185,54 @@ export function figuresOf(data: Statistics, lang: Lang) {
 	const [criminals, hacktivists] = [L('Criminales', 'Criminals'), L('Hacktivistas', 'Hacktivists')];
 	const [state, companies] = [L('Estado', 'State'), L('Empresas privadas', 'Private companies')];
 
-	const figures = {
+	/** The timeline's columns, by the unit it shows. */
+	const periodsOf = (view: string) =>
+		(view || unitOf(data.incidents)) === 'month'
+			? monthsOf(data).map(({ month }) => ({ name: month, levels: tally(data.incidents.filter((i) => i.date?.startsWith(month)), (i) => i.level) }))
+			: years.map((name, i) => ({ name, levels: levelsOfYear[i] }));
+	const quarters = L('Cada círculo es un trimestre.', 'Each circle is a quarter.');
+	const { with_actor, self_claimed } = data.attribution;
+	const attribution = self_claimed
+		? L(
+				`Atribuir es difícil: en ${fmt(self_claimed)} de los ${fmt(with_actor)} incidentes con un actor señalado, la base es lo que el propio actor afirmó.`,
+				`Attribution is hard: in ${fmt(self_claimed)} of the ${fmt(with_actor)} incidents with a named actor, the basis is the actor’s own claim.`
+			)
+		: '';
+	const ofType = (kind: string) => data.byActorType.filter((r) => r.actor_type === kind).reduce((n, r) => n + r.count, 0);
+	const [unknownActors, stateActors] = [ofType('unknown'), ofType('state_linked')];
+	const theft = findings.theft();
+	const theftRows = [
+		{ label: L('Robo reclamado', 'Claimed theft'), value: theft.claims },
+		{ label: L('De ellos, confirmado', 'Of them, confirmed'), value: theft.proven }
+	];
+	const statements = L('Que no conste un comunicado no prueba que no exista.', 'No statement on record does not prove there was none.');
+
+	const figures: Record<FigureName, Figure> = {
 		activity: {
-			title: L('Incidentes por año y nivel de evidencia', 'Incidents by year and evidence level'),
+			title: L('Incidentes por fecha y nivel de evidencia', 'Incidents by date and evidence level'),
 			finding: findings.activity(),
-			option: (tokens) => stackedBars(years, levelSeries(levelsOfYear, tokens), tokens, fmt),
-			table: () => [[year, ...levelNames], ...years.map((y, i) => [y, ...EVIDENCE_LEVELS.map((level) => levelsOfYear[i].get(level) ?? 0)])]
+			caveat: L(
+				'El registro solo recoge lo que se hace público. Más registros en un año no significa necesariamente más ataques.',
+				'The registry only holds what becomes public. More records in a year do not necessarily mean more attacks.'
+			),
+			option: (tokens, view) => {
+				const periods = periodsOf(view);
+				return stackedBars(periods.map((p) => p.name), levelSeries(periods.map((p) => p.levels), tokens), tokens, fmt);
+			},
+			table: (view) => {
+				const periods = periodsOf(view);
+				return [[periods[0]?.name.length === 7 ? L('Mes', 'Month') : year, ...levelNames], ...periods.map((p) => [p.name, ...EVIDENCE_LEVELS.map((level) => p.levels.get(level) ?? 0)])];
+			}
 		},
 		peaks: {
+			empty: !monthsOf(data).length,
 			title: L('Los meses que sobresalen', 'The months that stand out'),
 			finding: findings.peaks(),
 			option: (tokens) => stackedBars(monthsOf(data).map((m) => m.month), [{ name: count, color: tokens.brand, values: monthsOf(data).map((m) => m.count) }], tokens, fmt),
 			table: () => [[L('Mes', 'Month'), count], ...monthsOf(data).map((m) => [m.month, m.count])]
 		},
 		types: {
+			empty: !rows.types.length,
 			title: L('Tipos de incidente, año por año', 'Incident types, year by year'),
 			imageTitle: L('Incidentes por tipo', 'Incidents by type'),
 			finding: findings.types(),
@@ -192,14 +240,17 @@ export function figuresOf(data: Statistics, lang: Lang) {
 			table: byYear(type, rows.types)
 		},
 		sectors: {
+			empty: !rows.sectors.length,
 			title: L('Sectores afectados, año por año', 'Affected sectors, year by year'),
 			imageTitle: L('Incidentes por sector', 'Incidents by sector'),
 			finding: findings.targets(),
 			option: totals(rows.sectors),
 			table: byYear(sector, rows.sectors)
 		},
-		sides: { title: L('Qué le hacen al Estado y qué a las empresas', 'What is done to the State and what to companies'), finding: findings.sides(), option: opposite(state, companies, sides), table: twoSided(state, companies, sides) },
+		sides: { empty: !sides.rows.length, title: L('Qué le hacen al Estado y qué a las empresas', 'What is done to the State and what to companies'), finding: findings.sides(), option: opposite(state, companies, sides), table: twoSided(state, companies, sides) },
 		victims: {
+			empty: !rows.victims.length,
+			note: quarters,
 			title: L('Quiénes han sido atacados más veces', 'Who has been attacked most often'),
 			finding: findings.repeats(),
 			option: ranking(rows.victims),
@@ -207,12 +258,14 @@ export function figuresOf(data: Statistics, lang: Lang) {
 		},
 		// The id it had before, so that links already shared keep leading to it.
 		sankey: {
+			caveat: attribution,
 			title: L('Del actor al incidente', 'From actor to incident'),
 			finding: findings.actors(),
-			option: (tokens) => {
-				const { nodes, paths } = flowOf(data, 'kind');
+			option: (tokens, chosen) => {
+				const view = actorView(chosen);
+				const { nodes, paths } = flowOf(data, view);
 				const tone = (key: string) =>
-					({ criminal: tokens.brand, hacktivist: greys(tokens), unknown: mix(tokens.brand, tokens.card, 0.45), state_linked: mix(tokens.brand, tokens.card, 0.45) })[key] ?? mix(tokens.foreground, tokens.card, 0.72);
+					({ criminal: tokens.brand, hacktivist: greys(tokens), unknown: mix(tokens.brand, tokens.card, 0.45), state_linked: mix(tokens.brand, tokens.card, 0.45) })[actorKind(data, key, view)] ?? mix(tokens.foreground, tokens.card, 0.72);
 				// The image has a single row of bands per pair of nodes, in the color of its actor on the first step.
 				const pairs = new Map<string, { source: string; target: string; value: number; color: string }>();
 				for (const p of paths)
@@ -223,14 +276,25 @@ export function figuresOf(data: Statistics, lang: Lang) {
 						else pairs.set(`${source}>${target}`, { source, target, value: p.count, color: from === 'actor' ? tone(p.actor) : mix(tokens.foreground, tokens.card, 0.6) });
 					}
 				return bandsBetween(
-					DIMS.flatMap((dim) => nodes[dim].map((n) => ({ name: `${dim}|${n.key}`, label: `${flowLabel(dim, n.key, 'kind', lang)} ${fmt(n.count)}`, color: dim === 'actor' ? tone(n.key) : tokens.foreground }))),
+					DIMS.flatMap((dim) => nodes[dim].map((n) => ({ name: `${dim}|${n.key}`, label: `${flowLabel(dim, n.key, view, lang)} ${fmt(n.count)}`, color: dim === 'actor' ? tone(n.key) : tokens.foreground }))),
 					[...pairs.values()],
 					tokens
 				);
 			},
-			table: () => [[L('Tipo de actor', 'Kind of actor'), sector, type, count], ...flowOf(data, 'kind').paths.map((p) => [...DIMS.map((dim) => flowLabel(dim, p[dim], 'kind', lang)), p.count])]
+			table: (chosen) => {
+				const view = actorView(chosen);
+				return [[view === 'kind' ? L('Tipo de actor', 'Kind of actor') : 'Actor', sector, type, count], ...flowOf(data, view).paths.map((p) => [...DIMS.map((dim) => flowLabel(dim, p[dim], view, lang)), p.count])];
+			}
 		},
 		turn: {
+			empty: !split.rows.length,
+			note:
+				unknownActors || stateActors
+					? L(
+							`No incluye a los actores de tipo desconocido (${fmt(unknownActors)} incidentes) ni a los vinculados a un Estado (${fmt(stateActors)}).`,
+							`It leaves out actors of unknown type (${fmt(unknownActors)} incidents) and state-linked ones (${fmt(stateActors)}).`
+						)
+					: '',
 			title: L('Criminales y hacktivistas, año por año', 'Criminals and hacktivists, year by year'),
 			finding: findings.turn(),
 			option: (tokens) =>
@@ -246,8 +310,8 @@ export function figuresOf(data: Statistics, lang: Lang) {
 				),
 			table: () => [[year, criminals, hacktivists], ...turnOf(data).map((y) => [y.year, y.criminal, y.hacktivist])]
 		},
-		actorTypes: { title: L('Qué hacen los criminales y qué hacen los hacktivistas', 'What criminals do and what hacktivists do'), option: opposite(criminals, hacktivists, split), table: twoSided(criminals, hacktivists, split) },
-		actors: { title: L('Cuándo actuaron los más activos', 'When the most active ones acted'), finding: findings.newcomers(), option: ranking(rows.actors), table: byMonth('Actor', rows.actors) },
+		actorTypes: { empty: !split.rows.length, title: L('Qué hacen los criminales y qué hacen los hacktivistas', 'What criminals do and what hacktivists do'), option: opposite(criminals, hacktivists, split), table: twoSided(criminals, hacktivists, split) },
+		actors: { empty: !rows.actors.length, note: quarters, title: L('Cuándo actuaron los más activos', 'When the most active ones acted'), finding: findings.newcomers(), option: ranking(rows.actors), table: byMonth('Actor', rows.actors) },
 		evidenceLevels: {
 			title: L('Nivel de evidencia por tipo de incidente', 'Evidence level by incident type'),
 			finding: findings.evidence(),
@@ -258,6 +322,7 @@ export function figuresOf(data: Statistics, lang: Lang) {
 			table: () => [[type, ...levelNames], ...levelsByType(data).map((row) => [typeLabel(row.type, lang), ...EVIDENCE_LEVELS.map((level) => row.levels.get(level) ?? 0)])]
 		},
 		levelYears: {
+			note: L('Un incidente reciente todavía puede confirmarse más adelante.', 'A recent incident may still be confirmed later on.'),
 			title: L('Cuánto se confirma cada año', 'How much is confirmed each year'),
 			finding: findings.levelTrend(),
 			option: (tokens) => stackedBars(years, levelSeries(levelsOfYear, tokens, true), tokens, (n) => `${n}%`, { max: 100 }),
@@ -265,15 +330,17 @@ export function figuresOf(data: Statistics, lang: Lang) {
 		},
 		theft: {
 			title: L('Robo de datos: reclamado y confirmado', 'Data theft: claimed and confirmed'),
-			table: () => {
-				const { claims, proven } = findings.theft();
-				return [[L('Robo de datos', 'Data theft'), count], [L('Reclamado', 'Claimed'), claims], [L('De ellos, confirmado', 'Of them, confirmed'), proven]];
-			}
+			finding: theft.text,
+			empty: !theft.claims,
+			option: ranking(theftRows),
+			table: listed(L('Robo de datos', 'Data theft'), theftRows)
 		},
-		responseTypes: { title: L('Comunicados oficiales por tipo de incidente', 'Official statements by incident type'), finding: findings.response(), option: rates(rows.officialByType), table: rated(type, rows.officialByType) },
-		response: { title: L('Comunicados oficiales por sector', 'Official statements by sector'), option: rates(rows.officialBySector), table: rated(sector, rows.officialBySector) },
-		sourceMix: { title: L('De dónde vienen las fuentes', 'Where the sources come from'), finding: findings.sources(), option: ranking(rows.sources), table: listed(L('Categoría', 'Category'), rows.sources, L('Fuentes', 'Sources')) },
+		responseTypes: { empty: !rows.officialByType.length, caveat: statements, title: L('Comunicados oficiales por tipo de incidente', 'Official statements by incident type'), finding: findings.response(), option: rates(rows.officialByType), table: rated(type, rows.officialByType) },
+		response: { empty: !rows.officialBySector.length, note: L(`Solo sectores con ${ENOUGH} incidentes o más.`, `Only sectors with ${ENOUGH} incidents or more.`), caveat: statements, title: L('Comunicados oficiales por sector', 'Official statements by sector'), option: rates(rows.officialBySector), table: rated(sector, rows.officialBySector) },
+		sourceMix: { empty: !rows.sources.length, title: L('De dónde vienen las fuentes', 'Where the sources come from'), finding: findings.sources(), option: ranking(rows.sources), table: listed(L('Categoría', 'Category'), rows.sources, L('Fuentes', 'Sources')) },
 		sourceYears: {
+			empty: trend.years.length < 2,
+			note: L('Depende también de qué fuentes se revisan para el registro en cada época.', 'It also depends on which sources are reviewed for the registry in each period.'),
 			title: L('Quién documenta los incidentes, año por año', 'Who documents the incidents, year by year'),
 			finding: findings.sourceTrend(),
 			option: (tokens) =>
@@ -288,16 +355,21 @@ export function figuresOf(data: Statistics, lang: Lang) {
 				),
 			table: () => [[year, ...trend.lines.map((line) => `${line.label} (%)`)], ...trend.years.map((y, i) => [y, ...trend.lines.map((line) => Math.round(line.shares[i] * 100))])]
 		},
-		assets: { title: L('Qué fue atacado', 'What was attacked'), option: ranking(rows.assets), table: listed(L('Activo', 'Asset'), rows.assets) },
+		assets: { empty: !rows.assets.length, title: L('Qué fue atacado', 'What was attacked'), option: ranking(rows.assets), table: listed(L('Activo', 'Asset'), rows.assets) },
 		techniques: {
+			empty: !data.topAttackTechniques.length,
+			caveat: L(
+				`MITRE ATT&CK Enterprise v${ATTACK_VERSION}, con sus nombres oficiales. Una técnica se registra solo cuando una fuente describe el método.`,
+				`MITRE ATT&CK Enterprise v${ATTACK_VERSION}, with its official names. A technique is recorded only when a source describes the method.`
+			),
 			title: L('Técnicas de ataque (MITRE ATT&CK)', 'Attack techniques (MITRE ATT&CK)'),
 			finding: findings.technical(),
 			option: ranking(data.topAttackTechniques.map((t) => ({ label: t.attack_name, value: t.count }))),
 			table: () => [['ID', L('Técnica', 'Technique'), count], ...data.topAttackTechniques.map((t) => [t.attack_id, t.attack_name, t.count])]
 		}
-	} satisfies Record<string, Figure>;
+	};
 
-	return { figures, findings, rows, split, sides, trend };
+	return { data, figures, findings, rows, split, sides, trend };
 }
 
 /** Colors nobody will see: the table only reads the values. */

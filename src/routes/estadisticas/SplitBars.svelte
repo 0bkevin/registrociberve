@@ -3,10 +3,11 @@
 	 * Two sides back to back on one scale, type by type, ordered from what leans
 	 * most to the left to what leans most to the right.
 	 */
-	import type { ChartFilterMeta } from '$lib/components/charts/statsOptions';
+	import type { ChartFilterMeta, Row } from '$lib/components/charts/statsOptions';
 	import { typeLabel } from '$lib/i18n';
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import type { Split } from './findings';
+	import { steadyRows } from './steady';
 
 	const SIDES = ['left', 'right'] as const;
 	type Side = { name: string; hint: string; filter: { param: string; values: string[] } };
@@ -14,11 +15,18 @@
 	let {
 		split,
 		heads,
+		isOn,
 		onpick
-	}: { split: Split; heads: Record<(typeof SIDES)[number], Side>; onpick: (filter: ChartFilterMeta) => void } = $props();
+	}: { split: Split; heads: Record<(typeof SIDES)[number], Side>; isOn: (row: Row) => boolean; onpick: (row: Row) => void } = $props();
 	const l = useLocale();
 
-	const max = $derived(Math.max(1, ...split.rows.flatMap((row) => [row.left, row.right])));
+	const rowOf = (type: string, side: (typeof SIDES)[number]): Row => {
+		const filter: ChartFilterMeta = { filters: [heads[side].filter, { param: 'type', values: [type] }] };
+		return { label: type, value: 0, filter };
+	};
+	const steady = steadyRows<Split['rows'][number]>((row) => row.type, (row) => ({ ...row, left: 0, right: 0 }));
+	const list = $derived(steady(split.rows, (row) => SIDES.some((side) => isOn(rowOf(row.type, side)))));
+	const max = $derived(Math.max(1, ...[...list.full, ...list.rows].flatMap((row) => [row.left, row.right])));
 	const incidents = (n: number) => `${l.fmt(n)} ${n === 1 ? l.L('incidente', 'incident') : l.L('incidentes', 'incidents')}`;
 </script>
 
@@ -29,17 +37,19 @@
 			<p class="text-[13px] text-muted-foreground">{heads[side].hint}</p>
 		</div>
 	{/each}
-	{#each split.rows as row (row.type)}
+	{#each list.rows as row (row.type)}
 		<p class="name">{typeLabel(row.type, l.lang)}</p>
 		{#each SIDES as side (side)}
 			{@const n = row[side]}
+			{@const on = isOn(rowOf(row.type, side))}
 			<button
 				type="button"
 				class="side"
 				data-side={side}
-				disabled={!n}
+				disabled={!n && !on}
+				aria-pressed={on}
 				aria-label="{heads[side].name}, {typeLabel(row.type, l.lang)}: {incidents(n)}"
-				onclick={() => onpick({ filters: [heads[side].filter, { param: 'type', values: [row.type] }] })}
+				onclick={() => onpick(rowOf(row.type, side))}
 			>
 				<span class="bar" style="--share: {n / max}"></span>
 				<span class="value tnum">{l.fmt(n)}</span>

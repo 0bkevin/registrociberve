@@ -1,0 +1,161 @@
+<script lang="ts">
+	/**
+	 * One of the page's figures, by name: what it says, what it draws and its
+	 * actions. The page shows all of them and the expanded view one on its own,
+	 * larger and with every row, each with whatever it is filtered by.
+	 */
+	import { Maximize2 } from '@lucide/svelte';
+	import { innerHeight } from 'svelte/reactivity/window';
+
+	import { useLocale } from '$lib/landing/locale.svelte';
+	import EvidenceBars from './EvidenceBars.svelte';
+	import FigureHead from './FigureHead.svelte';
+	import { flowLabel, type Drawn } from './figures';
+	import { STATE_ORGS } from './findings';
+	import FlowBands from './FlowBands.svelte';
+	import LevelYears from './LevelYears.svelte';
+	import MonthField from './MonthField.svelte';
+	import MonthPeaks from './MonthPeaks.svelte';
+	import type { FigureName } from './names';
+	import RankBars from './RankBars.svelte';
+	import { isOn as isRowOn, listOf, withFilter, withRow, type Selection } from './selection';
+	import ShareFigure from './ShareFigure.svelte';
+	import SourceLines from './SourceLines.svelte';
+	import SplitBars from './SplitBars.svelte';
+	import TechniqueList from './TechniqueList.svelte';
+	import TheftClaims from './TheftClaims.svelte';
+	import Timelines from './Timelines.svelte';
+	import type { ChartFilterMeta, Row } from '$lib/components/charts/statsOptions';
+	import YearGrid from './YearGrid.svelte';
+	import YearTurn from './YearTurn.svelte';
+
+	let {
+		name,
+		drawn,
+		selection,
+		finding,
+		view = $bindable(''),
+		onselect,
+		onexpand
+	}: {
+		name: FigureName;
+		drawn: Drawn;
+		selection: Selection;
+		/** Instead of its own, or none when what surrounds it says it already. */
+		finding?: string;
+		/** The view chosen in the figure itself, when it has several. */
+		view?: string;
+		onselect: (selection: Selection) => void;
+		/** Without it, the figure is the expanded one. */
+		onexpand?: (view: string) => void;
+	} = $props();
+	const l = useLocale();
+
+	const expanded = $derived(!onexpand);
+	const figure = $derived(drawn.figures[name]);
+	const { data, findings, rows, split, sides, trend } = $derived(drawn);
+	const total = $derived(data.summary.total_incidents);
+
+	const isOn = (row: Row) => isRowOn(selection, row);
+	const pick = (filter: ChartFilterMeta) => onselect(withFilter(selection, filter));
+	const pickRow = (row: Row) => onselect(withRow(selection, row));
+	const pickRange = (from: string, to: string) => pick({ range: { from, to } });
+
+	/** Fills the window it is expanded in, less what goes around the drawing, without being stretched or squeezed. */
+	const tall = (height: number, around: number) => (expanded ? Math.min(height * 1.7, Math.max(height * 0.8, (innerHeight.current ?? 0) * 0.94 - 290 - around)) : height);
+	const limit = (rows: number) => (expanded ? Infinity : rows);
+</script>
+
+{#snippet actions()}
+	{#if onexpand}
+		<div class="flex shrink-0 items-center">
+			<ShareFigure {name} {drawn} {selection} {view} />
+			<button
+				type="button"
+				class="tap flex size-8 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+				aria-haspopup="dialog"
+				aria-label="{l.L('Ampliar', 'Expand')}: {figure.title}"
+				title={l.L('Ampliar gráfico', 'Expand chart')}
+				onclick={() => onexpand(view)}
+			>
+				<Maximize2 class="size-4" aria-hidden="true" />
+			</button>
+		</div>
+	{/if}
+{/snippet}
+
+<figure id={expanded ? undefined : `figura-${name}`} class={{ beside: name === 'sides' && !expanded }} data-frame>
+	{#if name === 'activity'}
+		<MonthField incidents={data.incidents} {expanded} {actions} bind:view onpick={pickRange} />
+	{:else if name === 'theft'}
+		<TheftClaims {...findings.theft()} {expanded} {actions} />
+	{:else}
+		{#if !expanded}
+			<div class="mb-5"><FigureHead title={figure.title} finding={finding ?? figure.finding} note={figure.note} {actions} /></div>
+		{/if}
+		{#if name === 'peaks'}
+			<MonthPeaks {data} height={expanded ? tall(256, 200) : undefined} onpick={pickRange} />
+		{:else if name === 'types'}
+			<YearGrid rows={rows.types} param="type" {total} active={listOf(selection, 'type')} onpick={pick} />
+		{:else if name === 'sectors'}
+			<YearGrid rows={rows.sectors} param="sector" {total} active={listOf(selection, 'sector')} onpick={pick} />
+		{:else if name === 'sides'}
+			<SplitBars
+				split={sides}
+				heads={{
+					left: { name: l.L('Estado', 'State'), hint: l.L('Organismos y empresas públicas', 'Public bodies and companies'), filter: { param: 'org', values: STATE_ORGS } },
+					right: { name: l.L('Empresas', 'Companies'), hint: l.L('Privadas', 'Private'), filter: { param: 'org', values: ['private'] } }
+				}}
+				{isOn}
+				onpick={pickRow}
+			/>
+		{:else if name === 'victims' || name === 'actors'}
+			<Timelines rows={rows[name]} limit={limit(8)} {isOn} onpick={pickRow} />
+		{:else if name === 'sankey'}
+			<FlowBands {data} {expanded} height={tall(560, 80)} label={(dim, key, by) => flowLabel(dim, key, by, l.lang)} bind:view onpick={pick} />
+		{:else if name === 'turn'}
+			<YearTurn {data} height={tall(300, 90)} onpick={pick} />
+		{:else if name === 'actorTypes'}
+			<SplitBars
+				{split}
+				heads={{
+					left: { name: l.L('Criminales', 'Criminals'), hint: l.L('Buscan dinero', 'After money'), filter: { param: 'actor_type', values: ['criminal'] } },
+					right: { name: l.L('Hacktivistas', 'Hacktivists'), hint: l.L('Defienden una causa', 'Defending a cause'), filter: { param: 'actor_type', values: ['hacktivist'] } }
+				}}
+				{isOn}
+				onpick={pickRow}
+			/>
+		{:else if name === 'evidenceLevels'}
+			<EvidenceBars {data} {isOn} onpick={pick} />
+		{:else if name === 'levelYears'}
+			<LevelYears {data} height={tall(240, 120)} onpick={pickRange} />
+		{:else if name === 'responseTypes'}
+			<RankBars rows={rows.officialByType} {isOn} onpick={pickRow} />
+		{:else if name === 'response'}
+			<RankBars rows={rows.officialBySector} {isOn} onpick={pickRow} />
+		{:else if name === 'sourceMix'}
+			<RankBars rows={rows.sources} total={data.summary.total_sources} {isOn} onpick={pickRow} />
+		{:else if name === 'sourceYears'}
+			<SourceLines {trend} height={tall(288, 90)} />
+		{:else if name === 'assets'}
+			<RankBars rows={rows.assets} {total} limit={limit(6)} {isOn} onpick={pickRow} />
+		{:else if name === 'techniques'}
+			<TechniqueList rows={data.topAttackTechniques} limit={limit(8)} {isOn} onpick={pickRow} />
+		{/if}
+	{/if}
+</figure>
+
+<style>
+	figure {
+		min-width: 0;
+		scroll-margin-top: 5rem;
+	}
+	/* The words on the left and the figure on the right, when there is room. */
+	@media (min-width: 1024px) {
+		.beside {
+			display: grid;
+			grid-template-columns: 19rem minmax(0, 1fr);
+			gap: 5rem;
+		}
+	}
+</style>

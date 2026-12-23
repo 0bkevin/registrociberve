@@ -4,13 +4,13 @@
 
 	import { useLocale } from '$lib/landing/locale.svelte';
 
-	let { claims, proven, text, actions }: { claims: number; proven: number; text: string; actions?: Snippet } = $props();
+	let { claims, proven, text, expanded = false, actions }: { claims: number; proven: number; text: string; expanded?: boolean; actions?: Snippet } = $props();
 	const l = useLocale();
 </script>
 
 <div class="wine-field relative overflow-hidden rounded-[18px] p-5 sm:p-8">
 	<span class="hero-grain pointer-events-none absolute inset-0" aria-hidden="true"></span>
-	<div class="relative grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14">
+	<div class={['relative grid gap-6', !expanded && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14']}>
 		<div class="flex items-start justify-between gap-3">
 			<div>
 				<h3 class="text-xl leading-snug font-bold tracking-[-0.025em] text-pretty sm:text-2xl">{text}</h3>
@@ -18,7 +18,7 @@
 			{@render actions?.()}
 		</div>
 		<div>
-			<div class="dots" aria-hidden="true">{#each { length: claims }, i (i)}<i class:proven={i < proven}></i>{/each}</div>
+			<div class="dots" class:expanded aria-hidden="true">{#each { length: claims }, i (i)}<i class:proven={i < proven}></i>{/each}</div>
 			<ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-muted-foreground">
 				<li class="flex items-center gap-1.5"><i class="proven" aria-hidden="true"></i>{l.L('Robo confirmado', 'Confirmed theft')}</li>
 				<li class="flex items-center gap-1.5"><i aria-hidden="true"></i>{l.L('Solo reclamado', 'Only claimed')}</li>
@@ -48,6 +48,13 @@
 		.dots i {
 			width: 16px;
 			height: 16px;
+		}
+		.expanded {
+			gap: 9px;
+		}
+		.expanded i {
+			width: 26px;
+			height: 26px;
 		}
 	}
 </style>

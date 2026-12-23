@@ -1,5 +1,5 @@
 <script lang="ts">
-	/** A figure's title, what it says, how to read it when that needs telling, and its actions. */
+	/** A figure's title, what it says, what it takes to read it right, and its actions. */
 	import type { Snippet } from 'svelte';
 
 	let { title, finding = '', note = '', actions }: { title: string; finding?: string; note?: string; actions?: Snippet } = $props();

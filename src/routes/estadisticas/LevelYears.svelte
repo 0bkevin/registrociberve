@@ -5,7 +5,7 @@
 	import type { Statistics } from '$lib/server/statistics';
 	import { ENOUGH, inYear, levelsText, percent, tally, yearsOf } from './findings';
 
-	let { data, onpick }: { data: Statistics; onpick: (from: string, to: string) => void } = $props();
+	let { data, height, onpick }: { data: Statistics; height: number; onpick: (from: string, to: string) => void } = $props();
 	const l = useLocale();
 
 	const years = $derived(
@@ -24,7 +24,7 @@
 <p class="reading">
 	{#if at?.count}<span class="font-semibold text-foreground">{at.year}:</span> {levelsText(at.levels, EVIDENCE_LEVELS, l.lang)}{/if}
 </p>
-<div class="years" data-frame style="--n: {years.length}">
+<div class="years" data-frame style="--n: {years.length}; --height: {height}px">
 	{#each years as y (y.year)}
 		{@const confirmed = y.levels.get('confirmed') ?? 0}
 		<button
@@ -83,7 +83,7 @@
 	.column {
 		position: relative;
 		display: flex;
-		height: 15rem;
+		height: var(--height);
 		flex-direction: column;
 		gap: 2px;
 	}

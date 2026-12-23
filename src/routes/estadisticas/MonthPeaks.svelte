@@ -12,7 +12,7 @@
 	import type { Statistics } from '$lib/server/statistics';
 	import { monthsOf, peaksOf } from './findings';
 
-	let { data, onpick }: { data: Statistics; onpick: (from: string, to: string) => void } = $props();
+	let { data, height, onpick }: { data: Statistics; height?: number; onpick: (from: string, to: string) => void } = $props();
 	const l = useLocale();
 
 	const months = $derived(monthsOf(data));
@@ -36,7 +36,7 @@
 	{#if at}<span class="font-semibold text-foreground">{name(at.month)}:</span> {incidents(at.count)}{/if}
 </p>
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div class="months" style="--n: {months.length}" aria-hidden="true">
+<div class="months" style:--n={months.length} style:height={height && `${height}px`} aria-hidden="true">
 	{#each months as m, i (m.month)}
 		{@const peak = peaks.findIndex((p) => p.month === m.month)}
 		<span class={['month', { peak: peak >= 0, on: focus === m.month }]} onpointerenter={() => (focus = m.month)} onpointerleave={() => (focus = null)} onclick={() => m.count && pick(m.month)}>
@@ -96,7 +96,7 @@
 		cursor: pointer;
 	}
 	i {
-		width: max(1.5px, 100% - 1px);
+		width: clamp(1.5px, 100% - 1px, 3rem);
 		height: calc(var(--share) * 100%);
 		border-radius: 2px 2px 0 0;
 		background: color-mix(in oklch, var(--brand) 45%, var(--background));

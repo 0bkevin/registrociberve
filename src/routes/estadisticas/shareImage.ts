@@ -11,6 +11,8 @@ export type ShareCardInput = {
 	chartDataUrl: string;
 	title: string;
 	rangeLabel: string;
+	/** What the figure is filtered by besides its range, in words. */
+	filters: string[];
 	footnote: string;
 	/** Deep link encoded in the QR and printed under the footnote. */
 	url: string;
@@ -55,6 +57,14 @@ function wrapText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number,
 	return lines;
 }
 
+/** The text, cut with an ellipsis where it stops fitting. */
+function fit(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
+	if (ctx.measureText(text).width <= maxWidth) return text;
+	let end = text.length;
+	while (end && ctx.measureText(`${text.slice(0, end)}…`).width > maxWidth) end--;
+	return `${text.slice(0, end).trimEnd()}…`;
+}
+
 export async function composeShareImage(input: ShareCardInput): Promise<Blob> {
 	const W = 1200;
 	const H = 675;
@@ -90,6 +100,10 @@ export async function composeShareImage(input: ShareCardInput): Promise<Blob> {
 	ctx.font = font(500, 15);
 	ctx.fillStyle = T.muted;
 	ctx.fillText(input.rangeLabel, W - PAD - ctx.measureText(input.rangeLabel).width, 60);
+	// A filtered figure says so, or its numbers would pass for the whole registry's.
+	const filters = fit(ctx, input.filters.join(' · '), W - PAD * 2);
+	ctx.fillStyle = T.foreground;
+	ctx.fillText(filters, W - PAD - ctx.measureText(filters).width, 82);
 
 	// Chart title.
 	ctx.font = font(650, 30);
@@ -123,7 +137,7 @@ export async function composeShareImage(input: ShareCardInput): Promise<Blob> {
 	lines.forEach((line, i) => ctx.fillText(line, PAD, fy + 34 + i * 22));
 	ctx.font = font(550, 13);
 	ctx.fillStyle = T.brand;
-	ctx.fillText(input.url, PAD, fy + 34 + lines.length * 22 + 8);
+	ctx.fillText(fit(ctx, input.url, textMax), PAD, fy + 34 + lines.length * 22 + 8);
 
 	// QR always renders wine-on-white (scanners want dark-on-light), floated on
 	// a white card so it stays scannable on the dark theme too.

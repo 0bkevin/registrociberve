@@ -9,25 +9,35 @@
 	import type { ChartFilterMeta } from '$lib/components/charts/statsOptions';
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import type { Statistics } from '$lib/server/statistics';
+	import { actorKind } from './figures';
 	import { DIMS, NONE, REST, flowOf, layoutFlow, type ActorView, type Dim, type FlowPath } from './flow';
 
 	let {
 		data,
 		label,
+		view: chosen = $bindable(''),
+		height,
+		expanded = false,
 		onpick
 	}: {
 		data: Statistics;
+		/** The first column chosen, "kind" or "name" of the actor. */
+		view?: string;
+		/** Of the three columns together. */
+		height: number;
+		/** On its own, with its own filters. */
+		expanded?: boolean;
 		label: (dim: Dim, key: string, view: ActorView) => string;
 		onpick: (filter: ChartFilterMeta) => void;
 	} = $props();
 	const l = useLocale();
 
-	let view = $state<ActorView>('kind');
+	const view = $derived<ActorView>(chosen === 'name' ? 'name' : 'kind');
 	const flow = $derived(flowOf(data, view));
 	const wide = new MediaQuery('(min-width: 900px)', true);
 	const panels = $derived(
 		wide.current
-			? [{ dims: [...DIMS], height: 560, ...layoutFlow(flow, [...DIMS], { height: 560, gap: 6, slot: 24, node: 9 }) }]
+			? [{ dims: [...DIMS], height, ...layoutFlow(flow, [...DIMS], { height, gap: 6, slot: 24, node: 9 }) }]
 			: ([['actor', 'sector'], ['sector', 'type']] satisfies Dim[][]).map((dims) => ({ dims, height: 520, ...layoutFlow(flow, dims, { height: 520, gap: 4, slot: 36, node: 22 }) }))
 	);
 	const heads = $derived({ actor: l.L('Quién', 'Who'), sector: l.L('A quién', 'To whom'), type: l.L('Qué pasó', 'What happened') });
@@ -65,20 +75,20 @@
 	const pinnedFilter = $derived(pinned && filterOf(pinned));
 
 	/** A band keeps the color of who is behind it. */
-	const toneOf = (key: string) => (view === 'kind' || key === REST ? key : (data.byAttacker.find((a) => a.label === key)?.actor_type ?? key));
+	const toneOf = (key: string) => actorKind(data, key, view);
 	const incidents = (n: number) => `${l.fmt(n)} ${n === 1 ? l.L('incidente', 'incident') : l.L('incidentes', 'incidents')}`;
 </script>
 
 <div class="bar">
 	<div class="views" role="group" aria-label={l.L('Primera columna', 'First column')}>
 		{#each ['kind', 'name'] as const as v (v)}
-			<button type="button" class="view" aria-pressed={view === v} onclick={() => ((view = v), (pinned = null))}>{v === 'kind' ? l.L('Tipo de actor', 'Kind of actor') : l.L('Actores más activos', 'Most active actors')}</button>
+			<button type="button" class="view" aria-pressed={view === v} onclick={() => ((chosen = v), (pinned = null))}>{v === 'kind' ? l.L('Tipo de actor', 'Kind of actor') : l.L('Actores más activos', 'Most active actors')}</button>
 		{/each}
 	</div>
 	<p class="reading" aria-live="polite">
 		{#if reading}
 			<strong>{reading.name}</strong>: {incidents(reading.count)}{#if reading.top.length}. {l.L('Sobre todo', 'Mostly')} {reading.top.join(l.L(/^h?i/i.test(reading.top[1] ?? '') ? ' e ' : ' y ', ' and '))}{/if}.
-			{#if pinnedFilter && picked === pinned}<button type="button" class="filter" onclick={() => onpick(pinnedFilter)}>{l.L('Filtrar la página', 'Filter the page')}</button>{/if}
+			{#if pinnedFilter && picked === pinned}<button type="button" class="filter" onclick={() => onpick(pinnedFilter)}>{expanded ? l.L('Filtrar el gráfico', 'Filter the chart') : l.L('Filtrar la página', 'Filter the page')}</button>{/if}
 		{:else if largest}
 			{l.L('El grupo más grande', 'The largest group')}: {inline('actor', largest.actor)} {l.L('contra', 'against')} {inline('sector', largest.sector)}, {inline('type', largest.type)} ({incidents(largest.count)}).
 		{/if}
