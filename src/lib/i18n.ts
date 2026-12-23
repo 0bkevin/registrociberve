@@ -893,7 +893,7 @@ const es: Dict = {
 			'El registro usa fuentes públicas. Cuando la evidencia es insuficiente, el campo queda como desconocido o con baja confianza.',
 			'El nivel de evidencia describe las fuentes públicas disponibles, no la verdad técnica del incidente. Un reconocimiento oficial confirma que la víctima o la autoridad admite el hecho, no su causa ni su autoría.',
 			'Las técnicas ATT&CK sólo se registran cuando una fuente describe el método. Su ausencia no significa que no se haya usado.',
-			'Los activos, las técnicas, las campañas, los efectos secundarios y las cantidades de datos se codificaron con modelos de inteligencia artificial, con validación automática de cada cita textual y una adjudicación documentada que también hizo una inteligencia artificial. La fiabilidad entre codificadores humanos todavía no se ha medido.',
+			'El tipo, el nivel de evidencia, el origen de las fuentes, la atribución, los activos, las técnicas, las campañas, los efectos secundarios y las cantidades de datos se asignaron o revisaron con modelos de inteligencia artificial, que también decidieron los casos dudosos. Las citas de los activos, las técnicas, los efectos secundarios y las cantidades se comprueban de forma automática contra el texto guardado. No se ha medido la fiabilidad entre codificadores humanos.',
 			'La atribución se mantiene separada del incidente. Un reclamo del actor, una declaración de la víctima y una evaluación técnica conservan pesos probatorios distintos.'
 		],
 		exportsTitle: 'Datos abiertos y exportación',
@@ -1507,7 +1507,7 @@ const en: Dict = {
 			'The registry uses public sources. When evidence is insufficient, the field remains unknown or low confidence.',
 			'The evidence level describes the public sources available, not the technical truth of the incident. An official acknowledgement confirms that the victim or authority admits the event, not its cause or attribution.',
 			'ATT&CK techniques are recorded only when a source describes the method. Their absence does not mean none was used.',
-			'Assets, techniques, campaigns, secondary effects, and amounts of data were coded with artificial intelligence models, with automatic validation of every verbatim quote and a documented adjudication, also made by artificial intelligence. Reliability between human coders has not yet been measured.',
+			'Type, evidence level, source origin, attribution, assets, techniques, campaigns, secondary effects, and amounts of data were assigned or reviewed with artificial intelligence models, which also decided the doubtful cases. The quotes behind assets, techniques, secondary effects, and amounts are checked automatically against the stored text. Reliability between human coders has not been measured.',
 			'Attribution remains separate from the incident. An actor claim, a victim statement, and a technical assessment carry different evidentiary weight.'
 		],
 		exportsTitle: 'Open data and exports',
