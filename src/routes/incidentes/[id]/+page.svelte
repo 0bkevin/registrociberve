@@ -866,7 +866,7 @@
 													<a href={attackTechniqueUrl(technique.attack_id)} target="_blank" rel="noopener noreferrer" class="font-semibold text-foreground outline-none hover:text-brand focus-visible:underline">{technique.attack_name}<ArrowUpRight class="ml-1 inline size-3.5 text-brand" aria-hidden="true" /></a>
 													<p class="mt-0.5 text-[13px] text-muted-foreground">{t.incident.tactic}: {attackTacticLabel(technique.tactic, lang)} · {analysisLabels.confidence}: {confidenceLabel(technique.confidence_level, lang).toLowerCase()}</p>
 													<blockquote class="mt-2 text-[15px] leading-relaxed text-foreground/85"><span class="sr-only">{t.incident.recordedExcerpt}:</span>“{technique.evidence_quote}”</blockquote>
-													{#if techSource && technique.source_id}<a href={`#source-${technique.source_id}`} class="cite mt-1.5 inline-block text-[13px]">{t.incident.evidenceSourceLabel} {techSource}</a>{/if}
+													{#if techSource && technique.source_id}<a href={`#source-${technique.source_id}`} class="cite tap mt-1.5 inline-block text-[13px]">{t.incident.evidenceSourceLabel} {techSource}</a>{/if}
 												</div>
 											</li>
 										{/each}
@@ -884,7 +884,7 @@
 				{#if hasTarget}
 					<section>
 						<h2>{t.incident.target}</h2>
-						<svelte:element this={victimHref ? 'a' : 'p'} href={victimHref} class="name">{record.victim.name}</svelte:element>
+						<svelte:element this={victimHref ? 'a' : 'p'} href={victimHref} class="name tap">{record.victim.name}</svelte:element>
 						<ProfileList class="mt-2" max={3} moreLabel={t.incident.showMore} lessLabel={t.incident.showLess} rows={targetRows} />
 						{#if victimWebsiteHref || victimSocialLinks.length > 0}
 							<div class="mt-1.5 -ml-2 flex flex-wrap items-center gap-0.5">
@@ -902,7 +902,7 @@
 				{#if hasAttribution}
 					<section>
 						<h2>{L('Atribución', 'Attribution')}</h2>
-						<svelte:element this={attackerHref ? 'a' : 'p'} href={attackerHref} class="name">{record.attacker.name ?? L('Sin actor identificado', 'No identified actor')}</svelte:element>
+						<svelte:element this={attackerHref ? 'a' : 'p'} href={attackerHref} class="name tap">{record.attacker.name ?? L('Sin actor identificado', 'No identified actor')}</svelte:element>
 						{#if record.attacker.aliases.length > 0}<p class="mt-0.5 text-[13px] text-pretty text-muted-foreground">{L('También', 'Also')} {record.attacker.aliases.join(', ')}</p>{/if}
 						{#if attributionText}
 							<ExpandableText

@@ -179,7 +179,7 @@
 						<div>
 							<dt>
 								<TypeGlyph type={TYPE_ORDER[i]} class="w-12 shrink-0 text-brand" />
-								<a href={localizedPath(`/incidentes?type=${TYPE_ORDER[i]}`, ui.lang)} class="underline-offset-4 outline-none hover:text-brand hover:underline focus-visible:text-brand focus-visible:underline">{row.category}</a>
+								<a href={localizedPath(`/incidentes?type=${TYPE_ORDER[i]}`, ui.lang)} class="tap underline-offset-4 outline-none hover:text-brand hover:underline focus-visible:text-brand focus-visible:underline">{row.category}</a>
 							</dt>
 							<dd>{row.meaning}</dd>
 						</div>

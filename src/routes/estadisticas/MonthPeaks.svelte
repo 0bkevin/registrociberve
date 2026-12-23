@@ -60,7 +60,7 @@
 				<button type="button" onclick={() => pick(peak.month)} onpointerenter={() => (focus = peak.month)} onpointerleave={() => (focus = null)}>{name(peak.month)}</button>
 				<p class="tnum">{incidents(peak.count)}{#if peak.actor}{l.L('; ', '; ')}{l.L(`${peak.actor.name} aparece en ${l.fmt(peak.actor.count)}`, `${peak.actor.name} appears in ${l.fmt(peak.actor.count)}`)}{/if}.<span data-screen>{' '}{l.L('Sobre todo', 'Mostly')} {typeLabel(peak.type, l.lang).toLocaleLowerCase(l.locale)}.</span></p>
 				{#if peak.campaign}
-					<a data-screen href={localizedPath(`/campanas/${peak.campaign.id}`, l.lang)}>{l.L('Campaña', 'Campaign')}: {peak.campaign.name} <ArrowRight class="inline size-3.5" aria-hidden="true" /></a>
+					<a data-screen class="tap" href={localizedPath(`/campanas/${peak.campaign.id}`, l.lang)}>{l.L('Campaña', 'Campaign')}: {peak.campaign.name} <ArrowRight class="inline size-3.5" aria-hidden="true" /></a>
 				{/if}
 			</div>
 		</li>
