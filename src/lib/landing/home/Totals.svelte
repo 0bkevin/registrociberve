@@ -21,10 +21,10 @@
 	});
 	const last12Count = $derived(data.incidents.filter((it) => (monthIndex(it.date) ?? -1) >= recentFrom).length);
 	const sectorCount = $derived(
-		new Set(data.incidents.map((it) => it.sector).filter((s) => s && s !== 'unknown' && s !== 'other')).size
+		data.bySector.filter((s) => s.label && s.label !== 'unknown' && s.label !== 'other').length
 	);
 	const attributedShare = $derived(
-		data.incidents.filter((it) => it.actor_id && it.actor_type !== 'unknown').length / totalInc
+		data.incidents.filter((it) => it.actor_id).length / totalInc
 	);
 	const medianSources = $derived.by(() => {
 		const xs = data.incidents.map((i) => i.sources).sort((a, b) => a - b);

@@ -49,6 +49,7 @@ export type RegistryIncident = {
 	critical_service_impact: string | null;
 	affected_scope: string | null;
 	org_type: string | null;
+	org_types: string[];
 	criticality: string | null;
 	public_service: boolean | null;
 	actor_type: string | null;
@@ -85,6 +86,7 @@ export type RegistryActor = {
 	count: number;
 	first: string | null;
 	last: string | null;
+	incident_ids: string[];
 };
 
 export type RegistryTarget = {
