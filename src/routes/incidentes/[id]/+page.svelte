@@ -26,6 +26,8 @@
 	import type { ExposureBasis, ExposureUnit } from '$lib/exposure';
 	import { textLink } from '$lib/landing/helpers';
 	import { safeExternalUrl } from '$lib/security/url';
+	import type { RecordCard } from '$lib/share/RecordShareCard.svelte';
+	import { cleanShareText, compactShareText } from '$lib/share/recordShareContent';
 	import { attackTechniqueUrl } from '$lib/taxonomy/crosswalks';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import {
@@ -195,12 +197,8 @@
 				review_recommendation: string | null;
 			};
 			share_stats: {
-				registry_total: number;
-				same_type_count: number;
-				same_year_count: number | null;
 				actor_incident_count: number | null;
 				victim_incident_count: number | null;
-				yearly_counts: { label: string; value: number; highlight: boolean }[];
 			};
 		};
 	};
@@ -440,48 +438,37 @@
 		...(record.impact.affected_people_count == null ? [] : [{ n: record.impact.affected_people_count, label: shareLabels.peopleAffected, source: null, doubtful: false }])
 	]);
 
-	// The single documented figure that defines this incident: exposed data by its
-	// strongest basis, then affected people, then the claim itself. Not registry-wide stats, this record.
-	const shareHighlight = $derived.by(() => {
-		if (outsideRegistry) return { variant: 'statement' as const, label: registry[record.incident.registry_status], note: registryReasonLabel(record.incident.registry_reason_code, lang), context: registry.outside };
-		const type = typeLabel(record.incident.incident_type, lang);
-		const same = record.share_stats.same_type_count;
-		const context =
-			same > 1
-				? lang === 'es'
-					? `1 de ${fmtNum(same)} registros de ${type.toLowerCase()}`
-					: `1 of ${fmtNum(same)} ${type.toLowerCase()} records`
-				: null;
-		const descriptors = impactDetails.map((item) => technicalDescriptorLabel(item, lang)).filter(Boolean).slice(0, 4).join(' · ') || null;
-		const figureNote = record.impact.impact_summary ?? descriptors;
-
-		const amount = amounts.find((a) => !a.doubtful);
-		if (amount) return { variant: 'figure' as const, label: amount.label, value: fmtNum(amount.n), note: figureNote, context };
-		// No documented figure: set the impact statement instead of repeating the type.
-		const statement = record.impact.impact_summary ?? descriptors;
-		if (statement) {
-			return { variant: 'statement' as const, label: shareLabels.documentedImpact, note: statement, context };
-		}
-		return null;
+	const shareFigure = $derived(amounts.find((a) => !a.doubtful));
+	const shareImpact = $derived(
+		record.impact.impact_summary ?? (impactDetails.map((item) => technicalDescriptorLabel(item, lang)).filter(Boolean).slice(0, 4).join(' · ') || null)
+	);
+	const shareFacts = $derived([
+		`${typeLabel(record.incident.incident_type, lang)} · ${evidenceLevelLetter(record.incident.evidence_level)} ${evidenceLevelLabel(record.incident.evidence_level, lang)} · ${incidentDateLabel}`,
+		outsideRegistry
+			? `${registry[record.incident.registry_status]}: ${registryReasonLabel(record.incident.registry_reason_code, lang)}`
+			: shareFigure || shareImpact
+				? `${shareFigure?.label ?? shareLabels.documentedImpact}: ${[shareFigure && fmtNum(shareFigure.n), compactShareText(cleanShareText(shareImpact), 110)].filter(Boolean).join(' · ')}`
+				: null,
+		`${shareLabels.target}: ${compactShareText(record.victim.name ?? t.recent.unknownTarget, 58)} · ${shareLabels.actor}: ${compactShareText(record.attacker.name ?? t.recent.unknownActor, 58)}`
+	]);
+	const shareCard = $derived<RecordCard>({
+		kind: 'incident',
+		incident: {
+			id: record.incident.id,
+			title: shareTitle,
+			description: record.incident.short_description,
+			type: record.incident.incident_type,
+			evidence: record.incident.evidence_level,
+			date: incidentDate,
+			sources: sourceCount,
+			victim: { name: record.victim.name, logo: record.victim.logo_path, more: additionalVictims.length },
+			actor: { name: record.attacker.name, logo: record.attacker.logo_path, more: additionalAttackers.length }
+		},
+		figure: shareFigure ? { value: fmtNum(shareFigure.n), label: shareFigure.label } : null,
+		outside: outsideRegistry
+			? { status: registry[record.incident.registry_status], reason: registryReasonLabel(record.incident.registry_reason_code, lang), note: registry.outside }
+			: null
 	});
-	const shareImage = $derived.by(() => ({
-		lang,
-		kind: outsideRegistry ? registry[record.incident.registry_status] : (lang === 'es' ? 'Incidente' : 'Incident'),
-		eyebrow: `${typeLabel(record.incident.incident_type, lang)} · ${evidenceLevelLetter(record.incident.evidence_level)} ${evidenceLevelLabel(record.incident.evidence_level, lang)} · ${incidentDateLabel}`,
-		title: shareTitle,
-		description: record.incident.short_description,
-		metrics: [
-			{ label: shareLabels.target, value: record.victim.name ?? t.recent.unknownTarget, strong: true, logo: record.victim.logo_path },
-			{ label: shareLabels.actor, value: record.attacker.name ?? t.recent.unknownActor, logo: record.attacker.logo_path },
-			{ label: shareLabels.type, value: typeLabel(record.incident.incident_type, lang) },
-			{ label: shareLabels.sources, value: fmtNum(sourceCount) }
-		],
-		highlight: shareHighlight,
-		footnote:
-			outsideRegistry ? registry.outside : lang === 'es'
-				? `Compilado desde ${t.recent.sourceCount(sourceCount)}. Registro de ${fmtNum(record.share_stats.registry_total)} incidentes documentados.`
-				: `Compiled from ${t.recent.sourceCount(sourceCount)}. Registry of ${fmtNum(record.share_stats.registry_total)} documented incidents.`
-	}));
 	const incidentStructuredData = $derived.by<JsonLd[]>(() => {
 		const about: JsonLd[] = [
 			{ '@type': 'Thing', name: typeLabel(record.incident.incident_type, lang) }
@@ -598,7 +585,7 @@
 		{#snippet actions()}
 			<div class="flex shrink-0 items-center gap-2">
 				<CiteRecord title={shareTitle} url={shareUrl} />
-				<RecordShareMenu {lang} title={shareTitle} text={seoDescription} url={shareUrl} image={shareImage} />
+				<RecordShareMenu {lang} title={shareTitle} text={seoDescription} url={shareUrl} facts={shareFacts} card={shareCard} />
 			</div>
 		{/snippet}
 		{#snippet art()}

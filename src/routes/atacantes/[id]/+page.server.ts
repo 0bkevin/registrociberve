@@ -33,8 +33,6 @@ type AttackerRecord = {
 	};
 	share_stats: {
 		registry_total: number;
-		actor_total: number;
-		rank: number | null;
 	};
 	incidents: {
 		id: string;
@@ -125,24 +123,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				WHERE ia_list.attacker_id = a.id
 			) incidents ON true
 			LEFT JOIN LATERAL (
-				WITH actor_counts AS (
-					SELECT
-						rank_actor.id,
-						count(DISTINCT rank_link.incident_id)::int AS incident_count
-					FROM attackers rank_actor
-					JOIN registry_incident_attackers rank_link ON rank_link.attacker_id = rank_actor.id
-					GROUP BY rank_actor.id
-				),
-				ranked AS (
-					SELECT
-						id,
-						dense_rank() OVER (ORDER BY incident_count DESC) AS rank
-					FROM actor_counts
-				)
 				SELECT jsonb_build_object(
-					'registry_total', (SELECT count(*)::int FROM main_registry_incidents),
-					'actor_total', (SELECT count(DISTINCT attacker_id)::int FROM registry_incident_attackers),
-					'rank', (SELECT rank::int FROM ranked WHERE ranked.id = a.id)
+					'registry_total', (SELECT count(*)::int FROM main_registry_incidents)
 				) AS stats
 			) share ON true
 			WHERE a.id = ${params.id}

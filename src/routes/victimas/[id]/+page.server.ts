@@ -35,8 +35,6 @@ type VictimRecord = {
 	};
 	share_stats: {
 		registry_total: number;
-		victim_total: number;
-		rank: number | null;
 	};
 	incidents: {
 		id: string;
@@ -125,24 +123,8 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 				WHERE iv_list.victim_id = v.id
 			) incidents ON true
 			LEFT JOIN LATERAL (
-				WITH victim_counts AS (
-					SELECT
-						rank_victim.id,
-						count(DISTINCT rank_link.incident_id)::int AS incident_count
-					FROM victims rank_victim
-					JOIN registry_incident_victims rank_link ON rank_link.victim_id = rank_victim.id
-					GROUP BY rank_victim.id
-				),
-				ranked AS (
-					SELECT
-						id,
-						dense_rank() OVER (ORDER BY incident_count DESC) AS rank
-					FROM victim_counts
-				)
 				SELECT jsonb_build_object(
-					'registry_total', (SELECT count(*)::int FROM main_registry_incidents),
-					'victim_total', (SELECT count(DISTINCT victim_id)::int FROM registry_incident_victims),
-					'rank', (SELECT rank::int FROM ranked WHERE ranked.id = v.id)
+					'registry_total', (SELECT count(*)::int FROM main_registry_incidents)
 				) AS stats
 			) share ON true
 			WHERE v.id = ${params.id}

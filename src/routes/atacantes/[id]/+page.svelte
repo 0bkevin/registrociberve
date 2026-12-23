@@ -16,6 +16,7 @@
 	import { LINKED_FACETS, LINKED_SORTS } from '$lib/components/registry/LinkedIncidents.svelte';
 	import RecordHero from '$lib/components/registry/RecordHero.svelte';
 	import type { IncidentCardData } from '$lib/components/registry/types';
+	import type { RecordCard } from '$lib/share/RecordShareCard.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { actorFormLabel, actorTypeLabel, copy, motivationLabel, technicalDescriptorLabel } from '$lib/i18n';
 	import {
@@ -32,8 +33,6 @@
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
-
-	type Incident = PageData['record']['incidents'][number];
 
 	const ui = getContext<UIState>(UI_CONTEXT);
 	const lang = $derived(ui.lang);
@@ -67,28 +66,6 @@
 	const nf = $derived(new Intl.NumberFormat(lang === 'es' ? 'es-VE' : 'en-US'));
 	const fmtNum = (value: number) => nf.format(value);
 	const yearOf = (date: string | null | undefined) => date?.slice(0, 4) ?? null;
-	function countByLabel<T>(items: T[], getLabel: (item: T) => string | null | undefined, limit = 5) {
-		const counts = new Map<string, { label: string; value: number }>();
-		for (const item of items) {
-			const label = getLabel(item)?.trim();
-			if (!label) continue;
-			const key = label.toLocaleLowerCase();
-			const current = counts.get(key);
-			counts.set(key, { label: current?.label ?? label, value: (current?.value ?? 0) + 1 });
-		}
-		return [...counts.values()].sort((a, b) => b.value - a.value || a.label.localeCompare(b.label)).slice(0, limit);
-	}
-	function yearlyItems(items: Incident[]) {
-		return countByLabel(items, (incident) => yearOf(incident.incident_date), 16).sort(
-			(a, b) => Number(a.label) - Number(b.label)
-		);
-	}
-
-	const lede = $derived(
-		attacker.summary ?? (attacker.actor_type ? actorTypeLabel(attacker.actor_type, lang) : null)
-	);
-	const malware = $derived(attacker.malware_family ?? attacker.malware_type);
-
 	// The full known-TTP arrays, not just the first element: dedupe case-insensitively
 	// and render every recorded value as a chip so nothing is hidden behind [0].
 	const dedupeList = (values: string[]) => {
@@ -115,28 +92,6 @@
 		if (first && last && first !== last) return `${first}-${last}`;
 		return first ?? last ?? t.recent.undated;
 	});
-	const rankText = $derived(
-		record.share_stats.rank
-			? `#${fmtNum(record.share_stats.rank)} / ${fmtNum(record.share_stats.actor_total)}`
-			: null
-	);
-	const actorYearItems = $derived(yearlyItems(uniqueIncidents));
-	const topVictimItems = $derived(
-		data.targets.slice(0, 5).map((target) => ({ label: target.name, value: target.count }))
-	);
-	// The yearly series of the share image. The year series is continuous and starts at the actor's first
-	// active year (its first recorded incident), running through the last, so the
-	// timeline begins when the actor first appears; quiet years in between are zero.
-	const yearSeries = $derived.by(() => {
-		if (actorYearItems.length === 0) return [];
-		const counts = new Map(actorYearItems.map((item) => [Number(item.label), item.value]));
-		const years = [...counts.keys()];
-		const min = Math.min(...years);
-		const max = Math.max(...years);
-		const out: { label: string; count: number }[] = [];
-		for (let year = min; year <= max; year++) out.push({ label: String(year), count: counts.get(year) ?? 0 });
-		return out;
-	});
 	const seoIncidentCount = $derived.by(() => {
 		if (lang === 'es') {
 			return summary.incident_count === 1
@@ -160,16 +115,9 @@
 	const shareUrl = $derived(localizedUrl(canonicalPath, page.url.origin, lang));
 	const shareTitle = $derived(attacker.name ?? t.recent.unknownActor);
 	const shareLabels = $derived({
-		incidents: t.incident.statIncidents,
-		confirmed: t.incident.confirmedCount,
-		rank: lang === 'es' ? 'Rango' : 'Rank',
-		malware: 'Malware',
 		actorForm: lang === 'es' ? 'Forma del actor' : 'Actor form',
 		motivation: lang === 'es' ? 'Motivación' : 'Motivation',
-		firstSeen: lang === 'es' ? 'Primer registro' : 'First seen',
-		active: lang === 'es' ? 'Activo' : 'Active',
-		yearly: lang === 'es' ? 'Incidentes por año' : 'Incidents by year',
-		topTargets: lang === 'es' ? 'Objetivos principales' : 'Top targets'
+		active: lang === 'es' ? 'Activo' : 'Active'
 	});
 	// A field nobody has established says nothing: only what is known is listed.
 	const profile = $derived([
@@ -184,75 +132,22 @@
 			{ label: profileLabels.variants, items: variantChips.map((item) => descriptorLabel(item, lang)) }
 		].filter((group) => group.items.length > 0)
 	);
-	// Malware family only earns a metric slot when it adds information: many groups
-	// name their strain after themselves, so drop it when it just echoes the name.
-	const shareMalware = $derived(
-		malware && malware.toLocaleLowerCase() !== (attacker.name ?? '').toLocaleLowerCase()
-			? malware
-			: null
+	const shareCounts = $derived(
+		`${t.incident.statIncidents}: ${fmtNum(summary.incident_count)} / ${fmtNum(record.share_stats.registry_total)} · ${t.incident.confirmedCount}: ${fmtNum(summary.confirmed_count)}`
 	);
-	// Lollipop timeline points; the peak year is highlighted (latest on a tie) so the
-	// eye lands on the actor's most active year. A single active year still shows, so
-	// the feature zone is never half-empty.
-	const shareTimeline = $derived.by(() => {
-		if (yearSeries.length === 0) return null;
-		let peak = -1;
-		let peakVal = -1;
-		yearSeries.forEach((point, index) => {
-			if (point.count >= peakVal) {
-				peakVal = point.count;
-				peak = index;
-			}
-		});
-		return {
-			title: shareLabels.yearly,
-			points: yearSeries.map((point, index) => ({
-				year: point.label,
-				value: point.count,
-				highlight: index === peak && peakVal > 0
-			}))
-		};
-	});
-	const shareImage = $derived.by(() => ({
-		lang,
-		kind: lang === 'es' ? 'Actor de amenaza' : 'Threat actor',
+	const shareFacts = $derived([
+		[attacker.actor_type ? actorTypeLabel(attacker.actor_type, lang) : null, `${shareLabels.active} ${activeRange}`].filter(Boolean).join(' · '),
+		shareCounts
+	]);
+	const shareCard = $derived<RecordCard>({
+		kind: 'entity',
+		name: shareTitle,
 		logo: attacker.logo_path,
-		eyebrow: [
-			attacker.actor_type ? actorTypeLabel(attacker.actor_type, lang) : null,
-			`${shareLabels.active} ${activeRange}`
-		]
-			.filter(Boolean)
-			.join(' · '),
-		title: shareTitle,
-		description: lede,
-		metrics: [
-			{
-				label: shareLabels.incidents,
-				value: `${fmtNum(summary.incident_count)} / ${fmtNum(record.share_stats.registry_total)}`,
-				strong: true
-			},
-			{ label: shareLabels.confirmed, value: fmtNum(summary.confirmed_count) },
-			{ label: shareLabels.rank, value: rankText },
-			{ label: shareLabels.malware, value: shareMalware },
-			{ label: shareLabels.firstSeen, value: yearOf(summary.first_incident_date) }
-		].filter((metric) => metric.value != null && metric.value !== '').slice(0, 4),
-		timeline: shareTimeline,
-		ranked:
-			topVictimItems.length > 0
-				? {
-						title: shareLabels.topTargets,
-						items: topVictimItems.map((item, index) => ({
-							label: item.label,
-							value: item.value,
-							highlight: index === 0
-						}))
-					}
-				: null,
-		footnote:
-			lang === 'es'
-				? `Perfil compilado desde ${fmtNum(summary.incident_count)} incidentes documentados y fuentes públicas.`
-				: `Profile compiled from ${fmtNum(summary.incident_count)} documented incidents and public sources.`
-	}));
+		label: [t.incident.threatActor, attacker.actor_type && attacker.actor_type !== 'unknown' ? actorTypeLabel(attacker.actor_type, lang) : null].filter(Boolean).join(' · '),
+		incidents: cards,
+		total: record.share_stats.registry_total,
+		counterparts: { title: t.nav.targets, items: data.targets, brand: false }
+	});
 	const attackerStructuredData = $derived.by<JsonLd[]>(() => [
 		createBreadcrumbJsonLd(page.url.origin, [
 			{ name: 'RegistroCiberVE', path: '/' },
@@ -283,7 +178,7 @@
 <main class="bg-background pb-24 text-foreground">
 	<RecordHero tone="confirmed" back={{ href: localizedPath('/atacantes', lang), label: t.incident.backActors }}>
 		{#snippet actions()}
-			<RecordShareMenu {lang} title={shareTitle} text={seoDescription} url={shareUrl} image={shareImage} />
+			<RecordShareMenu {lang} title={shareTitle} text={seoDescription} url={shareUrl} facts={shareFacts} card={shareCard} />
 		{/snippet}
 		<div class="flex items-center gap-4 sm:gap-7">
 			<EntityMark name={attacker.name} src={attacker.logo_path} size="2xl" tone="brand" loading="eager" class="max-sm:size-14 max-sm:text-base" />
