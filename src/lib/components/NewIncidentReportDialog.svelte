@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getContext, untrack } from 'svelte';
+	import { getContext, tick, untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { slide } from 'svelte/transition';
 	import { expoOut } from 'svelte/easing';
@@ -11,6 +11,7 @@
 	import * as Field from '$lib/components/ui/field/index.js';
 	import { Input } from '$lib/components/ui/input/index.js';
 	import { Textarea } from '$lib/components/ui/textarea/index.js';
+	import SubmissionReceipt from '$lib/components/SubmissionReceipt.svelte';
 	import TurnstileField from '$lib/components/TurnstileField.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import {
@@ -65,6 +66,8 @@
 					emptySource: 'Sin completar',
 					removeLink: 'Quitar enlace',
 					cancel: 'Cancelar',
+					close: 'Cerrar',
+					again: 'Reportar otro',
 					submit: 'Enviar incidente',
 					submitting: 'Enviando...',
 					success: 'Incidente recibido. Lo revisaremos antes de publicarlo.',
@@ -86,6 +89,8 @@
 					emptySource: 'Not filled in',
 					removeLink: 'Remove link',
 					cancel: 'Cancel',
+					close: 'Close',
+					again: 'Report another',
 					submit: 'Send incident',
 					submitting: 'Sending...',
 					success: 'Incident received. We will review it before publishing.',
@@ -102,6 +107,7 @@
 	});
 
 	let open = $state(false);
+	let form = $state<HTMLFormElement>();
 	let title = $state('');
 	let links = $state<LinkDraft[]>([createLink()]);
 	let errors = $state<SubmissionErrors>({});
@@ -181,6 +187,12 @@
 		});
 	});
 
+	/** Takes the reader to the first field that needs attention. */
+	async function focusError() {
+		await tick();
+		form?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+	}
+
 	async function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
 		errors = {};
@@ -190,6 +202,7 @@
 		if (!result.success) {
 			errors = formatSubmissionErrors(result.error);
 			revealErroredLinks();
+			void focusError();
 			return;
 		}
 
@@ -240,9 +253,9 @@
 
 {#if isDesktop.current}
 	<Dialog.Root bind:open>
-		<Dialog.Content class="max-h-[calc(100vh-2rem)] overflow-y-auto sm:max-w-lg">
+		<Dialog.Content class="max-h-[calc(100svh-2rem)] overflow-y-auto sm:max-w-lg">
 			<Dialog.Header>
-				<Dialog.Title>{copy.title}</Dialog.Title>
+				<Dialog.Title class="pr-8 text-2xl font-bold tracking-[-0.03em]">{copy.title}</Dialog.Title>
 				<Dialog.Description>{copy.description}</Dialog.Description>
 			</Dialog.Header>
 			{@render incidentForm()}
@@ -251,11 +264,11 @@
 {:else}
 	<Drawer.Root bind:open>
 		<Drawer.Content>
-			<Drawer.Header class="text-left">
-				<Drawer.Title>{copy.title}</Drawer.Title>
+			<Drawer.Header class="text-left!">
+				<Drawer.Title class="text-2xl font-bold tracking-[-0.03em]">{copy.title}</Drawer.Title>
 				<Drawer.Description>{copy.description}</Drawer.Description>
 			</Drawer.Header>
-			<div class="overflow-y-auto px-4 pb-4">
+			<div class="overflow-y-auto overscroll-contain px-4 pt-1 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
 				{@render incidentForm()}
 			</div>
 		</Drawer.Content>
@@ -263,143 +276,143 @@
 {/if}
 
 {#snippet incidentForm()}
-	<form class="grid gap-5" onsubmit={handleSubmit} novalidate>
-		<Field.Group>
-			<Field.Field>
-				<Field.Label for="{id}-title">{copy.titleLabel}</Field.Label>
-				<Input
-					id="{id}-title"
-					bind:value={title}
-					placeholder={copy.titlePlaceholder}
-					aria-invalid={Boolean(errors.title)}
-				/>
-				{#if errors.title}<Field.Error>{errors.title}</Field.Error>{/if}
-			</Field.Field>
-		</Field.Group>
+	{#if isSuccess}
+		<SubmissionReceipt message={copy.success} closeLabel={copy.close} againLabel={copy.again} onclose={() => (open = false)} onagain={resetForm} />
+	{:else}
+		<form class="grid gap-6" bind:this={form} onsubmit={handleSubmit} novalidate>
+			<Field.Group>
+				<Field.Field>
+					<Field.Label for="{id}-title">{copy.titleLabel}</Field.Label>
+					<Input
+						class="rounded-lg px-3"
+						id="{id}-title"
+						bind:value={title}
+						placeholder={copy.titlePlaceholder}
+						aria-invalid={Boolean(errors.title)}
+					/>
+					{#if errors.title}<Field.Error>{errors.title}</Field.Error>{/if}
+				</Field.Field>
+			</Field.Group>
 
-		<Field.Set>
-			<Field.Legend>{copy.linksLegend}</Field.Legend>
-			<div class="flex flex-col divide-y divide-border">
-				{#each links as link, index (link.id)}
-					<div transition:slide={slideIn}>
-						<div class="flex items-center gap-2">
-							<button
-								type="button"
-								class="flex flex-1 items-center gap-2 rounded-sm py-3 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-								aria-expanded={link.open}
-								aria-controls="{id}-{link.id}-panel"
-								onclick={() => toggleLink(link.id)}
-							>
-								<ChevronDown
-									class="size-4 shrink-0 text-muted-foreground transition-transform duration-200 {link.open
-										? ''
-										: '-rotate-90'}"
-								/>
-								<span class="shrink-0 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-									{copy.sourceItem} {index + 1}
-								</span>
-								{#if !link.open}
-									<span
-										class="min-w-0 flex-1 truncate text-sm {link.url.trim()
-											? 'text-foreground/70'
-											: 'text-muted-foreground/60'}"
-									>
-										{link.url.trim() || copy.emptySource}
-									</span>
-								{/if}
-							</button>
-							{#if links.length > 1}
-								<Button
+			<Field.Set>
+				<Field.Legend>{copy.linksLegend}</Field.Legend>
+				<div class="flex flex-col divide-y divide-border">
+					{#each links as link, index (link.id)}
+						<div transition:slide={slideIn}>
+							<div class="flex items-center gap-2">
+								<button
 									type="button"
-									variant="ghost"
-									size="icon-sm"
-									class="text-muted-foreground hover:text-destructive"
-									aria-label={copy.removeLink}
-									onclick={() => removeLink(link.id)}
+									class="flex flex-1 items-center min-h-11 gap-2 rounded-md py-3 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+									aria-expanded={link.open}
+									aria-controls="{id}-{link.id}-panel"
+									onclick={() => toggleLink(link.id)}
 								>
-									<Trash2 class="size-4" />
-								</Button>
+									<ChevronDown
+										class="size-4 shrink-0 text-muted-foreground transition-transform duration-200 {link.open
+											? ''
+											: '-rotate-90'}"
+									/>
+									<span class="shrink-0 text-sm font-semibold text-foreground">
+										{copy.sourceItem} {index + 1}
+									</span>
+									{#if !link.open}
+										<span
+											class="min-w-0 flex-1 truncate text-sm {link.url.trim()
+												? 'text-foreground/70'
+												: 'text-muted-foreground'}"
+										>
+											{link.url.trim() || copy.emptySource}
+										</span>
+									{/if}
+								</button>
+								{#if links.length > 1}
+									<Button
+										type="button"
+										variant="ghost"
+										size="icon"
+										class="tap size-8 text-muted-foreground hover:text-destructive"
+										aria-label={copy.removeLink}
+										onclick={() => removeLink(link.id)}
+									>
+										<Trash2 class="size-4" />
+									</Button>
+								{/if}
+							</div>
+
+							{#if link.open}
+								<div
+									id="{id}-{link.id}-panel"
+									class="grid gap-3 pb-5 pl-6"
+									transition:slide={slideIn}
+								>
+									<Field.Field>
+										<Field.Label for="{id}-{link.id}-url">{copy.linkUrl}</Field.Label>
+										<Input
+											class="rounded-lg px-3"
+											id="{id}-{link.id}-url"
+											bind:value={link.url}
+											type="url"
+											placeholder={copy.linkPlaceholder}
+											aria-invalid={Boolean(errors[`links.${index}.url`])}
+										/>
+										{#if errors[`links.${index}.url`]}<Field.Error>{errors[`links.${index}.url`]}</Field.Error>{/if}
+									</Field.Field>
+
+									<Field.Field>
+										<Field.Label for="{id}-{link.id}-description">{copy.linkDescription}</Field.Label>
+										<Textarea
+											class="rounded-lg px-3.5 py-3"
+											id="{id}-{link.id}-description"
+											bind:value={link.description}
+											rows={2}
+											placeholder={copy.linkDescriptionPlaceholder}
+											aria-invalid={Boolean(errors[`links.${index}.description`])}
+										/>
+										{#if errors[`links.${index}.description`]}
+											<Field.Error>{errors[`links.${index}.description`]}</Field.Error>
+										{/if}
+									</Field.Field>
+								</div>
 							{/if}
 						</div>
+					{/each}
+				</div>
+				{#if errors.links}<Field.Error class="mt-1">{errors.links}</Field.Error>{/if}
 
-						{#if link.open}
-							<div
-								id="{id}-{link.id}-panel"
-								class="grid gap-3 pb-5 pl-6"
-								transition:slide={slideIn}
-							>
-								<Field.Field>
-									<Field.Label for="{id}-{link.id}-url">{copy.linkUrl}</Field.Label>
-									<Input
-										id="{id}-{link.id}-url"
-										bind:value={link.url}
-										type="url"
-										placeholder={copy.linkPlaceholder}
-										aria-invalid={Boolean(errors[`links.${index}.url`])}
-									/>
-									{#if errors[`links.${index}.url`]}<Field.Error>{errors[`links.${index}.url`]}</Field.Error>{/if}
-								</Field.Field>
+				<Button
+					type="button"
+					variant="outline"
+					class="tap h-8 w-fit px-3"
+					onclick={addLink}
+					disabled={links.length >= 10}
+				>
+					<Plus class="size-4" />
+					{copy.addLink}
+				</Button>
+			</Field.Set>
 
-								<Field.Field>
-									<Field.Label for="{id}-{link.id}-description">{copy.linkDescription}</Field.Label>
-									<Textarea
-										id="{id}-{link.id}-description"
-										bind:value={link.description}
-										rows={2}
-										placeholder={copy.linkDescriptionPlaceholder}
-										aria-invalid={Boolean(errors[`links.${index}.description`])}
-									/>
-									{#if errors[`links.${index}.description`]}
-										<Field.Error>{errors[`links.${index}.description`]}</Field.Error>
-									{/if}
-								</Field.Field>
-							</div>
-						{/if}
-					</div>
-				{/each}
+			<input
+				bind:value={botTrap}
+				type="text"
+				name="company"
+				tabindex="-1"
+				autocomplete="off"
+				aria-hidden="true"
+				class="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
+			/>
+
+			<TurnstileField bind:token={turnstileToken} {lang} resetKey={protectionResetKey} action="report-incident" />
+
+			{#if errors.form}
+				<p class="rounded-lg bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive" role="alert">
+					{errors.form}
+				</p>
+			{/if}
+
+			<div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+				<Button type="button" variant="outline" class="tap px-3.5" onclick={() => (open = false)}>{copy.cancel}</Button>
+				<Button type="submit" class="tap px-3.5" disabled={isSubmitting}>{isSubmitting ? copy.submitting : copy.submit}</Button>
 			</div>
-			{#if errors.links}<Field.Error class="mt-1">{errors.links}</Field.Error>{/if}
-
-			<Button
-				type="button"
-				variant="outline"
-				size="sm"
-				class="w-fit"
-				onclick={addLink}
-				disabled={links.length >= 10}
-			>
-				<Plus class="size-4" />
-				{copy.addLink}
-			</Button>
-		</Field.Set>
-
-		<input
-			bind:value={botTrap}
-			type="text"
-			name="company"
-			tabindex="-1"
-			autocomplete="off"
-			aria-hidden="true"
-			class="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
-		/>
-
-		<TurnstileField bind:token={turnstileToken} {lang} resetKey={protectionResetKey} action="report-incident" />
-
-		{#if errors.form}
-			<p class="rounded-md border border-destructive/20 bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">
-				{errors.form}
-			</p>
-		{/if}
-
-		{#if isSuccess}
-			<p class="rounded-md border border-success/25 bg-success/10 px-3 py-2 text-sm font-medium text-success">
-				{copy.success}
-			</p>
-		{/if}
-
-		<div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-			<Button type="button" variant="outline" onclick={() => (open = false)}>{copy.cancel}</Button>
-			<Button type="submit" disabled={isSubmitting}>{isSubmitting ? copy.submitting : copy.submit}</Button>
-		</div>
-	</form>
+		</form>
+	{/if}
 {/snippet}

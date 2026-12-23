@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
-	import { getContext, untrack } from 'svelte';
+	import { getContext, tick, untrack } from 'svelte';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { Flag } from '@lucide/svelte';
 
@@ -10,6 +10,7 @@
 	import * as Field from '$lib/components/ui/field/index.js';
 	import { Input } from '$lib/components/ui/input/index.js';
 	import { Textarea } from '$lib/components/ui/textarea/index.js';
+	import SubmissionReceipt from '$lib/components/SubmissionReceipt.svelte';
 	import TurnstileField from '$lib/components/TurnstileField.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import {
@@ -59,6 +60,8 @@
 					sourceLabel: 'Fuente opcional',
 					sourcePlaceholder: 'https://...',
 					cancel: 'Cancelar',
+					close: 'Cerrar',
+					again: 'Enviar otro reporte',
 					submit: 'Enviar reporte',
 					submitting: 'Enviando...',
 					success: 'Reporte recibido. Lo revisaremos antes de cambiar el registro.',
@@ -77,6 +80,8 @@
 					sourceLabel: 'Optional source',
 					sourcePlaceholder: 'https://...',
 					cancel: 'Cancel',
+					close: 'Close',
+					again: 'Send another report',
 					submit: 'Send report',
 					submitting: 'Sending...',
 					success: 'Report received. We will review it before changing the record.',
@@ -85,6 +90,7 @@
 	);
 
 	let open = $state(false);
+	let form = $state<HTMLFormElement>();
 	let issue = $state('');
 	let sourceUrl = $state('');
 	let errors = $state<SubmissionErrors>({});
@@ -136,6 +142,12 @@
 		});
 	});
 
+	/** Takes the reader to the first field that needs attention. */
+	async function focusError() {
+		await tick();
+		form?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+	}
+
 	async function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
 		errors = {};
@@ -144,6 +156,7 @@
 		const result = createCorrectionReportSchema(lang).safeParse(payload());
 		if (!result.success) {
 			errors = formatSubmissionErrors(result.error);
+			void focusError();
 			return;
 		}
 
@@ -186,16 +199,16 @@
 	}
 </script>
 
-<Button type="button" {variant} {size} class={className} onclick={openDialog}>
+<Button type="button" {variant} {size} class={['tap px-3', className].join(' ')} onclick={openDialog}>
 	<Flag class="size-4" />
 	{triggerLabel ?? copy.trigger}
 </Button>
 
 {#if isDesktop.current}
 	<Dialog.Root bind:open>
-		<Dialog.Content class="max-h-[calc(100vh-2rem)] overflow-y-auto sm:max-w-md">
+		<Dialog.Content class="max-h-[calc(100svh-2rem)] overflow-y-auto sm:max-w-md">
 			<Dialog.Header>
-				<Dialog.Title>{copy.title[recordType]}</Dialog.Title>
+				<Dialog.Title class="pr-8 text-2xl font-bold tracking-[-0.03em]">{copy.title[recordType]}</Dialog.Title>
 				<Dialog.Description>{copy.description}</Dialog.Description>
 			</Dialog.Header>
 			{@render correctionForm()}
@@ -204,11 +217,11 @@
 {:else}
 	<Drawer.Root bind:open>
 		<Drawer.Content>
-			<Drawer.Header class="text-left">
-				<Drawer.Title>{copy.title[recordType]}</Drawer.Title>
+			<Drawer.Header class="text-left!">
+				<Drawer.Title class="text-2xl font-bold tracking-[-0.03em]">{copy.title[recordType]}</Drawer.Title>
 				<Drawer.Description>{copy.description}</Drawer.Description>
 			</Drawer.Header>
-			<div class="overflow-y-auto px-4 pb-4">
+			<div class="overflow-y-auto overscroll-contain px-4 pt-1 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
 				{@render correctionForm()}
 			</div>
 		</Drawer.Content>
@@ -216,60 +229,60 @@
 {/if}
 
 {#snippet correctionForm()}
-	<form class="grid gap-4" onsubmit={handleSubmit} novalidate>
-		<Field.Group>
-			<Field.Field>
-				<Field.Label for="{id}-issue">{copy.issueLabel}</Field.Label>
-				<Textarea
-					id="{id}-issue"
-					bind:value={issue}
-					rows={4}
-					placeholder={copy.issuePlaceholder}
-					aria-invalid={Boolean(errors.issue)}
-				/>
-				{#if errors.issue}<Field.Error>{errors.issue}</Field.Error>{/if}
-			</Field.Field>
+	{#if isSuccess}
+		<SubmissionReceipt message={copy.success} closeLabel={copy.close} againLabel={copy.again} onclose={() => (open = false)} onagain={resetForm} />
+	{:else}
+		<form class="grid gap-6" bind:this={form} onsubmit={handleSubmit} novalidate>
+			<Field.Group>
+				<Field.Field>
+					<Field.Label for="{id}-issue">{copy.issueLabel}</Field.Label>
+					<Textarea
+						class="rounded-lg px-3.5 py-3"
+						id="{id}-issue"
+						bind:value={issue}
+						rows={4}
+						placeholder={copy.issuePlaceholder}
+						aria-invalid={Boolean(errors.issue)}
+					/>
+					{#if errors.issue}<Field.Error>{errors.issue}</Field.Error>{/if}
+				</Field.Field>
 
-			<Field.Field>
-				<Field.Label for="{id}-source-url">{copy.sourceLabel}</Field.Label>
-				<Input
-					id="{id}-source-url"
-					bind:value={sourceUrl}
-					type="url"
-					placeholder={copy.sourcePlaceholder}
-					aria-invalid={Boolean(errors.sourceUrl)}
-				/>
-				{#if errors.sourceUrl}<Field.Error>{errors.sourceUrl}</Field.Error>{/if}
-			</Field.Field>
-		</Field.Group>
+				<Field.Field>
+					<Field.Label for="{id}-source-url">{copy.sourceLabel}</Field.Label>
+					<Input
+						class="rounded-lg px-3"
+						id="{id}-source-url"
+						bind:value={sourceUrl}
+						type="url"
+						placeholder={copy.sourcePlaceholder}
+						aria-invalid={Boolean(errors.sourceUrl)}
+					/>
+					{#if errors.sourceUrl}<Field.Error>{errors.sourceUrl}</Field.Error>{/if}
+				</Field.Field>
+			</Field.Group>
 
-		<input
-			bind:value={botTrap}
-			type="text"
-			name="company"
-			tabindex="-1"
-			autocomplete="off"
-			aria-hidden="true"
-			class="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
-		/>
+			<input
+				bind:value={botTrap}
+				type="text"
+				name="company"
+				tabindex="-1"
+				autocomplete="off"
+				aria-hidden="true"
+				class="absolute left-[-9999px] top-auto h-px w-px overflow-hidden"
+			/>
 
-		<TurnstileField bind:token={turnstileToken} {lang} resetKey={protectionResetKey} action="report-correction" />
+			<TurnstileField bind:token={turnstileToken} {lang} resetKey={protectionResetKey} action="report-correction" />
 
-		{#if errors.form}
-			<p class="rounded-md border border-destructive/20 bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">
-				{errors.form}
-			</p>
-		{/if}
+			{#if errors.form}
+				<p class="rounded-lg bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive" role="alert">
+					{errors.form}
+				</p>
+			{/if}
 
-		{#if isSuccess}
-			<p class="rounded-md border border-success/25 bg-success/10 px-3 py-2 text-sm font-medium text-success">
-				{copy.success}
-			</p>
-		{/if}
-
-		<div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-			<Button type="button" variant="outline" onclick={() => (open = false)}>{copy.cancel}</Button>
-			<Button type="submit" disabled={isSubmitting}>{isSubmitting ? copy.submitting : copy.submit}</Button>
-		</div>
-	</form>
+			<div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+				<Button type="button" variant="outline" class="tap px-3.5" onclick={() => (open = false)}>{copy.cancel}</Button>
+				<Button type="submit" class="tap px-3.5" disabled={isSubmitting}>{isSubmitting ? copy.submitting : copy.submit}</Button>
+			</div>
+		</form>
+	{/if}
 {/snippet}
