@@ -322,7 +322,8 @@
 		{:else}
 			<Share2 class="size-4 text-muted-foreground" />
 		{/if}
-		<span>{status === 'downloaded' ? c.downloaded : status === 'done' ? c.ready : status === 'error' ? c.failed : c.trigger}</span>
+		<!-- On the narrowest phones the way back needs this width. -->
+		<span class={status === 'error' ? undefined : 'max-[22.4375rem]:hidden'}>{status === 'downloaded' ? c.downloaded : status === 'done' ? c.ready : status === 'error' ? c.failed : c.trigger}</span>
 		<span class="sr-only" aria-live="polite">
 			{status === 'error' ? c.failed : status === 'downloaded' ? c.downloaded : status === 'done' ? c.copied : ''}
 		</span>
