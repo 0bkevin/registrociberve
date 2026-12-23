@@ -948,7 +948,7 @@ const es: Dict = {
 		authorWebsiteUrl: 'https://kevinbravo.com'
 	},
 	footer: {
-		tagline: 'Incidentes de ciberseguridad en Venezuela, con evidencia verificable.',
+		tagline: 'Incidentes de ciberseguridad en Venezuela',
 		disclaimer:
 			'Información recopilada de fuentes públicas. Cada registro cita su evidencia.',
 		rights: 'Todos los registros citan sus fuentes.',
@@ -1565,7 +1565,7 @@ const en: Dict = {
 		authorWebsiteUrl: 'https://kevinbravo.com'
 	},
 	footer: {
-		tagline: 'Cybersecurity incidents in Venezuela, with verifiable evidence.',
+		tagline: 'Cybersecurity incidents in Venezuela',
 		disclaimer: 'Compiled from public sources. Every record cites its evidence.',
 		rights: 'Every record cites its sources.',
 		appearance: 'Appearance',
