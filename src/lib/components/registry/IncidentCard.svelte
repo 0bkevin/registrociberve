@@ -345,21 +345,21 @@
 		}
 		.cover {
 			align-items: flex-start;
-			gap: 1rem;
-			padding: 1.15rem 1.15rem 1.2rem;
+			gap: 0.7rem;
+			padding: 1rem 1.15rem;
 		}
 		.date {
 			text-align: left;
 		}
 		.day {
-			font-size: 2.9rem;
+			font-size: 2.35rem;
 		}
 		.month {
-			margin-top: 0.5rem;
+			margin-top: 0.35rem;
 			font-size: 13px;
 		}
 		.cover :global(.motif) {
-			width: 5.6rem;
+			width: 4rem;
 		}
 		.body {
 			display: flex;
@@ -440,6 +440,16 @@
 			margin-left: auto;
 			padding-left: 0.75rem;
 			font-size: 12.5px;
+		}
+	}
+	/* Date and motif side by side: the card is only as tall as what it says. */
+	@media (min-width: 1024px) {
+		.card {
+			grid-template-columns: 11.25rem minmax(0, 1fr);
+		}
+		.cover {
+			flex-direction: row;
+			align-items: center;
 		}
 	}
 	@media (hover: hover) and (pointer: fine) {
