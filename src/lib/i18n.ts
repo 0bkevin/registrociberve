@@ -982,7 +982,7 @@ const en: Dict = {
 		invalidShareImage: 'Unable to generate the image from the supplied data.'
 	},
 	nav: {
-		directory: 'Directory',
+		directory: 'Incidents',
 		statistics: 'Statistics',
 		actors: 'Threat actors',
 		targets: 'Targets',
@@ -1173,7 +1173,7 @@ const en: Dict = {
 		metaDescription:
 			'Search by type, sector, organization, actor, or year. Each record keeps dates and sources for review.',
 		eyebrow: 'The full record',
-		title: 'Directory',
+		title: 'Incident registry',
 		lede: 'Every documented incident, with its targets, actors, and sources. Filter and sort to reach exactly what you need.',
 		searchPlaceholder: 'Search by title, organization, sector, or actor',
 		addFilter: 'Filter',
