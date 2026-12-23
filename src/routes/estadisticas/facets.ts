@@ -128,7 +128,9 @@ export const looseLabel = (param: FacetParam, value: string, lang: Lang) => (par
 
 export type Facet = { param: FacetParam; label: string; options: { value: string; label: string }[] };
 
-export function facetGroups(all: StatsFilterOptions, lang: Lang): { title: string; facets: Facet[] }[] {
+export type FacetGroup = { title: string; facets: Facet[] };
+
+export function facetGroups(all: StatsFilterOptions, lang: Lang): FacetGroup[] {
 	const L = (es: string, en: string) => (lang === 'es' ? es : en);
 	const facet = (param: FacetParam, label: string, values: string[], read: (value: string, lang: Lang) => string): Facet => ({
 		param,
