@@ -4,7 +4,6 @@
 
 	import ChipList from '$lib/components/ChipList.svelte';
 	import ExpandableText from '$lib/components/ExpandableText.svelte';
-	import ActivityMatrix, { worthCharting } from '$lib/components/registry/ActivityMatrix.svelte';
 	import CounterpartList from '$lib/components/registry/CounterpartList.svelte';
 	import EntityFacts from '$lib/components/registry/EntityFacts.svelte';
 	import { ListFilters } from '$lib/components/registry/filters.svelte';
@@ -113,11 +112,6 @@
 	</RecordHero>
 
 	<div class="mx-auto max-w-6xl space-y-16 px-5 pt-12 sm:space-y-20 sm:px-6 sm:pt-16">
-		{#if worthCharting(cards)}
-			<RecordSection title={lang === 'es' ? 'Actividad' : 'Activity'}>
-				<ActivityMatrix incidents={cards} types={filters.list('type')} years={filters.list('year')} ontype={(v) => filters.toggle('type', v)} onyear={(v) => filters.toggle('year', v)} />
-			</RecordSection>
-		{/if}
 		{#if data.actors.length || data.targets.length}
 			<div class="grid gap-14 md:grid-cols-2 md:gap-16">
 				{#if data.actors.length}<RecordSection title={t.nav.actors}><CounterpartList items={data.actors} route="/atacantes" /></RecordSection>{/if}

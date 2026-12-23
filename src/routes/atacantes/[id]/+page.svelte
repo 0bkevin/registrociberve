@@ -9,13 +9,12 @@
 	import RecordCorrectionDialog from '$lib/components/RecordCorrectionDialog.svelte';
 	import RecordShareMenu from '$lib/components/RecordShareMenu.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
-	import ActivityMatrix, { worthCharting } from '$lib/components/registry/ActivityMatrix.svelte';
 	import CounterpartList from '$lib/components/registry/CounterpartList.svelte';
+	import EntityBody from '$lib/components/registry/EntityBody.svelte';
 	import EntityFacts from '$lib/components/registry/EntityFacts.svelte';
 	import { ListFilters } from '$lib/components/registry/filters.svelte';
-	import LinkedIncidents, { LINKED_FACETS, LINKED_SORTS } from '$lib/components/registry/LinkedIncidents.svelte';
+	import { LINKED_FACETS, LINKED_SORTS } from '$lib/components/registry/LinkedIncidents.svelte';
 	import RecordHero from '$lib/components/registry/RecordHero.svelte';
-	import RecordSection from '$lib/components/registry/RecordSection.svelte';
 	import type { IncidentCardData } from '$lib/components/registry/types';
 	import { buildRecordSocialImagePath } from '$lib/share/recordShareContent';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
@@ -173,6 +172,19 @@
 		yearly: lang === 'es' ? 'Incidentes por año' : 'Incidents by year',
 		topTargets: lang === 'es' ? 'Objetivos principales' : 'Top targets'
 	});
+	// A field nobody has established says nothing: only what is known is listed.
+	const profile = $derived([
+		...(attacker.actor_form && attacker.actor_form !== 'unknown' ? [{ label: shareLabels.actorForm, value: actorFormLabel(attacker.actor_form, lang) }] : []),
+		...(attacker.motivation && attacker.motivation !== 'unknown' ? [{ label: shareLabels.motivation, value: motivationLabel(attacker.motivation, lang) }] : [])
+	]);
+	const known = $derived(
+		[
+			{ label: t.incident.aliases, items: attacker.aliases },
+			{ label: profileLabels.malware, items: malwareChips.map((item) => descriptorLabel(item, lang)) },
+			{ label: profileLabels.vectors, items: vectorChips.map((item) => descriptorLabel(item, lang)) },
+			{ label: profileLabels.variants, items: variantChips.map((item) => descriptorLabel(item, lang)) }
+		].filter((group) => group.items.length > 0)
+	);
 	// Malware family only earns a metric slot when it adds information: many groups
 	// name their strain after themselves, so drop it when it just echoes the name.
 	const shareMalware = $derived(
@@ -282,11 +294,13 @@
 		{#snippet actions()}
 			<RecordShareMenu {lang} title={shareTitle} text={seoDescription} url={shareUrl} image={shareImage} />
 		{/snippet}
-		<div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
-			<EntityMark name={attacker.name} src={attacker.logo_path} size="2xl" tone="brand" loading="eager" />
+		<div class="flex items-center gap-4 sm:gap-7">
+			<EntityMark name={attacker.name} src={attacker.logo_path} size="2xl" tone="brand" loading="eager" class="max-sm:size-14 max-sm:text-base" />
 			<div class="min-w-0">
-				<p class="text-sm font-semibold text-brand">{t.incident.threatActor}{attacker.actor_type && attacker.actor_type !== 'unknown' ? ` · ${actorTypeLabel(attacker.actor_type, lang)}` : ''}</p>
-				<h1 class="mt-1.5 text-[clamp(1.9rem,1rem+4.2vw,3.75rem)] leading-[1.04] font-bold tracking-[-0.045em] text-balance [overflow-wrap:anywhere]">
+				<p class="text-sm font-semibold text-brand">
+					{t.incident.threatActor}{#if attacker.actor_type && attacker.actor_type !== 'unknown'}{' · '}<a href={localizedPath(`/atacantes?kind=${attacker.actor_type}`, lang)} class="tap rounded-sm outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">{actorTypeLabel(attacker.actor_type, lang)}</a>{/if}
+				</p>
+				<h1 class="mt-1 text-[clamp(1.9rem,1rem+4.2vw,3.75rem)] leading-[1.04] font-bold tracking-[-0.045em] text-balance [overflow-wrap:anywhere]">
 					{attacker.name ?? t.recent.unknownActor}
 				</h1>
 			</div>
@@ -294,59 +308,37 @@
 		{#if attacker.summary}
 			<ExpandableText
 				text={attacker.summary}
-				lines={5}
+				lines={4}
 				moreLabel={t.incident.showMore}
 				lessLabel={t.incident.showLess}
-				class="mt-6 max-w-[68ch] text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg"
+				class="mt-5 max-w-[68ch] text-[15px] leading-relaxed text-pretty text-muted-foreground sm:mt-6 sm:text-[1.0625rem]"
 			/>
 		{/if}
-		<EntityFacts incidents={cards} counterpart={{ label: t.nav.targets, count: data.targets.length }} />
+		<EntityFacts incidents={cards} counterpart={{ label: t.nav.targets, count: data.targets.length, href: '#objetivos' }} />
 	</RecordHero>
 
-	<div class="mx-auto max-w-6xl space-y-16 px-5 pt-12 sm:space-y-20 sm:px-6 sm:pt-16">
-		<div class="grid grid-cols-1 items-start gap-14 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
-			<div class="min-w-0 space-y-14 sm:space-y-16">
-				{#if cards.length > 1}
-					{#if worthCharting(cards)}<RecordSection title={lang === 'es' ? 'Actividad' : 'Activity'}>
-						<ActivityMatrix incidents={cards} types={filters.list('type')} years={filters.list('year')} ontype={(v) => filters.toggle('type', v)} onyear={(v) => filters.toggle('year', v)} />
-					</RecordSection>{/if}
-					{#if data.targets.length}
-						<RecordSection title={t.nav.targets}>
-							<CounterpartList items={data.targets} route="/victimas" />
-						</RecordSection>
-					{/if}
-				{:else}
-					<LinkedIncidents incidents={cards} {filters} omit="actor" />
-				{/if}
-			</div>
-
-			<aside class="space-y-9">
-				<section class="rounded-[14px] border border-border bg-card p-5">
-					<h2 class="mb-2 text-lg font-bold tracking-[-0.025em]">{t.incident.actorProfile}</h2>
-					<ProfileList
-						max={4}
-						moreLabel={t.incident.showMore}
-						lessLabel={t.incident.showLess}
-						rows={[
-							{ label: t.incident.actorType, value: actorTypeLabel(attacker.actor_type, lang) },
-							...(attacker.actor_form ? [{ label: shareLabels.actorForm, value: actorFormLabel(attacker.actor_form, lang) }] : []),
-							...(attacker.motivation ? [{ label: shareLabels.motivation, value: motivationLabel(attacker.motivation, lang) }] : [])
-						]}
-					/>
-					<!-- Every recorded value, not just the first of each list. -->
-					{#each [{ label: t.incident.aliases, items: attacker.aliases }, { label: profileLabels.malware, items: malwareChips.map((item) => descriptorLabel(item, lang)) }, { label: profileLabels.vectors, items: vectorChips.map((item) => descriptorLabel(item, lang)) }, { label: profileLabels.variants, items: variantChips.map((item) => descriptorLabel(item, lang)) }] as group (group.label)}
-						{#if group.items.length}
-							<div class="mt-5">
-								<h3 class="mb-2.5 text-sm text-muted-foreground">{group.label}</h3>
-								<ChipList items={group.items} max={6} chipClass="max-w-full rounded-full bg-muted px-3 py-1.5 text-[13px] font-medium [overflow-wrap:anywhere]" moreLabel={t.incident.showMore} lessLabel={t.incident.showLess} />
-							</div>
-						{/if}
-					{/each}
-				</section>
-				<RecordCorrectionDialog recordType="attacker" recordId={attacker.id} recordTitle={attacker.name} class="w-full justify-center" />
-			</aside>
-		</div>
-
-		{#if cards.length > 1}<LinkedIncidents incidents={cards} {filters} omit="actor" />{/if}
-	</div>
+	<EntityBody incidents={cards} {filters} omit="actor" bare={cards.length <= 1 && !profile.length && !known.length}>
+		{#if cards.length > 1 && data.targets.length}
+			<section id="objetivos" class="scroll-mt-24">
+				<h2 class="mb-2 text-lg font-bold tracking-[-0.025em]">{t.nav.targets}</h2>
+				<CounterpartList items={data.targets} route="/victimas" />
+			</section>
+		{/if}
+		{#if profile.length || known.length}
+			<section>
+				<h2 class="mb-1 text-lg font-bold tracking-[-0.025em]">{t.incident.actorProfile}</h2>
+				<ProfileList max={4} moreLabel={t.incident.showMore} lessLabel={t.incident.showLess} rows={profile} />
+				<!-- Every recorded value, not just the first of each list. -->
+				{#each known as group (group.label)}
+					<div class="mt-4">
+						<h3 class="mb-2 text-sm text-muted-foreground">{group.label}</h3>
+						<ChipList items={group.items} max={6} chipClass="max-w-full rounded-full bg-muted px-2.5 py-1 text-[13px] font-medium [overflow-wrap:anywhere]" moreLabel={t.incident.showMore} lessLabel={t.incident.showLess} />
+					</div>
+				{/each}
+			</section>
+		{/if}
+		{#snippet report()}
+			<RecordCorrectionDialog recordType="attacker" recordId={attacker.id} recordTitle={attacker.name} />
+		{/snippet}
+	</EntityBody>
 </main>

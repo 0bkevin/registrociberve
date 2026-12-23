@@ -109,11 +109,12 @@
 	});
 
 	rememberList();
+	let address = untrack(() => pageState.url.search);
 	// Going back, SvelteKit loads the address the list was first opened with, not
 	// the one `replaceState` left. The view the reader had is kept instead.
 	export const snapshot: Snapshot<{ query: string; view: Pick<PageData, 'incidents' | 'facetCounts' | 'total' | 'page' | 'hasMore'> & { filters: typeof filters }; top: number }> = {
 		capture: () => ({
-			query: location.search,
+			query: address,
 			view: { filters: $state.snapshot(filters), incidents, facetCounts, total, page, hasMore },
 			top: scrollY
 		}),
@@ -122,6 +123,7 @@
 			({ incidents, facetCounts, total, page, hasMore } = view);
 			filters = view.filters;
 			lastSignature = JSON.stringify(view.filters);
+			address = query;
 			tick().then(() => scrollTo({ top, behavior: 'instant' }));
 		}
 	};
@@ -208,7 +210,8 @@
 	function replaceUrl(targetPage: number) {
 		const params = queryParams(targetPage);
 		if (isInfinite || targetPage <= 1) params.delete('page');
-		replaceState(`/incidentes?${params}`, pageState.state);
+		address = `?${params}`;
+		replaceState(`/incidentes${address}`, pageState.state);
 	}
 
 	function loadNextPage() {

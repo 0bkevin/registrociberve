@@ -5,7 +5,10 @@
 </script>
 
 <script lang="ts">
-	/** The incidents of an actor, organization or campaign, searchable in place. */
+	/**
+	 * The incidents of an actor, organization or campaign. A few are shown as full
+	 * cards; more become lines under their year, searchable in place.
+	 */
 	import { Button } from '$lib/components/ui/button/index.js';
 	import { evidenceLevelLabel, EVIDENCE_LEVELS, typeLabel } from '$lib/i18n';
 	import { useLocale } from '$lib/landing/locale.svelte';
@@ -14,16 +17,20 @@
 	import FilterMenu from './FilterMenu.svelte';
 	import { fold, type ListFilters } from './filters.svelte';
 	import IncidentCard from './IncidentCard.svelte';
+	import IncidentRow from './IncidentRow.svelte';
 	import Pager from './Pager.svelte';
 	import RecordSection from './RecordSection.svelte';
 	import SearchField from './SearchField.svelte';
 	import SelectMenu from './SelectMenu.svelte';
+	import TypeTiles from './TypeTiles.svelte';
 	import type { IncidentCardData } from './types';
 
 	let { incidents, filters, omit }: { incidents: IncidentCardData[]; filters: LinkedFilters; omit?: 'actor' | 'victim' } = $props();
 	const l = useLocale();
 
-	const PER_PAGE = 12;
+	const PER_PAGE = 15;
+	/** Up to this many, each one deserves its cover. */
+	const CARDS_TO = 3;
 	/** Below this the list is faster to read than to filter. */
 	const CONTROLS_FROM = 6;
 	let top = $state<HTMLElement>();
@@ -51,12 +58,12 @@
 	const visible = $derived(found.slice((page - 1) * PER_PAGE, page * PER_PAGE));
 	const count = (test: (i: IncidentCardData) => boolean) => incidents.filter(test).length;
 	const present = (values: (string | null | undefined)[]) => [...new Set(values.filter((v): v is string => !!v))];
+	const types = $derived(
+		present(incidents.map((i) => i.type))
+			.map((value) => ({ value, count: count((i) => i.type === value) }))
+			.sort((a, b) => b.count - a.count)
+	);
 	const menus = $derived([
-		{
-			key: 'type' as const,
-			label: l.t.directory.facets.type,
-			options: present(incidents.map((i) => i.type)).map((value) => ({ value, label: typeLabel(value, l.lang), count: count((i) => i.type === value) }))
-		},
 		{
 			key: 'evidence' as const,
 			label: l.t.directory.facets.evidence,
@@ -70,6 +77,7 @@
 	]);
 	const chips = $derived<FilterChip[]>([
 		...(filters.search.trim() ? [{ key: 'search', label: `“${filters.search.trim()}”`, remove: () => (filters.search = '') }] : []),
+		...filters.list('type').map((value) => ({ key: `type-${value}`, label: typeLabel(value, l.lang), remove: () => filters.toggle('type', value) })),
 		...menus.flatMap((menu) =>
 			filters.list(menu.key).map((value) => ({
 				key: `${menu.key}-${value}`,
@@ -78,19 +86,35 @@
 			}))
 		)
 	]);
+	/** Years only head the lines when there is more than one to tell apart. */
+	const byDate = $derived((filters.sort === 'date_desc' || filters.sort === 'date_asc') && new Set(incidents.map(yearOf)).size > 1);
+	const groups = $derived.by(() => {
+		const out: { year: string; items: IncidentCardData[] }[] = [];
+		for (const incident of visible) {
+			const year = byDate ? (yearOf(incident) ?? l.t.recent.undated) : '';
+			if (out[out.length - 1]?.year !== year) out.push({ year, items: [] });
+			out[out.length - 1].items.push(incident);
+		}
+		return out;
+	});
 </script>
 
 <div bind:this={top} class="scroll-mt-24">
 	<RecordSection id="incidentes" title={l.t.incident.linkedIncidents}>
 		{#if incidents.length >= CONTROLS_FROM || filters.active}
-			<div class="mb-3 flex flex-col gap-2 lg:flex-row lg:items-center">
-				<SearchField bind:value={filters.search} label={omit === 'victim' ? l.t.incident.filterSearchActors : l.t.incident.filterSearchTargets} class="lg:flex-1" />
-				<div class="flex flex-wrap items-center gap-2">
-					{#each menus as menu (menu.key)}
-						{#if menu.options.length > 1}
-							<FilterMenu label={menu.label} options={menu.options} selected={filters.list(menu.key)} onchange={(v) => filters.set(menu.key, v)} />
-						{/if}
-					{/each}
+			{#if types.length > 1}<div class="mb-4"><TypeTiles options={types} selected={filters.list('type')} ontoggle={(v) => filters.toggle('type', v)} /></div>{/if}
+			<div class="flex flex-wrap items-center gap-2">
+				<SearchField bind:value={filters.search} label={omit === 'victim' ? l.t.incident.filterSearchActors : l.t.incident.filterSearchTargets} class="basis-full sm:flex-1 sm:basis-0" />
+				{#each menus as menu (menu.key)}
+					{#if menu.options.length > 1}
+						<FilterMenu label={menu.label} options={menu.options} selected={filters.list(menu.key)} onchange={(v) => filters.set(menu.key, v)} />
+					{/if}
+				{/each}
+			</div>
+			<div class="mt-2 flex min-h-9 flex-wrap items-center gap-x-4 gap-y-2">
+				<p class="tnum text-sm text-muted-foreground" aria-live="polite">{l.t.directory.resultCount(found.length, incidents.length)}</p>
+				<FilterChips {chips} class="max-sm:order-last max-sm:w-full" onclear={() => filters.clear()} />
+				<div class="-mr-2.5 ml-auto">
 					<SelectMenu
 						label={l.t.directory.sort}
 						options={[
@@ -103,16 +127,23 @@
 					/>
 				</div>
 			</div>
-			<div class="mb-4 flex min-h-8 flex-wrap items-center gap-x-4 gap-y-2">
-				<p class="tnum text-sm text-muted-foreground" aria-live="polite">{l.t.directory.resultCount(found.length, incidents.length)}</p>
-				<FilterChips {chips} onclear={() => filters.clear()} />
-			</div>
 		{/if}
 
 		{#if visible.length}
-			<ul class="space-y-2 sm:space-y-3.5">
-				{#each visible as incident (incident.id)}<li><IncidentCard {incident} {omit} heading="h3" /></li>{/each}
-			</ul>
+			{#if incidents.length <= CARDS_TO}
+				<ul class="space-y-2 sm:space-y-3.5">
+					{#each visible as incident (incident.id)}<li><IncidentCard {incident} {omit} heading="h3" /></li>{/each}
+				</ul>
+			{:else}
+				{#each groups as group (group.year)}
+					<div class="group" class:dated={!!group.year}>
+						{#if group.year}<h3 class="year tnum">{group.year}</h3>{/if}
+						<ul class="min-w-0">
+							{#each group.items as incident (incident.id)}<li><IncidentRow {incident} {omit} heading={group.year ? 'h4' : 'h3'} /></li>{/each}
+						</ul>
+					</div>
+				{/each}
+			{/if}
 			<div class="mt-10">
 				<Pager
 					{page}
@@ -132,3 +163,29 @@
 		{/if}
 	</RecordSection>
 </div>
+
+<style>
+	.group {
+		border-top: 1px solid var(--border);
+		padding-block: 0.6rem;
+	}
+	.year {
+		padding-block: 0.5rem 0.25rem;
+		font-size: 1.125rem;
+		font-weight: 700;
+		letter-spacing: -0.03em;
+	}
+	@media (min-width: 768px) {
+		.dated {
+			display: grid;
+			grid-template-columns: 4rem minmax(0, 1fr);
+			gap: 1.25rem;
+		}
+		.year {
+			position: sticky;
+			top: 5rem;
+			align-self: start;
+			padding-block: 1.35rem 0;
+		}
+	}
+</style>
