@@ -5,7 +5,7 @@
 <script lang="ts" generics="T extends EntityLinks & { id: string; name: string | null; incident_count: number; last_incident_date: string | null }">
 	/**
 	 * The browsing page shared by actors and organizations: search, one facet in
-	 * full, filters by what their incidents were, and a paged grid of cards.
+	 * full, filters by what their incidents were, and a paged list of them.
 	 */
 	import type { Snippet } from 'svelte';
 
@@ -13,12 +13,12 @@
 	import { evidenceLevelLabel, EVIDENCE_LEVELS, typeLabel } from '$lib/i18n';
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import type { EntityLinks } from '$lib/server/entity-links';
+	import DirectoryHero from './DirectoryHero.svelte';
 	import EmptyState from './EmptyState.svelte';
 	import FacetTiles from './FacetTiles.svelte';
 	import FilterChips, { type FilterChip } from './FilterChips.svelte';
 	import FilterMenu from './FilterMenu.svelte';
 	import { fold, ListFilters } from './filters.svelte';
-	import PageHeader from './PageHeader.svelte';
 	import Pager from './Pager.svelte';
 	import SearchField from './SearchField.svelte';
 	import SelectMenu from './SelectMenu.svelte';
@@ -32,6 +32,8 @@
 		count,
 		emptyTitle,
 		aside,
+		figure,
+		head,
 		card
 	}: {
 		title: string;
@@ -43,6 +45,10 @@
 		count: (n: number) => string;
 		emptyTitle: string;
 		aside?: Snippet;
+		/** What the hero draws. Without it, the hero draws the facet. */
+		figure?: Snippet<[T[]]>;
+		/** Column headings, which make the list a table on wide screens. */
+		head?: Snippet;
 		card: Snippet<[T]>;
 	} = $props();
 	const l = useLocale();
@@ -90,7 +96,7 @@
 		const size = new Map<string, number>();
 		for (const item of items) size.set(groupOf(item), (size.get(groupOf(item)) ?? 0) + 1);
 		return [...counts]
-			.map(([value, n]) => ({ value, label: facet.label(value), count: n }))
+			.map(([value, n]) => ({ value, label: facet.label(value), count: n, total: size.get(value) ?? 0 }))
 			.sort((a, b) => Number(a.value === 'unknown') - Number(b.value === 'unknown') || (size.get(b.value) ?? 0) - (size.get(a.value) ?? 0) || a.label.localeCompare(b.label));
 	});
 	const present = (pick: (mark: EntityLinks['marks'][number]) => string | null | undefined) => [
@@ -98,7 +104,7 @@
 	];
 	const menus = $derived([
 		{ key: 'type', label: l.t.directory.facets.type, options: present((m) => m.type).map((value) => ({ value, label: typeLabel(value, l.lang) })).sort((a, b) => a.label.localeCompare(b.label)) },
-		{ key: 'evidence', label: l.t.directory.facets.evidence, options: EVIDENCE_LEVELS.map((value) => ({ value, label: evidenceLevelLabel(value, l.lang) })) },
+		{ key: 'evidence', label: l.L('Evidencia', 'Evidence'), options: EVIDENCE_LEVELS.map((value) => ({ value, label: evidenceLevelLabel(value, l.lang) })) },
 		{ key: 'year', label: l.L('Año', 'Year'), options: present((m) => m.date?.slice(0, 4)).sort().reverse().map((value) => ({ value, label: value })) }
 	]);
 	const chips = $derived<FilterChip[]>([
@@ -119,21 +125,24 @@
 	}
 </script>
 
-<PageHeader {title} {aside}>
-	<div class="mt-8 flex flex-col gap-2 lg:flex-row lg:items-center">
-		<SearchField bind:value={filters.search} label={searchLabel} class="lg:flex-1" />
+{#snippet tiles()}
+	<FacetTiles title={facet.title} options={groups} selected={filters.list(facet.key)} ontoggle={(v) => filters.toggle(facet.key, v)} />
+{/snippet}
+
+<DirectoryHero {title} {aside}>
+	{#snippet search()}
 		<div class="flex flex-wrap items-center gap-2">
+			<SearchField bind:value={filters.search} label={searchLabel} class="basis-full" />
 			{#each menus as menu (menu.key)}
 				<FilterMenu label={menu.label} options={menu.options} selected={filters.list(menu.key)} onchange={(v) => filters.set(menu.key, v)} />
 			{/each}
 		</div>
-	</div>
-	<div class="mt-9">
-		<FacetTiles title={facet.title} options={groups} selected={filters.list(facet.key)} ontoggle={(v) => filters.toggle(facet.key, v)} />
-	</div>
-</PageHeader>
+	{/snippet}
+	{#if figure}{@render figure(shown)}{:else}{@render tiles()}{/if}
+</DirectoryHero>
+{#if figure}<div class="mx-auto max-w-6xl px-5 pt-6 sm:px-6 sm:pt-8">{@render tiles()}</div>{/if}
 
-<section bind:this={results} class="mx-auto max-w-6xl scroll-mt-20 px-5 pt-10 sm:px-6 sm:pt-12">
+<section bind:this={results} class="mx-auto max-w-6xl scroll-mt-16 px-5 pt-6 sm:px-6 sm:pt-8">
 	<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-b border-border pb-3 sm:gap-x-6">
 		<!-- On a phone the chips go below the controls, which stay put. -->
 		<div class="flex min-h-9 min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2 max-sm:contents">
@@ -157,7 +166,8 @@
 	</div>
 
 	{#if visible.length}
-		<ul class="mt-4 grid gap-2 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+		{@render head?.()}
+		<ul class={['mt-4 grid gap-2 sm:grid-cols-2 sm:gap-3', head ? 'lg:mt-0 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-border' : 'sm:mt-6 lg:grid-cols-3 lg:gap-4']}>
 			{#each visible as item (item.id)}<li class="min-w-0">{@render card(item)}</li>{/each}
 		</ul>
 		<div class="mt-10"><Pager {page} {pages} onpage={goTo} /></div>
