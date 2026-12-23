@@ -10,7 +10,7 @@
 	 * and bilingual.
 	 *
 	 * `overHero` is the landing's mode: position fixed, floating over the wine with
-	 * hero-tone text until scrolled. Off (the default), the bar is sticky and reads
+	 * hero-tone text, and it takes those tones again over any `data-wine` band. Off (the default), the bar is sticky and reads
 	 * in solid tones from the first pixel, since inner pages have no hero behind it.
 	 */
 	import { getContext } from 'svelte';
@@ -48,12 +48,14 @@
 	let scrolled = $state(false);
 	let hidden = $state(false);
 	let menuOpen = $state(false);
+	// svelte-ignore state_referenced_locally
+	let onWine = $state(overHero);
 	let isMac = $state(true);
 
 	const shortcut = $derived(isMac ? '⌘K' : 'Ctrl K');
-	// Hero tones only apply while floating untouched over the wine; once scrolled,
-	// or on any page without a hero, the bar reads in solid neutral tones.
-	const solid = $derived(scrolled || !overHero);
+	// Hero tones apply while the bar floats over wine; anywhere else it reads in
+	// solid neutral tones.
+	const solid = $derived(!onWine);
 
 	// The bar floats transparent, then solidifies once scrolled past the fold. It
 	// auto-hides on a downward scroll and slides back the instant the user scrolls
@@ -71,6 +73,14 @@
 			else if (delta > 6) hidden = true;
 			else if (delta < -6) hidden = false;
 			lastY = y;
+			if (overHero) {
+				onWine = [...document.querySelectorAll('[data-wine]')].some((el) => {
+					const r = el.getBoundingClientRect();
+					return r.top <= 32 && r.bottom > 32;
+				});
+				// Lets pinned charts on small screens make room for the bar.
+				document.documentElement.dataset.nav = hidden || y < 80 ? 'hidden' : 'shown';
+			}
 			ticking = false;
 		};
 		const onScroll = () => {
@@ -81,7 +91,10 @@
 		};
 		update();
 		window.addEventListener('scroll', onScroll, { passive: true });
-		return () => window.removeEventListener('scroll', onScroll);
+		return () => {
+			window.removeEventListener('scroll', onScroll);
+			delete document.documentElement.dataset.nav;
+		};
 	});
 
 	// The sheet is a transient overlay: close it the moment navigation lands.
@@ -93,18 +106,20 @@
 <header
 	class={[
 		overHero ? 'fixed' : 'sticky',
-		'inset-x-0 top-0 z-50 transition-[translate,background-color,border-color,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none',
+		'inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[translate,background-color,border-color] duration-300 ease-[var(--ease-out)] will-change-transform motion-reduce:transition-none',
 		hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0',
-		scrolled
-			? 'border-b border-border bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/72'
-			: 'border-b border-transparent'
+		!scrolled
+			? 'border-b border-transparent'
+			: solid
+				? 'border-b border-border bg-background/92 backdrop-blur-md'
+				: 'border-b border-hero-line bg-hero/88 backdrop-blur-md'
 	]}
 >
-	<div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-6 md:h-16">
+	<div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5 sm:px-6 md:h-16">
 		<a
 			href={localizedPath('/', ui.lang)}
 			class={[
-				'group inline-flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+				'group inline-flex shrink-0 items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
 				solid
 					? 'text-foreground focus-visible:ring-ring focus-visible:ring-offset-background'
 					: 'text-hero-foreground focus-visible:ring-hero-foreground focus-visible:ring-offset-[var(--hero)]'
@@ -112,14 +127,14 @@
 			aria-label="RegistroCiberVE"
 		>
 			<Brandmark class="size-6 {solid ? 'text-brand' : 'text-hero-foreground'}" />
-			<span class="text-[15px] font-bold tracking-tight">
+			<span class="text-[15px] font-bold tracking-tight whitespace-nowrap">
 				RegistroCiber<span class={solid ? 'text-brand' : ''} style={solid ? '' : 'color: var(--hero-accent)'}
 					>VE</span
 				>
 			</span>
 		</a>
 
-		<nav class="hidden items-center gap-1 md:flex" aria-label={t.nav.menu}>
+		<nav class="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label={t.nav.menu}>
 			{#each links as l (l.href)}
 				{@const active = isActive(l.href)}
 				{@const pending = isPending(l.href)}
@@ -128,7 +143,7 @@
 					aria-current={active ? 'page' : undefined}
 					aria-busy={pending ? 'true' : undefined}
 					class={[
-						'rounded-md px-3 py-2 text-[13px] tracking-tight transition-colors outline-none focus-visible:ring-2',
+						'rounded-md px-2.5 py-2 text-[13px] tracking-tight whitespace-nowrap transition-colors outline-none focus-visible:ring-2 lg:px-3',
 						solid
 							? active || pending
 								? 'font-bold text-foreground focus-visible:ring-ring'
@@ -144,14 +159,14 @@
 		</nav>
 
 		<div class="flex flex-1 items-center justify-end gap-1.5 md:flex-none">
-			<!-- Search trigger: reads as a field, opens the command palette. Grows to
-			     fill the row below md (where the nav is hidden), fixed-width above. -->
+			<!-- Search trigger: full field pill at lg+ (1024px+), compact button below
+			     so 768px tablets never overflow or wrap Spanish nav labels. -->
 			<button
 				type="button"
 				onclick={openSearch}
 				aria-label={t.search.open}
 				class={[
-					'hidden h-9 min-w-0 max-w-xs flex-1 items-center gap-2 rounded-md border pr-1.5 pl-2.5 text-left transition-colors outline-none focus-visible:ring-2 sm:flex md:max-w-56 md:flex-none',
+					'hidden h-9 min-w-0 max-w-xs flex-1 items-center gap-2 rounded-md border pr-1.5 pl-2.5 text-left transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.98] focus-visible:ring-2 sm:flex md:hidden lg:flex lg:max-w-56 lg:flex-none',
 					solid
 						? 'border-border bg-muted/40 text-muted-foreground hover:bg-muted/70 focus-visible:ring-ring'
 						: 'border-hero-line bg-hero-panel text-hero-muted hover:border-hero-foreground/40 focus-visible:ring-hero-foreground'
@@ -174,7 +189,7 @@
 				onclick={openSearch}
 				aria-label={t.search.open}
 				class={[
-					'inline-flex size-9 items-center justify-center rounded-md transition-colors outline-none focus-visible:ring-2 sm:hidden',
+					'inline-flex size-10 items-center justify-center rounded-md transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.96] focus-visible:ring-2 sm:hidden md:inline-flex lg:hidden',
 					solid
 						? 'text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring'
 						: 'text-hero-foreground hover:bg-hero-panel focus-visible:ring-hero-foreground'
@@ -189,7 +204,7 @@
 				aria-label={t.nav.menu}
 				aria-expanded={menuOpen}
 				class={[
-					'inline-flex size-9 items-center justify-center rounded-md transition-colors outline-none focus-visible:ring-2 md:hidden',
+					'inline-flex size-10 items-center justify-center rounded-md transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] outline-none active:scale-[0.96] focus-visible:ring-2 md:hidden',
 					solid
 						? 'text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring'
 						: 'text-hero-foreground hover:bg-hero-panel focus-visible:ring-hero-foreground'
@@ -213,8 +228,8 @@
 		transition:fade={{ duration: 180 }}
 	></div>
 	<div
-		class="fixed top-0 right-0 z-50 flex h-dvh w-80 max-w-[86vw] flex-col overflow-y-auto border-l border-border bg-background shadow-2xl md:hidden"
-		transition:fly={{ x: 320, duration: 320, easing: expoOut }}
+		class="fixed top-0 right-0 z-50 flex h-dvh w-80 max-w-[86vw] flex-col overflow-y-auto overscroll-contain border-l border-border bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-2xl md:hidden"
+		transition:fly={{ x: 320, duration: 280, easing: expoOut }}
 	>
 		<div class="flex h-14 shrink-0 items-center justify-between pr-2 pl-6">
 			<a href={localizedPath('/', ui.lang)} class="inline-flex items-center gap-2" onclick={() => (menuOpen = false)}>
@@ -226,7 +241,7 @@
 			<button
 				type="button"
 				onclick={() => (menuOpen = false)}
-				class="-mr-1 inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+				class="-mr-1 inline-flex size-10 items-center justify-center rounded-lg text-muted-foreground transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] hover:bg-muted hover:text-foreground active:scale-[0.95]"
 				aria-label={t.nav.closeMenu}
 			>
 				<X class="size-[18px]" />
@@ -243,9 +258,9 @@
 					aria-current={active ? 'page' : undefined}
 					aria-busy={pending ? 'true' : undefined}
 					onclick={() => (menuOpen = false)}
-					in:fly|global={{ y: 8, duration: 300, delay: 70 + i * 45, easing: expoOut }}
+					in:fly|global={{ y: 8, duration: 220, delay: 40 + i * 35, easing: expoOut }}
 					class={[
-						'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm tracking-tight transition-colors',
+						'flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2.5 text-sm tracking-tight transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] active:scale-[0.98]',
 						active || pending
 							? 'bg-brand/10 font-semibold text-brand'
 							: 'font-medium text-muted-foreground hover:bg-muted hover:text-foreground'

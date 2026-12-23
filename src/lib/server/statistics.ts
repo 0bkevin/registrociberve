@@ -13,6 +13,13 @@
 import { error } from '@sveltejs/kit';
 
 import { createDb, dbSql as sql } from '$lib/server/db';
+import type {
+	RegistryActor,
+	RegistryEvidence,
+	RegistryIncident,
+	RegistryPublisher,
+	VisualDataset
+} from '$lib/landing/types';
 import { fieldRef, hashSource, translateRefs } from '$lib/server/translation';
 import { ATTACK_TACTICS } from '$lib/taxonomy/crosswalks';
 import type { Lang } from '$lib/ui';
@@ -596,7 +603,8 @@ async function loadStatsFilterOptions(query: QueryTag): Promise<StatsFilterOptio
 export async function loadStatistics(
 	filters: StatsFilters,
 	lang: Lang = 'es',
-	platform?: App.Platform | null
+	platform?: App.Platform | null,
+	options: { includeVisualDataset?: boolean } = {}
 ) {
 	const connection = createDb(platform);
 	const query = createQuery(connection.db);
@@ -1057,7 +1065,11 @@ export async function loadStatistics(
 			[kpiDelta],
 			exposedMonthly,
 			[exposedDelta],
-			filterOptions
+			filterOptions,
+			visualIncidents,
+			visualActors,
+			visualEvidence,
+			visualPublishers
 		] = await Promise.all([
 			// Both modes count only included incidents and their linked entities.
 			// Range/facet filters narrow that same editorial scope further.
@@ -1621,7 +1633,112 @@ export async function loadStatistics(
 				LEFT JOIN registry_incident_impacts imp ON imp.incident_id = i.id
 				WHERE ${kpiDeltaWindow()} ${facetScope('i.id')}
 			`,
-			loadStatsFilterOptions(query)
+			loadStatsFilterOptions(query),
+			options.includeVisualDataset
+				? query<RegistryIncident[]>`
+					SELECT
+						i.id::text AS id,
+						i.title,
+						COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)::text AS date,
+						i.incident_type::text AS type,
+						i.evidence_level::text AS evidence_level,
+						v.sector,
+						v.victim_id,
+						v.name AS victim,
+						a.attacker_id AS actor_id,
+						a.name AS actor,
+						COALESCE(e.n, 0)::int AS sources,
+						c.category::text AS category,
+						asset.asset_type::text AS asset_type,
+						sa.critical_service_impact::text AS critical_service_impact,
+						sa.affected_scope::text AS affected_scope,
+						v.org_type,
+						v.criticality,
+						v.public_service,
+						aa.actor_type::text AS actor_type,
+						aa.motivation::text AS motivation,
+						a.attribution_confidence,
+						a.attribution_basis,
+						t.probable_start_date::text AS started,
+						t.attacker_claimed_at::text AS claimed,
+						t.publicly_reported_at::text AS reported,
+						vf.has_official_statement AS official,
+						im.confidentiality_impacted AS confidentiality,
+						im.integrity_impacted AS integrity,
+						im.availability_impacted AS availability,
+						im.data_impacted,
+						im.people_impacted,
+						im.systems_impacted,
+						im.exfiltration_claimed AS exfil_claimed,
+						im.exfiltration_confirmed AS exfil_confirmed,
+						im.service_disrupted,
+						im.exposed_record_count AS records,
+						im.affected_person_count AS people
+					FROM main_registry_incidents i
+					LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
+					LEFT JOIN registry_incident_primary_classifications c ON c.incident_id = i.id
+					LEFT JOIN LATERAL (
+						SELECT iv.victim_id::text, iv.name, iv.sector::text,
+							iv.organization_type::text AS org_type, iv.criticality::text AS criticality, iv.public_service
+						FROM registry_incident_victims iv
+						WHERE iv.incident_id = i.id ORDER BY iv.name ASC NULLS LAST LIMIT 1
+					) v ON true
+					LEFT JOIN LATERAL (
+						SELECT ia.attacker_id::text, ia.name,
+							ia.attribution_confidence::text AS attribution_confidence, ia.attribution_basis::text AS attribution_basis
+						FROM registry_incident_attackers ia
+						WHERE ia.incident_id = i.id ORDER BY ia.name ASC NULLS LAST LIMIT 1
+					) a ON true
+					LEFT JOIN LATERAL (
+						SELECT count(*)::int AS n FROM registry_incident_evidence_sources es WHERE es.incident_id = i.id
+					) e ON true
+					LEFT JOIN attackers aa ON aa.id = a.attacker_id
+					LEFT JOIN registry_incident_assets asset ON asset.incident_id = i.id AND asset.is_primary
+					LEFT JOIN registry_incident_severity_assessments sa ON sa.incident_id = i.id
+					LEFT JOIN registry_incident_verifications vf ON vf.incident_id = i.id
+					LEFT JOIN registry_incident_impacts im ON im.incident_id = i.id
+					WHERE TRUE ${scope('i.id')}
+					ORDER BY date ASC NULLS FIRST, i.title ASC
+				`
+				: Promise.resolve<RegistryIncident[]>([]),
+			options.includeVisualDataset
+				? query<RegistryActor[]>`
+					SELECT
+						a.id::text AS id,
+						a.name,
+						a.logo_path,
+						a.actor_type::text AS actor_type,
+						count(DISTINCT ia.incident_id)::int AS count,
+						min(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text AS first,
+						max(COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at))::text AS last
+					FROM attackers a
+					JOIN registry_incident_attackers ia ON ia.attacker_id = a.id
+					LEFT JOIN registry_incident_date_summaries t ON t.incident_id = ia.incident_id
+					WHERE a.name IS NOT NULL AND a.name <> '' AND a.name <> 'unknown' ${scope('ia.incident_id')}
+					GROUP BY a.id
+					ORDER BY count DESC, a.name ASC
+					LIMIT 12
+				`
+				: Promise.resolve<RegistryActor[]>([]),
+			options.includeVisualDataset
+				? query<RegistryEvidence[]>`
+					SELECT es.source_category::text AS category, es.confidence_level::text AS confidence, count(*)::int AS count
+					FROM registry_incident_evidence_sources es
+					WHERE TRUE ${scope('es.incident_id')}
+					GROUP BY 1, 2
+					ORDER BY count DESC
+				`
+				: Promise.resolve<RegistryEvidence[]>([]),
+			options.includeVisualDataset
+				? query<RegistryPublisher[]>`
+					SELECT es.publisher_name AS name, count(*)::int AS count
+					FROM registry_incident_evidence_sources es
+					WHERE es.publisher_name IS NOT NULL AND es.publisher_name <> '' ${scope('es.incident_id')}
+					GROUP BY 1
+					ORDER BY count DESC, name ASC
+					LIMIT 12
+				`
+				: Promise.resolve<RegistryPublisher[]>([])
 		]);
 
 		// Keep each source value alongside its translated label for chart filters.
@@ -1683,7 +1800,13 @@ export async function loadStatistics(
 			officialResponse,
 			responseDelays: responseDelays.map((r) => r.days),
 			kpiTrends: buildKpiTrends(kpiMonthly, kpiDelta, exposedMonthly, exposedDelta, anchorTo ?? undefined),
-			filterOptions
+			filterOptions,
+			visualDataset: {
+				incidents: visualIncidents,
+				actors: visualActors,
+				evidence: visualEvidence,
+				publishers: visualPublishers
+			} satisfies VisualDataset
 		};
 	} catch (cause) {
 		console.error(cause);
