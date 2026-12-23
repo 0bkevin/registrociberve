@@ -32,7 +32,7 @@
 
 	const title = $derived(is404 ? t.error.notFoundTitle : t.error.genericTitle);
 	const body = $derived(is404 ? t.error.notFoundBody : t.error.genericBody);
-	const label = $derived(is404 ? 'Not Found' : 'Error');
+	const label = $derived(is404 ? t.error.notFoundLabel : 'Error');
 
 	function retry() {
 		if (browser) location.reload();
@@ -46,7 +46,7 @@
 
 <main class="bg-background text-foreground">
 	<section class="mx-auto flex min-h-svh max-w-2xl flex-col justify-center px-6 py-24">
-		<p class="text-xs font-semibold tracking-[0.22em] text-brand uppercase" lang="en">{label}</p>
+		<p class="text-xs font-semibold tracking-[0.22em] text-brand uppercase">{label}</p>
 
 		<p
 			class="mt-2 -ml-[0.04em] text-[clamp(6rem,24vw,14rem)] leading-[0.85] font-bold tracking-tighter text-foreground tabular-nums"
