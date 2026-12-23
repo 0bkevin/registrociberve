@@ -97,10 +97,7 @@
 			{flowNameOf('actor', selPath.actor, l.lang)} <span class="text-brand">→</span> {flowNameOf('category', selPath.category, l.lang)} <span class="text-brand">→</span> {flowNameOf('sector', selPath.sector, l.lang)}
 		</p>
 	{:else}
-		<p class="text-sm text-muted-foreground">
-			<span class="hidden lg:inline">{l.L('Haz clic en un grupo para fijar sus conexiones.', 'Click a group to pin its connections.')}</span>
-			<span class="lg:hidden">{l.L('Selecciona un grupo para filtrar las tres vistas.', 'Select a group to filter all three views.')}</span>
-		</p>
+		<p class="text-sm text-muted-foreground lg:hidden">{l.L('Selecciona un grupo para filtrar las tres vistas.', 'Select a group to filter all three views.')}</p>
 	{/if}
 </div>
 

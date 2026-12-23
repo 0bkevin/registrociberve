@@ -22,7 +22,7 @@
 	import { dayNumber, enter, fromDayNumber } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
 
-	let { lanes, from, to, hint, months = false }: { lanes: Lane[]; from: number; to: number; hint?: { point: string; tap: string }; months?: boolean } = $props();
+	let { lanes, from, to, months = false }: { lanes: Lane[]; from: number; to: number; months?: boolean } = $props();
 	const l = useLocale();
 
 	let W = $state(0);
@@ -63,9 +63,6 @@
 			<span class="tnum">· {formatDate(a.date, l.lang)}{n > 1 && a.date !== z.date ? ` – ${formatDate(z.date, l.lang)}` : ''}</span>
 			· {hot.name}
 		</span>
-	{:else if hint}
-		<span class="hidden md:inline">{hint.point}</span>
-		<span class="md:hidden">{hint.tap}</span>
 	{/if}
 </p>
 

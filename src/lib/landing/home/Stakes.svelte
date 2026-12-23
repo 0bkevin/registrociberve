@@ -31,7 +31,7 @@
 			{
 				key: 'public',
 				label: l.L('Servicios públicos', 'Public services'),
-				note: l.L(`${l.fmt(publicService)} de ${l.fmt(items.length)} incidentes afectaron a proveedores de servicios públicos.`, `${l.fmt(publicService)} of ${l.fmt(items.length)} incidents affected public service providers.`),
+				note: l.L(`${l.fmt(publicService)} de ${l.fmt(items.length)} incidentes.`, `${l.fmt(publicService)} of ${l.fmt(items.length)} incidents.`),
 				test: (i) => i.public_service
 			},
 			{

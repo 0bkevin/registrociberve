@@ -77,9 +77,5 @@
 		{from}
 		{to}
 		months={span === '24m'}
-		hint={{
-			point: l.L('Haz clic en un punto para abrir el caso más reciente del grupo.', 'Click a dot to open the latest case in the group.'),
-			tap: l.L('Toca un punto para abrir el caso más reciente del grupo.', 'Tap a dot to open the latest case in the group.')
-		}}
 	/>
 </Section>

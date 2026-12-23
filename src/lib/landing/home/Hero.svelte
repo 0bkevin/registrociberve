@@ -6,7 +6,7 @@
 	 * grid that takes the height left between it and the buttons.
 	 */
 	import { MediaQuery } from 'svelte/reactivity';
-	import { ArrowDown, ArrowRight } from '@lucide/svelte';
+	import { ArrowRight } from '@lucide/svelte';
 
 	import { localizedPath } from '$lib/seo';
 	import { ctaOnWine } from '$lib/landing/helpers';
@@ -46,11 +46,7 @@
 		</h1>
 		<div bind:this={fieldEl} class="field" data-field aria-hidden="true"></div>
 
-		<div class="rise flex items-center justify-between" style="--d: 260ms">
-			<span class="hidden items-center gap-1.5 text-xs font-semibold text-hero-muted md:inline-flex" aria-hidden="true">
-				{l.L('Desplázate', 'Scroll')}
-				<ArrowDown class="size-3.5" />
-			</span>
+		<div class="rise flex items-center justify-end" style="--d: 260ms">
 			<div class="actions flex w-full flex-col gap-1.5 md:w-auto md:flex-row-reverse md:items-center md:gap-7">
 				<a href={localizedPath('/incidentes', l.lang)} class="{ctaOnWine} whitespace-nowrap">
 					{l.t.hero.ctaPrimary}
