@@ -45,6 +45,7 @@ Neutrals are faintly tinted toward the vinotinto hue (chroma ~0.006), never pure
 - **Dots count**: in lists, directories and activity, one dot is one incident. Bars in rankings use the same dots at scale.
 - **Directories**: search, filters with counts, removable chips, order, and page, all in the URL. Shared by `EntityDirectory` and `ListFilters`.
 - **Error page**: the plain large status, message, path and three links. Keep it bare.
+- **Lists on phones**: below 640px, directory cards become compact rows, about 80 to 150px tall: date or mark on the left, essentials on the right, 8px apart. Leave the summary to the record, but always keep the evidence level in words on incidents.
 - **Records**: a wine header with who, whom, when and evidence level, then content with a sticky rail.
 - **Charts (statistics)**: a wine-family categorical ramp, `--chart-1..6` (vinotinto, rose, brick, plum, amber, mauve), stepped per theme and CVD-validated (adjacent-pair ΔE and ≥3:1 surface contrast). Single-series marks stay plain vinotinto (`--brand`); the ramp exists only for multi-category charts. Still no rainbow grab-bag, and no colors outside the tokens.
 - **Mobile-first**: every layout designed small-screen-first, then scaled.
