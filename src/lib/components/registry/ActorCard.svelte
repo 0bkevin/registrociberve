@@ -1,5 +1,5 @@
 <script lang="ts">
-	/** An actor in the directory, recognised by the shape of its record. */
+	/** An actor in the directory, recognised by the shape of its record. On a phone, a compact row. */
 	import EntityMark from '$lib/components/EntityMark.svelte';
 	import { actorTypeLabel, formatDate } from '$lib/i18n';
 	import { useLocale } from '$lib/landing/locale.svelte';
@@ -25,9 +25,9 @@
 		<h2 class="name">{actor.name ?? l.t.recent.unknownActor}</h2>
 		<span class="line">{actorTypeLabel(actor.actor_type, l.lang)}{#if actor.aliases.length}{' · '}{actor.aliases.slice(0, 2).join(', ')}{/if}</span>
 		<span class="foot">
-			<span class="min-w-0">
-				<span class="tnum block text-[15px] font-bold tracking-[-0.02em]">{l.t.entity.incidents(actor.incident_count)}</span>
-				<span class="block text-[13px] text-muted-foreground">{l.L('Último', 'Latest')}: {formatDate(actor.last_incident_date, l.lang)}</span>
+			<span class="facts">
+				<span class="tnum text-[13px] font-semibold sm:block sm:text-[15px] sm:font-bold sm:tracking-[-0.02em]">{l.t.entity.incidents(actor.incident_count)}</span>
+				<span class="text-[13px] text-muted-foreground sm:block"><span class="mr-1 sm:hidden" aria-hidden="true">·</span><span class="max-[374px]:sr-only">{l.L('Último', 'Latest')}:</span>{' '}{formatDate(actor.last_incident_date, l.lang)}</span>
 			</span>
 			{#if targets.length}
 				<span class="stack">
@@ -44,12 +44,10 @@
 
 <style>
 	.card {
-		display: flex;
-		height: 100%;
-		flex-direction: column;
+		display: block;
 		overflow: hidden;
 		border: 1px solid var(--border);
-		border-radius: 14px;
+		border-radius: 12px;
 		background: var(--card);
 		outline: none;
 		transition:
@@ -58,56 +56,54 @@
 			transform 160ms var(--ease-out);
 	}
 	.cover {
-		display: block;
-		overflow: hidden;
-		padding: 1.1rem 1.1rem 2.35rem;
-		background: color-mix(in oklch, var(--brand) 8%, var(--card));
-	}
-	:global(.dark) .cover {
-		background: color-mix(in oklch, var(--brand) 13%, var(--card));
+		display: none;
 	}
 	.body {
-		display: flex;
-		flex: 1;
-		flex-direction: column;
-		padding: 0 1.1rem 1.1rem;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: center;
+		column-gap: 0.75rem;
+		padding: 0.7rem 0.75rem;
 	}
 	.mark {
-		display: block;
-		width: fit-content;
-		margin-top: -1.75rem;
-		border-radius: 11px;
-		background: var(--card);
-		box-shadow: 0 0 0 4px var(--card);
+		grid-row: 1 / span 3;
+	}
+	.mark :global(> *) {
+		width: 2.875rem;
+		height: 2.875rem;
+		font-size: 0.875rem;
 	}
 	.name {
-		margin-top: 0.8rem;
-		font-size: 1.25rem;
+		font-size: 15px;
 		font-weight: 700;
-		line-height: 1.2;
-		letter-spacing: -0.03em;
+		line-height: 1.25;
+		letter-spacing: -0.02em;
 		overflow-wrap: anywhere;
 		transition: color 150ms ease;
 	}
 	.line {
 		display: block;
+		grid-column: 2;
 		overflow: hidden;
-		margin-top: 0.2rem;
-		font-size: 13.5px;
+		font-size: 13px;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 		color: var(--muted-foreground);
 	}
 	.foot {
-		display: flex;
-		align-items: flex-end;
-		justify-content: space-between;
-		gap: 0.75rem;
-		margin-top: auto;
-		padding-top: 1.1rem;
+		display: contents;
+	}
+	.facts {
+		grid-column: 2 / -1;
+		min-width: 0;
+		margin-top: 0.15rem;
+		font-size: 13px;
+		line-height: 1.35;
 	}
 	.stack {
 		display: inline-flex;
+		grid-column: 3;
+		grid-row: 1 / span 2;
 		flex-shrink: 0;
 		align-items: center;
 	}
@@ -123,6 +119,75 @@
 	}
 	.card:active {
 		transform: scale(0.99);
+	}
+	@media (max-width: 639px) {
+		/* Three marks are enough beside the name; the total is in the record. */
+		.stack :global(.stacked) {
+			width: 1.625rem;
+			height: 1.625rem;
+			font-size: 9px;
+		}
+		.stack > :global(:nth-child(n + 5)) {
+			display: none;
+		}
+	}
+	@media (min-width: 640px) {
+		.card {
+			display: flex;
+			height: 100%;
+			flex-direction: column;
+			border-radius: 14px;
+		}
+		.cover {
+			display: block;
+			overflow: hidden;
+			padding: 1.1rem 1.1rem 2.35rem;
+			background: color-mix(in oklch, var(--brand) 8%, var(--card));
+		}
+		:global(.dark) .cover {
+			background: color-mix(in oklch, var(--brand) 13%, var(--card));
+		}
+		.body {
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			align-items: stretch;
+			padding: 0 1.1rem 1.1rem;
+		}
+		.mark {
+			width: fit-content;
+			margin-top: -1.75rem;
+			border-radius: 11px;
+			background: var(--card);
+			box-shadow: 0 0 0 4px var(--card);
+		}
+		.mark :global(> *) {
+			width: 3.5rem;
+			height: 3.5rem;
+			font-size: 1rem;
+		}
+		.name {
+			margin-top: 0.8rem;
+			font-size: 1.25rem;
+			line-height: 1.2;
+			letter-spacing: -0.03em;
+		}
+		.line {
+			margin-top: 0.2rem;
+			font-size: 13.5px;
+		}
+		.facts {
+			margin-top: 0;
+			line-height: 1.5;
+		}
+		.foot {
+			display: flex;
+			align-items: flex-end;
+			justify-content: space-between;
+			gap: 0.75rem;
+			margin-top: auto;
+			padding-top: 1.1rem;
+		}
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.card:hover {

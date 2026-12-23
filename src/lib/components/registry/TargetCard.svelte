@@ -1,5 +1,5 @@
 <script lang="ts">
-	/** An organization in the directory: its mark, then what has happened to it. */
+	/** An organization in the directory: its mark, then what has happened to it. On a phone, a compact row. */
 	import EntityMark from '$lib/components/EntityMark.svelte';
 	import { evidenceLevelLabel, formatDate, orgTypeLabel, sectorLabel, typeLabel } from '$lib/i18n';
 	import { useLocale } from '$lib/landing/locale.svelte';
@@ -23,25 +23,25 @@
 </script>
 
 <a href={localizedPath(`/victimas/${encodeURIComponent(target.id)}`, l.lang)} class="card">
-	<span class="flex min-w-0 items-start gap-4">
-		<EntityMark name={target.name} src={target.logo_path} size="lg" />
+	<span class="who">
+		<span class="mark"><EntityMark name={target.name} src={target.logo_path} size="lg" /></span>
 		<span class="min-w-0 flex-1">
 			<h2 class="name">{target.name ?? l.t.recent.unknownTarget}</h2>
 			<span class="line">{context || target.domain}</span>
 		</span>
 	</span>
 	<span class="history">
-		<span class="flex items-center gap-1">
+		<span class="tiles">
 			{#each shown as mark, i (i)}<InkGlyph type={mark.type} evidence={mark.evidence} class="size-9" />{/each}
 			{#if marks.length > shown.length}<span class="tnum pl-1.5 text-[13px] font-semibold text-muted-foreground">+{l.fmt(marks.length - shown.length)}</span>{/if}
 		</span>
-		<span class="min-w-0">
+		<span class="facts">
 			{#if marks.length === 1}
 				<span class="block text-[13px] leading-snug font-semibold">{typeLabel(marks[0].type, l.lang)}</span>
 				<span class="block text-[13px] text-muted-foreground">{evidenceLevelLabel(marks[0].evidence, l.lang)} · {formatDate(target.last_incident_date, l.lang)}</span>
 			{:else}
-				<span class="tnum block text-[13px] leading-snug font-semibold">{l.t.entity.incidents(target.incident_count)}</span>
-				<span class="block text-[13px] text-muted-foreground">{l.L('Último', 'Latest')}: {formatDate(target.last_incident_date, l.lang)}</span>
+				<span class="tnum text-[13px] leading-snug font-semibold sm:block">{l.t.entity.incidents(target.incident_count)}</span>
+				<span class="text-[13px] text-muted-foreground sm:block"><span class="mr-1 sm:hidden" aria-hidden="true">·</span><span class="max-[374px]:sr-only">{l.L('Último', 'Latest')}:</span>{' '}{formatDate(target.last_incident_date, l.lang)}</span>
 			{/if}
 		</span>
 	</span>
@@ -49,14 +49,13 @@
 
 <style>
 	.card {
-		display: flex;
-		height: 100%;
-		flex-direction: column;
-		justify-content: space-between;
-		gap: 1.4rem;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: center;
+		column-gap: 0.75rem;
 		border: 1px solid var(--border);
-		border-radius: 14px;
-		padding: 1.1rem;
+		border-radius: 12px;
+		padding: 0.7rem 0.75rem;
 		background: var(--card);
 		outline: none;
 		transition:
@@ -64,13 +63,40 @@
 			box-shadow 240ms var(--ease-out),
 			transform 160ms var(--ease-out);
 	}
+	.who,
+	.history {
+		display: contents;
+	}
+	.mark {
+		grid-row: 1 / span 2;
+		align-self: start;
+	}
+	.mark :global(> *) {
+		width: 2.875rem;
+		height: 2.875rem;
+		font-size: 0.875rem;
+	}
+	.tiles {
+		display: flex;
+		grid-column: 3;
+		align-items: center;
+		align-self: start;
+		gap: 0.25rem;
+	}
+	.facts {
+		grid-column: 2 / -1;
+		min-width: 0;
+		margin-top: 0.15rem;
+		font-size: 13px;
+		line-height: 1.35;
+	}
 	.name {
 		display: -webkit-box;
 		overflow: hidden;
 		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 4;
-		line-clamp: 4;
-		font-size: 1.0625rem;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		font-size: 15px;
 		font-weight: 700;
 		line-height: 1.25;
 		letter-spacing: -0.022em;
@@ -80,17 +106,10 @@
 	.line {
 		display: block;
 		overflow: hidden;
-		margin-top: 0.2rem;
 		font-size: 13px;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 		color: var(--muted-foreground);
-	}
-	.history {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.6rem 0.75rem;
 	}
 	.card:focus-visible {
 		border-color: var(--brand);
@@ -98,6 +117,52 @@
 	}
 	.card:active {
 		transform: scale(0.99);
+	}
+	@media (max-width: 639px) {
+		/* The latest incident stands for the rest, which the count gives. */
+		.tiles > :global(:nth-child(n + 2)) {
+			display: none;
+		}
+	}
+	@media (min-width: 640px) {
+		.card {
+			display: flex;
+			height: 100%;
+			flex-direction: column;
+			align-items: stretch;
+			justify-content: space-between;
+			gap: 1.4rem;
+			border-radius: 14px;
+			padding: 1.1rem;
+		}
+		.who {
+			display: flex;
+			min-width: 0;
+			align-items: flex-start;
+			gap: 1rem;
+		}
+		.mark :global(> *) {
+			width: 3.5rem;
+			height: 3.5rem;
+			font-size: 1rem;
+		}
+		.name {
+			-webkit-line-clamp: 4;
+			line-clamp: 4;
+			font-size: 1.0625rem;
+		}
+		.line {
+			margin-top: 0.2rem;
+		}
+		.facts {
+			margin-top: 0;
+		}
+		.history {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.6rem 0.75rem;
+		}
 	}
 	@media (hover: hover) and (pointer: fine) {
 		.card:hover {

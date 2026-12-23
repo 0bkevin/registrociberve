@@ -157,7 +157,7 @@
 	</div>
 
 	{#if visible.length}
-		<ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+		<ul class="mt-4 grid gap-2 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
 			{#each visible as item (item.id)}<li class="min-w-0">{@render card(item)}</li>{/each}
 		</ul>
 		<div class="mt-10"><Pager {page} {pages} onpage={goTo} /></div>
