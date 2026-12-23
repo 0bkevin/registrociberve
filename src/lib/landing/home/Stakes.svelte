@@ -155,7 +155,7 @@
 				<h3 class="text-sm font-semibold text-muted-foreground">{l.L('Todas las cifras, según quién las da', 'Every amount, by who gives it')}</h3>
 				<dl class="mt-3">
 					{#each bases as { label, of } (label)}
-						<div class="flex items-baseline justify-between gap-6 border-b border-border py-4">
+						<div class="flex items-baseline justify-between gap-6 border-b border-border py-4 last:border-b-0">
 							<dt class="min-w-0 text-[15px] leading-snug text-foreground">{label}</dt>
 							<dd class="tnum shrink-0 text-right">
 								<span class="block text-xl font-bold tracking-[-0.03em] text-foreground">{roundAmount(of.total, l.lang)}</span>
