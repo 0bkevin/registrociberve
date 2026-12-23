@@ -7,7 +7,7 @@ import { DIMS, flowOf, flowTopOf, layoutFlow, NONE, REST } from './flow';
 
 type Incident = Statistics['incidents'][number];
 const incident = (type: string, year: number, level = 'claimed', more: Partial<Incident> = {}): Incident => ({
-	date: `${year}-05-01`, type, level, official: false, theft_claimed: false, theft_confirmed: false,
+	date: `${year}-05-01`, type, level, official: false, theft_claimed: false, theft_confirmed: false, exposed: [],
 	sectors: ['government'], orgs: ['government'], victims: [], actor_types: [], actors: [], unlisted_actor: false, sources: [], campaigns: [], ...more
 });
 const times = (n: number, make: () => Incident) => Array.from({ length: n }, make);
@@ -60,7 +60,15 @@ describe('statistics findings', () => {
 	});
 	test('never turns a claim of stolen data into a theft', () => {
 		const claims = statistics([incident('data_leak', 2026, 'claimed', { theft_claimed: true }), incident('data_leak', 2026, 'claimed', { theft_claimed: true })]);
-		expect(findingsOf(claims, 'es').theft()).toEqual({ claims: 2, proven: 0, text: '2 incidentes incluyen un reclamo de robo de datos. En ninguno está confirmado el robo.' });
+		expect(findingsOf(claims, 'es').theft()).toEqual({ claims: 2, proven: 0, text: '2 incidentes incluyen un reclamo de robo de datos. La exposición no está confirmada en ninguno.' });
+	});
+	test('keeps the claimed, repeated and confirmed amounts apart', () => {
+		const claim = (amount: number, group: string | null = null) => incident('data_leak', 2026, 'claimed', { exposed: [{ basis: 'claimed', amount, group }] });
+		const amounts = statistics([claim(36_000_000, 'identity'), claim(30_000_000, 'identity'), incident('data_leak', 2026, 'confirmed', { exposed: [{ basis: 'confirmed', amount: 30_000, group: null }] })]);
+		expect(findingsOf(amounts, 'es').volume().text).toBe('En 2 incidentes se reclama una cantidad: suman 66 millones de registros, o 36 millones si solo se cuenta una vez lo que podría repetirse. Lo confirmado son 30.000 registros, en 1 incidente.');
+		expect(findingsOf(statistics([claim(500)]), 'en').volume().text).toBe('1 incident claims an amount: 500 records. No amount is confirmed.');
+		expect(figuresOf(statistics([incident('data_leak', 2026)]), 'es').figures.volume.empty).toBe(true);
+		expect(figuresOf(amounts, 'en').figures.volume.table('')[1]).toEqual(['Claimed', 2, 66_000_000, 36_000_000, 33_000_000]);
 	});
 	test('orders the types from criminals to hacktivists', () => {
 		const actors = statistics([

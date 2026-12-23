@@ -10,6 +10,8 @@
 		href?: string;
 		/** Its own whole: the bar is then its share of it instead of a rank. */
 		of?: number;
+		/** Printed instead of the value. */
+		shown?: string;
 	};
 </script>
 
@@ -62,7 +64,7 @@
 						<span class="flex items-baseline justify-between gap-3">
 							<span class="label" class:zero={!row.value}>{row.label}</span>
 							<span class="tnum shrink-0 text-[13px] font-semibold text-foreground">
-								{l.fmt(row.value)}{#if row.of !== undefined}<span class="font-normal text-muted-foreground">{' '}{l.L('de', 'of')} {l.fmt(row.of)}</span>{/if}{#if total || row.of !== undefined}<span class="ml-1.5 inline-block w-9 text-right font-normal text-muted-foreground">{percent(row.value, row.of ?? total)}</span>{/if}
+								{row.shown ?? l.fmt(row.value)}{#if row.of !== undefined}<span class="font-normal text-muted-foreground">{' '}{l.L('de', 'of')} {l.fmt(row.of)}</span>{/if}{#if total || row.of !== undefined}<span class="ml-1.5 inline-block w-9 text-right font-normal text-muted-foreground">{percent(row.value, row.of ?? total)}</span>{/if}
 							</span>
 						</span>
 						<span class="track" aria-hidden="true">

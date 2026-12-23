@@ -4,6 +4,7 @@
  * sentence must hold for any filter: a clause that no longer says anything
  * (one type left, no actors, too few cases) is dropped.
  */
+import { exposureTotals, recordsText, roundAmount } from '$lib/exposure';
 import { evidenceLevelLabel, formatNumber, sectorLabel, typeLabel } from '$lib/i18n';
 import type { Statistics } from '$lib/server/statistics';
 import type { Lang } from '$lib/ui';
@@ -301,10 +302,30 @@ export function findingsOf(data: Statistics, lang: Lang) {
 			claims,
 			proven,
 			text: L(
-				`${incidents(claims)} ${claims === 1 ? 'incluye' : 'incluyen'} un reclamo de robo de datos. ${proven ? `El robo está confirmado en ${fmt(proven)}.` : 'En ninguno está confirmado el robo.'}`,
-				`${incidents(claims)} ${claims === 1 ? 'includes' : 'include'} a claim of stolen data. ${proven ? `The theft is confirmed in ${fmt(proven)}.` : 'The theft is confirmed in none.'}`
+				`${incidents(claims)} ${claims === 1 ? 'incluye' : 'incluyen'} un reclamo de robo de datos. La exposición ${proven ? `está confirmada en ${fmt(proven)}` : 'no está confirmada en ninguno'}.`,
+				`${incidents(claims)} ${claims === 1 ? 'includes' : 'include'} a claim of stolen data. The exposure is confirmed in ${proven ? fmt(proven) : 'none'}.`
 			)
 		};
+	}
+
+	/** How much data, without adding what is claimed to what is confirmed. */
+	function volume() {
+		const totals = exposureTotals(data.incidents);
+		const { claimed, confirmed } = totals;
+		const out: string[] = [];
+		if (claimed.incidents)
+			out.push(
+				L(
+					`En ${incidents(claimed.incidents)} se reclama una cantidad: ${claimed.incidents === 1 ? '' : 'suman '}${recordsText(claimed.total, lang)}${claimed.distinct < claimed.total ? `, o ${roundAmount(claimed.distinct, lang)} si solo se cuenta una vez lo que podría repetirse` : ''}.`,
+					`${incidents(claimed.incidents)} ${claimed.incidents === 1 ? 'claims' : 'claim'} an amount: ${recordsText(claimed.total, lang)}${claimed.incidents === 1 ? '' : ' in all'}${claimed.distinct < claimed.total ? `, or ${roundAmount(claimed.distinct, lang)} if what may be repeated is counted once` : ''}.`
+				)
+			);
+		out.push(
+			confirmed.incidents
+				? L(`Lo confirmado son ${recordsText(confirmed.total, lang)}, en ${incidents(confirmed.incidents)}.`, `What is confirmed is ${recordsText(confirmed.total, lang)}, in ${incidents(confirmed.incidents)}.`)
+				: L('Ninguna cantidad está confirmada.', 'No amount is confirmed.')
+		);
+		return { ...totals, text: out.join(' ') };
 	}
 
 	function response() {
@@ -334,7 +355,7 @@ export function findingsOf(data: Statistics, lang: Lang) {
 		return L(`${outOf(data.attackCoverage.with_technique)} ${data.attackCoverage.with_technique === 1 ? 'tiene' : 'tienen'} al menos una técnica documentada.`, `${outOf(data.attackCoverage.with_technique)} ${data.attackCoverage.with_technique === 1 ? 'has' : 'have'} at least one documented technique.`);
 	}
 
-	return { summary, activity, peaks, types, targets, sectorTime, sides, repeats, actors, turn, newcomers, evidence, levelTrend, theft, response, sources, sourceTrend, technical };
+	return { summary, activity, peaks, types, targets, sectorTime, sides, repeats, actors, turn, newcomers, evidence, levelTrend, theft, volume, response, sources, sourceTrend, technical };
 }
 
 /** "1 confirmado, 12 corroborados": a reading of a column or a bar. */
