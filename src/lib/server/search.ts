@@ -17,12 +17,14 @@ export type SearchIncident = {
 	victim_name: string | null;
 	date: string | null;
 	incident_type: string | null;
+	evidence_level: string | null;
 };
 
 export type SearchActor = {
 	id: string;
 	name: string | null;
 	actor_type: string | null;
+	logo_path: string | null;
 	incident_count: number;
 };
 
@@ -30,6 +32,7 @@ export type SearchObjective = {
 	id: string;
 	name: string | null;
 	sector: string | null;
+	logo_path: string | null;
 	incident_count: number;
 };
 
@@ -62,6 +65,7 @@ export async function searchAll(
 					i.id::text AS id,
 					i.title,
 					i.incident_type::text AS incident_type,
+					i.evidence_level::text AS evidence_level,
 					COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)::text AS date,
 					(
 						SELECT iv.name
@@ -136,6 +140,7 @@ export async function searchAll(
 					a.id::text AS id,
 					a.name,
 					a.actor_type::text AS actor_type,
+					a.logo_path,
 					count(ia.incident_id)::int AS incident_count
 				FROM attackers a
 				JOIN registry_incident_attackers ia ON ia.attacker_id = a.id
@@ -158,6 +163,7 @@ export async function searchAll(
 					v.id::text AS id,
 					v.name,
 					v.entity_sector::text AS sector,
+					v.logo_path,
 					count(iv.incident_id)::int AS incident_count
 				FROM victims v
 				JOIN registry_incident_victims iv ON iv.victim_id = v.id
