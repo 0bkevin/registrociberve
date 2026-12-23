@@ -3,6 +3,8 @@
 	 * The parts of a long page, within reach while it scrolls. It rests right
 	 * under the site's bar and takes its place when that one hides, so nothing
 	 * ever shows between or above them. A mark slides to the part being read.
+	 * A page with a free column can have it there as a list, and as the bar
+	 * only where that column does not fit.
 	 */
 	import { untrack, type Snippet } from 'svelte';
 
@@ -11,10 +13,13 @@
 	let {
 		sections,
 		label,
+		as = 'bar',
 		children
 	}: {
 		sections: { id: string; label: string; count?: number }[];
 		label: string;
+		/** `narrow` is the bar, below 1024px alone. */
+		as?: 'bar' | 'narrow' | 'side';
 		/** Controls of the page, at the right. */
 		children?: Snippet;
 	} = $props();
@@ -25,14 +30,14 @@
 	let bar = $state<HTMLElement>();
 	let strip = $state<HTMLElement>();
 	let docked = $state(false);
-	let mark = $state<{ left: number; width: number }>();
+	let mark = $state<{ x: number; y: number; width: number; height: number }>();
 	// The part just chosen stays marked while the page travels to it.
 	let travelling = false;
 	let settle: ReturnType<typeof setTimeout> | undefined;
 
 	function read() {
-		const top = bar?.getBoundingClientRect().top ?? Infinity;
-		docked = top > -1 && top < 66;
+		const at = bar?.getBoundingClientRect();
+		docked = !!at?.height && at.top > -1 && at.top < 66;
 		if (travelling) return arrived();
 		const line = window.innerHeight * 0.35;
 		const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
@@ -56,7 +61,7 @@
 
 	const place = () => {
 		const link = strip?.querySelector<HTMLElement>('[aria-current]');
-		mark = link ? { left: link.offsetLeft, width: link.offsetWidth } : undefined;
+		mark = link ? { x: link.offsetLeft, y: link.offsetTop, width: link.offsetWidth, height: link.offsetHeight } : undefined;
 		return link;
 	};
 	// Keeps the active part visible when the strip itself scrolls.
@@ -65,7 +70,7 @@
 		const link = place();
 		if (!strip || !link) return;
 		const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-		strip.scrollTo({ left: link.offsetLeft - strip.clientWidth / 2 + link.offsetWidth / 2, behavior: still ? 'instant' : 'smooth' });
+		strip.scrollTo({ left: link.offsetLeft - strip.clientWidth / 2 + link.offsetWidth / 2, top: link.offsetTop - strip.clientHeight / 2 + link.offsetHeight / 2, behavior: still ? 'instant' : 'smooth' });
 	});
 	const follow = (node: HTMLElement) => {
 		const size = new ResizeObserver(place);
@@ -77,22 +82,33 @@
 
 <svelte:window onscroll={read} />
 
-<div bind:this={bar} class={['bar', { docked }]} data-section-nav>
-	<div class="mx-auto flex h-13 max-w-6xl items-center gap-2 px-5 sm:px-6">
-		<nav bind:this={strip} class={['strip', !children && 'alone']} aria-label={label} {@attach follow}>
-			{#if mark}<i class="mark" style="width: {mark.width}px; translate: {mark.left}px" aria-hidden="true"></i>{/if}
-			{#each sections as s (s.id)}
-				<a href="#{s.id}" aria-current={current === s.id ? 'true' : undefined} onclick={() => choose(s.id)}>{s.label}{#if s.count != null}<span class="tnum count">{l.fmt(s.count)}</span>{/if}</a>
-			{/each}
-		</nav>
-		{#if children}<div class="flex shrink-0 items-center gap-2">{@render children()}</div>{/if}
+{#snippet links()}
+	{#if mark}<i class="mark" style="width: {mark.width}px; height: {mark.height}px; translate: {mark.x}px {mark.y}px" aria-hidden="true"></i>{/if}
+	{#each sections as s (s.id)}
+		<a href="#{s.id}" aria-current={current === s.id ? 'true' : undefined} onclick={() => choose(s.id)}>{s.label}{#if s.count != null}<span class="tnum count">{l.fmt(s.count)}</span>{/if}</a>
+	{/each}
+{/snippet}
+
+{#if as === 'side'}
+	<nav bind:this={strip} class="side" aria-label={label} {@attach follow}>{@render links()}</nav>
+{:else}
+	<div bind:this={bar} class={['bar', { docked }, as === 'narrow' && 'lg:hidden']} data-section-nav={as}>
+		<div class="mx-auto flex h-13 max-w-6xl items-center gap-2 px-5 sm:px-6">
+			<nav bind:this={strip} class={['strip', !children && 'alone']} aria-label={label} {@attach follow}>{@render links()}</nav>
+			{#if children}<div class="flex shrink-0 items-center gap-2">{@render children()}</div>{/if}
+		</div>
 	</div>
-</div>
+{/if}
 
 <style>
 	/* Anchored parts stop below this bar, not under it. */
 	:global(html:has([data-section-nav])) {
 		scroll-padding-top: 2.5rem;
+	}
+	@media (min-width: 1024px) {
+		:global(html:has([data-section-nav='narrow'])) {
+			scroll-padding-top: 0;
+		}
 	}
 	.bar {
 		position: sticky;
@@ -118,6 +134,17 @@
 		margin-inline: -0.75rem;
 		overflow-x: auto;
 		scrollbar-width: none;
+	}
+	/* With nothing beside it, it runs off the edge of the screen. */
+	.alone {
+		margin-inline: -1.25rem;
+		padding-inline: 0.5rem;
+	}
+	@media (min-width: 640px) {
+		.alone {
+			margin-inline: -1.5rem;
+			padding-inline: 0.75rem;
+		}
 	}
 	.strip:not(.alone) {
 		margin-right: 0;
@@ -162,13 +189,36 @@
 	}
 	.mark {
 		position: absolute;
+		top: 0;
 		left: 0;
-		height: 2rem;
 		border-radius: 8px;
 		background: color-mix(in oklch, var(--brand) 14%, var(--background));
 		transition:
 			translate 260ms var(--ease-out),
-			width 260ms var(--ease-out);
+			width 260ms var(--ease-out),
+			height 260ms var(--ease-out);
+	}
+	.side {
+		position: sticky;
+		top: calc(var(--nav) + 2rem);
+		display: flex;
+		max-height: calc(100svh - 7rem);
+		flex-direction: column;
+		align-items: flex-start;
+		margin-left: -0.75rem;
+		overflow-y: auto;
+		scrollbar-width: none;
+		transition: top 300ms var(--ease-out);
+	}
+	.side a {
+		height: auto;
+		padding-block: 0.45rem;
+		font-size: 13.5px;
+		line-height: 1.3;
+		white-space: normal;
+	}
+	.side a::after {
+		content: none;
 	}
 	@media (hover: hover) and (pointer: fine) {
 		a:hover {
@@ -177,6 +227,7 @@
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.bar,
+		.side,
 		.mark {
 			transition: none;
 		}

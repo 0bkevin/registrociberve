@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { getContext, type Snippet } from 'svelte';
-	import type { Attachment } from 'svelte/attachments';
 	import { page } from '$app/state';
-	import { ArrowDownToLine, ChevronDown } from '@lucide/svelte';
+	import { ArrowDownToLine } from '@lucide/svelte';
 
 	import EvidenceSwatch from '$lib/components/registry/EvidenceSwatch.svelte';
 	import { TYPE_ORDER } from '$lib/components/registry/glyphs';
 	import PageHeader from '$lib/components/registry/PageHeader.svelte';
+	import SectionNav from '$lib/components/registry/SectionNav.svelte';
 	import TypeGlyph from '$lib/components/registry/TypeGlyph.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
@@ -29,30 +29,17 @@
 
 	// The two keys to reading any record come before the long form.
 	const outline = $derived([
-		...(primarySection ? [{ id: primarySection.id, title: primarySection.title }] : []),
-		{ id: 'summary', title: t.about.summaryTitle },
-		{ id: 'evidence-levels', title: t.about.evidenceGuideTitle },
-		{ id: 'categories', title: t.about.categoryGuideTitle },
-		...remainingSections.map((section) => ({ id: section.id, title: section.title })),
-		{ id: 'model', title: t.about.methodologyTitle },
-		{ id: 'limits', title: t.about.limitationsTitle },
-		{ id: 'exports', title: t.about.exportsTitle },
-		{ id: 'references', title: t.about.referencesTitle },
-		{ id: 'author', title: t.about.authorTitle }
+		...(primarySection ? [{ id: primarySection.id, label: primarySection.title }] : []),
+		{ id: 'summary', label: t.about.summaryTitle },
+		{ id: 'evidence-levels', label: t.about.evidenceGuideTitle },
+		{ id: 'categories', label: t.about.categoryGuideTitle },
+		...remainingSections.map((section) => ({ id: section.id, label: section.title })),
+		{ id: 'model', label: t.about.methodologyTitle },
+		{ id: 'limits', label: t.about.limitationsTitle },
+		{ id: 'exports', label: t.about.exportsTitle },
+		{ id: 'references', label: t.about.referencesTitle },
+		{ id: 'author', label: t.about.authorTitle }
 	]);
-
-	let current = $state('');
-	/** Marks the section being read in the outline. */
-	const track: Attachment<HTMLElement> = (article) => {
-		const sections = [...article.querySelectorAll<HTMLElement>('section[id]')];
-		const update = () => {
-			const line = window.innerHeight * 0.3;
-			current = sections.findLast((section) => section.getBoundingClientRect().top <= line)?.id ?? sections[0]?.id ?? '';
-		};
-		update();
-		window.addEventListener('scroll', update, { passive: true });
-		return () => window.removeEventListener('scroll', update);
-	};
 
 	const references = [
 		{
@@ -146,16 +133,6 @@
 	structuredData={aboutStructuredData}
 />
 
-{#snippet toc()}
-	<ol>
-		{#each outline as item (item.id)}
-			<li>
-				<a href="#{item.id}" class={['toc', current === item.id && 'here']} aria-current={current === item.id ? 'location' : undefined}>{item.title}</a>
-			</li>
-		{/each}
-	</ol>
-{/snippet}
-
 {#snippet section(id: string, title: string, content: Snippet)}
 	<section {id} class="scroll-mt-24">
 		<h2 class="text-[1.625rem] leading-[1.1] font-bold tracking-[-0.035em] text-balance sm:text-[2rem]">{title}</h2>
@@ -168,19 +145,12 @@
 		<p class="mt-5 text-sm text-muted-foreground">{t.about.updatedLabel}: {t.about.updatedDate}</p>
 	</PageHeader>
 
-	<div class="mx-auto mt-10 grid max-w-6xl gap-10 px-5 sm:mt-14 sm:px-6 lg:grid-cols-[17rem_minmax(0,46rem)] lg:justify-between lg:gap-16">
-		<nav class="hidden lg:block" aria-label={t.about.tocTitle}>
-			<div class="sticky top-24 max-h-[calc(100svh-7rem)] overflow-y-auto">{@render toc()}</div>
-		</nav>
-		<details class="group rounded-[14px] border border-border bg-card lg:hidden">
-			<summary class="flex min-h-13 cursor-pointer list-none items-center justify-between rounded-[14px] px-4 font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
-				{t.about.tocTitle}
-				<ChevronDown class="size-4 text-muted-foreground transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
-			</summary>
-			<div class="border-t border-border px-4 py-2">{@render toc()}</div>
-		</details>
+	<div class="h-8 sm:h-10 lg:hidden"></div>
+	<SectionNav as="narrow" sections={outline} label={t.about.tocTitle} />
 
-		<article class="min-w-0 space-y-16 sm:space-y-20" {@attach track}>
+	<div class="mx-auto mt-10 grid max-w-6xl gap-10 px-5 sm:mt-14 sm:px-6 lg:grid-cols-[17rem_minmax(0,46rem)] lg:justify-between lg:gap-16">
+		<div class="hidden lg:block"><SectionNav as="side" sections={outline} label={t.about.tocTitle} /></div>
+		<article class="min-w-0 space-y-16 sm:space-y-20">
 			{#if primarySection}
 				{#snippet primary()}{#each primarySection.paragraphs as paragraph (paragraph)}<p>{paragraph}</p>{/each}{/snippet}
 				{@render section(primarySection.id, primarySection.title, primary)}
@@ -304,45 +274,6 @@
 </main>
 
 <style>
-	.toc {
-		position: relative;
-		display: flex;
-		min-height: 2.75rem;
-		align-items: center;
-		padding: 0.35rem 0 0.35rem 1.1rem;
-		font-size: 14.5px;
-		/* One weight in both states: a bolder current item could wrap and push the rest. */
-		font-weight: 500;
-		line-height: 1.3;
-		color: var(--muted-foreground);
-		outline: none;
-		transition: color 150ms ease;
-	}
-	.toc::before {
-		content: '';
-		position: absolute;
-		left: 2px;
-		width: 5px;
-		height: 5px;
-		border-radius: 50%;
-		background: color-mix(in oklch, var(--muted-foreground) 45%, transparent);
-		transition:
-			background-color 150ms ease,
-			scale 200ms var(--ease-out);
-	}
-	.toc:hover,
-	.toc:focus-visible,
-	.here {
-		color: var(--foreground);
-	}
-	.toc:focus-visible {
-		text-decoration: underline;
-		text-underline-offset: 4px;
-	}
-	.here::before {
-		scale: 1.6;
-		background: var(--brand);
-	}
 	.prose {
 		margin-top: 1.25rem;
 		max-width: 70ch;
@@ -398,12 +329,6 @@
 		.guide > div {
 			grid-template-columns: 15rem minmax(0, 1fr);
 			align-items: center;
-		}
-	}
-	@media (min-width: 1024px) {
-		.toc {
-			min-height: 2rem;
-			font-size: 13.5px;
 		}
 	}
 </style>
