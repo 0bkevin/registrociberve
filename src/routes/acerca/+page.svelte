@@ -169,7 +169,7 @@
 	</PageHeader>
 
 	<div class="mx-auto mt-10 grid max-w-6xl gap-10 px-5 sm:mt-14 sm:px-6 lg:grid-cols-[17rem_minmax(0,46rem)] lg:justify-between lg:gap-16">
-		<nav class="hidden border-t border-border pt-8 lg:block" aria-label={t.about.tocTitle}>
+		<nav class="hidden lg:block" aria-label={t.about.tocTitle}>
 			<div class="sticky top-24 max-h-[calc(100svh-7rem)] overflow-y-auto">{@render toc()}</div>
 		</nav>
 		<details class="group rounded-[14px] border border-border bg-card lg:hidden">
@@ -180,7 +180,7 @@
 			<div class="border-t border-border px-4 py-2">{@render toc()}</div>
 		</details>
 
-		<article class="min-w-0 space-y-16 sm:space-y-20 lg:border-t lg:border-border lg:pt-8" {@attach track}>
+		<article class="min-w-0 space-y-16 sm:space-y-20" {@attach track}>
 			{#if primarySection}
 				{#snippet primary()}{#each primarySection.paragraphs as paragraph (paragraph)}<p>{paragraph}</p>{/each}{/snippet}
 				{@render section(primarySection.id, primarySection.title, primary)}
@@ -359,14 +359,15 @@
 		line-height: 1.65;
 	}
 	.guide {
-		margin-top: 1.75rem;
-		border-top: 1px solid var(--border);
+		margin-top: 0.75rem;
 	}
 	.guide > div {
 		display: grid;
 		gap: 0.6rem 2rem;
-		border-bottom: 1px solid var(--border);
 		padding-block: 1.15rem;
+	}
+	.guide > div + div {
+		border-top: 1px solid var(--border);
 	}
 	.guide dt {
 		display: flex;

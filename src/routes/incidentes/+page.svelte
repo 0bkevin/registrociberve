@@ -343,7 +343,7 @@
 	</div>
 
 	<section bind:this={results} class="mx-auto max-w-6xl scroll-mt-16 px-5 pt-6 sm:px-6 sm:pt-7" aria-busy={isLoading}>
-		<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-b border-border pb-3 sm:gap-x-6">
+		<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 sm:gap-x-6">
 			<!-- On a phone the chips go below the controls, which stay put. -->
 			<div class="flex min-h-9 min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-2 max-sm:contents">
 				<p class="tnum text-lg leading-tight font-bold tracking-[-0.02em] max-sm:min-h-[2.65rem] max-sm:min-w-0 max-sm:flex-1 max-sm:content-center text-foreground" aria-live="polite">
@@ -411,7 +411,7 @@
 			<div class="mt-10"><Pager {page} pages={totalPages} onpage={goToPage} /></div>
 		{/if}
 
-		<p class="mt-14 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-border pt-5 text-sm text-muted-foreground">
+		<p class="mt-12 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted-foreground">
 			<span>{L('Hay reclamos y registros excluidos que no se cuentan en estos totales.', 'Some claims and excluded records are not counted in these totals.')}</span>
 			<a class={textLink} href={localizedPath('/reclamos', lang)}>
 				{registryCopy(lang).title}

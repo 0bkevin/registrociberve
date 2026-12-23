@@ -134,8 +134,7 @@
 		display: flex;
 		align-items: baseline;
 		gap: 0.45rem;
-		border-bottom: 1px solid var(--border);
-		padding-bottom: 0.55rem;
+		padding-bottom: 0.15rem;
 		font-size: 14px;
 		font-weight: 600;
 	}
@@ -149,9 +148,11 @@
 		grid-template-columns: 2rem minmax(0, 1fr);
 		gap: 0 0.9rem;
 		scroll-margin-top: 6rem;
-		border-bottom: 1px solid var(--border);
 		padding-block: 0.85rem;
 		overflow-wrap: anywhere;
+	}
+	ol > li + li {
+		border-top: 1px solid var(--border);
 	}
 	.n {
 		display: flex;

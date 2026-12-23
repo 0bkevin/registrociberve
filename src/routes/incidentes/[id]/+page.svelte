@@ -857,7 +857,7 @@
 										<h3 class="font-semibold">{t.incident.attackTechniques}</h3>
 										{#if attackVersion}<span class="text-[13px] text-muted-foreground">{t.incident.attackVersionNote(attackVersion)}</span>{/if}
 									</div>
-									<ul class="mt-3 border-t border-border">
+									<ul class="mt-1">
 										{#each techniques as technique (technique.id)}
 											{@const techSource = sourceLabel(technique.source_id)}
 											<li class="technique">
@@ -924,7 +924,7 @@
 		</div>
 
 		{#if related.length}
-			<div class={['mt-16 grid gap-12 border-t border-border pt-10 sm:mt-20 sm:pt-12 lg:gap-16', related.length > 1 && 'lg:grid-cols-2']}>
+			<div class={['mt-16 grid gap-12 sm:mt-20 lg:gap-16', related.length > 1 && 'lg:grid-cols-2']}>
 				{#each related as group (group.key)}
 					<section class="min-w-0">
 						<h2 class="text-xl font-bold tracking-[-0.03em] text-pretty">{group.title}</h2>
@@ -1114,8 +1114,6 @@
 	}
 	.technical {
 		scroll-margin-top: 6rem;
-		border-block: 1px solid var(--border);
-		padding-block: 1.25rem;
 	}
 	.technical summary {
 		display: flex;
@@ -1142,8 +1140,10 @@
 	.technique {
 		display: grid;
 		gap: 0.15rem 1.25rem;
-		border-bottom: 1px solid var(--border);
 		padding-block: 1rem;
+	}
+	.technique + .technique {
+		border-top: 1px solid var(--border);
 	}
 	.cite {
 		font-weight: 500;
@@ -1158,12 +1158,10 @@
 	.rail {
 		display: grid;
 		min-width: 0;
-		gap: 2rem;
+		gap: 2.5rem;
 	}
 	.rail section {
 		min-width: 0;
-		border-top: 1px solid var(--border);
-		padding-top: 1rem;
 	}
 	.rail h2 {
 		font-size: 13px;
@@ -1237,7 +1235,6 @@
 	}
 	@media (min-width: 1024px) {
 		.rail section:first-child {
-			border-top: 0;
 			padding-top: 0.5rem;
 		}
 	}

@@ -61,7 +61,7 @@
 
 	<section class="mx-auto max-w-6xl px-5 pt-10 sm:px-6 sm:pt-14">
 		{#if campaigns.length > 0}
-			<p class="tnum flex flex-wrap items-baseline gap-x-2 border-b border-border pb-4 text-lg font-bold tracking-[-0.02em]">
+			<p class="tnum flex flex-wrap items-baseline gap-x-2 text-lg font-bold tracking-[-0.02em]">
 				{c.count(campaigns.length)}
 				<span class="text-sm font-medium tracking-normal text-muted-foreground">{t.entity.incidents(data.linkedIncidents)}</span>
 			</p>
@@ -99,8 +99,8 @@
 </main>
 
 <style>
-	li {
-		border-bottom: 1px solid var(--border);
+	li + li {
+		border-top: 1px solid var(--border);
 	}
 	.campaign {
 		display: grid;

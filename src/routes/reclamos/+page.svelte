@@ -65,9 +65,9 @@
 	</PageHeader>
 
 	<section class="mx-auto max-w-6xl px-5 pt-10 sm:px-6">
-		<p class="tnum border-b border-border pb-4 text-lg font-bold tracking-[-0.02em]" aria-live="polite">{t.count(data.total)}</p>
+		<p class="tnum text-lg font-bold tracking-[-0.02em]" aria-live="polite">{t.count(data.total)}</p>
 		{#if data.records.length}
-			<ul class="mt-4 grid gap-2 sm:mt-6 sm:gap-3.5">
+			<ul class="mt-4 grid gap-2 sm:gap-3.5">
 				{#each data.records as record (record.id)}
 					<li>
 						<!-- Never the registry's ink: these records are outside it. -->
@@ -104,7 +104,7 @@
 			</div>
 		{/if}
 		{#if data.totalPages > 1}
-			<nav class="mt-10 flex items-center justify-between gap-3 border-t border-border pt-5 text-sm" aria-label={ui.lang === 'es' ? 'Paginación' : 'Pagination'}>
+			<nav class="mt-10 flex items-center justify-between gap-3 text-sm" aria-label={ui.lang === 'es' ? 'Paginación' : 'Pagination'}>
 				{#if data.page > 1}<Button href={href({ page: String(data.page - 1) })} variant="ghost" class="tap px-3.5">{t.previous}</Button>{:else}<span></span>{/if}
 				<span class="tnum text-muted-foreground">{t.page(data.page, data.totalPages)}</span>
 				{#if data.page < data.totalPages}<Button href={href({ page: String(data.page + 1) })} variant="ghost" class="tap px-3.5">{t.next}</Button>{:else}<span></span>{/if}

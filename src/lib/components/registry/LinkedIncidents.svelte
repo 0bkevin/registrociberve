@@ -166,7 +166,6 @@
 
 <style>
 	.group {
-		border-top: 1px solid var(--border);
 		padding-block: 0.6rem;
 	}
 	.year {

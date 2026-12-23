@@ -41,7 +41,7 @@
 	<div class={className}>
 		<dl class="text-sm">
 			{#each shown as row (row.label)}
-				<div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-4 border-b border-border py-2.5 last:border-b-0">
+				<div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-4 py-1.5">
 					<dt class="text-muted-foreground">{row.label}</dt>
 					<dd class={['font-semibold text-pretty text-foreground', row.mono && 'font-mono', row.capitalize && 'first-letter:uppercase', row.num && 'tnum']}>
 						{row.value}

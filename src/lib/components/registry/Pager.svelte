@@ -24,7 +24,7 @@
 </script>
 
 {#if pages > 1}
-	<nav class="flex items-center justify-between gap-2 border-t border-border pt-5" aria-label={l.t.common.pagination}>
+	<nav class="flex items-center justify-between gap-2" aria-label={l.t.common.pagination}>
 		<button type="button" class={step} disabled={page <= 1} aria-label={l.t.directory.prevPage} onclick={() => onpage(page - 1)}>
 			<ChevronLeft class="size-4" aria-hidden="true" />
 			<span class="hidden sm:inline">{l.L('Anterior', 'Previous')}</span>

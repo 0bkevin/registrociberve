@@ -64,7 +64,6 @@
 		margin-top: calc(-1 * var(--bar));
 		padding-top: var(--bar);
 		overflow: hidden;
-		border-bottom: 1px solid var(--border);
 		color: var(--foreground);
 	}
 	.hero[data-tone='claimed'] {
@@ -76,17 +75,12 @@
 	.hero[data-tone='disputed'] {
 		background: repeating-linear-gradient(135deg, color-mix(in oklch, var(--foreground) 3.5%, var(--background)) 0 10px, var(--background) 10px 20px);
 	}
-	.hero[data-tone='confirmed'] {
-		border-bottom-color: transparent;
-	}
 	.inner {
 		position: relative;
 		margin-top: 1.25rem;
 	}
 	.foot {
-		margin-top: 1.75rem;
-		border-top: 1px solid var(--border);
-		padding-top: 1.25rem;
+		margin-top: 2.25rem;
 	}
 	.hero:has(.foot) > :last-child {
 		padding-bottom: 1.75rem;
