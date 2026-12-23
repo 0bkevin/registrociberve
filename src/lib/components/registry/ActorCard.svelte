@@ -1,14 +1,15 @@
 <script lang="ts">
 	/**
 	 * An actor in the directory. On a wide screen it is a line of a table whose
-	 * years all of them share, so their activity can be compared; on the rest, a
-	 * compact row.
+	 * years all of them share, so their activity can be compared; on a tablet a
+	 * compact card, and on a phone a row with its name and its count.
 	 */
 	import EntityMark from '$lib/components/EntityMark.svelte';
 	import { actorTypeLabel, formatDate } from '$lib/i18n';
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import { localizedPath } from '$lib/seo';
 	import type { EntityLinks } from '$lib/server/entity-links';
+	import EntityTally from './EntityTally.svelte';
 	import YearAxis from './YearAxis.svelte';
 
 	let {
@@ -26,8 +27,9 @@
 	<span class="mark"><EntityMark name={actor.name} src={actor.logo_path} size="lg" tone="brand" /></span>
 	<span class="who">
 		<h2 class="name">{actor.name ?? l.t.recent.unknownActor}</h2>
-		<span class="line">{actorTypeLabel(actor.actor_type, l.lang)}{#if actor.aliases.length}{' · '}{actor.aliases.slice(0, 2).join(', ')}{/if}</span>
+		<span class="line">{actorTypeLabel(actor.actor_type, l.lang)}{#if actor.aliases.length}<span class="max-sm:hidden">{' · '}{actor.aliases.slice(0, 2).join(', ')}</span>{/if}</span>
 	</span>
+	<EntityTally incidents={actor.incident_count} latest={actor.last_incident_date} />
 	<span class="years"><YearAxis {years} marks={actor.marks} /></span>
 	<span class="facts">
 		<span class="tnum count">{l.t.entity.incidents(actor.incident_count)}</span>
@@ -175,6 +177,30 @@
 		}
 		.more {
 			display: inline;
+		}
+	}
+	/* On a phone, a plain row: who, what, and how many times. */
+	@media (max-width: 639px) {
+		.card {
+			column-gap: 0.9rem;
+			border: 0;
+			padding: 0.65rem 0;
+			background: none;
+		}
+		.mark {
+			grid-row: 1;
+			align-self: center;
+		}
+		.name {
+			font-size: 1rem;
+			font-weight: 600;
+		}
+		.line {
+			margin-top: 0.1rem;
+		}
+		.facts,
+		.stack {
+			display: none;
 		}
 	}
 	@media (hover: hover) and (pointer: fine) {

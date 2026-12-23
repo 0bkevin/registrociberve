@@ -139,17 +139,39 @@
 		.tiles {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		/* Too many for the width: they scroll sideways, three to a column. */
+		/* The six largest, as bars on one axis; the rest are in the sheet. */
 		.many {
-			grid-auto-columns: 14rem;
-			grid-auto-flow: column;
-			grid-template-columns: none;
-			grid-template-rows: repeat(3, auto);
-			gap: 0.1rem 0.25rem;
-			margin-inline: -1.25rem;
-			padding: 3px 0.65rem;
-			overflow-x: auto;
-			scrollbar-width: none;
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+		.many li:nth-child(n + 7) {
+			display: none;
+		}
+		.many .tile {
+			display: grid;
+			min-height: 2.25rem;
+			grid-template-columns: 10.5rem minmax(0, 1fr) auto;
+			align-items: center;
+			column-gap: 0.5rem;
+			padding-block: 0.25rem;
+		}
+		.many .tile > :first-child {
+			display: contents;
+		}
+		.many .count {
+			grid-column: 3;
+		}
+		.many .field {
+			--dot: clamp(3px, calc((100vw - 16.25rem) / 31), 6.5px);
+			grid-column: 2;
+			grid-row: 1;
+			margin: 0;
+		}
+	}
+	/* A narrower name wraps, and the longest bar stays clear of its count. */
+	@media (max-width: 359px) {
+		.many .tile {
+			grid-template-columns: 9rem minmax(0, 1fr) auto;
 		}
 	}
 </style>

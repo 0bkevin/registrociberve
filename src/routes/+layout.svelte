@@ -74,7 +74,7 @@
 {#if bareShell}
 	{@render children()}
 {:else}
-	<div class="flex min-h-screen flex-col">
+	<div class="flex min-h-screen flex-col bg-background">
 		<Navbar wine={opensOnWine} />
 		<div class="flex-1">
 			{@render children()}

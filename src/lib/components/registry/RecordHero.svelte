@@ -77,10 +77,10 @@
 	}
 	.inner {
 		position: relative;
-		margin-top: 1.25rem;
+		margin-top: 1rem;
 	}
 	.foot {
-		margin-top: 2.25rem;
+		margin-top: 1.5rem;
 	}
 	.hero:has(.foot) > :last-child {
 		padding-bottom: 1.75rem;
@@ -91,9 +91,9 @@
 	@media (max-width: 767px) {
 		.with-art .art {
 			position: absolute;
-			top: -0.5rem;
+			top: 0;
 			right: 0;
-			width: 4.25rem;
+			width: 2.75rem;
 		}
 	}
 	@media (min-width: 768px) {

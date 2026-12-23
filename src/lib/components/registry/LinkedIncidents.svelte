@@ -15,6 +15,7 @@
 	import EmptyState from './EmptyState.svelte';
 	import FilterChips, { type FilterChip } from './FilterChips.svelte';
 	import FilterMenu from './FilterMenu.svelte';
+	import FilterSheet from './FilterSheet.svelte';
 	import { fold, type ListFilters } from './filters.svelte';
 	import IncidentCard from './IncidentCard.svelte';
 	import IncidentRow from './IncidentRow.svelte';
@@ -102,12 +103,20 @@
 <div bind:this={top} class="scroll-mt-24">
 	<RecordSection id="incidentes" title={l.t.incident.linkedIncidents}>
 		{#if incidents.length >= CONTROLS_FROM || filters.active}
-			{#if types.length > 1}<div class="mb-4"><TypeTiles options={types} selected={filters.list('type')} ontoggle={(v) => filters.toggle('type', v)} /></div>{/if}
+			{#if types.length > 1}<div class="mb-4 max-sm:hidden"><TypeTiles options={types} selected={filters.list('type')} ontoggle={(v) => filters.toggle('type', v)} /></div>{/if}
 			<div class="flex flex-wrap items-center gap-2">
-				<SearchField bind:value={filters.search} label={omit === 'victim' ? l.t.incident.filterSearchActors : l.t.incident.filterSearchTargets} class="basis-full sm:flex-1 sm:basis-0" />
+				<SearchField bind:value={filters.search} label={omit === 'victim' ? l.t.incident.filterSearchActors : l.t.incident.filterSearchTargets} class="flex-1" />
+				<FilterSheet
+					groups={[
+						...(types.length > 1 ? [{ key: 'type', label: l.t.directory.facets.type, options: types.map((o) => ({ ...o, label: typeLabel(o.value, l.lang) })), selected: filters.list('type'), onchange: (v: string[]) => filters.set('type', v) }] : []),
+						...menus.filter((menu) => menu.options.length > 1).map((menu) => ({ ...menu, selected: filters.list(menu.key), onchange: (v: string[]) => filters.set(menu.key, v) }))
+					]}
+					results={l.t.directory.resultCount(found.length, found.length)}
+					onclear={() => filters.clear()}
+				/>
 				{#each menus as menu (menu.key)}
 					{#if menu.options.length > 1}
-						<FilterMenu label={menu.label} options={menu.options} selected={filters.list(menu.key)} onchange={(v) => filters.set(menu.key, v)} />
+						<div class="max-sm:hidden"><FilterMenu label={menu.label} options={menu.options} selected={filters.list(menu.key)} onchange={(v) => filters.set(menu.key, v)} /></div>
 					{/if}
 				{/each}
 			</div>
@@ -131,7 +140,7 @@
 
 		{#if visible.length}
 			{#if incidents.length <= CARDS_TO}
-				<ul class="space-y-2 sm:space-y-3.5">
+				<ul class="sm:space-y-3.5">
 					{#each visible as incident (incident.id)}<li><IncidentCard {incident} {omit} heading="h3" /></li>{/each}
 				</ul>
 			{:else}

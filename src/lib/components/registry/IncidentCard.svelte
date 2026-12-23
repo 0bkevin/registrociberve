@@ -8,8 +8,9 @@
 	 * tinted, claims only outlined, disputed ones hatched. The badge always says
 	 * it in words. `omit` drops the side the page is already about.
 	 *
-	 * On a phone it is a compact row: the cover narrows to a band, and the target
-	 * is left to the title, which nearly always names it.
+	 * On a phone it is a plain row, the same one `IncidentRow` draws there: motif,
+	 * date, level and headline. The title already names the type, the target and
+	 * the actor, so nothing is said twice.
 	 */
 
 	import EntityMark from '$lib/components/EntityMark.svelte';
@@ -48,7 +49,7 @@
 		<time class="date tnum" datetime={incident.date?.slice(0, 10)}>
 			{#if day}
 				<span class="day figure-num">{day.d}</span>
-				<span class="month">{day.month} {day.y}</span>
+				<span class="month">{day.month} <span class="y">{day.y}</span></span>
 			{:else}
 				<span class="month">{l.t.recent.undated}</span>
 			{/if}
@@ -450,6 +451,79 @@
 		.cover {
 			flex-direction: row;
 			align-items: center;
+		}
+	}
+	@media (max-width: 639px) {
+		.card {
+			grid-template-columns: 3rem minmax(0, 1fr) auto;
+			column-gap: 0.9rem;
+			overflow: visible;
+			border: 0;
+			padding-block: 0.7rem;
+			background: none;
+		}
+		.cover,
+		.body {
+			display: contents;
+			overflow: visible;
+		}
+		.cover :global(.motif) {
+			width: 3rem;
+			grid-row: 1 / span 2;
+			align-self: start;
+			border-radius: 12px;
+			padding: 0.45rem;
+			background: var(--paper);
+		}
+		.date {
+			display: flex;
+			grid-column: 2;
+			gap: 0.25rem;
+			font-size: 13px;
+			line-height: 1.35;
+		}
+		.day,
+		.month,
+		[data-evidence='confirmed'] .month {
+			margin: 0;
+			font-size: inherit;
+			font-weight: 500;
+			line-height: inherit;
+			letter-spacing: 0;
+			color: var(--muted-foreground);
+		}
+		.level {
+			grid-column: 3;
+			grid-row: 1;
+		}
+		.level :global(> span) {
+			border: 0;
+			padding: 0;
+			background: none;
+			font-size: 13px;
+			line-height: 1.35;
+			color: var(--foreground);
+		}
+		.level :global(> span > :first-child) {
+			color: var(--brand);
+		}
+		.title {
+			display: block;
+			grid-column: 2 / -1;
+			grid-row: 2;
+			margin-block: 0.2rem 0;
+			font-size: 1rem;
+			line-height: 1.35;
+		}
+		.type {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+		.foot {
+			display: none;
 		}
 	}
 	@media (hover: hover) and (pointer: fine) {

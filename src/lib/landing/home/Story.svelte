@@ -307,6 +307,7 @@
 	const isDim = (i: number) => (focus ? (focus.by === 'cat' ? catKey[i] !== focus.key : step.keyOf[i] !== focus.key) : false);
 
 	let wordEl = $state<HTMLElement | null>(null);
+	const heroEl = $derived(wordEl?.closest<HTMLElement>('section') ?? null);
 	let storyEl = $state<HTMLElement | null>(null);
 	let boxEl = $state<HTMLElement | null>(null);
 	let innerEl = $state<HTMLElement | null>(null);
@@ -550,7 +551,10 @@
 			last = performance.now();
 			raf = requestAnimationFrame(frame);
 		};
-		const onScroll = () => wake();
+		const onScroll = () => {
+			if (heading !== null) arriving();
+			wake();
+		};
 		window.addEventListener('scroll', onScroll, { passive: true });
 
 		const frame = (now: number) => {
@@ -582,9 +586,10 @@
 			let trigger = vh * 0.58;
 			let marks: number[];
 			if (narrow) {
+				// Each step holds from halfway to it until halfway to the next.
 				const { top, len } = scene();
 				trigger = 1;
-				marks = Array.from({ length: steps.length + 1 }, (_, k) => top + k * len);
+				marks = Array.from({ length: steps.length + 1 }, (_, k) => top + (k - 0.5) * len);
 			} else {
 				marks = stepEls.map((el) => {
 					if (!el) return Infinity;
@@ -711,7 +716,7 @@
 	function pickWord(e: PointerEvent) {
 		pointerType = e.pointerType;
 		const f = wordFrame();
-		if (!word || !f || t > 0.02 || !wordReady) return;
+		if (swipe?.turned || !word || !f || t > 0.02 || !wordReady) return;
 		const x = e.clientX - f.cx + word.w / 2;
 		const y = e.clientY - f.cy + word.h / 2;
 		let best = -1;
@@ -737,7 +742,7 @@
 	}
 	function pickChart(e: PointerEvent) {
 		pointerType = e.pointerType;
-		if (!boxEl || !lay || t < 0.98) return;
+		if (swipe?.turned || !boxEl || !lay || t < 0.98) return;
 		const r = boxEl.getBoundingClientRect();
 		const x = e.clientX - r.left;
 		const y = e.clientY - r.top;
@@ -790,46 +795,95 @@
 	const ariaFor = (s: Step) => `${s.label}: ${s.groups.map((g) => `${g.label || l.L('incidentes', 'incidents')} ${g.items.length}`).join(', ')}.`;
 	const showYear = (k: string, gi: number, n: number, w: number) =>
 		w >= 26 || gi === 0 || gi === n - 1 || (Number(k) % 5 === 0 && n - 1 - gi >= 3 && gi >= 3);
-	/** Where the pinned scene starts in the viewport and how far each step scrolls. */
+	/** Where the pinned scene starts and ends in the viewport and how far apart its steps are. */
 	const scene = () => {
 		const r = innerEl?.getBoundingClientRect();
-		return r ? { top: r.top, len: (r.height - (stageEl?.offsetHeight ?? 0)) / steps.length } : { top: 0, len: 1 };
+		return r ? { top: r.top, end: r.bottom, len: (r.height - (stageEl?.offsetHeight ?? 0)) / (steps.length - 1) } : { top: 0, end: 0, len: 1 };
 	};
 	const goStep = (k: number) => {
-		const behavior = reduced ? 'auto' : 'smooth';
 		if (narrow) {
 			const { top, len } = scene();
-			window.scrollTo({ top: window.scrollY + top + (k + 0.08) * len, behavior });
-		} else stepEls[k]?.firstElementChild?.scrollIntoView({ behavior, block: 'center' });
+			travel(window.scrollY + top + k * len);
+		} else stepEls[k]?.firstElementChild?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
 	};
 
-	// Swiping sideways on the pinned scene moves one step, as tapping a tab does.
-	let touch: { x: number; y: number } | null = null;
+	/** Where the page is heading, so that a second swipe counts from there. */
+	let heading: number | null = null;
+	let arrival = 0;
+	function travel(to: number) {
+		heading = to;
+		hover = null;
+		window.scrollTo({ top: to, behavior: reduced ? 'auto' : 'smooth' });
+		arriving();
+	}
+	function arriving() {
+		clearTimeout(arrival);
+		arrival = window.setTimeout(() => (heading = null), 140);
+	}
+	/** One screen on or back: the hero, each step, and what follows them. */
+	function turn(way: 1 | -1) {
+		const { top, end, len } = scene();
+		const stops = [0, ...steps.map((_, k) => window.scrollY + top + k * len), window.scrollY + end];
+		const from = heading ?? window.scrollY;
+		const to = way > 0 ? stops.find((y) => y > from + 4) : stops.findLast((y) => y < from - 4);
+		if (to !== undefined) travel(to);
+	}
+
+	// Under a finger the hero and the pinned scene go one screen per swipe, up or
+	// down; sideways moves between steps, as tapping a tab does. The rest of the
+	// page scrolls freely.
+	let swipe: { x: number; y: number; turned: boolean } | null = null;
+	const TURN = 18;
 	function swipeStart(e: TouchEvent) {
 		const { clientX: x, clientY: y } = e.touches[0];
-		const scrolls = e.target instanceof Element && e.target.closest('.legend');
-		// The left edge belongs to the browser's back gesture.
-		touch = !narrow || e.touches.length > 1 || x < 24 || scrolls ? null : { x, y };
+		swipe = !narrow || e.touches.length > 1 ? null : { x, y, turned: false };
+		// A new step redraws the chart. If the finger rested on a part that goes
+		// away, its events stop reaching the scene but still belong to this swipe.
+		const { target } = e;
+		target?.addEventListener('touchmove', hold, { passive: false });
+		const release = () => target?.removeEventListener('touchmove', hold);
+		target?.addEventListener('touchend', release, { once: true });
+		target?.addEventListener('touchcancel', release, { once: true });
 	}
-	function swipeEnd(e: TouchEvent) {
-		if (!touch) return;
-		const dx = e.changedTouches[0].clientX - touch.x;
-		const dy = e.changedTouches[0].clientY - touch.y;
-		touch = null;
-		if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-		const next = active - Math.sign(dx);
-		if (next < 0 || next >= steps.length) return;
-		hover = null;
-		goStep(next);
-	}
-	const swipeable = (el: HTMLElement) => {
-		el.addEventListener('touchstart', swipeStart, { passive: true });
-		el.addEventListener('touchend', swipeEnd, { passive: true });
-		return () => {
-			el.removeEventListener('touchstart', swipeStart);
-			el.removeEventListener('touchend', swipeEnd);
-		};
+	const hold = (e: Event) => {
+		if (swipe?.turned && e.cancelable) e.preventDefault();
 	};
+	function swipeMove(e: TouchEvent) {
+		if (!swipe || e.touches.length > 1) return;
+		const dx = e.touches[0].clientX - swipe.x;
+		const dy = e.touches[0].clientY - swipe.y;
+		if (!swipe.turned) {
+			const upright = Math.abs(dy) >= Math.abs(dx);
+			const on = e.target instanceof Element ? e.target : null;
+			// Pulling down at the top refreshes, and the left edge goes back: both are the browser's.
+			if (upright ? dy > 0 && window.scrollY < 4 : swipe.x < 24 || on?.closest('.legend, .hero')) return void (swipe = null);
+			if (Math.abs(upright ? dy : dx) >= TURN) {
+				swipe.turned = true;
+				if (upright) turn(dy < 0 ? 1 : -1);
+				else if (steps[active - Math.sign(dx)]) goStep(active - Math.sign(dx));
+			}
+		}
+		if (e.cancelable) e.preventDefault();
+	}
+	const swipeEnd = () => (swipe = null);
+	$effect(() => {
+		const parts = [heroEl, stageEl].filter((el) => !!el);
+		for (const el of parts) {
+			el.addEventListener('touchstart', swipeStart, { passive: true });
+			el.addEventListener('touchmove', swipeMove, { passive: false });
+			el.addEventListener('touchend', swipeEnd);
+			el.addEventListener('touchcancel', swipeEnd);
+		}
+		return () => {
+			clearTimeout(arrival);
+			for (const el of parts) {
+				el.removeEventListener('touchstart', swipeStart);
+				el.removeEventListener('touchmove', swipeMove);
+				el.removeEventListener('touchend', swipeEnd);
+				el.removeEventListener('touchcancel', swipeEnd);
+			}
+		};
+	});
 	const labelsOpacity = $derived(clamp01((t - 0.82) / 0.18));
 </script>
 
@@ -846,7 +900,7 @@
 <Rail>
 	<section bind:this={storyEl} class="story mx-auto max-w-6xl px-5 sm:px-6">
 		<div bind:this={innerEl} class="inner lg:grid lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-x-12">
-			<div bind:this={stageEl} class="stage" {@attach swipeable}>
+			<div bind:this={stageEl} class="stage">
 				<div class="chart lg:sticky lg:top-0 lg:z-10 lg:col-start-2 lg:row-start-1 lg:flex lg:h-svh lg:flex-col lg:self-start lg:bg-background lg:pt-20 lg:pb-10">
 					<nav aria-label={l.L('Pasos', 'Steps')} class="tabs grid grid-cols-5 gap-1.5 max-[360px]:grid-cols-[0.7fr_1fr_0.8fr_1fr_1fr] sm:gap-3">
 						{#each steps as s, k (s.id)}
@@ -855,7 +909,7 @@
 									<span class="tnum hidden opacity-50 sm:inline">0{k + 1}&nbsp;</span>{s.short}
 								</span>
 								<span class="mt-1.5 block h-[3px] overflow-hidden rounded-full bg-border group-focus-visible:ring-2 group-focus-visible:ring-ring">
-									<span class="block h-full origin-left rounded-full bg-brand" style="transform: scaleX({k < active ? 1 : k === active ? Math.max(0.06, progress[k]) : 0})"></span>
+									<span class="block h-full origin-left rounded-full bg-brand max-lg:transition-transform max-lg:duration-300 max-lg:ease-[var(--ease-out)]" style="transform: scaleX({k < active || (narrow && k === active) ? 1 : k === active ? Math.max(0.06, progress[k]) : 0})"></span>
 								</span>
 							</button>
 						{/each}
@@ -1024,7 +1078,7 @@
 	 */
 	@media (max-width: 1023px) {
 		.inner {
-			height: calc(100svh + 5 * 62svh);
+			height: calc(100svh + 4 * 45svh);
 		}
 		.stage {
 			position: sticky;
@@ -1042,7 +1096,6 @@
 			/* Makes room for the navbar, which returns when scrolling up. */
 			transform: translateY(calc(var(--pin) * 0.74));
 			transition: transform 300ms var(--ease-out);
-			touch-action: pan-y pinch-zoom;
 		}
 		.chart,
 		ol,
@@ -1102,16 +1155,13 @@
 			line-height: 1.4;
 			text-wrap: pretty;
 		}
+		/* The hero has just given the total. */
 		.cap {
-			grid-row: 3;
-			height: auto;
-			margin-top: 0.9rem;
-			border-top: 1px solid var(--border);
-			padding-top: 0.6rem;
+			display: none;
 		}
 		.box {
 			grid-row: 4;
-			margin-top: 0.75rem;
+			margin-top: 1.5rem;
 		}
 		.foot {
 			grid-row: 5;
@@ -1124,7 +1174,6 @@
 			display: grid;
 			grid-template-columns: 1fr 1fr;
 			column-gap: 1rem;
-			border-top: 1px solid var(--border);
 			padding-top: 0.6rem;
 		}
 		.legend {
@@ -1141,6 +1190,12 @@
 		.stage {
 			padding-bottom: 3.5rem;
 			transform: translateY(calc(var(--pin) * 1.05));
+		}
+	}
+	/* On a phone one figure per screen is enough: the pages behind it hold the rest. */
+	@media (max-width: 639px) {
+		.facts {
+			display: none;
 		}
 	}
 	/* Short phones keep the headline, the chart and the way on. */
@@ -1161,7 +1216,6 @@
 		.tabs {
 			grid-column: 1 / -1;
 		}
-		.cap,
 		.legend {
 			display: none;
 		}

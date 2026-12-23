@@ -5,6 +5,7 @@
 	import { useLocale } from '$lib/landing/locale.svelte';
 	import { localizedPath } from '$lib/seo';
 	import type { EntityLinks } from '$lib/server/entity-links';
+	import EntityTally from './EntityTally.svelte';
 	import InkGlyph from './InkGlyph.svelte';
 
 	let {
@@ -33,6 +34,7 @@
 			<span class="line">{context || target.domain}</span>
 		</span>
 	</span>
+	<EntityTally incidents={target.incident_count} latest={target.last_incident_date} />
 	<span class="history">
 		<span class="tiles">
 			{#each shown as mark, i (i)}<InkGlyph type={mark.type} evidence={mark.evidence} class="size-9" />{/each}
@@ -121,12 +123,6 @@
 	.card:active {
 		transform: scale(0.99);
 	}
-	@media (max-width: 639px) {
-		/* The latest incident stands for the rest, which the count gives. */
-		.tiles > :global(:nth-child(n + 2)) {
-			display: none;
-		}
-	}
 	@media (min-width: 640px) {
 		.card {
 			display: flex;
@@ -168,6 +164,32 @@
 		}
 		.below {
 			flex-basis: 100%;
+		}
+	}
+	/* On a phone, a plain row: who, what, and how many times. */
+	@media (max-width: 639px) {
+		.card {
+			column-gap: 0.9rem;
+			border: 0;
+			padding: 0.65rem 0;
+			background: none;
+		}
+		.mark {
+			grid-row: 1;
+			align-self: center;
+		}
+		.name {
+			-webkit-line-clamp: 3;
+			line-clamp: 3;
+			font-size: 1rem;
+			font-weight: 600;
+		}
+		.line {
+			margin-top: 0.1rem;
+		}
+		.facts,
+		.tiles {
+			display: none;
 		}
 	}
 	@media (hover: hover) and (pointer: fine) {

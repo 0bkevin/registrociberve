@@ -48,22 +48,22 @@
 <style>
 	.foot {
 		display: grid;
-		gap: 1.75rem;
-		margin-top: 2rem;
+		gap: 1.25rem;
+		margin-top: 1.25rem;
 	}
 	.facts {
 		display: flex;
 		flex-wrap: wrap;
 		align-content: start;
-		gap: 1rem 2.25rem;
+		gap: 0.75rem 2.25rem;
 	}
 	dt {
 		font-size: 13px;
 		color: var(--muted-foreground);
 	}
 	.big {
-		margin-top: 0.35rem;
-		font-size: 2.75rem;
+		margin-top: 0.25rem;
+		font-size: 2.125rem;
 		font-weight: 700;
 	}
 	.levels {
@@ -81,7 +81,11 @@
 	}
 	@media (min-width: 768px) {
 		.foot {
+			gap: 1.75rem;
 			margin-top: 2.75rem;
+		}
+		.facts {
+			row-gap: 1rem;
 		}
 		.drawn {
 			grid-template-columns: 15rem minmax(0, 1fr);

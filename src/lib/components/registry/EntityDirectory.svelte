@@ -18,6 +18,7 @@
 	import FacetTiles from './FacetTiles.svelte';
 	import FilterChips, { type FilterChip } from './FilterChips.svelte';
 	import FilterMenu from './FilterMenu.svelte';
+	import FilterSheet from './FilterSheet.svelte';
 	import { fold, ListFilters } from './filters.svelte';
 	import Pager from './Pager.svelte';
 	import SearchField from './SearchField.svelte';
@@ -130,15 +131,24 @@
 <DirectoryHero {title}>
 	{#snippet search()}
 		<div class="flex flex-wrap items-center gap-2">
-			<SearchField bind:value={filters.search} label={searchLabel} class="basis-full" />
+			<SearchField bind:value={filters.search} label={searchLabel} class="flex-1 sm:basis-full" />
+			<FilterSheet
+				groups={[
+					{ key: facet.key, label: facet.title, options: groups.map(({ value, count }) => ({ value, label: facet.label(value), count })), selected: filters.list(facet.key), onchange: (v) => filters.set(facet.key, v) },
+					...menus.map((menu) => ({ ...menu, selected: filters.list(menu.key), onchange: (v: string[]) => filters.set(menu.key, v) }))
+				]}
+				results={count(shown.length)}
+				onclear={() => filters.clear()}
+			/>
 			{#each menus as menu (menu.key)}
-				<FilterMenu label={menu.label} options={menu.options} selected={filters.list(menu.key)} onchange={(v) => filters.set(menu.key, v)} />
+				<div class="max-sm:hidden"><FilterMenu label={menu.label} options={menu.options} selected={filters.list(menu.key)} onchange={(v) => filters.set(menu.key, v)} /></div>
 			{/each}
 		</div>
 	{/snippet}
 	{#if figure}{@render figure(shown)}{:else}{@render tiles()}{/if}
 </DirectoryHero>
-{#if figure}<div class="mx-auto max-w-6xl px-5 pt-6 sm:px-6 sm:pt-8">{@render tiles()}</div>{/if}
+<!-- On a phone these are the first group of the sheet. -->
+{#if figure}<div class="max-sm:hidden mx-auto max-w-6xl px-5 pt-6 sm:px-6 sm:pt-8">{@render tiles()}</div>{/if}
 
 <section bind:this={results} class="mx-auto max-w-6xl scroll-mt-16 px-5 pt-6 sm:px-6 sm:pt-8">
 	<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 sm:gap-x-6">
@@ -165,7 +175,7 @@
 
 	{#if visible.length}
 		{@render head?.()}
-		<ul class={['mt-3 grid gap-2 sm:grid-cols-2 sm:gap-3', head ? 'lg:mt-0 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-border' : 'sm:mt-4 lg:grid-cols-3 lg:gap-4']}>
+		<ul data-sort={filters.sort} class={['mt-1 grid sm:mt-3 sm:grid-cols-2 sm:gap-3', head ? 'lg:mt-0 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-border' : 'sm:mt-4 lg:grid-cols-3 lg:gap-4']}>
 			{#each visible as item (item.id)}<li class="min-w-0">{@render card(item)}</li>{/each}
 		</ul>
 		<div class="mt-10"><Pager {page} {pages} onpage={goTo} /></div>

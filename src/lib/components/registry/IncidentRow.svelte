@@ -139,6 +139,48 @@
 			white-space: nowrap;
 		}
 	}
+	/* On a phone, the same row as an `IncidentCard`: the title says the rest. */
+	@media (max-width: 639px) {
+		.row {
+			grid-template-columns: 3rem minmax(0, 1fr) auto;
+			gap: 0 0.9rem;
+			margin-inline: 0;
+			padding: 0.7rem 0;
+		}
+		.row :global(.glyph) {
+			width: 3rem;
+			height: 3rem;
+			border-radius: 12px;
+			padding: 0.45rem;
+		}
+		.main {
+			display: contents;
+		}
+		.meta {
+			grid-column: 2;
+			grid-row: 1;
+			margin: 0;
+			line-height: 1.35;
+		}
+		.proof {
+			grid-column: 3;
+			grid-row: 1;
+			margin: 0;
+			line-height: 1.35;
+		}
+		.title {
+			display: block;
+			grid-column: 2 / -1;
+			grid-row: 2;
+			margin-top: 0.2rem;
+			font-size: 1rem;
+			line-height: 1.35;
+		}
+		.party,
+		.sources {
+			display: none;
+		}
+	}
 	@media (hover: hover) and (pointer: fine) {
 		.row:hover {
 			background: var(--muted);

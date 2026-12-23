@@ -22,6 +22,20 @@
 	const L = (es: string, en: string) => (ui.lang === 'es' ? es : en);
 	const year = new Date().getFullYear();
 
+	/**
+	 * Some in-app browsers leave a strip of bare page under the footer to clear
+	 * their own buttons. While the footer is in view that strip is wine as well.
+	 */
+	function carryOn(node: HTMLElement) {
+		const root = document.documentElement;
+		const observer = new IntersectionObserver(([entry]) => root.toggleAttribute('data-footer', entry.isIntersecting));
+		observer.observe(node);
+		return () => {
+			observer.disconnect();
+			root.removeAttribute('data-footer');
+		};
+	}
+
 	const groups = $derived([
 		{
 			heading: L('Explorar', 'Explore'),
@@ -43,7 +57,7 @@
 	]);
 </script>
 
-<footer class="wine-field relative overflow-hidden" data-wine>
+<footer class="wine-field relative overflow-hidden" data-wine {@attach carryOn}>
 	<span class="hero-grain absolute inset-0" aria-hidden="true"></span>
 	<div class="body relative mx-auto max-w-6xl px-5 pt-7 sm:px-6 sm:pt-20">
 		<div class="contents sm:flex sm:flex-col sm:gap-12 lg:flex-row lg:justify-between lg:gap-16">

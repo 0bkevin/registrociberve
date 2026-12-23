@@ -223,6 +223,11 @@
 		@apply bg-background text-foreground;
 		font-feature-settings: 'cv11', 'ss01';
 	}
+	/* What shows past the end of the page follows on from the footer. */
+	html[data-footer],
+	html[data-footer] body {
+		background-color: var(--hero-deep);
+	}
 	button:not(:disabled),
 	[role='button']:not([aria-disabled='true']),
 	[data-slot='button']:not([aria-disabled='true']) {

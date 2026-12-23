@@ -14,7 +14,7 @@
 	<span class="hero-grain absolute inset-0" aria-hidden="true"></span>
 	<div class="inner">
 		<div class="words">
-			<div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 lg:flex-col lg:items-start">
+			<div class="flex items-end justify-between gap-x-4 gap-y-3 sm:flex-wrap sm:gap-x-6 lg:flex-col lg:items-start">
 				<h1>{title}</h1>
 				{#if aside}{@render aside()}{/if}
 			</div>

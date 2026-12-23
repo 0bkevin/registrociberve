@@ -85,9 +85,9 @@
 								<span class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] sm:mt-3.5 sm:gap-x-4 sm:gap-y-2 sm:text-sm">
 									<span class="tnum font-semibold">{t.entity.incidents(campaign.incident_count)}</span>
 									{#each campaign.counterparts.slice(0, 2) as actor (actor.id)}
-										<span class="flex min-w-0 items-center gap-2 text-muted-foreground"><EntityMark name={actor.name} src={actor.logo} size="xs" tone="brand" /><span class="truncate">{actor.name}</span></span>
+										<span class="flex min-w-0 items-center gap-2 text-muted-foreground max-sm:hidden"><EntityMark name={actor.name} src={actor.logo} size="xs" tone="brand" /><span class="truncate">{actor.name}</span></span>
 									{/each}
-									{#if campaign.counterpartTotal > 2}<span class="tnum text-muted-foreground">+{campaign.counterpartTotal - 2}</span>{/if}
+									{#if campaign.counterpartTotal > 2}<span class="tnum text-muted-foreground max-sm:hidden">+{campaign.counterpartTotal - 2}</span>{/if}
 								</span>
 							</span>
 						</a>
@@ -152,6 +152,12 @@
 	@media (hover: hover) and (pointer: fine) {
 		.campaign:hover .name {
 			color: var(--brand);
+		}
+	}
+	/* On a phone the space between them is enough. */
+	@media (max-width: 639px) {
+		li + li {
+			border: 0;
 		}
 	}
 	@media (min-width: 640px) {
