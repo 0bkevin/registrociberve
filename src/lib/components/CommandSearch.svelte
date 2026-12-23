@@ -216,24 +216,24 @@
 				</button>
 			</div>
 
-			<!-- Results -->
-			<div bind:this={listEl} class="max-h-[min(68svh,34rem)] overflow-y-auto overscroll-contain">
-				{#if !trimmed}
-					<div class="flex flex-col items-center px-6 py-10 text-center">
+			<!-- Results. One height in every state, so typing never resizes the palette. -->
+			<div bind:this={listEl} class="h-[min(60svh,29rem)] overflow-y-auto overscroll-contain">
+				{#if !trimmed || (loading && !hasResults)}
+					<div class="flex min-h-full flex-col items-center justify-center px-6 py-6 text-center">
 						<span class="flex gap-3 text-brand/70" aria-hidden="true">
 							{#each ['data_leak', 'service_disruption', 'account_takeover'] as type (type)}<TypeGlyph {type} class="w-10" />{/each}
 						</span>
 						<p class="mt-5 text-sm text-muted-foreground">{t.search.promptHint}</p>
 					</div>
 				{:else if searchError && !loading}
-					<div class="px-6 py-10 text-center">
+					<div class="flex min-h-full flex-col items-center justify-center px-6 py-6 text-center">
 						<p class="text-sm text-muted-foreground" role="alert">{t.search.loadError}</p>
 						<button type="button" onclick={() => runSearch(query, ui.lang)} class="mt-3 rounded-md border border-border px-3 py-1.5 text-xs font-semibold hover:bg-muted">
 							{t.error.retry}
 						</button>
 					</div>
 				{:else if !hasResults && !loading}
-					<div class="flex flex-col items-center gap-1.5 px-6 py-12 text-center">
+					<div class="flex min-h-full flex-col items-center justify-center gap-1.5 px-6 py-6 text-center">
 						<p class="text-sm font-medium text-foreground">{t.search.noResults(trimmed)}</p>
 						<p class="text-xs text-muted-foreground">{t.search.noResultsHint}</p>
 						<button

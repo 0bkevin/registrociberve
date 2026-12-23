@@ -206,7 +206,7 @@
 
 {#if isDesktop.current}
 	<Dialog.Root bind:open>
-		<Dialog.Content class="max-h-[calc(100svh-2rem)] overflow-y-auto sm:max-w-md">
+		<Dialog.Content class="top-[max(1rem,7svh)] max-h-[calc(100svh-max(1rem,7svh)-1rem)] translate-y-0 overflow-y-auto sm:max-w-md">
 			<Dialog.Header>
 				<Dialog.Title class="pr-8 text-2xl font-bold tracking-[-0.03em]">{copy.title[recordType]}</Dialog.Title>
 				<Dialog.Description>{copy.description}</Dialog.Description>
