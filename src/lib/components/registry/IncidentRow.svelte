@@ -10,14 +10,19 @@
 	import InkGlyph from './InkGlyph.svelte';
 	import type { IncidentCardData } from './types';
 
-	let { incident, omit, heading = 'h3' }: { incident: IncidentCardData; omit?: 'actor' | 'victim'; heading?: 'h3' | 'h4' } = $props();
+	let {
+		incident,
+		omit,
+		heading = 'h3',
+		compact = false
+	}: { incident: IncidentCardData; omit?: 'actor' | 'victim'; heading?: 'h3' | 'h4'; /** For a narrow column: the evidence goes under the title. */ compact?: boolean } = $props();
 	const l = useLocale();
 
 	const party = $derived(omit === 'victim' ? incident.actor : incident.victim);
 	const more = (n: number | undefined) => (n && n > 0 ? l.L(` y ${n} más`, ` and ${n} more`) : '');
 </script>
 
-<a href={localizedPath(`/incidentes/${encodeURIComponent(incident.id)}`, l.lang)} class="row">
+<a href={localizedPath(`/incidentes/${encodeURIComponent(incident.id)}`, l.lang)} class={['row', !compact && 'wide']}>
 	<InkGlyph type={incident.type} evidence={incident.evidence} class="glyph" />
 	<span class="main">
 		<svelte:element this={heading} class="title" lang={incident.untranslated?.title ? 'es' : undefined}>{incident.title ?? l.L('Incidente sin título', 'Untitled incident')}</svelte:element>
@@ -106,13 +111,13 @@
 		box-shadow: 0 0 0 2px var(--ring);
 	}
 	@media (min-width: 640px) {
-		.row {
+		.wide {
 			grid-template-columns: 2.75rem minmax(0, 1fr) 7.5rem;
 			align-items: center;
 			gap: 0 1.1rem;
 			padding-block: 0.85rem;
 		}
-		.row :global(.glyph) {
+		.wide :global(.glyph) {
 			width: 2.75rem;
 			height: 2.75rem;
 			grid-row: auto;
@@ -122,11 +127,11 @@
 			line-clamp: 2;
 			font-size: 1rem;
 		}
-		.type {
+		.wide .type {
 			display: block;
 			flex-shrink: 0;
 		}
-		.proof {
+		.wide .proof {
 			grid-column: 3;
 			flex-direction: column;
 			align-items: flex-end;

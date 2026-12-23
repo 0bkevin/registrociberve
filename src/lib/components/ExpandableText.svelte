@@ -6,18 +6,21 @@
 	 * is untouched and the toggle never appears. The clamp itself is pure CSS, so
 	 * the server already renders the shortened view with no layout shift; only the
 	 * toggle button hydrates in once we measure that the text actually overflows.
+	 * `always` keeps the clamp on every width, for text that supports another.
 	 */
 	import { ChevronDown } from '@lucide/svelte';
 
 	let {
 		text,
 		lines = 6,
+		always = false,
 		moreLabel,
 		lessLabel,
 		class: className = ''
 	}: {
 		text: string;
 		lines?: number;
+		always?: boolean;
 		moreLabel: string;
 		lessLabel: string;
 		class?: string;
@@ -32,7 +35,7 @@
 	// know it overflows we keep the control so the reader can collapse it again.
 	function measure() {
 		if (!el || expanded) return;
-		const clamped = window.matchMedia('(max-width: 639px)').matches;
+		const clamped = always || window.matchMedia('(max-width: 639px)').matches;
 		overflowing = clamped && el.scrollHeight - el.clientHeight > 2;
 	}
 
@@ -50,7 +53,7 @@
 	});
 </script>
 
-<p bind:this={el} class="clamp {className}" class:is-expanded={expanded} style="--clamp: {lines}">
+<p bind:this={el} class="clamp {className}" class:is-expanded={expanded} class:always style="--clamp: {lines}">
 	{text}
 </p>
 
@@ -59,7 +62,7 @@
 		type="button"
 		onclick={() => (expanded = !expanded)}
 		aria-expanded={expanded}
-		class="mt-1 inline-flex tap min-h-8 items-center gap-1 text-sm font-semibold text-brand outline-none transition-colors hover:text-brand/80 focus-visible:underline sm:hidden"
+		class={['mt-1 inline-flex tap min-h-8 items-center gap-1 text-sm font-semibold text-brand outline-none transition-colors hover:text-brand/80 focus-visible:underline', !always && 'sm:hidden']}
 	>
 		{expanded ? lessLabel : moreLabel}
 		<ChevronDown class="size-4 transition-transform duration-200 {expanded ? 'rotate-180' : ''}" />
@@ -82,7 +85,7 @@
 	}
 	/* From the small breakpoint up, never clamp: desktop reading is unchanged. */
 	@media (min-width: 640px) {
-		.clamp {
+		.clamp:not(.always) {
 			-webkit-line-clamp: unset;
 			line-clamp: unset;
 			display: block;

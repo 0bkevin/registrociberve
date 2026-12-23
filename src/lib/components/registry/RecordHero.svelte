@@ -15,6 +15,7 @@
 		back,
 		actions,
 		art,
+		foot,
 		children
 	}: {
 		tone?: 'confirmed' | 'corroborated' | 'claimed' | 'disputed';
@@ -22,6 +23,8 @@
 		actions?: Snippet;
 		/** Large mark on the right; drops behind the heading's row on phones. */
 		art?: Snippet;
+		/** What the record rests on, across the whole width. */
+		foot?: Snippet;
 		children: Snippet;
 	} = $props();
 	const l = useLocale();
@@ -49,6 +52,7 @@
 			<div class="min-w-0">{@render children()}</div>
 			{#if art}<div class="art" aria-hidden="true">{@render art()}</div>{/if}
 		</div>
+		{#if foot}<div class="foot">{@render foot()}</div>{/if}
 	</div>
 </div>
 
@@ -79,6 +83,14 @@
 		position: relative;
 		margin-top: 1.25rem;
 	}
+	.foot {
+		margin-top: 1.75rem;
+		border-top: 1px solid var(--border);
+		padding-top: 1.25rem;
+	}
+	.hero:has(.foot) > :last-child {
+		padding-bottom: 1.75rem;
+	}
 	.art {
 		color: var(--brand);
 	}
@@ -96,6 +108,10 @@
 		}
 		.inner {
 			margin-top: 2.25rem;
+		}
+		.foot {
+			margin-top: 2.5rem;
+			padding-top: 1.5rem;
 		}
 		.with-art {
 			display: grid;

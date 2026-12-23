@@ -174,6 +174,63 @@ const tacticOrder = new Map<string, number>(ATTACK_TACTICS.map((tactic, index) =
 
 const stringArray = (value: unknown) => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []);
 
+type RelatedIncident = {
+	id: string;
+	title: string | null;
+	type: string | null;
+	evidence: string | null;
+	date: string | null;
+	sources: number;
+	victim: string | null;
+	victim_logo: string | null;
+	victims: number;
+	actor: string | null;
+	actor_logo: string | null;
+	actors: number;
+};
+
+/** The incidents of the registry that share this one's target or actor, nearest in time first. */
+const loadRelated = (
+	db: ReturnType<typeof createDb>['db'],
+	party: 'victim' | 'attacker',
+	partyId: string,
+	incidentId: string,
+	date: string | null
+) => {
+	const links = party === 'victim' ? sql.raw('registry_incident_victims') : sql.raw('registry_incident_attackers');
+	const column = party === 'victim' ? sql.raw('victim_id') : sql.raw('attacker_id');
+	return db.execute<RelatedIncident>(sql`
+		SELECT
+			i.id::text AS id, i.title, i.incident_type::text AS type, i.evidence_level::text AS evidence, d.date::text AS date,
+			(SELECT count(*)::int FROM registry_incident_evidence_sources e WHERE e.incident_id = i.id) AS sources,
+			target.name AS victim, target.logo_path AS victim_logo,
+			(SELECT count(DISTINCT n.victim_id)::int FROM registry_incident_victims n WHERE n.incident_id = i.id) AS victims,
+			actor.name AS actor, actor.logo_path AS actor_logo,
+			(SELECT count(DISTINCT n.attacker_id)::int FROM registry_incident_attackers n WHERE n.incident_id = i.id) AS actors
+		FROM main_registry_incidents i
+		LEFT JOIN registry_incident_date_summaries t ON t.incident_id = i.id
+		CROSS JOIN LATERAL (SELECT COALESCE(t.primary_timeline_date, t.attacker_claimed_at, t.publicly_reported_at)::date AS date) d
+		LEFT JOIN LATERAL (
+			SELECT iv.name, v.logo_path
+			FROM registry_incident_victims iv LEFT JOIN victims v ON v.id = iv.victim_id
+			WHERE iv.incident_id = i.id
+			ORDER BY CASE iv.incident_victim_role WHEN 'direct_victim' THEN 0 ELSE 1 END, iv.name ASC NULLS LAST, iv.victim_id ASC
+			LIMIT 1
+		) target ON true
+		LEFT JOIN LATERAL (
+			SELECT ia.name, a.logo_path
+			FROM registry_incident_attackers ia LEFT JOIN attackers a ON a.id = ia.attacker_id
+			WHERE ia.incident_id = i.id
+			ORDER BY ia.name ASC NULLS LAST, ia.attacker_id ASC
+			LIMIT 1
+		) actor ON true
+		WHERE i.id::text <> ${incidentId}
+			AND EXISTS (SELECT 1 FROM ${links} link WHERE link.incident_id = i.id AND link.${column}::text = ${partyId})
+		ORDER BY abs(d.date - ${date?.slice(0, 10) ?? null}::date) ASC NULLS LAST, d.date DESC NULLS LAST, i.id ASC
+		LIMIT 6
+	`);
+};
+
 export const load: PageServerLoad = async ({ locals, params, platform }) => {
 	const connection = createDb(platform);
 
@@ -562,9 +619,29 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			}
 		};
 
+		const { victim, attacker, timeline } = translatedRecord;
+		const date = timeline.best_estimated_incident_date ?? timeline.actor_claim_date ?? timeline.first_public_report_date;
+		const [sameTarget, sameActor] = await Promise.all([
+			victim.id ? loadRelated(connection.db, 'victim', victim.id, params.id, date) : [],
+			attacker.id ? loadRelated(connection.db, 'attacker', attacker.id, params.id, date) : []
+		]);
+		// An incident that shares both appears once, with the target.
+		const related = {
+			target: sameTarget.slice(0, 3),
+			actor: sameActor.filter((incident) => !sameTarget.slice(0, 3).some(({ id }) => id === incident.id)).slice(0, 3)
+		};
+
 		await translateRefs(
 			locals.lang,
 			[
+				...[...related.target, ...related.actor].map((incident) =>
+					fieldRef(incident, 'title', {
+						context: 'Linked incident title',
+						recordType: 'incident',
+						recordId: incident.id,
+						fieldName: 'title'
+					})
+				),
 				fieldRef(translatedRecord.incident, 'registry_reason', {
 					context: 'Registry inclusion decision explanation',
 					recordType: 'incident',
@@ -703,7 +780,7 @@ export const load: PageServerLoad = async ({ locals, params, platform }) => {
 			platform
 		);
 
-		return { record: translatedRecord };
+		return { record: translatedRecord, related };
 	} catch (cause) {
 		if (cause && typeof cause === 'object' && 'status' in cause) {
 			throw cause;

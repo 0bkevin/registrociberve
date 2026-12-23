@@ -1,7 +1,9 @@
 <script lang="ts">
 	/** Ready-made reference for the record, with the date it was read. */
-	import { Check, Copy } from '@lucide/svelte';
+	import { Popover } from 'bits-ui';
+	import { Check, Copy, Quote } from '@lucide/svelte';
 
+	import { Button, buttonVariants } from '$lib/components/ui/button/index.js';
 	import { useLocale } from '$lib/landing/locale.svelte';
 
 	let { title, url }: { title: string; url: string } = $props();
@@ -31,17 +33,25 @@
 	}
 </script>
 
-<section class="rounded-[14px] border border-border p-4">
-	<div class="flex items-center justify-between gap-3">
-		<h2 class="text-sm font-semibold text-foreground">{l.L('Citar esta ficha', 'Cite this record')}</h2>
-		<button
-			type="button"
-			class="tap -my-1 -mr-1.5 inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-semibold text-brand outline-none transition-[background-color,transform] duration-150 hover:bg-brand/10 active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-11"
-			onclick={copyText}
+<Popover.Root>
+	<Popover.Trigger class={[buttonVariants({ variant: 'outline', size: 'sm' }), 'tap gap-1.5']} aria-label={l.L('Citar esta ficha', 'Cite this record')}>
+		<Quote class="size-3.5 text-muted-foreground" aria-hidden="true" />
+		<span class="max-[479px]:hidden">{l.L('Citar', 'Cite')}</span>
+	</Popover.Trigger>
+	<Popover.Portal>
+		<Popover.Content
+			sideOffset={8}
+			align="end"
+			collisionPadding={12}
+			aria-label={l.L('Citar esta ficha', 'Cite this record')}
+			class="menu-pop z-[70] w-[22rem] max-w-[calc(100vw-1.5rem)] rounded-xl border border-border bg-popover p-4 text-popover-foreground shadow-xl outline-none"
 		>
-			{#if state === 'done'}<Check class="size-4" aria-hidden="true" />{:else}<Copy class="size-4" aria-hidden="true" />{/if}
-			<span aria-live="polite">{state === 'done' ? l.L('Copiada', 'Copied') : state === 'failed' ? l.L('No se pudo copiar', 'Copy failed') : l.L('Copiar', 'Copy')}</span>
-		</button>
-	</div>
-	<p class="mt-2 text-[13px] leading-relaxed wrap-anywhere text-muted-foreground select-all">{citation}</p>
-</section>
+			<p class="text-sm leading-relaxed wrap-anywhere select-all">{citation}</p>
+			<!-- Wide enough for every state, so the button keeps its size. -->
+			<Button variant="outline" size="sm" class="tap mt-3 w-40 gap-1.5" onclick={copyText}>
+				{#if state === 'done'}<Check class="size-4" aria-hidden="true" />{:else}<Copy class="size-4" aria-hidden="true" />{/if}
+				<span aria-live="polite">{state === 'done' ? l.L('Copiada', 'Copied') : state === 'failed' ? l.L('No se pudo copiar', 'Copy failed') : l.L('Copiar', 'Copy')}</span>
+			</Button>
+		</Popover.Content>
+	</Popover.Portal>
+</Popover.Root>

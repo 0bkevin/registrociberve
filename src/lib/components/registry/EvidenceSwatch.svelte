@@ -25,6 +25,11 @@
 		background: linear-gradient(150deg, var(--hero-glow), var(--hero-deep));
 		color: var(--hero-foreground);
 	}
+	/* On the wine itself the ink turns around, or it would vanish. */
+	:global(.wine-field) .swatch[data-level='confirmed'] {
+		background: var(--primary);
+		color: var(--primary-foreground);
+	}
 	.swatch[data-level='corroborated'] {
 		border-color: transparent;
 		background: color-mix(in oklch, var(--brand) 26%, var(--card));
