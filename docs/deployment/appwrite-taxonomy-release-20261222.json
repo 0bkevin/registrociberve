@@ -42,5 +42,27 @@
 		"deployment": "6b2abdd7c6fc5dacc67e",
 		"runtime": "runtime-source-audit-20261222",
 		"table": "registry_source_audit_20261222"
+	},
+	"supersededBy": {
+		"deployment": "6b2ae463b5a414029eb0",
+		"commit": "a86e333",
+		"source": "prod branch",
+		"change": "CC BY 4.0 data licence; same runtime, archive and Site variables",
+		"liveCheck": {
+			"publicCounts": {
+				"incidents": 535,
+				"victims": 365,
+				"attackers": 122,
+				"campaigns": 10,
+				"sources": 1909,
+				"assets": 586,
+				"attackTechniques": 178
+			},
+			"sitemapIncidents": 535,
+			"incidentPagesSampled": 60,
+			"incidentPagesFailed": 0,
+			"siteLogsSampled": 100,
+			"siteLogs5xx": 0
+		}
 	}
 }
