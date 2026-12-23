@@ -7,10 +7,12 @@
 	import { X } from '@lucide/svelte';
 
 	import { sectorLabel, typeLabel } from '$lib/i18n';
+	import TypeGlyph from '$lib/components/registry/TypeGlyph.svelte';
 	import { localizedPath } from '$lib/seo';
 	import type { CountRow, RegistryIncident } from '$lib/landing/types';
 	import { dayNumber, fromDayNumber, pct, todayNumber, ymd } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
+	import FigureHead from '../FigureHead.svelte';
 
 	let {
 		incidents,
@@ -29,12 +31,12 @@
 	const matches = (it: RegistryIncident, f: LocalFilter) =>
 		!f || (f.kind === 'type' ? it.type === f.value : it.sector === f.value);
 
-	function incidentsQuery(f: LocalFilter, year?: number) {
+	/** The records behind a cell, with the calendar's own filter. */
+	function incidentsHref(f: LocalFilter, year: number) {
 		const q = new URLSearchParams();
 		if (f) q.set(f.kind, f.value);
-		if (year) q.set('year', String(year));
-		const s = q.toString();
-		return s ? `?${s}` : '';
+		q.set('year', String(year));
+		return localizedPath(`/incidentes?${q}`, l.lang);
 	}
 
 	// ── Calendar ─────────────────────────────────────────────────────────────
@@ -189,23 +191,12 @@
 <div class="explorer space-y-10">
 	<!-- Weekly calendar -->
 	<div>
-		<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-			<div>
-				<h3 class="text-sm font-semibold text-foreground">{l.L('Calendario semana a semana', 'Week-by-week activity calendar')}</h3>
-				<p class="mt-1 text-xs text-muted-foreground">
-					{l.L('Un año por fila, un cuadro por semana. Pasa el cursor por una semana o selecciona un tipo/sector abajo para filtrar.', 'One year per row, one cell per week. Hover a week or pick a type/sector below to filter.')}
-				</p>
-			</div>
-			<p class="flex items-center gap-1.5 text-[11px] text-muted-foreground" aria-hidden="true">
-				{l.L('Menos', 'Less')}
-				{#each [0, 0.35, 0.55, 0.78, 1] as a (a)}
-					<span class="size-2.5 rounded-[2px]" style="background: {a ? `color-mix(in oklch, var(--brand) ${a * 100}%, var(--cal-empty))` : 'var(--cal-empty)'}"></span>
-				{/each}
-				{l.L('Más', 'More')}
-			</p>
-		</div>
+		<FigureHead
+			title={l.L('Calendario semana a semana', 'Week by week')}
+			note={l.L('Un año por fila, un cuadro por semana. Elegir un tipo o un sector más abajo filtra este calendario.', 'One year per row, one cell per week. Picking a type or a sector below filters this calendar.')}
+		/>
 
-		<div class="mt-3 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+		<div class="mt-3 flex min-h-8 flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-muted-foreground">
 			<span>
 				<span class="tnum font-semibold text-foreground">{l.fmt(shown)}</span> {l.L('incidentes', 'incidents')} · {visible.at(-1)}–{visible[0]}
 			</span>
@@ -213,13 +204,20 @@
 				<button
 					type="button"
 					onclick={() => (filter = null)}
-					class="inline-flex items-center gap-1.5 rounded-full bg-foreground px-2.5 py-0.5 text-xs font-semibold text-background outline-none focus-visible:ring-2 focus-visible:ring-ring"
+					class="inline-flex h-8 items-center gap-1.5 rounded-full bg-brand/10 px-3 text-[13px] font-medium text-foreground outline-none transition-colors hover:bg-brand/16 focus-visible:ring-2 focus-visible:ring-ring"
 					aria-label={l.L(`Quitar filtro: ${filterName}`, `Clear filter: ${filterName}`)}
 				>
 					{filterName}
-					<X class="size-3" />
+					<X class="size-3.5 text-brand" aria-hidden="true" />
 				</button>
 			{/if}
+			<span class="flex items-center gap-1.5 text-xs sm:ml-auto" aria-hidden="true">
+				{l.L('Menos', 'Less')}
+				{#each [0, 0.35, 0.55, 0.78, 1] as a (a)}
+					<span class="size-3 rounded-[3px]" style="background: {a ? `color-mix(in oklch, var(--brand) ${a * 100}%, var(--cal-empty))` : 'var(--cal-empty)'}"></span>
+				{/each}
+				{l.L('Más', 'More')}
+			</span>
 		</div>
 
 		<div bind:this={frame} class="relative mt-4" role="group" aria-label={l.L('Incidentes por semana y año', 'Incidents per week and year')}>
@@ -242,7 +240,7 @@
 									<span></span>
 								{:else}
 									<a
-										href={c.count ? `${localizedPath('/incidentes', l.lang)}${incidentsQuery(filter, y)}` : undefined}
+										href={c.count ? incidentsHref(filter, y) : undefined}
 										class="cell {c.count ? 'hot' : c.future ? 'future' : ''}"
 										style="--a: {ramp(c.count, weekMax)}"
 										aria-label={c.count ? `${weekLabel(c, y)}: ${c.count} ${l.L('incidentes', 'incidents')}` : undefined}
@@ -271,8 +269,8 @@
 						<span class="tnum text-[11px] font-semibold {y === thisYear ? 'text-foreground' : 'text-muted-foreground'}">{y}</span>
 						{#each rows.months.get(y)! as n, m (m)}
 							<a
-								href={n ? `${localizedPath('/incidentes', l.lang)}${incidentsQuery(filter, y)}` : undefined}
-								class="cell tnum flex items-center justify-center text-[9px] font-bold {n ? 'hot' : Date.UTC(y, m, 1) / 86_400_000 > today ? 'future' : ''} {ramp(n, monthMax) > 0.6 ? 'text-primary-foreground' : 'text-foreground'}"
+								href={n ? incidentsHref(filter, y) : undefined}
+								class="cell tnum flex items-center justify-center text-[11px] font-bold {n ? 'hot' : Date.UTC(y, m, 1) / 86_400_000 > today ? 'future' : ''} {ramp(n, monthMax) > 0.75 ? 'text-background' : ramp(n, monthMax) > 0.6 ? 'text-background dark:text-foreground' : 'text-foreground'}"
 								style="--a: {ramp(n, monthMax)}"
 								aria-label={n ? `${monthTicks[m].label} ${y}: ${n}` : undefined}
 								aria-hidden={n ? undefined : 'true'}
@@ -289,7 +287,7 @@
 					class="pointer-events-none absolute z-20 w-64 rounded-lg bg-foreground px-3.5 py-3 text-background shadow-xl shadow-black/20"
 					style="left: {Math.min(Math.max(tip.x, 128), tip.w - 128)}px; top: {tip.y}px; transform: translate(-50%, calc(-100% - 10px))"
 				>
-					<p class="text-[11px] font-semibold tracking-[0.06em] uppercase opacity-70">{l.L('Semana del', 'Week of')} {weekLabel(tip.cell, tip.year)}</p>
+					<p class="text-xs font-medium opacity-75">{l.L('Semana del', 'Week of')} {weekLabel(tip.cell, tip.year)}</p>
 					<p class="mt-0.5 text-sm font-bold">{tip.cell.count} {tip.cell.count === 1 ? l.L('incidente', 'incident') : l.L('incidentes', 'incidents')}</p>
 					<ul class="mt-2 space-y-1 border-t border-current/15 pt-2 text-xs leading-snug">
 						{#each list.slice(0, 3) as it (it.id)}
@@ -305,7 +303,7 @@
 			<button
 				type="button"
 				onclick={() => (showOld = !showOld)}
-				class="mt-4 text-xs font-semibold text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:underline"
+				class="mt-3 tap min-h-8 rounded-md text-[13px] font-semibold text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
 				aria-expanded={showOld}
 			>
 				{showOld
@@ -317,15 +315,16 @@
 
 	<!-- Linked small multiples -->
 	<div>
-		<h3 class="text-sm font-semibold text-foreground">{l.L('Evolución anual por tipo y sector', 'Annual trajectories by type and sector')}</h3>
-		<p class="mt-1 text-xs text-muted-foreground">
-			{l.L('Una columna por año en la misma escala vertical. Haz clic en una tarjeta para filtrar el calendario superior.', 'One column per year on one shared vertical scale. Click a card to filter the calendar above.')}
-		</p>
+		<FigureHead
+			title={l.L('Evolución anual por tipo y sector', 'Yearly change by type and sector')}
+			note={l.L('Una columna por año, todas en la misma escala. El porcentaje compara los últimos 12 meses con los 12 anteriores.', 'One column per year, all on one scale. The percentage compares the last 12 months with the 12 before.')}
+		/>
 
-		<div bind:clientWidth={gw} class="mt-4 space-y-3">
+		<div bind:clientWidth={gw} class="mt-5 space-y-6">
 			{#if gw > 0}
 				{#each groups as g (g.key)}
 					{#if g.items.length > 0}
+						<p class="mb-2.5 text-sm font-semibold text-muted-foreground">{g.title}</p>
 						<div class="grid gap-3 {perRow === 4 ? 'grid-cols-4' : 'grid-cols-2'}">
 							{#each g.items as it (it.value)}
 								{@const id = `${it.kind}:${it.value}`}
@@ -335,15 +334,17 @@
 									type="button"
 									onclick={() => pick(it.kind, it.value)}
 									aria-pressed={on}
-									class="card relative flex min-w-0 flex-col rounded-lg text-left outline-none transition-[transform,border-color,background-color,opacity] duration-150 ease-[var(--ease-out)] active:scale-[0.985] focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring {on ? 'on' : filter ? 'dim' : ''}"
+									class="card relative flex min-w-0 flex-col rounded-xl text-left outline-none transition-[transform,border-color,background-color,opacity] duration-150 ease-[var(--ease-out)] active:scale-[0.985] focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring {on ? 'on' : filter ? 'dim' : ''}"
 									style="padding: {pad}px"
 								>
-									<span class="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{g.title}</span>
-									<span class="mt-1.5 line-clamp-2 min-h-[2.4em] text-xs leading-tight font-semibold text-foreground sm:text-[13px]">{it.label}</span>
+									<span class="flex min-h-[2.6em] items-start gap-2.5 text-[13.5px] leading-tight font-semibold text-foreground">
+										{#if it.kind === 'type'}<span class="hidden shrink-0 sm:block"><TypeGlyph type={it.value} class="w-6 text-brand" /></span>{/if}
+										<span class="min-w-0 break-words hyphens-auto">{it.label}</span>
+									</span>
 									<span class="mt-2.5 flex items-baseline justify-between gap-2">
 										<span class="figure-num tnum text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{l.fmt(it.total)}</span>
 										{#if it.delta != null}
-											<span class="tnum shrink-0 rounded-[3px] px-1.5 py-0.5 text-[10px] font-semibold {it.delta > 0 ? 'bg-brand/12 text-brand' : 'bg-muted text-muted-foreground'}">
+											<span class="tnum shrink-0 rounded-[3px] px-1.5 py-0.5 text-xs font-semibold {it.delta > 0 ? 'bg-brand/12 text-brand' : 'bg-muted text-muted-foreground'}">
 												{it.delta > 0 ? '↑' : it.delta < 0 ? '↓' : ''}{pct(Math.abs(it.delta))}
 											</span>
 										{/if}
@@ -382,7 +383,7 @@
 											>{qLabel(h)} · {it.series[h]}</span>
 										{/if}
 									</span>
-									<span class="mt-1.5 flex text-[10px] text-muted-foreground" style="width: {Q * pitch - GAP}px" aria-hidden="true">
+									<span class="mt-1.5 flex text-xs text-muted-foreground" style="width: {Q * pitch - GAP}px" aria-hidden="true">
 										<span class="flex-1">{qLabel(0)}</span><span>{qLabel(Q - 1)}</span>
 									</span>
 								</button>
@@ -442,7 +443,6 @@
 		z-index: 1;
 	}
 	.card {
-		background: var(--card);
 		border: 1px solid var(--border);
 		transition:
 			background-color 180ms ease-out,

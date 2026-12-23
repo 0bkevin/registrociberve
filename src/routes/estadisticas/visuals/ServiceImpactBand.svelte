@@ -3,6 +3,7 @@
 	import type { RegistryIncident } from '$lib/landing/types';
 	import { SERVICE_IMPACTS, hasServiceImpact, pct } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
+	import FigureHead from '../FigureHead.svelte';
 
 	let { incidents }: { incidents: RegistryIncident[] } = $props();
 	const l = useLocale();
@@ -12,9 +13,9 @@
 		loss_of_control: 'color-mix(in oklch, var(--brand) 55%, var(--foreground))',
 		disrupted: 'color-mix(in oklch, var(--brand) 78%, var(--foreground))',
 		degraded: 'var(--brand)',
-		potential: 'color-mix(in oklch, var(--brand) 58%, var(--background))',
-		none: 'color-mix(in oklch, var(--brand) 30%, var(--background))',
-		unknown: 'color-mix(in oklch, var(--foreground) 16%, var(--background))'
+		potential: 'color-mix(in oklch, var(--brand) 58%, var(--card))',
+		none: 'color-mix(in oklch, var(--brand) 30%, var(--card))',
+		unknown: 'color-mix(in oklch, var(--foreground) 16%, var(--card))'
 	};
 
 	const rows = $derived.by(() => {
@@ -70,10 +71,7 @@
 
 {#if incidents.length > 0}
 	<div>
-		<h3 class="text-sm font-semibold text-foreground">{l.L('Impacto en servicios críticos', 'Critical service impact')}</h3>
-		<p class="mt-1 text-xs text-muted-foreground">
-			{l.L('1 cuadro = 1 incidente', '1 square = 1 incident')}
-		</p>
+		<FigureHead title={l.L('Impacto en servicios críticos', 'Critical service impact')} note={l.L('Un cuadro, un incidente.', 'One square, one incident.')} />
 
 		<div bind:clientWidth={w} class="mt-4">
 			{#if w > 0}
@@ -116,7 +114,7 @@
 							<button
 								type="button"
 								aria-pressed={pinned === r.key}
-								class="flex min-h-[36px] items-center gap-2 rounded-md px-1.5 text-left text-xs outline-none transition-[transform,opacity,background-color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring sm:text-sm {pinned === r.key ? 'bg-muted/80' : ''} {active && active !== r.key ? 'opacity-40' : ''}"
+								class="flex tap min-h-8 items-center gap-2 rounded-md px-1.5 text-left text-[13px] outline-none transition-[transform,opacity,background-color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring sm:text-sm {pinned === r.key ? 'bg-muted/80' : ''} {active && active !== r.key ? 'opacity-40' : ''}"
 								onclick={() => togglePin(r.key)}
 								onmouseenter={() => (hovered = r.key)}
 								onmouseleave={() => (hovered = null)}
@@ -131,8 +129,8 @@
 					{/each}
 				</ul>
 				<p class="text-left sm:text-right" aria-live="polite">
-					<span class="figure-num tnum block text-3xl leading-none font-bold tracking-tight text-foreground">{pct((shown?.n ?? impacted) / total)}</span>
-					<span class="mt-1 block text-xs text-muted-foreground">
+					<span class="figure-num tnum block text-[2rem] leading-none font-bold text-foreground">{pct((shown?.n ?? impacted) / total)}</span>
+					<span class="mt-1 block text-[13px] text-muted-foreground">
 						{shown ? criticalServiceImpactLabel(shown.key, l.lang) : l.L('Degradación, interrupción o pérdida de control', 'Degradation, disruption or loss of control')}
 					</span>
 				</p>

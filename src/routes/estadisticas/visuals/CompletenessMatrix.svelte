@@ -9,6 +9,7 @@
 	import type { RegistryIncident } from '$lib/landing/types';
 	import { COMPLETENESS_FIELDS, pct, type FieldKey } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
+	import FigureHead from '../FigureHead.svelte';
 
 	let { incidents }: { incidents: RegistryIncident[] } = $props();
 	const l = useLocale();
@@ -75,22 +76,17 @@
 
 {#if incidents.length > 0}
 	<div>
-		<div class="flex flex-wrap items-baseline justify-between gap-3">
-			<div>
-				<h3 class="text-sm font-semibold text-foreground">{l.L('Completitud del registro por campo', 'Record completeness by field')}</h3>
-				<p class="mt-1 max-w-2xl text-xs text-muted-foreground">
-					{l.L(
-						'Cada columna es un incidente (del más antiguo al más reciente); cada franja es un campo clave. Permite ver qué sabemos —y qué falta— en cada caso.',
-						'Each column is one incident (oldest to newest); each band is one key field. Shows what is documented — and what is missing — per case.'
-					)}
-				</p>
-			</div>
-			<p class="tnum text-xs text-muted-foreground">
-				<span class="text-lg font-bold text-foreground">{pct(overall)}</span> {l.L('de campos clave documentados', 'of key fields documented')}
-			</p>
-		</div>
+		<FigureHead
+			title={l.L('Qué se sabe de cada caso', 'What is known about each case')}
+			note={l.L(
+				'Cada columna es un incidente, del más antiguo al más reciente; cada franja, un dato clave. Los huecos son lo que ninguna fuente ha documentado.',
+				'Each column is one incident, oldest to newest; each band, one key field. The gaps are what no source has documented.'
+			)}
+		>
+			<p class="tnum mt-2 text-[13px] text-muted-foreground"><span class="font-semibold text-foreground">{pct(overall)}</span> {l.L('de los datos clave están documentados', 'of key fields are documented')}</p>
+		</FigureHead>
 
-		<div class="band mt-4 overflow-hidden rounded-lg">
+		<div class="wine-field relative mt-5 overflow-hidden rounded-[14px]">
 			<div class="grid grid-cols-[6rem_minmax(0,1fr)_2.5rem] gap-x-3 px-4 py-5 sm:grid-cols-[8rem_minmax(0,1fr)_3rem] sm:gap-x-4 sm:px-6 sm:py-6">
 				{#each COMPLETENESS_FIELDS as f, r (f.key)}
 					<!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -141,19 +137,19 @@
 
 				<div class="relative mt-2.5 h-4" style="grid-column: 2; grid-row: {COMPLETENESS_FIELDS.length + 1}" aria-hidden="true">
 					{#each yearMarks as y (y.i)}
-						<span class="tick tnum absolute top-0 pl-1 text-[10px] font-semibold" style="left: {(y.i / N) * 100}%">{y.y}</span>
+						<span class="tick tnum absolute top-0 pl-1 text-xs font-medium" style="left: {(y.i / N) * 100}%">{y.y}</span>
 					{/each}
 				</div>
 			</div>
 		</div>
 
-		<div class="mt-3 min-h-11 border-b border-border pb-3 text-sm" aria-live="polite">
+		<div class="mt-3 min-h-11 text-sm" aria-live="polite">
 			{#if current}
 				<p class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
 					<span class="tnum text-xs text-muted-foreground">{formatDate(current.date, l.lang) ?? l.t.recent.undated}</span>
 					<a href={localizedPath(`/incidentes/${current.id}`, l.lang)} class="min-w-0 truncate font-semibold text-foreground hover:text-brand">{current.title}</a>
 				</p>
-				<p class="mt-0.5 text-xs text-muted-foreground">
+				<p class="mt-0.5 text-[13px] text-muted-foreground">
 					{#if missing.length}
 						{l.L('Falta', 'Missing')}: {missing.map((f) => l.L(f.es, f.en).toLowerCase()).join(', ')}
 					{:else}
@@ -168,8 +164,8 @@
 					<span class="text-muted-foreground">· {l.L('conocido en', 'known for')} {l.fmt(Math.round(rowShare[k] * N))} {l.L('de', 'of')} {l.fmt(N)} {l.L('incidentes', 'incidents')}</span>
 				</p>
 			{:else}
-				<p class="text-xs text-muted-foreground">
-					{l.L('Pasa el cursor por la matriz para inspeccionar cada incidente, o usa las flechas del teclado.', 'Move across the matrix to inspect each incident, or use the arrow keys.')}
+				<p class="text-[13px] text-muted-foreground">
+					{l.L('Señala una columna para ver el incidente, o recórrelas con las flechas del teclado.', 'Point at a column to see the incident, or move across them with the arrow keys.')}
 				</p>
 			{/if}
 		</div>
@@ -177,15 +173,11 @@
 {/if}
 
 <style>
-	.band {
-		background: var(--foreground);
-		color: var(--background);
-	}
 	.gap-cell {
-		fill: color-mix(in oklch, var(--background) 8%, transparent);
+		fill: oklch(1 0 0 / 0.08);
 	}
 	.known {
-		fill: color-mix(in oklch, var(--background) 82%, var(--foreground));
+		fill: color-mix(in oklch, var(--hero-foreground) 88%, var(--hero));
 		transition: opacity 180ms ease-out;
 	}
 	.known.lit {
@@ -198,7 +190,7 @@
 		color: var(--hero-accent);
 	}
 	.tick {
-		border-left: 1px solid color-mix(in oklch, var(--background) 35%, transparent);
-		color: color-mix(in oklch, var(--background) 68%, transparent);
+		border-left: 1px solid var(--border);
+		color: var(--muted-foreground);
 	}
 </style>

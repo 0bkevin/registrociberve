@@ -29,8 +29,7 @@
 
 {#if rows.length > 0 && cols.length > 0}
 	<div>
-		<h3 class="text-sm font-semibold text-foreground">{l.L('Cruce sector × categoría', 'Sector × category crossing')}</h3>
-		<p class="mt-1 min-h-5 text-xs text-muted-foreground" aria-live="polite">
+		<p class="min-h-5 text-[13px] text-muted-foreground" aria-live="polite">
 			{#if !hover}<span>{l.L('Máximo', 'Peak')}: </span>{/if}
 			<span class="font-semibold text-foreground">{flowNameOf('sector', rows[at.r]?.key ?? '', l.lang)} × {flowNameOf('category', cols[at.c]?.key ?? '', l.lang)}</span>
 			· <span class="tnum font-semibold text-foreground">{atCount}</span>
@@ -53,7 +52,7 @@
 						type="button"
 						class="cell tnum"
 						style="--r: {n ? 0.28 + Math.sqrt(n / max) * 0.72 : 0}; --a: {n ? 0.3 + (n / max) * 0.7 : 0}; opacity: {on ? 1 : 0.35}"
-						data-ink={n / max > 0.3 ? 'light' : 'dark'}
+						data-ink={n / max > 0.4 ? 'light' : 'dark'}
 						aria-label="{flowNameOf('sector', r.key, l.lang)} × {flowNameOf('category', c.key, l.lang)}: {n}"
 						onmouseenter={() => (hover = { r: i, c: j })}
 						onmouseleave={() => (hover = null)}
@@ -87,7 +86,7 @@
 		justify-self: center;
 		max-height: 8.5rem;
 		padding-bottom: 0.4rem;
-		font-size: 11px;
+		font-size: 12.5px;
 		line-height: 1.2;
 		writing-mode: vertical-rl;
 		transform: rotate(180deg);
@@ -120,7 +119,7 @@
 		aspect-ratio: 1;
 		border-radius: 9999px;
 		translate: -50% -50%;
-		background: color-mix(in oklch, var(--brand) calc(var(--a) * 100%), var(--background));
+		background: color-mix(in oklch, var(--primary) calc(var(--a) * 100%), var(--card));
 		transition: scale 160ms var(--ease-out);
 	}
 	.num {
@@ -131,7 +130,7 @@
 		height: 5px;
 		border-radius: 9999px;
 		border: 1px solid color-mix(in oklch, var(--brand) 35%, transparent);
-		background: var(--background);
+		background: var(--card);
 	}
 	.cell[data-ink='light'] .num {
 		color: var(--primary-foreground);

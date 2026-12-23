@@ -8,6 +8,7 @@
 	import type { RegistryIncident } from '$lib/landing/types';
 	import { pct } from '$lib/landing/helpers';
 	import { useLocale } from '$lib/landing/locale.svelte';
+	import FigureHead from '../FigureHead.svelte';
 
 	let { incidents }: { incidents: RegistryIncident[] } = $props();
 	const l = useLocale();
@@ -46,7 +47,7 @@
 	let w = $state(0);
 	const row3 = $derived(w >= 760);
 	const avail = $derived(Math.max(8, Math.floor((w + GAP) / PITCH)));
-	const COLS = $derived(row3 ? Math.min(20, Math.max(10, Math.floor(((w - 80) / 3 + GAP) / PITCH))) : avail);
+	const COLS = $derived(row3 ? Math.min(26, Math.max(10, Math.floor(((w - 80) / 3 + GAP) / PITCH))) : avail);
 	const ROWS = $derived(Math.max(1, Math.ceil(N / COLS)));
 	const cell = PITCH - GAP;
 	const WW = $derived(COLS * PITCH - GAP);
@@ -70,13 +71,10 @@
 
 {#if N > 0}
 	<div class="cia">
-		<h3 class="text-sm font-semibold text-foreground">{l.L('Tríada CIA alineada por incidente', 'Aligned CIA triad per incident')}</h3>
-		<p class="mt-1 max-w-2xl text-xs text-muted-foreground">
-			{l.L(
-				'Cada cuadro ocupa la misma posición en Confidencialidad, Integridad y Disponibilidad para ver coincidencias e inspeccionar incidentes.',
-				'Each square sits at the exact same position in Confidentiality, Integrity and Availability to show overlaps and inspect cases.'
-			)}
-		</p>
+		<FigureHead
+			title={l.L('Confidencialidad, integridad y disponibilidad', 'Confidentiality, integrity and availability')}
+			note={l.L('Un incidente ocupa el mismo cuadro en las tres rejillas, así que las coincidencias se ven en la misma posición.', 'An incident takes the same square in all three grids, so overlaps show up in the same place.')}
+		/>
 
 		<div bind:clientWidth={w} class="mt-5">
 			{#if w > 0}
@@ -86,11 +84,11 @@
 							<!-- svelte-ignore a11y_no_static_element_interactions -->
 							<div class="mb-3" onmouseenter={() => (dimOn = d.key)} onmouseleave={() => (dimOn = null)}>
 								<p class="flex items-baseline gap-2">
-									<span class="figure-num tnum text-3xl leading-none font-bold tracking-tight text-foreground">{l.fmt(sums[d.key])}</span>
-									<span class="tnum text-xs text-muted-foreground">{pct(sums[d.key] / Math.max(1, N))}</span>
+									<span class="figure-num tnum text-[2rem] leading-none font-bold text-foreground">{l.fmt(sums[d.key])}</span>
+									<span class="tnum text-[13px] text-muted-foreground">{pct(sums[d.key] / Math.max(1, N))}</span>
 								</p>
 								<p class="mt-1.5 text-sm font-semibold text-foreground">{d.label}</p>
-								<p class="text-xs text-muted-foreground">{d.hint}</p>
+								<p class="text-[13px] text-muted-foreground">{d.hint}</p>
 							</div>
 							<!-- svelte-ignore a11y_no_static_element_interactions -->
 							<svg
@@ -119,13 +117,13 @@
 					{/each}
 				</div>
 
-				<div class="mt-5 flex flex-wrap items-center gap-1.5 text-xs" role="group" aria-label={l.L('Cuántas dimensiones', 'How many dimensions')}>
+				<div class="mt-5 flex flex-wrap items-center gap-1.5 text-[13px]" role="group" aria-label={l.L('Cuántas dimensiones', 'How many dimensions')}>
 					<span class="mr-1.5 text-muted-foreground">{l.L(`${N} incidentes evaluados · afectaron`, `${N} assessed incidents · affected`)}</span>
 					{#each groups as g (g.key)}
 						<button
 							type="button"
 							aria-pressed={pinnedGroup === g.key}
-							class="tnum min-h-[36px] rounded-[4px] px-2.5 py-1 font-semibold outline-none transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring {group === g.key ? 'bg-foreground text-background' : 'bg-muted/70 text-foreground hover:bg-muted'}"
+							class="tnum tap min-h-8 rounded-full px-3.5 font-medium outline-none transition-[transform,background-color,color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring {group === g.key ? 'bg-primary text-primary-foreground' : 'bg-foreground/5 text-foreground hover:bg-brand/12'}"
 							onclick={() => (pinnedGroup = pinnedGroup === g.key ? null : g.key)}
 							onmouseenter={() => (hoverGroup = g.key)}
 							onmouseleave={() => (hoverGroup = null)}
@@ -139,12 +137,12 @@
 
 				<div class="mt-3 min-h-10 text-sm" aria-live="polite">
 					{#if tipItem}
-						<p class="text-xs text-muted-foreground">
+						<p class="text-[13px] text-muted-foreground">
 							{formatDate(tipItem.it.date, l.lang) ?? l.t.recent.undated} · {tipItem.k ? tipItem.k.toUpperCase().split('').join(' · ') : l.L('sin impacto registrado', 'no recorded impact')}
 						</p>
 						<p class="line-clamp-1 text-xs font-semibold text-foreground sm:text-sm">{tipItem.it.title}</p>
 					{:else}
-						<p class="text-xs text-muted-foreground">{l.L('Pasa el cursor por cualquier cuadro para ver el incidente en las tres dimensiones.', 'Hover any square to inspect the incident across all three dimensions.')}</p>
+						<p class="text-[13px] text-muted-foreground">{l.L('Señala un cuadro para ver de qué incidente se trata.', 'Point at a square to see which incident it is.')}</p>
 					{/if}
 				</div>
 			{/if}
@@ -154,7 +152,7 @@
 
 <style>
 	.cia {
-		--cell-empty: color-mix(in oklch, var(--foreground) 8%, var(--background));
+		--cell-empty: color-mix(in oklch, var(--foreground) 8%, var(--card));
 	}
 	.w {
 		fill: var(--cell-empty);
