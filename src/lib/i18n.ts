@@ -656,7 +656,7 @@ const es: Dict = {
 		lede:
 			'El criterio central es separar hechos verificables, inferencias y reclamos de terceros.',
 		updatedLabel: 'Actualizado',
-		updatedDate: '19 de diciembre de 2026',
+		updatedDate: '23 de diciembre de 2026',
 		tocTitle: 'Contenido',
 		summaryTitle: 'Resumen',
 		summaryParagraphs: [
@@ -1268,7 +1268,7 @@ const en: Dict = {
 		lede:
 			'The central criterion is to keep verifiable facts, inferences, and third-party claims separate.',
 		updatedLabel: 'Updated',
-		updatedDate: 'December 19, 2026',
+		updatedDate: 'December 23, 2026',
 		tocTitle: 'Contents',
 		summaryTitle: 'Summary',
 		summaryParagraphs: [
