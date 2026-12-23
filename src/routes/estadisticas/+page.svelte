@@ -3,37 +3,43 @@
 	import { MediaQuery } from 'svelte/reactivity';
 	import { goto, onNavigate } from '$app/navigation';
 	import { navigating, page } from '$app/state';
-	import { ExternalLink, SlidersHorizontal } from '@lucide/svelte';
-	import type { EChartsOption } from 'echarts';
+	import { ArrowDownToLine, BookOpen, ExternalLink, SlidersHorizontal } from '@lucide/svelte';
 
-	import { assetTypeLabel, EVIDENCE_LEVELS, evidenceLevelLabel, formatNumber, sectorLabel, typeLabel } from '$lib/i18n';
+	import { copy, formatNumber } from '$lib/i18n';
 	import { UI_CONTEXT, type UIState } from '$lib/ui';
 	import { ATTACK_VERSION, attackTechniqueUrl } from '$lib/taxonomy/crosswalks';
 	import * as Dialog from '$lib/components/ui/dialog/index.js';
 	import * as Drawer from '$lib/components/ui/drawer/index.js';
-	import { horizontalBar, mix, stackedBars, type ChartFilterMeta, type ChartTokens, type Row } from '$lib/components/charts/statsOptions';
+	import type { ChartFilterMeta, Row } from '$lib/components/charts/statsOptions';
 	import EmptyState from '$lib/components/registry/EmptyState.svelte';
 	import FilterChips from '$lib/components/registry/FilterChips.svelte';
 	import FilterMenu from '$lib/components/registry/FilterMenu.svelte';
 	import PageHeader from '$lib/components/registry/PageHeader.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { createBreadcrumbJsonLd, localeFor, localizedPath } from '$lib/seo';
-	import ActorSplit from './ActorSplit.svelte';
 	import Chapter from './Chapter.svelte';
 	import DateRangeFilter from './DateRangeFilter.svelte';
 	import { drawFigure, readTokens } from './drawFigure';
 	import EvidenceBars from './EvidenceBars.svelte';
-	import { FILTER_KEYS, facetGroups, facetParams, isFacetParam, looseLabel, sourceCategoryLabel, type FacetParam } from './facets';
+	import { FILTER_KEYS, facetGroups, facetParams, isFacetParam, looseLabel, type FacetParam } from './facets';
+	import { by, csvOf, figuresOf, flowLabel, type Figure } from './figures';
 	import FigureHead from './FigureHead.svelte';
-	import { ENOUGH, findingsOf, levelsByType, sectorsOf, splitOf, tally } from './findings';
+	import { ENOUGH, monthsOf, peaksOf, STATE_ORGS } from './findings';
+	import FlowBands from './FlowBands.svelte';
+	import LevelYears from './LevelYears.svelte';
 	import MonthField from './MonthField.svelte';
-	import RankBars, { type RankRow } from './RankBars.svelte';
+	import MonthPeaks from './MonthPeaks.svelte';
+	import RankBars from './RankBars.svelte';
 	import SectionBar from './SectionBar.svelte';
 	import { composeShareImage } from './shareImage';
 	import ShareMenu from './ShareMenu.svelte';
+	import SourceLines from './SourceLines.svelte';
+	import SplitBars from './SplitBars.svelte';
 	import { firstRows, holdFrames, releaseFrames, steadyRows } from './steady';
 	import TheftClaims from './TheftClaims.svelte';
-	import TypeYears from './TypeYears.svelte';
+	import Timelines from './Timelines.svelte';
+	import YearGrid from './YearGrid.svelte';
+	import YearTurn from './YearTurn.svelte';
 
 	let { data } = $props();
 	const ui = getContext<UIState>(UI_CONTEXT);
@@ -42,7 +48,7 @@
 	const L = (spanish: string, english: string) => (es ? spanish : english);
 	const fmt = (n: number) => formatNumber(n, lang);
 	const total = $derived(data.summary.total_incidents);
-	const findings = $derived(findingsOf(data, lang));
+	const { figures: shared, findings, rows, split, sides, trend } = $derived(figuresOf(data, lang));
 	const theft = $derived(findings.theft());
 
 	const t = $derived({
@@ -118,7 +124,7 @@
 		if (!row.filter) return;
 		applyFilters(isOn(row) ? { filters: row.filter.filters?.map(({ param }) => ({ param, values: [] })) } : row.filter);
 	}
-	const by = (param: FacetParam, value: string): ChartFilterMeta => ({ filters: [{ param, values: [value] }] });
+	const pickRange = (from: string, to: string) => applyFilters({ range: { from, to } });
 	const refreshing = $derived(navigating.to?.route.id === '/estadisticas');
 
 	const rangeLabel = $derived.by(() => {
@@ -142,63 +148,31 @@
 		})
 	]);
 
-	// ── Rows of the rankings ──
-	const sectors = $derived(sectorsOf(data));
-	const sectorRows = $derived<RankRow[]>(
-		sectors.map(({ sector, count, top }) => ({
-			label: sectorLabel(sector, lang),
-			value: count,
-			filter: by('sector', sector),
-			part: top && count >= ENOUGH ? { value: top.count, note: `${typeLabel(top.key, lang)}: ${fmt(top.count)}` } : undefined
-		}))
-	);
-	const entityRows = (rows: typeof data.byVictim, param: FacetParam, base: string): RankRow[] =>
-		rows.map(({ label, count, id, logo }) => ({
-			label,
-			value: count,
-			mark: { name: label, logo },
-			filter: by(param, label),
-			href: id ? localizedPath(`${base}/${id}`, lang) : undefined
-		}));
-	const victimRows = $derived(entityRows(data.byVictim, 'victim', '/victimas'));
-	const actorRows = $derived(entityRows(data.byAttacker, 'actor', '/atacantes'));
-	// A rate over a handful of cases misleads, so small sectors stay out while there are larger ones.
-	const responseRows = $derived.by<RankRow[]>(() => {
-		const enough = sectors.filter((s) => s.count >= ENOUGH);
-		return (enough.length ? enough : sectors)
-			.toSorted((a, b) => b.official / b.count - a.official / a.count || b.count - a.count)
-			.map(({ sector, count, official }) => ({ label: sectorLabel(sector, lang), value: official, of: count, filter: by('sector', sector) }));
-	});
-	const sourceRows = $derived<RankRow[]>(data.bySourceCategory.map((r) => ({ label: sourceCategoryLabel(r.label, lang), value: r.count, filter: by('source', r.label) })));
-	const assetRows = $derived<RankRow[]>(data.byPrimaryAsset.map((r) => ({ label: assetTypeLabel(r.label, lang), value: r.count, filter: by('asset', r.label) })));
-
 	type Technique = (typeof data.topAttackTechniques)[number];
 	const steadyTechniques = steadyRows<Technique>((row) => row.attack_id, (row) => ({ ...row, count: 0 }));
 	const techniqueRow = (row: Technique): Row => ({ label: row.attack_name, value: row.count, filter: by('technique', row.attack_id) });
 	const techniques = $derived(firstRows(steadyTechniques(data.topAttackTechniques, (row) => isOn(techniqueRow(row))).rows, 8, (row) => isOn(techniqueRow(row))));
 
-	const split = $derived(splitOf(data));
 	const otherActors = $derived({
 		unknown: data.byActorType.filter((r) => r.actor_type === 'unknown').reduce((n, r) => n + r.count, 0),
 		state: data.byActorType.filter((r) => r.actor_type === 'state_linked').reduce((n, r) => n + r.count, 0)
 	});
 	const actorNote = $derived(
-		[
-			data.attribution.self_claimed
-				? L(
-						`Atribuir es difícil: en ${fmt(data.attribution.self_claimed)} de los ${fmt(data.attribution.with_actor)} incidentes con un actor señalado, la base es lo que el propio actor afirmó.`,
-						`Attribution is hard: in ${fmt(data.attribution.self_claimed)} of the ${fmt(data.attribution.with_actor)} incidents with a named actor, the basis is the actor’s own claim.`
-					)
-				: '',
-			otherActors.unknown || otherActors.state
-				? L(
-						`El gráfico deja fuera a los actores de tipo desconocido (${fmt(otherActors.unknown)}) y a los vinculados a un Estado (${fmt(otherActors.state)}).`,
-						`The chart leaves out actors of unknown type (${fmt(otherActors.unknown)}) and state-linked ones (${fmt(otherActors.state)}).`
-					)
-				: ''
-		]
-			.filter(Boolean)
-			.join(' ')
+		data.attribution.self_claimed
+			? L(
+					`Atribuir es difícil: en ${fmt(data.attribution.self_claimed)} de los ${fmt(data.attribution.with_actor)} incidentes con un actor señalado, la base es lo que el propio actor afirmó.`,
+					`Attribution is hard: in ${fmt(data.attribution.self_claimed)} of the ${fmt(data.attribution.with_actor)} incidents with a named actor, the basis is the actor’s own claim.`
+				)
+			: ''
+	);
+	const quarterNote = $derived(L('Cada círculo es un trimestre: cuanto más grande, más incidentes.', 'Each circle is a quarter: the larger, the more incidents.'));
+	const turnNote = $derived(
+		otherActors.unknown || otherActors.state
+			? L(
+					`No incluye a los actores de tipo desconocido (${fmt(otherActors.unknown)} incidentes) ni a los vinculados a un Estado (${fmt(otherActors.state)}).`,
+					`It leaves out actors of unknown type (${fmt(otherActors.unknown)} incidents) and state-linked ones (${fmt(otherActors.state)}).`
+				)
+			: ''
 	);
 
 	const chapters = $derived([
@@ -213,79 +187,6 @@
 	]);
 
 	// ── Sharing: a link to the figure with its filters, or its image ──
-	type Figure = {
-		title: string;
-		/** When the image draws less than the page does. */
-		imageTitle?: string;
-		/** The sentence printed under the shared image. */
-		finding?: string;
-		option?: (tokens: ChartTokens) => EChartsOption;
-	};
-	const ranking = (rows: Row[]) => (tokens: ChartTokens) => horizontalBar(rows.slice(0, 8), tokens, fmt);
-	const levelSeries = (counts: Map<string, number>[], tokens: ChartTokens) =>
-		EVIDENCE_LEVELS.map((level) => ({
-			name: evidenceLevelLabel(level, lang),
-			color: { confirmed: tokens.brand, corroborated: mix(tokens.brand, tokens.card, 0.45), claimed: mix(tokens.brand, tokens.card, 0.78), disputed: tokens.muted }[level],
-			values: counts.map((levels) => levels.get(level) ?? 0)
-		}));
-	const shared = $derived({
-		activity: {
-			title: L('Incidentes por año y nivel de evidencia', 'Incidents by year and evidence level'),
-			finding: findings.activity(),
-			option: (tokens) => {
-				const known = [...tally(data.incidents, (i) => i.date?.slice(0, 4)).keys()].map(Number).sort((a, b) => a - b);
-				const years = known.length ? Array.from({ length: known[known.length - 1] - known[0] + 1 }, (_, i) => String(known[0] + i)) : [];
-				return stackedBars(years, levelSeries(years.map((year) => tally(data.incidents.filter((i) => i.date?.startsWith(year)), (i) => i.level)), tokens), tokens, fmt);
-			}
-		},
-		types: {
-			title: L('Tipos de incidente, año por año', 'Incident types, year by year'),
-			imageTitle: L('Incidentes por tipo', 'Incidents by type'),
-			finding: findings.types(),
-			option: ranking(data.byAttackType.map((r) => ({ label: typeLabel(r.label, lang), value: r.count })))
-		},
-		sectors: { title: L('Sectores afectados y su ataque más frecuente', 'Affected sectors and their most frequent attack'), imageTitle: L('Incidentes por sector', 'Incidents by sector'), finding: findings.targets(), option: ranking(sectorRows) },
-		victims: { title: L('Organizaciones y personas con más incidentes', 'Organizations and people with the most incidents'), option: ranking(victimRows) },
-		actorTypes: {
-			title: L('Qué hacen los criminales y qué hacen los hacktivistas', 'What criminals do and what hacktivists do'),
-			finding: findings.actors(),
-			option: (tokens) =>
-				stackedBars(
-					split.rows.map((row) => typeLabel(row.type, lang)),
-					[
-						{ name: L('Criminales', 'Criminals'), color: tokens.brand, values: split.rows.map((row) => row.criminal) },
-						{ name: L('Hacktivistas', 'Hacktivists'), color: mix(tokens.foreground, tokens.card, 0.38), values: split.rows.map((row) => row.hacktivist) }
-					],
-					tokens,
-					fmt,
-					{ horizontal: true, grouped: true }
-				)
-		},
-		actors: { title: L('Actores con más incidentes', 'Actors with the most incidents'), option: ranking(actorRows) },
-		evidenceLevels: {
-			title: L('Nivel de evidencia por tipo de incidente', 'Evidence level by incident type'),
-			finding: findings.evidence(),
-			option: (tokens) => {
-				const rows = levelsByType(data);
-				return stackedBars(rows.map((row) => typeLabel(row.type, lang)), levelSeries(rows.map((row) => row.levels), tokens), tokens, fmt, { horizontal: true });
-			}
-		},
-		theft: { title: L('Robo de datos: reclamado y confirmado', 'Data theft: claimed and confirmed') },
-		response: {
-			title: L('Comunicados oficiales por sector', 'Official statements by sector'),
-			finding: findings.response(),
-			option: (tokens) =>
-				horizontalBar(
-					responseRows.map(({ label, value, of = 0 }) => ({ label: `${label} (${fmt(value)} ${L('de', 'of')} ${fmt(of)})`, value: of ? Math.round((value / of) * 100) : 0 })),
-					tokens,
-					(n) => `${n}%`,
-					100
-				)
-		},
-		sourceMix: { title: L('De dónde vienen las fuentes', 'Where the sources come from'), finding: findings.sources(), option: ranking(sourceRows) },
-		assets: { title: L('Qué fue atacado', 'What was attacked'), option: ranking(assetRows) },
-		techniques: { title: L('Técnicas de ataque (MITRE ATT&CK)', 'Attack techniques (MITRE ATT&CK)'), finding: findings.technical(), option: ranking(data.topAttackTechniques.map(techniqueRow)) }
-	} satisfies Record<string, Figure>);
 	type FigureKey = keyof typeof shared;
 	const isFigure = (key: string | null): key is FigureKey => key !== null && key in shared;
 
@@ -309,13 +210,18 @@
 		try {
 			await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
 		} catch {
-			const a = document.createElement('a');
-			a.href = URL.createObjectURL(blob);
-			a.download = `registrociberve-${key}.png`;
-			a.click();
-			URL.revokeObjectURL(a.href);
+			save(blob, `registrociberve-${key}.png`);
 		}
 	}
+	function save(blob: Blob, name: string) {
+		const a = document.createElement('a');
+		a.href = URL.createObjectURL(blob);
+		a.download = name;
+		a.click();
+		URL.revokeObjectURL(a.href);
+	}
+	// The mark at the start tells spreadsheets that the accents are UTF-8.
+	const saveData = (key: FigureKey, { table }: Figure) => save(new Blob(['\ufeff', csvOf(table())], { type: 'text/csv;charset=utf-8' }), `registrociberve-${key}.csv`);
 	const sharedKey = $derived.by(() => {
 		const key = page.url.searchParams.get('chart');
 		return isFigure(key) ? key : null;
@@ -355,13 +261,14 @@
 
 {#snippet share(key: FigureKey)}
 	{@const figure: Figure = shared[key]}
-	<ShareMenu {lang} onCopyLink={() => navigator.clipboard.writeText(linkTo(key))} onCopyImage={figure.option ? () => copyImage(key, figure) : undefined} />
+	<ShareMenu {lang} onCopyLink={() => navigator.clipboard.writeText(linkTo(key))} onCopyImage={figure.option ? () => copyImage(key, figure) : undefined} onDownload={() => saveData(key, figure)} />
 {/snippet}
 
-{#snippet head(key: FigureKey, note = '')}
-	<div class="mb-4">
+<!-- The sentence that already answers the chapter is not said again over its figure. -->
+{#snippet head(key: FigureKey, note = '', finding = '')}
+	<div class="mb-5">
 		{#snippet actions()}{@render share(key)}{/snippet}
-		<FigureHead title={shared[key].title} {note} {actions} />
+		<FigureHead title={shared[key].title} {finding} {note} {actions} />
 	</div>
 {/snippet}
 
@@ -421,39 +328,77 @@
 				>
 					<div id="figura-activity">
 						{#snippet activityActions()}{@render share('activity')}{/snippet}
-						<MonthField incidents={data.incidents} actions={activityActions} onpick={(from, to) => applyFilters({ range: { from, to } })} />
+						<MonthField incidents={data.incidents} actions={activityActions} onpick={pickRange} />
 					</div>
+					{#if monthsOf(data).length > 24 && peaksOf(data).length}
+						<figure id="figura-peaks" data-frame>
+							{@render head('peaks', '', findings.peaks())}
+							<MonthPeaks {data} onpick={pickRange} />
+						</figure>
+					{/if}
 				</Chapter>
 
 				<Chapter id="tipos" wide question={L('¿Qué pasó?', 'What happened?')} answer={findings.types()}>
 					<figure id="figura-types">
 						{@render head('types')}
-						<TypeYears {data} {isOn} onpick={applyFilters} />
+						<YearGrid rows={rows.types} param="type" {total} active={listParam('type')} onpick={applyFilters} />
 					</figure>
 				</Chapter>
 
-				<Chapter id="afectados" question={L('¿A quién afectaron?', 'Who was affected?')} answer={findings.targets()}>
-					<figure id="figura-sectors" data-frame>
-						{@render head('sectors', L('La barra completa son los incidentes del sector; la parte intensa, su ataque más frecuente.', 'The whole bar is the sector’s incidents; the stronger part, its most frequent attack.'))}
-						<RankBars rows={sectorRows} {total} limit={7} {isOn} onpick={pickRow} />
+				<Chapter id="afectados" wide question={L('¿A quién afectaron?', 'Who was affected?')} answer={findings.targets()}>
+					<figure id="figura-sectors">
+						{@render head('sectors', '', findings.sectorTime())}
+						<YearGrid rows={rows.sectors} param="sector" {total} active={listParam('sector')} onpick={applyFilters} />
 					</figure>
-					<figure id="figura-victims" data-frame>
-						{@render head('victims')}
-						<RankBars rows={victimRows} limit={6} {isOn} onpick={pickRow} />
-					</figure>
-				</Chapter>
-
-				<Chapter id="actores" question={L('¿Quién está detrás?', 'Who is behind them?')} answer={findings.actors()} note={actorNote}>
-					{#if split.rows.length}
-						<figure id="figura-actorTypes">
-							{@render head('actorTypes')}
-							<ActorSplit {data} onpick={applyFilters} />
+					{#if sides.left || sides.right}
+						<figure id="figura-sides" class="beside">
+							{@render head('sides', '', findings.sides())}
+							<SplitBars
+								split={sides}
+								heads={{
+									left: { name: L('Estado', 'State'), hint: L('Organismos y empresas públicas', 'Public bodies and companies'), filter: { param: 'org', values: STATE_ORGS } },
+									right: { name: L('Empresas', 'Companies'), hint: L('Privadas', 'Private'), filter: { param: 'org', values: ['private'] } }
+								}}
+								onpick={applyFilters}
+							/>
 						</figure>
 					{/if}
-					{#if actorRows.length}
+					{#if rows.victims.length}
+						<figure id="figura-victims" data-frame>
+							{@render head('victims', quarterNote, findings.repeats())}
+							<Timelines rows={rows.victims} limit={8} {isOn} onpick={pickRow} />
+						</figure>
+					{/if}
+				</Chapter>
+
+				<Chapter id="actores" wide question={L('¿Quién está detrás?', 'Who is behind them?')} answer={findings.actors()} note={actorNote}>
+					<figure id="figura-sankey" data-frame>
+						{@render head('sankey')}
+						<FlowBands {data} label={(dim, key, view) => flowLabel(dim, key, view, lang)} onpick={applyFilters} />
+					</figure>
+					{#if split.rows.length}
+						<div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+							<figure id="figura-turn">
+								{@render head('turn', turnNote, findings.turn())}
+								<YearTurn {data} onpick={applyFilters} />
+							</figure>
+							<figure id="figura-actorTypes">
+								{@render head('actorTypes')}
+								<SplitBars
+									{split}
+									heads={{
+										left: { name: L('Criminales', 'Criminals'), hint: L('Buscan dinero', 'After money'), filter: { param: 'actor_type', values: ['criminal'] } },
+										right: { name: L('Hacktivistas', 'Hacktivists'), hint: L('Defienden una causa', 'Defending a cause'), filter: { param: 'actor_type', values: ['hacktivist'] } }
+									}}
+									onpick={applyFilters}
+								/>
+							</figure>
+						</div>
+					{/if}
+					{#if rows.actors.length}
 						<figure id="figura-actors" data-frame>
-							{@render head('actors')}
-							<RankBars rows={actorRows} limit={6} {isOn} onpick={pickRow} />
+							{@render head('actors', quarterNote, findings.newcomers())}
+							<Timelines rows={rows.actors} limit={8} {isOn} onpick={pickRow} />
 						</figure>
 					{/if}
 				</Chapter>
@@ -462,6 +407,10 @@
 					<figure id="figura-evidenceLevels" data-frame>
 						{@render head('evidenceLevels')}
 						<EvidenceBars {data} {isOn} onpick={applyFilters} />
+					</figure>
+					<figure id="figura-levelYears">
+						{@render head('levelYears', L('Un incidente reciente todavía puede confirmarse más adelante.', 'A recent incident may still be confirmed later on.'), findings.levelTrend())}
+						<LevelYears {data} onpick={pickRange} />
 					</figure>
 					{#if theft.claims}
 						<div id="figura-theft" data-frame>
@@ -477,17 +426,27 @@
 					answer={findings.response()}
 					note={L('Que no conste un comunicado no prueba que no exista.', 'No statement on record does not prove there was none.')}
 				>
+					<figure id="figura-responseTypes" data-frame>
+						{@render head('responseTypes')}
+						<RankBars rows={rows.officialByType} {isOn} onpick={pickRow} />
+					</figure>
 					<figure id="figura-response" data-frame>
 						{@render head('response', L(`Incidentes con comunicado, sobre el total de cada sector con ${ENOUGH} o más.`, `Incidents with a statement, out of the total of each sector with ${ENOUGH} or more.`))}
-						<RankBars rows={responseRows} {isOn} onpick={pickRow} />
+						<RankBars rows={rows.officialBySector} {isOn} onpick={pickRow} />
 					</figure>
 				</Chapter>
 
 				<Chapter id="fuentes" question={L('¿Cómo lo sabemos?', 'How do we know?')} answer={findings.sources()}>
 					<figure id="figura-sourceMix" data-frame>
 						{@render head('sourceMix')}
-						<RankBars rows={sourceRows} total={data.summary.total_sources} {isOn} onpick={pickRow} />
+						<RankBars rows={rows.sources} total={data.summary.total_sources} {isOn} onpick={pickRow} />
 					</figure>
+					{#if trend.years.length > 1}
+						<figure id="figura-sourceYears">
+							{@render head('sourceYears', L('Depende también de qué fuentes se revisan para el registro en cada época.', 'It also depends on which sources are reviewed for the registry in each period.'), findings.sourceTrend())}
+							<SourceLines {trend} />
+						</figure>
+					{/if}
 				</Chapter>
 
 				<Chapter
@@ -501,7 +460,7 @@
 				>
 					<figure id="figura-assets" data-frame>
 						{@render head('assets')}
-						<RankBars rows={assetRows} {total} limit={6} {isOn} onpick={pickRow} />
+						<RankBars rows={rows.assets} {total} limit={6} {isOn} onpick={pickRow} />
 					</figure>
 					{#if techniques.length}
 						<figure id="figura-techniques" data-frame>
@@ -529,6 +488,18 @@
 					{/if}
 				</Chapter>
 			</div>
+			<section class="research">
+				<h2>{L('Para investigar con estos datos', 'To research with this data')}</h2>
+				<p>
+					{L('Cada gráfico descarga su tabla en CSV, con los filtros puestos, desde el botón de compartir. También puedes llevarte el registro completo.', 'Each chart downloads its table as CSV, with the filters applied, from its share button. You can also take the whole registry.')}
+				</p>
+				<ul>
+					{#each copy(lang).about.exportsItems as item (item.href)}
+						<li><a href={item.href} data-sveltekit-reload><ArrowDownToLine class="size-4" aria-hidden="true" />{item.label}</a></li>
+					{/each}
+					<li><a href={localizedPath('/acerca', lang)}><BookOpen class="size-4" aria-hidden="true" />{L('Cómo se clasifica cada incidente', 'How each incident is classified')}</a></li>
+				</ul>
+			</section>
 		{/if}
 	</div>
 </main>
@@ -611,6 +582,51 @@
 		min-width: 0;
 		scroll-margin-top: 5rem;
 	}
+	.research {
+		border-top: 1px solid var(--border);
+		padding-block: 3rem 2rem;
+	}
+	.research h2 {
+		font-size: 1.375rem;
+		font-weight: 700;
+		letter-spacing: -0.03em;
+	}
+	.research p {
+		margin-top: 0.6rem;
+		max-width: 62ch;
+		font-size: 0.9375rem;
+		line-height: 1.55;
+		color: var(--muted-foreground);
+		text-wrap: pretty;
+	}
+	.research ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.75rem;
+		margin-top: 1rem;
+	}
+	.research a {
+		display: inline-flex;
+		min-height: 2.25rem;
+		align-items: center;
+		gap: 0.5rem;
+		border-radius: 6px;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		color: var(--brand);
+		outline: none;
+	}
+	.research a:focus-visible {
+		box-shadow: 0 0 0 2px var(--ring);
+	}
+	/* The words on the left and the figure on the right, when there is room. */
+	@media (min-width: 1024px) {
+		.beside {
+			display: grid;
+			grid-template-columns: 19rem minmax(0, 1fr);
+			gap: 5rem;
+		}
+	}
 	.technique {
 		display: flex;
 		min-width: 0;
@@ -626,6 +642,10 @@
 	@media (hover: hover) and (pointer: fine) {
 		.summary a:hover {
 			text-decoration-color: var(--brand);
+		}
+		.research a:hover {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
 		}
 		.technique:hover {
 			color: var(--brand);

@@ -128,7 +128,7 @@
 				onfocus={() => (focus = c.key)}
 				onblur={() => (focus = null)}
 			>
-				<span class="dots" aria-hidden="true">{#each c.items as incident (incident.id)}<i data-evidence={incident.level}></i>{/each}</span>
+				<span class="dots" aria-hidden="true">{#each c.items as incident (incident)}<i data-evidence={incident.level}></i>{/each}</span>
 				<span class="tick" aria-hidden="true">
 					{#if c.month}<span class="lg:hidden">{short(c.month).charAt(0).toUpperCase()}</span><span class="hidden lg:inline">{short(c.month)}</span>{:else}<span class="sm:hidden">{String(c.year).slice(2)}</span><span class="hidden sm:inline">{c.year}</span>{/if}
 				</span>

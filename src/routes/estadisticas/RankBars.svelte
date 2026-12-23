@@ -10,8 +10,6 @@
 		href?: string;
 		/** Its own whole: the bar is then its share of it instead of a rank. */
 		of?: number;
-		/** The part of the bar drawn in full ink, and what it is. */
-		part?: { value: number; note: string };
 	};
 </script>
 
@@ -45,13 +43,11 @@
 	} = $props();
 	const l = useLocale();
 
-	const steady = steadyRows<RankRow>((row) => JSON.stringify(row.filter ?? row.label), (row) => ({ ...row, value: 0, of: row.of && 0, part: undefined }));
+	const steady = steadyRows<RankRow>((row) => JSON.stringify(row.filter ?? row.label), (row) => ({ ...row, value: 0, of: row.of && 0 }));
 	let open = $state(false);
 	const list = $derived(steady(rows, isOn));
 	const max = $derived(Math.max(1, ...list.full.map((r) => r.value), ...list.rows.map((r) => r.value)));
 	const visible = $derived(open || list.rows.length <= limit + 2 ? list.rows : firstRows(list.rows, limit, isOn));
-	// A row keeps the line of its note when a filter leaves it nothing to say.
-	const noted = $derived(new Set(list.full.filter((row) => row.part).map((row) => row.label)));
 	const share = (row: RankRow) => (row.of === undefined ? row.value / max : row.value / Math.max(1, row.of));
 </script>
 
@@ -70,10 +66,8 @@
 							</span>
 						</span>
 						<span class="track" aria-hidden="true">
-							<span class="bar" class:none={!row.value} class:pale={row.part} style="--share: {share(row)}"></span>
-							{#if row.part}<span class="bar part" style="--share: {row.part.value / max}"></span>{/if}
+							<span class="bar" class:none={!row.value} style="--share: {share(row)}"></span>
 						</span>
-						{#if row.part || noted.has(row.label)}<span class="note">{row.part?.note ?? '\u00a0'}</span>{/if}
 					</span>
 				</button>
 				{#if row.href}
@@ -129,20 +123,6 @@
 	}
 	.bar.none {
 		width: 0;
-	}
-	.bar.pale {
-		opacity: 0.42;
-	}
-	.bar.part {
-		position: absolute;
-		inset: 0 auto auto 0;
-	}
-	.note {
-		display: block;
-		margin-top: 0.3rem;
-		font-size: 13px;
-		line-height: 1.35;
-		color: var(--muted-foreground);
 	}
 	.label.zero {
 		color: var(--muted-foreground);

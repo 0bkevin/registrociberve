@@ -1,11 +1,14 @@
 import { describe, expect, test } from 'bun:test';
 
 import type { Statistics } from '$lib/server/statistics';
-import { findingsOf, percent, splitOf } from './findings';
+import { csvOf } from './figures';
+import { findingsOf, peaksOf, percent, sidesOf, splitOf } from './findings';
+import { DIMS, flowOf, layoutFlow, NONE } from './flow';
 
 type Incident = Statistics['incidents'][number];
 const incident = (type: string, year: number, level = 'claimed', more: Partial<Incident> = {}): Incident => ({
-	id: crypto.randomUUID(), date: `${year}-05-01`, type, level, official: false, theft_claimed: false, theft_confirmed: false, ...more
+	date: `${year}-05-01`, type, level, official: false, theft_claimed: false, theft_confirmed: false,
+	sectors: ['government'], orgs: ['government'], victims: [], actor_types: [], actors: [], sources: [], campaigns: [], ...more
 });
 const times = (n: number, make: () => Incident) => Array.from({ length: n }, make);
 
@@ -24,6 +27,8 @@ function statistics(incidents: Incident[], more: Partial<Statistics> = {}): Stat
 		attackCoverage: { with_technique: 0 },
 		byVictim: [],
 		byAttacker: [],
+		repeats: { targets: 0, incidents: 0, actors: 0, actors_once: 0 },
+		campaigns: [],
 		byActorType: [],
 		attribution: { with_actor: incidents.length, self_claimed: 0 },
 		bySourceCategory: [],
@@ -58,10 +63,51 @@ describe('statistics findings', () => {
 		expect(findingsOf(claims, 'es').theft()).toEqual({ claims: 2, proven: 0, text: '2 incidentes incluyen un reclamo de robo de datos. En ninguno está confirmado el robo.' });
 	});
 	test('orders the types from criminals to hacktivists', () => {
-		const actors = statistics([incident('defacement', 2026), incident('ransomware', 2026)], {
-			byActorType: [{ actor_type: 'hacktivist', type: 'defacement', count: 4 }, { actor_type: 'criminal', type: 'ransomware', count: 3 }, { actor_type: 'unknown', type: 'ransomware', count: 9 }]
-		});
-		expect(splitOf(actors)).toMatchObject({ criminal: 3, hacktivist: 4, rows: [{ type: 'ransomware' }, { type: 'defacement' }] });
+		const actors = statistics([
+			...times(4, () => incident('defacement', 2026, 'claimed', { actor_types: ['hacktivist'] })),
+			...times(3, () => incident('ransomware', 2026, 'claimed', { actor_types: ['criminal'] })),
+			incident('ransomware', 2026, 'claimed', { actor_types: ['unknown'] })
+		]);
+		expect(splitOf(actors)).toMatchObject({ left: 3, right: 4, rows: [{ type: 'ransomware' }, { type: 'defacement' }] });
+	});
+	test('tells who led before and who leads now', () => {
+		const turned = statistics([
+			...times(21, () => incident('defacement', 2024, 'claimed', { actor_types: ['hacktivist'] })),
+			...times(2, () => incident('ransomware', 2024, 'claimed', { actor_types: ['criminal'] })),
+			...times(30, () => incident('ransomware', 2026, 'claimed', { actor_types: ['criminal'], orgs: ['private'] }))
+		]);
+		expect(findingsOf(turned, 'es').turn()).toBe('En 2024 predominaban los hacktivistas (21 incidentes frente a 2); en 2026, los criminales (30 incidentes frente a 0).');
+		expect(findingsOf(turned, 'es').sides()).toBe('Contra el Estado, lo más frecuente es desfiguración o alteración (91%); contra las empresas, ransomware o extorsión (100%).');
+		expect(sidesOf(turned)).toMatchObject({ left: 23, right: 30 });
+	});
+	test('names an actor or a campaign only when it explains the month', () => {
+		const peaks = peaksOf(
+			statistics([...times(12, () => incident('defacement', 2017, 'claimed', { actors: [0], campaigns: ['c1'] })), ...times(11, () => incident('data_leak', 2026)), incident('data_leak', 2026, 'claimed', { actors: [0] })], {
+				byAttacker: [{ label: 'Grupo', id: 'a', logo: null, actor_type: 'hacktivist', count: 13 }],
+				campaigns: [{ id: 'c1', name: 'Campaña' }]
+			})
+		);
+		expect(peaks).toMatchObject([
+			{ month: '2017-05', count: 12, actor: { name: 'Grupo', count: 12 }, campaign: { name: 'Campaña' } },
+			{ month: '2026-05', count: 12, actor: null, campaign: null }
+		]);
+	});
+	test('counts an incident once in the flow, however many bands it draws', () => {
+		const flow = flowOf(
+			statistics([incident('data_leak', 2026, 'claimed', { sectors: ['government', 'finance'], actor_types: ['criminal'] }), incident('data_leak', 2026)], {
+				bySectorType: [{ sector: 'government', type: 'data_leak', count: 2, official: 0 }, { sector: 'finance', type: 'data_leak', count: 1, official: 0 }]
+			}),
+			'kind'
+		);
+		expect(flow.nodes.actor).toEqual([{ dim: 'actor', key: 'criminal', count: 1 }, { dim: 'actor', key: NONE, count: 1 }]);
+		expect(flow.nodes.sector.map((n) => [n.key, n.count])).toEqual([['government', 2], ['finance', 1]]);
+		expect(flow.nodes.type).toEqual([{ dim: 'type', key: 'data_leak', count: 2 }]);
+		const { boxes, bands } = layoutFlow(flow, [...DIMS], { height: 300, gap: 6, slot: 24, node: 9 });
+		expect(bands).toHaveLength(6);
+		for (const dim of DIMS) expect(Math.max(...boxes[dim].map((b) => b.y + b.h))).toBeLessThanOrEqual(300.01);
+	});
+	test('writes a table a spreadsheet can open safely', () => {
+		expect(csvOf([['Actor', 'Incidentes'], ['A, "B"', 2], ['=1+1', 3]])).toBe(['Actor,Incidentes', '"A, ""B""",2', "'=1+1,3", ''].join('\r\n'));
 	});
 	test('keeps a share that rounds to nothing visible', () => {
 		expect([percent(1, 535), percent(0, 535), percent(3, 0)]).toEqual(['<1%', '0%', '0%']);

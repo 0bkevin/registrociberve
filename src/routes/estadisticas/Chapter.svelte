@@ -72,7 +72,7 @@
 	.figures {
 		display: grid;
 		min-width: 0;
-		gap: 3rem;
+		gap: 4rem;
 	}
 	@media (min-width: 1024px) {
 		.chapter {

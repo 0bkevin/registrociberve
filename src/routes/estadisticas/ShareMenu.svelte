@@ -1,23 +1,24 @@
 <script lang="ts">
 	/**
 	 * One quiet share affordance per chart: a single icon trigger opening a
-	 * two-row menu (copy link / copy image). The trigger swaps to a check for a
+	 * short menu (copy link, copy image, download the data). The trigger swaps to a check for a
 	 * beat after a successful copy, so figures don't carry inline feedback text.
 	 */
 	import { DropdownMenu } from 'bits-ui';
-	import { Check, ImageDown, Link, Share2 } from '@lucide/svelte';
+	import { Check, ImageDown, Link, Share2, Table2 } from '@lucide/svelte';
 	import { cn } from '$lib/utils';
 	import type { Lang } from '$lib/ui';
 
 	type Props = {
 		lang: Lang;
 		onCopyLink: () => Promise<void> | void;
-		/** Omit for charts that can't rasterize (the HTML heat grids). */
+		/** Omit for figures without an image. */
 		onCopyImage?: () => Promise<void> | void;
+		onDownload: () => void;
 		class?: string;
 	};
 
-	let { lang, onCopyLink, onCopyImage, class: className = '' }: Props = $props();
+	let { lang, onCopyLink, onCopyImage, onDownload, class: className = '' }: Props = $props();
 
 	const es = $derived(lang === 'es');
 	let done = $state(false);
@@ -63,7 +64,7 @@
 			preventScroll={false}
 			sideOffset={6}
 			align="end"
-			class="menu-pop z-[70] w-48 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-xl outline-none"
+			class="menu-pop z-[70] w-56 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-xl outline-none"
 		>
 			<DropdownMenu.Item class={itemClass} onSelect={() => run(onCopyLink)}>
 				<Link class="size-3.5" />
@@ -75,6 +76,10 @@
 					{es ? 'Copiar imagen' : 'Copy image'}
 				</DropdownMenu.Item>
 			{/if}
+			<DropdownMenu.Item class={itemClass} onSelect={() => run(onDownload)}>
+				<Table2 class="size-3.5" />
+				{es ? 'Descargar datos (CSV)' : 'Download data (CSV)'}
+			</DropdownMenu.Item>
 		</DropdownMenu.Content>
 	</DropdownMenu.Portal>
 </DropdownMenu.Root>

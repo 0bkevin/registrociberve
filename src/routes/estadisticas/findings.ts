@@ -11,6 +11,7 @@ import type { Lang } from '$lib/ui';
 /** Below this many incidents a share says more about chance than about the group. */
 export const ENOUGH = 10;
 
+type Incident = Statistics['incidents'][number];
 export type Phrase = { text: string; href?: string };
 
 type Counted = { count: number };
@@ -81,6 +82,7 @@ export function findingsOf(data: Statistics, lang: Lang) {
 	const topType = clearFirst(data.byAttackType);
 	const sectors = sectorsOf(data).filter((s) => s.sector !== 'unknown');
 	const topSector = clearFirst(sectors);
+	const monthName = (month: string) => new Intl.DateTimeFormat(lang === 'es' ? 'es-VE' : 'en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${month}-01T00:00:00Z`));
 
 	/** The page in one breath; its key terms lead to their figures. */
 	function summary(): Phrase[] {
@@ -119,6 +121,105 @@ export function findingsOf(data: Statistics, lang: Lang) {
 		if (years.size < 2) return peak ? L(`${incidents(peak.count)} en ${peak.key}.`, `${incidents(peak.count)} in ${peak.key}.`) : '';
 		if (!peak) return '';
 		return L(`${peak.key} es el año con más registros: ${outOf(peak.count)}.`, `${peak.key} is the year with the most records: ${outOf(peak.count)}.`);
+	}
+
+	/** Whether two months hold much of everything recorded. */
+	function peaks() {
+		const top = peaksOf(data).slice(0, 2);
+		const count = top.reduce((n, m) => n + m.count, 0);
+		if (top.length < 2 || count / total < 0.15) return '';
+		const [a, b] = top.map(({ month }) => month).sort().map(monthName);
+		return L(`Dos meses, ${a} y ${b}, reúnen ${outOf(count)}.`, `Two months, ${a} and ${b}, hold ${outOf(count)}.`);
+	}
+
+	/** The sectors hit early in the record and the ones hit lately. */
+	function sectorTime() {
+		const rows = sectors
+			.filter((s) => s.count >= ENOUGH * 2)
+			.map(({ sector: key }) => {
+				const own = data.incidents.flatMap((i) => (i.sectors.includes(key) && i.date ? Number(i.date.slice(0, 4)) : [])).sort((a, b) => a - b);
+				return { key, early: own[Math.floor((own.length - 1) / 2)], late: own[Math.ceil((own.length - 1) / 2)] };
+			});
+		const first = rows.toSorted((a, b) => a.early - b.early)[0];
+		const latest = rows.toSorted((a, b) => b.late - a.late)[0];
+		if (!first || latest.late - first.early < 3) return '';
+		return L(
+			`La mitad de los incidentes contra ${sector(first.key)} es de ${first.early} o antes; la mitad de los de ${sector(latest.key)}, de ${latest.late} o después.`,
+			`Half of the incidents against ${sector(first.key)} date from ${first.early} or earlier; half of those in ${sector(latest.key)}, from ${latest.late} or later.`
+		);
+	}
+
+	function sides() {
+		const { rows, left, right } = sidesOf(data);
+		const top = (side: 'left' | 'right') => clearFirst(rows.map((row) => ({ type: row.type, count: row[side] })).sort((a, b) => b.count - a.count));
+		const [state, business] = [top('left'), top('right')];
+		if (left < ENOUGH || right < ENOUGH || !state || !business) return '';
+		return L(
+			`Contra el Estado, lo más frecuente es ${type(state.type)} (${percent(state.count, left)}); contra las empresas, ${type(business.type)} (${percent(business.count, right)}).`,
+			`Against the State, the most frequent is ${type(state.type)} (${percent(state.count, left)}); against companies, ${type(business.type)} (${percent(business.count, right)}).`
+		);
+	}
+
+	function repeats() {
+		const { targets: again, incidents: hit } = data.repeats;
+		const all = data.summary.total_victims;
+		if (again < 2) return '';
+		return L(
+			`${fmt(again)} de los ${fmt(all)} objetivos fueron atacados más de una vez, y aparecen en ${outOf(hit)}.`,
+			`${fmt(again)} of the ${fmt(all)} targets were attacked more than once, and appear in ${outOf(hit)}.`
+		);
+	}
+
+	/** Who leads now and who led before. */
+	function turn() {
+		const rows = turnOf(data).filter((y) => y.criminal + y.hacktivist >= ENOUGH * 2 && y.criminal !== y.hacktivist);
+		const leads = (y: (typeof rows)[number]) => y.criminal > y.hacktivist;
+		const now = rows.at(-1);
+		const before = now && rows.findLast((y) => leads(y) !== leads(now));
+		if (!now || !before) return '';
+		const say = (y: typeof now) => {
+			const [more, less] = leads(y) ? [y.criminal, y.hacktivist] : [y.hacktivist, y.criminal];
+			return { who: leads(y) ? L('los criminales', 'criminals') : L('los hacktivistas', 'hacktivists'), vs: L(`${fmt(more)} incidentes frente a ${fmt(less)}`, `${fmt(more)} incidents to ${fmt(less)}`) };
+		};
+		const [a, b] = [say(before), say(now)];
+		return L(`En ${before.year} predominaban ${a.who} (${a.vs}); en ${now.year}, ${b.who} (${b.vs}).`, `In ${before.year}, ${a.who} led (${a.vs}); in ${now.year}, ${b.who} did (${b.vs}).`);
+	}
+
+	function newcomers() {
+		const { actors: all, actors_once: once } = data.repeats;
+		if (all < ENOUGH || !once) return '';
+		return L(`${fmt(once)} de los ${fmt(all)} actores señalados aparecen una sola vez.`, `${fmt(once)} of the ${fmt(all)} named actors appear only once.`);
+	}
+
+	/** The share a year holds of something, from its best year to the latest. */
+	function fall(shareOf: (rows: Incident[]) => number) {
+		const rows = [...years]
+			.filter(([, count]) => count >= ENOUGH * 2)
+			.sort((a, b) => a[0].localeCompare(b[0]))
+			.map(([year]) => {
+				const own = data.incidents.filter((i) => i.date?.startsWith(year));
+				return { year, n: shareOf(own), of: own.length };
+			});
+		const now = rows.at(-1);
+		const best = rows.slice(0, -1).toSorted((a, b) => b.n / b.of - a.n / a.of)[0];
+		return now && best && best.n / best.of - now.n / now.of > 0.2 ? { best, now } : null;
+	}
+
+	function levelTrend() {
+		const change = fall((rows) => rows.filter((i) => i.level === 'confirmed').length);
+		if (!change) return '';
+		const { best, now } = change;
+		return L(`En ${best.year} se confirmó el ${percent(best.n, best.of)}; en ${now.year}, el ${percent(now.n, now.of)}.`, `In ${best.year}, ${percent(best.n, best.of)} were confirmed; in ${now.year}, ${percent(now.n, now.of)}.`);
+	}
+
+	function sourceTrend() {
+		const change = fall((rows) => rows.filter((i) => i.sources.includes('media_report')).length);
+		if (!change) return '';
+		const { best, now } = change;
+		return L(
+			`En ${best.year}, el ${percent(best.n, best.of)} de los incidentes tenía algún reporte de prensa; en ${now.year}, el ${percent(now.n, now.of)}.`,
+			`In ${best.year}, ${percent(best.n, best.of)} of the incidents had a press report; in ${now.year}, ${percent(now.n, now.of)}.`
+		);
 	}
 
 	function types() {
@@ -209,13 +310,13 @@ export function findingsOf(data: Statistics, lang: Lang) {
 	function response() {
 		const answered = data.incidents.filter((i) => i.official).length;
 		const out = [L(`En ${outOf(answered)} consta un comunicado oficial de la parte afectada.`, `In ${outOf(answered)} there is an official statement from the affected party on record.`)];
-		const rates = sectors.filter((s) => s.count >= ENOUGH * 2).sort((a, b) => b.official / b.count - a.official / a.count);
+		const rates = officialByType(data).filter((r) => r.count >= ENOUGH * 2 && r.type !== 'undetermined');
 		const [best, worst] = [rates[0], rates.at(-1)];
 		if (best && worst && best.official / best.count - worst.official / worst.count > 0.2)
 			out.push(
 				L(
-					`Por sector, la proporción más alta es la de ${sector(best.sector)} (${percent(best.official, best.count)}) y la más baja, la de ${sector(worst.sector)} (${percent(worst.official, worst.count)}).`,
-					`By sector, the highest share is ${sector(best.sector)} (${percent(best.official, best.count)}) and the lowest, ${sector(worst.sector)} (${percent(worst.official, worst.count)}).`
+					`Es lo habitual en ${type(best.type)} (${percent(best.official, best.count)}) y casi nunca ocurre en ${type(worst.type)} (${percent(worst.official, worst.count)}).`,
+					`It is usual in ${type(best.type)} (${percent(best.official, best.count)}) and rare in ${type(worst.type)} (${percent(worst.official, worst.count)}).`
 				)
 			);
 		return out.join(' ');
@@ -233,7 +334,7 @@ export function findingsOf(data: Statistics, lang: Lang) {
 		return L(`${outOf(data.attackCoverage.with_technique)} ${data.attackCoverage.with_technique === 1 ? 'tiene' : 'tienen'} al menos una técnica documentada.`, `${outOf(data.attackCoverage.with_technique)} ${data.attackCoverage.with_technique === 1 ? 'has' : 'have'} at least one documented technique.`);
 	}
 
-	return { summary, activity, types, targets, actors, evidence, theft, response, sources, technical };
+	return { summary, activity, peaks, types, targets, sectorTime, sides, repeats, actors, turn, newcomers, evidence, levelTrend, theft, response, sources, sourceTrend, technical };
 }
 
 /** "1 confirmado, 12 corroborados": a reading of a column or a bar. */
@@ -246,16 +347,84 @@ export const levelsText = (levels: Map<string, number>, order: readonly string[]
 		})
 		.join(', ');
 
-/** Incidents by type with a criminal and with a hacktivist actor. */
-export function splitOf(data: Statistics) {
-	const count = (actorType: string, type: string) => data.byActorType.find((r) => r.actor_type === actorType && r.type === type)?.count ?? 0;
+/** Incidents by type on two sides, from the one that leans most to the left to the one that leans most to the right; the undetermined close. */
+function splitBy(data: Statistics, left: (i: Incident) => boolean, right: (i: Incident) => boolean) {
 	const rows = data.byAttackType
-		.map(({ label }) => ({ type: label, criminal: count('criminal', label), hacktivist: count('hacktivist', label) }))
-		.filter((row) => row.criminal + row.hacktivist > 0);
-	const lean = (row: (typeof rows)[number]) => row.criminal - row.hacktivist;
-	return {
-		rows: rows.sort((a, b) => lean(b) - lean(a)),
-		criminal: rows.reduce((n, row) => n + row.criminal, 0),
-		hacktivist: rows.reduce((n, row) => n + row.hacktivist, 0)
-	};
+		.map(({ label }) => {
+			const own = data.incidents.filter((i) => i.type === label);
+			return { type: label, left: own.filter(left).length, right: own.filter(right).length };
+		})
+		.filter((row) => row.left + row.right > 0)
+		.sort((a, b) => Number(a.type === 'undetermined') - Number(b.type === 'undetermined') || b.left - b.right - (a.left - a.right));
+	return { rows, left: rows.reduce((n, row) => n + row.left, 0), right: rows.reduce((n, row) => n + row.right, 0) };
+}
+export type Split = ReturnType<typeof splitBy>;
+
+export const STATE_ORGS = ['government', 'state_owned'];
+/** Criminals against hacktivists. */
+export const splitOf = (data: Statistics) => splitBy(data, (i) => i.actor_types.includes('criminal'), (i) => i.actor_types.includes('hacktivist'));
+/** Public bodies and state companies against private ones. */
+export const sidesOf = (data: Statistics) => splitBy(data, (i) => i.orgs.some((org) => STATE_ORGS.includes(org)), (i) => i.orgs.includes('private'));
+
+/** Every year between the first and the last, with or without incidents. */
+export function yearsOf(incidents: { date: string | null }[]) {
+	const all = incidents.flatMap((i) => (i.date ? Number(i.date.slice(0, 4)) : []));
+	if (!all.length) return [];
+	const first = Math.min(...all);
+	return Array.from({ length: Math.max(...all) - first + 1 }, (_, i) => String(first + i));
+}
+export const inYear = (data: Statistics, year: string) => data.incidents.filter((i) => i.date?.startsWith(year));
+
+export const turnOf = (data: Statistics) =>
+	yearsOf(data.incidents).map((year) => {
+		const own = inYear(data, year);
+		const of = (kind: string) => own.filter((i) => i.actor_types.includes(kind)).length;
+		return { year, criminal: of('criminal'), hacktivist: of('hacktivist') };
+	});
+
+/** Official statements by type, from the most to the least usual. */
+export const officialByType = (data: Statistics) =>
+	data.byAttackType
+		.map(({ label, count }) => ({ type: label, count, official: data.incidents.filter((i) => i.type === label && i.official).length }))
+		.sort((a, b) => b.official / b.count - a.official / a.count || b.count - a.count);
+
+/** Every month from the first incident to the last. */
+export function monthsOf(data: Statistics) {
+	const counts = tally(data.incidents, (i) => i.date?.slice(0, 7));
+	const known = [...counts.keys()].sort();
+	if (!known.length) return [];
+	const index = (month: string) => Number(month.slice(0, 4)) * 12 + Number(month.slice(5, 7)) - 1;
+	const first = index(known[0]);
+	return Array.from({ length: index(known[known.length - 1]) - first + 1 }, (_, i) => {
+		const month = `${Math.floor((first + i) / 12)}-${String(((first + i) % 12) + 1).padStart(2, '0')}`;
+		return { month, count: counts.get(month) ?? 0 };
+	});
+}
+
+/** The months that stand out, at least a year apart, with who and what filled them. */
+export function peaksOf(data: Statistics) {
+	const months = monthsOf(data).map((m, at) => ({ ...m, at }));
+	const chosen: typeof months = [];
+	for (const m of months.toSorted((a, b) => b.count - a.count || a.at - b.at)) {
+		if (m.count < ENOUGH || chosen.length === 3) break;
+		if (chosen.every((c) => Math.abs(c.at - m.at) >= 12)) chosen.push(m);
+	}
+	return chosen.map((m) => {
+		const own = data.incidents.filter((i) => i.date?.startsWith(m.month));
+		const first = (counts: Map<string, number>) => [...counts].sort((a, b) => b[1] - a[1])[0];
+		const count = (keysOf: (i: Incident) => (string | number)[]) => {
+			const counts = new Map<string, number>();
+			for (const i of own) for (const key of keysOf(i)) counts.set(String(key), (counts.get(String(key)) ?? 0) + 1);
+			return first(counts);
+		};
+		const actor = count((i) => i.actors);
+		const campaign = count((i) => i.campaigns);
+		return {
+			...m,
+			type: count((i) => [i.type])[0],
+			// Named only when they explain the month, not when they merely appear in it.
+			actor: actor && actor[1] / m.count >= 0.3 ? { name: data.byAttacker[Number(actor[0])].label, count: actor[1] } : null,
+			campaign: campaign && campaign[1] >= ENOUGH ? { ...data.campaigns.find((c) => c.id === campaign[0])!, count: campaign[1] } : null
+		};
+	});
 }

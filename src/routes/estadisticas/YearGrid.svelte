@@ -1,54 +1,49 @@
+<script lang="ts" module>
+	import type { ChartFilterMeta } from '$lib/components/charts/statsOptions';
+
+	export type YearRow = {
+		key: string;
+		label: string;
+		/** Incident type whose dot motif opens the row. */
+		glyph?: string;
+		/** What the name means, for whoever meets it here for the first time. */
+		meaning?: string;
+		count: number;
+		years: Map<string, number>;
+	};
+</script>
+
 <script lang="ts">
 	/**
-	 * Every incident type through the years: one circle per year, its area
+	 * Kinds of something through the years: one circle per year, its area
 	 * proportional to the incidents, on one scale for the whole grid. The row's
-	 * name filters by the type, a circle by the type and the year.
+	 * name filters by it, a circle by it and the year.
 	 */
 	import TypeGlyph from '$lib/components/registry/TypeGlyph.svelte';
-	import type { ChartFilterMeta, Row } from '$lib/components/charts/statsOptions';
-	import { typeLabel } from '$lib/i18n';
 	import { useLocale } from '$lib/landing/locale.svelte';
-	import type { Statistics } from '$lib/server/statistics';
-	import { percent, tally } from './findings';
+	import { percent } from './findings';
 	import { steadyRows } from './steady';
 
 	let {
-		data,
-		isOn,
+		rows,
+		param,
+		total,
+		active,
 		onpick
-	}: { data: Statistics; isOn: (row: Row) => boolean; onpick: (filter: ChartFilterMeta) => void } = $props();
+	}: {
+		rows: YearRow[];
+		/** The URL parameter the rows are values of. */
+		param: string;
+		total: number;
+		/** The values the page is filtered by. */
+		active: string[];
+		onpick: (filter: ChartFilterMeta) => void;
+	} = $props();
 	const l = useLocale();
 
-	type TypeRow = { type: string; count: number; years: Map<string, number> };
-
-	/** What each name means, for whoever meets it here for the first time. */
-	const meaning = (type: string) =>
-		({
-			data_leak: l.L('Alguien publica o vende datos de la organización.', 'Someone publishes or sells the organization’s data.'),
-			service_disruption: l.L('Un sitio o servicio deja de funcionar.', 'A site or service stops working.'),
-			ransomware: l.L('Bloquean o roban información y exigen un pago.', 'Information is locked or stolen for a ransom.'),
-			defacement: l.L('Cambian el contenido de una página.', 'The content of a page is changed.'),
-			account_takeover: l.L('Otra persona toma el control de una cuenta.', 'Someone else takes control of an account.'),
-			intrusion: l.L('Entran a un sistema sin permiso.', 'Someone enters a system without permission.'),
-			fraud: l.L('Se hacen pasar por la organización para engañar.', 'Someone poses as the organization to deceive.'),
-			undetermined: l.L('Las fuentes no permiten saberlo.', 'The sources do not say enough to tell.')
-		})[type] ?? '';
-
-	const rowOf = (type: string): Row => ({ label: type, value: 0, filter: { filters: [{ param: 'type', values: [type] }] } });
-	const steady = steadyRows<TypeRow>((row) => row.type, (row) => ({ ...row, count: 0, years: new Map() }));
-	const list = $derived(
-		steady(
-			data.byAttackType.map(({ label, count }) => ({
-				type: label,
-				count,
-				years: tally(
-					data.incidents.filter((i) => i.type === label),
-					(i) => i.date?.slice(0, 4)
-				)
-			})),
-			(row) => isOn(rowOf(row.type))
-		)
-	);
+	const isOn = (row: YearRow) => active.length === 1 && active[0] === row.key;
+	const steady = steadyRows<YearRow>((row) => row.key, (row) => ({ ...row, count: 0, years: new Map() }));
+	const list = $derived(steady(rows, isOn));
 	const years = $derived.by(() => {
 		const all = [...list.full, ...list.rows].flatMap((row) => [...row.years.keys()].map(Number));
 		if (!all.length) return [];
@@ -57,13 +52,13 @@
 	});
 	const max = $derived(Math.max(1, ...[...list.full, ...list.rows].flatMap((row) => [...row.years.values()])));
 
-	let focus = $state<{ type: string; year: string; n: number } | null>(null);
+	let focus = $state<{ label: string; year: string; n: number } | null>(null);
 	const incidents = (n: number) => `${l.fmt(n)} ${n === 1 ? l.L('incidente', 'incident') : l.L('incidentes', 'incidents')}`;
 </script>
 
 <p class="reading">
 	{#if focus}
-		<span class="font-semibold text-foreground">{typeLabel(focus.type, l.lang)}, {focus.year}:</span> {incidents(focus.n)}
+		<span class="font-semibold text-foreground">{focus.label}, {focus.year}:</span> {incidents(focus.n)}
 	{:else}
 		{l.L('Un círculo por año. Cuanto más grande, más incidentes.', 'One circle per year. The larger it is, the more incidents.')}
 	{/if}
@@ -72,14 +67,14 @@
 	<div class="axis" aria-hidden="true">
 		{#each years as year, i (year)}<span class={{ sparse: (years.length - 1 - i) % 3 !== 0 }}><span class="short">{year.slice(2)}</span><span class="full">{year}</span></span>{/each}
 	</div>
-	{#each list.rows as row (row.type)}
-		{@const on = isOn(rowOf(row.type))}
-		<div class="row" class:on class:zero={!row.count}>
-			<button type="button" class="name" aria-pressed={on} onclick={() => onpick({ filters: [{ param: 'type', values: on ? [] : [row.type] }] })}>
-				<TypeGlyph type={row.type} class="w-8 shrink-0 text-brand" />
+	{#each list.rows as row (row.key)}
+		{@const on = isOn(row)}
+		<div class="row" class:on class:zero={!row.count} class:plain={!row.glyph}>
+			<button type="button" class="name" aria-pressed={on} onclick={() => onpick({ filters: [{ param, values: on ? [] : [row.key] }] })}>
+				{#if row.glyph}<TypeGlyph type={row.glyph} class="w-8 shrink-0 text-brand" />{/if}
 				<span class="min-w-0">
-					<span class="label">{typeLabel(row.type, l.lang)}</span>
-					<span class="meaning">{meaning(row.type)}</span>
+					<span class="label">{row.label}</span>
+					{#if row.meaning}<span class="meaning">{row.meaning}</span>{/if}
 				</span>
 				<span class="sr-only">{[...row.years].map(([year, n]) => `${year}: ${n}`).join(', ')}</span>
 			</button>
@@ -92,8 +87,8 @@
 								type="button"
 								tabindex="-1"
 								style="--d: {Math.sqrt(n / max)}"
-								onclick={() => onpick({ range: { from: `${year}-01-01`, to: `${year}-12-31` }, filters: [{ param: 'type', values: [row.type] }] })}
-								onpointerenter={() => (focus = { type: row.type, year, n })}
+								onclick={() => onpick({ range: { from: `${year}-01-01`, to: `${year}-12-31` }, filters: [{ param, values: [row.key] }] })}
+								onpointerenter={() => (focus = { label: row.label, year, n })}
 								onpointerleave={() => (focus = null)}
 							>
 								<i></i>{#if n / max > 0.2}<b>{l.fmt(n)}</b>{/if}
@@ -102,7 +97,7 @@
 					</span>
 				{/each}
 			</div>
-			<p class="total tnum"><strong>{l.fmt(row.count)}</strong><span>{percent(row.count, data.summary.total_incidents)}</span></p>
+			<p class="total tnum"><strong>{l.fmt(row.count)}</strong><span>{percent(row.count, total)}</span></p>
 		</div>
 	{/each}
 </div>
@@ -141,6 +136,7 @@
 	.name {
 		display: flex;
 		min-width: 0;
+		min-height: 1.75rem;
 		align-items: center;
 		gap: 0.75rem;
 		border-radius: 8px;
@@ -228,6 +224,12 @@
 		}
 		.cell {
 			height: 2.75rem;
+		}
+		.plain .cell {
+			height: 2.25rem;
+		}
+		.plain i {
+			width: max(4px, calc(var(--d) * min(100%, 2.375rem)));
 		}
 		b {
 			display: block;
