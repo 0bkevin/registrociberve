@@ -60,9 +60,9 @@
 	<div class="frame relative mx-auto flex h-full w-full max-w-6xl flex-col px-5 sm:px-6">
 		<h1 class="my-auto">
 			<span class="lead rise" style="--d: 60ms">{head.lead}</span>
-			<span bind:this={inlineEl} class="word" class:pointing><span class="ink" class:dotted>{head.word}</span></span>
+			<span bind:this={inlineEl} class="word scroll-only:pointer-events-none" class:pointing><span class="ink" class:dotted>{head.word}</span></span>
 		</h1>
-		<div bind:this={fieldEl} class="field" class:pointing data-field aria-hidden="true"></div>
+		<div bind:this={fieldEl} class="field scroll-only:pointer-events-none" class:pointing data-field aria-hidden="true"></div>
 
 		<div class="base rise" style="--d: 260ms">
 			<dl class="facts">

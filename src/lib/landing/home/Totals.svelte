@@ -82,7 +82,7 @@
 		{#each figures as f, i (f.key)}
 			{@const rows = rowsOf(f.value)}
 			<li class="min-w-0">
-				<a href={localizedPath(f.href, l.lang)} class="pile" style="--c: {i}">
+				<a href={localizedPath(f.href, l.lang)} class="pile scroll-only:pointer-events-none" style="--c: {i}">
 					<span class="block">
 						<span class="figure-num tnum block text-[clamp(2.75rem,5.4vw,4.25rem)] font-bold text-foreground max-[360px]:text-[12vw]">{l.fmt(f.value)}</span>
 						<span class="name mt-3 block text-sm font-semibold text-foreground">{f.label}</span>

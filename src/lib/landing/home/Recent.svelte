@@ -30,7 +30,7 @@
 					<time class="date tnum text-[13px] font-semibold text-muted-foreground">{formatDate(it.incident_date, l.lang) ?? l.t.recent.undated}</time>
 					<a
 						href={localizedPath(`/incidentes/${it.id}`, l.lang)}
-						class="group block max-w-3xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
+						class="group block max-w-3xl outline-none scroll-only:pointer-events-none focus-visible:ring-2 focus-visible:ring-ring"
 						onmouseenter={() => (hot = it.id)}
 						onmouseleave={() => (hot = null)}
 						onfocus={() => (hot = it.id)}
