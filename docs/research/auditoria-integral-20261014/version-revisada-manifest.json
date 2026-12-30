@@ -1,0 +1,52 @@
+{
+  "purpose": "Baseline of the delivered report before the newly requested independent audit",
+  "createdAtUtc": "2026-10-14T08:03:12.810Z",
+  "cutoff": "2026-10-14",
+  "files": [
+    {
+      "path": "docs/informes/informe-ciberseguridad-venezuela-2026.json",
+      "sha256": "1d40000a9170c9ee418a6745bd96ad25faf0f7828af65cde3d1861782d2ad60b",
+      "bytes": 78591
+    },
+    {
+      "path": "docs/informes/informe-ciberseguridad-venezuela-2026.html",
+      "sha256": "421c829669a986a237f40ff246914354b4c45546762980bc823c354c0febaa14",
+      "bytes": 80873
+    },
+    {
+      "path": "docs/informes/informe-2026.ts",
+      "sha256": "087e275841c4c6b977fd745ffa476f6547feb47b13f51c85cded763b7d63ebb9",
+      "bytes": 66905
+    },
+    {
+      "path": "docs/informes/render-informe.py",
+      "sha256": "9b21bc3d065d48234ea3111bf39bb767adc579df5592973190dc0158fdcebaeb",
+      "bytes": 9397
+    },
+    {
+      "path": "docs/informes/render-informe.ts",
+      "sha256": "8e9a2a7972a666732838a629adbe1271c60ffc15504873dcea279c90f88c424c",
+      "bytes": 9049
+    },
+    {
+      "path": "docs/informes/referencias-apa7-2026.json",
+      "sha256": "ece820e49cfdb983d7156626068a5cde3cb98b9dc8ea1cb5ba52d7a668fbbca6",
+      "bytes": 15535
+    },
+    {
+      "path": "output/pdf/informe-ciberseguridad-venezuela-2026.pdf",
+      "sha256": "ed3839a2d74f5b27df699b9b9ce681321d45bbdc64ad6e0b55c4669c7b2bbd3c",
+      "bytes": 198384
+    },
+    {
+      "path": "output/informe-ciberseguridad-venezuela-2026.zip",
+      "sha256": "c05830f5db8acc4ebe8986fff9b97f80e1ba9a6f6235155af39b56179a1a47a8",
+      "bytes": 720124
+    },
+    {
+      "path": "docs/research/registro/manifest-20261014.json",
+      "sha256": "59e8c2f888f1921d02ca655e899cf73b10a7f225534b8ee1308cce26a2fe0795",
+      "bytes": 3068
+    }
+  ]
+}

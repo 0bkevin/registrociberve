@@ -1,0 +1,79 @@
+{
+  "checks": {
+    "unique_claim_ids": true,
+    "unique_reference_keys": true,
+    "original_hashes_unchanged": true,
+    "coverage_all_units": true,
+    "no_unknown_source_keys": true,
+    "no_unknown_finding_claim_ids": true,
+    "type_counts_match_book": true,
+    "status_counts_match_book": true,
+    "afirmaciones_csv_rows_match": true,
+    "referencias_csv_rows_match": true,
+    "hallazgos_csv_rows_match": true,
+    "html_embedded_ledger_matches": true,
+    "patch_applies_without_mutating_originals": true
+  },
+  "counts": {
+    "claims_body": 715,
+    "bibliographic_checks": 364,
+    "references": 52,
+    "findings": 13,
+    "severity": {
+      "media": 7,
+      "baja": 6
+    }
+  },
+  "originals": [
+    {
+      "path": "docs/informes/informe-ciberseguridad-venezuela-2026.json",
+      "unchanged": true
+    },
+    {
+      "path": "docs/informes/informe-ciberseguridad-venezuela-2026.html",
+      "unchanged": true
+    },
+    {
+      "path": "docs/informes/informe-2026.ts",
+      "unchanged": true
+    },
+    {
+      "path": "docs/informes/render-informe.py",
+      "unchanged": true
+    },
+    {
+      "path": "docs/informes/render-informe.ts",
+      "unchanged": true
+    },
+    {
+      "path": "docs/informes/referencias-apa7-2026.json",
+      "unchanged": true
+    },
+    {
+      "path": "output/pdf/informe-ciberseguridad-venezuela-2026.pdf",
+      "unchanged": true
+    },
+    {
+      "path": "output/informe-ciberseguridad-venezuela-2026.zip",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research/registro/manifest-20261014.json",
+      "unchanged": true
+    }
+  ],
+  "patch_check_error": null,
+  "checkedAtUtc": "2026-10-14T08:49:00.126823+00:00",
+  "preview": {
+    "widths": [
+      728,
+      390
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "consoleErrors": 0,
+    "mobileFilterH13Checked": true
+  }
+}

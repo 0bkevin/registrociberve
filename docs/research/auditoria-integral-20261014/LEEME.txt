@@ -1,0 +1,30 @@
+Auditoría independiente del informe de ciberseguridad de Venezuela
+Fecha: 14 de octubre de 2026
+
+Empieza por lector-auditoria.html (abre en un navegador) o auditoria.md.
+El lector permite buscar y filtrar hallazgos, afirmaciones y referencias.
+
+Cobertura: 166 unidades del cuerpo, 715 proposiciones y 364 comprobaciones
+bibliográficas sobre 52 referencias. Cada entrada conserva su tipo y alcance;
+no son 715 hechos certificados. Los 13 hallazgos incluyen texto actual,
+propuesta, localizador, evidencia, gravedad y efecto sobre la conclusión.
+
+Los CSV permiten trabajar los libros en una hoja de cálculo. Los JSON conservan
+la estructura completa. evidencia-publica-breve.json reúne síntesis y fuentes,
+sin distribuir artículos completos o datos filtrados.
+
+cambios-propuestos.diff es una propuesta sobre el JSON del informe y el control
+QA. No fue aplicado. Pasa git apply --check sobre la versión revisada. Para
+actualizar el informe hay que trasladar las decisiones al archivo de autoría
+informe-2026.ts y regenerar HTML/PDF, además de comprobarlos de nuevo.
+
+La versión original se preservó. version-revisada-manifest.json identifica
+los archivos revisados; validacion-final.json y control-entrega-root.json
+registran los controles. Las huellas acreditan identidad, no veracidad.
+
+Quedan límites explícitos de recuperación y atribución en PNUD, Yummy y los
+metadatos editoriales señalados. Consulta el dictamen completo antes de usar
+esta revisión como aval para una publicación institucional.
+
+Los enlaces locales del dictamen apuntan al espacio de trabajo original;
+los enlaces a las publicaciones externas se conservan en los libros.

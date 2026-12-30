@@ -1,0 +1,430 @@
+[
+  {
+    "evidence_id": "E-arctic",
+    "url": "https://arcticwolf.com/resources/blog/dark-caracal-reloaded-new-malware-same-hunting-grounds/",
+    "localizador": "Introducción; Key Findings; GoCaracal profiles; Conclusion",
+    "sintesis": "Artículo firmado Arctic Wolf Labs, 26-08-2026. Intrusión venezolana de comunicaciones en junio; GoCaracal y Bandook; recolección y resiliencia C2; atribución a Dark Caracal con confianza media.",
+    "sha256": "203fb6289686ff8a44c7c7f2397bcb3533b258a835213e5d36ceb076cc2b6625",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-abv-2025",
+    "url": "https://asobanca.com.ve/la-asociacion-bancaria-de-venezuela-impulsa-la-transformacion-digital-y-la-seguridad-cibernetica/",
+    "localizador": "Datos que alertan y refuerzan la necesidad de actuar; JSON-LD datePublished",
+    "sintesis": "Bancos asociados y último cuatrimestre de 2024: 92% ingeniería social; phishing 75/14/11%; afectados 80% naturales. Variaciones octubre +20,4% y noviembre −26,9%; sin n o control causal. Convoca II Congreso 20-05-2025. Publicación 09-04-2025.",
+    "sha256": "f42b3efa3cbbcfdeced9f2958acc69299ecff63290edbe688eab0449a0ef6fd4",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-abv-agenda",
+    "url": "https://asobanca.com.ve/la-inteligencia-artificial-agentica-redefine-la-ciberseguridad-eje-central-del-iii-congreso-internacional-en-caracas/",
+    "localizador": "Caracas 15-04-2026; Un contexto de cambio y nuevas oportunidades",
+    "sintesis": "Convoca III Congreso para 26-05-2026, con IA agéntica y oportunidades comerciales en agenda. Anuncio y declaración institucional, sin prueba de efecto causal cibernético.",
+    "sha256": "7cbd5b5b7581778836b0cab9d2fd1a39b6ce9c4b5b9800cc00e1b0547fe2abbe",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-abv-incidencias",
+    "url": "https://asobanca.com.ve/la-asociacion-bancaria-de-venezuela-fortalece-la-coopeticion-en-ciberseguridad-con-jornadas-extramuros/",
+    "localizador": "Análisis de incidencias en el sector bancario",
+    "sintesis": "Oscar Salcedo presenta 2025 y primer trimestre 2026: ingeniería social 90% de casos del gremio; concentración atípica en personas jurídicas en 25T2. Jornada 08-05 y nota 09-05-2026; sin número de casos.",
+    "sha256": "81a11e039f6e42c0b0874511e59e500462741814001a1d24f007d4eeb4579410",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-abv-congreso",
+    "url": "https://asobanca.com.ve/8718-2/",
+    "localizador": "Panel: experiencias y aprendizajes tras incidentes; apertura; JSON-LD",
+    "sintesis": "Crónica del III Congreso celebrado 26-05, publicada 27-05-2026. Gabriel Díaz relata preparación insuficiente, gobernanza y simulaciones; Ernesto Vincelli habla de comunicación temprana e informe post mortem. Son testimonios recogidos por el gremio, no grabaciones verificadas.",
+    "sha256": "eaaff1827a1d0b62d98a78741052616baf663dc6e540703a22d13163ff4af973",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-abv-ciso",
+    "url": "https://asobanca.com.ve/solo-el-10-de-las-empresas-del-pais-cuentan-actualmente-con-un-director-de-seguridad-de-la-informacion/",
+    "localizador": "Caracas 04-08-2026, párrafo inicial",
+    "sintesis": "ABV estima que no más del 10% de empresas tiene formalmente definida la función CISO. No ofrece método ni marco muestral; el informe conserva la atribución.",
+    "sha256": "ece9fbabde590f81035931ae1067e5e7237a1c6284ef4b5d1e72953b2cf98d8c",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-banesco",
+    "url": "https://banescoprod-2026.s3.amazonaws.com/wp-content/uploads/2026/08/informe-primer-semestre-2026-espanol.pdf.pdf",
+    "localizador": "PDF pp. 3; 73–74; 79–82",
+    "sintesis": "Primer semestre 2026: más de 2.300 millones de operaciones, +10,71%; Pago Móvil 468 millones incluyendo financieras, consultas y gestión. Campañas y controles de protección/bots/APIs/monitoreo descritos por el banco. No auditoría independiente de eficacia.",
+    "sha256": "48abd3c5d6ac7a406e503cb36d43522f753732d02091fa7f5c49c756b1692f02",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-bappy",
+    "url": "https://www.usenix.org/conference/soups2026/presentation/bappy",
+    "localizador": "Ficha/BibTeX; PDF portada, resumen y metodología, pp. 257–274",
+    "sintesis": "Autores y actas SOUPS 2026 coinciden. Quince ingenieros profesionales entrevistados y observados; diseño cualitativo localizado. Seguridad desplazada hacia revisión del código. Revisión por pares propia de conferencia, no encuesta nacional.",
+    "sha256": "55a19bf2caf1aa0af32d38f4a7909ff1dc9f95a51dd11dd0cfe369897d611158",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-cabrera",
+    "url": "https://citein.psm.edu.ve/index.php/citein/es/article/view/56",
+    "localizador": "Metadatos OJS; PDF pp. 17–46, resumen y propuesta",
+    "sintesis": "Kelvin y Wakefield Cabrera; CITEIN 9(17), 17–46, 2025. Título coincide. Revisión documental y análisis comparativo, modelo gradual; no experimento nacional. OJS consigna envío 01-10 y publicación 03-10-2025; no permite auditar el proceso de arbitraje.",
+    "sha256": "a4d1c575fa6905b4503f8a563360384b78e5bf375e7c3b6927d688d7dfc4b6d5",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-cashea",
+    "url": "https://www.cashea.app/releases/informe-tecnico",
+    "localizador": "Síntesis del evento; Qué ocurrió; Información involucrada; Línea de tiempo",
+    "sintesis": "Cashea admite exfiltración 30-01 a 21-02-2026 con credenciales externas, iteración de tiendas, autenticación/autorización insuficientes, sin rate limiting y TTL excesivo. Enumera campos; excluye contraseñas, cloud y pagos. Reconocimiento 25–31 diciembre anterior a exfiltración. Sin conteo independiente.",
+    "sha256": "9ecf5a5f776d5faeb24b4ede26ffd18a183d5d0b3779d22b34a6d1916c17df4a",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-cau",
+    "url": "https://arxiv.org/abs/2507.07916",
+    "localizador": "arXiv historial; PDF v2 15-12-2025, resumen y resultados",
+    "sintesis": "Cinco autores; arXiv 2507.07916v2, no artículo arbitrado demostrado. Estudio N=750, dos modelos y dos estilos. Reporta protección comparable; la falta de diferencia estadística no equivale por sí sola a prueba universal de equivalencia.",
+    "sha256": "f51690c3c5c0bef4fd263213cef5011b7bc4912bf5184a3d89d9210f79169ca2",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-conatel",
+    "url": "https://conatel.gob.ve/wp-content/uploads/2026/08/Presentacion_Internet-_IV-2025.pdf",
+    "localizador": "PDF pp. 2, 8, 10 y 11; pp. 8/11 inspeccionadas visualmente",
+    "sintesis": "Internet: 24.929.532 usuarios IV2025 frente a 22.894.115 IV2024 (+8,89%); residenciales 4.140.291 vs 3.623.553. Nota p.2 advierte solapamiento entre modalidades de suscripción. Estimaciones, no personas únicas ni vulnerabilidades.",
+    "sha256": "b388b98dd9b1d0f43ce460b9e7e4b2c8913182d45aad9d0eb383ad54ec06000e",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-ucab",
+    "url": "https://elucabista.com/2025/04/07/la-ucab-capacitara-en-ciberseguridad-con-aval-empresa-internacional-fortinet/",
+    "localizador": "Título, firma y convenio de 07-04-2025",
+    "sintesis": "Firma Comunicaciones UCAB; convenio Fortinet Security Academy firmado 07-04-2025. Acredita iniciativa de formación, no egresados ni mejora causal de seguridad.",
+    "sha256": "959caf7cc8b042571e9ed4c398870c2fa1b90dd479d75cac0e2f208db877f686",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-constitucion",
+    "url": "https://www.wipo.int/wipolex/es/legislation/details/3981",
+    "localizador": "Texto íntegro HTML WIPO Lex, arts. 28 y 60; encabezado Gaceta",
+    "sintesis": "Gaceta 36.860, 30-12-1999. Art.28: acceso/uso/finalidad y rectificación o destrucción judicial en condiciones legales. Art.60: intimidad, imagen, confidencialidad. Texto HTML recuperado; descarga PDF denegada, sin impedir lectura normativa.",
+    "sha256": "4044fe6002657c0998d78975aa6cf7b77e5b6e840e5245849613478d68e999cb",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-sparrow",
+    "url": "https://www.welivesecurity.com/en/eset-research/beware-sparrowock-backdoor-bites-commands-catch/",
+    "localizador": "Fecha/autores; resumen; Attribution; Latin America in the crosshairs",
+    "sintesis": "Alexandre Côté Cyr y Romain Dumont, 17-09-2026. SparroWocky desde agosto2025 en Latinoamérica, incluye gobierno venezolano. Atribución FamousSparrow alta; alineación estatal e interpretaciones geopolíticas son juicios del proveedor.",
+    "sha256": "9e0426d03ec471b7956c33e402e907d33e57ee0713895275560458e1cb45b7fa",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-darmas",
+    "url": "https://revistas.ug.edu.ec/index.php/iti/es/article/view/2693",
+    "localizador": "OJS/Crossref; PDF resumen, metodología pp. 59–60 y resultados",
+    "sintesis": "Mayra D’Armas Regnault, Agustín Mejías Acosta, Eduardo Vargas Cano, Luis Castillo Salvatierra; 17(24), 57–68, 2025. N=127 estudiantes técnicos; conveniencia y autopercepción. Seguridad aceptable; diferencias por edad. El 95%/5% que declara el original no convierte su muestra no probabilística en representativa.",
+    "sha256": "30d20e1933027816ee14a59ded16b51ac0fcd0430d49bb15fcab3fee89206abb",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-decreto",
+    "url": "https://www.eastwebside.com/wp-content/uploads/2024/08/GO-No-42.939-Decreto-Ciberseguridad.pdf",
+    "localizador": "PDF Gaceta 42.939, 12-08-2024; arts. 1–2",
+    "sintesis": "Decreto4975 crea consejo permanente asesor de Presidencia. Funciones de política, evaluación de cumplimiento, capacitación y vigilancia tecnológica. El PDF reproduce la Gaceta, alojado en tercero; no evidencia de ejecución presupuestaria.",
+    "sha256": "ada0cbc0adee2a13a6993883f0aa7e07423ac76dcaee098062ac24b6de411569",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-duran",
+    "url": "https://revistas.um.es/riite/article/view/686431",
+    "localizador": "OJS/Crossref; PDF pp. 109–125, resumen y método",
+    "sintesis": "Durán-Aponte, Durán-García y Bracho; RiiTE20, 109–125, 01-06-2026. USB/UNIMET; veinte profesores; TPACK adaptado; bajo dominio IA y confianza pedagógica; propuesta formativa con seguridad/protección de datos.",
+    "sha256": "0d10e25c0262c0d5fc5907300dd41fee19a7f3482b697d1f086b0852effd30c3",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-ncsi",
+    "url": "https://www.ncsi.ega.ee/country/ve/",
+    "localizador": "Versión 15-08-2025; encabezado; indicadores1,3,8,9–10",
+    "sintesis": "24,17 puntos. Documenta consejo, VenCERT y formas de cooperación operativa; no acredita varios criterios de estrategia/educación/protección de datos. Cerros documentales no prueban inexistencia de cualquier actividad. No es comparable por promedio con GCI.",
+    "sha256": "120dae10c895c08c635a82f4887a2f2ff4030a5332bfed42ecc3f1a9b28d0438",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-eset2025",
+    "url": "https://web-assets.esetstatic.com/wls/es/articulos/reportes/eset-security-report-2025-es.pdf",
+    "localizador": "PDF pp. 3–4",
+    "sintesis": "3.034 profesionales, 15 países; 27% reporta ciberataque último año. El informe2026 pregunta por detección de intentos; no comparación homogénea para tasa anual venezolana.",
+    "sha256": "5cfb687b12f8deb27a119eeeaed6833472ad67e97a8a5e325d5c21b96d8cd7de",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-eset2026",
+    "url": "https://web-assets.esetstatic.com/wls/es/articulos/reportes/eset-security-report-2026-es.pdf",
+    "localizador": "PDF pp. 3, 5, 12–13",
+    "sintesis": "1.563 respuestas, unas962 organizaciones, diez países incluido Venezuela. 52,7%=824/1.563 (redondeado), no824/962. El73% pertenece a quienes registraron incidentes (p.12). Fuente usa a veces empresas/respuestas indistintamente; no deduplicación pública por respuesta.",
+    "sha256": "d46c6af350c32d174b3ceed3b618e586338919b3cacdae751bb2baf2230ea6bb",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-enisa",
+    "url": "https://www.enisa.europa.eu/sites/default/files/2026-09/ENISA%20Threat%20Landscape%202026_Final.pdf",
+    "localizador": "PDF oficial pp. 1–2 y 9, metodología",
+    "sintesis": "ENISA Threat Landscape2026, septiembre2026, DOI0806036 impreso. 8.257 incidentes1enero–31diciembre2025, contextoUE, fuentes abiertas y datos anonimizados. Ventana solapa seis meses con edición anterior y cambia cobertura. DOI devuelve404; documento oficial recuperado.",
+    "sha256": "56d46433441c08f087ca67be5de9290132fb7d8b936f300f13e70fcd9ee7de7c",
+    "recuperacion": "original_recuperado_referencia_requiere_correccion"
+  },
+  {
+    "evidence_id": "E-fernandez-ucab",
+    "url": "https://elucabista.com/2026/04/07/jornadas-de-telecom-ucab-2026-20-anos-conectando-futuro-e-innovacion/",
+    "localizador": "Firma 07-04-2026; Ciberseguridad y una mirada al petróleo",
+    "sintesis": "María Alejandra Fernández. Jornadas23–27marzo2026. Ponentes Movistar mencionan apps y riesgo del tratamiento de datos. Comentario sobre enero no certifica fecha de Cashea/Yummy; el informe mantiene atribución y evita adoptarlo como hecho de víctimas.",
+    "sha256": "8dcd6d6d764dffdedd61987dabd139ca047124a5718a26674b0c12d463f96e86",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-fernandez-ley",
+    "url": "https://iusdata.com/wp-content/uploads/2025/10/REVISTA-DE-DERECHO-PUBLICO-No.-181-182-1er-Sem-2025-port.pdf",
+    "localizador": "PDF pp.99–127, sección V y conclusiones pp.125–126",
+    "sintesis": "Sacha Rohán Fernández Cabrera; Revista de Derecho Público181–182, 99–127, 2025. Describe conjunto normativo disperso y falta de legislación especial única. No certifica toda legislación posterior a2025.",
+    "sha256": "3b9f772cf5377511f254afff163e9cffe65815e859e97f8cd4947ba6d536b7cd",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-fortinet",
+    "url": "https://www.fortinet.com/content/dam/fortinet/assets/threat-reports/es_la/threat-landscape-report-2026.pdf",
+    "localizador": "PDF pp.4,45–46, tablaD",
+    "sintesis": "Informe2026 con datos2025. LATAM2,09mil millones de detecciones C2 de botnets; lista México, Panamá, Venezuela, Brasil, Colombia. Sensores/contactos repetibles; no ranking universal de ataques ni personas.",
+    "sha256": "1c42957c19faa4264ad27061f0e975f6e05c4163c16551b903426a8758bac652",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-gem",
+    "url": "https://www2.gemconsortium.org/economy-profiles/venezuela",
+    "localizador": "Entrepreneurial Behaviour and Attitudes; definiciones TEA/EBO; datos2025",
+    "sintesis": "TEA: población18–64 naciente/negocio nuevo. EBO: propietario-gerente de negocio establecido que paga salarios más de42meses. No supervivencia de cohorte. Perfil dinámico; algunos datos contextuales muy antiguos. Cifras TEA2023/24/25 contrastadas en nota IESA.",
+    "sha256": "c0c1c098daee523f23a61b17df69b817c8d44feeb220246db57426cd79305de4",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-lotus",
+    "url": "https://latam.securelist.com/tr/lotus-wiper/101458/",
+    "localizador": "Web original redirigida /tr/lotus-wiper/101458; introducción, análisis y conclusión",
+    "sintesis": "GReAT,21-04-2026; artefactos campaña venezolana de energía/servicios públicos, recuperación eliminada y destrucción. Origen en repositorio público y reconstrucción de cadena; víctimas/operador sin identificación pública. No demuestra vínculo con PDVSA.",
+    "sha256": null,
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-heiding",
+    "url": "https://www.schneier.com/wp-content/uploads/2026/02/Evaluating-Large-Language-Models-Ability-to-Automate.pdf",
+    "localizador": "Crossref; PDF final Elsevier depositado en schneier.com, resumen y método",
+    "sintesis": "Seis autores, Expert Systems with Applications314, artículo131546,2026. Final recibido/aceptado y DOI coincide. N=101; clics12%control,54%expertos,54%IA y56%IAasistida. Mide clics; no robo efectivo. PDF final recuperado en sitio del coautor; ScienceDirect403.",
+    "sha256": "6ee15856d5f73b47287f0f554893216cc649163bc8d8b8cd33a478f74300d184",
+    "recuperacion": "original_y_metadatos_verificados_con_salvedad_APA"
+  },
+  {
+    "evidence_id": "E-iesa-curso",
+    "url": "https://www.iesa.edu.ve/amp/cursos-y-programas/cursos/gestion-de-ciberseguridad-y-ciberresiliencia",
+    "localizador": "Página del curso, contenidos y ficha",
+    "sintesis": "Curso Gestión de ciberseguridad y ciberresiliencia con orientación gerencial. Oferta publicada comprobada, sin inferir resultados; fecha de ejecución del curso no equivale a fecha de publicación de página.",
+    "sha256": "abd02dd6b8f79f56fbee7aed87502f32f0909de3b99e8d113493882239bb6a4e",
+    "recuperacion": "original_recuperado_referencia_requiere_correccion"
+  },
+  {
+    "evidence_id": "E-iesa-gem",
+    "url": "https://www.iesa.edu.ve/iesa-al-dia/iesa-presenta-resultados-del-gem-2025-solo-el-19-de-los-emprendimientos-venezolanos-sobrevive-a-la-crisis-y-la-inflacion",
+    "localizador": "Página IESA www; fecha visible18mar2026; tablaTEA y metodología",
+    "sintesis": "IESA/UCAB presentan GEM2025,18-03-2026. TEA22,7/11,7/7,7. Título habla de supervivencia, pero EBO no mide cohortes. Publicación tiene fecha, contradice s.f.-b. URLsinwww fallaTLS; versiónwww recuperada.",
+    "sha256": "40a80d38d0aa6f6a8056166078d7020ab8210418dfc77958b5da21f72c062ef6",
+    "recuperacion": "original_recuperado_referencia_requiere_correccion"
+  },
+  {
+    "evidence_id": "E-iesa-startups",
+    "url": "https://www.iesa.edu.ve/iesa-al-dia/programas-emprende-y-emprendetech-del-iesa-impulsan-el-ecosistema-emprendedor-venezolano",
+    "localizador": "Página IESA, fecha visible14abr2025; hitos EmprendeTECH",
+    "sintesis": "34startups presentaron proyectos en DemoDays al inicio de2025. Fecha completa14-04-2025 visible y omitida en referencia. No censo nacional de startups.",
+    "sha256": "09328f2132524830d4d1d0b51a389d8ef09d11ccaa9e79b4ca433897f4f1b776",
+    "recuperacion": "original_recuperado_referencia_requiere_correccion"
+  },
+  {
+    "evidence_id": "E-itu",
+    "url": "https://www.itu.int/en/ITU-D/Cybersecurity/Documents/GCIv5/2401416_1b_Global-Cybersecurity-Index-E.pdf",
+    "localizador": "PDF p.69 impresa/p.78 física inspeccionada visualmente; metodología",
+    "sintesis": "VenezuelaT4Evolving. Cinco pilares15,01/4,56/12,23/4,69/3,93 sobre20; suma propia40,42/100. Legal y organizacional más altos. Compromisos2024; no auditoría de eficiencia2026.",
+    "sha256": "86c4857c74b30bb672332459bb1571cdebad371038b5ef3828fb983f1af5bf53",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-kaspersky-ransom",
+    "url": "https://latam.kaspersky.com/about/press-releases/ataques-de-ransomware-superan-11-millones-de-intentos-en-america-latina",
+    "localizador": "06-10-2025; primeros párrafos",
+    "sintesis": "Nota publica descensoregional7% y más1,1millones de intentos. Llama12meses a agosto2024–junio2025 (11meses inclusivos). Sin dato venezolano individual ni medición de daño.",
+    "sha256": "b9527c00b6563f4f0014c0ad72674726a4e8c9113614b1fadef39f9c94cdf53e",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-ley",
+    "url": "https://www.wipo.int/wipolex/es/legislation/details/10223",
+    "localizador": "WIPO texto íntegro HTML; arts.20–22 y32",
+    "sintesis": "Ley Especial contra Delitos Informáticos2001: datos/comunicaciones personales y revelación; texto HTML recuperado. La fecha de adopción/publicación30-10 no es entrada en vigor29-11; el informe no las confunde.",
+    "sha256": "5b44f5fdd016d1508bcccb53e6c89f4863b8cfbbbbfac96231ea4d48f1970a47",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-ncsc2025",
+    "url": "https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027",
+    "localizador": "Publicado07-05-2025; Key judgements; Assessment",
+    "sintesis": "Evaluación paraUK a2027: IA mejora reconocimiento, ingeniería social, explotación y puede ampliar brecha defensiva. Lenguaje probabilístico y controles condicionan exposición. No tasa venezolana ni evidencia de IA en casos locales.",
+    "sha256": "9444cdd4d47475f239fd0c2bb0d481eacad18a7ea643441a6e7f320447ec59e6",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-ncsc2026",
+    "url": "https://www.ncsc.gov.uk/news/the-ai-shift-in-cyber-risk-why-leaders-must-act-now",
+    "localizador": "Publicado22-06-2026; Practical actions; Use AI to strengthen defence",
+    "sintesis": "Declaración firmada por líderes de agencias FiveEyes, alojada NCSC. Prioriza superficie, parches, sistemaslegados, identidad, recuperación y beneficios IAdefensiva. Autor institucional anfitrión identifica declaración conjunta.",
+    "sha256": "a7785869b4c9ee2157aa5994f664237244897267f2f8ae8484e6b902bf53ccfc",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-nist",
+    "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+    "localizador": "PDF portada; sección2, seis funciones; Framework overview",
+    "sintesis": "CSF2.0, NISTCSWP29,26-02-2024, autor corporativo NIST en portada. Gobernar/identificar/proteger/detectar/responder/recuperar. Taxonomía adaptable; no certificación.",
+    "sha256": "3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-owasp-llm",
+    "url": "https://owasp.org/projects/top-10-for-large-language-model-applications",
+    "localizador": "Página proyecto; enlace versión2025 y Top10 GenAI",
+    "sintesis": "La página del proyecto remite a lista concreta; riesgos de inyección, datos sensibles y exceso de agencia deben enlazarse a versión2025 para precisión. Página dinámica s.f. aceptable como portada de proyecto.",
+    "sha256": "61d14432ec51304de1284f48ea6098b3fef63a56a9b4074009d428ff87791a55",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-owasp-api",
+    "url": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/",
+    "localizador": "API1:2023, Is the API vulnerable?; How to prevent",
+    "sintesis": "Broken Object Level Authorization exige comprobar acceso al objeto para cada usuario; autenticación por sí sola no basta. No constituye auditoría específica de Cashea.",
+    "sha256": "838060e500f0616879a90bc17077d23f9da72eb8946a53d959a46f8ed5c9249e",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-pnud",
+    "url": "https://www.undp.org/es/venezuela/publicaciones/desempeno-macroeconomico-de-venezuela-primer-semestre-de-2026",
+    "localizador": "Página primaria indexada,11-08-2026; Una economía en transformación; Perspectivas",
+    "sintesis": "Contenido de la página primaria recuperado por buscador durante auditoría: aperturaexternagradual y reformas hidrocarburos/minería, capitalprivado, fragilidades. Petición directa403/timeout y no PDForiginal; estado parcial de acceso, no certificado integral del reporte.",
+    "sha256": null,
+    "recuperacion": "parcial_original_indexado_no_recuperado_directamente"
+  },
+  {
+    "evidence_id": "E-registro-pdvsa",
+    "url": "https://registrociberve.com/incidentes/BQ5j35c4hnNSKMOyYWFQU",
+    "localizador": "Ficha y fuentes; comunicado Telegram6099 recuperado",
+    "sintesis": "Ficha registra ataque administrativo comunicado15-12-2025 y disputa operativa. Telegram confirma versiónempresarial de continuidad; atribuciónUSA no evidenciaforense. Fuente del registro es secundaria para versionesmedios. FechaSEOcorresponde al evento, no publicacióneditorial comprobada.",
+    "sha256": "3732affe5dd6972974a93deff8f08f98a8acaf85976a0dd521305a0d0d50749b",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-registro-estadisticas",
+    "url": "https://registrociberve.com/estadisticas/datos",
+    "localizador": "estadisticas-20261014.json; summary/byVector/bySeverity/sourceCoverage/impactSummary",
+    "sintesis": "Extracción congelada con SHAvalidado. 389/268/94/1760/691; vector331/severidad245; fuenteoficial49; categoríasyimpactos coinciden. Algunasvariables no reconstruibles desde listapaginada. No verdadforense certificada.",
+    "sha256": "2385ee40e36ef54983871b9edcbffb7943170c3193692a75174f1988531bce25",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-registro-cashea",
+    "url": "https://registrociberve.com/incidentes/nx4NOkggZBo1YjurOQKWj",
+    "localizador": "Ficha; extracción congelada; informeCashea; postsX mayo",
+    "sintesis": "Ficha conserva reclamo79millones/46,5GB y republicaciónmayo. Informevíctima confirma exfiltración, no esosvolúmenes. Dospostsmonitor recuperados porFXTwitter muestran claims; no corpus filtrado descargado ni independencia de intrusiónnueva.",
+    "sha256": "499ab321588f26893b489894e5615ea538ce49744e8a02fff93dc14956d6c3d0",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-registro-yummy",
+    "url": "https://registrociberve.com/incidentes/UacgPE1qSXFFVjeMZhRG0",
+    "localizador": "Ficha; postZavarce09-03-2026 porFXTwitter; aclaraciónno recuperada",
+    "sintesis": "Postprimario inicial recuperado: intento dirigido a nombres/fotos ~30.000, y exclusión de otroscampos. Aclaración posterior de filtraciónefectiva figura en registro/medios; permalinkprimarioexacto no recuperado en auditoría. Confirmación limitada indirecta, sin forense.",
+    "sha256": "ddb8dc28a2ae958f0265820d78140672eb526170d8c784ca8e57385909bcd944",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-registro-indice",
+    "url": "https://registrociberve.com/api/incidents?show=60&page=1",
+    "localizador": "incidentes-p1–p7 y todos-20261014; manifiesto; códigoCOALESCE",
+    "sintesis": "389IDsúnicos, siete páginas60×6+29; años/sectores/tipos/severidad/fuentes recalculados. Ene–sep28/92. 266víctimasprimarias; endpoint268 incluye vinculacionesadicionales. 38descripciones alertan posible solapamiento/republicación; IDs no equivalen a incidentes únicos.",
+    "sha256": "4eec231c2eb3743aa568dffb5421dcd6f42465ac2661add2859656e9fb82c99d",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-ssdf",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+    "localizador": "PDF portada, prácticas; DOI",
+    "sintesis": "Souppaya,Scarfone,Dodson; NISTSP800-218v1.1,2022. Prácticas desarrollo seguro para reducir vulnerabilidades; no certificación de cada empresa.",
+    "sha256": "617746e553a9e2da49bfbd4eef0dfc3094758a39b869314e4173ac36605cde22",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-spracklen",
+    "url": "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen",
+    "localizador": "Ficha/BibTeX; PDF pp.3687–3706, resumen/método",
+    "sintesis": "Seisautores, USENIXSecurity25. Dieciséismodelos,576.000muestrasPython/JS; paquetesalucinados y mitigaciones. Riesgo suministro potencial; no todasappsIA inseguras.",
+    "sha256": "57ab0ac444337de0ff562f1d4967c929508eab585c2b5d3603fe2e6120735386",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-torrealba",
+    "url": "https://noticiencias.ucv.ve/wp-content/uploads/2024/08/Libro-Resumenes-Ciencias-UCV-completo-portada.pdf",
+    "localizador": "PDF p.197impresa/p.200física; portada y créditos",
+    "sintesis": "M.Torrealba,USB; títuloSeguridad y computadoras: un cambio de paradigma aún desconocido. MemoriasCienciasUCV2024 editadasporA.Blanco-Dávila/J.Vera-Caripe. Es resumen, no artículoexperimental arbitrado.",
+    "sha256": "4c7cb0febb18f8e112c38ef96ffa05db57cbc877e0f443b66563906f42a06ca6",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-ucv",
+    "url": "https://noticiencias.ucv.ve/convocatoria-a-concurso-de-oposicion-de-la-escuela-de-computacion-area-de-ciberseguridad-y-computacion-en-la-nube/",
+    "localizador": "Página y JSON-LD07-05-2026",
+    "sintesis": "Concurso oposición Computación,ciberseguridad/nube anunciado. Acredita convocatoria, no contratación ni egresados.",
+    "sha256": "77a1b6f99c1b9715b2e178a18744825578ac14717ca52c0bafa5ebc59dbb3164",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-verizon",
+    "url": "https://www.verizon.com/business/resources/T1e0/reports/2026-dbir-data-breach-investigations-report.pdf",
+    "localizador": "PDF pp.5,77; AppendixA método; AppendixD selección",
+    "sintesis": "31.861incidentes/22.625brechas;145países; ventana principal01-11-2024–31-10-2025. Datos de colaboradores y sesgo de selección, gráficos conuniversosvariables. No probabilidad de que empresa venezolana sea víctima.",
+    "sha256": "4a2788bc5afb2ecd6dd8dbc8a32ae2b21dcf2517b36f0763560616ea1fc7241b",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-vilchez",
+    "url": "https://ojs.urbe.edu/index.php/telematique/es/article/download/4441/6988/9582",
+    "localizador": "OJS4441 y4192; PDF25(1) pp.62–69, método65 y resultados66–67",
+    "sintesis": "Vílchez/Amaya; Telematique25(1),62–69,16-07-2026. 74informantes seleccionados; cuestionarioLikert, no prueba práctica documentada. Duplicado4192 en22(1)2023 publicado29-05-2026,DOI distinto. DOIcitado404; PDF completo recuperado. 8/74=10,8% se rotula10% (p.67), menor inconsistencia de redondeo.",
+    "sha256": "35b6412f891a0b84639b467fcaf940a869ae1925c80fd629ae2882e56fa17025",
+    "recuperacion": "original_recuperado_metadatos_editoriales_dudosos"
+  },
+  {
+    "evidence_id": "E-wef",
+    "url": "https://reports.weforum.org/docs/WEF_Global_Cybersecurity_Outlook_2026.pdf",
+    "localizador": "PDF portada; Appendix: Methodology p.57",
+    "sintesis": "WEF encolaboraciónAccenture,enero2026. 804participantescalificados de92países tras filtro; percepciones ejecutivas y sesionescualitativas. No muestra representativa venezolana.",
+    "sha256": "841a3a6aa054baec531c1870d4157727bdbfeb672227d78a29251c0ba59bf82c",
+    "recuperacion": "verificada_con_original"
+  },
+  {
+    "evidence_id": "E-aux-ABV-II",
+    "url": "https://es.linkedin.com/posts/asociaci-n-bancaria-de-venezuela_tbt-congresociberseguridad-ciberseguridadvenezuela-activity-7432771534567403520-7Ef9",
+    "localizador": "Transcript de publicación oficial ABV, línea42 recuperada en web durante auditoría",
+    "sintesis": "Confirma que la segunda edición se celebró20-05-2025. No se extrapolan cifras o declaraciones del video a casos nacionales ni se afirma revisión de todas las grabaciones."
+  },
+  {
+    "evidence_id": "E-APA-multiples",
+    "url": "https://apastyle.apa.org/style-grammar-guidelines/citations/basic-principles/multiple-works",
+    "localizador": "Texto oficial APA, líneas22–33",
+    "sintesis": "Citas parentéticas en orden alfabético; mismo autor una vez, años cronológicos y obras sin fecha primero."
+  }
+]

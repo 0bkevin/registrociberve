@@ -1,0 +1,49 @@
+{
+  "fecha_auditoria_utc": "2026-10-14T08:43:37.475712+00:00",
+  "bloques_originales": 107,
+  "unidades_originales": 166,
+  "unidades_con_afirmaciones": 166,
+  "unidades_faltantes": [],
+  "total_afirmaciones": 1079,
+  "afirmaciones_cuerpo": 715,
+  "comprobaciones_bibliograficas": 364,
+  "por_tipo": {
+    "recomendación": 89,
+    "inferencia": 198,
+    "observación documental": 91,
+    "declaración atribuida": 264,
+    "declaración metodológica/editorial": 28,
+    "metadato estructural": 11,
+    "definición": 25,
+    "escenario": 9,
+    "metadato bibliográfico": 364
+  },
+  "por_resultado": {
+    "coherente_y_rotulada": 98,
+    "inferencia_razonable_limitada": 197,
+    "coincide_con_fuente_en_su_alcance": 340,
+    "parcial_pagina_primaria_indexada": 7,
+    "inferencia_condicional_con_modalidad_demasiado_firme": 1,
+    "declaracion_del_autor_no_certificada_independientemente": 27,
+    "comprobado_en_informe": 11,
+    "definicion_adecuada": 25,
+    "requiere_precision_semantica": 1,
+    "parcial_confirmacion_indirecta": 4,
+    "coincide_pero_requiere_calificar_medicion": 2,
+    "limitacion_historica_superada": 2,
+    "coincide_con_original": 267,
+    "no_aplica": 87,
+    "verificacion_parcial": 6,
+    "correccion_bibliografica": 4
+  },
+  "referencias": 52,
+  "estado_referencias": {
+    "verificada_con_original": 45,
+    "original_recuperado_referencia_requiere_correccion": 4,
+    "original_y_metadatos_verificados_con_salvedad_APA": 1,
+    "parcial_original_indexado_no_recuperado_directamente": 1,
+    "original_recuperado_metadatos_editoriales_dudosos": 1
+  },
+  "citas_sin_referencia": [],
+  "referencias_sin_cita": []
+}

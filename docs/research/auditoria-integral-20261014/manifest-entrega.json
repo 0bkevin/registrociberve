@@ -1,0 +1,130 @@
+{
+  "createdAtUtc": "2026-10-14T08:49:00.127287+00:00",
+  "files": [
+    {
+      "path": "LEEME.txt",
+      "sha256": "5e6154d0cc58c2674517df24a97ceb717bb1fc2b4156a38302c91167c0f74fcc",
+      "bytes": 1661
+    },
+    {
+      "path": "afirmaciones.csv",
+      "sha256": "141279c72112a68704f7712cc70fd4c9e81b9d10922bfeead9985f60a6490054",
+      "bytes": 759068
+    },
+    {
+      "path": "afirmaciones.json",
+      "sha256": "66852bd36048e73fa4e0217125694ba1d2f49597deaac17fd2f6baf76be51df8",
+      "bytes": 1225417
+    },
+    {
+      "path": "auditoria.md",
+      "sha256": "8c6f3eed9e2257a26a40d9af3eb717db8275cad1358ec9141b65321154025089",
+      "bytes": 23378
+    },
+    {
+      "path": "bloques-con-localizadores.json",
+      "sha256": "047ac845954143a5d9db0195e6c3558ad72c6d13d4d93a39195669f106b5ea69",
+      "bytes": 65218
+    },
+    {
+      "path": "cambios-propuestos.diff",
+      "sha256": "e88831e8f89f7929a8aae82e27ab921cb583d2dd4fc00ec61c173a8e23c700e1",
+      "bytes": 27541
+    },
+    {
+      "path": "cobertura.json",
+      "sha256": "7871912e452d619a0ddb5176f95d3161e9c399e6b15e6dd6339836b2d58234db",
+      "bytes": 1649
+    },
+    {
+      "path": "comprobacion-independiente-datos.json",
+      "sha256": "90f39e2d8cc4f26f32b9576c1fcb27721956ae0768205c5be2ef73da1ae59f17",
+      "bytes": 610
+    },
+    {
+      "path": "control-entrega-root.json",
+      "sha256": "d043b08dfb2d481458d868d719bb676786e04e2b85a16b2f76b6de70664362cd",
+      "bytes": 1861
+    },
+    {
+      "path": "evidencia-publica-breve.json",
+      "sha256": "a3ea5fe9b888702c631f944b295b52dd6ca3a9e952426b3122ff9228eae59591",
+      "bytes": 31701
+    },
+    {
+      "path": "exportar-auditoria.ts",
+      "sha256": "85568c2788ac9a9a4577d8c817e87d84cb53b602129c291a82baeae1ae5bccc6",
+      "bytes": 13911
+    },
+    {
+      "path": "grupos-de-citas-apa.json",
+      "sha256": "19144b908427d1b5186f55963f5374829be7455918347570e53b97a7deac15bf",
+      "bytes": 6394
+    },
+    {
+      "path": "hallazgos-complementarios-root.json",
+      "sha256": "a702a41aaba27b2b8533f19ce4f5c00c8f51f19c5f949e5d4d87036f7c959131",
+      "bytes": 1696
+    },
+    {
+      "path": "hallazgos.csv",
+      "sha256": "1dcc1bef347d737ceaf74e9a6c12229f56c537cca40a4f9c2da98291ee35814b",
+      "bytes": 10636
+    },
+    {
+      "path": "hallazgos.json",
+      "sha256": "5f4239502ee3a7c993fdc6aa3713aeef6491159520b7da34068a094a2d3ef627",
+      "bytes": 14790
+    },
+    {
+      "path": "integridad-originales.json",
+      "sha256": "d6f70c27d4e049965e8e1f71b2db7649214c8c87994d396cbf30f14e60d62385",
+      "bytes": 949
+    },
+    {
+      "path": "lector-auditoria.html",
+      "sha256": "d1615e3b3122c9a675350a67583454457ab147241327e030bdbafb0a08da69d4",
+      "bytes": 1179439
+    },
+    {
+      "path": "localizadores-pdf-texto.json",
+      "sha256": "95c81ee84b9da3f8aa8532dfa973ac47fb7774a2c645826e89916aae22bb20f4",
+      "bytes": 22616
+    },
+    {
+      "path": "recalculo-propio.json",
+      "sha256": "f00e8a74194bbd8f6b963a39b364ef65a07c1013781db17c564d5d85f597ffdf",
+      "bytes": 5228
+    },
+    {
+      "path": "referencias.csv",
+      "sha256": "666891d3e657d0b915439a7a2d49353ed6037fb52d75d8265a0e50959339449f",
+      "bytes": 71204
+    },
+    {
+      "path": "referencias.json",
+      "sha256": "7a3d23e92a340596d252593ee9d12cdadf31f1cb68698f418f02266605d54af1",
+      "bytes": 94875
+    },
+    {
+      "path": "resumen-auditoria.html",
+      "sha256": "e3c10ee73d8685e85fa47eb83f2f2fa9e4622bd28138a3d559f2d869dad1fe76",
+      "bytes": 30065
+    },
+    {
+      "path": "unidades-de-cobertura.json",
+      "sha256": "69839c7fbb99d472add4b5b54179826b2a99142b3250bd65d0ebfe1c85bf37a8",
+      "bytes": 79832
+    },
+    {
+      "path": "validacion-final.json",
+      "sha256": "611714a3683c3825aa8a8305fd3d88ba1ab6b17b5e5e77dc041a76d92066d28b",
+      "bytes": 1321
+    },
+    {
+      "path": "version-revisada-manifest.json",
+      "sha256": "3a83bc2344e6150d5034d3bd6d886d60d53a88da30fc67170787c1f84bb69d75",
+      "bytes": 1796
+    }
+  ]
+}

@@ -1,0 +1,1915 @@
+[
+  {
+    "reference_id": "R001",
+    "key": "arctic",
+    "texto_actual": "Arctic Wolf Labs. (2026, 26 de agosto). Dark Caracal reloaded: New malware, same hunting grounds.",
+    "url_actual": "https://arcticwolf.com/resources/blog/dark-caracal-reloaded-new-malware-same-hunting-grounds/",
+    "tipo_publicacion": "informe técnico de proveedor",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Introducción; Key Findings; GoCaracal profiles; Conclusion",
+    "evidencia_resumen": "Artículo firmado Arctic Wolf Labs, 26-08-2026. Intrusión venezolana de comunicaciones en junio; GoCaracal y Bandook; recolección y resiliencia C2; atribución a Dark Caracal con confianza media.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://arcticwolf.com/resources/blog/dark-caracal-reloaded-new-malware-same-hunting-grounds/",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "203fb6289686ff8a44c7c7f2397bcb3533b258a835213e5d36ceb076cc2b6625",
+      "consulta_utc": "2026-10-14T08:04:13.326382+00:00"
+    },
+    "citas_en_bloques": [
+      "B037"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      22
+    ],
+    "evidence_id": "E-arctic",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R002",
+    "key": "abv-2025",
+    "texto_actual": "Asociación Bancaria de Venezuela. (2025, 9 de abril). La Asociación Bancaria de Venezuela impulsa la transformación digital y la seguridad cibernética.",
+    "url_actual": "https://asobanca.com.ve/la-asociacion-bancaria-de-venezuela-impulsa-la-transformacion-digital-y-la-seguridad-cibernetica/",
+    "tipo_publicacion": "comunicado gremial",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Datos que alertan y refuerzan la necesidad de actuar; JSON-LD datePublished",
+    "evidencia_resumen": "Bancos asociados y último cuatrimestre de 2024: 92% ingeniería social; phishing 75/14/11%; afectados 80% naturales. Variaciones octubre +20,4% y noviembre −26,9%; sin n o control causal. Convoca II Congreso 20-05-2025. Publicación 09-04-2025.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://asobanca.com.ve/la-asociacion-bancaria-de-venezuela-impulsa-la-transformacion-digital-y-la-seguridad-cibernetica/",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "f42b3efa3cbbcfdeced9f2958acc69299ecff63290edbe688eab0449a0ef6fd4",
+      "consulta_utc": "2026-10-14T08:04:13.326747+00:00"
+    },
+    "citas_en_bloques": [
+      "B042"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      22
+    ],
+    "evidence_id": "E-abv-2025",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R003",
+    "key": "abv-agenda",
+    "texto_actual": "Asociación Bancaria de Venezuela. (2026a, 15 de abril). La inteligencia artificial agéntica redefine la ciberseguridad: eje central del III Congreso Internacional en Caracas.",
+    "url_actual": "https://asobanca.com.ve/la-inteligencia-artificial-agentica-redefine-la-ciberseguridad-eje-central-del-iii-congreso-internacional-en-caracas/",
+    "tipo_publicacion": "comunicado gremial",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Caracas 15-04-2026; Un contexto de cambio y nuevas oportunidades",
+    "evidencia_resumen": "Convoca III Congreso para 26-05-2026, con IA agéntica y oportunidades comerciales en agenda. Anuncio y declaración institucional, sin prueba de efecto causal cibernético.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://asobanca.com.ve/la-inteligencia-artificial-agentica-redefine-la-ciberseguridad-eje-central-del-iii-congreso-internacional-en-caracas/",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "7cbd5b5b7581778836b0cab9d2fd1a39b6ce9c4b5b9800cc00e1b0547fe2abbe",
+      "consulta_utc": "2026-10-14T08:04:13.326889+00:00"
+    },
+    "citas_en_bloques": [
+      "B044"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      22
+    ],
+    "evidence_id": "E-abv-agenda",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R004",
+    "key": "abv-incidencias",
+    "texto_actual": "Asociación Bancaria de Venezuela. (2026b, 9 de mayo). La Asociación Bancaria de Venezuela fortalece la coopetición en ciberseguridad con Jornadas Extramuros.",
+    "url_actual": "https://asobanca.com.ve/la-asociacion-bancaria-de-venezuela-fortalece-la-coopeticion-en-ciberseguridad-con-jornadas-extramuros/",
+    "tipo_publicacion": "comunicado gremial",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Análisis de incidencias en el sector bancario",
+    "evidencia_resumen": "Oscar Salcedo presenta 2025 y primer trimestre 2026: ingeniería social 90% de casos del gremio; concentración atípica en personas jurídicas en 25T2. Jornada 08-05 y nota 09-05-2026; sin número de casos.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://asobanca.com.ve/la-asociacion-bancaria-de-venezuela-fortalece-la-coopeticion-en-ciberseguridad-con-jornadas-extramuros/",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "81a11e039f6e42c0b0874511e59e500462741814001a1d24f007d4eeb4579410",
+      "consulta_utc": "2026-10-14T08:04:13.326993+00:00"
+    },
+    "citas_en_bloques": [
+      "B004",
+      "B043"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      22
+    ],
+    "evidence_id": "E-abv-incidencias",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R005",
+    "key": "abv-congreso",
+    "texto_actual": "Asociación Bancaria de Venezuela. (2026c, 27 de mayo). III Congreso Internacional de Ciberseguridad se posiciona como referente regional de la protección digital.",
+    "url_actual": "https://asobanca.com.ve/8718-2/",
+    "tipo_publicacion": "crónica gremial",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Panel: experiencias y aprendizajes tras incidentes; apertura; JSON-LD",
+    "evidencia_resumen": "Crónica del III Congreso celebrado 26-05, publicada 27-05-2026. Gabriel Díaz relata preparación insuficiente, gobernanza y simulaciones; Ernesto Vincelli habla de comunicación temprana e informe post mortem. Son testimonios recogidos por el gremio, no grabaciones verificadas.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://asobanca.com.ve/8718-2/",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "eaaff1827a1d0b62d98a78741052616baf663dc6e540703a22d13163ff4af973",
+      "consulta_utc": "2026-10-14T08:04:13.327109+00:00"
+    },
+    "citas_en_bloques": [
+      "B004",
+      "B033"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      22
+    ],
+    "evidence_id": "E-abv-congreso",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R006",
+    "key": "abv-ciso",
+    "texto_actual": "Asociación Bancaria de Venezuela. (2026d, 4 de agosto). Solo el 10% de las empresas del país cuentan actualmente con un Director de Seguridad de la Información.",
+    "url_actual": "https://asobanca.com.ve/solo-el-10-de-las-empresas-del-pais-cuentan-actualmente-con-un-director-de-seguridad-de-la-informacion/",
+    "tipo_publicacion": "comunicado gremial",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Caracas 04-08-2026, párrafo inicial",
+    "evidencia_resumen": "ABV estima que no más del 10% de empresas tiene formalmente definida la función CISO. No ofrece método ni marco muestral; el informe conserva la atribución.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://asobanca.com.ve/solo-el-10-de-las-empresas-del-pais-cuentan-actualmente-con-un-director-de-seguridad-de-la-informacion/",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "ece9fbabde590f81035931ae1067e5e7237a1c6284ef4b5d1e72953b2cf98d8c",
+      "consulta_utc": "2026-10-14T08:04:13.327183+00:00"
+    },
+    "citas_en_bloques": [
+      "B044"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      22
+    ],
+    "evidence_id": "E-abv-ciso",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R007",
+    "key": "banesco",
+    "texto_actual": "Banesco Banco Universal. (2026). Informe financiero: Primer semestre 2026.",
+    "url_actual": "https://banescoprod-2026.s3.amazonaws.com/wp-content/uploads/2026/08/informe-primer-semestre-2026-espanol.pdf.pdf",
+    "tipo_publicacion": "informe corporativo",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "PDF pp. 3; 73–74; 79–82",
+    "evidencia_resumen": "Primer semestre 2026: más de 2.300 millones de operaciones, +10,71%; Pago Móvil 468 millones incluyendo financieras, consultas y gestión. Campañas y controles de protección/bots/APIs/monitoreo descritos por el banco. No auditoría independiente de eficacia.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://banescoprod-2026.s3.amazonaws.com/wp-content/uploads/2026/08/informe-primer-semestre-2026-espanol.pdf.pdf",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "48abd3c5d6ac7a406e503cb36d43522f753732d02091fa7f5c49c756b1692f02",
+      "consulta_utc": "2026-10-14T08:04:13.891033+00:00"
+    },
+    "citas_en_bloques": [
+      "B052"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      22
+    ],
+    "evidence_id": "E-banesco",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R008",
+    "key": "bappy",
+    "texto_actual": "Bappy, F. H., Hossain, T., Meheraj, S. M., Akhand, A. S., Tabassum, T., Zaman, T. S., Hasan, R., & Islam, T. (2026). From preventive to reactive: How AI coding assistants transform developers’ security awareness. En Twenty-Second Symposium on Usable Privacy and Security (pp. 257-274). USENIX Association.",
+    "url_actual": "https://www.usenix.org/conference/soups2026/presentation/bappy",
+    "tipo_publicacion": "conferencia científica con artículo completo",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "coinciden con ficha/portada/PDF recuperado",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Ficha/BibTeX; PDF portada, resumen y metodología, pp. 257–274",
+    "evidencia_resumen": "Autores y actas SOUPS 2026 coinciden. Quince ingenieros profesionales entrevistados y observados; diseño cualitativo localizado. Seguridad desplazada hacia revisión del código. Revisión por pares propia de conferencia, no encuesta nacional.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.usenix.org/conference/soups2026/presentation/bappy",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "55a19bf2caf1aa0af32d38f4a7909ff1dc9f95a51dd11dd0cfe369897d611158",
+      "consulta_utc": "2026-10-14T08:04:13.931255+00:00"
+    },
+    "citas_en_bloques": [
+      "B076"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      22
+    ],
+    "evidence_id": "E-bappy",
+    "confianza": "alta",
+    "texto_completo_recuperado": "https://www.usenix.org/system/files/soups2026-bappy.pdf",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R009",
+    "key": "cabrera",
+    "texto_actual": "Cabrera, K., & Cabrera, W. (2025). Modelo de adopción gradual de inteligencia artificial para fortalecer la ciberseguridad en los complejos petroquímicos venezolanos. CITEIN, 9(17), 17-46.",
+    "url_actual": "https://citein.psm.edu.ve/index.php/citein/es/article/view/56",
+    "tipo_publicacion": "revisión documental/propuesta en revista que declara arbitraje",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "coinciden con ficha/portada/PDF recuperado",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Metadatos OJS; PDF pp. 17–46, resumen y propuesta",
+    "evidencia_resumen": "Kelvin y Wakefield Cabrera; CITEIN 9(17), 17–46, 2025. Título coincide. Revisión documental y análisis comparativo, modelo gradual; no experimento nacional. OJS consigna envío 01-10 y publicación 03-10-2025; no permite auditar el proceso de arbitraje.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://citein.psm.edu.ve/index.php/citein/es/article/view/56",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "a4d1c575fa6905b4503f8a563360384b78e5bf375e7c3b6927d688d7dfc4b6d5",
+      "consulta_utc": "2026-10-14T08:04:13.999978+00:00"
+    },
+    "citas_en_bloques": [
+      "B064"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      23
+    ],
+    "evidence_id": "E-cabrera",
+    "confianza": "alta",
+    "texto_completo_recuperado": "https://citein.psm.edu.ve/index.php/citein/es/article/download/56/73",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R010",
+    "key": "cashea",
+    "texto_actual": "Cashea. (s. f.). Informe técnico sobre el evento de seguridad en Merchant Web.",
+    "url_actual": "https://www.cashea.app/releases/informe-tecnico",
+    "tipo_publicacion": "informe público de la víctima",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Síntesis del evento; Qué ocurrió; Información involucrada; Línea de tiempo",
+    "evidencia_resumen": "Cashea admite exfiltración 30-01 a 21-02-2026 con credenciales externas, iteración de tiendas, autenticación/autorización insuficientes, sin rate limiting y TTL excesivo. Enumera campos; excluye contraseñas, cloud y pagos. Reconocimiento 25–31 diciembre anterior a exfiltración. Sin conteo independiente.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.cashea.app/releases/informe-tecnico",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "9ecf5a5f776d5faeb24b4ede26ffd18a183d5d0b3779d22b34a6d1916c17df4a",
+      "consulta_utc": "2026-10-14T08:04:14.024883+00:00"
+    },
+    "citas_en_bloques": [
+      "B028"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      23
+    ],
+    "evidence_id": "E-cashea",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R011",
+    "key": "cau",
+    "texto_actual": "Cau, F. M., Desolda, G., Greco, F., Spano, L. D., & Viganò, L. (2025). Can large language models automate phishing warning explanations? A controlled experiment on effectiveness and user perception [Prepublicación, versión 2]. arXiv.",
+    "url_actual": "https://doi.org/10.48550/arXiv.2507.07916",
+    "tipo_publicacion": "prepublicación arXiv v2",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "resuelve al documento/ficha correspondiente",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "arXiv historial; PDF v2 15-12-2025, resumen y resultados",
+    "evidencia_resumen": "Cinco autores; arXiv 2507.07916v2, no artículo arbitrado demostrado. Estudio N=750, dos modelos y dos estilos. Reporta protección comparable; la falta de diferencia estadística no equivale por sí sola a prueba universal de equivalencia.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://arxiv.org/abs/2507.07916",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "f51690c3c5c0bef4fd263213cef5011b7bc4912bf5184a3d89d9210f79169ca2",
+      "consulta_utc": "2026-10-14T08:04:14.320262+00:00"
+    },
+    "citas_en_bloques": [
+      "B075"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      23
+    ],
+    "evidence_id": "E-cau",
+    "confianza": "alta",
+    "texto_completo_recuperado": "https://arxiv.org/pdf/2507.07916",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R012",
+    "key": "conatel",
+    "texto_actual": "Comisión Nacional de Telecomunicaciones. (2026). Cifras del sector de telecomunicaciones: IV trimestre 2025. Servicio de Internet [Cifras preliminares].",
+    "url_actual": "https://conatel.gob.ve/wp-content/uploads/2026/08/Presentacion_Internet-_IV-2025.pdf",
+    "tipo_publicacion": "estadística oficial preliminar",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "PDF pp. 2, 8, 10 y 11; pp. 8/11 inspeccionadas visualmente",
+    "evidencia_resumen": "Internet: 24.929.532 usuarios IV2025 frente a 22.894.115 IV2024 (+8,89%); residenciales 4.140.291 vs 3.623.553. Nota p.2 advierte solapamiento entre modalidades de suscripción. Estimaciones, no personas únicas ni vulnerabilidades.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://conatel.gob.ve/wp-content/uploads/2026/08/Presentacion_Internet-_IV-2025.pdf",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "b388b98dd9b1d0f43ce460b9e7e4b2c8913182d45aad9d0eb383ad54ec06000e",
+      "consulta_utc": "2026-10-14T08:04:14.499714+00:00"
+    },
+    "citas_en_bloques": [
+      "B005",
+      "B051"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      23
+    ],
+    "evidence_id": "E-conatel",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R013",
+    "key": "ucab",
+    "texto_actual": "Comunicaciones UCAB. (2025, 7 de abril). La UCAB será centro de capacitación en ciberseguridad avalado por la empresa internacional Fortinet. El Ucabista.",
+    "url_actual": "https://elucabista.com/2025/04/07/la-ucab-capacitara-en-ciberseguridad-con-aval-empresa-internacional-fortinet/",
+    "tipo_publicacion": "nota universitaria",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Título, firma y convenio de 07-04-2025",
+    "evidencia_resumen": "Firma Comunicaciones UCAB; convenio Fortinet Security Academy firmado 07-04-2025. Acredita iniciativa de formación, no egresados ni mejora causal de seguridad.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://elucabista.com/2025/04/07/la-ucab-capacitara-en-ciberseguridad-con-aval-empresa-internacional-fortinet/",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "959caf7cc8b042571e9ed4c398870c2fa1b90dd479d75cac0e2f208db877f686",
+      "consulta_utc": "2026-10-14T08:04:14.684536+00:00"
+    },
+    "citas_en_bloques": [
+      "B065"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      23
+    ],
+    "evidence_id": "E-ucab",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R014",
+    "key": "constitucion",
+    "texto_actual": "Constitución de la República Bolivariana de Venezuela. (1999). Gaceta Oficial de la República de Venezuela, 36.860 (30 de diciembre de 1999). WIPO Lex.",
+    "url_actual": "https://www.wipo.int/wipolex/es/legislation/details/3981",
+    "tipo_publicacion": "texto normativo en repositorio institucional",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Texto íntegro HTML WIPO Lex, arts. 28 y 60; encabezado Gaceta",
+    "evidencia_resumen": "Gaceta 36.860, 30-12-1999. Art.28: acceso/uso/finalidad y rectificación o destrucción judicial en condiciones legales. Art.60: intimidad, imagen, confidencialidad. Texto HTML recuperado; descarga PDF denegada, sin impedir lectura normativa.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.wipo.int/wipolex/es/legislation/details/3981",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "4044fe6002657c0998d78975aa6cf7b77e5b6e840e5245849613478d68e999cb",
+      "consulta_utc": "2026-10-14T08:04:15.162423+00:00"
+    },
+    "citas_en_bloques": [
+      "B069"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      23
+    ],
+    "evidence_id": "E-constitucion",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R015",
+    "key": "sparrow",
+    "texto_actual": "Côté Cyr, A., & Dumont, R. (2026, 17 de septiembre). Beware the SparroWock: The backdoor that bites, the commands that catch. WeLiveSecurity.",
+    "url_actual": "https://www.welivesecurity.com/en/eset-research/beware-sparrowock-backdoor-bites-commands-catch/",
+    "tipo_publicacion": "informe técnico de proveedor",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Fecha/autores; resumen; Attribution; Latin America in the crosshairs",
+    "evidencia_resumen": "Alexandre Côté Cyr y Romain Dumont, 17-09-2026. SparroWocky desde agosto2025 en Latinoamérica, incluye gobierno venezolano. Atribución FamousSparrow alta; alineación estatal e interpretaciones geopolíticas son juicios del proveedor.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.welivesecurity.com/en/eset-research/beware-sparrowock-backdoor-bites-commands-catch/",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "9e0426d03ec471b7956c33e402e907d33e57ee0713895275560458e1cb45b7fa",
+      "consulta_utc": "2026-10-14T08:04:15.397428+00:00"
+    },
+    "citas_en_bloques": [
+      "B038"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      23
+    ],
+    "evidence_id": "E-sparrow",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R016",
+    "key": "darmas",
+    "texto_actual": "D’Armas Regnault, M., Mejías Acosta, A., Vargas Cano, E., & Castillo Salvatierra, L. (2025). Multivariate exploration of digital competence in higher education: STATIS approach in the Venezuelan context. Investigación, Tecnología e Innovación, 17(24), 57-68.",
+    "url_actual": "https://doi.org/10.53591/iti.v17i24.2693",
+    "tipo_publicacion": "artículo de revista con arbitraje declarado",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "coinciden con ficha/portada/PDF recuperado",
+      "doi": "resuelve al documento/ficha correspondiente",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "OJS/Crossref; PDF resumen, metodología pp. 59–60 y resultados",
+    "evidencia_resumen": "Mayra D’Armas Regnault, Agustín Mejías Acosta, Eduardo Vargas Cano, Luis Castillo Salvatierra; 17(24), 57–68, 2025. N=127 estudiantes técnicos; conveniencia y autopercepción. Seguridad aceptable; diferencias por edad. El 95%/5% que declara el original no convierte su muestra no probabilística en representativa.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://revistas.ug.edu.ec/index.php/iti/es/article/view/2693",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "30d20e1933027816ee14a59ded16b51ac0fcd0430d49bb15fcab3fee89206abb",
+      "consulta_utc": "2026-10-14T08:04:15.416064+00:00"
+    },
+    "citas_en_bloques": [
+      "B063"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      23
+    ],
+    "evidence_id": "E-darmas",
+    "confianza": "alta",
+    "texto_completo_recuperado": "https://revistas.ug.edu.ec/index.php/iti/es/article/download/2693/5547",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R017",
+    "key": "decreto",
+    "texto_actual": "Decreto N.º 4.975, mediante el cual se crea el Consejo Nacional de Ciberseguridad. (2024). Gaceta Oficial de la República Bolivariana de Venezuela, 42.939 (12 de agosto de 2024).",
+    "url_actual": "https://www.eastwebside.com/wp-content/uploads/2024/08/GO-No-42.939-Decreto-Ciberseguridad.pdf",
+    "tipo_publicacion": "norma; reproducción de Gaceta",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "PDF Gaceta 42.939, 12-08-2024; arts. 1–2",
+    "evidencia_resumen": "Decreto4975 crea consejo permanente asesor de Presidencia. Funciones de política, evaluación de cumplimiento, capacitación y vigilancia tecnológica. El PDF reproduce la Gaceta, alojado en tercero; no evidencia de ejecución presupuestaria.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.eastwebside.com/wp-content/uploads/2024/08/GO-No-42.939-Decreto-Ciberseguridad.pdf",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "ada0cbc0adee2a13a6993883f0aa7e07423ac76dcaee098062ac24b6de411569",
+      "consulta_utc": "2026-10-14T08:04:15.463847+00:00"
+    },
+    "citas_en_bloques": [
+      "B061"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      23
+    ],
+    "evidence_id": "E-decreto",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R018",
+    "key": "duran",
+    "texto_actual": "Durán-Aponte, E., Durán-García, M., & Bracho, A. (2026). Propuesta formativa para el uso inclusivo de la IA en una institución con pedagogía Montessori. RiiTE Revista Interuniversitaria de Investigación en Tecnología Educativa, (20), 109-125.",
+    "url_actual": "https://doi.org/10.6018/riite.686431",
+    "tipo_publicacion": "artículo de revista con arbitraje declarado",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "coinciden con ficha/portada/PDF recuperado",
+      "doi": "resuelve al documento/ficha correspondiente",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "OJS/Crossref; PDF pp. 109–125, resumen y método",
+    "evidencia_resumen": "Durán-Aponte, Durán-García y Bracho; RiiTE20, 109–125, 01-06-2026. USB/UNIMET; veinte profesores; TPACK adaptado; bajo dominio IA y confianza pedagógica; propuesta formativa con seguridad/protección de datos.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://revistas.um.es/riite/article/view/686431",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "0d10e25c0262c0d5fc5907300dd41fee19a7f3482b697d1f086b0852effd30c3",
+      "consulta_utc": "2026-10-14T08:04:15.804369+00:00"
+    },
+    "citas_en_bloques": [
+      "B064"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      24
+    ],
+    "evidence_id": "E-duran",
+    "confianza": "alta",
+    "texto_completo_recuperado": "https://revistas.um.es/riite/article/download/686431/402691",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R019",
+    "key": "ncsi",
+    "texto_actual": "e-Governance Academy Foundation. (2025, 15 de agosto). Venezuela: National Cyber Security Index. Recuperado el 14 de octubre de 2026, de",
+    "url_actual": "https://www.ncsi.ega.ee/country/ve/",
+    "tipo_publicacion": "índice documental institucional",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Versión 15-08-2025; encabezado; indicadores1,3,8,9–10",
+    "evidencia_resumen": "24,17 puntos. Documenta consejo, VenCERT y formas de cooperación operativa; no acredita varios criterios de estrategia/educación/protección de datos. Cerros documentales no prueban inexistencia de cualquier actividad. No es comparable por promedio con GCI.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.ncsi.ega.ee/country/ve/",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "120dae10c895c08c635a82f4887a2f2ff4030a5332bfed42ecc3f1a9b28d0438",
+      "consulta_utc": "2026-10-14T08:04:16.310498+00:00"
+    },
+    "citas_en_bloques": [
+      "B060",
+      "B070"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      24
+    ],
+    "evidence_id": "E-ncsi",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R020",
+    "key": "eset2025",
+    "texto_actual": "ESET. (2025). ESET Security Report Latinoamérica 2025.",
+    "url_actual": "https://web-assets.esetstatic.com/wls/es/articulos/reportes/eset-security-report-2025-es.pdf",
+    "tipo_publicacion": "encuesta profesional/telemetría comercial",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "PDF pp. 3–4",
+    "evidencia_resumen": "3.034 profesionales, 15 países; 27% reporta ciberataque último año. El informe2026 pregunta por detección de intentos; no comparación homogénea para tasa anual venezolana.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://web-assets.esetstatic.com/wls/es/articulos/reportes/eset-security-report-2025-es.pdf",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "5cfb687b12f8deb27a119eeeaed6833472ad67e97a8a5e325d5c21b96d8cd7de",
+      "consulta_utc": "2026-10-14T08:04:16.701471+00:00"
+    },
+    "citas_en_bloques": [
+      "B046"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      24
+    ],
+    "evidence_id": "E-eset2025",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R021",
+    "key": "eset2026",
+    "texto_actual": "ESET. (2026). ESET Security Report Latinoamérica 2026.",
+    "url_actual": "https://web-assets.esetstatic.com/wls/es/articulos/reportes/eset-security-report-2026-es.pdf",
+    "tipo_publicacion": "encuesta profesional/telemetría comercial",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "PDF pp. 3, 5, 12–13",
+    "evidencia_resumen": "1.563 respuestas, unas962 organizaciones, diez países incluido Venezuela. 52,7%=824/1.563 (redondeado), no824/962. El73% pertenece a quienes registraron incidentes (p.12). Fuente usa a veces empresas/respuestas indistintamente; no deduplicación pública por respuesta.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://web-assets.esetstatic.com/wls/es/articulos/reportes/eset-security-report-2026-es.pdf",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "d46c6af350c32d174b3ceed3b618e586338919b3cacdae751bb2baf2230ea6bb",
+      "consulta_utc": "2026-10-14T08:04:17.108879+00:00"
+    },
+    "citas_en_bloques": [
+      "B046"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      24
+    ],
+    "evidence_id": "E-eset2026",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R022",
+    "key": "enisa",
+    "texto_actual": "European Union Agency for Cybersecurity. (2026). ENISA threat landscape 2026.",
+    "url_actual": "https://doi.org/10.2824/0806036",
+    "tipo_publicacion": "informe institucional",
+    "estado": "original_recuperado_referencia_requiere_correccion",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "impreso/citado por editor, pero resolución HTTP404 en auditoría; no afirmar DOI funcional",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "PDF oficial pp. 1–2 y 9, metodología",
+    "evidencia_resumen": "ENISA Threat Landscape2026, septiembre2026, DOI0806036 impreso. 8.257 incidentes1enero–31diciembre2025, contextoUE, fuentes abiertas y datos anonimizados. Ventana solapa seis meses con edición anterior y cambia cobertura. DOI devuelve404; documento oficial recuperado.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.enisa.europa.eu/sites/default/files/2026-09/ENISA%20Threat%20Landscape%202026_Final.pdf",
+      "http_url_citada": null,
+      "error_url_citada": "HTTP Error 404: Not Found",
+      "sha256_original_recuperado": "56d46433441c08f087ca67be5de9290132fb7d8b936f300f13e70fcd9ee7de7c",
+      "consulta_utc": "2026-10-14T08:06:11.678828+00:00"
+    },
+    "citas_en_bloques": [
+      "B078"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      24
+    ],
+    "evidence_id": "E-enisa",
+    "confianza": "alta",
+    "hallazgo_ids": [
+      "H05"
+    ]
+  },
+  {
+    "reference_id": "R023",
+    "key": "fernandez-ucab",
+    "texto_actual": "Fernández, M. A. (2026, 7 de abril). Jornadas de Telecom UCAB 2026: 20 años conectando futuro e innovación. El Ucabista.",
+    "url_actual": "https://elucabista.com/2026/04/07/jornadas-de-telecom-ucab-2026-20-anos-conectando-futuro-e-innovacion/",
+    "tipo_publicacion": "crónica universitaria",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Firma 07-04-2026; Ciberseguridad y una mirada al petróleo",
+    "evidencia_resumen": "María Alejandra Fernández. Jornadas23–27marzo2026. Ponentes Movistar mencionan apps y riesgo del tratamiento de datos. Comentario sobre enero no certifica fecha de Cashea/Yummy; el informe mantiene atribución y evita adoptarlo como hecho de víctimas.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://elucabista.com/2026/04/07/jornadas-de-telecom-ucab-2026-20-anos-conectando-futuro-e-innovacion/",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "8dcd6d6d764dffdedd61987dabd139ca047124a5718a26674b0c12d463f96e86",
+      "consulta_utc": "2026-10-14T08:04:17.665427+00:00"
+    },
+    "citas_en_bloques": [
+      "B067"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      24
+    ],
+    "evidence_id": "E-fernandez-ucab",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R024",
+    "key": "fernandez-ley",
+    "texto_actual": "Fernández Cabrera, S. R. (2025). La protección de datos en las ciudades inteligentes (Breve comparación de Venezuela y el resto del mundo). Revista de Derecho Público, (181-182), 99-127.",
+    "url_actual": "https://iusdata.com/wp-content/uploads/2025/10/REVISTA-DE-DERECHO-PUBLICO-No.-181-182-1er-Sem-2025-port.pdf",
+    "tipo_publicacion": "análisis jurídico en revista",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "coinciden con ficha/portada/PDF recuperado",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "PDF pp.99–127, sección V y conclusiones pp.125–126",
+    "evidencia_resumen": "Sacha Rohán Fernández Cabrera; Revista de Derecho Público181–182, 99–127, 2025. Describe conjunto normativo disperso y falta de legislación especial única. No certifica toda legislación posterior a2025.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://iusdata.com/wp-content/uploads/2025/10/REVISTA-DE-DERECHO-PUBLICO-No.-181-182-1er-Sem-2025-port.pdf",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "3b9f772cf5377511f254afff163e9cffe65815e859e97f8cd4947ba6d536b7cd",
+      "consulta_utc": "2026-10-14T08:04:18.498288+00:00"
+    },
+    "citas_en_bloques": [
+      "B070"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      24
+    ],
+    "evidence_id": "E-fernandez-ley",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R025",
+    "key": "fortinet",
+    "texto_actual": "Fortinet. (2026). Informe del panorama global de amenazas 2026.",
+    "url_actual": "https://www.fortinet.com/content/dam/fortinet/assets/threat-reports/es_la/threat-landscape-report-2026.pdf",
+    "tipo_publicacion": "telemetría comercial",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "PDF pp.4,45–46, tablaD",
+    "evidencia_resumen": "Informe2026 con datos2025. LATAM2,09mil millones de detecciones C2 de botnets; lista México, Panamá, Venezuela, Brasil, Colombia. Sensores/contactos repetibles; no ranking universal de ataques ni personas.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.fortinet.com/content/dam/fortinet/assets/threat-reports/es_la/threat-landscape-report-2026.pdf",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "1c42957c19faa4264ad27061f0e975f6e05c4163c16551b903426a8758bac652",
+      "consulta_utc": "2026-10-14T08:04:18.543513+00:00"
+    },
+    "citas_en_bloques": [
+      "B047"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      24
+    ],
+    "evidence_id": "E-fortinet",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R026",
+    "key": "gem",
+    "texto_actual": "Global Entrepreneurship Monitor. (s. f.). Entrepreneurship in Venezuela [Datos 2025]. Recuperado el 14 de octubre de 2026, de",
+    "url_actual": "https://www2.gemconsortium.org/economy-profiles/venezuela",
+    "tipo_publicacion": "perfil estadístico/metodología de encuesta",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Entrepreneurial Behaviour and Attitudes; definiciones TEA/EBO; datos2025",
+    "evidencia_resumen": "TEA: población18–64 naciente/negocio nuevo. EBO: propietario-gerente de negocio establecido que paga salarios más de42meses. No supervivencia de cohorte. Perfil dinámico; algunos datos contextuales muy antiguos. Cifras TEA2023/24/25 contrastadas en nota IESA.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www2.gemconsortium.org/economy-profiles/venezuela",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "c0c1c098daee523f23a61b17df69b817c8d44feeb220246db57426cd79305de4",
+      "consulta_utc": "2026-10-14T08:04:19.135903+00:00"
+    },
+    "citas_en_bloques": [
+      "B054"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      24
+    ],
+    "evidence_id": "E-gem",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R027",
+    "key": "lotus",
+    "texto_actual": "GReAT. (2026, 21 de abril). Lotus Wiper: una nueva amenaza para el sector energético y de servicios públicos. Securelist.",
+    "url_actual": "https://latam.securelist.com/lotus-wiper/100922/",
+    "tipo_publicacion": "informe técnico de proveedor",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Web original redirigida /tr/lotus-wiper/101458; introducción, análisis y conclusión",
+    "evidencia_resumen": "GReAT,21-04-2026; artefactos campaña venezolana de energía/servicios públicos, recuperación eliminada y destrucción. Origen en repositorio público y reconstrucción de cadena; víctimas/operador sin identificación pública. No demuestra vínculo con PDVSA.",
+    "acceso_original": {
+      "metodo": "web: lectura de página primaria redirigida; HTTP directo falló por conexión",
+      "url_recuperada": "https://latam.securelist.com/tr/lotus-wiper/101458/",
+      "http_url_citada": null,
+      "error_url_citada": "<urlopen error [Errno 54] Connection reset by peer>",
+      "sha256_original_recuperado": null,
+      "consulta_utc": "2026-10-14T08:04:19.208821+00:00"
+    },
+    "citas_en_bloques": [
+      "B039"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      24
+    ],
+    "evidence_id": "E-lotus",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R028",
+    "key": "heiding",
+    "texto_actual": "Heiding, F., Lermen, S., Kao, A., Mayrink Verdun, C., Schneier, B., & Vishwanath, A. (2026). Evaluating large language models’ ability to automate spear phishing. Expert Systems with Applications, 314, 131546.",
+    "url_actual": "https://doi.org/10.1016/j.eswa.2026.131546",
+    "tipo_publicacion": "artículo de revista; versión final depositada por coautor",
+    "estado": "original_y_metadatos_verificados_con_salvedad_APA",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "coinciden con ficha/portada/PDF recuperado",
+      "doi": "redirige a Elsevier/PII correcto; metadatosCrossref y PDFfinal coinciden; ScienceDirect403",
+      "url_editor": "original/editor comprobado",
+      "apa7": "añadir «Artículo» antes de131546: es identificador de artículo, no página"
+    },
+    "localizador_original": "Crossref; PDF final Elsevier depositado en schneier.com, resumen y método",
+    "evidencia_resumen": "Seis autores, Expert Systems with Applications314, artículo131546,2026. Final recibido/aceptado y DOI coincide. N=101; clics12%control,54%expertos,54%IA y56%IAasistida. Mide clics; no robo efectivo. PDF final recuperado en sitio del coautor; ScienceDirect403.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.schneier.com/wp-content/uploads/2026/02/Evaluating-Large-Language-Models-Ability-to-Automate.pdf",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "6ee15856d5f73b47287f0f554893216cc649163bc8d8b8cd33a478f74300d184",
+      "consulta_utc": "2026-10-14T08:12:03.855048+00:00"
+    },
+    "citas_en_bloques": [
+      "B075"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      24
+    ],
+    "evidence_id": "E-heiding",
+    "confianza": "alta",
+    "texto_completo_recuperado": "https://www.schneier.com/wp-content/uploads/2026/02/Evaluating-Large-Language-Models-Ability-to-Automate.pdf",
+    "hallazgo_ids": [
+      "H11"
+    ]
+  },
+  {
+    "reference_id": "R029",
+    "key": "iesa-curso",
+    "texto_actual": "Instituto de Estudios Superiores de Administración. (s. f.-a). Gestión de ciberseguridad y ciberresiliencia. Recuperado el 14 de octubre de 2026, de",
+    "url_actual": "https://www.iesa.edu.ve/amp/cursos-y-programas/cursos/gestion-de-ciberseguridad-y-ciberresiliencia",
+    "tipo_publicacion": "oferta formativa",
+    "estado": "original_recuperado_referencia_requiere_correccion",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "queda s.f. sin-a al fechar notaGEM"
+    },
+    "localizador_original": "Página del curso, contenidos y ficha",
+    "evidencia_resumen": "Curso Gestión de ciberseguridad y ciberresiliencia con orientación gerencial. Oferta publicada comprobada, sin inferir resultados; fecha de ejecución del curso no equivale a fecha de publicación de página.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.iesa.edu.ve/amp/cursos-y-programas/cursos/gestion-de-ciberseguridad-y-ciberresiliencia",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "abd02dd6b8f79f56fbee7aed87502f32f0909de3b99e8d113493882239bb6a4e",
+      "consulta_utc": "2026-10-14T08:04:20.735396+00:00"
+    },
+    "citas_en_bloques": [
+      "B065"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      24
+    ],
+    "evidence_id": "E-iesa-curso",
+    "confianza": "alta",
+    "hallazgo_ids": [
+      "H01"
+    ]
+  },
+  {
+    "reference_id": "R030",
+    "key": "iesa-gem",
+    "texto_actual": "Instituto de Estudios Superiores de Administración. (s. f.-b). IESA y UCAB presentan resultados del GEM 2025: Solo el 1,9% de los emprendimientos venezolanos sobrevive a la crisis y la inflación.",
+    "url_actual": "https://iesa.edu.ve/iesa-al-dia/iesa-presenta-resultados-del-gem-2025-solo-el-19-de-los-emprendimientos-venezolanos-sobrevive-a-la-crisis-y-la-inflacion",
+    "tipo_publicacion": "nota institucional sobre resultados de encuesta",
+    "estado": "original_recuperado_referencia_requiere_correccion",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "incorrecta: fecha visible18-03-2026, no s.f.-b",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "URLsinwww fallaTLS; usarwww",
+      "apa7": "cambiar fecha y suprimir sufijo s.f.-a del curso; ordenar IESA por fecha"
+    },
+    "localizador_original": "Página IESA www; fecha visible18mar2026; tablaTEA y metodología",
+    "evidencia_resumen": "IESA/UCAB presentan GEM2025,18-03-2026. TEA22,7/11,7/7,7. Título habla de supervivencia, pero EBO no mide cohortes. Publicación tiene fecha, contradice s.f.-b. URLsinwww fallaTLS; versiónwww recuperada.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.iesa.edu.ve/iesa-al-dia/iesa-presenta-resultados-del-gem-2025-solo-el-19-de-los-emprendimientos-venezolanos-sobrevive-a-la-crisis-y-la-inflacion",
+      "http_url_citada": null,
+      "error_url_citada": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'iesa.edu.ve'. (_ssl.c:1082)>",
+      "sha256_original_recuperado": "40a80d38d0aa6f6a8056166078d7020ab8210418dfc77958b5da21f72c062ef6",
+      "consulta_utc": "2026-10-14T08:06:11.790055+00:00"
+    },
+    "citas_en_bloques": [
+      "B005",
+      "B054"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      25
+    ],
+    "evidence_id": "E-iesa-gem",
+    "confianza": "alta",
+    "hallazgo_ids": [
+      "H01"
+    ]
+  },
+  {
+    "reference_id": "R031",
+    "key": "iesa-startups",
+    "texto_actual": "Instituto de Estudios Superiores de Administración. (2025). Programas Emprende y EmprendeTECH del IESA impulsan el ecosistema emprendedor venezolano.",
+    "url_actual": "https://www.iesa.edu.ve/iesa-al-dia/programas-emprende-y-emprendetech-del-iesa-impulsan-el-ecosistema-emprendedor-venezolano",
+    "tipo_publicacion": "nota institucional",
+    "estado": "original_recuperado_referencia_requiere_correccion",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "año correcto; añadir fecha completa14-04-2025 para nota web",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Página IESA, fecha visible14abr2025; hitos EmprendeTECH",
+    "evidencia_resumen": "34startups presentaron proyectos en DemoDays al inicio de2025. Fecha completa14-04-2025 visible y omitida en referencia. No censo nacional de startups.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.iesa.edu.ve/iesa-al-dia/programas-emprende-y-emprendetech-del-iesa-impulsan-el-ecosistema-emprendedor-venezolano",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "09328f2132524830d4d1d0b51a389d8ef09d11ccaa9e79b4ca433897f4f1b776",
+      "consulta_utc": "2026-10-14T08:04:21.416872+00:00"
+    },
+    "citas_en_bloques": [
+      "B054"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      25
+    ],
+    "evidence_id": "E-iesa-startups",
+    "confianza": "alta",
+    "hallazgo_ids": [
+      "H02"
+    ]
+  },
+  {
+    "reference_id": "R032",
+    "key": "itu",
+    "texto_actual": "International Telecommunication Union. (2024). Global cybersecurity index 2024 (5.ª ed.).",
+    "url_actual": "https://www.itu.int/en/ITU-D/Cybersecurity/Documents/GCIv5/2401416_1b_Global-Cybersecurity-Index-E.pdf",
+    "tipo_publicacion": "índice institucional",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "PDF p.69 impresa/p.78 física inspeccionada visualmente; metodología",
+    "evidencia_resumen": "VenezuelaT4Evolving. Cinco pilares15,01/4,56/12,23/4,69/3,93 sobre20; suma propia40,42/100. Legal y organizacional más altos. Compromisos2024; no auditoría de eficiencia2026.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.itu.int/en/ITU-D/Cybersecurity/Documents/GCIv5/2401416_1b_Global-Cybersecurity-Index-E.pdf",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "86c4857c74b30bb672332459bb1571cdebad371038b5ef3828fb983f1af5bf53",
+      "consulta_utc": "2026-10-14T08:04:21.844442+00:00"
+    },
+    "citas_en_bloques": [
+      "B058"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      25
+    ],
+    "evidence_id": "E-itu",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R033",
+    "key": "kaspersky-ransom",
+    "texto_actual": "Kaspersky. (2025, 6 de octubre). Ataques de ransomware superan 1,1 millones de intentos en América Latina.",
+    "url_actual": "https://latam.kaspersky.com/about/press-releases/ataques-de-ransomware-superan-11-millones-de-intentos-en-america-latina",
+    "tipo_publicacion": "nota de telemetría comercial",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "06-10-2025; primeros párrafos",
+    "evidencia_resumen": "Nota publica descensoregional7% y más1,1millones de intentos. Llama12meses a agosto2024–junio2025 (11meses inclusivos). Sin dato venezolano individual ni medición de daño.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://latam.kaspersky.com/about/press-releases/ataques-de-ransomware-superan-11-millones-de-intentos-en-america-latina",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "b9527c00b6563f4f0014c0ad72674726a4e8c9113614b1fadef39f9c94cdf53e",
+      "consulta_utc": "2026-10-14T08:04:22.090454+00:00"
+    },
+    "citas_en_bloques": [
+      "B048"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      25
+    ],
+    "evidence_id": "E-kaspersky-ransom",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R034",
+    "key": "ley",
+    "texto_actual": "Ley Especial contra los Delitos Informáticos. (2001). Gaceta Oficial de la República Bolivariana de Venezuela, 37.313 (30 de octubre de 2001). WIPO Lex.",
+    "url_actual": "https://www.wipo.int/wipolex/es/legislation/details/10223",
+    "tipo_publicacion": "texto normativo en repositorio institucional",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "WIPO texto íntegro HTML; arts.20–22 y32",
+    "evidencia_resumen": "Ley Especial contra Delitos Informáticos2001: datos/comunicaciones personales y revelación; texto HTML recuperado. La fecha de adopción/publicación30-10 no es entrada en vigor29-11; el informe no las confunde.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.wipo.int/wipolex/es/legislation/details/10223",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "5b44f5fdd016d1508bcccb53e6c89f4863b8cfbbbbfac96231ea4d48f1970a47",
+      "consulta_utc": "2026-10-14T08:04:22.196245+00:00"
+    },
+    "citas_en_bloques": [
+      "B069"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      25
+    ],
+    "evidence_id": "E-ley",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R035",
+    "key": "ncsc2025",
+    "texto_actual": "National Cyber Security Centre. (2025, 7 de mayo). Impact of AI on cyber threat from now to 2027.",
+    "url_actual": "https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027",
+    "tipo_publicacion": "evaluación prospectiva institucional",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Publicado07-05-2025; Key judgements; Assessment",
+    "evidencia_resumen": "Evaluación paraUK a2027: IA mejora reconocimiento, ingeniería social, explotación y puede ampliar brecha defensiva. Lenguaje probabilístico y controles condicionan exposición. No tasa venezolana ni evidencia de IA en casos locales.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "9444cdd4d47475f239fd0c2bb0d481eacad18a7ea643441a6e7f320447ec59e6",
+      "consulta_utc": "2026-10-14T08:04:23.240164+00:00"
+    },
+    "citas_en_bloques": [
+      "B073"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      25
+    ],
+    "evidence_id": "E-ncsc2025",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R036",
+    "key": "ncsc2026",
+    "texto_actual": "National Cyber Security Centre. (2026, 22 de junio). The AI shift in cyber risk: Why leaders must act now [Declaración conjunta de agencias Five Eyes].",
+    "url_actual": "https://www.ncsc.gov.uk/news/the-ai-shift-in-cyber-risk-why-leaders-must-act-now",
+    "tipo_publicacion": "declaración conjunta institucional",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Publicado22-06-2026; Practical actions; Use AI to strengthen defence",
+    "evidencia_resumen": "Declaración firmada por líderes de agencias FiveEyes, alojada NCSC. Prioriza superficie, parches, sistemaslegados, identidad, recuperación y beneficios IAdefensiva. Autor institucional anfitrión identifica declaración conjunta.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.ncsc.gov.uk/news/the-ai-shift-in-cyber-risk-why-leaders-must-act-now",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "a7785869b4c9ee2157aa5994f664237244897267f2f8ae8484e6b902bf53ccfc",
+      "consulta_utc": "2026-10-14T08:04:25.286138+00:00"
+    },
+    "citas_en_bloques": [
+      "B074"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      25
+    ],
+    "evidence_id": "E-ncsc2026",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R037",
+    "key": "nist",
+    "texto_actual": "National Institute of Standards and Technology. (2024). The NIST cybersecurity framework (CSF) 2.0 (NIST CSWP 29).",
+    "url_actual": "https://doi.org/10.6028/NIST.CSWP.29",
+    "tipo_publicacion": "marco técnico institucional",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "resuelve al documento/ficha correspondiente",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "PDF portada; sección2, seis funciones; Framework overview",
+    "evidencia_resumen": "CSF2.0, NISTCSWP29,26-02-2024, autor corporativo NIST en portada. Gobernar/identificar/proteger/detectar/responder/recuperar. Taxonomía adaptable; no certificación.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "3c31f46fee98cac0c4323453e5109291a213b4de7fef8c058af9bf67f717433c",
+      "consulta_utc": "2026-10-14T08:04:25.953670+00:00"
+    },
+    "citas_en_bloques": [
+      "B092"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      25
+    ],
+    "evidence_id": "E-nist",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R038",
+    "key": "owasp-llm",
+    "texto_actual": "OWASP Foundation. (s. f.). OWASP Top 10 for large language model applications. Recuperado el 14 de octubre de 2026, de",
+    "url_actual": "https://owasp.org/projects/top-10-for-large-language-model-applications",
+    "tipo_publicacion": "marco técnico comunitario",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Página proyecto; enlace versión2025 y Top10 GenAI",
+    "evidencia_resumen": "La página del proyecto remite a lista concreta; riesgos de inyección, datos sensibles y exceso de agencia deben enlazarse a versión2025 para precisión. Página dinámica s.f. aceptable como portada de proyecto.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://owasp.org/projects/top-10-for-large-language-model-applications",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "61d14432ec51304de1284f48ea6098b3fef63a56a9b4074009d428ff87791a55",
+      "consulta_utc": "2026-10-14T08:04:26.049661+00:00"
+    },
+    "citas_en_bloques": [
+      "B077"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      25
+    ],
+    "evidence_id": "E-owasp-llm",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R039",
+    "key": "owasp-api",
+    "texto_actual": "OWASP Foundation. (2023). API1:2023 broken object level authorization.",
+    "url_actual": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/",
+    "tipo_publicacion": "guía técnica comunitaria",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "API1:2023, Is the API vulnerable?; How to prevent",
+    "evidencia_resumen": "Broken Object Level Authorization exige comprobar acceso al objeto para cada usuario; autenticación por sí sola no basta. No constituye auditoría específica de Cashea.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "838060e500f0616879a90bc17077d23f9da72eb8946a53d959a46f8ed5c9249e",
+      "consulta_utc": "2026-10-14T08:04:26.200311+00:00"
+    },
+    "citas_en_bloques": [
+      "B029"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      25
+    ],
+    "evidence_id": "E-owasp-api",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R040",
+    "key": "pnud",
+    "texto_actual": "Programa de las Naciones Unidas para el Desarrollo. (2026, 11 de agosto). Desempeño macroeconómico de Venezuela: Primer semestre de 2026.",
+    "url_actual": "https://www.undp.org/es/venezuela/publicaciones/desempeno-macroeconomico-de-venezuela-primer-semestre-de-2026",
+    "tipo_publicacion": "nota institucional; recuperación parcial indexada",
+    "estado": "parcial_original_indexado_no_recuperado_directamente",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "fuente primaria solo indexada;403/timeout directo; contenido principal y fecha recuperados parcialmente",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Página primaria indexada,11-08-2026; Una economía en transformación; Perspectivas",
+    "evidencia_resumen": "Contenido de la página primaria recuperado por buscador durante auditoría: aperturaexternagradual y reformas hidrocarburos/minería, capitalprivado, fragilidades. Petición directa403/timeout y no PDForiginal; estado parcial de acceso, no certificado integral del reporte.",
+    "acceso_original": {
+      "metodo": "búsqueda web de página primaria; HTTP directo fallido",
+      "url_recuperada": "https://www.undp.org/es/venezuela/publicaciones/desempeno-macroeconomico-de-venezuela-primer-semestre-de-2026",
+      "http_url_citada": null,
+      "error_url_citada": "HTTP Error 403: Forbidden",
+      "sha256_original_recuperado": null,
+      "consulta_utc": "2026-10-14T08:04:26.752274+00:00"
+    },
+    "citas_en_bloques": [
+      "B005",
+      "B053"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      26
+    ],
+    "evidence_id": "E-pnud",
+    "confianza": "media",
+    "hallazgo_ids": [
+      "H08"
+    ]
+  },
+  {
+    "reference_id": "R041",
+    "key": "registro-pdvsa",
+    "texto_actual": "RegistroCiberVE. (2026a). Ciberataque reportado contra el sistema administrativo de PDVSA con impacto operativo en disputa. Recuperado el 14 de octubre de 2026, de",
+    "url_actual": "https://registrociberve.com/incidentes/BQ5j35c4hnNSKMOyYWFQU",
+    "tipo_publicacion": "ficha documental del registro",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "2026 como versión consultada necesita aclaración; SEOusa fechaevento, no publicacióneditorial verificable",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Ficha y fuentes; comunicado Telegram6099 recuperado",
+    "evidencia_resumen": "Ficha registra ataque administrativo comunicado15-12-2025 y disputa operativa. Telegram confirma versiónempresarial de continuidad; atribuciónUSA no evidenciaforense. Fuente del registro es secundaria para versionesmedios. FechaSEOcorresponde al evento, no publicacióneditorial comprobada.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://registrociberve.com/incidentes/BQ5j35c4hnNSKMOyYWFQU",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "3732affe5dd6972974a93deff8f08f98a8acaf85976a0dd521305a0d0d50749b",
+      "consulta_utc": "2026-10-14T08:04:26.809576+00:00"
+    },
+    "citas_en_bloques": [
+      "B035"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      26
+    ],
+    "evidence_id": "E-registro-pdvsa",
+    "confianza": "alta",
+    "hallazgo_ids": [
+      "H09"
+    ]
+  },
+  {
+    "reference_id": "R042",
+    "key": "registro-estadisticas",
+    "texto_actual": "RegistroCiberVE. (2026b). Estadísticas del registro [Conjunto de datos, extracción del 14 de octubre de 2026].",
+    "url_actual": "https://registrociberve.com/estadisticas/datos",
+    "tipo_publicacion": "conjunto de datos congelado",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "estadisticas-20261014.json; summary/byVector/bySeverity/sourceCoverage/impactSummary",
+    "evidencia_resumen": "Extracción congelada con SHAvalidado. 389/268/94/1760/691; vector331/severidad245; fuenteoficial49; categoríasyimpactos coinciden. Algunasvariables no reconstruibles desde listapaginada. No verdadforense certificada.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://registrociberve.com/estadisticas/datos",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "2385ee40e36ef54983871b9edcbffb7943170c3193692a75174f1988531bce25",
+      "consulta_utc": "2026-10-14T08:04:27.415275+00:00"
+    },
+    "citas_en_bloques": [
+      "B003",
+      "B016",
+      "B020",
+      "B023"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      26
+    ],
+    "evidence_id": "E-registro-estadisticas",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R043",
+    "key": "registro-cashea",
+    "texto_actual": "RegistroCiberVE. (2026c). Exfiltración confirmada de datos de Merchant Web de Cashea. Recuperado el 14 de octubre de 2026, de",
+    "url_actual": "https://registrociberve.com/incidentes/nx4NOkggZBo1YjurOQKWj",
+    "tipo_publicacion": "ficha documental del registro",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "2026 como versión consultada necesita aclaración; SEOusa fechaevento, no publicacióneditorial verificable",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Ficha; extracción congelada; informeCashea; postsX mayo",
+    "evidencia_resumen": "Ficha conserva reclamo79millones/46,5GB y republicaciónmayo. Informevíctima confirma exfiltración, no esosvolúmenes. Dospostsmonitor recuperados porFXTwitter muestran claims; no corpus filtrado descargado ni independencia de intrusiónnueva.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://registrociberve.com/incidentes/nx4NOkggZBo1YjurOQKWj",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "499ab321588f26893b489894e5615ea538ce49744e8a02fff93dc14956d6c3d0",
+      "consulta_utc": "2026-10-14T08:04:27.570121+00:00"
+    },
+    "citas_en_bloques": [
+      "B029"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      26
+    ],
+    "evidence_id": "E-registro-cashea",
+    "confianza": "alta",
+    "hallazgo_ids": [
+      "H09"
+    ]
+  },
+  {
+    "reference_id": "R044",
+    "key": "registro-yummy",
+    "texto_actual": "RegistroCiberVE. (2026d). Filtración limitada de nombres y fotos de unos 30.000 conductores de Yummy. Recuperado el 14 de octubre de 2026, de",
+    "url_actual": "https://registrociberve.com/incidentes/UacgPE1qSXFFVjeMZhRG0",
+    "tipo_publicacion": "ficha documental del registro; declaración primaria inicial",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "2026 como versión consultada necesita aclaración; SEOusa fechaevento, no publicacióneditorial verificable",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Ficha; postZavarce09-03-2026 porFXTwitter; aclaraciónno recuperada",
+    "evidencia_resumen": "Postprimario inicial recuperado: intento dirigido a nombres/fotos ~30.000, y exclusión de otroscampos. Aclaración posterior de filtraciónefectiva figura en registro/medios; permalinkprimarioexacto no recuperado en auditoría. Confirmación limitada indirecta, sin forense.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://registrociberve.com/incidentes/UacgPE1qSXFFVjeMZhRG0",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "ddb8dc28a2ae958f0265820d78140672eb526170d8c784ca8e57385909bcd944",
+      "consulta_utc": "2026-10-14T08:04:27.722007+00:00"
+    },
+    "citas_en_bloques": [
+      "B031"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      26
+    ],
+    "evidence_id": "E-registro-yummy",
+    "confianza": "alta",
+    "hallazgo_ids": [
+      "H07",
+      "H09"
+    ]
+  },
+  {
+    "reference_id": "R045",
+    "key": "registro-indice",
+    "texto_actual": "RegistroCiberVE. (2026e). Registro de incidentes [Conjunto de datos paginado, extracción del 14 de octubre de 2026].",
+    "url_actual": "https://registrociberve.com/api/incidents?show=60&page=1",
+    "tipo_publicacion": "conjunto de datos congelado",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "incidentes-p1–p7 y todos-20261014; manifiesto; códigoCOALESCE",
+    "evidencia_resumen": "389IDsúnicos, siete páginas60×6+29; años/sectores/tipos/severidad/fuentes recalculados. Ene–sep28/92. 266víctimasprimarias; endpoint268 incluye vinculacionesadicionales. 38descripciones alertan posible solapamiento/republicación; IDs no equivalen a incidentes únicos.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://registrociberve.com/api/incidents?show=60&page=1",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "4eec231c2eb3743aa568dffb5421dcd6f42465ac2661add2859656e9fb82c99d",
+      "consulta_utc": "2026-10-14T08:04:27.896609+00:00"
+    },
+    "citas_en_bloques": [
+      "B015",
+      "B017"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      26
+    ],
+    "evidence_id": "E-registro-indice",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R046",
+    "key": "ssdf",
+    "texto_actual": "Souppaya, M., Scarfone, K., & Dodson, D. (2022). Secure software development framework (SSDF) version 1.1: Recommendations for mitigating the risk of software vulnerabilities (NIST SP 800-218). National Institute of Standards and Technology.",
+    "url_actual": "https://doi.org/10.6028/NIST.SP.800-218",
+    "tipo_publicacion": "marco técnico institucional",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "resuelve al documento/ficha correspondiente",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "PDF portada, prácticas; DOI",
+    "evidencia_resumen": "Souppaya,Scarfone,Dodson; NISTSP800-218v1.1,2022. Prácticas desarrollo seguro para reducir vulnerabilidades; no certificación de cada empresa.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "617746e553a9e2da49bfbd4eef0dfc3094758a39b869314e4173ac36605cde22",
+      "consulta_utc": "2026-10-14T08:04:28.264750+00:00"
+    },
+    "citas_en_bloques": [
+      "B092"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      26
+    ],
+    "evidence_id": "E-ssdf",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R047",
+    "key": "spracklen",
+    "texto_actual": "Spracklen, J., Wijewickrama, R., Sakib, A. H. M. N., Maiti, A., Viswanath, B., & Jadliwala, M. (2025). We have a package for you! A comprehensive analysis of package hallucinations by code generating LLMs. En 34th USENIX Security Symposium (pp. 3687-3706). USENIX Association.",
+    "url_actual": "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen",
+    "tipo_publicacion": "conferencia científica con artículo completo",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "coinciden con ficha/portada/PDF recuperado",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Ficha/BibTeX; PDF pp.3687–3706, resumen/método",
+    "evidencia_resumen": "Seisautores, USENIXSecurity25. Dieciséismodelos,576.000muestrasPython/JS; paquetesalucinados y mitigaciones. Riesgo suministro potencial; no todasappsIA inseguras.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "57ab0ac444337de0ff562f1d4967c929508eab585c2b5d3603fe2e6120735386",
+      "consulta_utc": "2026-10-14T08:04:29.470848+00:00"
+    },
+    "citas_en_bloques": [
+      "B076"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      26
+    ],
+    "evidence_id": "E-spracklen",
+    "confianza": "alta",
+    "texto_completo_recuperado": "https://www.usenix.org/system/files/usenixsecurity25-spracklen.pdf",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R048",
+    "key": "torrealba",
+    "texto_actual": "Torrealba, M. (2024). Seguridad y computadoras: Un cambio de paradigma aún desconocido [Resumen de conferencia]. En A. Blanco-Dávila & J. Vera-Caripe (Eds.), Resúmenes de las Jornadas de Investigación y Extensión: Facultad de Ciencias 2024 (p. 197). Universidad Central de Venezuela.",
+    "url_actual": "https://noticiencias.ucv.ve/wp-content/uploads/2024/08/Libro-Resumenes-Ciencias-UCV-completo-portada.pdf",
+    "tipo_publicacion": "resumen de conferencia",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "coinciden con ficha/portada/PDF recuperado",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "PDF p.197impresa/p.200física; portada y créditos",
+    "evidencia_resumen": "M.Torrealba,USB; títuloSeguridad y computadoras: un cambio de paradigma aún desconocido. MemoriasCienciasUCV2024 editadasporA.Blanco-Dávila/J.Vera-Caripe. Es resumen, no artículoexperimental arbitrado.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://noticiencias.ucv.ve/wp-content/uploads/2024/08/Libro-Resumenes-Ciencias-UCV-completo-portada.pdf",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "4c7cb0febb18f8e112c38ef96ffa05db57cbc877e0f443b66563906f42a06ca6",
+      "consulta_utc": "2026-10-14T08:04:30.031289+00:00"
+    },
+    "citas_en_bloques": [
+      "B065"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      26
+    ],
+    "evidence_id": "E-torrealba",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R049",
+    "key": "ucv",
+    "texto_actual": "Universidad Central de Venezuela. (2026, 7 de mayo). Convocatoria a Concurso de Oposición de la Escuela de Computación, área de Ciberseguridad y Computación en la nube. Noticiencias.",
+    "url_actual": "https://noticiencias.ucv.ve/convocatoria-a-concurso-de-oposicion-de-la-escuela-de-computacion-area-de-ciberseguridad-y-computacion-en-la-nube/",
+    "tipo_publicacion": "convocatoria universitaria",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "Página y JSON-LD07-05-2026",
+    "evidencia_resumen": "Concurso oposición Computación,ciberseguridad/nube anunciado. Acredita convocatoria, no contratación ni egresados.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://noticiencias.ucv.ve/convocatoria-a-concurso-de-oposicion-de-la-escuela-de-computacion-area-de-ciberseguridad-y-computacion-en-la-nube/",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "77a1b6f99c1b9715b2e178a18744825578ac14717ca52c0bafa5ebc59dbb3164",
+      "consulta_utc": "2026-10-14T08:04:32.639694+00:00"
+    },
+    "citas_en_bloques": [
+      "B065"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      27
+    ],
+    "evidence_id": "E-ucv",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R050",
+    "key": "verizon",
+    "texto_actual": "Verizon. (2026). 2026 data breach investigations report.",
+    "url_actual": "https://www.verizon.com/business/resources/T1e0/reports/2026-dbir-data-breach-investigations-report.pdf",
+    "tipo_publicacion": "informe colaborativo institucional/comercial",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "PDF pp.5,77; AppendixA método; AppendixD selección",
+    "evidencia_resumen": "31.861incidentes/22.625brechas;145países; ventana principal01-11-2024–31-10-2025. Datos de colaboradores y sesgo de selección, gráficos conuniversosvariables. No probabilidad de que empresa venezolana sea víctima.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://www.verizon.com/business/resources/T1e0/reports/2026-dbir-data-breach-investigations-report.pdf",
+      "http_url_citada": 200,
+      "error_url_citada": null,
+      "sha256_original_recuperado": "4a2788bc5afb2ecd6dd8dbc8a32ae2b21dcf2517b36f0763560616ea1fc7241b",
+      "consulta_utc": "2026-10-14T08:04:32.685042+00:00"
+    },
+    "citas_en_bloques": [
+      "B078"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      27
+    ],
+    "evidence_id": "E-verizon",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  },
+  {
+    "reference_id": "R051",
+    "key": "vilchez",
+    "texto_actual": "Vílchez, O., & Amaya, A. (2026). Resiliencia en ciberseguridad: Evaluación del conocimiento operativo en especialistas de infraestructuras críticas de red. Telematique, 25(1), 62-69.",
+    "url_actual": "https://doi.org/10.36390/y5b7qp90",
+    "tipo_publicacion": "artículo de revista con arbitraje declarado; metadatos inconsistentes",
+    "estado": "original_recuperado_metadatos_editoriales_dudosos",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "coinciden con ficha/portada/PDF recuperado",
+      "doi": "impreso/citado por editor, pero resolución HTTP404 en auditoría; no afirmar DOI funcional",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "OJS4441 y4192; PDF25(1) pp.62–69, método65 y resultados66–67",
+    "evidencia_resumen": "Vílchez/Amaya; Telematique25(1),62–69,16-07-2026. 74informantes seleccionados; cuestionarioLikert, no prueba práctica documentada. Duplicado4192 en22(1)2023 publicado29-05-2026,DOI distinto. DOIcitado404; PDF completo recuperado. 8/74=10,8% se rotula10% (p.67), menor inconsistencia de redondeo.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://ojs.urbe.edu/index.php/telematique/es/article/download/4441/6988/9582",
+      "http_url_citada": null,
+      "error_url_citada": "HTTP Error 404: Not Found",
+      "sha256_original_recuperado": "35b6412f891a0b84639b467fcaf940a869ae1925c80fd629ae2882e56fa17025",
+      "consulta_utc": "2026-10-14T08:10:24.953686+00:00"
+    },
+    "citas_en_bloques": [
+      "B066"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      27
+    ],
+    "evidence_id": "E-vilchez",
+    "confianza": "media",
+    "texto_completo_recuperado": "https://ojs.urbe.edu/index.php/telematique/es/article/download/4441/6988/9582",
+    "duplicado_url": "https://ojs.urbe.edu/index.php/telematique/article/view/4192",
+    "hallazgo_ids": [
+      "H04",
+      "H06"
+    ]
+  },
+  {
+    "reference_id": "R052",
+    "key": "wef",
+    "texto_actual": "World Economic Forum. (2026). Global cybersecurity outlook 2026.",
+    "url_actual": "https://www.weforum.org/publications/global-cybersecurity-outlook-2026/",
+    "tipo_publicacion": "encuesta de percepciones institucional",
+    "estado": "verificada_con_original",
+    "campos": {
+      "autor": "coincide con firma/portada editorial",
+      "titulo": "coincide (capitalización de frase admisible)",
+      "fecha": "coincide con original",
+      "volumen_numero_paginas": "no aplica",
+      "doi": "no aplica",
+      "url_editor": "original/editor comprobado",
+      "apa7": "forma general adecuada; orden de citas se evalúa por separado"
+    },
+    "localizador_original": "PDF portada; Appendix: Methodology p.57",
+    "evidencia_resumen": "WEF encolaboraciónAccenture,enero2026. 804participantescalificados de92países tras filtro; percepciones ejecutivas y sesionescualitativas. No muestra representativa venezolana.",
+    "acceso_original": {
+      "metodo": "HTTP público y lectura de texto/PDF",
+      "url_recuperada": "https://reports.weforum.org/docs/WEF_Global_Cybersecurity_Outlook_2026.pdf",
+      "http_url_citada": null,
+      "error_url_citada": "HTTP Error 403: Forbidden",
+      "sha256_original_recuperado": "841a3a6aa054baec531c1870d4157727bdbfeb672227d78a29251c0ba59bf82c",
+      "consulta_utc": "2026-10-14T08:06:13.906145+00:00"
+    },
+    "citas_en_bloques": [
+      "B078"
+    ],
+    "paginas_pdf_referencia_verificadas": [
+      27
+    ],
+    "evidence_id": "E-wef",
+    "confianza": "alta",
+    "hallazgo_ids": []
+  }
+]

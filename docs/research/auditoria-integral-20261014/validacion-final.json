@@ -1,0 +1,26 @@
+{
+  "originales_sin_cambios": {
+    "docs/informes/informe-ciberseguridad-venezuela-2026.json": true,
+    "docs/informes/informe-ciberseguridad-venezuela-2026.html": true,
+    "docs/informes/informe-2026.ts": true,
+    "docs/informes/render-informe.py": true,
+    "docs/informes/render-informe.ts": true,
+    "docs/informes/referencias-apa7-2026.json": true,
+    "output/pdf/informe-ciberseguridad-venezuela-2026.pdf": true,
+    "output/informe-ciberseguridad-venezuela-2026.zip": true,
+    "docs/research/registro/manifest-20261014.json": true
+  },
+  "claim_ids_unicos": true,
+  "unidades_cubiertas": 166,
+  "unidades_faltantes": [],
+  "referencias52": true,
+  "referencias_sin_cita": [],
+  "citas_sin_referencia": [],
+  "hallazgos": 13,
+  "solo_archivos_auditoria_escritos": true,
+  "pdf_paginas": 27,
+  "pdf_revision_visual": "27páginas en hojasdecontacto; tablas estadísticas/glosario/gráfico y referencias; GCI/CONATEL inspeccionados a tamaño legible",
+  "limite_localizadores_pdf": "Fragmentos reformulados/tablas: contexto de unidad/fila explícito; nunca presentar como coincidencia literal un localizador contextual",
+  "git_apply_check_diff_propuesto": "aprobado, exit0; no aplicado",
+  "hallazgo_claim_id_correspondencia_semantica": "revisada; H10 usa unit_ids para grupos de citas y H12 campoQA externo"
+}
