@@ -73,13 +73,13 @@ function defaultLangForCountry(country: string): Lang {
 	return SPANISH_SPEAKING_COUNTRY_CODES.has(country) ? 'es' : 'en';
 }
 
-/** Whole pages that only change with a release: the home and the unfiltered statistics. */
+/** Whole pages that only change with a release: the home, the unfiltered statistics, and victims. */
 function isKept({ request, url, isDataRequest }: Parameters<Handle>[0]['event']) {
 	return (
 		usesEmbeddedDatabase() &&
 		request.method === 'GET' &&
 		!isDataRequest &&
-		['/', '/estadisticas'].includes(url.pathname) &&
+		['/', '/estadisticas', '/victimas'].includes(url.pathname) &&
 		['', '?lang=es', '?lang=en'].includes(url.search)
 	);
 }

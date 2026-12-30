@@ -1,8 +1,8 @@
 /**
- * Pages kept as they were rendered. The home and the unfiltered statistics are
- * the heaviest to draw and only change with a release, which starts a new
- * process, so each version is drawn once and visits that arrive together share
- * it. Only the nonce of the content policy is new in every answer.
+ * Pages kept as they were rendered. The home, the unfiltered statistics, and
+ * victims are the heaviest to draw and only change with a release, which starts
+ * a new process, so each version is drawn once and visits that arrive together
+ * share it. Only the nonce of the content policy is new in every answer.
  */
 type Page = { html: string[]; policy: string[]; headers: Headers };
 
