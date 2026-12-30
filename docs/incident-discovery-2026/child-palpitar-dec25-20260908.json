@@ -1,0 +1,42 @@
+{
+	"id": "palpitar-instagram-claim-2022-12-25",
+	"parent_id": "zyDNUoQJEOExpIjuG2rSY",
+	"victim_id": "fM1ULVP7vZ8I04b-OUZ6C",
+	"title_es": "Palpitar Trujillano reportó hackeo y eliminación de @palpitartrujillanoficial el 25 de diciembre de 2022; alcance técnico no confirmado",
+	"title_en": "Palpitar Trujillano reported the hacking and removal of @palpitartrujillanoficial on 25 December 2022; technical scope unconfirmed",
+	"description_es": "Palpitar Trujillano reportó que la cuenta de Instagram @palpitartrujillanoficial fue hackeada y dejó de aparecer en las búsquedas el 25 de diciembre de 2022; el comunicado oficial que documenta el hecho fue publicado el 26 de diciembre. Espacio Público e IPYS documentan la secuencia reportada. Estas fuentes sostienen la denuncia y la pérdida del canal, pero no establecen acceso no autorizado, método, credenciales comprometidas, telemetría de Meta, actor, datos afectados, acceso a sistemas internos ni duración. La suspensión de la cuenta principal del 10 de diciembre, las alegaciones separadas de los días 15 y 20 y el posible bloqueo DNS de Noticia y Punto son contexto separado, no hechos de este hijo.",
+	"description_en": "Palpitar Trujillano reported that the Instagram account @palpitartrujillanoficial was hacked and no longer appeared in searches on 25 December 2022; the official communiqué documenting the event was published on 26 December. Espacio Público and IPYS document the reported sequence. These sources support the allegation and reported channel loss, but do not establish unauthorized access, a method, compromised credentials, Meta telemetry, an actor, affected data, internal-system access or duration. The 10 December suspension of the main account, the separate allegations on 15 and 20 December, and the possible Noticia y Punto DNS blocking are separate context, not events in this child.",
+	"status": "pending_verification",
+	"reason_es": "insufficient_evidence: se conserva como una alegación específica de actividad no autorizada contra @palpitartrujillanoficial el 25 de diciembre de 2022, reportada por Palpitar Trujillano, Espacio Público e IPYS y formalizada en el comunicado de primera parte del 26 de diciembre. Las fuentes documentan que la cuenta fue reportada como hackeada y retirada de las búsquedas, pero no demuestran inicio de sesión no autorizado, método, credenciales comprometidas, telemetría de Meta, evidencia forense, datos afectados ni actor. La evidencia es insuficiente para incluirla como compromiso técnicamente confirmado, pero excluirla por completo descartaría una alegación concreta de pérdida de cuenta.",
+	"reason_en": "insufficient_evidence: retained as a specific allegation of unauthorized activity against @palpitartrujillanoficial on 25 December 2022, reported by Palpitar Trujillano, Espacio Público and IPYS and formalized in the 26 December first-party communiqué. The sources document that the account was reported hacked and removed from search, but do not establish an unauthorized login, method, compromised credentials, Meta telemetry, forensic evidence, affected data or an actor. The evidence is insufficient to include it as a technically confirmed compromise, but excluding it entirely would discard a concrete account-loss allegation.",
+	"date": "2022-12-25",
+	"report_date": "2022-12-26",
+	"official_date": "2022-12-26",
+	"date_confidence": "medium",
+	"category": "intrusions",
+	"subcategory": "unprivileged_account_compromise",
+	"class_source_id": "audit-row105-palpitar-x-1607472675877707779",
+	"impact_es": "Pérdida y retirada de las búsquedas reportadas para la cuenta de Instagram @palpitartrujillanoficial, con disponibilidad del canal social afectada según el comunicado de primera parte, pero sin medición técnica ni duración verificadas. Confidencialidad, integridad, datos, credenciales, personas, finanzas, sistemas internos, exfiltración y causa permanecen desconocidos o no establecidos.",
+	"official": true,
+	"sources": [
+		{
+			"id": "_pVmJzgTqSFFuQFkgtxvv",
+			"claim": "La entrevista de Espacio Público informa retrospectivamente que la última cuenta de Instagram creada por Palpitar Trujillano fue reportada como hackeada y retirada de las búsquedas el 25 de diciembre de 2022, dentro de la secuencia de pérdidas de cuentas alternativas.",
+			"purpose": "primary",
+			"limits": "Relato de la víctima recogido por una fuente periodística: no aporta logs de Meta, inicio de sesión, método, credenciales, artefacto forense, actor, datos accedidos o causa común. Solo se asigna el segmento del 25 de diciembre; la entrevista también menciona otros eventos que quedan fuera de este hijo. La reapertura del 2026-09-08 fue una comprobación de atomicidad, no una nueva auditoría de las ocho fuentes."
+		},
+		{
+			"id": "yBtkswIQ__YONf8FByYS0",
+			"claim": "El apartado de Palpitar en la alerta de IPYS Venezuela reporta la alegación del 25 de diciembre contra @palpitartrujillanoficial, identificada como la última cuenta creada por el medio y como parte de la secuencia de cuentas reportadas como eliminadas o hackeadas.",
+			"purpose": "primary",
+			"limits": "IPYS transmite la alegación institucional y no es Meta, el proveedor de la cuenta ni una fuente de telemetría; no prueba acceso, método, credenciales, actor, datos o una causa común. Solo se usa el segmento Palpitar del 25 de diciembre. La sección de Noticia y Punto y posible bloqueo DNS no es evidencia de este hijo."
+		},
+		{
+			"id": "audit-row105-palpitar-x-1607472675877707779",
+			"claim": "El comunicado oficial publicado por Palpitar Trujillano el 26 de diciembre de 2022 reporta que @palpitartrujillanoficial fue hackeada y retirada de las búsquedas el 25 de diciembre, y señala que otros canales de publicación permanecían activos.",
+			"purpose": "primary",
+			"limits": "Comunicado formal de la víctima: establece lo que Palpitar reportó, no acceso técnico, inicio de sesión no autorizado, credenciales comprometidas, confirmación de Meta, autoría común, compromiso interno ni exfiltración. La publicación, texto y comunicado adjunto fueron inspeccionados históricamente en Chromium el 2026-09-01 UTC; no se afirma disponibilidad actual ni una comprobación nueva."
+		}
+	],
+	"owner_packet": "docs/incident-discovery-2026/child-palpitar-dec25-20260908.md"
+}

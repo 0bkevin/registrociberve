@@ -1,0 +1,132 @@
+[
+	{
+		"id": "ZERY3QpFnFaM1xKZ0gt0x",
+		"status": "excluded",
+		"code": "duplicate_record",
+		"reason": "Duplicado de IbISe63LmwqifGSslOdws: las fuentes describen el mismo episodio de indisponibilidad de presidencia.gob.ve observado el 1 y 2 de agosto de 2024, sin evidencia de otro evento el 29 de agosto. Se excluye del conteo principal; se preservan la fila, sus fuentes y relaciones, sin eliminación ni fusión.",
+		"reason_en": "Duplicate of IbISe63LmwqifGSslOdws: the sources describe the same presidencia.gob.ve unavailability episode observed on 1 and 2 August 2024, with no evidence of another event on 29 August. Excluded from the main count; the record, sources and relationships are preserved without deletion or merging.",
+		"expected_sources": 4
+	},
+	{
+		"id": "ItKOkD4lOVEbH6puUooMj",
+		"status": "excluded",
+		"code": "duplicate_record",
+		"reason": "Duplicado de v42LSGfpbVEBlqV9138Mb: ambas filas describen el mismo reclamo de Cyber Hunters y la observación de indisponibilidad del sitio público cicpc.gob.ve el 2 de agosto de 2024. Se evita el doble conteo, preservando las fuentes y relaciones. No se afirma DDoS, acceso a intranet, fuga de datos ni un evento independiente del 17 de agosto.",
+		"reason_en": "Duplicate of v42LSGfpbVEBlqV9138Mb: both records describe the same Cyber Hunters claim and observation of unavailability of the public cicpc.gob.ve site on 2 August 2024. Excluded to prevent double-counting, with sources and relationships preserved. No DDoS, intranet access, data leak or separate 17 August event is established.",
+		"expected_sources": 3
+	},
+	{
+		"id": "IVfFcoFxxwxCkZ9zYcpSj",
+		"status": "pending_verification",
+		"code": "insufficient_evidence",
+		"expected_sources": 4,
+		"reason": "Anonymous Venezuela publicó el 10 de agosto de 2024 una alegación de caída de www.psuv.org.ve. El mensaje y dos imágenes del grupo Telegram documentan el reclamo, pero no verifican de forma independiente indisponibilidad, causalidad, duración, DDoS o desfiguración. Las demás fuentes aportan contexto o un reclamo distinto de extracción de base de datos. Se conserva separado de hAsK2KN8_jZWSVyXbT7bv: no hay evidencia suficiente para identificar ambos como un mismo evento.",
+		"reason_en": "Anonymous Venezuela published a claim that www.psuv.org.ve had been taken down on 10 August 2024. The message and two images in the Telegram group document the claim, but do not independently establish unavailability, causality, duration, DDoS or defacement. The other sources provide context or a different database-extraction allegation. Kept separate from hAsK2KN8_jZWSVyXbT7bv: the evidence is insufficient to identify both as the same event.",
+		"description": "El 10 de agosto de 2024, el canal Telegram Anonymous Venezuela publicó que www.psuv.org.ve había sido derribado por #CyberHuntersOp y #Anonymous. El grupo de mensajes incluye dos imágenes: una página del PSUV con marcas superpuestas y un panel de comprobación que muestra errores 403 y tiempos de espera agotados. Son imágenes aportadas por el canal, sin fecha de medición, autenticidad o reproducibilidad verificadas; no demuestran por sí solas caída, causalidad, DDoS o desfiguración. No se halló confirmación del PSUV ni duración corroborada. Las otras tres fuentes aportan contexto general o un reclamo distinto de extracción de base de datos de comienzos de agosto; no respaldan una desfiguración el 20 de agosto, los subdominios o el alias nel00d descritos originalmente. hAsK2KN8_jZWSVyXbT7bv representa el reporte del 4 de agosto sobre una supuesta extracción de base de datos, no este reclamo de disponibilidad del 10 de agosto. No hay prueba suficiente para fusionarlos.",
+		"description_en": "On 10 August 2024, the Anonymous Venezuela Telegram channel claimed that www.psuv.org.ve had been taken down by #CyberHuntersOp and #Anonymous. The message group includes two images: a PSUV page with overlaid marks and a check panel showing 403 errors and timeouts. These are channel-supplied images with unverified measurement time, authenticity and reproducibility; they do not by themselves establish downtime, causality, DDoS or defacement. No PSUV confirmation or corroborated duration was found. The other three sources provide general context or a different early-August database-extraction allegation; they do not support the originally described 20-August defacement, subdomains or nel00d alias. hAsK2KN8_jZWSVyXbT7bv represents the 4-August report of alleged database extraction, not this 10-August availability claim. There is insufficient evidence to merge them."
+	},
+	{
+		"id": "VNvbd-yqaglj6w9jKrcrN",
+		"status": "excluded",
+		"code": "no_incident_described",
+		"expected_sources": 3,
+		"reason": "El post exacto de @White_Hunters del 17 de agosto de 2024 sólo publica el dominio de BANFANB y un GIF genérico; no describe un ataque, caída, acceso no autorizado o impacto. Una afirmación anterior de Paginaweb.app no demuestra que este post describa un incidente. El registro BANFANB del 3 de agosto es contexto relacionado, no un duplicado demostrado. Se conserva la fila y toda su evidencia fuera del conteo principal.",
+		"reason_en": "The exact 17-August 2024 @White_Hunters post only publishes BANFANB’s domain and a generic GIF; it describes no attack, outage, unauthorized access or impact. An earlier Paginaweb.app assertion does not establish that this post describes an incident. The 3-August BANFANB record is related context, not a proven duplicate. The record and all its evidence remain outside the main count.",
+		"description": "El 17 de agosto de 2024, @White_Hunters publicó “Permisito señores” junto con el dominio de BANFANB y un GIF genérico. El post no afirma DDoS, caída, acceso, desfiguración ni impacto. Efecto Cocuyo informó que BANFANB figuraba en una lista previa de objetivos, pero verificó que su portal estaba funcional y no pudo determinar si alguna vez fue afectado. Paginaweb.app publicó afirmaciones amplias y especulativas sin artefacto ni fuente primaria. No se encontró confirmación oficial o técnica. El reclamo BANFANB del 3 de agosto pertenece a otra cadena de publicaciones; compartir objetivo y fuentes de contexto no demuestra un duplicado. Se conserva este post como procedencia excluida, sin fusión ni eliminación.",
+		"description_en": "On 17 August 2024, @White_Hunters published “Permisito señores” with BANFANB’s domain and a generic GIF. The post does not claim DDoS, downtime, access, defacement or impact. Efecto Cocuyo reported BANFANB in an earlier target list but found its portal operational and could not determine whether it had previously been affected. Paginaweb.app published broad speculative assertions without an artifact or primary source. No official or technical confirmation was found. The 3-August BANFANB allegation belongs to a different publication chain; sharing a target and contextual sources does not establish a duplicate. This post remains excluded provenance, without merging or deletion."
+	},
+	{
+		"id": "zyDNUoQJEOExpIjuG2rSY",
+		"status": "pending_verification",
+		"code": "insufficient_evidence",
+		"expected_sources": 8,
+		"reason": "Se conserva como alegación de hackeos contra cuentas alternativas de Instagram de Palpitar Trujillano en diciembre de 2022. El medio, Espacio Público e IPYS documentan la denuncia y las pérdidas de cuentas reportadas, pero no establecen acceso no autorizado, método, credenciales comprometidas ni autoría común. La suspensión inicial por Meta y los posibles bloqueos DNS de Noticia y Punto son hechos separados fuera de alcance; permanecen como contexto, no como fundamento de esta admisión pendiente.",
+		"reason_en": "Retained as an allegation of hacks against alternative Palpitar Trujillano Instagram accounts in December 2022. The outlet, Espacio Público and IPYS document the allegation and reported account losses, but do not establish unauthorized access, method, compromised credentials or common authorship. The initial Meta suspension and possible DNS blocking of Noticia y Punto are separate out-of-scope events; they remain as context, not grounds for this pending admission.",
+		"title": "Palpitar Trujillano reportó hackeos y pérdida de cuentas de Instagram (diciembre de 2022)",
+		"title_en": "Palpitar Trujillano reported hacks and loss of Instagram accounts (December 2022)",
+		"description": "Palpitar Trujillano reportó que varias cuentas alternativas de Instagram fueron hackeadas, eliminadas o dejaron de estar disponibles los días 15, 20 y 25 de diciembre de 2022. Las publicaciones y comunicados del medio, la entrevista de Espacio Público y el informe de IPYS documentan la denuncia y la secuencia reportada, pero no establecen acceso no autorizado, método, credenciales comprometidas, telemetría de Meta, datos internos afectados ni identidad de los responsables. Contexto separado fuera de alcance: Meta suspendió la cuenta principal tras denuncias de terceros el 10 de diciembre, e IPYS reportó posibles bloqueos DNS de noticiaypunto.com en redes de Cantv, Digitel y Movistar. No se infiere una operación o causa común.",
+		"description_en": "Palpitar Trujillano reported that alternative Instagram accounts were hacked, removed or became unavailable on 15, 20 and 25 December 2022. The outlet’s posts and statements, Espacio Público’s interview and IPYS’s report document the allegation and reported sequence, but do not establish unauthorized access, method, compromised credentials, Meta telemetry, affected internal data or the perpetrators’ identity. Separate out-of-scope context: Meta suspended the main account after third-party reports on 10 December, and IPYS reported possible DNS blocking of noticiaypunto.com on Cantv, Digitel and Movistar networks. No common operation or cause is inferred."
+	},
+	{
+		"id": "O740EjEPPUgOUv0LihwoI",
+		"status": "pending_verification",
+		"code": "insufficient_evidence",
+		"expected_sources": 6,
+		"reason": "Las fuentes contemporáneas describen una interrupción de canales de pago de Farmatodo el 27 de junio de 2024 y varios medios alegan hackeo. La contingencia operativa está reportada, pero no hay confirmación de Farmatodo, evidencia forense, acceso, ransomware o atribución verificable. El post asociado sólo pregunta si todo está bien; no reclama responsabilidad. Se conserva pendiente por evidencia cibernética insuficiente, sin afirmar Medusa, alcance nacional o afectación de datos.",
+		"reason_en": "Contemporary sources describe a Farmatodo payment-channel disruption on 27 June 2024, and several outlets allege hacking. The operational contingency is reported, but there is no Farmatodo confirmation, forensic evidence, access, ransomware or verifiable attribution. The associated post only asks whether everything is okay; it does not claim responsibility. Kept pending for insufficient cyber evidence, without asserting Medusa, nationwide scope or data impact."
+	},
+	{
+		"id": "6fGx1zfSylVhFQbf8ODGM",
+		"status": "pending_verification",
+		"code": "insufficient_evidence",
+		"expected_sources": 1,
+		"reason": "Anonymous Venezuela afirmó el 1 de agosto de 2024 que CyberHuntersOp había derribado app.venapp.com. La publicación documenta la alegación, pero su imagen muestra una respuesta Firebase «Invalid Dynamic Link», no una prueba de caída o DDoS. No hay medición independiente, telemetría, confirmación de VenApp ni causalidad demostrada. Se conserva pendiente por evidencia insuficiente, sin determinar que el reclamo sea falso.",
+		"reason_en": "Anonymous Venezuela claimed on 1 August 2024 that CyberHuntersOp had taken down app.venapp.com. The post documents the allegation, but its image shows a Firebase “Invalid Dynamic Link” response, not proof of downtime or DDoS. There is no independent measurement, telemetry, VenApp confirmation or demonstrated causality. Kept pending for insufficient evidence, without finding the claim false."
+	},
+	{
+		"id": "qkl4sB9dwLXkDRlrWlHfg",
+		"status": "pending_verification",
+		"code": "insufficient_evidence",
+		"expected_sources": 1,
+		"reason": "VenariX publicó una alegación específica de hackeo contra sisgeccom.org.ve. La única imagen muestra un bloqueo individual de Cloudflare, no acceso, alteración, exfiltración, DDoS ni indisponibilidad general. No se recuperó el reclamo original del supuesto actor ni confirmación de SISGECCOM, medición independiente o evidencia técnica. Se conserva la alegación pendiente de verificación, sin concluir que sea falsa.",
+		"reason_en": "VenariX published a specific hacking allegation against sisgeccom.org.ve. The sole image shows an individual Cloudflare visitor block, not access, alteration, exfiltration, DDoS or general unavailability. No original alleged-actor claim, SISGECCOM confirmation, independent measurement or technical evidence was recovered. The allegation remains pending verification, without a finding that it is false."
+	},
+	{
+		"id": "iDKUp2AqJZ74hN_hRyyTQ",
+		"status": "pending_verification",
+		"code": "insufficient_evidence",
+		"expected_sources": 2,
+		"reason": "CW+ publicó el 1 de agosto de 2024 un reporte de caída de Plataforma Patria atribuido a redes sociales no identificadas. No aporta una publicación primaria, captura del portal, medición independiente o confirmación de Patria. Sus imágenes y publicaciones incrustadas no respaldan este objetivo; la figura de Check Point sobre carteramovil.gob.ve corresponde a otro servicio. Se conserva el reclamo pendiente por evidencia insuficiente, sin afirmar caída, DDoS, acceso o afectación de datos.",
+		"reason_en": "On 1 August 2024, CW+ published a Plataforma Patria takedown report attributed to unidentified social media. It provides no primary post, portal capture, independent measurement or Patria confirmation. Its images and embedded posts do not support this target; Check Point’s carteramovil.gob.ve figure concerns a different service. The claim remains pending for insufficient evidence, without asserting downtime, DDoS, access or data impact."
+	},
+	{
+		"id": "auiyx7h1shYu4_2vVqrYG",
+		"status": "pending_verification",
+		"code": "insufficient_evidence",
+		"expected_sources": 2,
+		"reason": "VenariX publicó el 9 de agosto de 2024 una alegación de hackeo del INPC/BCV atribuida a Anonymous, sin reivindicación primaria, activo afectado identificado o evidencia técnica. La imagen adjunta corresponde al reclamo separado de GlorySec contra el BCV del 21 de abril; no demuestra el supuesto evento de agosto. El Estímulo no menciona este objetivo. Se conserva pendiente por evidencia insuficiente, sin afirmar DDoS, acceso, alteración o datos afectados ni inferir un duplicado.",
+		"reason_en": "On 9 August 2024, VenariX published an INPC/BCV hacking allegation attributed to Anonymous, without a primary claim, identified affected asset or technical evidence. The attached image concerns the separate 21-April GlorySec claim against BCV; it does not establish the alleged August event. El Estímulo does not mention this target. Kept pending for insufficient evidence, without asserting DDoS, access, alteration or affected data, or inferring a duplicate."
+	},
+	{
+		"id": "7jYdB8McRD6ph_fz_jilY",
+		"status": "pending_verification",
+		"code": "insufficient_evidence",
+		"expected_sources": 3,
+		"reason": "Radio Miraflores reproduce una mención ministerial del BCV dentro de una lista agregada de organismos presuntamente afectados por ciberataques. El problema concreto de pagos descrito corresponde al Banco de Venezuela, una entidad distinta. Las fuentes no establecen un evento técnico individual, fecha de ataque, método, actor o impacto específico del BCV. Se conserva pendiente por evidencia insuficiente; no se ha demostrado falsedad ni identidad con otro registro.",
+		"reason_en": "Radio Miraflores reproduces a ministerial mention of BCV in an aggregate list of organizations allegedly affected by cyberattacks. The concrete payment problem described concerns Banco de Venezuela, a different entity. The sources establish no discrete technical event, attack date, method, actor or BCV-specific impact. Kept pending for insufficient evidence; neither falsity nor identity with another record has been established."
+	},
+	{
+		"id": "rmgcCKxmUpw_legsLYCb9",
+		"status": "excluded",
+		"code": "no_incident_described",
+		"expected_sources": 1,
+		"reason": "Sólo queda un permalink atribuido a @AnonGTReloaded y una etiqueta local de supuesto DDoS contra tienda.movistar.com.ve. La tarjeta oficial de X vuelve a mostrar «Not found» en navegador; no se recuperó el texto, imagen o reclamo original ni corroboración independiente. No existe contenido de fuente recuperado que describa este incidente. Se conserva como procedencia excluida, sin concluir falsedad ni eliminar la fila o su URL.",
+		"reason_en": "Only a permalink attributed to @AnonGTReloaded and a local label for an alleged DDoS against tienda.movistar.com.ve remain. X’s official card again displays “Not found” in the browser; no original text, image, claim or independent corroboration was recovered. No recovered source content describes this incident. Retained as excluded provenance, without finding it false or deleting the record or URL."
+	},
+	{
+		"id": "I6-rrPUvtiMBpKpzf8IUp",
+		"status": "pending_verification",
+		"code": "insufficient_evidence",
+		"expected_sources": 2,
+		"reason": "Efecto Cocuyo reportó SAIME en una lista de objetivos y Check Point reprodujo una imagen que enumera subdominios de siic.saime.gob.ve con marcas X. Esto documenta una alegación de objetivo, no un ataque o impacto verificado. El portal estaba funcional en la comprobación periodística posterior, lo que no descarta una interrupción previa breve. Faltan mediciones independientes, evidencia técnica y atribución autenticada; se conserva pendiente, sin declarar falsa la alegación.",
+		"reason_en": "Efecto Cocuyo reported SAIME in a target list, and Check Point reproduced an image listing siic.saime.gob.ve subdomains with X marks. This documents a target allegation, not a verified attack or impact. The portal was functional during a later journalistic check, which does not rule out a brief earlier interruption. Independent measurements, technical evidence and authenticated attribution are missing; the claim remains pending, without declaring it false.",
+		"description": "Efecto Cocuyo reportó el 7 de agosto de 2024 que SAIME figuraba entre objetivos mencionados por cuentas que se presentaban como Anonymous durante #OpVenezuela. El portal estaba funcional cuando el medio lo comprobó, sin poder determinar si había sido afectado antes. El 13 de agosto, Check Point reprodujo en su Figura 2 una imagen identificada como AnonHuntersLatam que enumera subdominios de siic.saime.gob.ve con marcas X. La figura documenta el listado de objetivos; no autentica el reclamo original, el significado técnico de las marcas, medición, fecha de impacto, caída, acceso, DDoS, alteración o datos expuestos. El X general incrustado en Efecto Cocuyo no nombra SAIME. Se conserva pendiente por evidencia insuficiente; la comprobación posterior de funcionalidad no descarta una interrupción previa breve.",
+		"description_en": "On 7 August 2024, Efecto Cocuyo reported SAIME among targets mentioned by accounts presenting themselves as Anonymous during #OpVenezuela. The portal was functional when the outlet checked it, without establishing whether it had previously been affected. On 13 August, Check Point reproduced in Figure 2 an image labeled AnonHuntersLatam listing siic.saime.gob.ve subdomains with X marks. The figure documents the target list; it does not authenticate the original claim, the marks’ technical meaning, measurement, impact date, downtime, access, DDoS, alteration or exposed data. The general X post embedded by Efecto Cocuyo does not name SAIME. Kept pending for insufficient evidence; the later functional check does not rule out a brief earlier interruption."
+	},
+	{
+		"id": "tbguardians-antv-2017-07-31",
+		"status": "pending_verification",
+		"code": "insufficient_evidence",
+		"expected_sources": 4,
+		"reason": "PanAm Post incluyó ANTV entre portales presuntamente hackeados o inaccesibles el 31 de julio de 2017, sin dominio, captura, reclamo exacto del actor, medición o corroboración independiente. El Pitazo había documentado la web no operativa en diciembre de 2016; esa alternativa no prueba indisponibilidad continua ni descarta otro evento en 2017. Se conserva la alegación pendiente de verificación, sin confirmar ataque, causa, impacto o falsedad.",
+		"reason_en": "PanAm Post included ANTV among allegedly hacked or inaccessible portals on 31 July 2017, without a domain, capture, exact actor claim, measurement or independent corroboration. El Pitazo had documented the non-operational website in December 2016; that alternative does not prove continuous downtime or rule out another event in 2017. The allegation remains pending verification, without confirming attack, cause, impact or falsity."
+	},
+	{
+		"id": "h_NN8qpojaznBv2BaSF-Q",
+		"status": "excluded",
+		"code": "no_incident_described",
+		"expected_sources": 2,
+		"reason": "La URL de LeakBase conserva sólo el slug «14-m-venezuela-citizen-full-data»; el hilo original no fue recuperado y la página muestra la incautación del foro. El aviso del DOJ confirma esa operación, no la existencia, origen, autenticidad o impacto del supuesto conjunto venezolano. La fecha local es heredada y no una publicación comprobada. Sin contenido de fuente que describa el incidente, se conserva como procedencia excluida, sin declarar falso el reclamo desaparecido ni borrar evidencia.",
+		"reason_en": "The LeakBase URL preserves only the slug “14-m-venezuela-citizen-full-data”; the original thread was not recovered and the page shows the forum seizure. The DOJ notice confirms that operation, not the existence, origin, authenticity or impact of the alleged Venezuelan dataset. The local date is inherited, not a verified publication date. With no source content describing the incident, it remains excluded provenance, without declaring the vanished claim false or deleting evidence."
+	}
+]

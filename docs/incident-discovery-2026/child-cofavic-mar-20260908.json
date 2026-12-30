@@ -1,0 +1,55 @@
+{
+  "official_date": "2017-03-20",
+  "date_confidence": "high",
+  "category": "availability",
+  "subcategory": "website_outage_or_take_down",
+  "official": true,
+  "id": "cofavic-web-attack-2017-03-20",
+  "parent_id": "Fa_h1SB76ewehMBM1payZ",
+  "victim_id": "Yz4N0BjBXaELYh0K6-Xyx",
+  "title_es": "COFAVIC reportó un ataque contra su sitio web y una inhabilitación temporal el 20 de marzo de 2017",
+  "title_en": "COFAVIC reported an attack and temporary website unavailability on 20 March 2017",
+  "description_es": "El 20 de marzo de 2017, la cuenta oficial de COFAVIC informó de un ataque contra su sitio web, que quedó temporalmente inhabilitado y estaba en restauración. Front Line Defenders dijo que el personal no podía ver ni administrar el portal y recuperó el acceso administrativo tras aproximadamente cuatro horas con ayuda de especialistas. Una comunicación contemporánea de nueve ONG reportó la suspensión del portal durante varias horas y su retorno. Las cuatro horas no son una medición de la indisponibilidad pública. No se identificaron públicamente el método, operador, acceso a sistemas internos o impacto sobre datos.",
+  "description_en": "On 20 March 2017, COFAVIC’s official account reported an attack on its website, temporary unavailability and restoration work. Front Line Defenders said staff could neither view nor administer the portal and recovered administrative access after approximately four hours with specialist help. A contemporary communication from nine NGOs reported several hours of suspension and the portal’s return. Four hours is not a measurement of public downtime. No method, operator, internal-system access or data impact was publicly established.",
+  "status": "included",
+  "reason_es": "Episodio de marzo delimitado por la declaración de la víctima y una comunicación contemporánea de ONG. Se incluye el reporte de inhabilitación, no una confirmación técnica del método, actor o duración.",
+  "reason_en": "March episode bounded by the victim statement and a contemporary NGO communication. The reported unavailability is included, not technical confirmation of method, actor or duration.",
+  "date": "2017-03-20",
+  "report_date": "2017-03-20",
+  "class_source_id": "audit-src-cofavic-x-843907585304616960",
+  "impact_es": "Inhabilitación del portal y pérdida de acceso administrativo reportadas. Aproximadamente cuatro horas para recuperar el acceso administrativo, no tiempo medido de caída pública. Datos y acceso interno no establecidos.",
+  "availability_reported": true,
+  "sources": [
+    {
+      "id": "audit-src-cofavic-x-843907585304616960",
+      "claim": "COFAVIC reportó el 20 de marzo la inhabilitación temporal de su portal y trabajos de restauración.",
+      "purpose": "primary",
+      "limits": "Sin comprobación técnica independiente del método, actor o impacto; la inspección de la URL es la auditoría histórica conservada."
+    },
+    {
+      "id": "HxhqfQQJHdDKuG1goV4nY",
+      "claim": "FLD reportó pérdida de acceso al portal el 20 de marzo y recuperación administrativa tras unas cuatro horas.",
+      "purpose": "corroborating",
+      "limits": "Cuatro horas de recuperación administrativa, no medición de caída pública; excluir el episodio de diciembre."
+    },
+    {
+      "id": "JOVnywyXDZhpxPwwMmPe0",
+      "claim": "Versión inglesa del mismo relato de FLD sobre la pérdida y recuperación del acceso administrativo en marzo.",
+      "purpose": "context",
+      "limits": "Misma fuente institucional traducida; no confirmación independiente."
+    },
+    {
+      "id": "kkGf9hX6d_TlPDrjRnzKL",
+      "claim": "El cuerpo reproduce el aviso de COFAVIC del 20 de marzo y la inhabilitación temporal.",
+      "purpose": "corroborating",
+      "limits": "La fecha visible 15 de marzo precede al aviso citado: anomalía de publicación, no fecha del incidente."
+    },
+    {
+      "id": "audit-src-cofavic-joint-2017-03-21",
+      "claim": "Nueve ONG reportaron el 21 de marzo la suspensión durante varias horas del portal atacado el día anterior y su retorno.",
+      "purpose": "corroborating",
+      "limits": "Sin telemetría ni duración exacta; resguardar información no demuestra ausencia de exposición."
+    }
+  ],
+  "owner_packet": "docs/incident-discovery-2026/child-cofavic-mar-20260908.md"
+}

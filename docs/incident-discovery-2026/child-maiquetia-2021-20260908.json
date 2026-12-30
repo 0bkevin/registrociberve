@@ -1,0 +1,76 @@
+{
+	"id": "maiquetia-flight-screen-claim-2021-07-06",
+	"parent_id": "kntYvGJCHQ9uzqYrbLQaB",
+	"victim_id": "audit-row91-victim-iaim",
+	"title_es": "Se alegó una alteración de una pantalla de vuelos en Maiquetía; IAIM lo negó (6–7 de julio de 2021)",
+	"title_en": "An alteration of a Maiquetía flight-information screen was alleged; IAIM denied it (6–7 July 2021)",
+	"description_es": "El 6 de julio de 2021, notas contemporáneas atribuyeron a una pantalla de información de vuelos del Aeropuerto Internacional Simón Bolívar de Maiquetía la exhibición de «Maduro-Dictador» y «DEA». ObservatorioFN publicó la alegación el 7 de julio; su tarjeta histórica visible dijo que la había verificado con organismos de seguridad aeroportuaria. IAIM publicó el 8 de julio dos tarjetas oficiales: negó que sus pantallas hubieran sido hackeadas, afirmó que la imagen viral no pertenecía a su sistema de información de vuelos y mostró pantallas SINIV operativas la noche del 7 de julio. Las fechas se normalizan al calendario UTC del expediente; las horas mostradas en tarjetas y fotografías pueden ser locales y no autentican la hora de la ocurrencia. La evidencia deja abierta la contradicción: no confirma que la imagen corresponda a Maiquetía, ni método, acceso, autoría, duración, alteración de itinerarios, interrupción de vuelos, datos, credenciales, exfiltración o pérdida financiera. La negación y las fotografías de IAIM no se transfieren al hijo de Porlamar.",
+	"description_en": "On 6 July 2021, contemporaneous reports attributed the display of “Maduro-Dictador” and “DEA” to a flight-information screen at Simón Bolívar International Airport in Maiquetía. ObservatorioFN published the allegation on 7 July; its historically visible card said it had verified it with airport-security bodies. IAIM published two official cards on 8 July: it denied that its screens had been hacked, said the viral image did not belong to its flight-information system, and showed SINIV screens operating on the night of 7 July. Dates are normalized to the case file’s UTC calendar; times displayed on cards and photographs may be local and do not authenticate the occurrence time. The contradiction remains unresolved: the evidence does not confirm that the image came from Maiquetía, nor the method, access, authorship, duration, itinerary alteration, flight disruption, data, credentials, exfiltration or financial loss. IAIM’s denial and photographs are not transferred to the Porlamar child.",
+	"status": "pending_verification",
+	"reason_es": "insufficient_evidence: existe una alegación contemporánea específica sobre Maiquetía y una respuesta oficial de IAIM, pero las fuentes están en conflicto y no hay autenticación independiente de la imagen, registros técnicos, método ni impacto operativo. Se conserva como reclamo pendiente, no como alteración confirmada.",
+	"reason_en": "insufficient_evidence: a specific contemporaneous Maiquetía allegation and an official IAIM response exist, but the sources conflict and there is no independent authentication of the image, technical records, method or operational impact. It is retained as a pending claim, not a confirmed alteration.",
+	"date": "2021-07-06",
+	"report_date": "2021-07-07",
+	"official_date": "2021-07-08",
+	"date_confidence": "low",
+	"category": "information_content_security",
+	"subcategory": "unauthorised_modification_of_information",
+	"class_source_id": "audit-row91-x-ovfn-1412879092102230016",
+	"impact_es": "Exhibición temporal de mensajes en una pantalla de vuelos de Maiquetía alegada por fuentes contemporáneas, pero no autenticada frente a la negación oficial de IAIM. No se confirma cambio de itinerarios, interrupción de vuelos, duración, acceso a sistemas, datos, credenciales, exfiltración, pérdida financiera ni continuidad operacional; el actor permanece sin atribución técnica.",
+	"official": true,
+	"conflicts": [
+		"ObservatorioFN (@ObservatorioFN, tarjeta exacta visible del 7 de julio) afirmó que una pantalla de Maiquetía mostraba «Maduro-Dictador» y «DEA» y que organismos de seguridad lo habían confirmado; IAIM (@IAIM_VE, tarjetas exactas visibles a las 03:55 y 03:57 del 8 de julio) negó que sus pantallas estuvieran hackeadas, dijo que la imagen viral no correspondía a su sistema y mostró pantallas SINIV operativas.",
+		"Las fotografías de IAIM fijan el estado de las pantallas fotografiadas aproximadamente entre las 23:13 y 23:25 del 7 de julio, pero no prueban por sí solas operación continua durante todo el 6–7 de julio ni resuelven la procedencia de la imagen alegada."
+	],
+	"sources": [
+		{
+			"id": "bs_iZgqsmuQ1TpQRCp2rj",
+			"claim": "El Diario reporta alteraciones alegadas en Porlamar y Maiquetía, reproduce la publicación de ObservatorioFN y conserva el conflicto con la respuesta oficial de IAIM.",
+			"purpose": "corroborating",
+			"limits": "Síntesis periodística contemporánea que agrega reclamos, imagen y fuentes de terceros; no aporta logs, método ni procedencia autenticada de la imagen. Su mención de Porlamar no se transfiere a este hijo. La inspección y las imágenes corresponden a la auditoría histórica de Batch 89, no a acceso fresco."
+		},
+		{
+			"id": "audit-row91-x-ovfn-1412879092102230016",
+			"claim": "La tarjeta exacta visible de @ObservatorioFN, publicada el 7 de julio de 2021, afirma que una pantalla de información de vuelos de Maiquetía mostró «Maduro-Dictador» y «DEA» y que el hecho fue verificado con organismos de seguridad aeroportuaria.",
+			"purpose": "corroborating",
+			"limits": "La cuenta no identifica al personal consultado, no autentica la ubicación de la imagen ni publica logs; IAIM contradice la atribución de la imagen a su sistema. El timestamp visible se conserva históricamente y no se usa como hora probada de ocurrencia."
+		},
+		{
+			"id": "audit-row91-x-iaim-denial-1412983624652238848",
+			"claim": "La tarjeta oficial exacta de IAIM, visible el 8 de julio de 2021, niega que las pantallas de vuelos de su terminal estuvieran hackeadas y afirma que la imagen viral no correspondía a su sistema de información de vuelos; adjunta material marcado como falso y fotografías de pantallas SINIV.",
+			"purpose": "contradiction",
+			"limits": "Es evidencia primaria de la posición oficial de IAIM y del estado de las pantallas fotografiadas, pero no demuestra por sí sola que ninguna pantalla pudiera haber sido alterada antes. Las horas visibles de tarjeta/fotografía pueden ser locales; se mantienen como fechas UTC del expediente con incertidumbre de zona horaria."
+		},
+		{
+			"id": "audit-row91-x-iaim-operational-1412984181215334402",
+			"claim": "La tarjeta oficial exacta de IAIM, visible el 8 de julio de 2021, declara que las pantallas de información de vuelos estaban totalmente operativas y las cuatro fotografías muestran pantallas SINIV en funcionamiento a última hora del 7 de julio.",
+			"purpose": "contradiction",
+			"limits": "Las fotografías sólo establecen el estado aproximado de esas pantallas entre las 23:13 y 23:25 del 7 de julio; no prueban operación continua durante todo el 6–7 de julio, ausencia de otro dispositivo alterado ni inexistencia del reclamo. Hallazgo de la auditoría histórica, no verificación nueva."
+		},
+		{
+			"id": "audit-row91-x-teamhdp-1412448770860724229",
+			"claim": "Notas contemporáneas preservan que @ThePinguinHDP/TeamHDP reivindicó el contenido mostrado en Maiquetía.",
+			"purpose": "primary",
+			"limits": "La tarjeta exacta y su adjunto original no están disponibles: el embed oficial histórico devolvió «Not found». Sólo acredita la circulación del reclamo a través de terceros; no prueba que TeamHDP causara el hecho ni permite atribución técnica. Actor reclamante de baja confianza."
+		},
+		{
+			"id": "audit-row91-radiofe-denial-20210708",
+			"claim": "Radio Fe y Alegría Noticias documenta el conflicto directo entre la alegación de ObservatorioFN y la negación oficial de IAIM, y trata Porlamar como un evento similar separado.",
+			"purpose": "corroborating",
+			"limits": "Enmarca correctamente ambas posiciones, pero depende de las publicaciones y no resuelve técnicamente la autenticidad de la imagen, la ocurrencia, el método o el impacto. La página fue inspeccionada en la auditoría histórica de Batch 89."
+		},
+		{
+			"id": "8MT12tzLXaZZZzwVrntGc",
+			"claim": "La Nación reporta que una pantalla de información de vuelos de Maiquetía habría mostrado el mensaje, reproduce el URL/texto del reclamo de TeamHDP y la publicación de ObservatorioFN, e incorpora un mensaje interno no producido sobre sabotaje por Internet.",
+			"purpose": "corroborating",
+			"limits": "Cobertura basada en testigos y redes; no autentica lugar, acceso, operador, duración ni impacto y no aporta el mensaje interno como evidencia producida. La negación posterior de IAIM debe permanecer asociada."
+		},
+		{
+			"id": "8__fSmXZbAM7DCVwP2PTo",
+			"claim": "El Tiempo/El Nacional-GDA repite que las pantallas de Maiquetía habrían mostrado el mensaje durante minutos y menciona un caso similar en Porlamar.",
+			"purpose": "corroborating",
+			"limits": "Cobertura sindicada de la misma cadena ObservatorioFN/medios; no expone la tarjeta original, análisis forense, autenticación independiente de la imagen ni impacto operativo y omite la negación de IAIM. La duración «minutos» es una alegación, no una medición."
+		}
+	],
+	"owner_packet": "docs/incident-discovery-2026/child-maiquetia-2021-20260908.md"
+}

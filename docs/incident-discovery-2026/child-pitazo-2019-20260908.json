@@ -1,0 +1,36 @@
+{
+	"id": "el-pitazo-ddos-2019-09-30",
+	"parent_id": "5TNJ_DuGmxQY47w57QT0Q",
+	"victim_id": "BAGCEL0H0arT6PwC69k3q",
+	"title_es": "El Pitazo reportó un DDoS y dos días de indisponibilidad (30 de septiembre–2 de octubre de 2019)",
+	"title_en": "El Pitazo reported a DDoS and two days of unavailability (30 September–2 October 2019)",
+	"description_es": "IPYS/Voces del Sur reportó que el portal elpitazo.net sufrió un DDoS entre el 30 de septiembre y el 2 de octubre de 2019. El informe recoge que el director César Batiz dijo al equipo de monitoreo que el ataque consumió recursos del servidor y dejó la página fuera de línea durante dos días, y que desconocía el origen y la razón. RedesAyuda preservó la misma cadena de citación y describió una pérdida temporal de acceso. El episodio respalda un incidente reportado de disponibilidad contra un objetivo nombrado, pero no publica logs, telemetría, protocolo, causa, actor, acceso interno, exposición o pérdida de datos. El 2 de octubre es la fecha de reporte/publicación de IPYS y el límite reportado del episodio; no se usa como un segundo incidente.",
+	"description_en": "IPYS/Voces del Sur reported that the elpitazo.net portal suffered a DDoS between 30 September and 2 October 2019. The report records director César Batiz telling the monitoring team that the attack consumed server resources and left the page offline for two days, and that its origin and reason were unknown. RedesAyuda preserved the same citation chain and described a temporary loss of access. The episode supports a reported availability incident against a named target, but publishes no logs, telemetry, protocol, cause, actor, internal access, data exposure or loss. 2 October is IPYS's report/publication date and the reported endpoint of the episode; it is not a second incident.",
+	"status": "included",
+	"reason_es": "registry_criteria_met: reporte institucional específico de actividad maliciosa contra un portal identificado y de indisponibilidad concreta entre el 30 de septiembre y el 2 de octubre de 2019. El DDoS, la causa técnica, el actor y los datos afectados permanecen sin confirmación independiente.",
+	"reason_en": "registry_criteria_met: specific institutional report of malicious activity against an identified portal and concrete unavailability between 30 September and 2 October 2019. The DDoS, technical cause, actor and affected data remain independently unconfirmed.",
+	"date": "2019-09-30",
+	"report_date": "2019-10-02",
+	"official_date": null,
+	"date_confidence": "medium",
+	"category": "availability",
+	"subcategory": "distributed_denial_of_service",
+	"class_source_id": "audit-row85-voces-20191002",
+	"impact_es": "IPYS recoge que el ataque consumió recursos del servidor y dejó el portal de El Pitazo fuera de línea durante dos días dentro de la ventana 30 de septiembre–2 de octubre de 2019; RedesAyuda preserva una pérdida temporal de acceso. No hay medición pública de tráfico, logs, horas de inicio o recuperación, alcance de usuarios ni impacto confirmado sobre confidencialidad, integridad, credenciales, sistemas internos, datos, finanzas o exfiltración.",
+	"official": false,
+	"sources": [
+		{
+			"id": "audit-row85-voces-20191002",
+			"claim": "El informe de IPYS/Voces del Sur del 2 de octubre de 2019 reporta un DDoS contra elpitazo.net entre el 30 de septiembre y el 2 de octubre; César Batiz dijo que consumió recursos del servidor, dejó la página fuera de línea dos días y que origen y razón eran desconocidos.",
+			"purpose": "primary",
+			"limits": "Informe institucional basado en entrevista, sin logs, telemetría, medición independiente, protocolo, causa reproducible, hora exacta de inicio o recuperación, actor, acceso interno o impacto de datos. La imagen genérica de El Pitazo no es evidencia técnica. La inspección completa pertenece a la auditoría histórica del 31 de agosto de 2026; no se presenta una comprobación nueva."
+		},
+		{
+			"id": "audit-row85-redesayuda-20200821",
+			"claim": "Las páginas 39–40 del informe anual de RedesAyuda preservan la cadena de IPYS sobre el DDoS de El Pitazo del 30 de septiembre al 2 de octubre de 2019 y describen una pérdida temporal de acceso.",
+			"purpose": "dependent",
+			"limits": "Informe anual posterior dependiente de IPYS para este episodio; no aporta telemetría independiente, causa, duración más precisa, actor ni datos afectados. La cadena de citación no prueba un segundo evento. PDF, metadatos y páginas relevantes fueron inspeccionados históricamente el 31 de agosto de 2026; no se repitió la investigación."
+		}
+	],
+	"owner_packet": "docs/incident-discovery-2026/child-pitazo-2019-20260908.md"
+}

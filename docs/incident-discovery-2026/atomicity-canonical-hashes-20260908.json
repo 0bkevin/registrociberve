@@ -1,0 +1,121 @@
+{
+  "database": "incident_registry_atomicity_20260908_test",
+  "objects": [
+    {
+      "name": "attackers",
+      "sha256": "e563757704f4e07c7c6a19e173da1db6d98c28a4f65dd702c6f45f671aa00455"
+    },
+    {
+      "name": "incident_attackers",
+      "sha256": "52d6c1c2bdf7c566b304648ef7f359d27c6be936f75daae8ebd70528fb1f5c47"
+    },
+    {
+      "name": "incident_chronology_events",
+      "sha256": "957b659ca1d646a574f767a389062b2f22e6be194fe8643b508b293efa8b8aa0"
+    },
+    {
+      "name": "incident_classifications",
+      "sha256": "38beff8318effd3451bd09f461b488e9e76e2f6b844c0268ee97166d7b3374f2"
+    },
+    {
+      "name": "incident_date_summaries",
+      "sha256": "e50bbe8e878981ce6c2bd3150a3d6d8c36dbbf5ca45f8c1de76af2eadbd7131c"
+    },
+    {
+      "name": "incident_evidence_sources",
+      "sha256": "22e4aea9b9371e4a0fa96f73a60c7ea23c50e924f157e2d4d5777774de47b10e"
+    },
+    {
+      "name": "incident_impacts",
+      "sha256": "268aec27aa48f0b835aaaa66b1f4a4fe619213fc8d261d916732426f47a93a69"
+    },
+    {
+      "name": "incident_severity_assessments",
+      "sha256": "198c021ff6feb8760be8366f8e6e097eccc796d209d6d42187ce4cc723766c17"
+    },
+    {
+      "name": "incident_submissions",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "name": "incident_vectors",
+      "sha256": "5b443cc41c4c8fa3535d1175602025e4189a59585995eef2250df75106d2506e"
+    },
+    {
+      "name": "incident_verifications",
+      "sha256": "21e1d812c5e9da26865f35146322d7481e543cafe207c5d8ac9dc8a4fea169a1"
+    },
+    {
+      "name": "incident_victims",
+      "sha256": "d5b773de031868147c47dc242c1540676f68a8e9ca8d4fab98ba7ed47cd3e3d8"
+    },
+    {
+      "name": "incidents",
+      "sha256": "7bf4a720c7f9a18aada9584e9a64ebfdc80f9bf07bc5571bc7fc7eda0695d15b"
+    },
+    {
+      "name": "record_correction_reports",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "name": "record_translations",
+      "sha256": "0d1ac87fd475be05a30de50f46b38eea18991eb91ef63c5e0144c6d14bd0df89"
+    },
+    {
+      "name": "victims",
+      "sha256": "644a9bcf3aa32fc0e26d06f0b64ca4413ef83ff442f65e06d18b027422660163"
+    },
+    {
+      "name": "main_registry_incidents",
+      "sha256": "4cd06e2104f360cbdd9a1b8c0be937ce9dc23a81e00b0df4fe51f39fe50e62d5"
+    },
+    {
+      "name": "registry_incident_attackers",
+      "sha256": "59e52f4ac2a0c1e0fb4afa87d1b8446a59de3966fc218a456402e72a46166247"
+    },
+    {
+      "name": "registry_incident_chronology_events",
+      "sha256": "7790f8f9a2455513a4decf104c6cc87ce44da52ee15497f63afece86bbf6d943"
+    },
+    {
+      "name": "registry_incident_classifications",
+      "sha256": "9543502b23329e64f7e96c44c229947294701a0fe76ef28186f2b064aa2b2003"
+    },
+    {
+      "name": "registry_incident_date_summaries",
+      "sha256": "60d50428e3e60c69db2eb9149f47947a5efd6687f3481f86574149ccfd30b89c"
+    },
+    {
+      "name": "registry_incident_evidence_sources",
+      "sha256": "61277686ed101a6242efe7e38322f027d07c65828a3c8c6c94a4ba9004ca8640"
+    },
+    {
+      "name": "registry_incident_impacts",
+      "sha256": "301a963bfb0f190eb7e4b8a8d68795002ab548433ac0877a46ee9802dad86be7"
+    },
+    {
+      "name": "registry_incident_primary_classifications",
+      "sha256": "4362f8549559e5cec88b714e8af50cde6d000018b2c9826b98ca92658728485c"
+    },
+    {
+      "name": "registry_incident_primary_vectors",
+      "sha256": "186ee1cfbb54d0ec8d0023f0c64b6d610737c954be1335c491da992b3797ad8b"
+    },
+    {
+      "name": "registry_incident_severity_assessments",
+      "sha256": "de6355d77086c7d16280f0aa9de82ec31ed23df7a02c5bd196cc4bf9f1d933c7"
+    },
+    {
+      "name": "registry_incident_vectors",
+      "sha256": "2d712ddaf58bb86780af80d21d3a8e185eb77e92720697035ce6da8bbee30c12"
+    },
+    {
+      "name": "registry_incident_verifications",
+      "sha256": "0828079e574cf1067336fd55bab9f1f9cbd7d7d81c246e988db8e6d1329aeee3"
+    },
+    {
+      "name": "registry_incident_victims",
+      "sha256": "63ada9079479da7d9229f9bfbf2703d7843706105ab2009a6f442d103601e0c5"
+    }
+  ]
+}

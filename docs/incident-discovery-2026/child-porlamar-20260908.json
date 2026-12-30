@@ -1,0 +1,60 @@
+{
+	"id": "porlamar-flight-screen-claim-2021-07-06",
+	"parent_id": "kntYvGJCHQ9uzqYrbLQaB",
+	"victim_id": "nC0ZFy2iCxUKEgsDJJPfF",
+	"title_es": "Se reportó una alteración de contenido en pantallas de vuelos del aeropuerto Santiago Mariño de Porlamar (6 de julio de 2021)",
+	"title_en": "A content alteration was reported on flight-information screens at Porlamar's Santiago Mariño airport (6 July 2021)",
+	"description_es": "El 6 de julio de 2021 se reportó una alteración de contenido en pantallas de información de vuelos del Aeropuerto Internacional Santiago Mariño de Porlamar, operado por BAER, con mensajes políticos. El Diario, Últimas Noticias y El Carabobeño describieron la alegación y reportaron, con base en fuentes judiciales, la detención de Humberto Félix Aviso Salazar y una orden contra Gerardo José Gil Dam por su presunta participación; Efecto Cocuyo informó en diciembre sobre la liberación de tres acusados con condiciones distintas. Radio Fe y Alegría y El Tiempo mencionan Porlamar como un evento similar dentro de una cobertura más amplia, sin aportar prueba técnica independiente. La evidencia sostiene un incidente reportado de modificación de contenido, no un método, acceso, autoría, culpabilidad, duración, afectación de vuelos, datos, credenciales o interrupción confirmados. La reivindicación conservada en el padre se refiere a Maiquetía y no se atribuye a Porlamar.",
+	"description_en": "On 6 July 2021, a content alteration was reported on flight-information screens at BAER-operated Santiago Mariño International Airport in Porlamar, displaying political messages. El Diario, Últimas Noticias and El Carabobeño described the allegation and, citing judicial sources, reported Humberto Félix Aviso Salazar's detention and an arrest order for Gerardo José Gil Dam over alleged participation; Efecto Cocuyo later reported the release of three accused people under different conditions. Radio Fe y Alegría and El Tiempo mention Porlamar as a similar event in broader airport coverage, without independent technical proof. The evidence supports a reported content-modification incident, not a confirmed method, access, author, guilt, duration, flight impact, data or credential impact, or service disruption. The claim preserved in the parent concerns Maiquetía and is not attributed to Porlamar.",
+	"status": "included",
+	"reason_es": "registry_criteria_met: reporte contemporáneo y específico de una alteración de contenido en pantallas de información de vuelos de BAER/Santiago Mariño de Porlamar, con seguimiento judicial publicado el 8 de julio y seguimiento posterior. Se registra como alegación reportada; no se confirman acceso técnico, método, autoría, culpabilidad, duración, afectación de vuelos, datos, credenciales ni interrupción.",
+	"reason_en": "registry_criteria_met: contemporaneous, target-specific reporting of a content alteration on BAER/Santiago Mariño flight-information screens, with judicial follow-up published on 8 July and later follow-up. It is recorded as a reported allegation; technical access, method, authorship, guilt, duration, flight impact, data, credentials and disruption are not established.",
+	"date": "2021-07-06",
+	"report_date": "2021-07-08",
+	"official_date": null,
+	"date_confidence": "medium",
+	"category": "information_content_security",
+	"subcategory": "unauthorised_modification_of_information",
+	"class_source_id": "bs_iZgqsmuQ1TpQRCp2rj",
+	"impact_es": "Se reportó la exhibición temporal de mensajes políticos en pantallas de información de vuelos de Santiago Mariño de Porlamar, lo que acota el posible impacto a la integridad del contenido visible. No se confirmó duración, cambio de itinerarios, afectación o interrupción de vuelos, indisponibilidad, acceso a sistemas, datos, credenciales, exfiltración, personas ni pérdida financiera.",
+	"official": false,
+	"sources": [
+		{
+			"id": "bs_iZgqsmuQ1TpQRCp2rj",
+			"claim": "El artículo de El Diario, visible el 8 de julio de 2021, reporta una alteración de pantallas en Porlamar el 6 de julio y recoge el seguimiento judicial de la detención de Humberto Félix Aviso Salazar y la orden contra Gerardo José Gil Dam.",
+			"purpose": "primary",
+			"limits": "Es una síntesis periodística secundaria que agrega reportes del Observatorio, mensajes reenviados, una reivindicación y una fuente judicial; su conclusión es corroboración a nivel de reporte. No publica logs ni autentica la procedencia de la imagen, y no demuestra método, acceso, autoría, culpabilidad, duración, vuelos, datos o interrupción. La página y sus imágenes fueron inspeccionadas en la auditoría histórica del 1 de septiembre de 2026; no se reclama una comprobación nueva."
+		},
+		{
+			"id": "audit-row91-ultimasnoticias-20210708",
+			"claim": "La página 16 del PDF impreso de Últimas Noticias del 8 de julio de 2021 informa, citando fuentes judiciales no identificadas, la detención por SEBIN de Humberto Félix Aviso Salazar por presunta participación en la alteración de pantallas de Porlamar y una orden de aprehensión contra Gerardo José Gil Dam.",
+			"purpose": "corroborating",
+			"limits": "El PDF reporta una acusación y una orden, no un expediente público, sentencia, análisis forense o registro técnico. No prueba que una persona detenida causara la alteración, su culpabilidad, la identidad de TeamHDP, método, duración, afectación de vuelos, datos o interrupción. La mención de Maiquetía es un caso similar y no se transfiere a este hijo. El PDF completo y la página 16 fueron inspeccionados históricamente el 1 de septiembre de 2026."
+		},
+		{
+			"id": "xkJUkJ4KqBmGAQodylvnZ",
+			"claim": "El Carabobeño, visible el 8 de julio de 2021, individualiza Porlamar y reporta que SEBIN detuvo a Humberto Félix Aviso Salazar por la presunta intervención de las pantallas de información de vuelos de Santiago Mariño y que existía una orden contra Gerardo José Gil Dam.",
+			"purpose": "corroborating",
+			"limits": "Es un reporte secundario basado en fuentes judiciales; no prueba que el detenido causara la alteración, culpabilidad, acceso técnico, método, autoría, duración, afectación de vuelos, datos o interrupción. El artículo muestra una imagen alegada sin procedencia independiente; el seguimiento posterior informa la liberación de tres acusados. La página y su imagen fueron inspeccionadas en la auditoría histórica del 1 de septiembre de 2026."
+		},
+		{
+			"id": "audit-row91-efectococuyo-release-20211211",
+			"claim": "Efecto Cocuyo, visible el 11 de diciembre de 2021, informa la liberación de Humberto Aviño, César Boada y Auremys Graterol en el caso de las pantallas de Porlamar; describe libertad plena para dos y régimen de presentación para Aviño.",
+			"purpose": "timeline",
+			"limits": "Es seguimiento judicial secundario y no reproduce una sentencia ni evidencia técnica; la liberación y sus condiciones no resuelven la ocurrencia, identidad del operador, autoría, culpabilidad, método, duración, vuelos, datos o interrupción. La variación de nombres entre reportes se conserva como aparece en la fuente y no se usa para afirmar identidad adicional. La página y su imagen fueron inspeccionadas históricamente el 1 de septiembre de 2026."
+		},
+		{
+			"id": "audit-row91-radiofe-denial-20210708",
+			"claim": "Radio Fe y Alegría Noticias, visible el 8 de julio de 2021, encuadra el conflicto entre el reporte de Maiquetía y la negación de IAIM y menciona la detención de Porlamar como un evento similar separado.",
+			"purpose": "context",
+			"limits": "La mención de Porlamar es contextual dentro de una nota centrada en Maiquetía; no aporta una observación directa, fuente judicial adicional, imagen autenticada, logs o resolución técnica. No prueba método, acceso, autoría, culpabilidad, duración, vuelos, datos o interrupción. La página y los elementos expuestos fueron inspeccionados históricamente el 1 de septiembre de 2026."
+		},
+		{
+			"id": "8__fSmXZbAM7DCVwP2PTo",
+			"claim": "El Tiempo, visible el 9 de julio de 2021 y acreditado en el cuerpo a El Nacional-Venezuela/GDA, repite que Maiquetía habría mostrado el mensaje y menciona una situación similar reportada en Porlamar.",
+			"purpose": "context",
+			"limits": "Es cobertura sindicada de la misma cadena de El Nacional/Observatorio y omite la negación posterior de IAIM; no aporta una fuente técnica o judicial independiente ni autentica imagen, lugar, acceso, autoría, duración, vuelos, datos o interrupción. Su fecha del 9 de julio no adelanta la fecha pública del hijo. La página y su imagen fueron inspeccionadas históricamente el 1 de septiembre de 2026."
+		}
+	],
+	"owner_packet": "docs/incident-discovery-2026/child-porlamar-20260908.md"
+}

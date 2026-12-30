@@ -1,0 +1,42 @@
+{
+	"id": "palpitar-instagram-claim-2022-12-15",
+	"parent_id": "zyDNUoQJEOExpIjuG2rSY",
+	"victim_id": "fM1ULVP7vZ8I04b-OUZ6C",
+	"title_es": "Palpitar Trujillano reportó hackeo y eliminación de @palpitartrujillano1 el 15 de diciembre de 2022; alcance técnico no confirmado",
+	"title_en": "Palpitar Trujillano reported the hacking and removal of @palpitartrujillano1 on 15 December 2022; technical scope unconfirmed",
+	"description_es": "Palpitar Trujillano reportó que la cuenta alternativa @palpitartrujillano1, formada a partir de una cuenta de Palpitar Merideño, fue hackeada y eliminada “de raíz” el 15 de diciembre de 2022. Espacio Público e IPYS documentan la secuencia reportada y un post de primera parte del 15 de diciembre dirige a otra cuenta alternativa. Estas fuentes sostienen la denuncia y la pérdida del canal, pero no establecen acceso no autorizado, método, credenciales comprometidas, telemetría de Meta, actor, datos afectados, acceso a sistemas internos ni duración. La suspensión de la cuenta principal del 10 de diciembre y las alegaciones separadas de los días 20 y 25 son contexto del registro agregado, no hechos de este hijo.",
+	"description_en": "Palpitar Trujillano reported that the alternative account @palpitartrujillano1, formed from a Palpitar Merideño account, was hacked and removed “completely” on 15 December 2022. Espacio Público and IPYS document the reported sequence, and a first-party post on 15 December directs the audience to another alternative account. These sources support the allegation and reported channel loss, but do not establish unauthorized access, a method, compromised credentials, Meta telemetry, an actor, affected data, internal-system access or duration. The 10 December suspension of the main account and the separate allegations on 20 and 25 December are aggregate-record context, not events in this child.",
+	"status": "pending_verification",
+	"reason_es": "Se conserva como una alegación específica de actividad no autorizada contra @palpitartrujillano1, reportada por Palpitar Trujillano, Espacio Público e IPYS para el 15 de diciembre de 2022. Las fuentes documentan la denuncia de hackeo y eliminación de la cuenta, pero no demuestran inicio de sesión no autorizado, método, credenciales comprometidas, telemetría de Meta, evidencia forense, datos afectados ni actor. La evidencia es insuficiente para incluirla como compromiso técnicamente confirmado, pero excluirla por completo descartaría una alegación concreta de pérdida de cuenta.",
+	"reason_en": "Retained as a specific allegation of unauthorized activity against @palpitartrujillano1, reported by Palpitar Trujillano, Espacio Público and IPYS for 15 December 2022. The sources document the reported hacking and removal of the account, but do not establish an unauthorized login, method, compromised credentials, Meta telemetry, forensic evidence, affected data or an actor. The evidence is insufficient to include it as a technically confirmed compromise, but excluding it entirely would discard a concrete account-loss allegation.",
+	"date": "2022-12-15",
+	"report_date": "2022-12-15",
+	"official_date": null,
+	"date_confidence": "medium",
+	"category": "intrusions",
+	"subcategory": "unprivileged_account_compromise",
+	"class_source_id": "_pVmJzgTqSFFuQFkgtxvv",
+	"impact_es": "Pérdida y eliminación reportadas de la cuenta alternativa de Instagram @palpitartrujillano1, con disponibilidad del canal social afectada según el relato, pero sin medición técnica ni duración verificadas. Confidencialidad, integridad, datos, credenciales, personas, finanzas, sistemas internos, exfiltración y causa permanecen desconocidos o no establecidos.",
+	"official": false,
+	"sources": [
+		{
+			"id": "_pVmJzgTqSFFuQFkgtxvv",
+			"claim": "La entrevista de Espacio Público informó retrospectivamente que una cuenta de Palpitar Merideño fue convertida en “Palpitar Trujillano 1” y que esa primera cuenta alternativa fue reportada como hackeada y eliminada el 15 de diciembre de 2022; IPYS aporta la forma exacta del handle @palpitartrujillano1.",
+			"purpose": "primary",
+			"limits": "Relato de la víctima recogido por una fuente periodística: no aporta logs de Meta, inicio de sesión, método, credenciales, artefacto forense, actor, datos accedidos o causa común. La comprobación de atomicidad no es una nueva auditoría de las ocho fuentes."
+		},
+		{
+			"id": "yBtkswIQ__YONf8FByYS0",
+			"claim": "El apartado de Palpitar del alerta de IPYS Venezuela nombra @palpitartrujillano1 dentro de la secuencia de cuentas reportadas como eliminadas o hackeadas en diciembre de 2022, correspondiente al episodio del 15 de diciembre.",
+			"purpose": "primary",
+			"limits": "IPYS reporta la denuncia y no es Meta, el proveedor de la cuenta ni una fuente de telemetría; no prueba acceso, método, credenciales, actor, datos o una causa común. Su sección sobre Noticia y Punto y bloqueo DNS no es evidencia de este hijo."
+		},
+		{
+			"id": "audit-row105-palpitar-x-1603560741398880256",
+			"claim": "El post de primera parte de Palpitar Trujillano del 15 de diciembre de 2022 dirige a @palpitartrujillanooficial, documentando el canal de reemplazo posterior a la pérdida reportada de @palpitartrujillano1.",
+			"purpose": "timeline",
+			"limits": "El post y su material adjunto documentan aftermath/reemplazo, no demuestran por sí solos el hackeo, la eliminación, un inicio de sesión no autorizado, el mecanismo, credenciales, actor o datos. La revisión visual corresponde a la auditoría histórica del 1 de septiembre de 2026; no se hace una afirmación de acceso fresco."
+		}
+	],
+	"owner_packet": "docs/incident-discovery-2026/child-palpitar-dec15-20260908.md"
+}

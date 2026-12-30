@@ -1,0 +1,280 @@
+{
+	"review_date": "2026-09-08",
+	"baseline_dump": "local-dumps/prod-full-dump.followups-final-20260908.dump",
+	"baseline_sha256": "4d7b4a275e19eece1e892276a355b753545c7bd37a1acf71a60bcdf0a3a46801",
+	"scope": "360-record inventory screen plus targeted historical-evidence reconciliation; not a fresh360-source audit or clearance of unflagged records",
+	"database_changed": false,
+	"release_ready": false,
+	"issues": [
+		{
+			"incident_id": "Fa_h1SB76ewehMBM1payZ",
+			"label": "COFAVIC, 2016/2017",
+			"finding": "split_supported",
+			"rationale": "Two specifically reported episodes: 20 December 2016 and 20 March 2017. Preserve separate evidential strength.",
+			"owner_packet": "atomic-cofavic-20260908.md",
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "ouYF7Tgq8eNV7ELw2xNY7",
+			"label": "Conviasa, August 2024",
+			"finding": "split_supported",
+			"rationale": "Initial 2-August report and explicitly new 11-August report; later recovery is not a third event.",
+			"owner_packet": "atomic-conviasa-20260908.md",
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "zyDNUoQJEOExpIjuG2rSY",
+			"label": "Palpitar, December 2022",
+			"finding": "split_supported",
+			"rationale": "Three successor-account allegations on 15/20/25 December, all pending; Meta suspension and ISP filtering are context only.",
+			"owner_packet": "atomic-palpitar-20260908.md",
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "5TNJ_DuGmxQY47w57QT0Q",
+			"label": "Freedom House media aggregate, 2019/2020",
+			"finding": "aggregate_requires_resolution",
+			"rationale": "Several outlets and separate dates; July El Pitazo chronology conflicts must be resolved before any child insertion.",
+			"owner_packet": "atomic-freedomhouse-20260908.md",
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "rdn-whatsapp-phishing-2023-07-21",
+			"label": "Four media WhatsApp alerts, 2023",
+			"finding": "split_proposal",
+			"rationale": "RDN21July, Correo del Caroni14August, Radio Fe y Alegria14August, QPEV16August; shared method is not proof of one event.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "tCJ7XuydwX_ysN_I_Eg8c",
+			"label": "N33 campaign, 2011/2012",
+			"finding": "campaign_parent_overlap",
+			"rationale": "Campaign parent overlaps six named child records; it must not be counted as an additional atomic incident.",
+			"owner_packet": "atomic-n33-20260908.md",
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "tAywzFCALYrs94_kFuqHZ",
+			"label": "#OpVenezuela, 2014",
+			"finding": "campaign_aggregate",
+			"rationale": "Multiple website claims/61-site official statistic, not one atomic event. PSUV account takeover already separate.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "_Sv247H41DZLCE3n6F8l6",
+			"label": "Packrat regional campaign",
+			"finding": "campaign_aggregate",
+			"rationale": "Multi-year regional research, no individually identified Venezuelan compromise; do not fabricate victims or incident dates.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "vnNnWMyZEUs-2cdl6WPkO",
+			"label": "Bandidos/Bandook campaign",
+			"finding": "campaign_aggregate",
+			"rationale": "Telemetry detections across unnamed organizations are neither unique victims nor one incident.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "A01ZZ1ybmAzWdvwCA1GjZ",
+			"label": "GlorySec 50-site claim",
+			"finding": "campaign_parent_overlap",
+			"rationale": "Aggregate includes Tu Ticket target-specific record 2bhI3LRJ6nTy07BbhPWuI; do not count parent plus child as separate events.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "LAnRXIoRdrXP4aAWAreyh",
+			"label": "GlorySec 100-company USB claim",
+			"finding": "campaign_parent_overlap",
+			"rationale": "Aggregate related to King Bike YvNY4Ytg7xzP5-S27OeHl; no evidence for 100 independent incidents.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "T9lpRuxr4raFg57LPuaoA",
+			"label": "Los Ciberandinos phishing operation",
+			"finding": "campaign_aggregate",
+			"rationale": "Multi-month phishing/fraud operation against unnamed individuals, not one BDV/Patria infrastructure intrusion.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "n33-luis-carlos-diaz-twitter-2011-09",
+			"label": "Luis Carlos Diaz repeated N33 intrusions",
+			"finding": "undelimited_series",
+			"rationale": "CPJ says several times over a year; exact number and individual boundaries not established.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "MrCwXMMNRaaUBHlX8KWno",
+			"label": "CONATEL portal reports",
+			"finding": "boundary_unresolved",
+			"rationale": "2-Aug observation,4-Aug conatel claim,13-Aug conatelenlinea claim; no demonstrated continuous event.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "z1UOTv9AWk0dA6BlG_-sY",
+			"label": "MPPRIJP claim and criminal-records outage",
+			"finding": "unlinked_context",
+			"rationale": "2-Aug claim uses inconsistent domains;4-Aug criminal-records service outage has no demonstrated causal link. Do not make outage a new cyberattack.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "kntYvGJCHQ9uzqYrbLQaB",
+			"label": "Porlamar and Maiquetia screens",
+			"finding": "separate_target_assessments_required",
+			"rationale": "Different operators; Maiquetia expressly denied, Porlamar separate allegations. Do not transfer evidence or denial between airports.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "y3gqgb0mfajM5DddGQAF4",
+			"label": "Hecatombe SAIME/SAREN/border claim",
+			"finding": "multi_origin_release_claim",
+			"rationale": "One actor publication alleges several origins; neither one demonstrated intrusion nor proof of three separate breaches.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "bM7j28catjesPY-EESLxi",
+			"label": "31-institution payroll claim",
+			"finding": "multi_origin_release_claim",
+			"rationale": "One claimed combined dataset, extraction source unknown; do not create31incidents from organization names.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "tu67M26YKuaan8PUYVc5t",
+			"label": "Education/Defense/Health payroll claim",
+			"finding": "multi_origin_release_claim",
+			"rationale": "One claimed API/export publication; independent system identity and individual incident boundaries unresolved.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "rPyrjUP4sQsDUrxICc576",
+			"label": "FANB400GB September2025",
+			"finding": "possible_republication",
+			"rationale": "Possible update/overlap with January420GB and Milicia; neither shared actor nor different post date resolves data/event identity.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "XkeMKxe-WacUJAUTbJGry",
+			"label": "FANB420GB January2026",
+			"finding": "possible_republication",
+			"rationale": "Owner reconciliation of earlier contrary overlap notes; no forced duplicate or separate-intrusion finding.",
+			"owner_packet": "atomic-fanb-20260908.md",
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "bGTC2o7fJirGLxWk_LbO4",
+			"label": "Milicia October2025",
+			"finding": "possible_subset",
+			"rationale": "Existing verification explicitly flags possible overlap with FANB publications; no complete dataset identity available.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "QiWTnt3SIbbREle1aoa5r",
+			"label": "VTV August2024",
+			"finding": "boundary_unresolved",
+			"rationale": "1-Aug and8-Aug point-in-time reports do not establish a continuous outage or independent attack boundaries.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "4XKtXAr3gHUFGizbrZLXs",
+			"label": "MINHVI10/11August2024",
+			"finding": "unlinked_context",
+			"rationale": "Second post targets misspelled hostname and shows unrelated LaIguana artifact; narrow primary event and retain contextual limitations.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "jij-WkePpLZNm6fcbuDmE",
+			"label": "CANTV postelection official claims",
+			"finding": "aggregate_requires_resolution",
+			"rationale": "Multiple technical allegations and unnamed-telco telemetry on different dates; cannot assign unnamed telemetry to CANTV.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "7jYdB8McRD6ph_fz_jilY",
+			"label": "BCV aggregate August2024",
+			"finding": "undelimited_series",
+			"rationale": "Already pending; institutional list does not identify a discrete BCV event.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "el-pitazo-whatsapp-phishing-2023-05-26",
+			"label": "El Pitazo WhatsApp attempts2023",
+			"finding": "boundary_unresolved",
+			"rationale": "Several attempted contacts over26May–6June; do not equate one impersonated brand with one account compromise or invent individual recipients.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "lEYcKC9qiUkcrX7Fg-uky",
+			"label": "CFG15/16August2024",
+			"finding": "boundary_unresolved",
+			"rationale": "Official statement names two days but no continuity, cessation or separate mechanisms; do not split automatically.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "AdGPxFaW1lzp3ODk2XZFQ",
+			"label": "BNCJuly2025 outage/ransomware allegation",
+			"finding": "possible_republication",
+			"rationale": "Distinct reported observation from2026listing, but no evidence proving unrelated underlying compromises; preserve uncertainty.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		},
+		{
+			"incident_id": "ZIJpwH6ybmc9xcCj7aE3s",
+			"label": "BNCQilinApril2026 listing",
+			"finding": "possible_republication",
+			"rationale": "Later publication cannot by date alone establish new breach; shared2025source is explicitly context.",
+			"owner_packet": null,
+			"implementation_status": "not_applied",
+			"release_hold": true
+		}
+	]
+}
