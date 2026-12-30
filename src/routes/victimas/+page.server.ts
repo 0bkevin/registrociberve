@@ -1,8 +1,10 @@
 import { error } from '@sveltejs/kit';
 
 import { createDb, dbSql as sql } from '$lib/server/db';
+import { oncePerSnapshot } from '$lib/server/db/once';
 import { loadEntityLinks } from '$lib/server/entity-links';
 import { fieldRef, translateRefs } from '$lib/server/translation';
+import type { Lang } from '$lib/ui';
 
 import type { PageServerLoad } from './$types';
 
@@ -31,7 +33,7 @@ type VictimRow = {
 	logo_path: string | null;
 };
 
-export const load: PageServerLoad = async ({ locals, platform }) => {
+async function loadVictims(lang: Lang, platform?: App.Platform | null) {
 	const connection = createDb(platform);
 
 	try {
@@ -91,7 +93,7 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 		`);
 
 		await translateRefs(
-			locals.lang,
+			lang,
 			victims.flatMap((victim) => [
 				fieldRef(victim, 'industry', {
 					context: 'Affected organization industry',
@@ -118,4 +120,8 @@ export const load: PageServerLoad = async ({ locals, platform }) => {
 	} finally {
 		await connection.sql.end({ timeout: 1 });
 	}
-};
+}
+
+const victims = oncePerSnapshot(loadVictims);
+
+export const load: PageServerLoad = async ({ locals, platform }) => victims(locals.lang, platform);
