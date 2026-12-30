@@ -101,6 +101,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 	const render = () =>
 		resolve(event, {
+			// The text font comes with the styles, so the first paint already uses it.
+			preload: ({ type, path }) => type === 'js' || type === 'css' || (type === 'font' && path.includes('inter-latin-wght')),
 			transformPageChunk: ({ html }) =>
 				html.replace('%ciber.lang%', lang).replace('%ciber.theme%', theme === 'dark' ? 'dark' : '')
 		});

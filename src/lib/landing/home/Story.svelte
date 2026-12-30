@@ -339,12 +339,14 @@
 	let sy = new Float32Array(0);
 	let idelay = new Float32Array(0);
 	let moveStart = 0;
-	let introStart = -1;
+	/** Milliseconds of the dots' entrance shown so far; -1 before it starts. */
+	let intro = -1;
 	let placed = false;
 	let res: ReturnType<typeof colorResolver> | null = null;
 
 	const MOVE = 820;
 	const SPREAD = 240;
+	const INTRO = 1300;
 	const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
 	const easeOut = (k: number) => 1 - (1 - k) ** 3;
 	const clamp01 = (k: number) => (k < 0 ? 0 : k > 1 ? 1 : k);
@@ -432,13 +434,14 @@
 		word = w;
 		for (let i = 0; i < N; i++) {
 			const p = w.points[i];
-			sx[i] = p.x + (Math.random() - 0.5) * w.r * 3;
-			sy[i] = p.y + (Math.random() - 0.5) * w.r * 5;
-			idelay[i] = (p.x / Math.max(1, w.w)) * 600 + Math.random() * 90;
+			// Each dot keeps its own scatter, so measuring again mid-entrance moves none.
+			sx[i] = p.x + (jx[i] / 160) * w.r * 3;
+			sy[i] = p.y + (jy[i] / 70) * w.r * 5;
+			idelay[i] = (p.x / Math.max(1, w.w)) * 600 + (jx[i] / 160 + 0.5) * 90;
 		}
 		if (first) {
-			introStart = reduced ? -1e9 : performance.now() + 60;
-			wordReady = true;
+			intro = reduced ? INTRO : 0;
+			wordReady = reduced;
 		}
 		wake();
 	}
@@ -572,8 +575,14 @@
 			let busy =
 				now < awakeUntil ||
 				tt !== goal ||
-				now - moveStart < MOVE + SPREAD + 60 ||
-				(introStart > 0 && now - introStart < 1400);
+				now - moveStart < MOVE + SPREAD + 60;
+			// The entrance advances by frames shown, not by the clock: a phone still
+			// busy loading holds it instead of skipping to its end.
+			if (intro >= 0 && intro < INTRO) {
+				if (intro > 0) wordReady = true;
+				intro += dt;
+				busy = true;
+			}
 			lens.k += ((lens.on ? 1 : 0) - lens.k) * toward(lens.on ? 110 : 160);
 			lens.x += (lens.tx - lens.x) * toward(60);
 			lens.y += (lens.ty - lens.y) * toward(60);
@@ -637,7 +646,7 @@
 					let wy = 0;
 					let ia = 1;
 					if (hasWord) {
-						const ik = introStart < 0 ? 1 : easeOut(clamp01((now - introStart - idelay[i]) / 460));
+						const ik = easeOut(clamp01((intro - idelay[i]) / 460));
 						const p = word!.points[i];
 						const lx = sx[i] + (p.x - sx[i]) * ik - hw;
 						const ly = sy[i] + (p.y - sy[i]) * ik - hh;

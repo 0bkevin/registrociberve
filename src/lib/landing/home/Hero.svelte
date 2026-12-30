@@ -252,6 +252,15 @@
 			animation-delay: var(--d);
 		}
 	}
+	/*
+	 * On phones the text is there from the first paint and only the dots enter:
+	 * a page still loading would freeze a fade halfway.
+	 */
+	@media (max-width: 767px), (pointer: coarse) and (max-width: 1023px) {
+		.rise {
+			animation: none;
+		}
+	}
 	@media (prefers-reduced-motion: reduce) {
 		.ink {
 			transition: none;

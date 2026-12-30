@@ -3,6 +3,16 @@
 @import "shadcn-svelte/tailwind.css";
 @import "@fontsource-variable/inter";
 
+/* Arial at Inter's size, so a font that arrives late does not move the text. */
+@font-face {
+	font-family: 'Inter Fallback';
+	src: local('Arial');
+	ascent-override: 90.49%;
+	descent-override: 22.56%;
+	line-gap-override: 0%;
+	size-adjust: 107.06%;
+}
+
 @custom-variant dark (&:is(.dark *));
 /*
  * Phones and upright tablets, where the home is read by scrolling: its data
@@ -160,7 +170,7 @@
 }
 
 @theme inline {
-	--font-sans: 'Inter Variable', sans-serif;
+	--font-sans: 'Inter Variable', 'Inter Fallback', sans-serif;
 	--color-brand: var(--brand);
 	/* Drenched-hero palette (constant across themes) */
 	--color-hero: var(--hero);
