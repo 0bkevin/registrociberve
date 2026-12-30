@@ -91,7 +91,7 @@
 	</ul>
 
 	<div
-		class="plot relative mt-6"
+		class="plot relative mt-6 scroll-only:pointer-events-none"
 		role="img"
 		aria-label="{text.t24}: {share(h24, in2024.length)} {text.l24}. {text.t26}: {share(cAfter, after.length)} {text.l26}."
 		bind:clientWidth={W}

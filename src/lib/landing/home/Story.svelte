@@ -922,7 +922,7 @@
 						bind:this={boxEl}
 						bind:clientWidth={W}
 						bind:clientHeight={H}
-						class="box relative min-h-0 lg:mt-2 lg:flex-1 {hover?.where === 'chart' ? 'cursor-pointer' : ''}"
+						class="box relative min-h-0 scroll-only:pointer-events-none scroll-only:**:pointer-events-none lg:mt-2 lg:flex-1 {hover?.where === 'chart' ? 'cursor-pointer' : ''}"
 						role="img"
 						aria-label={ariaFor(step)}
 						onpointermove={pickChart}

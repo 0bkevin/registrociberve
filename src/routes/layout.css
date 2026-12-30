@@ -4,6 +4,15 @@
 @import "@fontsource-variable/inter";
 
 @custom-variant dark (&:is(.dark *));
+/*
+ * Phones and upright tablets, where the home is read by scrolling: its data
+ * takes no taps, so a thumb on its way down never opens a record.
+ */
+@custom-variant scroll-only {
+	@media (max-width: 767px), (pointer: coarse) and (max-width: 1023px) {
+		@slot;
+	}
+}
 
 /*
  * RegistroCiberVE design tokens (see DESIGN.md).

@@ -54,7 +54,7 @@
 	let hot = $state<{ lane: string; name: string; c: Cluster } | null>(null);
 </script>
 
-<p class="mt-5 flex min-h-[2.75rem] items-center text-sm text-muted-foreground" aria-live="polite">
+<p class="mt-5 flex min-h-[2.75rem] items-center text-sm text-muted-foreground scroll-only:hidden" aria-live="polite">
 	{#if hot}
 		{@const n = hot.c.items.length}
 		{@const a = hot.c.items[0]}
@@ -72,7 +72,7 @@
 <ul class="lanes mt-2" {@attach enter()}>
 	{#each rows as a, i (a.id)}
 		<li class="lane" class:dim={hot && hot.lane !== a.id} style="--i: {i}">
-			<a href={localizedPath(a.href, l.lang)} class="who group">
+			<a href={localizedPath(a.href, l.lang)} class="who group scroll-only:pointer-events-none">
 				<EntityMark name={a.name} src={a.logo} size="sm" tone={a.tone} />
 				<span class="min-w-0 flex-1">
 					<span class="flex items-baseline justify-between gap-3 text-sm font-semibold text-foreground">
@@ -93,7 +93,7 @@
 					{@const n = c.items.length}
 					<a
 						href={localizedPath(`/incidentes/${c.items[n - 1].id}`, l.lang)}
-						class="node tnum"
+						class="node tnum scroll-only:pointer-events-none"
 						class:many={n > 1}
 						style="left: {c.x * 100}%; --s: {size(n)}px"
 						aria-label="{a.name}: {n > 1 ? `${n} ${l.L('incidentes', 'incidents')}` : c.items[0].title}"

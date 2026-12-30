@@ -132,7 +132,7 @@
 				<a
 					href={localizedPath(`/incidentes/${s.it.id}`, l.lang)}
 					aria-label="{formatDate(s.it.date, l.lang) ?? ''}: {s.it.title}"
-					class="spike"
+					class="spike scroll-only:pointer-events-none"
 					class:off={!inScope(s.it)}
 					class:hot={hot === s.it.id}
 					style="--d: {k * 26}ms"
@@ -151,7 +151,7 @@
 		</svg>
 	</div>
 
-	<p class="mt-4 min-h-[2.9rem] max-w-2xl text-sm leading-relaxed text-muted-foreground" aria-live="polite">
+	<p class="mt-4 min-h-[2.9rem] max-w-2xl text-sm leading-relaxed text-muted-foreground scroll-only:hidden" aria-live="polite">
 		{#if hotIt}
 			<span class="tnum">{formatDate(hotIt.date, l.lang)}</span> · <span class="font-semibold text-foreground">{hotIt.title}</span>
 		{/if}
